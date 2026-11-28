@@ -32,7 +32,7 @@ function Demo() {
       </SelectionQuote>
       <div style={{ display: 'flex', gap: 24, alignItems: 'center' }}>
         <Loader dots>Thinking</Loader>
-        <Loader>Searching the workspace</Loader>
+        <Loader variant="shimmer">Searching the workspace</Loader>
       </div>
       <Player ref={playerRef} title="Standup: webhook incident" meta="03:12" onTimeChange={setT} />
       <Transcript height={190} currentTime={t} onJump={s => { setT(s); if (playerRef.current) playerRef.current.jumpTo(s); }} items={[

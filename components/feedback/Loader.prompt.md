@@ -1,8 +1,8 @@
 # Loader
 
-Text-treatment loading state (no spinner): the label breathes its opacity while work runs; optional staggered dots. There is one behaviour, with no shimmer and no gradient text (MD172).
+Text-treatment loading state (no spinner). `pulse` breathes opacity, `shimmer` sweeps a highlight through the label; optional staggered dots.
 
 ```jsx
-<Loader>Searching the workspace</Loader>
+<Loader variant="shimmer">Searching the workspace</Loader>
 <Loader dots>Thinking</Loader>
 ```

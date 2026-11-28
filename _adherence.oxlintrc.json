@@ -249,8 +249,12 @@
         "message": "<Link> variant must be one of 'default' | 'quiet'."
       },
       {
-        "selector": "JSXOpeningElement[name.name='Loader'] > JSXAttribute > JSXIdentifier[name!=/^(?:dots|duration|children|style|className|key|ref|className|style|children)$/]",
-        "message": "<Loader> doesn't accept that prop. Declared props: dots, duration, children, style, className."
+        "selector": "JSXOpeningElement[name.name='Loader'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|dots|duration|children|style|className|key|ref|className|style|children)$/]",
+        "message": "<Loader> doesn't accept that prop. Declared props: variant, dots, duration, children, style, className."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Loader'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:pulse|shimmer)$/]",
+        "message": "<Loader> variant must be one of 'pulse' | 'shimmer'."
       },
       {
         "selector": "JSXOpeningElement[name.name='PageControl'] > JSXAttribute > JSXIdentifier[name!=/^(?:count|index|onChange|label|style|className|key|ref|className|style|children)$/]",

@@ -61,7 +61,7 @@
   "Label": "Label field mandiri untuk kontrol kustom yang tak punya prop label bawaan. Pasangkan via htmlFor; required menambah tanda bintang merah, hint catatan inline yang redup.",
   "LineChart": "Line chart SVG dengan crosshair hover + tooltip; isian area lembut secara bawaan.",
   "Link": "Anchor bergaya. external menambah ↗ + tab baru; standalone membuat CTA semibold dengan →.",
-  "Loader": "State memuat bergaya-teks (tanpa spinner): label menghela opasitas selama pekerjaan berjalan; titik bertahap opsional.",
+  "Loader": "State memuat bergaya-teks (tanpa spinner): pulse menghela opasitas, shimmer menyapukan sorotan menembus label; titik bertahap opsional.",
   "Marker": "Penanda inline komposabel untuk ikon, label, pemisah, dan anotasi kontekstual.",
   "Menubar": "Bar menu aplikasi yang composable dengan navigasi keyboard, checkbox, pilihan radio, submenu, shortcut, dan perpindahan menu yang sadar arah baca.",
   "Message": "Tata letak baris percakapan composable dengan avatar, header, footer, pengelompokan, serta perataan awal atau akhir.",

@@ -45,7 +45,8 @@ const CSS = `
 .ef-table__sort--on .ef-table__sort__i{opacity:1}
 .ef-table__sel{width:1%;white-space:nowrap}
 .ef-table__msg{padding:var(--space-8) var(--table-pad-x);text-align:center;font-size:var(--text-md);color:var(--text-muted)}
-.ef-table__skel{height:12px;border-radius:var(--radius-sm);background:var(--surface-sunken)}
+.ef-table__skel{height:12px;border-radius:var(--radius-sm);background:var(--surface-sunken);animation:ef-table-pulse 1.2s var(--ease-standard) infinite}
+@keyframes ef-table-pulse{50%{opacity:.45}}
 `;
 
 const compare = (a, b) => {

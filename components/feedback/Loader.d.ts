@@ -1,4 +1,6 @@
 export interface LoaderProps {
+  /** 'pulse' | 'shimmer' */
+  variant?: 'pulse' | 'shimmer';
   /** Trailing animated ellipsis */
   dots?: boolean;
   /** Cycle duration in seconds */

@@ -11,11 +11,11 @@ const base = readFileSync('tokens/base.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g
 const flat = (s) => s.replace(/\s/g, '')
 const baseFlat = flat(base)
 
-// The elements that carry a loading loop (a spinner, an indeterminate bar, a stream pulse).
+// The elements that carry a loading loop (a spinner, a skeleton, a shimmer, an indeterminate bar, a stream pulse).
 const LOADING = [
   '.ef-spinner', '.ef-btn__spin', '.ef-agentrun__spin', '.ef-sandbox__spin', '.ef-todo__spin', '.ef-toolcall__spin',
-  '.ef-progress[data-state="indeterminate"] .ef-progress__indicator',
-  '.ef-loader--pulse', '.ef-loader__dots span',
+  '.ef-skel', '.ef-table__skel', '.ef-progress[data-state="indeterminate"] .ef-progress__indicator',
+  '.ef-loader--pulse', '.ef-loader--shimmer', '.ef-loader__dots span',
   '.ef-attachment[data-state="uploading"] .ef-attachment__title', '.ef-attachment[data-state="processing"] .ef-attachment__title',
   '.ef-genimg__backdrop', '.ef-genimg__status',
   '.ef-reasoning--streaming .ef-reasoning__glyph', '.ef-toolcall--pending .ef-toolcall__head',
@@ -32,7 +32,7 @@ const NOT_LOADING = {
 }
 
 // A variant selector that the loop above already covers by its base class.
-const COVERED_BY = {}
+const COVERED_BY = { '.ef-skel[data-shimmer]': '.ef-skel' }
 
 // the guard rule: the reduce block that carries --ef-motion-guard on every element
 const guard = /@media\(prefers-reduced-motion:reduce\)\{([^{}]*)\{--ef-motion-guard:\.01ms;([^}]*)\}\}/.exec(baseFlat)
