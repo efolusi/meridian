@@ -87,6 +87,7 @@ const GATES = [
   ['No dead interactive controls', 'python3', ['scripts/check_dead_controls.py']],
   ['No new raw colour literals', 'python3', ['scripts/check_token_adherence.py']],
   ['Motion uses the duration and curve tokens', 'node', ['scripts/check_motion.mjs']],
+  ['Disabled controls dim with the token', 'node', ['scripts/check_disabled_opacity.mjs']],
   ['Logical CSS direction safety', 'python3', ['scripts/check_logical_css.py']],
   ['Hover does not add underlines', 'node', ['scripts/check_hover_decoration.mjs']],
   ['Template prop and attribute contracts', 'python3', ['scripts/check_template_props.py']],

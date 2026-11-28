@@ -21,7 +21,7 @@ const CSS = `
 .ef-marquee__item:nth-child(4n+3)::after{background:var(--status-warning-solid)}
 .ef-marquee__item:nth-child(4n)::after{background:var(--status-danger-solid)}
 .ef-marquee__pause{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--tap-min);height:var(--tap-min);margin-inline:var(--space-2);padding:0;border:0;border-radius:var(--radius-full);background:transparent;color:var(--text-muted);cursor:pointer}
-@media (hover:hover){.ef-marquee__pause:hover{background:var(--surface-sunken);color:var(--text-primary)}}
+@media (hover:hover){.ef-marquee__pause:hover{background:var(--state-hover-on-card);color:var(--text-primary)}}
 .ef-marquee__pause:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 @keyframes ef-marquee{to{transform:translateX(-50%)}}
 [dir="rtl"] .ef-marquee__track{animation-direction:reverse}

@@ -17,7 +17,7 @@ const CSS = `
 .ef-modelsel__panel[data-state="closed"]{animation:ef-reduce-fade-out var(--dur-fast) var(--ease-exit) forwards;pointer-events:none}
 @media (prefers-reduced-motion:no-preference){.ef-modelsel__panel[data-state="closed"]{animation:ef-modelsel-out var(--dur-fast) var(--ease-exit) forwards}}
 .ef-modelsel__item{display:flex;align-items:center;gap:var(--space-3);width:100%;padding:var(--space-2) var(--space-3);border:none;border-radius:var(--radius-sm);background:none;cursor:pointer;text-align:start;font-family:var(--font-sans);transition:background var(--dur-fast) var(--ease-enter)}
-@media (hover:hover){.ef-modelsel__item:hover{background:var(--surface-sunken)}}
+@media (hover:hover){.ef-modelsel__item:hover{background:var(--state-hover-on-panel)}}
 .ef-modelsel__item:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-modelsel__text{min-width:0}
 .ef-modelsel__name{font-size:var(--text-md);font-weight:500;color:var(--text-primary)}

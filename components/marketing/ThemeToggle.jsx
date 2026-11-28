@@ -106,7 +106,7 @@ const ICONS = { light: 'sun', dark: 'moon' };
 
 const CSS = `
 .ef-theme-toggle{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--control-h-md);height:var(--control-h-md);padding:0;border:0;border-radius:var(--radius-full);background:transparent;color:var(--text-secondary);cursor:pointer;transition:background var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter)}
-@media (hover:hover){.ef-theme-toggle:hover{background:var(--surface-sunken);color:var(--text-primary)}}
+@media (hover:hover){.ef-theme-toggle:hover{background:var(--state-hover-on-window);color:var(--text-primary)}}
 .ef-theme-toggle:active{background:var(--state-pressed);color:var(--text-primary)}
 .ef-theme-toggle:focus-visible{outline:2px solid transparent;box-shadow:var(--focus-ring)}
 .ef-theme-toggle [data-theme-icon]{display:none}

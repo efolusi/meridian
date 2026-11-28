@@ -11,11 +11,10 @@ describe('Skeleton shimmer', () => {
     expect(shimmer.hasAttribute('data-shimmer')).toBe(true);
   });
 
-  it('keeps sweeping under reduced motion: a skeleton signals loading, and the guard leaves it running (MD122)', () => {
+  it('rests under reduced motion: a still block, as the prop documents (MD122 had left it sweeping)', () => {
     render(<Skeleton shimmer />);
     const rules = document.getElementById('ef-css-skel').textContent.replace(/\s+/g, '');
-    expect(rules).not.toMatch(/prefers-reduced-motion:reduce\)\{[^}]*ef-skel/);
-    expect(rules).toContain('.ef-skel[data-shimmer]{background:linear-gradient');
+    expect(rules).toContain('@media(prefers-reduced-motion:reduce){.ef-skel,.ef-skel[data-shimmer]{animation:none;background:var(--border-default)}}');
   });
 
   it('is hidden from assistive technology unless the caller says otherwise', () => {

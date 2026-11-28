@@ -13,15 +13,15 @@ const CSS = `
 .ef-site-header__brand{display:inline-flex;align-items:center;gap:var(--space-2);min-height:var(--tap-min);color:var(--text-primary);font-family:var(--font-display);font-size:var(--text-lg);font-weight:var(--weight-bold);text-decoration:none}
 .ef-site-header__nav{display:flex;align-items:center;gap:var(--space-1);margin-inline-end:auto}
 .ef-site-header__link{display:inline-flex;align-items:center;min-height:var(--tap-min);padding-inline:var(--space-3);border-radius:var(--radius-full);color:var(--text-secondary);font-size:var(--text-md);font-weight:var(--weight-medium);text-decoration:none;transition:background var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter)}
-@media (hover:hover){.ef-site-header__link:hover{background:var(--surface-sunken);color:var(--text-primary)}}
+@media (hover:hover){.ef-site-header__link:hover{background:var(--state-hover-on-window);color:var(--text-primary)}}
 .ef-site-header__link[aria-current="page"]{color:var(--text-primary);background:var(--surface-sunken)}
 .ef-site-header__brand:focus-visible,.ef-site-header__link:focus-visible,.ef-site-header__menu:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-site-header__actions{display:flex;align-items:center;gap:var(--space-2)}
 .ef-site-header__menu{display:none;align-items:center;justify-content:center;width:var(--control-h-md);height:var(--control-h-md);padding:0;border:0;border-radius:var(--radius-full);background:transparent;color:var(--text-primary);cursor:pointer}
-@media (hover:hover){.ef-site-header__menu:hover{background:var(--surface-sunken)}}
+@media (hover:hover){.ef-site-header__menu:hover{background:var(--state-hover-on-window)}}
 .ef-site-header__menu:active{background:var(--state-pressed)}
 .ef-site-header__panel{display:none}
-@media (max-width:860px){
+@media (max-width:1023px){
   .ef-site-header__nav,.ef-site-header__actions{display:none}
   .ef-site-header__menu{display:inline-flex;margin-inline-start:auto}
   .ef-site-header__panel[data-open]{display:flex;flex-direction:column;gap:var(--space-1);padding:var(--space-3) var(--space-6) var(--space-6);border-top:1px solid var(--border-default)}

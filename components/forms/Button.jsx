@@ -14,7 +14,7 @@ const CSS = `
 .ef-btn:focus,.ef-btn:visited{text-decoration:none}@media (hover:hover){.ef-btn:hover{text-decoration:none}}
 .ef-btn:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-btn:active{transform:scale(var(--motion-press))}
-.ef-btn:is(:disabled,[aria-disabled="true"],[data-disabled]){opacity:.45;cursor:not-allowed;pointer-events:none}
+.ef-btn:is(:disabled,[aria-disabled="true"],[data-disabled]){opacity:var(--opacity-disabled);cursor:not-allowed;pointer-events:none}
 /* A disabled primary is flat and neutral, not faded copper: the copper fill and ink label at .45 opacity are 1.9:1 apart
    in light. A loading primary is disabled too, but the spinner is its only busy cue, so it keeps full strength (ink on
    copper 6.37:1, aria-busy is set) and a progress cursor; hover and press leave it alone. */
@@ -34,9 +34,9 @@ const CSS = `
 @media (hover:hover){.ef-btn--primary:hover{background:var(--accent-hover);--ef-btn-fill:var(--accent-hover)}}
 .ef-btn--primary:active{background:var(--accent-active);--ef-btn-fill:var(--accent-active)}
 .ef-btn--secondary{background:transparent;color:var(--text-primary);border-color:var(--border-control);--ef-btn-ink:var(--text-primary);--ef-btn-fill:var(--surface-page)}
-@media (hover:hover){.ef-btn--secondary:hover{background:var(--surface-sunken)}}
+@media (hover:hover){.ef-btn--secondary:hover{background:var(--state-hover-on-card)}}
 .ef-btn--ghost{background:transparent;color:var(--text-secondary)}
-@media (hover:hover){.ef-btn--ghost:hover{background:var(--surface-sunken);color:var(--text-primary)}}
+@media (hover:hover){.ef-btn--ghost:hover{background:var(--state-hover-on-card);color:var(--text-primary)}}
 .ef-btn--danger{background:var(--status-danger-solid);color:var(--status-danger-on-solid);--ef-btn-ink:var(--status-danger-on-solid);--ef-btn-fill:var(--status-danger-solid)}
 @media (hover:hover){.ef-btn--danger:hover{background:var(--danger-700);--ef-btn-fill:var(--danger-700)}}
 .ef-btn--brand{background:var(--surface-brand);color:var(--text-on-brand);--ef-btn-ink:var(--text-on-brand);--ef-btn-fill:var(--surface-brand)}

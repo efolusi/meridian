@@ -4039,7 +4039,7 @@ Group: marketing · Source: /components/marketing/Hero.jsx · Exports: Hero, Her
 
 Use `Hero` once, at the top of a marketing page: the `title`, a short `sub`, the `actions` (pill buttons, the main one `size="xl"`) and an optional `proof` line. It is centred by default; use `align="start"` beside an image. Link `landing.css` so the top and bottom spacing steps down on small screens.
 
-`actions` stack at 640px and below (every set of actions, a short pair that fitted on one row included), and a stacked pair has one width, the widest button's: pass the buttons as they are and delete your own pair CSS (`width`, `min-width`, `flex: 1` or `align-self` on the hero buttons). From 641px up they sit in one row that wraps. A child of `actions` that is not a button (a text link, a wrapper) is stretched to the widest button when stacked.
+`actions` stack below 640px (every set of actions, a short pair that fitted on one row included), and a stacked pair has one width, the widest button's: pass the buttons as they are and delete your own pair CSS (`width`, `min-width`, `flex: 1` or `align-self` on the hero buttons). From 640px up they sit in one row that wraps. A child of `actions` that is not a button (a text link, a wrapper) is stretched to the widest button when stacked.
 
 Wrap one word of the title in `HeroAccent` for the hand-drawn underline. It draws once and stays still with reduced motion. Pass every word from your own dictionary, in Indonesian and English.
 
@@ -4057,7 +4057,7 @@ export interface HeroProps extends Omit<React.HTMLAttributes<HTMLElement>, 'titl
   title: React.ReactNode;
   /** One or two sentences under the title. */
   sub?: React.ReactNode;
-  /** Calls to action, usually `Button shape="pill"`. At 640px and below they stack in one column as wide as the widest button (every set of actions, short pairs included; a child that is not a button is stretched to that width). */
+  /** Calls to action, usually `Button shape="pill"`. Below 640px they stack in one column as wide as the widest button (every set of actions, short pairs included; a child that is not a button is stretched to that width). */
   actions?: React.ReactNode;
   /** A short proof line under the actions, such as a status dot and a fact. */
   proof?: React.ReactNode;
@@ -4336,7 +4336,7 @@ Group: marketing · Source: /components/marketing/SiteHeader.jsx · Exports: Sit
 
 # SiteHeader
 
-The header of every Efolusi product page. It brings the skip link, the brand, the primary links, an `actions` slot and a mobile menu below 860px (Escape closes it and returns focus to the button). Mark the page you are on with `current`, give every link a real destination, and point `skipHref` at the page's `<main id>`.
+The header of every Efolusi product page. It brings the skip link, the brand, the primary links, an `actions` slot and a mobile menu below 1024px (Escape closes it and returns focus to the button). Mark the page you are on with `current`, give every link a real destination, and point `skipHref` at the page's `<main id>`.
 
 Meridian fetches nothing: the account entry, the `ThemeToggle` and the main call to action go in `actions`. `actions` renders twice, once in the bar and once in the mobile panel (only one shows at a time), so put no `id` inside it and keep any state it needs outside the slot. `languageSwitch` takes a `LanguageSwitch` (the same component the `SiteFooter` takes), shown before `actions` in the bar and in the mobile panel; it renders twice for the same reason, so give it no `id`. Set `lang="id"` for the Indonesian labels.
 
@@ -4949,7 +4949,7 @@ Group: navigation · Source: /components/navigation/TabBar.jsx · Exports: TabBa
 
 # TabBar
 
-Use `TabBar` on phone screens for three to five top destinations. It floats above the home indicator as chrome glass and hides from 720px up, where `TopNav` carries the same links. Give it the `value` of the current destination; that item gets `aria-current="page"`. Give the page `padding-block-end: var(--ef-tabbar-space)` on phones so the last content is not under it; while the bar shows, Meridian sets `scroll-padding-block-end` to the same space, so a focused element is never scrolled under it. Without an `aria-label` the landmark is named "Main navigation" (`lang="id"`: "Navigasi utama").
+Use `TabBar` on phone screens for three to five top destinations. It floats above the home indicator as chrome glass and hides from 768px up, where `TopNav` carries the same links. Give it the `value` of the current destination; that item gets `aria-current="page"`. Give the page `padding-block-end: var(--ef-tabbar-space)` on phones so the last content is not under it; while the bar shows, Meridian sets `scroll-padding-block-end` to the same space, so a focused element is never scrolled under it. Without an `aria-label` the landmark is named "Main navigation" (`lang="id"`: "Navigasi utama").
 
 ```jsx
 <TabBar aria-label="Screens" value="docs" items={[

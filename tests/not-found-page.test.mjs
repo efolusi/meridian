@@ -51,7 +51,7 @@ describe('404.html, the shared not-found page', () => {
 // A fixed two-column grid put a single section in the left half. One column per section, as many as there are sections, does not.
 // Measured in a real browser, 375 to 1920px: scripts/check_not_found.mjs.
 describe('the language grid of the 404 page (MD149)', () => {
-  const wide = base.slice(base.indexOf('@media (min-width:880px){.ef-notfound__langs'))
+  const wide = base.slice(base.indexOf('@media (min-width:1024px){.ef-notfound__langs'))
   it('is one column per section from 880px, not two fixed columns', () => {
     expect(wide).toMatch(/\.ef-notfound__langs\{[^}]*grid-auto-flow:column;grid-auto-columns:1fr/)
     expect(wide).not.toMatch(/\.ef-notfound__langs\{[^}]*grid-template-columns/)

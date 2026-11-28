@@ -20,7 +20,7 @@ const CSS = `
 .ef-badge--solid{background:var(--accent);border-color:var(--accent-edge);color:var(--accent-contrast)}
 @media (hover:hover){.ef-badge--default:hover{border-color:var(--border-hover)}}
 @media (hover:hover){.ef-badge--solid:hover{background:var(--accent-hover);border-color:var(--accent-edge)}}
-@media (hover:hover){.ef-badge--secondary:hover,.ef-badge--outline:hover,.ef-badge--ghost:hover{background:var(--surface-sunken)}}
+@media (hover:hover){.ef-badge--secondary:hover,.ef-badge--outline:hover,.ef-badge--ghost:hover{background:var(--state-hover-on-card)}}
 @media (hover:hover){.ef-badge--default.ef-badge--accent:hover{background:var(--accent-subtle);border-color:transparent}}
 @media (hover:hover){.ef-badge--default.ef-badge--success:hover{background:var(--status-success-bg);border-color:transparent}}
 @media (hover:hover){.ef-badge--default.ef-badge--warning:hover{background:var(--status-warning-bg);border-color:transparent}}

@@ -6,7 +6,7 @@ import { useFieldProps } from './Field.jsx';
 
 const CSS = `
 .ef-check{display:inline-flex;align-items:flex-start;gap:var(--space-3);user-select:none}
-.ef-check--disabled{opacity:.45;cursor:not-allowed}
+.ef-check--disabled{opacity:var(--opacity-disabled);cursor:not-allowed}
 .ef-check--disabled .ef-check__label{cursor:not-allowed}
 .ef-check__input{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
 .ef-check__box{display:inline-flex;align-items:center;justify-content:center;flex:none;width:18px;height:18px;margin-top:1px;padding:0;border:1.5px solid var(--border-control,var(--border-strong));border-radius:var(--radius-xs);background:var(--surface-card);color:var(--accent-contrast);cursor:pointer;transition:background var(--dur-fast) var(--ease-enter),border-color var(--dur-fast) var(--ease-enter),transform var(--dur-fast) var(--ease-enter)}

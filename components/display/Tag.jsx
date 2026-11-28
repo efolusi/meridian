@@ -5,7 +5,7 @@ import { injectEfCss } from '../runtime/runtime.jsx';
 const CSS = `
 .ef-tag{display:inline-flex;align-items:center;gap:var(--gap-label-icon);height:26px;padding:0 var(--space-3);border-radius:var(--press-radius,var(--radius-sm));background:transparent;border:1px solid var(--border-strong);color:var(--text-secondary);font-family:var(--font-sans);font-size:var(--text-sm);font-weight:var(--weight-medium);white-space:nowrap;transition:background var(--dur-fast) var(--ease-enter),border-color var(--dur-fast) var(--ease-enter)}
 .ef-tag--interactive{cursor:pointer}
-@media (hover:hover){.ef-tag--interactive:hover{background:var(--surface-sunken);border-color:var(--sand-400)}}
+@media (hover:hover){.ef-tag--interactive:hover{background:var(--state-hover-on-card);border-color:var(--sand-400)}}
 .ef-tag--interactive:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-tag:has(.ef-tag__x){padding-block:var(--space-0-5);padding-inline-end:var(--space-0-5)}
 .ef-tag__body{display:inline-flex;align-items:center;gap:var(--space-2);border:none;background:transparent;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;border-radius:var(--press-radius,var(--radius-sm))}

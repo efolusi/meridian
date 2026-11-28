@@ -8,7 +8,7 @@ const CSS = `
 @media (hover:hover){.ef-seg__opt:hover:not(.ef-seg__opt--active){color:var(--text-primary)}}
 .ef-seg__opt--active{background:color-mix(in srgb,var(--material-tint) calc(var(--material-thick) * 100%),transparent);border-color:var(--border-strong);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--text-on-media) calc(var(--material-spec) * 100%),transparent),var(--shadow-sm);color:var(--text-primary);font-weight:var(--weight-semibold)}
 .ef-seg__opt:focus-visible{outline:2px solid transparent;box-shadow:var(--focus-ring)}
-.ef-seg__opt:disabled{opacity:.4;cursor:not-allowed}
+.ef-seg__opt:disabled{opacity:var(--opacity-disabled);cursor:not-allowed}
 @media (pointer:coarse){.ef-seg__opt{height:var(--tap-min)}}
 @media (forced-colors:active){.ef-seg__opt--active{background:Highlight;color:HighlightText;forced-color-adjust:none}}
 `;
