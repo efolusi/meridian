@@ -95,7 +95,8 @@ Under `prefers-reduced-motion: reduce` the tokens swap themselves, so a componen
 
 | Under reduce | What happens | Where |
 |---|---|---|
-| A loop that signals loading (`Spinner`, the `Button` spinner, `Skeleton`, `Loader`, an indeterminate `Progress`, a stream pulse) | Keeps running at its own duration and curve. A frozen spinner reads as a hung page. | Left out of the guard by name in `tokens/base.css`. |
+| A loop that signals loading (`Spinner`, the `Button` spinner, an indeterminate `Progress`, a stream pulse) | Keeps running at its own duration and curve. A frozen spinner reads as a hung page. | Left out of the guard by name in `tokens/base.css`. |
+| A loading placeholder or label (`Skeleton` pulse and shimmer, the `Table` loading rows, `Loader`) | Rests: a flat block or plain text, no animation. In Windows High Contrast the `Loader` shimmer is plain text. | Its own `prefers-reduced-motion` rule in the component. |
 | Any other loop (a caret, a marquee, a growing ring, a scaling bar) | Stops: one iteration, no delay. | The guard. |
 | A transition that moves (a chevron turning, a tick or a dot scaling in) | Does not run; the new state shows at once. Opacity stays and fades over `--dur-fast`. | One rule in `tokens/base.css`. |
 | The press scale | Stays. | Not touched. |
