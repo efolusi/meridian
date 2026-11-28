@@ -28,7 +28,7 @@ const CSS = `
 .ef-alert--danger .ef-alert__description{color:var(--status-danger-text)}
 .ef-alert .ef-alert__action{grid-column:2;grid-row:1/3;align-self:start;margin-top:calc(-1 * var(--space-0-5))}
 .ef-alert:has([data-slot=icon]:not(:is(.ef-alert__title,.ef-alert__description,.ef-alert__action) *)) .ef-alert__action{grid-column:3}
-@media (max-width:559px){.ef-alert:has(.ef-alert__action){grid-template-columns:minmax(0,1fr)}.ef-alert:has([data-slot=icon]:not(:is(.ef-alert__title,.ef-alert__description,.ef-alert__action) *)):has(.ef-alert__action){grid-template-columns:auto minmax(0,1fr)}.ef-alert .ef-alert__action{grid-column:1;grid-row:auto;margin-top:var(--space-2)}.ef-alert:has([data-slot=icon]:not(:is(.ef-alert__title,.ef-alert__description,.ef-alert__action) *)) .ef-alert__action{grid-column:2}}
+@media (max-width:639px){.ef-alert:has(.ef-alert__action){grid-template-columns:minmax(0,1fr)}.ef-alert:has([data-slot=icon]:not(:is(.ef-alert__title,.ef-alert__description,.ef-alert__action) *)):has(.ef-alert__action){grid-template-columns:auto minmax(0,1fr)}.ef-alert .ef-alert__action{grid-column:1;grid-row:auto;margin-top:var(--space-2)}.ef-alert:has([data-slot=icon]:not(:is(.ef-alert__title,.ef-alert__description,.ef-alert__action) *)) .ef-alert__action{grid-column:2}}
 `;
 
 export const Alert = React.forwardRef(function Alert({

@@ -21,7 +21,7 @@ const CSS = `
 @media (hover:hover){.ef-site-header__menu:hover{background:var(--surface-sunken)}}
 .ef-site-header__menu:active{background:var(--state-pressed)}
 .ef-site-header__panel{display:none}
-@media (max-width:860px){
+@media (max-width:1023px){
   .ef-site-header__nav,.ef-site-header__actions{display:none}
   .ef-site-header__menu{display:inline-flex;margin-inline-start:auto}
   .ef-site-header__panel[data-open]{display:flex;flex-direction:column;gap:var(--space-1);padding:var(--space-3) var(--space-6) var(--space-6);border-top:1px solid var(--border-default)}

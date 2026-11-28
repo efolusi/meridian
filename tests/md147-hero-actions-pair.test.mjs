@@ -20,7 +20,7 @@ function mediaBlock(query) {
 }
 
 describe('Hero actions pair (MD147)', () => {
-  const stacked = mediaBlock('max-width:640px')
+  const stacked = mediaBlock('max-width:639px')
 
   it('stacks into one grid column as wide as the widest button', () => {
     expect(stacked).toMatch(/\.ef-hero__actions\{[^}]*display:grid/)

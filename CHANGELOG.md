@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+Semver level: PATCH.
+
+Meridian 2.7.1 is two fixes from the design reference review of 2026-11-29 (MD160): the unnamed breakpoint widths (MD167) and the reduced-motion and High Contrast behaviour of the Skeleton and Loader (MD172). Nothing new is public: no token, custom property or export is added (`scripts/breakpoints.mjs` and `guidelines/breakpoints.md` are build and docs files, not part of the package).
+
+- **Four named breakpoints: xs 480, sm 640, md 768, lg 1024 (MD167). VISIBLE CHANGE at some widths.** The library tested twelve viewport widths (480, 520, 559, 599, 640, 641, 719, 720, 767, 860, 880, 1021) with no scale and no page that says which is which. `scripts/breakpoints.mjs` now holds four steps and `tests/breakpoints-named.test.mjs` fails a viewport width in components, `tokens/base.css`, `styles.css` or `landing.css` that is not a step (`min-width: W`) or the width just below one (`max-width: W - 1`). `guidelines/breakpoints.md` says what collapses at each. Moved: `Alert` 559 and `Toast` 599 to 640 (they stack below 640px now); `AlertDialog` 520 to 480 (its buttons stack below 480px, and match `Dialog`'s 480); `Hero` and `SiteFooter` 640 and `landing.css` 641 to one edge at 640; `TabBar` 719 and 720 to 768, which also closes a gap where neither the tab bar nor the sidebar showed between 720 and 767px; `SiteHeader` 860 to 1024, so a header collapses to its menu button below 1024px instead of 860px; the shared 404 language grid 880 and `landing.css` 1021 to 1024. Not done: `blocks/`, `starters/`, `showcases/` and `site/` keep their own widths, and the column and gutter rule, type on a phone and image rules are listed as not decided in the guideline. DT34 moves the values into design-tokens.
+
 ## v2.7.0 - 2026-11-29
 
 Semver level: MINOR.
