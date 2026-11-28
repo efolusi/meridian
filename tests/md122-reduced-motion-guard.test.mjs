@@ -11,18 +11,23 @@ const base = readFileSync('tokens/base.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g
 const flat = (s) => s.replace(/\s/g, '')
 const baseFlat = flat(base)
 
-// The elements that carry a loading loop (a spinner, a skeleton, a shimmer, an indeterminate bar, a stream pulse).
+// The elements that carry a loading loop (a spinner, an indeterminate bar, a stream pulse).
 const LOADING = [
   '.ef-spinner', '.ef-btn__spin', '.ef-agentrun__spin', '.ef-sandbox__spin', '.ef-todo__spin', '.ef-toolcall__spin',
-  '.ef-skel', '.ef-table__skel', '.ef-progress[data-state="indeterminate"] .ef-progress__indicator',
-  '.ef-loader--pulse', '.ef-loader--shimmer', '.ef-loader__dots span',
-  '.ef-attachment[data-state="uploading"] .ef-attachment__title', '.ef-attachment[data-state="processing"] .ef-attachment__title',
+  '.ef-progress[data-state="indeterminate"] .ef-progress__indicator',
+    '.ef-attachment[data-state="uploading"] .ef-attachment__title', '.ef-attachment[data-state="processing"] .ef-attachment__title',
   '.ef-genimg__backdrop', '.ef-genimg__status',
   '.ef-reasoning--streaming .ef-reasoning__glyph', '.ef-toolcall--pending .ef-toolcall__head',
   '.ef-toolcall--streaming .ef-toolcall__row:last-child .ef-toolcall__val', '.ef-task--streaming .ef-task__row:last-of-type',
 ]
 // Infinite animations that are not loading, and why they stop under reduce.
 const NOT_LOADING = {
+  '.ef-skel': 'a loading placeholder: it rests under reduce by its own rule (MD172 follow-up)',
+  '.ef-skel[data-shimmer]': 'the shimmer placeholder: rests, a flat block',
+  '.ef-table__skel': 'a loading row: rests',
+  '.ef-loader--pulse': 'a loading label: rests, with words beside it',
+  '.ef-loader--shimmer': 'the shimmer label: rests as plain text',
+  '.ef-loader__dots span': 'the dots of a loading label: rest',
   '.ef-otp__caret': 'a blinking caret: the caret stays, it stops blinking',
   '.ef-term__caret': 'a blinking caret',
   '.ef-msg__caret': 'a blinking caret',
@@ -32,7 +37,7 @@ const NOT_LOADING = {
 }
 
 // A variant selector that the loop above already covers by its base class.
-const COVERED_BY = { '.ef-skel[data-shimmer]': '.ef-skel' }
+const COVERED_BY = {}
 
 // the guard rule: the reduce block that carries --ef-motion-guard on every element
 const guard = /@media\(prefers-reduced-motion:reduce\)\{([^{}]*)\{--ef-motion-guard:\.01ms;([^}]*)\}\}/.exec(baseFlat)
