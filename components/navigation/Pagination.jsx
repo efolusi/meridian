@@ -10,7 +10,7 @@ const CSS = `
 .ef-pagination__link{display:inline-flex;align-items:center;justify-content:center;gap:var(--gap-label-icon);min-width:var(--control-h-md);height:var(--control-h-md);padding:0 var(--space-3);border:1px solid transparent;border-radius:var(--radius-sm);background:none;cursor:pointer;font-family:var(--font-sans);font-size:var(--text-sm);color:var(--text-secondary);text-decoration:none;transition:background var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter),border-color var(--dur-fast) var(--ease-enter)}
 @media (hover:hover){.ef-pagination__link:hover{background:var(--surface-sunken);color:var(--text-primary);text-decoration:none}}
 .ef-pagination__link[aria-current="page"]{border-color:var(--border-strong);background:var(--surface-card);color:var(--text-primary);font-weight:var(--weight-semibold)}
-.ef-pagination__link[aria-disabled="true"]{opacity:.4;pointer-events:none}
+.ef-pagination__link[aria-disabled="true"]{opacity:var(--opacity-disabled);pointer-events:none}
 .ef-pagination__link:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-pagination__previous svg,.ef-pagination__next svg{transition:transform var(--dur-fast) var(--ease-enter)}
 [dir="rtl"] .ef-pagination__previous svg,[dir="rtl"] .ef-pagination__next svg{transform:scaleX(-1)}

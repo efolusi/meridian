@@ -6,7 +6,7 @@ const CSS = `
 .ef-otp{position:relative;display:inline-flex;align-items:center;cursor:text}
 .ef-otp__input{position:absolute;inset:0;width:100%;height:100%;opacity:0;color:transparent;background:transparent;border:0;caret-color:transparent;cursor:text}
 .ef-otp__input:focus{outline:none}
-.ef-otp[data-disabled]{cursor:not-allowed;opacity:.5}
+.ef-otp[data-disabled]{cursor:not-allowed;opacity:var(--opacity-disabled)}
 .ef-otp__group{display:flex;align-items:center}
 .ef-otp__slot{position:relative;display:flex;width:40px;height:40px;align-items:center;justify-content:center;border:1px solid var(--border-control,var(--border-strong));border-inline-end-width:0;background:var(--surface-card);color:var(--text-primary);font-family:var(--font-mono);font-size:var(--text-md);font-weight:var(--weight-semibold);transition:border-color var(--dur-fast) var(--ease-enter),box-shadow var(--dur-fast) var(--ease-enter)}
 .ef-otp__slot:first-child{border-start-start-radius:var(--radius-md);border-end-start-radius:var(--radius-md)}

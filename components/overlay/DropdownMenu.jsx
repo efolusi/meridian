@@ -19,7 +19,7 @@ const CSS = `
 .ef-dropdown-menu__item:focus,.ef-dropdown-menu__item[data-highlighted=true],.ef-dropdown-menu__item[data-state=open]{background:var(--surface-sunken)}@media (hover:hover){.ef-dropdown-menu__item:hover{background:var(--surface-sunken)}}
 /* the tint alone is ~1.1:1 against the panel; keyboard focus needs a 3:1 ring */
 .ef-dropdown-menu__item:focus-visible{box-shadow:inset 0 0 0 2px var(--focus-ring-color)}
-.ef-dropdown-menu__item:disabled,.ef-dropdown-menu__item[data-disabled=true]{pointer-events:none;opacity:.5}
+.ef-dropdown-menu__item:disabled,.ef-dropdown-menu__item[data-disabled=true]{pointer-events:none;opacity:var(--opacity-disabled)}
 .ef-dropdown-menu__item[data-inset=true],.ef-dropdown-menu__label[data-inset=true]{padding-inline-start:var(--space-8)}
 /* a checkbox or radio item draws its mark in the start gutter (8px in, 14px wide); the text starts after it */
 .ef-dropdown-menu__item[role=menuitemcheckbox],.ef-dropdown-menu__item[role=menuitemradio]{padding-inline-start:var(--space-8)}

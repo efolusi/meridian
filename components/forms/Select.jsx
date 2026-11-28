@@ -8,7 +8,7 @@ const CSS = `
 .ef-select-trigger{display:flex;width:100%;height:var(--control-h-md);align-items:center;justify-content:space-between;gap:var(--gap-label-icon);padding:0 var(--space-3);border:1px solid var(--border-control,var(--border-strong));border-radius:var(--field-radius,var(--radius-sm));background:var(--surface-sunken);color:var(--text-primary);font:inherit;font-size:var(--text-sm);text-align:start;cursor:pointer}
 @media (hover:hover){.ef-select-trigger:hover:not(:disabled){border-color:var(--border-control-hover)}}
 .ef-select-trigger:focus-visible{outline:none;box-shadow:var(--focus-ring)}
-.ef-select-trigger:disabled{cursor:not-allowed;opacity:.5}
+.ef-select-trigger:disabled{cursor:not-allowed;opacity:var(--opacity-disabled)}
 .ef-select-trigger[aria-invalid="true"]{border-color:var(--status-danger-solid)}
 .ef-select-value[data-placeholder]{color:var(--text-muted)}
 .ef-select-content{position:fixed;z-index:var(--z-popover);min-width:var(--select-trigger-width);max-height:280px;overflow:auto;padding:var(--space-1);border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--surface-card);box-shadow:var(--shadow-md);animation:ef-select-in var(--dur-fast) var(--ease-enter)}
@@ -21,7 +21,7 @@ const CSS = `
 .ef-select-item{position:relative;display:flex;width:100%;min-height:32px;align-items:center;padding-block:6px;padding-inline:calc(var(--space-2) + 1px) calc(var(--space-2) + var(--icon-md) + var(--space-2));border:0;border-radius:var(--radius-sm);background:none;color:var(--text-primary);font:inherit;font-size:var(--text-sm);text-align:start;cursor:pointer}
 @media (hover:hover){.ef-select-item:hover{background:var(--surface-sunken)}}
 .ef-select-item:focus-visible,.ef-select-item[data-highlighted]{outline:none;background:var(--surface-sunken);box-shadow:inset 0 0 0 2px var(--focus-ring-color)}
-.ef-select-item:disabled{cursor:not-allowed;opacity:.45}
+.ef-select-item:disabled{cursor:not-allowed;opacity:var(--opacity-disabled)}
 .ef-select-check{position:absolute;inset-inline-end:var(--space-2);display:inline-flex}
 .ef-select-separator{height:1px;margin:var(--space-1) var(--space-2);background:var(--border-default)}
 /* Touch: fixed-size targets grow to --tap-min; small glyph buttons keep their look and get a centred --tap-min hit area instead. */

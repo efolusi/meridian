@@ -14,7 +14,7 @@ const CSS = `
 .ef-btn:focus,.ef-btn:visited{text-decoration:none}@media (hover:hover){.ef-btn:hover{text-decoration:none}}
 .ef-btn:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-btn:active{transform:scale(var(--motion-press))}
-.ef-btn:is(:disabled,[aria-disabled="true"],[data-disabled]){opacity:.45;cursor:not-allowed;pointer-events:none}
+.ef-btn:is(:disabled,[aria-disabled="true"],[data-disabled]){opacity:var(--opacity-disabled);cursor:not-allowed;pointer-events:none}
 /* A disabled primary is flat and neutral, not faded copper: the copper fill and ink label at .45 opacity are 1.9:1 apart
    in light. A loading primary is disabled too, but the spinner is its only busy cue, so it keeps full strength (ink on
    copper 6.37:1, aria-busy is set) and a progress cursor; hover and press leave it alone. */

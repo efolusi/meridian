@@ -23,13 +23,13 @@ describe('disabled primary Button (MD74)', () => {
 
   it('keeps the busy look while loading: a loading button is disabled too, and stays copper', () => {
     expect(DISABLED).toContain(':not([data-loading])');
-    expect(button).toMatch(/\.ef-btn:is\(:disabled[^)]*\)\{opacity:\.45/);
+    expect(button).toMatch(/\.ef-btn:is\(:disabled[^)]*\)\{opacity:var\(--opacity-disabled\)/);
   });
 
   const IS = ':is(:disabled,[aria-disabled="true"],[data-disabled])';
 
   it('gives the solid IconButton the same disabled look, for the same three disabled signals as Button', () => {
-    expect(iconButton).toContain(`.ef-iconbtn${IS}{opacity:.45;cursor:not-allowed}`);
+    expect(iconButton).toContain(`.ef-iconbtn${IS}{opacity:var(--opacity-disabled);cursor:not-allowed}`);
     expect(iconButton).toContain(`.ef-iconbtn--solid${IS}{opacity:1;background:var(--surface-track);border-color:transparent;color:var(--text-muted)}`);
     // The hover, press and quiet states do not wake a disabled one either.
     expect(iconButton).not.toMatch(/:not\(:disabled\)/);

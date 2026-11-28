@@ -102,7 +102,7 @@ describe('3. fixed-size hit targets honour --tap-min on coarse pointers', () => 
 
 describe('4. disabled Switch label, Calendar header and range band', () => {
   it('dims the label of a disabled Switch', () => {
-    expect(rules('forms/Switch.jsx', '.ef-switch-field[data-disabled] .ef-switch__label').join(';')).toMatch(/opacity:\.45/);
+    expect(rules('forms/Switch.jsx', '.ef-switch-field[data-disabled] .ef-switch__label').join(';')).toMatch(/opacity:var\(--opacity-disabled\)/);
   });
   it('sets weekday headers on the type scale without uppercase', () => {
     const body = rules('dates/Calendar.jsx', '.ef-cal__dow').join(';');

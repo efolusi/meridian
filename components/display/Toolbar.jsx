@@ -9,7 +9,7 @@ const CSS = `
 @media (hover:hover){.ef-toolbar__btn:hover:not(:disabled){background:var(--surface-sunken);color:var(--text-primary)}}
 .ef-toolbar__btn--active{background:var(--accent);box-shadow:inset 0 0 0 1px var(--accent-edge);color:var(--accent-contrast)}
 @media (hover:hover){.ef-toolbar__btn--active:hover:not(:disabled){background:var(--accent-hover);color:var(--accent-contrast)}}
-.ef-toolbar__btn:disabled{opacity:.4;cursor:not-allowed}
+.ef-toolbar__btn:disabled{opacity:var(--opacity-disabled);cursor:not-allowed}
 .ef-toolbar__btn:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-toolbar__sep{width:1px;height:18px;background:var(--border-default);margin:0 var(--space-1)}
 @media (pointer:coarse){.ef-toolbar__btn{min-width:var(--tap-min);min-height:var(--tap-min)}}

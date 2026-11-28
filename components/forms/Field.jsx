@@ -15,7 +15,7 @@ const CSS = `
 .ef-field-content{display:flex;min-width:0;flex:1;flex-direction:column;gap:var(--space-1)}
 .ef-field-label,.ef-field-title{color:var(--text-primary);font-size:var(--text-sm);font-weight:var(--weight-semibold);line-height:1.35}
 .ef-field-label{display:flex;align-items:center;gap:var(--space-2);cursor:pointer}
-.ef-field[data-disabled] .ef-field-label{cursor:not-allowed;opacity:.55}
+.ef-field[data-disabled] .ef-field-label{cursor:not-allowed;opacity:var(--opacity-disabled)}
 .ef-field-description{margin:0;color:var(--text-muted);font-size:var(--text-xs);line-height:1.45}
 .ef-field-error{margin:0;color:var(--status-danger-text);font-size:var(--text-xs);line-height:1.45}
 .ef-field-separator{display:flex;align-items:center;gap:var(--space-3);color:var(--text-muted);font-size:var(--text-xs)}

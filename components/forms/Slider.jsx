@@ -17,7 +17,7 @@ const CSS = `
 .ef-slider__input:focus-visible{outline:none}
 .ef-slider__input:focus-visible::-webkit-slider-thumb{box-shadow:var(--focus-ring)}
 .ef-slider__input:focus-visible::-moz-range-thumb{box-shadow:var(--focus-ring)}
-.ef-slider[data-disabled]{opacity:.45;cursor:not-allowed}
+.ef-slider[data-disabled]{opacity:var(--opacity-disabled);cursor:not-allowed}
 .ef-slider[data-disabled] .ef-slider__input::-webkit-slider-thumb{cursor:not-allowed}
 .ef-slider[data-orientation="vertical"]{display:inline-flex;height:180px}
 .ef-slider[data-orientation="vertical"] .ef-slider__control{width:24px;height:100%}

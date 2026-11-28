@@ -18,7 +18,7 @@ const CSS = `
 .ef-cal__day{position:relative;display:grid;width:36px;height:34px;place-items:center;border:1px solid transparent;border-radius:var(--radius-sm);background:none;color:var(--text-primary);font:inherit;font-size:var(--text-sm);cursor:pointer}
 @media (hover:hover){.ef-cal__day:hover:not(:disabled){background:var(--surface-sunken)}}
 .ef-cal__day:focus-visible{outline:none;box-shadow:var(--focus-ring)}
-.ef-cal__day:disabled{cursor:not-allowed;opacity:.35}
+.ef-cal__day:disabled{cursor:not-allowed;opacity:var(--opacity-disabled)}
 .ef-cal__day[data-outside="true"]{color:var(--text-muted)}
 .ef-cal__day[data-today="true"]{border-color:var(--border-strong)}
 .ef-cal__day[data-selected="true"]{background:var(--accent);border-color:var(--accent-edge);color:var(--accent-contrast);font-weight:var(--weight-semibold)}

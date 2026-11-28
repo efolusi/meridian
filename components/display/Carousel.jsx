@@ -19,7 +19,7 @@ const CSS = `
 .ef-carousel__nav{position:absolute;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border:1px solid var(--border-strong);border-radius:var(--radius-full);background:var(--surface-card);color:var(--text-secondary);cursor:pointer;box-shadow:var(--shadow-sm);transition:color var(--dur-fast) var(--ease-enter),transform var(--dur-fast) var(--ease-enter);z-index:1}
 @media (hover:hover){.ef-carousel__nav:hover:not(:disabled){color:var(--text-primary)}}
 .ef-carousel__nav:focus-visible{outline:none;box-shadow:var(--focus-ring)}
-.ef-carousel__nav:disabled{opacity:.35;cursor:default}
+.ef-carousel__nav:disabled{opacity:var(--opacity-disabled);cursor:default}
 .ef-carousel__nav--previous{inset-inline-start:-14px;top:50%;transform:translateY(-50%)}
 .ef-carousel__nav--next{inset-inline-end:-14px;top:50%;transform:translateY(-50%)}
 .ef-carousel[data-orientation="vertical"]>.ef-carousel__nav--previous{inset-inline-start:50%;inset-block-start:-14px;top:auto;transform:translateX(-50%)}

@@ -7,7 +7,7 @@ const CSS = `
 @media (hover:hover){.ef-toggle:hover:not(:disabled):not(.ef-toggle--on){background:var(--surface-sunken);color:var(--text-primary)}}
 .ef-toggle--on{background:var(--accent-subtle);color:var(--accent-subtle-fg,var(--text-link))}
 .ef-toggle:focus-visible{outline:none;box-shadow:var(--focus-ring)}
-.ef-toggle:disabled{opacity:.45;cursor:not-allowed}
+.ef-toggle:disabled{opacity:var(--opacity-disabled);cursor:not-allowed}
 .ef-toggle--outline{border-color:var(--border-strong)}
 .ef-toggle--sm{height:32px;min-width:32px;padding:0 var(--space-2);font-size:var(--text-xs)}
 .ef-toggle--lg{height:40px;min-width:40px;padding:0 var(--space-4);font-size:var(--text-md)}

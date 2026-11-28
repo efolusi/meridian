@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+Semver level: PATCH.
+
+Meridian 2.7.1 is four defects found by the design reference review of 2026-11-29 (MD160): the disabled rule (MD168), the dark sunken surface (MD165), the unnamed breakpoint widths (MD167) and the Skeleton and Loader shimmer (MD172).
+
+- **One disabled rule: every disabled control dims with `--opacity-disabled` (MD168). VISIBLE CHANGE once design-tokens DT35 is synced.** Measured in Chromium on 2026-11-29, a disabled secondary Button, ghost Button, Switch and Checkbox dimmed to 0.45, an Input to 0.5, and the code held 0.45 (20 places), 0.5 (12), 0.4 (3), 0.35 (3) and 0.55 (1) while the token `--opacity-disabled` (0.3) was read by nothing. The 33 literals in 27 components now read the token, and `scripts/check_disabled_opacity.mjs` (in `npm run check`) fails a number in a rule for a disabled state. The primary `Button` and the solid `IconButton` stay flat (`opacity: 1`, `--surface-track` fill, `--text-muted` label, MD74): a faded copper fill leaves its label at 1.9:1. The value is decided in design-tokens (DT35: 0.3 to 0.5, because a disabled label of `--text-primary` then keeps 3.3:1 in light and 4.6:1 in dark, where 0.45 gave 2.9:1 and 0.3 gave 1.9:1). Until Meridian syncs that tag the vendored 0.3 paints, so this change ships after it.
+
 ## v2.7.0 - 2026-11-29
 
 Semver level: MINOR.
