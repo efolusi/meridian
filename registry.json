@@ -3592,7 +3592,7 @@
       "name": "siteheader",
       "type": "registry:ui",
       "title": "SiteHeader",
-      "description": "The header of every Efolusi product page. It brings the skip link, the brand, the primary links, an `actions` slot and a mobile menu below 1024px (Escape closes it and returns focus to the button). Mark the page you are on with `current`, give every link a real destination, and point `skipHref` at t",
+      "description": "The header of every Efolusi product page. It brings the skip link, the brand, the primary links, an `actions` slot and a mobile menu below 860px (Escape closes it and returns focus to the button). Mark the page you are on with `current`, give every link a real destination, and point `skipHref` at th",
       "dependencies": [
         "react"
       ],
@@ -4003,7 +4003,7 @@
       "name": "tabbar",
       "type": "registry:ui",
       "title": "TabBar",
-      "description": "Use `TabBar` on phone screens for three to five top destinations. It floats above the home indicator as chrome glass and hides from 768px up, where `TopNav` carries the same links. Give it the `value` of the current destination; that item gets `aria-current=\"page\"`. Give the page `padding-block-end:",
+      "description": "Use `TabBar` on phone screens for three to five top destinations. It floats above the home indicator as chrome glass and hides from 720px up, where `TopNav` carries the same links. Give it the `value` of the current destination; that item gets `aria-current=\"page\"`. Give the page `padding-block-end:",
       "dependencies": [
         "react"
       ],

@@ -1,21 +1,33 @@
 # Breakpoints
 
-The one page of the viewport widths. Four named steps; every viewport width in the library is one of them. The source is `scripts/breakpoints.mjs`, and `tests/breakpoints-named.test.mjs` fails a width that is not a step. CSS cannot read a custom property inside a media query, so a width stays a number in the stylesheet: a step is `min-width: W`, and the width just below it is `max-width: W - 1` (for example `min-width: 768px` and `max-width: 767px`). Never write a width between steps.
+The one page of the viewport widths. Four named steps are the scale for new work; the edges the library already had keep their width, listed below with the reason. The source is `scripts/breakpoints.mjs`, and `tests/breakpoints-named.test.mjs` fails a viewport width that is neither on the scale nor an own edge with a reason. CSS cannot read a custom property inside a media query, so a width stays a number in the stylesheet: a step is `min-width: W`, and the width just below it is `max-width: W - 1` (for example `min-width: 768px` and `max-width: 767px`).
 
 The values move into design-tokens as breakpoint tokens (DT34); this page and the script then read them.
 
 ## The steps
 
-| Step | Width | Reads as | What collapses here |
+| Step | Width | Reads as | What sits on the step |
 |---|---|---|---|
-| xs | 480px | A narrow phone | `Dialog` and `AlertDialog` footers: buttons sit in a row from 480px, and stack in one column below it (`AlertDialog` buttons also go full width) |
-| sm | 640px | A large phone, a small tablet | `Hero` actions, `SiteFooter` columns and the `Alert` action stack below 640px; the toast stack spans the screen below 640px; `landing.css` takes its tablet spacing from 640px |
-| md | 768px | A tablet in portrait | `Sidebar` becomes a sheet and `SideNav` is never collapsed below 768px; `TabBar` shows below 768px and hides from it; text controls are 16px below 768px so iOS Safari does not zoom (MD86) |
-| lg | 1024px | A small laptop | `SiteHeader` shows its links and actions from 1024px and a menu button below; `landing.css` takes its desktop spacing from 1024px |
+| xs | 480px | A narrow phone | `Dialog` footer: buttons sit in a row from 480px, in a column below it |
+| sm | 640px | A large phone, a small tablet | Nothing yet; new work that switches layout here uses it |
+| md | 768px | A tablet in portrait | `Sidebar` becomes a sheet and `SideNav` is never collapsed below 768px; text controls are 16px below 768px so iOS Safari does not zoom (MD86) |
+| lg | 1024px | A small laptop | Nothing yet; new work that switches layout here uses it |
 
-## A width that keeps its own edge
+## Own edges
 
-A layout that fits at a width between two steps keeps that width, with its reason in `OWN_EDGE` of `tests/breakpoints-named.test.mjs`. Today one: the shared 404 page sets its two languages side by side from 880px (each column is 400px for text of at most 34ch; `scripts/check_not_found.mjs` asserts 879px stacked and 880px side by side). The list only shrinks.
+A layout that already fits at a width between two steps keeps that width. Moving it onto the scale changes the look between the two widths, and that is a look decision, not a rename (MD167 moved the 404 language grid and the browser check failed). The reasons are in `OWN_EDGE` of `tests/breakpoints-named.test.mjs`; the list only shrinks.
+
+| Component or file | Edge | What happens |
+|---|---|---|
+| `Alert` | `max-width:559px` | The action drops under the text |
+| `Toast` | `max-width:599px` | The toast stack spans the screen |
+| `AlertDialog` | `max-width:520px` | The buttons stack |
+| `Hero` | `max-width:640px` | The actions stack, one width for the pair (MD147) |
+| `SiteFooter` | `max-width:640px` | The footer columns stack |
+| `SiteHeader` | `max-width:860px` | The links and actions give way to the menu button |
+| `TabBar` | `max-width:719px` and `min-width:720px` | The tab bar shows below 720px; from 720px the `TopNav` carries the links |
+| `landing.css` | `min-width:641px` and `min-width:1021px` | The landing tablet and desktop spacing |
+| Shared 404 page (`tokens/base.css`) | `min-width:880px` | Two languages side by side (each column is 400px; `scripts/check_not_found.mjs` asserts 879px stacked, 880px side by side) |
 
 ## Container and text width
 
@@ -23,10 +35,11 @@ A layout that fits at a width between two steps keeps that width, with its reaso
 
 ## Not decided yet
 
+- Whether the own edges move onto the scale. Each move changes the look between the two widths, so it is decided with pictures of the component at the in-between widths, light and dark.
 - A column and gutter rule for pages. The library has no grid component; pages place their own.
 - How type scales on a phone. Today only text controls change (16px below `md`); headings keep their size.
 - How images behave across steps.
-- `blocks/`, `starters/`, `showcases/` and `site/` are pages built from the library and keep their own widths (600, 700, 760, 900, 1080, 1220 and rem widths) until they move onto the scale.
+- `blocks/`, `starters/`, `showcases/` and `site/` are pages built from the library and keep their own widths (600, 700, 760, 900, 1080, 1220 and rem widths).
 
 ## Adding a width
 

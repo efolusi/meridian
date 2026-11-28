@@ -7,7 +7,7 @@ Loading placeholder that accepts native div attributes, consumer classes, and re
 </section>
 ```
 
-Pass `shimmer` for a light band that sweeps across the block instead of a pulse. With reduced motion both variants show a still block.
+Pass `shimmer` for a light band that sweeps across the block instead of a pulse. With reduced motion neither sweeps: both pulse slowly in place, so the placeholder never looks frozen.
 
 ```jsx
 <Skeleton shimmer style={{ width: '100%', height: 12 }} />
