@@ -34,9 +34,9 @@ const CSS = `
 @media (hover:hover){.ef-btn--primary:hover{background:var(--accent-hover);--ef-btn-fill:var(--accent-hover)}}
 .ef-btn--primary:active{background:var(--accent-active);--ef-btn-fill:var(--accent-active)}
 .ef-btn--secondary{background:transparent;color:var(--text-primary);border-color:var(--border-control);--ef-btn-ink:var(--text-primary);--ef-btn-fill:var(--surface-page)}
-@media (hover:hover){.ef-btn--secondary:hover{background:var(--surface-sunken)}}
+@media (hover:hover){.ef-btn--secondary:hover{background:var(--state-hover-on-card)}}
 .ef-btn--ghost{background:transparent;color:var(--text-secondary)}
-@media (hover:hover){.ef-btn--ghost:hover{background:var(--surface-sunken);color:var(--text-primary)}}
+@media (hover:hover){.ef-btn--ghost:hover{background:var(--state-hover-on-card);color:var(--text-primary)}}
 .ef-btn--danger{background:var(--status-danger-solid);color:var(--status-danger-on-solid);--ef-btn-ink:var(--status-danger-on-solid);--ef-btn-fill:var(--status-danger-solid)}
 @media (hover:hover){.ef-btn--danger:hover{background:var(--danger-700);--ef-btn-fill:var(--danger-700)}}
 .ef-btn--brand{background:var(--surface-brand);color:var(--text-on-brand);--ef-btn-ink:var(--text-on-brand);--ef-btn-fill:var(--surface-brand)}

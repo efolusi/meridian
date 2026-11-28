@@ -24,7 +24,7 @@ const CSS = `
 .ef-number--xl .ef-number__el{height:calc(var(--control-h-xl) - 2px);padding:0 var(--space-4);font-size:var(--text-lg)}
 .ef-number__steps{display:flex;flex-direction:column;flex:none;align-self:stretch;border-inline-start:1px solid var(--border-default)}
 .ef-number__step{flex:1 1 0;display:flex;align-items:center;justify-content:center;width:24px;padding:0;border:none;background:transparent;color:var(--text-muted);cursor:pointer;transition:background var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter)}
-@media (hover:hover){.ef-number__step:hover:not(:disabled){background:var(--surface-sunken);color:var(--text-primary)}}
+@media (hover:hover){.ef-number__step:hover:not(:disabled){background:var(--state-hover-on-card);color:var(--text-primary)}}
 .ef-number__step:disabled{opacity:var(--opacity-disabled);cursor:not-allowed}
 .ef-number__step:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-number__step+.ef-number__step{border-top:1px solid var(--border-default)}

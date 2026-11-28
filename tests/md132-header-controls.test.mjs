@@ -78,7 +78,7 @@ describe('the theme toggle at rest', () => {
 
   it('fills only on hover, and only where a pointer can hover', () => {
     expect(outsideHover(toggleCss)).not.toMatch(/\.ef-theme-toggle:hover/)
-    expect(hoverBlock(toggleCss)).toMatch(/\.ef-theme-toggle:hover\{background:var\(--surface-sunken\)/)
+    expect(hoverBlock(toggleCss)).toMatch(/\.ef-theme-toggle:hover\{background:var\(--state-hover-on-window\)/)
   })
 
   it('shows the pressed fill and the focus ring', () => {
@@ -90,13 +90,13 @@ describe('the theme toggle at rest', () => {
 describe('the same hover and pressed fills on all three', () => {
   it('LanguageSwitch fills on hover inside (hover: hover), and shows the pressed fill', () => {
     expect(outsideHover(langCss)).not.toMatch(/__item:hover/)
-    expect(hoverBlock(langCss)).toMatch(/a\.ef-language-switch__item:hover\{background:var\(--surface-sunken\)/)
+    expect(hoverBlock(langCss)).toMatch(/a\.ef-language-switch__item:hover\{background:var\(--state-hover-on-window\)/)
     expect(rule(langCss, 'a.ef-language-switch__item:active')).toContain('background:var(--state-pressed)')
   })
 
   it('the SiteHeader menu button fills on hover inside (hover: hover), and shows the pressed fill', () => {
     expect(outsideHover(headerCss)).not.toMatch(/__menu:hover/)
-    expect(hoverBlock(headerCss)).toMatch(/\.ef-site-header__menu:hover\{background:var\(--surface-sunken\)/)
+    expect(hoverBlock(headerCss)).toMatch(/\.ef-site-header__menu:hover\{background:var\(--state-hover-on-window\)/)
     expect(rule(headerCss, '.ef-site-header__menu:active')).toContain('background:var(--state-pressed)')
   })
 })

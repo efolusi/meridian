@@ -4,7 +4,7 @@ import { injectEfCss, mergeRefs, styleRefUnder } from '../runtime/runtime.jsx';
 
 const CSS = `
 .ef-toggle{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-width:var(--control-h-md);height:var(--control-h-md);padding:0 var(--space-3);border:1px solid transparent;border-radius:var(--radius-sm);background:transparent;cursor:pointer;font-family:var(--font-sans);font-size:var(--text-sm);font-weight:500;color:var(--text-secondary);transition:background var(--dur-fast) var(--ease-enter),border-color var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter)}
-@media (hover:hover){.ef-toggle:hover:not(:disabled):not(.ef-toggle--on){background:var(--surface-sunken);color:var(--text-primary)}}
+@media (hover:hover){.ef-toggle:hover:not(:disabled):not(.ef-toggle--on){background:var(--state-hover-on-card);color:var(--text-primary)}}
 .ef-toggle--on{background:var(--accent-subtle);color:var(--accent-subtle-fg,var(--text-link))}
 .ef-toggle:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-toggle:disabled{opacity:var(--opacity-disabled);cursor:not-allowed}
