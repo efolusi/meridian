@@ -20,7 +20,7 @@ test('a text pair under 4.5:1 fails, and under 3:1 when the text is large', () =
   ]
   const problems = checkContrast(rows)
   assert.equal(problems.length, 1)
-  assert.match(problems[0], /small grey.*4\.48.*4\.5/)
+  assert.match(problems[0], /4\.48.*4\.5.*small grey/)
 })
 
 test('a clean sample has no HTML problems', () => {
