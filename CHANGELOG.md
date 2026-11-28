@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v2.7.1 - 2026-11-29
 
 Semver level: PATCH.
 
@@ -10,6 +10,7 @@ Meridian 2.7.1 is two fixes from the design reference review of 2026-11-29 (MD16
 - **Under reduced motion the Skeleton shimmer, the Table loading rows and the shimmer `Loader` pulse in place instead of sweeping (MD172). VISIBLE CHANGE for a person who asked for reduced motion.** MD122 left these loops running at full motion under reduce (the sweep crosses the block), although `Skeleton.d.ts` promised a still block. A still block is no answer either: a Table loading bar is 1.10:1 on its surface (light, `#F6F4EF` on `#FFFFFF`; 1.11:1 in dark), so a still row reads as an empty table. They now carry their own `prefers-reduced-motion: reduce` rule: no sweep (the shimmer Skeleton and the Table bars are the flat `--border-default` block, which keeps a bar visible at the dip of the pulse; the shimmer `Loader` is plain text) and a slow opacity pulse in place over `--dur-loop-slow` (1.6 s) that dips to .6 for the shapes and to the existing pulse floor for the text. Nothing travels and nothing goes still; the guard still leaves them out by name, as MD122 decided. The shimmer stays. Two more defects fixed with it: the `Table` has `aria-busy="true"` while `loading` (it had no cue that it was loading except the motion), and the `Table` loading bars are drawn in `GrayText` in Windows High Contrast, where the dropped background made them vanish. `Loader variant="shimmer"` paints its label with `-webkit-text-fill-color: transparent` over a clipped gradient, which Windows High Contrast could leave invisible; in forced colours it is plain text. Speed (1.6 s a turn) and contrast of the decorative, `aria-hidden` Skeleton have no defect.
 - **Bundle size (MD167, MD172).** Against main at fbb67292 (2.7.0): `_ds_bundle.js` +926 bytes (969,757 to 970,683), `dist/components.css` +879 bytes (276,342 to 277,221), the npm package total +948 bytes (1,662,098 to 1,663,046), the CLI package unchanged (49,924). The growth is the reduced-motion pulse, the forced-colours rules and the `aria-busy` of the Skeleton, Table and Loader; the named widths cost nothing.
 - design-tokens stays vendored at v0.10.0 (no token changes).
+- **What a consumer does.** Bump `@efolusi/meridian` to exactly 2.7.1 and rebuild. Nothing moves and nothing is visible except under `prefers-reduced-motion: reduce`: the Skeleton, the `Table` loading rows and the shimmer `Loader` pulse in place there instead of sweeping, so regenerate screenshot tests that show them with reduced motion on, and delete your own reduced-motion or `forced-colors` override for them. A front that styles `Table` loading by `aria-busy` should know the `Table` now sets it while `loading`. The breakpoint scale (MD167) changes no edge: a front that hard-codes one of the widths in its own media query may read `guidelines/breakpoints.md` when it adds a new one, and has nothing to change today.
 
 ## v2.7.0 - 2026-11-29
 
