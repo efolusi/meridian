@@ -1563,7 +1563,7 @@ export declare function LineChart(props: LineChartProps): React.JSX.Element;
 
 Group: data · Source: /components/data/Skeleton.jsx · Exports: Skeleton
 
-Loading placeholder that accepts native div attributes, consumer classes, and refs. It is `aria-hidden` by default: say that content is loading on the region that will hold it (`aria-busy="true"` and a label on the parent), not on the placeholder. In Windows High Contrast it draws as a block in `GrayText`.
+Still loading placeholder that accepts native div attributes, consumer classes, and refs. It is `aria-hidden` by default: say that content is loading on the region that will hold it (`aria-busy="true"` and a label on the parent), not on the placeholder. In Windows High Contrast it draws as a block in `GrayText`.
 
 ```jsx
 <Skeleton style={{ width: 40, height: 40, borderRadius: 'var(--radius-full)' }} />
@@ -1572,11 +1572,7 @@ Loading placeholder that accepts native div attributes, consumer classes, and re
 </section>
 ```
 
-Pass `shimmer` for a light band that sweeps across the block instead of a pulse. With reduced motion both variants show a still block.
-
-```jsx
-<Skeleton shimmer style={{ width: '100%', height: 12 }} />
-```
+A skeleton is a still shape: it does not pulse and has no shimmer, so nothing moves on its own while content loads (Glamor's rule too). Say that work is running with a `Spinner` or `Loader`, not by animating the placeholder.
 
 Compose repeated text placeholders explicitly so their rhythm and final-line width match the content they represent:
 
@@ -1588,10 +1584,7 @@ Compose repeated text placeholders explicitly so their rhythm and final-line wid
 ```
 
 ```ts
-export interface SkeletonProps extends React.HTMLAttributes<HTMLDivElement> {
-  /** A light band sweeps across the block instead of the block pulsing. Reduced motion shows a still block. @default false */
-  shimmer?: boolean;
-}
+export interface SkeletonProps extends React.HTMLAttributes<HTMLDivElement> {}
 export declare const Skeleton: React.ForwardRefExoticComponent<SkeletonProps & React.RefAttributes<HTMLDivElement>>;
 ```
 
@@ -1708,7 +1701,7 @@ Selection behaves the same: `selectable` alone works, and `selected` + `onSelect
 />
 ```
 
-`dense` tightens row height; `render(value, row, i)` for custom cells; `loading` swaps the body for shimmer rows so the header and column widths stay put while the first page loads.
+`dense` tightens row height; `render(value, row, i)` for custom cells; `loading` swaps the body for still placeholder rows so the header and column widths stay put while the first page loads.
 
 While the table scrolls (wider or taller than its box) the wrapper becomes keyboard-focusable so it can be scrolled with the arrow keys. Unnamed it is a `group` called `Table` (set the words with `label`), which is no landmark. `aria-label` or `aria-labelledby` makes it a `region` with that name; `aria-labelledby` wins.
 
@@ -1758,7 +1751,7 @@ export interface TableProps extends React.TableHTMLAttributes<HTMLTableElement> 
   stickyHeader?: boolean;
   /** Height of the scroll box @default 320 when sticky */
   maxHeight?: number | string;
-  /** Replace the body with shimmer rows */
+  /** Replace the body with still placeholder rows */
   loading?: boolean;
   /** @default 3 */
   loadingRows?: number;
@@ -2801,17 +2794,15 @@ Group: feedback · Source: /components/feedback/Loader.jsx · Exports: Loader
 
 # Loader
 
-Text-treatment loading state (no spinner). `pulse` breathes opacity, `shimmer` sweeps a highlight through the label; optional staggered dots.
+Text-treatment loading state (no spinner): the label breathes its opacity while work runs; optional staggered dots. There is one behaviour, with no shimmer and no gradient text (MD172).
 
 ```jsx
-<Loader variant="shimmer">Searching the workspace</Loader>
+<Loader>Searching the workspace</Loader>
 <Loader dots>Thinking</Loader>
 ```
 
 ```ts
 export interface LoaderProps {
-  /** 'pulse' | 'shimmer' */
-  variant?: 'pulse' | 'shimmer';
   /** Trailing animated ellipsis */
   dots?: boolean;
   /** Cycle duration in seconds */

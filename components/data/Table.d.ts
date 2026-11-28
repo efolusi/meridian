@@ -39,7 +39,7 @@ export interface TableProps extends React.TableHTMLAttributes<HTMLTableElement> 
   stickyHeader?: boolean;
   /** Height of the scroll box @default 320 when sticky */
   maxHeight?: number | string;
-  /** Replace the body with shimmer rows */
+  /** Replace the body with still placeholder rows */
   loading?: boolean;
   /** @default 3 */
   loadingRows?: number;

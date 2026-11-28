@@ -13,6 +13,7 @@ Often the answer is no. Motion confirms an action; it never plays for its own sa
 | A view's first load, a success, an empty state | The few moments that deserve a short entrance. |
 | Anything that changes state | Leaves a static cue too: a colour, an icon or a label. Motion is never the only feedback. |
 | An action revealed by hover (message actions, row buttons, a sort arrow) | Hidden at rest only where a pointer can hover: inside `@media (hover: hover)` it is revealed by `:hover` and `:focus-within`. Where nothing hovers, `@media (hover: none), (pointer: coarse)`, it is shown at rest: an action a touch user cannot reach is a defect. |
+| A loading placeholder (`Skeleton`, the `Table` loading rows) | Still: no pulse and no shimmer, as in Glamor (owner decision 2026-11-15, "nothing moves on its own"). Work in progress is shown by a `Spinner` or a `Loader`, which loop only while work runs. |
 | Interactive state | A transition, so it can reverse mid-flight. Keyframes only for a sequence that runs once. |
 | What may animate | `opacity` and `transform`; a measured height. Name the properties: never `transition: all`. |
 
@@ -27,7 +28,7 @@ Small things are fast, large things take longer.
 | `--dur-slow` | 250 ms | A panel opening in place, and the exit of a modal. |
 | `--dur-modal` | 400 ms | A modal, a drawer or a panel arriving: `Dialog`, `AlertDialog`, `Drawer`, `Sheet`. The one long duration. |
 | `--dur-progress` | 250 ms | A bar moving to a new value, with `linear`. |
-| `--dur-loop`, `--dur-loop-slow` | 1400 ms, 1600 ms | One turn of a loop, with `linear`: a skeleton pulse over `--dur-loop`, a skeleton shimmer over `--dur-loop-slow`. |
+| `--dur-loop`, `--dur-loop-slow` | 1400 ms, 1600 ms | One turn of a loop, with `linear`. No Meridian component uses them since MD172 (the skeleton is still); they stay for a product's own loop. |
 | `--dur-spin` | 800 ms | One turn of a rotating spinner, with `linear`: `Spinner`, the `Button` spinner, the glyph spinners of `AgentRun`, `Sandbox`, `Todo` and `ToolCall`. Defined in `tokens/base.css` until design-tokens carries it. |
 
 Product UI never runs longer than 250 ms, except a modal, a drawer or a panel arriving.

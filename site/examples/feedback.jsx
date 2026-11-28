@@ -138,15 +138,15 @@ export function TooltipDemo() {
   );
 }
 
-// @demo Loader Pulse, shimmer, dots
+// @demo Loader Label and dots
 export function LoaderDemo() {
   const { Loader } = window.EfolusiDesignSystem_4ffc3d;
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
       <Loader>Thinking</Loader>
       <Loader dots>Thinking</Loader>
-      <Loader variant="shimmer">Searching the workspace</Loader>
-      <Loader variant="shimmer" dots duration={1.6}>Generating a reply</Loader>
+      <Loader>Searching the workspace</Loader>
+      <Loader dots duration={1.6}>Generating a reply</Loader>
     </div>
   );
 }
