@@ -11,7 +11,11 @@ The values move into design-tokens as breakpoint tokens (DT34); this page and th
 | xs | 480px | A narrow phone | `Dialog` and `AlertDialog` footers: buttons sit in a row from 480px, and stack in one column below it (`AlertDialog` buttons also go full width) |
 | sm | 640px | A large phone, a small tablet | `Hero` actions, `SiteFooter` columns and the `Alert` action stack below 640px; the toast stack spans the screen below 640px; `landing.css` takes its tablet spacing from 640px |
 | md | 768px | A tablet in portrait | `Sidebar` becomes a sheet and `SideNav` is never collapsed below 768px; `TabBar` shows below 768px and hides from it; text controls are 16px below 768px so iOS Safari does not zoom (MD86) |
-| lg | 1024px | A small laptop | `SiteHeader` shows its links and actions from 1024px and a menu button below; the shared 404 page sets its two languages side by side from 1024px; `landing.css` takes its desktop spacing from 1024px |
+| lg | 1024px | A small laptop | `SiteHeader` shows its links and actions from 1024px and a menu button below; `landing.css` takes its desktop spacing from 1024px |
+
+## A width that keeps its own edge
+
+A layout that fits at a width between two steps keeps that width, with its reason in `OWN_EDGE` of `tests/breakpoints-named.test.mjs`. Today one: the shared 404 page sets its two languages side by side from 880px (each column is 400px for text of at most 34ch; `scripts/check_not_found.mjs` asserts 879px stacked and 880px side by side). The list only shrinks.
 
 ## Container and text width
 
