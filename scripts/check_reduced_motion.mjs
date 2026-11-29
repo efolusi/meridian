@@ -2,7 +2,8 @@
 //  - a token transition still runs the documented fade, 120 ms, not near zero;
 //  - every looping animation in the component CSS stops (no animation, or a run of one iteration with
 //    a near-zero duration, so animationend still fires), except the loops that signal loading (a spinner, a skeleton,
-//    the Table loading rows, a Loader, an indeterminate bar: MD122), which keep running at their own duration. The
+//    the Table loading rows, a Loader, an indeterminate bar: MD122), which keep running at their own duration (the
+//    Skeleton, the Table rows and the shimmer Loader pulse their opacity in place, no sweep: MD172). The
 //    exception list is the one the guard in tokens/base.css writes, read from there, so it cannot drift from the page;
 //  - nothing travels: a component transition that moves or resizes (transform, inset, top, left, width,
 //    flex-basis, ...) is instant under reduce, so a drawer or an indicator does not slide for 120 ms. A

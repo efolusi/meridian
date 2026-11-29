@@ -7,7 +7,7 @@ import { BREAKPOINTS } from '../scripts/breakpoints.mjs';
 // steps of BREAKPOINTS (xs 480, sm 640, md 768, lg 1024) are the scale for new work: `min-width: W`, or
 // `max-width: W - 1` for the width just below it. A layout that already fits at another width keeps its edge, listed
 // in OWN_EDGE with the reason: moving it onto the scale changes the look between the two widths, and that is a look
-// decision (a row), not a rename. 2.7.1 moves no edge. Widths of an element (max-width: 720px on a message) are not
+// decision with pictures, not a rename. 2.7.1 moves no edge. Widths of an element (max-width: 720px on a message) are not
 // viewport widths and are not read here. blocks/, starters/, showcases/ and site/ are pages built from the library;
 // they keep their own widths. The root HTML templates (404.html, hello.html, index.html, thumbnail.html) are read
 // too: consumers copy them.
@@ -24,13 +24,16 @@ export const OWN_EDGE = [
   { file: 'components/feedback/Toast.jsx', written: 'max-width: 599px', reason: 'the toast stack spans the screen below 600px and keeps its corner above it' },
   { file: 'components/marketing/Hero.jsx', written: 'max-width: 640px', reason: 'the hero actions stack at 640px and below, with one width for the pair (MD147, scripts/check_hero_pair.mjs)' },
   { file: 'components/marketing/SiteFooter.jsx', written: 'max-width: 640px', reason: 'the footer columns stack at 640px and below, the same edge as the Hero actions' },
-  { file: 'components/marketing/SiteHeader.jsx', written: 'max-width: 860px', reason: 'the links and actions fit from 861px; below it the menu button (SiteHeader.prompt.md)' },
+  { file: 'components/marketing/SiteHeader.jsx', written: 'max-width: 860px', reason: 'the menu button shows at 860px and below (SiteHeader.prompt.md), as shipped in 2.7.0, not measured' },
   { file: 'components/navigation/TabBar.jsx', written: 'max-width: 719px', reason: 'the tab bar shows below 720px and keeps its scroll space only while it shows' },
   { file: 'components/navigation/TabBar.jsx', written: 'min-width: 720px', reason: 'from 720px the TopNav carries the same links, so the tab bar hides' },
   { file: 'landing.css', written: 'min-width: 641px', reason: 'the landing tablet spacing, as shipped in 2.7.0; the edge between 640 and 641 is not measured against efolusi.com' },
   { file: 'landing.css', written: 'min-width: 1021px', reason: 'the landing desktop spacing, as shipped in 2.7.0; not measured against efolusi.com' },
   { file: 'tokens/base.css', written: 'min-width: 880px', reason: 'the 404 language grid: two sections side by side from 880px, where each column is 400px for text at most 34ch wide (scripts/check_not_found.mjs asserts 879 stacked, 880 side by side)' },
 ];
+// The list held 11 entries when the scale landed in 2.7.1. A new viewport width is a step of BREAKPOINTS, never a new entry.
+// Moving an own edge onto the scale removes its entry: lower this number in the same change.
+const OWN_EDGE_COUNT = 11;
 const isOwn = (file, w) => OWN_EDGE.some((e) => e.file === file && e.written === w.written);
 
 /** Every pixel width tested by a media query or matchMedia call in the text, with its line. */
@@ -76,6 +79,10 @@ describe('breakpoint scale (MD167)', () => {
       expect(found.every((w) => !onScale(w)), `${e.file} ${e.written} is on the scale: drop the entry`).toBe(true);
       expect(e.reason.length, `${e.file} ${e.written}: a reason`).toBeGreaterThan(30);
     }
+  });
+
+  it('the own-edge list only shrinks', () => {
+    expect(OWN_EDGE.length, `OWN_EDGE has ${OWN_EDGE.length} entries, the pin says ${OWN_EDGE_COUNT}: never add an entry (use a step); after removing one, lower OWN_EDGE_COUNT`).toBe(OWN_EDGE_COUNT);
   });
 
   it('the guideline names every step and every own edge', () => {

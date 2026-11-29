@@ -39,7 +39,7 @@ export interface TableProps extends React.TableHTMLAttributes<HTMLTableElement> 
   stickyHeader?: boolean;
   /** Height of the scroll box @default 320 when sticky */
   maxHeight?: number | string;
-  /** Replace the body with shimmer rows */
+  /** Replace the body with shimmer rows. The table sets aria-busy="true" while it loads, and under reduced motion the rows pulse in place instead of sweeping. */
   loading?: boolean;
   /** @default 3 */
   loadingRows?: number;
