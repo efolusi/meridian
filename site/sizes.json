@@ -1,16 +1,16 @@
 {
   "totals": {
     "@efolusi/meridian": {
-      "bytes": 392743,
-      "gzip": 90000
+      "bytes": 393021,
+      "gzip": 90084
     },
     "dist/components.css": {
       "bytes": 280823,
       "gzip": 40062
     },
     "_ds_bundle.js": {
-      "bytes": 979596,
-      "gzip": 181287
+      "bytes": 980289,
+      "gzip": 181485
     }
   },
   "modules": [
@@ -1317,8 +1317,8 @@
       "exports": [
         "SideNav"
       ],
-      "bytes": 71058,
-      "gzip": 15515
+      "bytes": 71336,
+      "gzip": 15600
     },
     {
       "module": "navigation/Sidebar.js",

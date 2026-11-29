@@ -1,18 +1,19 @@
 # Changelog
 
-## Unreleased
+## v2.9.0 - 2026-11-30
 
 Semver level: MINOR.
 
-Meridian's next minor (planned as 2.9.0; the version number and date are set when it is cut) lets the account menu of `SideNav` show the rows a product needs, as data, and fixes its width (MD217). A product that passes today's props gets today's menu, only wider.
+Meridian 2.9.0 lets the account menu of `SideNav` show the rows a product needs, as data, and fixes its width (MD217). A product that passes today's props gets today's menu, only wider.
 
 - **`SideNav` takes the rows of the account menu as data: `account.items` (MD217).** `SideNavAccountRow` is one of `{ kind: 'text' }` (a quiet first line, the account email), `{ kind: 'theme' }` (a Theme row with two pills, Light and Dark, on Meridian's own theme contract), `{ kind: 'choice', id, label, icon?, value, options, onChange }` (a label on the left and the pills on the right, for example Language), `{ kind: 'link', id, label, icon?, href, external? }` (a real `<a>`; `external` adds `target="_blank"`, `rel="noopener noreferrer"`, the external-link icon and screen-reader words) and `{ kind: 'divider' }`. The rows draw in the order given; `menuItems` and `onSignOut` follow them, Sign out last. With `items` the built-in Theme group is not drawn and Meridian adds no divider of its own. Without `items` the menu is the one 2.8.1 draws.
 - **A choice row is not a button (MD217).** The row has no role and no hover, focus or pressed ground. Each pill is a `menuitemradio` with `aria-checked` in a group named by the row label, reached by the menu's arrow keys in order; Space or Enter picks, and the menu stays open so the choice shows at once. The chosen pill is lifted (card surface, strong border, small shadow) and semibold, so colour is not the only mark. Pill focus uses the focus ring, the pill transition stops under reduced motion and the pill is 44px high at a coarse pointer. Every value is a token.
 - **The menu opens with focus on the chosen pill (MD217).** When the first item of the account menu is a pill (a Theme or Language row), focus starts on the CHOSEN pill of that row, not on the first one (radio-group practice): with Dark chosen the ring is on Dark, where it was on Light and read as if Light were on. The arrow order is unchanged. A menu whose first item is a link or an action opens as before, and so does today's menu (no `account.items`).
 - **New label `labels.newTab` (MD217).** The screen-reader words after an external link ("opens in a new tab", "membuka di tab baru" with `lang="id"`).
 - **The menu is as wide as its content, for every product (MD217). VISIBLE CHANGE.** The rule `.ef-sidenav__menu{min-width:208px}` never applied: the dropdown's own `.ef-dropdown-menu__content{min-width:128px}` has the same weight and is injected later, so the menu measured 128px. The rule now has two classes, and the menu is as wide as its longest row, at least as wide as the account card it opens from (216px in the rail, the drawer's width on a phone) and never under 208px, and never wider than the viewport minus 16px. A product that passes only `account`, `menuItems` and `onSignOut` sees the same rows in a wider panel; no row, decoration, icon or motion is removed.
+- **Bundle size (MD217).** Against main at 2.8.1: `_ds_bundle.js` +8,846 bytes (971,443 to 980,289), `dist/components.css` +3,129 bytes (277,694 to 280,823), the npm package total +11,299 bytes (1,664,634 to 1,675,933), `tokens/base.css` unchanged (17,123), the CLI package unchanged (49,924); `scripts/size_budget.json` is re-recorded to these sizes.
 - design-tokens stays vendored at v0.10.0 (no token changes).
-- **What a consumer does.** Bump `@efolusi/meridian` to exactly 2.9.0. To get the fuller menu, pass `account.items` (and the `lang` or `labels` words) and delete your own foot, the width rule you set to widen the menu and any copy of the choice-pill styles. A product that does nothing sees the wider panel only.
+- **What a consumer does.** Bump `@efolusi/meridian` to exactly 2.9.0. A product with its own sidebar foot passes `account.items` (and the `lang` or `labels` words) and deletes the foot, the width rule it set to widen the menu and any copy of the choice-pill styles. Nothing else changes: today's props keep working, and the menu is now at least as wide as the account card.
 
 ## v2.8.1 - 2026-11-29
 

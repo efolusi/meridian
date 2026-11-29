@@ -200,7 +200,22 @@ describe('a choice row (Theme, Language)', () => {
   });
 
   it('opens on the chosen pill of a first choice row that is not Theme (Language: English)', () => {
-    rail({ account: account([{ kind: 'choice', id: 'lang', label: 'Language', value: 'en', onChange() {}, options: [{ value: 'id', label: 'Indonesia' }, { value: 'en', label: 'English' }] }, { kind: 'theme' }]) });
+    rail({
+      account: account([
+        {
+          kind: 'choice',
+          id: 'lang',
+          label: 'Language',
+          value: 'en',
+          onChange() {},
+          options: [
+            { value: 'id', label: 'Indonesia' },
+            { value: 'en', label: 'English' },
+          ],
+        },
+        { kind: 'theme' },
+      ]),
+    });
     card().focus();
     fireEvent.keyDown(card(), { key: 'Enter' });
     expect(document.activeElement.textContent).toBe('English');
@@ -208,7 +223,9 @@ describe('a choice row (Theme, Language)', () => {
 
   it('opens on the first row when it is not a choice row, and on the first pill when none is chosen', () => {
     localStorage.setItem('efolusi-theme', 'dark');
-    rail({ account: account([{ kind: 'link', id: 'help', label: 'Help', href: 'mailto:hi@example.com' }, { kind: 'theme' }]) });
+    rail({
+      account: account([{ kind: 'link', id: 'help', label: 'Help', href: 'mailto:hi@example.com' }, { kind: 'theme' }]),
+    });
     card().focus();
     fireEvent.keyDown(card(), { key: 'Enter' });
     expect(document.activeElement.textContent.replace(/,.*$/, '')).toBe('Help');
