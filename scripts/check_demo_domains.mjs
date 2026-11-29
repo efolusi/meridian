@@ -2,9 +2,8 @@
 /**
  * Demo content names only domains that are ours or reserved for examples.
  *
- * Owner, 2026-11-29: "efolusi.dev bukan punya saya". Meridian shipped demo URLs
- * on a domain Efolusi does not own, and anyone can register that domain and
- * serve what they like to every page that copies the demo.
+ * Meridian 2.7.1 shipped demo URLs on a domain Efolusi does not own. Anyone can
+ * register such a domain and serve what they like to every page that copies the demo.
  *
  * Two parts:
  *

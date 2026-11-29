@@ -10,9 +10,9 @@ import {
   trackedFiles,
 } from '../scripts/check_demo_domains.mjs';
 
-// Owner, 2026-11-29: "efolusi.dev bukan punya saya". Demo content may only name
-// a domain we own (efolusi.com) or a name reserved for examples. The fixtures
-// build the foreign domain from parts so this file never names one itself.
+// Demo content may only name a domain we own (efolusi.com) or a name reserved for
+// examples, never a domain we do not own. The fixtures build the foreign domain
+// from parts so this file never names one itself.
 const FOREIGN = ['efolusi', 'dev'].join('.');
 const OTHER = ['efolusi', 'io'].join('.');
 
