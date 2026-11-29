@@ -164,6 +164,36 @@ export function SideNavDemo() {
   );
 }
 
+// @demo SideNav Account menu with Theme, Language and links
+export function SideNavAccountMenuDemo() {
+  const { SideNav } = window.EfolusiDesignSystem_4ffc3d;
+  const [v, setV] = React.useState('settings');
+  const [lang, setLang] = React.useState('en');
+  const id = lang === 'id';
+  return (
+    <div style={{ display: 'flex', width: 'fit-content', height: 480, border: '1px solid var(--border-default)', borderRadius: 'var(--radius-md)', overflow: 'hidden' }}>
+      <SideNav storageKey={null} brand="Meridian" lang={lang} value={v} onChange={setV} onSignOut={() => setV('home')}
+        account={{ name: 'Ada Obi', email: 'ada@example.com', items: [
+          { kind: 'text', label: 'ada@example.com' },
+          { kind: 'theme' },
+          { kind: 'choice', id: 'language', label: id ? 'Bahasa' : 'Language', icon: 'globe', value: lang, onChange: setLang, options: [{ value: 'id', label: 'Indonesia', lang: 'id' }, { value: 'en', label: 'English', lang: 'en' }] },
+          { kind: 'divider' },
+          { kind: 'link', id: 'help', label: id ? 'Bantuan' : 'Help', icon: 'life-buoy', href: 'https://meridian.example/help' },
+          { kind: 'link', id: 'terms', label: id ? 'Ketentuan platform' : 'Platform terms', icon: 'file-text', href: 'https://meridian.example/terms', external: true },
+          { kind: 'link', id: 'privacy', label: id ? 'Pemberitahuan privasi' : 'Privacy notice', icon: 'shield-check', href: 'https://meridian.example/privacy', external: true },
+          { kind: 'divider' },
+        ] }}
+        menuItems={[{ id: 'admin', label: id ? 'Konsol admin' : 'Admin console', icon: 'layout-dashboard', onSelect: () => setV('settings') }]}
+        groups={[
+          { items: [
+            { id: 'home', label: id ? 'Ringkasan' : 'Overview', icon: 'house' },
+            { id: 'settings', label: id ? 'Pengaturan' : 'Settings', icon: 'settings' },
+          ] },
+        ]} />
+    </div>
+  );
+}
+
 // @demo SideNav Collapsed rail
 export function SideNavCollapsedDemo() {
   const { SideNav } = window.EfolusiDesignSystem_4ffc3d;

@@ -74,6 +74,7 @@ const NEEDS_NO_EDGE = {
   '.ef-table__skel': 'a loading placeholder',
   '.ef-sidebar-skeleton': 'a loading placeholder',
   '.ef-drawer__handle': 'the drag handle of a drawer, which is --surface-card',
+  '.ef-sidenav__segment': 'the track of a choice row inside the account menu panel; its lifted pill carries its own edge, and the panel is not an elevated card',
   '.ef-banner--neutral': 'a full-width bar with its own bottom edge',
 }
 

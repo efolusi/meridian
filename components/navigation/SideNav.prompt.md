@@ -19,6 +19,32 @@ The product sidebar: head (brand and one collapse button), grouped nav with icon
 
 The foot shows when `account` is given.
 
+**A fuller account menu: `account.items`.** A product that needs the email line, Theme and Language rows, links and its own actions declares them as data. Do not build your own foot. The rows draw in the order given; `menuItems` and `onSignOut` follow them, Sign out last.
+
+```jsx
+<SideNav {...rail} account={{
+  name: 'Ada Obi', email: 'ada@example.com',
+  items: [
+    { kind: 'text', label: 'ada@example.com' },
+    { kind: 'theme' },
+    { kind: 'choice', id: 'lang', label: 'Language', icon: 'globe', value: lang, onChange: setLang,
+      options: [{ value: 'id', label: 'Indonesia', lang: 'id' }, { value: 'en', label: 'English', lang: 'en' }] },
+    { kind: 'divider' },
+    { kind: 'link', id: 'help', label: 'Help', icon: 'life-buoy', href: 'mailto:hi@example.com' },
+    { kind: 'link', id: 'terms', label: 'Terms', icon: 'file-text', href: 'https://example.com/terms', external: true },
+    { kind: 'divider' },
+  ],
+}} menuItems={[{ id: 'admin', label: 'Admin console', icon: 'layout-dashboard', onSelect: openAdmin }]} onSignOut={signOut} />
+```
+
+- `text`: a quiet line, not a row to press (no role, no hover ground), cut with an ellipsis.
+- `theme`: a label and two pills, Light and Dark, on Meridian's theme contract (it reads, writes and applies the one stored choice, so the header `ThemeToggle` stays in step). No System pill. `onChange` is told the new theme afterwards.
+- `choice`: a label (with an optional icon) on the left and the pills on the right. You own the value: pass the current `value` and change it in `onChange`. Put `lang` on an option whose label is in another language.
+- `link`: a real `<a href>` (middle press and copy address work). `external` adds `target="_blank"`, `rel="noopener noreferrer"`, the external-link icon and the screen-reader words `labels.newTab` ("opens in a new tab", "membuka di tab baru" with `lang="id"`).
+- `divider`: a line. Meridian adds none of its own in this mode; put one where a group ends.
+- **A choice row is not a button.** The row has no role and no hover, focus or pressed ground; only its pills take focus. Each pill is a `menuitemradio` with `aria-checked` in a group named by the row label, so the menu's arrow keys walk through the pills in order and Space or Enter picks. The chosen pill is lifted (card surface, border, small shadow) and semibold, so it is not marked by colour alone. A pick keeps the menu open, so the person sees the choice take effect; Escape closes it and returns focus to the card.
+- **Width (every menu, with or without `items`).** The menu is as wide as its longest row, at least as wide as the account card it opens from (and never under 208px), and never wider than the viewport minus 16px; a longer label is cut with an ellipsis. Before 2.9.0 the declared 208px never applied and the menu was 128px wide.
+
 - `lang="id"` writes the menu in Indonesian ("Tema", "Terang", "Gelap", "Keluar"). `labels` overrides any word.
 - **The head** holds the brand and ONE icon button that collapses and expands the rail (`aria-expanded`, `aria-controls` the rail, label "Collapse sidebar" or "Expand sidebar", "Ciutkan sidebar" or "Perluas sidebar" with `lang="id"`; it also has a tooltip). There is no section tag by default: `brandBadge` stays an option for a product with a real need, and it is hidden while collapsed.
 - **Collapsed** is the icon rail: nav rows show the icon only, each with a Meridian tooltip on hover and on keyboard focus, the card shows the avatar alone inside the same border and opens the same menu. Every label, the name and the email stay in the DOM as accessible names. A nav item with a `badge` shows a dot. The width animates by the `--dur-slow` and `--ease-standard` tokens and does not animate under reduced motion.
