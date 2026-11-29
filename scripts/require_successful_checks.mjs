@@ -17,24 +17,49 @@ export async function requireSuccessfulChecks({
   token,
   timeoutMs = 20 * 60_000,
   intervalMs = 10_000,
+  retryBaseMs = 2_000,
+  retryMaxMs = 30_000,
   fetchImpl = fetch,
   sleep = ms => new Promise(resolve => setTimeout(resolve, ms)),
+  now = Date.now,
 }) {
   assert.match(repository, /^[^/]+\/[^/]+$/, 'repository must be owner/name');
   assert.match(sha, /^[0-9a-f]{40}$/i, 'sha must be a full commit SHA');
   assert.ok(token, 'GITHUB_TOKEN is required');
-  const deadline = Date.now() + timeoutMs;
+  const deadline = now() + timeoutMs;
   const url = `https://api.github.com/repos/${repository}/actions/workflows/checks.yml/runs?branch=main&event=push&per_page=100`;
 
-  while (Date.now() < deadline) {
-    const response = await fetchImpl(url, {
-      headers: {
-        accept: 'application/vnd.github+json',
-        authorization: `Bearer ${token}`,
-        'x-github-api-version': '2022-11-28',
-      },
-    });
-    if (!response.ok) throw new Error(`checks lookup failed with HTTP ${response.status}`);
+  // A 5xx or a network error is GitHub being briefly unavailable: retry with backoff
+  // inside the same time limit. A 4xx is a real answer (token, repository, rate limit)
+  // and fails at once. The limit running out still fails closed.
+  let failures = 0;
+  let lastTransient = '';
+  while (now() < deadline) {
+    let response;
+    try {
+      response = await fetchImpl(url, {
+        headers: {
+          accept: 'application/vnd.github+json',
+          authorization: `Bearer ${token}`,
+          'x-github-api-version': '2022-11-28',
+        },
+      });
+    } catch (error) {
+      response = { ok: false, networkError: error?.message ?? String(error) };
+    }
+    if (!response.ok) {
+      const transient = response.networkError !== undefined || response.status >= 500;
+      if (!transient) throw new Error(`checks lookup failed with HTTP ${response.status}`);
+      lastTransient = response.networkError !== undefined
+        ? `network error: ${response.networkError}`
+        : `HTTP ${response.status}`;
+      const backoff = Math.min(retryBaseMs * 2 ** failures, retryMaxMs);
+      failures += 1;
+      console.log(`checks lookup failed (${lastTransient}); retrying in ${backoff} ms`);
+      await sleep(Math.max(0, Math.min(backoff, deadline - now())));
+      continue;
+    }
+    failures = 0;
     const run = selectExactRun((await response.json()).workflow_runs ?? [], sha);
     if (!run) {
       console.log(`waiting for checks.yml push run at ${sha}`);
@@ -49,7 +74,7 @@ export async function requireSuccessfulChecks({
     }
     await sleep(intervalMs);
   }
-  throw new Error(`timed out waiting for successful checks.yml at ${sha}`);
+  throw new Error(`timed out waiting for successful checks.yml at ${sha}${lastTransient ? `; last lookup error: ${lastTransient}` : ''}`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

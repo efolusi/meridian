@@ -37,3 +37,118 @@ test('fails closed when exact-SHA checks are terminal red', async () => {
     sleep: async () => {},
   }), /concluded failure/);
 });
+
+const GREEN = { workflow_runs: [{ id: 9, head_sha: SHA, event: 'push', status: 'completed', conclusion: 'success' }] };
+const ok = payload => ({ ok: true, status: 200, json: async () => payload });
+const bad = status => ({ ok: false, status, json: async () => ({}) });
+
+// A fake clock: sleeping advances it, so a time limit runs out without real waiting.
+function fakeClock() {
+  const clock = { t: 0, slept: [] };
+  clock.now = () => clock.t;
+  clock.sleep = async ms => { clock.slept.push(ms); clock.t += ms; };
+  return clock;
+}
+
+function gate(fetchImpl, clock, extra = {}) {
+  return requireSuccessfulChecks({
+    repository: 'efolusi/meridian', sha: SHA, token: 'test',
+    timeoutMs: 60_000, intervalMs: 10, retryBaseMs: 100, retryMaxMs: 1_000,
+    fetchImpl, sleep: clock.sleep, now: clock.now, ...extra,
+  });
+}
+
+test('retries a 502 and passes when the next answer is green', async () => {
+  const clock = fakeClock();
+  const answers = [bad(502), ok(GREEN)];
+  const run = await gate(async () => answers.shift(), clock);
+  assert.equal(run.id, 9);
+  assert.equal(answers.length, 0);
+});
+
+test('retries every 5xx status, not only 502', async () => {
+  for (const status of [500, 503, 504, 599]) {
+    const clock = fakeClock();
+    const answers = [bad(status), ok(GREEN)];
+    const run = await gate(async () => answers.shift(), clock);
+    assert.equal(run.id, 9, `HTTP ${status}`);
+  }
+});
+
+test('retries a network error (fetch throws) and passes on the next green answer', async () => {
+  const clock = fakeClock();
+  let calls = 0;
+  const run = await gate(async () => {
+    calls += 1;
+    if (calls === 1) throw new TypeError('fetch failed');
+    return ok(GREEN);
+  }, clock);
+  assert.equal(run.id, 9);
+  assert.equal(calls, 2);
+});
+
+test('backs off exponentially up to the cap while the lookup keeps failing', async () => {
+  const clock = fakeClock();
+  const answers = [bad(502), bad(502), bad(502), bad(502), bad(502), ok(GREEN)];
+  await gate(async () => answers.shift(), clock);
+  assert.deepEqual(clock.slept, [100, 200, 400, 800, 1_000]);
+});
+
+test('a good answer resets the backoff', async () => {
+  const clock = fakeClock();
+  const answers = [bad(502), bad(502), ok({ workflow_runs: [] }), bad(502), ok(GREEN)];
+  await gate(async () => answers.shift(), clock);
+  assert.deepEqual(clock.slept, [100, 200, 10, 100]);
+});
+
+test('502 forever fails closed when the time limit runs out, and names the last error', async () => {
+  const clock = fakeClock();
+  let calls = 0;
+  await assert.rejects(
+    gate(async () => { calls += 1; return bad(502); }, clock, { timeoutMs: 5_000 }),
+    /timed out waiting for successful checks\.yml at a{40}.*HTTP 502/s,
+  );
+  assert.ok(calls > 1, 'it retried before giving up');
+  assert.ok(clock.t <= 5_000, 'it never slept past the limit');
+});
+
+test('network errors forever fail closed at the limit, and name the last error', async () => {
+  const clock = fakeClock();
+  await assert.rejects(
+    gate(async () => { throw new TypeError('fetch failed'); }, clock, { timeoutMs: 3_000 }),
+    /timed out waiting for successful checks\.yml.*fetch failed/s,
+  );
+});
+
+test('a 4xx fails at once without retry', async () => {
+  for (const status of [400, 401, 403, 404, 422, 429]) {
+    const clock = fakeClock();
+    let calls = 0;
+    await assert.rejects(
+      gate(async () => { calls += 1; return bad(status); }, clock),
+      new RegExp(`checks lookup failed with HTTP ${status}`),
+    );
+    assert.equal(calls, 1, `HTTP ${status} called once`);
+    assert.deepEqual(clock.slept, []);
+  }
+});
+
+test('a red run after a transient failure still fails closed', async () => {
+  const clock = fakeClock();
+  const answers = [bad(502), ok({ workflow_runs: [
+    { id: 8, head_sha: SHA, event: 'push', status: 'completed', conclusion: 'failure' },
+  ] })];
+  await assert.rejects(gate(async () => answers.shift(), clock), /concluded failure/);
+});
+
+test('a non-success terminal conclusion fails closed, not only failure', async () => {
+  for (const conclusion of ['cancelled', 'skipped', 'timed_out', null]) {
+    const clock = fakeClock();
+    await assert.rejects(
+      gate(async () => ok({ workflow_runs: [
+        { id: 8, head_sha: SHA, event: 'push', status: 'completed', conclusion },
+      ] }), clock),
+      /concluded/,
+    );
+  }
+});
