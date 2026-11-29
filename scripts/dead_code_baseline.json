@@ -1,0 +1,162 @@
+{
+  "components/ai/FeedbackBar.jsx": {
+    "count": 1,
+    "reason": "Unused declaration from before the dead-code check."
+  },
+  "components/code/CopyField.jsx": {
+    "count": 1,
+    "reason": "Unused declaration from before the dead-code check."
+  },
+  "components/dates/Calendar.jsx": {
+    "count": 1,
+    "reason": "Unused declaration from before the dead-code check."
+  },
+  "components/display/Resizable.jsx": {
+    "count": 2,
+    "reason": "Unused declaration from before the dead-code check."
+  },
+  "components/forms/NativeSelect.jsx": {
+    "count": 1,
+    "reason": "Unused declaration from before the dead-code check."
+  },
+  "packages/cli/src/cli.mjs": {
+    "count": 1,
+    "reason": "Unused declaration from before the dead-code check."
+  },
+  "scripts/build_npm.mjs": {
+    "count": 1,
+    "reason": "Unused declaration from before the dead-code check."
+  },
+  "scripts/smoke_starters.mjs": {
+    "count": 1,
+    "reason": "Unused declaration from before the dead-code check."
+  },
+  "showcases/agent/AgentScreen.jsx": {
+    "count": 2,
+    "reason": "Unused declaration from before the dead-code check."
+  },
+  "showcases/console/OverviewScreen.jsx": {
+    "count": 2,
+    "reason": "Unused declaration from before the dead-code check."
+  },
+  "showcases/console/SettingsScreen.jsx": {
+    "count": 1,
+    "reason": "Unused declaration from before the dead-code check."
+  },
+  "showcases/console/Shell.jsx": {
+    "count": 2,
+    "reason": "Unused declaration from before the dead-code check."
+  },
+  "showcases/docs/DocsScreen.jsx": {
+    "count": 2,
+    "reason": "Unused declaration from before the dead-code check."
+  },
+  "showcases/infra/InfraScreen.jsx": {
+    "count": 1,
+    "reason": "Unused declaration from before the dead-code check."
+  },
+  "showcases/tools/ToolsScreen.jsx": {
+    "count": 2,
+    "reason": "Unused declaration from before the dead-code check."
+  },
+  "showcases/trader/TraderScreen.jsx": {
+    "count": 3,
+    "reason": "Unused declaration from before the dead-code check."
+  },
+  "site/i18n.js": {
+    "count": 4,
+    "reason": "Unused declaration from before the dead-code check."
+  },
+  "site/ThemeCustomizer.jsx": {
+    "count": 1,
+    "reason": "Unused declaration from before the dead-code check."
+  },
+  "tests/ai-safe-url.test.jsx": {
+    "count": 4,
+    "reason": "Unused declaration from before the dead-code check."
+  },
+  "tests/button-type.test.jsx": {
+    "count": 1,
+    "reason": "Unused declaration from before the dead-code check."
+  },
+  "tests/chart-edge-cases.test.jsx": {
+    "count": 2,
+    "reason": "Unused declaration from before the dead-code check."
+  },
+  "tests/citation-keyboard.test.jsx": {
+    "count": 1,
+    "reason": "Unused declaration from before the dead-code check."
+  },
+  "tests/dates-additions.test.jsx": {
+    "count": 1,
+    "reason": "Unused declaration from before the dead-code check."
+  },
+  "tests/filedrop-drop.test.jsx": {
+    "count": 1,
+    "reason": "Unused declaration from before the dead-code check."
+  },
+  "tests/keyboard-confirmdialog.test.jsx": {
+    "count": 1,
+    "reason": "Unused declaration from before the dead-code check."
+  },
+  "tests/language-switch.test.jsx": {
+    "count": 1,
+    "reason": "Unused declaration from before the dead-code check."
+  },
+  "tests/link-underline.test.mjs": {
+    "count": 1,
+    "reason": "Unused declaration from before the dead-code check."
+  },
+  "tests/marketing-chrome.test.jsx": {
+    "count": 1,
+    "reason": "Unused declaration from before the dead-code check."
+  },
+  "tests/md132-header-controls.test.mjs": {
+    "count": 1,
+    "reason": "Unused declaration from before the dead-code check."
+  },
+  "tests/md94-button-bubble.test.jsx": {
+    "count": 1,
+    "reason": "Unused declaration from before the dead-code check."
+  },
+  "tests/md96-sidenav-foot.test.jsx": {
+    "count": 1,
+    "reason": "Unused declaration from before the dead-code check."
+  },
+  "tests/overlay-cssom.test.jsx": {
+    "count": 1,
+    "reason": "Unused declaration from before the dead-code check."
+  },
+  "tests/overlay-stacking.test.jsx": {
+    "count": 1,
+    "reason": "Unused declaration from before the dead-code check."
+  },
+  "tests/richcomposer-label.test.jsx": {
+    "count": 2,
+    "reason": "Unused declaration from before the dead-code check."
+  },
+  "tests/runtime.test.jsx": {
+    "count": 4,
+    "reason": "Unused declaration from before the dead-code check."
+  },
+  "tests/table-sort-selection.test.jsx": {
+    "count": 1,
+    "reason": "Unused declaration from before the dead-code check."
+  },
+  "tests/tap-targets-display.test.mjs": {
+    "count": 1,
+    "reason": "Unused declaration from before the dead-code check."
+  },
+  "tests/tooltip-popover-toggle-compatibility.test.jsx": {
+    "count": 1,
+    "reason": "Unused declaration from before the dead-code check."
+  },
+  "tests/treelist-a11y.test.jsx": {
+    "count": 2,
+    "reason": "Unused declaration from before the dead-code check."
+  },
+  "tests/usage-meter.test.jsx": {
+    "count": 3,
+    "reason": "Unused declaration from before the dead-code check."
+  }
+}
