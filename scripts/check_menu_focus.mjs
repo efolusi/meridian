@@ -1,5 +1,5 @@
 // Real Chromium: the menus move focus into themselves, answer the keyboard, and draw their marks clear of the text.
-// MD144 (ContextMenu) and MD145 (Menubar) had the two faults MD96 found in DropdownMenu, and jsdom hides both:
+// MD144 (ContextMenu) and MD145 (Menubar) had the two faults MD96 found in DropdownMenu, and jsdom hides both (MD153 puts DropdownMenu itself in this walk):
 //   1. A menu panel is not placed on the commit that opens it (it is visibility:hidden or still at the origin), and a hidden
 //      element cannot take focus. jsdom has no layout, so a test there passes while a browser leaves focus on the trigger and
 //      ArrowDown, ArrowUp and Escape do nothing.
@@ -24,6 +24,24 @@ const page0 = (theme, dir) => `<!doctype html><html data-theme="${theme}" dir="$
 // Each menu: how to render it with a plain item, a checkbox item (checked), a radio group (one selected) and a submenu.
 // `open` opens it from the keyboard from the trigger; `pointerOpen` opens it with the pointer.
 const MENUS = {
+  dropdown: {
+    trigger: '#trigger', itemClass: 'ef-dropdown-menu__item', indicator: '.ef-dropdown-menu__indicator', panel: '.ef-dropdown-menu__content',
+    render: ({ h, C }) => h(C.DropdownMenu, null,
+      h(C.DropdownMenuTrigger, { asChild: true }, h('button', { id: 'trigger', type: 'button' }, 'Open')),
+      h(C.DropdownMenuContent, null,
+        h(C.DropdownMenuItem, null, 'Back'),
+        h(C.DropdownMenuCheckboxItem, { defaultChecked: true }, 'Show bookmarks'),
+        h(C.DropdownMenuSeparator),
+        h(C.DropdownMenuRadioGroup, { defaultValue: 'light' },
+          h(C.DropdownMenuRadioItem, { value: 'light' }, 'Light'),
+          h(C.DropdownMenuRadioItem, { value: 'dark' }, 'Dark')),
+        h(C.DropdownMenuSub, null,
+          h(C.DropdownMenuSubTrigger, null, 'More'),
+          h(C.DropdownMenuSubContent, null, h(C.DropdownMenuItem, null, 'Save as'))))),
+    // Enter on the focused trigger opens the menu (so do Space and ArrowDown); the pointer opens it with a click.
+    keyOpen: async (page) => { await page.focus('#trigger'); await page.keyboard.press('Enter'); },
+    pointerOpen: async (page) => { await page.click('#trigger'); },
+  },
   context: {
     trigger: '#trigger', itemClass: 'ef-context-menu__item', indicator: '.ef-context-menu__indicator', panel: '.ef-context-menu__content',
     render: ({ h, C }) => h(C.ContextMenu, null,

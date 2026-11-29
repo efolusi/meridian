@@ -15,7 +15,7 @@ function Demo() {
       <Terminal host="deploy@efolusi-prod" live lines={[
         { type: 'cmd', text: 'efolusi infra connect aws' },
         { type: 'success', text: '✓ Connected · 14 resources found', time: '09:41:04' },
-        { type: 'cmd', text: 'efolusi dns verify app.efolusi.com' },
+        { type: 'cmd', text: 'efolusi dns verify app.acme.example' },
         { type: 'danger', text: '✗ CNAME missing — add the record below', time: '09:41:09' },
       ]} />
       <Diff title="agents/retry.ts"
@@ -23,10 +23,10 @@ function Demo() {
         to={'export function retry(run: Run) {\n  const maxAttempts = 5;\n  const window = minutes(6);\n  return schedule(run, maxAttempts, window, { jitter: true });\n}'} />
       <Console height={170} entries={[
         { level: 'info', time: '14:02:11', text: 'Replaying 12 failed deliveries' },
-        { level: 'log', time: '14:02:12', text: 'batch 1/3 → hooks.acme.io · 200 OK' },
+        { level: 'log', time: '14:02:12', text: 'batch 1/3 → hooks.acme.example · 200 OK' },
         { level: 'warning', time: '14:02:13', text: 'batch 2/3 slow (1.9s), backing off' },
         { level: 'danger', time: '14:02:19', text: 'delivery #9 failed once, retrying', stack: 'at deliver (webhooks.ts:88)\nat replay (batch.ts:31)', source: 'webhooks.ts:88' },
-        { level: 'log', time: '14:02:24', text: 'batch 3/3 → hooks.acme.io · 200 OK' },
+        { level: 'log', time: '14:02:24', text: 'batch 3/3 → hooks.acme.example · 200 OK' },
         { level: 'info', time: '14:02:24', text: 'Replay complete: 12/12 delivered' },
       ]} />
       <Exception type="TypeError" message="Cannot read properties of undefined (reading 'retries')" defaultOpen frames={[
@@ -45,7 +45,7 @@ function Demo() {
       ]} />
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
         <CopyField label="API key" value="ef_live_a91xK2mQ84vTz6Rd" secret />
-        <CopyField label="CNAME record" value="app → edge.efolusi.com" />
+        <CopyField label="CNAME record" value="app → edge.acme.example" />
       </div>
     </div>
   );

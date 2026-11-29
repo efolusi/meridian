@@ -59,7 +59,7 @@ export function AvatarDemo() {
   return (
     <div style={{ display: 'grid', gap: 14 }}>
       <AvatarGroup aria-label="Project members">
-        <Avatar size="lg"><AvatarImage src="https://i.pravatar.cc/96?img=47" alt="Ada Obi" /><AvatarFallback>AO</AvatarFallback><AvatarBadge aria-label="Online" /></Avatar>
+        <Avatar size="lg"><AvatarImage src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 96 96%27%3E%3Crect width=%2796%27 height=%2796%27 fill=%27%23c7d2fe%27/%3E%3Ccircle cx=%2748%27 cy=%2738%27 r=%2718%27 fill=%27%236366f1%27/%3E%3Cpath d=%27M14 96a34 34 0 0 1 68 0z%27 fill=%27%236366f1%27/%3E%3C/svg%3E" alt="Ada Obi" /><AvatarFallback>AO</AvatarFallback><AvatarBadge aria-label="Online" /></Avatar>
         <Avatar size="lg"><AvatarFallback>KM</AvatarFallback></Avatar>
         <Avatar size="lg"><AvatarFallback>JP</AvatarFallback></Avatar>
         <AvatarGroupCount aria-label="3 more members">+3</AvatarGroupCount>

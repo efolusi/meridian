@@ -28,7 +28,7 @@ export function CopyFieldDemo() {
   const { CopyField } = window.EfolusiDesignSystem_4ffc3d;
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14, width: '100%', maxWidth: 400 }}>
-      <CopyField label="Webhook URL" value="https://hooks.efolusi.com/t/9f3ac2" />
+      <CopyField label="Webhook URL" value="https://hooks.acme.example/t/9f3ac2" />
       <CopyField label="API key" value="ef_live_4d1c9a8b7e6f" secret />
     </div>
   );
@@ -57,7 +57,7 @@ export function ConsoleDemo() {
     <div style={{ width: '100%', maxWidth: 560 }}>
       <Console height={190} entries={[
         { level: 'info', time: '14:02:11', text: 'Replaying 12 failed deliveries' },
-        { level: 'log', time: '14:02:12', text: 'batch 1/3 → hooks.acme.io · 200 OK' },
+        { level: 'log', time: '14:02:12', text: 'batch 1/3 → hooks.acme.example · 200 OK' },
         { level: 'warning', time: '14:02:13', text: 'batch 2/3 slow (1.9s), backing off' },
         { level: 'danger', time: '14:02:19', text: 'delivery #9 failed once, retrying', stack: 'at deliver (webhooks.ts:88)\nat replay (batch.ts:31)', source: 'webhooks.ts:88' },
         { level: 'debug', time: '14:02:20', text: 'jitter window 1.2–2.8s' },

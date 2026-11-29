@@ -152,7 +152,7 @@ Group: ai · Source: /components/ai/Citation.jsx · Exports: Citation, SourceLis
 Inline superscript source chips + the source list they resolve to.
 
 `…fares dropped 12%<Citation index={1} href="https://…" title="IATA report" /> this quarter.`
-`<SourceList sources={[{ index: 1, title: 'IATA quarterly report', domain: 'iata.org', url: 'https://…' }]} />`
+`<SourceList sources={[{ index: 1, title: 'IATA quarterly report', domain: 'iata.example', url: 'https://…' }]} />`
 
 Number citations in reading order; render SourceList once at the end of the message.
 
@@ -1182,7 +1182,7 @@ Read-only mono value with copy (and reveal, for secrets). For API keys, IPs, DNS
 
 ```jsx
 <CopyField label="API key" value="ef_live_a91xK2mQ84vT" secret />
-<CopyField label="CNAME" value="app.efolusi.com" />
+<CopyField label="CNAME" value="app.acme.example" />
 ```
 
 ```ts
@@ -2348,7 +2348,7 @@ Styled anchor, underlined so a link in running text is not marked by colour alon
 
 ```jsx
 <Link href="/docs">the docs</Link>
-<Link external href="https://status.efolusi.com">API status</Link>
+<Link external href="https://status.acme.example">API status</Link>
 <Link standalone href="#">Explore AI agents</Link>
 <Link variant="quiet" href="/terms">Terms</Link>
 ```
@@ -3450,7 +3450,7 @@ Group: forms · Source: /components/forms/Input.jsx · Exports: Input
 Native text input with ref forwarding, file-input styling, disabled and invalid states. It renders bare by default, or as a full field when `label`/`hint`/`error` are set. `glass` makes a search field in a bar or toolbar clear glass.
 
 ```jsx
-<Input label="Work email" placeholder="you@company.com" iconLeft="mail" />
+<Input label="Work email" placeholder="you@company.example" iconLeft="mail" />
 <Input label="Password" type="password" error="At least 12 characters needed." />
 <Input type="file" aria-label="Upload receipt" />
 ```
