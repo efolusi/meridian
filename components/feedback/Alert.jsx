@@ -28,6 +28,15 @@ const CSS = `
 .ef-alert--danger .ef-alert__description{color:var(--status-danger-text)}
 .ef-alert .ef-alert__action{grid-column:2;grid-row:1/3;align-self:start;margin-top:calc(-1 * var(--space-0-5))}
 .ef-alert:has([data-slot=icon]:not(:is(.ef-alert__title,.ef-alert__description,.ef-alert__action) *)) .ef-alert__action{grid-column:3}
+/* A long action label wraps inside the card instead of leaving it (MD218). The Button is nowrap with a fixed height, so a label wider
+   than the card's text column stuck out of it. Inside an action it may wrap, with its size's height as the minimum, so a short label
+   looks as it always did. */
+.ef-alert__action .ef-btn{max-width:100%;white-space:normal}
+.ef-alert__action .ef-btn--xs:not(.ef-btn--link){height:auto;min-height:var(--control-h-xs);text-align:center}
+.ef-alert__action .ef-btn--sm:not(.ef-btn--link){height:auto;min-height:var(--control-h-sm);padding-block:var(--space-0-5);text-align:center}
+.ef-alert__action .ef-btn--md:not(.ef-btn--link){height:auto;min-height:var(--control-h-md);padding-block:var(--space-0-5);text-align:center}
+.ef-alert__action .ef-btn--lg:not(.ef-btn--link){height:auto;min-height:var(--control-h-lg);padding-block:var(--space-0-5);text-align:center}
+.ef-alert__action .ef-btn--xl:not(.ef-btn--link){height:auto;min-height:var(--control-h-xl);padding-block:var(--space-0-5);text-align:center}
 @media (max-width:559px){.ef-alert:has(.ef-alert__action){grid-template-columns:minmax(0,1fr)}.ef-alert:has([data-slot=icon]:not(:is(.ef-alert__title,.ef-alert__description,.ef-alert__action) *)):has(.ef-alert__action){grid-template-columns:auto minmax(0,1fr)}.ef-alert .ef-alert__action{grid-column:1;grid-row:auto;margin-top:var(--space-2)}.ef-alert:has([data-slot=icon]:not(:is(.ef-alert__title,.ef-alert__description,.ef-alert__action) *)) .ef-alert__action{grid-column:2}}
 `;
 
