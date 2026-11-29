@@ -15,7 +15,7 @@ The values move into design-tokens as breakpoint tokens (DT34); this page and th
 
 ## Own edges
 
-A layout that already fits at a width between two steps keeps that width. Moving it onto the scale changes the look between the two widths, and that is a look decision, not a rename (MD167 moved the 404 language grid and the browser check failed). The reasons are in `OWN_EDGE` of `tests/breakpoints-named.test.mjs`; the list only shrinks.
+A layout that already fits at a width between two steps keeps that width. Moving it onto the scale changes the look between the two widths, and that is a look decision, not a rename. The reasons are in `OWN_EDGE` of `tests/breakpoints-named.test.mjs`; the list only shrinks, and a test pins its length.
 
 | Component or file | Edge | What happens |
 |---|---|---|

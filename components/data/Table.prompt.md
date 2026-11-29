@@ -22,7 +22,7 @@ Selection behaves the same: `selectable` alone works, and `selected` + `onSelect
 />
 ```
 
-`dense` tightens row height; `render(value, row, i)` for custom cells; `loading` swaps the body for shimmer rows so the header and column widths stay put while the first page loads.
+`dense` tightens row height; `render(value, row, i)` for custom cells; `loading` swaps the body for shimmer rows so the header and column widths stay put while the first page loads. While `loading` the table has `aria-busy="true"`, and under reduced motion the rows pulse their opacity in place instead of sweeping.
 
 While the table scrolls (wider or taller than its box) the wrapper becomes keyboard-focusable so it can be scrolled with the arrow keys. Unnamed it is a `group` called `Table` (set the words with `label`), which is no landmark. `aria-label` or `aria-labelledby` makes it a `region` with that name; `aria-labelledby` wins.
 
