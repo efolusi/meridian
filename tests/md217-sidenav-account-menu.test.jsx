@@ -412,3 +412,9 @@ describe('the new rules use tokens only', () => {
     expect(block).not.toMatch(/(margin|padding)-(left|right)|\b(left|right):/);
   });
 });
+
+describe('the browser check', () => {
+  it('runs in the smoke job of checks.yml (jsdom cannot measure the width)', () => {
+    expect(readFileSync('.github/workflows/checks.yml', 'utf8')).toContain('scripts/check_sidenav_menu.mjs');
+  });
+});
