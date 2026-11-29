@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **A long `AlertAction` label wraps inside the `Alert` instead of leaving it (MD218).** Measured in a consumer at 320px with Indonesian text: the action button "Saya sudah membaca dan menyetujui" was 274px wide, ran from x=61 to x=335, left the card and widened the page to 335px. Cause: `.ef-btn` is `white-space:nowrap` with a fixed height (`--control-h-*`), and the Alert gave the Button in `.ef-alert__action` no way to give way, so a label wider than the text column of the card (the grid track is `minmax(0,1fr)`) stuck out of it and out of the page. Now a Button inside `.ef-alert__action` has `max-width:100%` and `white-space:normal`; for the sizes xs to xl its height is the size's `--control-h-*` as a `min-height` (and `padding-block:var(--space-0-5)` for sm to xl), centred text, tighter line height. A short label is the same size as the same Button outside an Alert (measured for every size), so nothing changes at 1280px; the visual baselines do not move. The `link` variant and the icon sizes keep their own height. A browser check, `scripts/check_alert_action.mjs`, measures it at 320, 560 and 1280px, with and without the icon, light and dark.
+
 ## v2.9.0 - 2026-11-30
 
 Semver level: MINOR.
