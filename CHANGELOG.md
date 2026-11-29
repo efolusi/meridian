@@ -1,5 +1,16 @@
 # Changelog
 
+## v2.7.2 - 2026-11-29
+
+Semver level: PATCH.
+
+Meridian 2.7.2 fixes demo content only (MD207): no component, token or style changes.
+
+- **Demo content no longer names a domain that is not ours (MD207).** Three demos (the `WebPreview` prompt example, the artifacts card and the media card) and two examples on the docs site (`WebPreview`, `SourceCard`) showed addresses on a domain Efolusi does not own, and 2.7.1 published them. They now use reserved example names in the pattern the other demos use: `demo.fernwick.example`, `status.fernwick.example` and `docs.fernwick.example`. The generated `llms-full.txt` and `site/registry/webpreview.json` followed from their generators.
+- **A new gate keeps it that way (MD207).** `scripts/check_demo_domains.mjs` fails when any tracked file names an `efolusi.<tld>` host other than `efolusi.com`, and fails on an allow-list entry nothing uses any more. `node scripts/check_demo_domains.mjs --list` prints every hostname in demo content that is neither reserved (`*.example`, `*.invalid`, `*.test`, `localhost`, the IANA example domains) nor on the allow-list with its reason, so each one can be reviewed. Its unit test is `tests/check-demo-domains.test.mjs`.
+- design-tokens stays vendored at v0.10.0 (no token changes). The bundle and the size budget are unchanged.
+- **What a consumer does.** Bump `@efolusi/meridian` to exactly 2.7.2. Nothing changes for a page that uses the library. A page that copied one of the three demos shows the new example names.
+
 ## v2.7.1 - 2026-11-29
 
 Semver level: PATCH.

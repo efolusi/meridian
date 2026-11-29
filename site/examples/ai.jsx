@@ -360,7 +360,7 @@ export function WebPreviewDemo() {
   const { WebPreview } = window.EfolusiDesignSystem_4ffc3d;
   return (
     <div style={{ width: '100%', maxWidth: 620 }}>
-      <WebPreview url="https://status.efolusi.dev" height={240} logs={[
+      <WebPreview url="https://status.fernwick.example" height={240} logs={[
         { level: 'info', text: 'hydrated in 84ms' },
         { level: 'warning', text: 'preload unused: fonts/figtree.woff2' },
         { level: 'danger', text: "Uncaught TypeError: retries is undefined" },
@@ -379,7 +379,7 @@ export function SourceCardDemo() {
   const { SourceCard } = window.EfolusiDesignSystem_4ffc3d;
   return (
     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, width: '100%', maxWidth: 560 }}>
-      <SourceCard domain="docs.efolusi.dev" title="Webhook retry policy" description="Defaults, backoff windows, and how replays are deduplicated across attempts." />
+      <SourceCard domain="docs.fernwick.example" title="Webhook retry policy" description="Defaults, backoff windows, and how replays are deduplicated across attempts." />
       <SourceCard variant="plain" domain="acme.statuspage.io" title="Acme: deploy window 02:00–02:20" description="Scheduled maintenance notice covering the outage." />
     </div>
   );
