@@ -80,6 +80,7 @@ const GATES = [
   ['Consumer build gate', 'node', ['--test', 'scripts/check_consumer_build.test.mjs']],
   ['CDN snippets carry SRI hashes', 'node', ['scripts/check_cdn_sri.mjs']],
   ['Independent repository naming', 'node', ['scripts/check_independent_brand.mjs']],
+  ['Demo content names only domains that are ours or reserved', 'node', ['scripts/check_demo_domains.mjs']],
   ['Workspace structure', 'node', ['scripts/check_workspaces.mjs']],
   ['Compatibility inventory', 'node', ['scripts/check_compatibility.mjs']],
   ['Vendored tokens match design-tokens', 'node', ['scripts/sync_tokens.mjs', '--check']],
