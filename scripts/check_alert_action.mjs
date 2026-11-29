@@ -21,10 +21,6 @@ const page0 =
 <script src="/node_modules/react-dom/umd/react-dom.development.js"></script>
 <script src="/_ds_bundle.js"></script></head><body style="margin:0;background:var(--surface-page)"><div id="host" style="padding:16px"></div></body></html>`;
 
-const TEXT = {
-  id: { title: 'Ketentuan platform diperbarui', body: 'Baca dan setujui ketentuan terbaru untuk melanjutkan.' },
-  en: { title: 'Trial ends in 3 days', body: 'Add a card to keep your workspace running.' },
-};
 const LABEL = { long: 'Saya sudah membaca dan menyetujui', short: 'Add card' };
 const SIZES = ['xs', 'sm', 'md', 'lg', 'xl'];
 
