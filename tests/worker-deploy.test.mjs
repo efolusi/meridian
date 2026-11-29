@@ -192,7 +192,7 @@ describe('_headers is the one source of response headers', () => {
 
   it('never sets one header twice on a path, because Cloudflare would join the values', () => {
     const paths = ['/assets/favicon.svg', '/assets/icons/x.svg', '/assets/fonts/x.woff2', '/_ds_bundle.js', '/styles.css',
-      '/landing.css', '/tokens/colors.css', '/site/DsSite.dc.html', '/site/registry/button.json', '/site/registry.json',
+      '/landing.css', '/not-found.css', '/tokens/colors.css', '/site/DsSite.dc.html', '/site/registry/button.json', '/site/registry.json',
       '/registry.json', '/LICENSE', '/README.md', '/meridian-release.txt', '/index.html', '/browser/marketing.js', '/browser/1.27.0/marketing.js']
     for (const path of paths) {
       for (const [name, values] of Object.entries(headersFor(path))) expect(values, `${path} ${name}`).toHaveLength(1)
@@ -203,7 +203,7 @@ describe('_headers is the one source of response headers', () => {
     expect(headersFor('/assets/favicon.svg')['cache-control']).toEqual(['public, max-age=604800'])
     expect(headersFor('/assets/icons/x.svg')['cache-control']).toEqual(['public, max-age=604800'])
     expect(headersFor('/assets/fonts/x.woff2')['cache-control']).toEqual(['public, max-age=31536000'])
-    for (const path of ['/_ds_bundle.js', '/styles.css', '/landing.css', '/tokens/colors.css', '/site/DsSite.dc.html', '/browser/marketing.js']) {
+    for (const path of ['/_ds_bundle.js', '/styles.css', '/landing.css', '/not-found.css', '/tokens/colors.css', '/site/DsSite.dc.html', '/browser/marketing.js']) {
       expect(headersFor(path)['cache-control'], path).toEqual(['no-cache'])
     }
     expect(headersFor('/meridian-release.txt')['cache-control']).toEqual(['no-store, max-age=0'])

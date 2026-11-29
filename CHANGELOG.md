@@ -1,5 +1,17 @@
 # Changelog
 
+## v2.8.0 - 2026-11-29
+
+Semver level: MINOR.
+
+Meridian 2.8.0 puts a byte budget on `tokens/base.css` and moves the rules of the shared 404 page out of it (MD210). Nothing else changes: no component, no token, no look.
+
+- **`tokens/base.css` has a byte budget (MD210).** The file grew from 11,840 bytes (2.5.2) to 19,700 (2.6.0) and sat at 19,714 since, and no gate named the jump: `scripts/size_budget.json` covered the bundle, `dist/components.css` and the two package totals, not this file. Apps inline `base.css` as critical CSS in every page (pay web does, with a 48 KiB budget), so its size is paid on every first paint. It now has its own entry in `size_budget.json`: 17,123 bytes (the size after the move below) plus the 256-byte tolerance every entry shares, so `scripts/check_size.mjs` fails above 17,379 bytes until someone runs `--update` and commits the new number in the PR that grows it. The 2.6.0 growth came from the motion guards for reduced motion and exits (C2), the motion tokens and the theme swap (C1), the accent word and the page-title rule (A) and the 404 rules (MD110, 2,591 bytes). The first three are rules every page needs and stay; the 404 rules are read by one page.
+- **The 404 rules moved to `not-found.css` (MD210). REQUIRED CHANGE for a site that copied `404.html`.** The `.ef-notfound*` rules (2,591 bytes with their comment) left `tokens/base.css` for a new opt-in file at the package root, `not-found.css`, shipped like `landing.css`: `@efolusi/meridian/not-found.css` on npm, `/not-found.css` on the CDN site. Only the 404 page loads it. The rules are byte for byte the same and stay in `@layer meridian`, as they were, so a page that loads the new file looks the same as before and a product's own unlayered rule still wins. `404.html` now has a second `<link rel="stylesheet" href="/not-found.css">` after `styles.css`. A site that copied the 2.7.x `404.html` and bumps without adding that link gets an unstyled 404. This is why the release is a MINOR: what a consumer must load changed.
+- **Size (MD210).** `tokens/base.css` 19,714 to 17,123 bytes (-2,591). `not-found.css` is new, 3,258 bytes with its header and layer wrapper (the rules, 2,591 bytes, plus 667 bytes of comment and wrapper). The npm package total grows by 709 bytes, 1,663,165 to 1,663,874: `not-found.css` +3,258, `dist/tokens/base.css` -2,591 and the 42-byte `exports` line in the package's `package.json`; the recorded `dist/ (npm total)` moves with it. `styles.css`, `dist/components.css` and `_ds_bundle.js` carry no 404 rules, so they are unchanged.
+- design-tokens stays vendored at v0.10.0 (no token changes).
+- **What a consumer does.** Bump `@efolusi/meridian` to exactly 2.8.0. (1) A site that serves the shared 404: copy `not-found.css` next to `404.html` (from `@efolusi/meridian/not-found.css` or the CDN) and add `<link rel="stylesheet" href="/not-found.css">` after the `styles.css` link, or take the new `404.html`; a bundler app that renders `.ef-notfound` markup adds `import '@efolusi/meridian/not-found.css'`. (2) An app that inlines `tokens/base.css` as critical CSS inlines the new, smaller file and nothing else; it does not inline `not-found.css` (only the 404 page needs it). Nothing else changes.
+
 ## v2.7.2 - 2026-11-29
 
 Semver level: PATCH.
