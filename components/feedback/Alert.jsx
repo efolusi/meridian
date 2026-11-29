@@ -32,13 +32,11 @@ const CSS = `
    than the card's text column stuck out of it. Inside an action it may wrap, with its size's height as the minimum, so a short label
    looks as it always did. */
 .ef-alert__action .ef-btn{max-width:100%;white-space:normal}
-.ef-alert__action .ef-btn--xs{--ef-alert-action-h:var(--control-h-xs)}
-.ef-alert__action .ef-btn--sm{--ef-alert-action-h:var(--control-h-sm)}
-.ef-alert__action .ef-btn--md{--ef-alert-action-h:var(--control-h-md)}
-.ef-alert__action .ef-btn--lg{--ef-alert-action-h:var(--control-h-lg)}
-.ef-alert__action .ef-btn--xl{--ef-alert-action-h:var(--control-h-xl)}
-.ef-alert__action .ef-btn:not(.ef-btn--link):is(.ef-btn--xs,.ef-btn--sm,.ef-btn--md,.ef-btn--lg,.ef-btn--xl){height:auto;min-height:var(--ef-alert-action-h);text-align:center}
-.ef-alert__action .ef-btn:not(.ef-btn--link):is(.ef-btn--sm,.ef-btn--md,.ef-btn--lg,.ef-btn--xl){padding-block:var(--space-0-5)}
+.ef-alert__action .ef-btn--xs:not(.ef-btn--link){height:auto;min-height:var(--control-h-xs);text-align:center}
+.ef-alert__action .ef-btn--sm:not(.ef-btn--link){height:auto;min-height:var(--control-h-sm);padding-block:var(--space-0-5);text-align:center}
+.ef-alert__action .ef-btn--md:not(.ef-btn--link){height:auto;min-height:var(--control-h-md);padding-block:var(--space-0-5);text-align:center}
+.ef-alert__action .ef-btn--lg:not(.ef-btn--link){height:auto;min-height:var(--control-h-lg);padding-block:var(--space-0-5);text-align:center}
+.ef-alert__action .ef-btn--xl:not(.ef-btn--link){height:auto;min-height:var(--control-h-xl);padding-block:var(--space-0-5);text-align:center}
 @media (max-width:559px){.ef-alert:has(.ef-alert__action){grid-template-columns:minmax(0,1fr)}.ef-alert:has([data-slot=icon]:not(:is(.ef-alert__title,.ef-alert__description,.ef-alert__action) *)):has(.ef-alert__action){grid-template-columns:auto minmax(0,1fr)}.ef-alert .ef-alert__action{grid-column:1;grid-row:auto;margin-top:var(--space-2)}.ef-alert:has([data-slot=icon]:not(:is(.ef-alert__title,.ef-alert__description,.ef-alert__action) *)) .ef-alert__action{grid-column:2}}
 `;
 
