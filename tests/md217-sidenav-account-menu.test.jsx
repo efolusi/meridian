@@ -185,6 +185,52 @@ describe('a choice row (Theme, Language)', () => {
     expect(names).toEqual(['Light', 'Dark', 'Indonesia', 'English', 'Help', 'Terms', 'Admin console']);
   });
 
+  // Radio-group practice: a menu that opens on a choice row puts focus on the CHOSEN pill, so the ring never reads as "Light is on" while Dark is.
+  it('opens with focus on the CHOSEN pill of the first choice row (Dark chosen: Dark, not Light)', () => {
+    localStorage.setItem('efolusi-theme', 'dark');
+    rail();
+    card().focus();
+    fireEvent.keyDown(card(), { key: 'Enter' });
+    expect(document.activeElement.textContent).toBe('Dark');
+    expect(document.activeElement.getAttribute('aria-checked')).toBe('true');
+    // the arrow order is unchanged: on from the chosen pill
+    const menu = screen.getByRole('menu');
+    fireEvent.keyDown(menu, { key: 'ArrowDown' });
+    expect(document.activeElement.textContent).toBe('Indonesia');
+  });
+
+  it('opens on the chosen pill of a first choice row that is not Theme (Language: English)', () => {
+    rail({
+      account: account([
+        {
+          kind: 'choice',
+          id: 'lang',
+          label: 'Language',
+          value: 'en',
+          onChange() {},
+          options: [
+            { value: 'id', label: 'Indonesia' },
+            { value: 'en', label: 'English' },
+          ],
+        },
+        { kind: 'theme' },
+      ]),
+    });
+    card().focus();
+    fireEvent.keyDown(card(), { key: 'Enter' });
+    expect(document.activeElement.textContent).toBe('English');
+  });
+
+  it('opens on the first row when it is not a choice row, and on the first pill when none is chosen', () => {
+    localStorage.setItem('efolusi-theme', 'dark');
+    rail({
+      account: account([{ kind: 'link', id: 'help', label: 'Help', href: 'mailto:hi@example.com' }, { kind: 'theme' }]),
+    });
+    card().focus();
+    fireEvent.keyDown(card(), { key: 'Enter' });
+    expect(document.activeElement.textContent.replace(/,.*$/, '')).toBe('Help');
+  });
+
   it('picks with a press, with Space and with Enter, and the menu STAYS OPEN each time', async () => {
     const onLang = vi.fn();
     const user = userEvent.setup();
