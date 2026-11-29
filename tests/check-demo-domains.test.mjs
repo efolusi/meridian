@@ -23,8 +23,11 @@ describe('owned-domain rule: no efolusi.<tld> other than efolusi.com', () => {
   });
 
   it('flags every other top-level domain, not just .dev', () => {
-    expect(ownedDomainHits(`see ${OTHER}`).map(h => h.host)).toEqual([OTHER]);
-    expect(ownedDomainHits('efolusi.org and www.efolusi.net').map(h => h.host)).toEqual(['efolusi.org', 'www.efolusi.net']);
+    expect(ownedDomainHits(`see ${OTHER}`).map((h) => h.host)).toEqual([OTHER]);
+    expect(ownedDomainHits('efolusi.org and www.efolusi.net').map((h) => h.host)).toEqual([
+      'efolusi.org',
+      'www.efolusi.net',
+    ]);
   });
 
   it('allows efolusi.com and its subdomains', () => {
@@ -32,7 +35,9 @@ describe('owned-domain rule: no efolusi.<tld> other than efolusi.com', () => {
   });
 
   it('allows the reverse-DNS extension key and names that only contain the word', () => {
-    expect(ownedDomainHits("$extensions['com.efolusi.meridian'] notefolusi.org efolusi-dev @efolusi/meridian efolusi_theme")).toEqual([]);
+    expect(
+      ownedDomainHits("$extensions['com.efolusi.meridian'] notefolusi.org efolusi-dev @efolusi/meridian efolusi_theme"),
+    ).toEqual([]);
   });
 
   it('is case-insensitive', () => {
@@ -49,26 +54,48 @@ describe('hostname inventory', () => {
       'deliveries to hooks.acme.io returned 503',
       'value: "api.acme.efolusi.com"',
     ].join('\n');
-    expect(hostnames(text).map(h => h.host)).toEqual([
-      'a.test-site.com', 'b.acme.co', 'c.example.org', 'hooks.acme.io', 'api.acme.efolusi.com',
+    expect(hostnames(text).map((h) => h.host)).toEqual([
+      'a.test-site.com',
+      'b.acme.co',
+      'c.example.org',
+      'hooks.acme.io',
+      'api.acme.efolusi.com',
     ]);
   });
 
   it('ignores file names, property access and version numbers', () => {
-    const text = 'import x from "./Foo.jsx"; brand.css README.md install.sh window.EfolusiDesignSystem_4ffc3d row.id 1.27.0 e.g. i.e.';
+    const text =
+      'import x from "./Foo.jsx"; brand.css README.md install.sh window.EfolusiDesignSystem_4ffc3d row.id 1.27.0 e.g. i.e.';
     expect(hostnames(text)).toEqual([]);
   });
 });
 
 describe('reserved names and the allow-list', () => {
   it('treats .example, .invalid, .test, localhost and the IANA example domains as reserved', () => {
-    for (const host of ['fernwick.example', 'status.fernwick.example', 'x.invalid', 'a.b.test', 'localhost', 'example.com', 'www.example.org', 'foo.example.net', 'fernwick.example.com']) {
+    for (const host of [
+      'fernwick.example',
+      'status.fernwick.example',
+      'x.invalid',
+      'a.b.test',
+      'localhost',
+      'example.com',
+      'www.example.org',
+      'foo.example.net',
+      'fernwick.example.com',
+    ]) {
       expect(isReserved(host), host).toBe(true);
     }
   });
 
   it('does not reserve look-alikes', () => {
-    for (const host of ['example.co', 'notexample.com', 'example.com.evil.co', 'acme.com', 'test.com', 'fernwick.examples.dev']) {
+    for (const host of [
+      'example.co',
+      'notexample.com',
+      'example.com.evil.co',
+      'acme.com',
+      'test.com',
+      'fernwick.examples.dev',
+    ]) {
       expect(isReserved(host), host).toBe(false);
     }
   });
@@ -90,7 +117,10 @@ describe('reserved names and the allow-list', () => {
 
 describe('demo inventory', () => {
   const files = [
-    { path: 'components/x/X.prompt.md', text: 'url="https://demo.fernwick.example" https://unpkg.com/react@18 https://acme.co/a' },
+    {
+      path: 'components/x/X.prompt.md',
+      text: 'url="https://demo.fernwick.example" https://unpkg.com/react@18 https://acme.co/a',
+    },
     { path: 'site/examples/x.jsx', text: '<SourceCard domain="acme.co" />' },
     { path: 'scripts/not-demo.mjs', text: 'https://only-in-scripts.com' },
   ];
@@ -109,7 +139,7 @@ describe('scanTree', () => {
       { path: 'llms-full.txt', text: `<WebPreview url="https://demo.${FOREIGN}">` },
       { path: 'site/registry/x.json', text: `{"content": "https://status.${FOREIGN}"}` },
     ]);
-    expect(ownedViolations.map(v => `${v.path}:${v.line}:${v.host}`)).toEqual([
+    expect(ownedViolations.map((v) => `${v.path}:${v.line}:${v.host}`)).toEqual([
       `llms-full.txt:1:demo.${FOREIGN}`,
       `site/registry/x.json:1:status.${FOREIGN}`,
     ]);
@@ -133,7 +163,7 @@ describe('scanTree', () => {
 describe('the real tree', () => {
   it('names no efolusi domain other than efolusi.com, and every allow-list entry is used', () => {
     const { ownedViolations, unusedAllowed } = scanTree(trackedFiles());
-    expect(ownedViolations.map(v => `${v.path}:${v.line}: ${v.host}`)).toEqual([]);
+    expect(ownedViolations.map((v) => `${v.path}:${v.line}: ${v.host}`)).toEqual([]);
     expect(unusedAllowed).toEqual([]);
   });
 });

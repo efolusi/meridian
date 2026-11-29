@@ -19,11 +19,11 @@
  *   node scripts/check_demo_domains.mjs           run the gate
  *   node scripts/check_demo_domains.mjs --list    also print the full inventory
  */
-import { execFileSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = fileURLToPath(new URL('..', import.meta.url))
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
 
 /** Real third-party hosts demo content may name, each with the reason. Exact host match only. */
 export const ALLOWED_HOSTS = [
@@ -34,10 +34,10 @@ export const ALLOWED_HOSTS = [
   { host: 'img.shields.io', reason: 'README status badges' },
   { host: 'unpkg.com', reason: 'pinned CDN URLs in install snippets, gated by check_cdn_sri.mjs' },
   { host: 'lucide.dev', reason: 'credit and licence link for the icon set' },
-]
+];
 
-const RESERVED_TLDS = new Set(['example', 'invalid', 'test', 'localhost'])
-const RESERVED_APEXES = ['example.com', 'example.net', 'example.org']
+const RESERVED_TLDS = new Set(['example', 'invalid', 'test', 'localhost']);
+const RESERVED_APEXES = ['example.com', 'example.net', 'example.org'];
 
 /** Demo content: what a reader copies into their own page. Generated copies (llms-full.txt, site/registry) are left to rule 1. */
 const DEMO_SCOPE = [
@@ -45,88 +45,88 @@ const DEMO_SCOPE = [
   /^site\/examples\//,
   /^(blocks|showcases|starters|guidelines)\//,
   /^(README\.md|hello\.html)$/,
-]
+];
 
 /** This script and its test name the pattern they police. */
-const SELF = new Set(['scripts/check_demo_domains.mjs', 'tests/check-demo-domains.test.mjs'])
-const BINARY = /\.(png|jpe?g|gif|webp|ico|woff2?|ttf|otf|pdf|zip)$/i
+const SELF = new Set(['scripts/check_demo_domains.mjs', 'tests/check-demo-domains.test.mjs']);
+const BINARY = /\.(png|jpe?g|gif|webp|ico|woff2?|ttf|otf|pdf|zip)$/i;
 
 // A subdomain chain ending in efolusi.<tld>. `com.efolusi.meridian` is the reverse-DNS extension key.
-const OWNED = /(?<![a-z0-9_-])((?:[a-z0-9-]+\.)*efolusi\.([a-z]+))(?![a-z0-9_])/gi
+const OWNED = /(?<![a-z0-9_-])((?:[a-z0-9-]+\.)*efolusi\.([a-z]+))(?![a-z0-9_])/gi;
 
 // Real top-level domains that demo content plausibly names. Left out on purpose: id, md, sh, py, rs, js, info,
 // me, so, which are also property names, file extensions and methods (console.info).
-const TLDS = 'com|org|net|io|dev|app|ai|co|tv|xyz|cloud|tech|edu|gov|example|invalid|test'
-const LABEL = '[a-z0-9](?:[a-z0-9-]*[a-z0-9])?'
-const HOST_IN_URL = `(?:https?:)?//(${LABEL}(?:\\.${LABEL})*\\.[a-z]{2,})(?![a-z0-9-])`
-const HOST_BARE = `(?<![a-z0-9@_/.-])(${LABEL}(?:\\.${LABEL})*\\.(?:${TLDS}))(?![a-z0-9_-]|\\.[a-z0-9])`
-const HOST_EMAIL = `@(${LABEL}(?:\\.${LABEL})*\\.[a-z]{2,})(?![a-z0-9-])`
-const HOSTS = new RegExp(`${HOST_IN_URL}|${HOST_EMAIL}|${HOST_BARE}`, 'gi')
+const TLDS = 'com|org|net|io|dev|app|ai|co|tv|xyz|cloud|tech|edu|gov|example|invalid|test';
+const LABEL = '[a-z0-9](?:[a-z0-9-]*[a-z0-9])?';
+const HOST_IN_URL = `(?:https?:)?//(${LABEL}(?:\\.${LABEL})*\\.[a-z]{2,})(?![a-z0-9-])`;
+const HOST_BARE = `(?<![a-z0-9@_/.-])(${LABEL}(?:\\.${LABEL})*\\.(?:${TLDS}))(?![a-z0-9_-]|\\.[a-z0-9])`;
+const HOST_EMAIL = `@(${LABEL}(?:\\.${LABEL})*\\.[a-z]{2,})(?![a-z0-9-])`;
+const HOSTS = new RegExp(`${HOST_IN_URL}|${HOST_EMAIL}|${HOST_BARE}`, 'gi');
 
-const lineOf = (text, index) => text.slice(0, index).split('\n').length
+const lineOf = (text, index) => text.slice(0, index).split('\n').length;
 
 /** Every `efolusi.<tld>` hostname with a tld other than com, with its line. */
 export function ownedDomainHits(text) {
-  const hits = []
+  const hits = [];
   for (const m of text.matchAll(OWNED)) {
-    const host = m[1].toLowerCase()
-    if (m[2].toLowerCase() === 'com') continue
-    if (host.startsWith('com.efolusi.')) continue
-    hits.push({ line: lineOf(text, m.index), host: m[1] })
+    const host = m[1].toLowerCase();
+    if (m[2].toLowerCase() === 'com') continue;
+    if (host.startsWith('com.efolusi.')) continue;
+    hits.push({ line: lineOf(text, m.index), host: m[1] });
   }
-  return hits
+  return hits;
 }
 
 /** Every hostname named in the text, in order, with its line. */
 export function hostnames(text) {
-  const found = []
+  const found = [];
   for (const m of text.matchAll(HOSTS)) {
-    const host = (m[1] ?? m[2] ?? m[3]).toLowerCase()
-    found.push({ line: lineOf(text, m.index), host })
+    const host = (m[1] ?? m[2] ?? m[3]).toLowerCase();
+    found.push({ line: lineOf(text, m.index), host });
   }
-  return found
+  return found;
 }
 
 export function isReserved(host) {
-  const h = host.toLowerCase()
-  if (h === 'localhost') return true
-  if (RESERVED_TLDS.has(h.slice(h.lastIndexOf('.') + 1))) return true
-  return RESERVED_APEXES.some((apex) => h === apex || h.endsWith(`.${apex}`))
+  const h = host.toLowerCase();
+  if (h === 'localhost') return true;
+  if (RESERVED_TLDS.has(h.slice(h.lastIndexOf('.') + 1))) return true;
+  return RESERVED_APEXES.some((apex) => h === apex || h.endsWith(`.${apex}`));
 }
 
 export function allowReason(host) {
-  return ALLOWED_HOSTS.find((entry) => entry.host === host.toLowerCase())?.reason
+  return ALLOWED_HOSTS.find((entry) => entry.host === host.toLowerCase())?.reason;
 }
 
 /** Hosts demo content names, sorted into reserved (counted), allowed (reason on file) and unreviewed. */
 export function demoHostInventory(files) {
-  const unreviewed = new Map()
-  const allowedUsed = new Set()
-  let reservedCount = 0
+  const unreviewed = new Map();
+  const allowedUsed = new Set();
+  let reservedCount = 0;
   for (const { path, text } of files) {
-    if (!DEMO_SCOPE.some((re) => re.test(path))) continue
+    if (!DEMO_SCOPE.some((re) => re.test(path))) continue;
     for (const { host } of hostnames(text)) {
-      if (isReserved(host)) reservedCount += 1
-      else if (allowReason(host)) allowedUsed.add(host)
+      if (isReserved(host)) reservedCount += 1;
+      else if (allowReason(host)) allowedUsed.add(host);
       else {
-        const paths = unreviewed.get(host) ?? []
-        if (!paths.includes(path)) paths.push(path)
-        unreviewed.set(host, paths)
+        const paths = unreviewed.get(host) ?? [];
+        if (!paths.includes(path)) paths.push(path);
+        unreviewed.set(host, paths);
       }
     }
   }
-  return { unreviewed, reservedCount, allowedUsed }
+  return { unreviewed, reservedCount, allowedUsed };
 }
 
 export function scanTree(files) {
-  const ownedViolations = []
+  const ownedViolations = [];
   for (const { path, text } of files) {
-    if (SELF.has(path)) continue
-    for (const { line, host } of ownedDomainHits(text)) ownedViolations.push({ path, line, host })
+    if (SELF.has(path)) continue;
+    for (const { line, host } of ownedDomainHits(text)) ownedViolations.push({ path, line, host });
   }
-  const inventory = demoHostInventory(files.filter(({ path }) => !SELF.has(path)))
-  const unusedAllowed = ALLOWED_HOSTS.map((e) => e.host).filter((h) => !inventory.allowedUsed.has(h))
-  return { ownedViolations, unusedAllowed, inventory }
+  const inventory = demoHostInventory(files.filter(({ path }) => !SELF.has(path)));
+  const unusedAllowed = ALLOWED_HOSTS.map((e) => e.host).filter((h) => !inventory.allowedUsed.has(h));
+  return { ownedViolations, unusedAllowed, inventory };
 }
 
 /** Tracked text files as { path, text }. */
@@ -136,41 +136,44 @@ export function trackedFiles() {
     .filter((p) => p && !BINARY.test(p))
     .flatMap((path) => {
       try {
-        return [{ path, text: readFileSync(new URL(`../${path}`, import.meta.url), 'utf8') }]
+        return [{ path, text: readFileSync(new URL(`../${path}`, import.meta.url), 'utf8') }];
       } catch {
-        return []
+        return [];
       }
-    })
+    });
 }
 
 function main() {
-  const { ownedViolations, unusedAllowed, inventory } = scanTree(trackedFiles())
-  const out = []
+  const { ownedViolations, unusedAllowed, inventory } = scanTree(trackedFiles());
+  const out = [];
   if (ownedViolations.length) {
     out.push(
-      'A domain that is not Efolusi\'s own appears in the tree. Use a reserved example name ' +
+      "A domain that is not Efolusi's own appears in the tree. Use a reserved example name " +
         '(for example demo.fernwick.example) or efolusi.com:',
       ...ownedViolations.map((v) => `  ${v.path}:${v.line}: ${v.host}`),
-    )
+    );
   }
   if (unusedAllowed.length) {
     out.push(
       'Allow-list entries that no demo content names any more (remove them from ALLOWED_HOSTS):',
       ...unusedAllowed.map((h) => `  ${h}`),
-    )
+    );
   }
-  const { unreviewed, reservedCount, allowedUsed } = inventory
+  const { unreviewed, reservedCount, allowedUsed } = inventory;
   if (process.argv.includes('--list')) {
-    process.stdout.write(`reserved names: ${reservedCount} mentions\nallowed (${allowedUsed.size}):\n`)
-    for (const host of [...allowedUsed].sort()) process.stdout.write(`  ${host.padEnd(24)} ${allowReason(host)}\n`)
-    process.stdout.write(`unreviewed (${unreviewed.size}):\n`)
-    for (const [host, paths] of [...unreviewed].sort()) process.stdout.write(`  ${host.padEnd(28)} ${paths.join(', ')}\n`)
+    process.stdout.write(`reserved names: ${reservedCount} mentions\nallowed (${allowedUsed.size}):\n`);
+    for (const host of [...allowedUsed].sort()) process.stdout.write(`  ${host.padEnd(24)} ${allowReason(host)}\n`);
+    process.stdout.write(`unreviewed (${unreviewed.size}):\n`);
+    for (const [host, paths] of [...unreviewed].sort())
+      process.stdout.write(`  ${host.padEnd(28)} ${paths.join(', ')}\n`);
   }
   if (out.length) {
-    process.stderr.write(`${out.join('\n')}\n`)
-    process.exit(1)
+    process.stderr.write(`${out.join('\n')}\n`);
+    process.exit(1);
   }
-  process.stdout.write(`demo domains: ok (${unreviewed.size} unreviewed hostnames; node scripts/check_demo_domains.mjs --list)\n`)
+  process.stdout.write(
+    `demo domains: ok (${unreviewed.size} unreviewed hostnames; node scripts/check_demo_domains.mjs --list)\n`,
+  );
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) main()
+if (process.argv[1] === fileURLToPath(import.meta.url)) main();
