@@ -11,7 +11,7 @@
 ## Reporting a vulnerability
 Meridian is a design system: static CSS, tokens, and client-side React components. It has no hosted backend, no telemetry, and collects no data. It also ships npm packages and a local MCP server (`@efolusi/meridian-mcp`), a stdio process that runs on your machine and reads the public registry. Security issues are still possible, for example XSS through component props, a malicious SVG asset, or a supply-chain compromise of the published packages or the release pipeline.
 
-Report privately via [GitHub private vulnerability reporting](https://github.com/efolusi/meridian/security/advisories/new) or to **security@efolusi.com**. Do not open a public issue. Include the affected file, a reproduction, and impact. We aim to acknowledge within 72 hours and patch within 14 days.
+Report privately via [GitHub private vulnerability reporting](https://github.com/efolusi/meridian/security/advisories/new) or to **hi@efolusi.com**. Do not open a public issue. Include the affected file, a reproduction, and impact. We read every report and answer as soon as we can.
 
 ## Scope
 - `components/`, `blocks/`, `showcases/`, `starters/`, `site/`: component and page source
