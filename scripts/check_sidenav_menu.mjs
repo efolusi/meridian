@@ -9,6 +9,7 @@
 //     is set the documented way, before the page runs: the stored choice (localStorage `efolusi-theme`), or the device scheme with no choice.
 //     In every case the root carries that theme, the menu panel is painted with that theme's token (and not the other's), the chosen
 //     Theme pill is the case's theme, every text is 4.5:1 on its ground and the focus ring is 3:1, light and dark alike;
+//   - when the menu opens on a choice row, focus starts on its chosen pill (Dark when Dark is chosen), light and dark;
 //   - the same menu opened from the phone drawer's account card (320px) and from the collapsed rail.
 // Components come from _ds_bundle.js with React from node_modules, served to the page by a route handler: no server, no network.
 // SHOTS=<dir> also saves one PNG per case. Optional argv[2] is an installed playwright entrypoint; EXECUTABLE_PATH picks the browser.
@@ -224,6 +225,7 @@ const measureTheme = (theme) => {
     otherPage: resolve(other, 'var(--surface-page)'),
     texts,
     chosen,
+    focused: f && `${f.textContent.trim()} (${f.getAttribute('aria-checked') === 'true' ? 'checked' : 'unchecked'})`,
     ring,
     pillEdge,
   };
@@ -360,6 +362,13 @@ try {
         `${where}: the focus ring is ${look.ring?.ratio.toFixed(2)}:1 on its ground, under 3:1 (${look.ring?.shadow})`,
       );
       ok(3);
+      // Initial focus: the first row with pills is Theme, so the ring starts on its CHOSEN pill, not on the first one.
+      assert.equal(
+        look.focused,
+        `${theme_} (checked)`,
+        `${where}: the menu opened with focus on ${look.focused}, not on the chosen Theme pill ${theme_}`,
+      );
+      ok();
     }
     if (process.env.LOOK)
       console.log(

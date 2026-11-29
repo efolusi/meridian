@@ -124,10 +124,20 @@ function AccountFoot({ account, collapsed, lang, labels, menuItems, onSignOut })
   const [minWidth, setMinWidth] = React.useState(0);
   const cardRef = React.useRef(null);
   const rows = account.items;
+  // Radio-group practice: when the menu opens and its first item is a pill, focus goes to the CHOSEN pill of that row, not the first one.
+  // Only the first focus after opening is moved; the arrow order is the DOM order, so it does not change.
+  const fresh = React.useRef(false);
+  const landOnChosen = (event) => {
+    if (!fresh.current) return;
+    fresh.current = false;
+    const target = event.target;
+    if (!target.classList?.contains('ef-sidenav__option') || target.getAttribute('aria-checked') === 'true') return;
+    target.closest('.ef-sidenav__choice')?.querySelector('.ef-sidenav__option[aria-checked=true]')?.focus();
+  };
   // The card's width goes to the panel as a custom property through the CSSOM (a style attribute is not allowed in a component).
   const floor = (node) => { if (node && minWidth) node.style.setProperty('--ef-sidenav-menu-min', `${minWidth}px`); };
   // The menu is at least as wide as the card it opens from (216px in the rail, the drawer's width on a phone).
-  const change = (next) => { setOpen(next); if (next) setMinWidth(Math.round(cardRef.current?.getBoundingClientRect().width || 0)); };
+  const change = (next) => { fresh.current = next; setOpen(next); if (next) setMinWidth(Math.round(cardRef.current?.getBoundingClientRect().width || 0)); };
   const theme = (row, key) => (
     <ChoiceRow key={key} label={row.label ?? text.theme} icon={shown === 'dark' ? 'moon' : 'sun'} value={shown}
       options={[{ value: 'light', label: text.light }, { value: 'dark', label: text.dark }]}
@@ -161,7 +171,7 @@ function AccountFoot({ account, collapsed, lang, labels, menuItems, onSignOut })
         <DropdownMenuTrigger asChild>
           <AccountCard ref={cardRef} interactive name={account.name} email={account.email} image={account.image} compact={collapsed} />
         </DropdownMenuTrigger>
-        <DropdownMenuContent side="top" align="start" sideOffset={8} className="ef-sidenav__menu" ref={floor}>
+        <DropdownMenuContent side="top" align="start" sideOffset={8} className="ef-sidenav__menu" ref={floor} onFocus={landOnChosen}>
           {rows ? (
             <>
               {rows.map((row, i) => {
