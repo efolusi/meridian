@@ -21,7 +21,25 @@ const CSS = `
 .ef-sidenav__item--on{background:var(--border-default);color:var(--text-primary);font-weight:600}
 .ef-sidenav__item:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-sidenav__foot{margin-top:auto;padding:var(--space-4) var(--space-3) var(--space-3)}
-.ef-sidenav__menu{min-width:208px}
+/* The panel is portaled and the dropdown's own .ef-dropdown-menu__content{min-width:128px} is injected after this sheet, so a one-class rule here lost to it (the menu measured 128px). Two classes win. The floor is the card's width (set when the menu opens). */
+.ef-dropdown-menu__content.ef-sidenav__menu{width:max-content;min-width:max(208px,var(--ef-sidenav-menu-min,0px));max-width:calc(100vw - 16px);box-sizing:border-box;overscroll-behavior:contain}
+.ef-dropdown-menu__label.ef-sidenav__menu-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-muted);font-weight:var(--weight-regular);user-select:text}
+.ef-sidenav__row-text{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ef-sidenav__row-end{flex:none;color:var(--text-muted)}
+/* A choice row is not a button: no ground at hover, focus or press. Only its two pills take focus. */
+.ef-sidenav__choice{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);min-height:var(--control-h-md);padding:var(--space-1) var(--space-2)}
+.ef-sidenav__choice-label{display:inline-flex;align-items:center;flex:none;gap:var(--gap-label-icon);color:var(--text-primary);font-size:var(--text-sm);font-weight:var(--weight-medium);white-space:nowrap}
+.ef-sidenav__segment{display:inline-flex;gap:var(--space-0-5);padding:var(--space-0-5);border-radius:var(--radius-full);background:var(--surface-sunken)}
+.ef-sidenav__choice .ef-sidenav__option{width:auto;min-width:0;min-height:var(--control-h-sm);padding:0 var(--space-3);justify-content:center;border:1px solid transparent;border-radius:var(--radius-full);background:transparent;color:var(--text-secondary);font-weight:var(--weight-medium);white-space:nowrap;transition:background var(--dur-fast) var(--ease-enter),box-shadow var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter)}
+.ef-sidenav__choice .ef-sidenav__option[role=menuitemradio]{padding-inline-start:var(--space-3)}
+.ef-sidenav__choice .ef-sidenav__option:focus,.ef-sidenav__choice .ef-sidenav__option[data-highlighted=true]{background:transparent}
+@media (hover:hover){.ef-sidenav__choice .ef-sidenav__option:hover{background:transparent}}
+@media (hover:hover){.ef-sidenav__choice .ef-sidenav__option[aria-checked=true]:hover{background:var(--surface-card)}}
+.ef-sidenav__choice .ef-sidenav__option:focus-visible{box-shadow:var(--focus-ring)}
+/* The chosen pill is marked by the lift and the semibold weight, not by colour alone. */
+.ef-sidenav__choice .ef-sidenav__option[aria-checked=true],.ef-sidenav__choice .ef-sidenav__option[aria-checked=true]:focus{background:var(--surface-card);border-color:var(--border-strong);box-shadow:var(--shadow-sm);color:var(--text-primary);font-weight:var(--weight-semibold)}
+.ef-sidenav__choice .ef-sidenav__option[aria-checked=true]:focus-visible{box-shadow:var(--shadow-sm),var(--focus-ring)}
+.ef-sidenav__option .ef-dropdown-menu__indicator{display:none}
 .ef-sidenav__logo{object-fit:contain}
 .ef-sidenav__name{font-family:var(--font-display);font-weight:680;letter-spacing:-0.02em;font-size:var(--text-xl)}
 .ef-sidenav__mark{display:none;font-family:var(--font-display);font-weight:680;font-size:var(--text-xl);line-height:1}
@@ -29,7 +47,7 @@ const CSS = `
 .ef-sidenav__nav{display:flex;flex-direction:column;gap:var(--space-0-5)}
 .ef-sidenav__icon{display:inline-flex;color:inherit}
 .ef-sidenav__label{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ef-sidenav__status{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.ef-sidenav__status,.ef-sidenav__sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .ef-sidenav[data-collapsed]{width:72px}
 .ef-sidenav[data-collapsed] .ef-sidenav__brand{flex-direction:column;justify-content:center;gap:var(--space-2);padding:var(--space-4) 0 var(--space-3)}
 .ef-sidenav[data-collapsed] .ef-sidenav__toggle{margin-inline-start:0}
@@ -42,10 +60,12 @@ const CSS = `
 /* coarse pointers get the 44px touch target, like form controls do through --control-h-* */
 @media (pointer:coarse){.ef-sidenav__item{height:var(--tap-min)}.ef-sidenav__toggle{width:var(--tap-min);height:var(--tap-min)}}
 @media (prefers-reduced-motion:reduce){.ef-sidenav[data-ready],.ef-sidenav__toggle{transition:none}}
+@media (pointer:coarse){.ef-sidenav__choice .ef-sidenav__option{min-height:var(--tap-min)}}
+@media (prefers-reduced-motion:reduce){.ef-sidenav__choice .ef-sidenav__option{transition:none}}
 `;
 const LABELS = {
-  en: { theme: 'Theme', light: 'Light', dark: 'Dark', signOut: 'Sign out', collapse: 'Collapse sidebar', expand: 'Expand sidebar' },
-  id: { theme: 'Tema', light: 'Terang', dark: 'Gelap', signOut: 'Keluar', collapse: 'Ciutkan sidebar', expand: 'Perluas sidebar' },
+  en: { theme: 'Theme', light: 'Light', dark: 'Dark', signOut: 'Sign out', newTab: 'opens in a new tab', collapse: 'Collapse sidebar', expand: 'Expand sidebar' },
+  id: { theme: 'Tema', light: 'Terang', dark: 'Gelap', signOut: 'Keluar', newTab: 'membuka di tab baru', collapse: 'Ciutkan sidebar', expand: 'Perluas sidebar' },
 };
 // The rail is one stored choice per viewer on this origin: '1' collapsed, '0' expanded.
 const COLLAPSE_KEY = 'efolusi-sidenav-collapsed';
@@ -57,40 +77,111 @@ const readCollapsed = (key) => {
 const writeCollapsed = (key, collapsed) => {
   try { globalThis.localStorage?.setItem(key, collapsed ? '1' : '0'); } catch { /* storage blocked: the choice lasts until reload */ }
 };
-// The foot: one account card that opens the account menu above it (Theme as Light and Dark, the product's own items, Sign out).
+// A choice row: a label on the left, two pills on the right. The row is a plain div (no role, no item class, so no ground of its own);
+// each pill is a menuitemradio in a labelled group, so the menu's arrows walk through them and a screen reader says "Light, radio, checked".
+// A pick keeps the menu open (preventDefault on select), so the person sees the choice take effect.
+const stay = (event) => event.preventDefault();
+function ChoiceRow({ label, icon, value, options, onChange }) {
+  const labelId = React.useId();
+  return (
+    <div className="ef-sidenav__choice" data-slot="sidenav-menu-choice">
+      <span className="ef-sidenav__choice-label" id={labelId}>
+        {icon ? <Icon name={icon} size={16} /> : null}
+        {label}
+      </span>
+      <DropdownMenuRadioGroup value={value} onValueChange={(next) => { if (next !== value) onChange?.(next); }} aria-labelledby={labelId} className="ef-sidenav__segment">
+        {options.map((o) => <DropdownMenuRadioItem key={o.value} value={o.value} lang={o.lang} className="ef-sidenav__option" onSelect={stay}>{o.label}</DropdownMenuRadioItem>)}
+      </DropdownMenuRadioGroup>
+    </div>
+  );
+}
+// A link row: a real anchor (middle press, copy address) drawn as a menu row. Meridian's keyboard handling finds it by its role.
+// Enter presses an anchor by itself; Space is added so it answers like every other menu row.
+function LinkRow({ row, text, close }) {
+  const { href, label, icon, external } = row;
+  return (
+    <a role="menuitem" data-slot="sidenav-menu-link" href={href} className="ef-dropdown-menu__item" {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      onClick={close} onKeyDown={(event) => { if (event.key === ' ') { event.preventDefault(); event.currentTarget.click(); } }}>
+      {icon ? <Icon name={icon} size={16} /> : null}
+      <span className="ef-sidenav__row-text">{label}</span>
+      {external ? (
+        <>
+          <Icon name="external-link" size={14} className="ef-sidenav__row-end" />
+          <span className="ef-sidenav__sr">{`, ${text.newTab}`}</span>
+        </>
+      ) : null}
+    </a>
+  );
+}
+// The foot: one account card that opens the account menu above it. Without `account.items` the menu is Theme (Light and Dark radios that close it),
+// the product's own items and Sign out. With `account.items` the product declares the rows as data, in order, and Meridian adds no divider of its own.
 // The menu is the DropdownMenu, so arrows, Escape and focus return come from it.
 function AccountFoot({ account, collapsed, lang, labels, menuItems, onSignOut }) {
   const text = { ...(LABELS[lang] || LABELS.en), ...labels };
   const [announce, setAnnounce] = React.useState('');
   const { shown, set } = useThemeState((next) => setAnnounce(`${text.theme}: ${text[next]}`));
+  const [open, setOpen] = React.useState(false);
+  const [minWidth, setMinWidth] = React.useState(0);
+  const cardRef = React.useRef(null);
+  const rows = account.items;
+  // The menu is at least as wide as the card it opens from (216px in the rail, the drawer's width on a phone).
+  const change = (next) => { setOpen(next); if (next) setMinWidth(Math.round(cardRef.current?.getBoundingClientRect().width || 0)); };
+  const theme = (row, key) => (
+    <ChoiceRow key={key} label={row.label ?? text.theme} icon={shown === 'dark' ? 'moon' : 'sun'} value={shown}
+      options={[{ value: 'light', label: text.light }, { value: 'dark', label: text.dark }]}
+      onChange={(next) => { set(next); row.onChange?.(next); }} />
+  );
+  const legacyTheme = (
+    <>
+      <DropdownMenuLabel>{text.theme}</DropdownMenuLabel>
+      <DropdownMenuRadioGroup value={shown} onValueChange={set}>
+        <DropdownMenuRadioItem value="light">{text.light}</DropdownMenuRadioItem>
+        <DropdownMenuRadioItem value="dark">{text.dark}</DropdownMenuRadioItem>
+      </DropdownMenuRadioGroup>
+      <DropdownMenuSeparator />
+    </>
+  );
+  const product = (menuItems || []).map((it) => (
+    <DropdownMenuItem key={it.id} onSelect={it.onSelect}>
+      {it.icon ? <Icon name={it.icon} size={16} /> : null}
+      <span>{it.label}</span>
+    </DropdownMenuItem>
+  ));
+  const signOut = onSignOut ? (
+    <DropdownMenuItem onSelect={onSignOut}>
+      <Icon name="log-out" size={16} />
+      <span>{text.signOut}</span>
+    </DropdownMenuItem>
+  ) : null;
   return (
     <div className="ef-sidenav__foot" data-slot="sidenav-foot">
-      <DropdownMenu>
+      <DropdownMenu open={open} onOpenChange={change}>
         <DropdownMenuTrigger asChild>
-          <AccountCard interactive name={account.name} email={account.email} image={account.image} compact={collapsed} />
+          <AccountCard ref={cardRef} interactive name={account.name} email={account.email} image={account.image} compact={collapsed} />
         </DropdownMenuTrigger>
-        <DropdownMenuContent side="top" align="start" sideOffset={8} className="ef-sidenav__menu">
-          <DropdownMenuLabel>{text.theme}</DropdownMenuLabel>
-          <DropdownMenuRadioGroup value={shown} onValueChange={set}>
-            <DropdownMenuRadioItem value="light">{text.light}</DropdownMenuRadioItem>
-            <DropdownMenuRadioItem value="dark">{text.dark}</DropdownMenuRadioItem>
-          </DropdownMenuRadioGroup>
-          <DropdownMenuSeparator />
-          {(menuItems || []).map((it) => (
-            <DropdownMenuItem key={it.id} onSelect={it.onSelect}>
-              {it.icon ? <Icon name={it.icon} size={16} /> : null}
-              <span>{it.label}</span>
-            </DropdownMenuItem>
-          ))}
-          {onSignOut ? (
+        <DropdownMenuContent side="top" align="start" sideOffset={8} className="ef-sidenav__menu" style={minWidth ? { '--ef-sidenav-menu-min': `${minWidth}px` } : undefined}>
+          {rows ? (
             <>
-              {menuItems && menuItems.length ? <DropdownMenuSeparator /> : null}
-              <DropdownMenuItem onSelect={onSignOut}>
-                <Icon name="log-out" size={16} />
-                <span>{text.signOut}</span>
-              </DropdownMenuItem>
+              {rows.map((row, i) => {
+                const key = row.id ?? `${row.kind}-${i}`;
+                if (row.kind === 'text') return <DropdownMenuLabel key={key} slot="sidenav-menu-text" className="ef-sidenav__menu-text" title={row.label}>{row.label}</DropdownMenuLabel>;
+                if (row.kind === 'theme') return theme(row, key);
+                if (row.kind === 'choice') return <ChoiceRow key={key} {...row} />;
+                if (row.kind === 'link') return <LinkRow key={key} row={row} text={text} close={() => setOpen(false)} />;
+                if (row.kind === 'divider') return <DropdownMenuSeparator key={key} />;
+                return null;
+              })}
+              {product}
+              {signOut}
             </>
-          ) : null}
+          ) : (
+            <>
+              {legacyTheme}
+              {product}
+              {signOut && product.length ? <DropdownMenuSeparator /> : null}
+              {signOut}
+            </>
+          )}
         </DropdownMenuContent>
       </DropdownMenu>
       <span className="ef-sidenav__status" role="status">{announce}</span>
