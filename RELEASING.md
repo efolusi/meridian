@@ -87,13 +87,46 @@ version in `.nvmrc`: run `nvm use` (or install that version) before `npm ci`.
    regenerates the files that carry the version, `registry/tokens/fonts.css`,
    `site/registry/meridian-base.json` and
    `packages/guard/src/generated/meridian-rules.json`.
-3. `npm run check`: all gates green, locally, before anything is pushed.
+3. `MERIDIAN_CONSUMER_DIR=<checkout of efolusi/efolusi> npm run check`: all gates green, locally,
+   before anything is pushed, and the line `consumer build PASS: ...` in the output (see
+   [A real consumer builds on the release candidate](#a-real-consumer-builds-on-the-release-candidate)).
+   Put that line in the release report.
 4. Commit and push. That is the release: the publish workflow sees the new
    version, re-runs the gates, publishes to npm, then pushes the tag and cuts
    the GitHub Release on its own.
 
 Cutting a GitHub Release by hand still publishes too (with the tag-must-match
 guard), and `workflow_dispatch` remains for dry-run rehearsals.
+
+## A real consumer builds on the release candidate
+
+`npm run check` proves the five packages import and resolve by name. It does not
+prove that an application still builds on them. `scripts/check_consumer_build.mjs`
+does, and `check_all.mjs` runs it when `MERIDIAN_CONSUMER_DIR` names a checkout of
+the consumer (efolusi.com, the `efolusi/efolusi` repository):
+
+1. `npm pack` of the five lockstep packages, the same folders `publish.yml` packs.
+2. A copy of the consumer in a temporary directory, without its `node_modules`,
+   build output, `.env*` and `.npmrc`, with all five packages pointed at the tarballs.
+3. The consumer's own package manager (pnpm or npm, by its lockfile) installs the
+   copy, the gate checks that the installed `@efolusi/meridian` is the candidate and
+   not the version the consumer pins, and runs the consumer's `build` script.
+
+A build error, an install error, or a `dist/` folder that was not built fails the
+gate. The consumer's own directory is only read, never written. The gate needs the
+`dist/` folders `npm run check` builds, so run it after them (`check_all.mjs` does),
+and it needs the network for the packages' third-party dependencies.
+
+Run it alone with `node scripts/check_consumer_build.mjs --consumer <path>`;
+`--report <file>` also writes the result as JSON and `--keep` keeps the temporary
+copy for debugging. The publish workflow does not run it: the consumer is a
+different repository. Until a workflow does, whoever cuts the release runs it and
+puts its result line in the release report. When `MERIDIAN_CONSUMER_DIR` is not
+set, `npm run check` says at the end that the consumer build did not run.
+
+`scripts/check_consumer_build.test.mjs` proves the gate on a small fake workspace
+and consumer: it passes on a good candidate, fails when the candidate loses an
+export the consumer imports, and leaves the consumer unchanged either way.
 
 ## Rules the workflow enforces
 
