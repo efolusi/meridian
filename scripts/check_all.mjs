@@ -9,6 +9,10 @@
  * served repo. It is reported at the end rather than silently omitted, because
  * a check script that quietly skips something is worse than no script.
  *
+ * The consumer build (MD155) runs only when MERIDIAN_CONSUMER_DIR names a
+ * checkout of a real consumer (RELEASING.md). Its result line is printed with
+ * the gates, and when it is not set the end of the run says it did not run.
+ *
  *   node scripts/check_all.mjs           run everything
  *   node scripts/check_all.mjs --fix     regenerate first, then verify
  */
@@ -17,6 +21,7 @@ import { relative } from 'node:path'
 
 const ROOT = new URL('..', import.meta.url).pathname
 const FIX = process.argv.includes('--fix')
+const CONSUMER_DIR = process.env.MERIDIAN_CONSUMER_DIR ?? ''
 
 /**
  * Generators own their output files. Running them must leave the tree
@@ -72,6 +77,7 @@ const GATES = [
   ['Computed contrast helper', 'node', ['--test', 'scripts/contrast.test.mjs']],
   ['Exact-SHA release gate', 'node', ['--test', 'scripts/require_successful_checks.test.mjs']],
   ['CDN SRI gate', 'node', ['--test', 'scripts/check_cdn_sri.test.mjs']],
+  ['Consumer build gate', 'node', ['--test', 'scripts/check_consumer_build.test.mjs']],
   ['CDN snippets carry SRI hashes', 'node', ['scripts/check_cdn_sri.mjs']],
   ['Independent repository naming', 'node', ['scripts/check_independent_brand.mjs']],
   ['Demo content names only domains that are ours or reserved', 'node', ['scripts/check_demo_domains.mjs']],
@@ -110,13 +116,17 @@ const GATES = [
   ['Lint (oxlint)', 'node', ['scripts/check_lint.mjs']],
   ['Format (oxfmt), baseline only shrinks', 'node', ['scripts/check_format.mjs']],
   ['Dead code: unused declarations, orphan scripts, unused devDependencies', 'node', ['scripts/check_dead_code.mjs']],
+  // Last, because it packs every dist/ the steps above built. showOutput: its result line is the release report line.
+  ...(CONSUMER_DIR
+    ? [['Consumer builds on the packed release candidate', 'node', ['scripts/check_consumer_build.mjs', '--consumer', CONSUMER_DIR], { showOutput: true }]]
+    : []),
 ]
 
 function run(cmd, args) {
   try {
     // jsdom logs ~1 MB of CSS-parse noise per test run; the 1 MiB default buffer turned that into a false FAIL.
-    execFileSync(cmd, args, { cwd: ROOT, stdio: 'pipe', encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
-    return { ok: true, output: '' }
+    const output = execFileSync(cmd, args, { cwd: ROOT, stdio: 'pipe', encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
+    return { ok: true, output }
   } catch (error) {
     return { ok: false, output: `${error.stdout ?? ''}${error.stderr ?? ''}`.trimEnd() }
   }
@@ -163,9 +173,10 @@ if (stale.length > 0) {
 }
 
 process.stdout.write('\ngates\n')
-for (const [label, cmd, args] of GATES) {
+for (const [label, cmd, args, options] of GATES) {
   const result = run(cmd, args)
   process.stdout.write(`  ${result.ok ? 'ok  ' : 'FAIL'} ${label}\n`)
+  if (result.ok && options?.showOutput) process.stdout.write(`       ${result.output.trim()}\n`)
   if (!result.ok) failures.push([label, result.output])
 }
 
@@ -179,6 +190,12 @@ if (failures.length > 0) {
 }
 
 process.stdout.write('all checks passed\n')
+if (!CONSUMER_DIR) {
+  process.stdout.write(
+    'note: the consumer build (MD155) was not run: set MERIDIAN_CONSUMER_DIR to a checkout of a ' +
+      'consumer, as RELEASING.md says, before a release\n',
+  )
+}
 process.stdout.write(
   'note: the Playwright smoke job is not run here and only runs in CI ' +
     '(scripts/smoke_headless.mjs against a served repo)\n',
