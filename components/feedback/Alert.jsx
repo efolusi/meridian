@@ -37,7 +37,7 @@ const CSS = `
 .ef-alert__action .ef-btn--md{--ef-alert-action-h:var(--control-h-md)}
 .ef-alert__action .ef-btn--lg{--ef-alert-action-h:var(--control-h-lg)}
 .ef-alert__action .ef-btn--xl{--ef-alert-action-h:var(--control-h-xl)}
-.ef-alert__action .ef-btn:not(.ef-btn--link):is(.ef-btn--xs,.ef-btn--sm,.ef-btn--md,.ef-btn--lg,.ef-btn--xl){height:auto;min-height:var(--ef-alert-action-h);text-align:center;line-height:var(--leading-snug)}
+.ef-alert__action .ef-btn:not(.ef-btn--link):is(.ef-btn--xs,.ef-btn--sm,.ef-btn--md,.ef-btn--lg,.ef-btn--xl){height:auto;min-height:var(--ef-alert-action-h);text-align:center}
 .ef-alert__action .ef-btn:not(.ef-btn--link):is(.ef-btn--sm,.ef-btn--md,.ef-btn--lg,.ef-btn--xl){padding-block:var(--space-0-5)}
 @media (max-width:559px){.ef-alert:has(.ef-alert__action){grid-template-columns:minmax(0,1fr)}.ef-alert:has([data-slot=icon]:not(:is(.ef-alert__title,.ef-alert__description,.ef-alert__action) *)):has(.ef-alert__action){grid-template-columns:auto minmax(0,1fr)}.ef-alert .ef-alert__action{grid-column:1;grid-row:auto;margin-top:var(--space-2)}.ef-alert:has([data-slot=icon]:not(:is(.ef-alert__title,.ef-alert__description,.ef-alert__action) *)) .ef-alert__action{grid-column:2}}
 `;

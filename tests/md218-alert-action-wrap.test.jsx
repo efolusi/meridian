@@ -20,6 +20,8 @@ describe('the Button inside an Alert action may wrap', () => {
     const line = rules.find((l) => l.includes(':not(.ef-btn--link):is(.ef-btn--xs,') && l.includes('min-height')) ?? '';
     expect(line).toContain('height:auto');
     expect(line).toContain('min-height:var(--ef-alert-action-h)');
+    // The Button's own line height stays: a short label's text must not move by a sub-pixel (pixel-identical to main at 1280px).
+    expect(line).not.toContain('line-height');
   });
 
   it('only tokens are used: no raw length or colour in the new rules', () => {
