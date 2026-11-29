@@ -2,14 +2,14 @@
 import React from 'react';
 import { injectEfCss } from '../runtime/runtime.jsx';
 const CSS = `
-.ef-stat__label{font-size:var(--text-sm);color:var(--text-muted);font-weight:var(--weight-medium)}
-.ef-stat__row{display:flex;align-items:baseline;gap:var(--space-2);margin-top:var(--space-2)}
-.ef-stat__value{font-family:var(--font-mono);font-size:var(--text-3xl);font-weight:var(--weight-semibold);letter-spacing:-0.01em;color:var(--text-primary)}
+.ef-stat__label{overflow-wrap:break-word;font-size:var(--text-sm);color:var(--text-muted);font-weight:var(--weight-medium)}
+.ef-stat__row{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-2);margin-top:var(--space-2)}
+.ef-stat__value{min-width:0;overflow-wrap:break-word;font-family:var(--font-mono);font-size:var(--text-3xl);font-weight:var(--weight-semibold);letter-spacing:-0.01em;color:var(--text-primary)}
 .ef-stat__delta{font-size:var(--text-xs);font-weight:var(--weight-medium);white-space:nowrap}
 .ef-stat__delta--up{color:var(--status-success-text)}
 .ef-stat__delta--down{color:var(--status-danger-text)}
 .ef-stat__delta--flat{color:var(--text-muted)}
-.ef-stat__hint{font-size:var(--text-xs);color:var(--text-muted);margin-top:var(--space-1)}
+.ef-stat__hint{overflow-wrap:break-word;font-size:var(--text-xs);color:var(--text-muted);margin-top:var(--space-1)}
 `;
 export function Stat({ label, value, delta, direction = 'flat', hint, style, className, ...rest }) {
   injectEfCss('ef-css-stat', CSS);

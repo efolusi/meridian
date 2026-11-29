@@ -1,16 +1,16 @@
 {
   "totals": {
     "@efolusi/meridian": {
-      "bytes": 390125,
-      "gzip": 89297
+      "bytes": 390359,
+      "gzip": 89318
     },
     "dist/components.css": {
-      "bytes": 277221,
-      "gzip": 39390
+      "bytes": 277694,
+      "gzip": 39513
     },
     "_ds_bundle.js": {
-      "bytes": 970683,
-      "gzip": 178812
+      "bytes": 971443,
+      "gzip": 178956
     }
   },
   "modules": [
@@ -216,8 +216,8 @@
       "exports": [
         "SourceCard"
       ],
-      "bytes": 45818,
-      "gzip": 7738
+      "bytes": 45890,
+      "gzip": 7748
     },
     {
       "module": "ai/Suggestions.js",
@@ -324,8 +324,8 @@
       "exports": [
         "EnvList"
       ],
-      "bytes": 46294,
-      "gzip": 7805
+      "bytes": 46330,
+      "gzip": 7818
     },
     {
       "module": "code/Exception.js",
@@ -351,8 +351,8 @@
       "exports": [
         "BarChart"
       ],
-      "bytes": 2039,
-      "gzip": 938
+      "bytes": 2081,
+      "gzip": 933
     },
     {
       "module": "data/Chart.js",
@@ -374,7 +374,7 @@
       "exports": [
         "DonutChart"
       ],
-      "bytes": 3001,
+      "bytes": 3043,
       "gzip": 1220
     },
     {
@@ -406,8 +406,8 @@
       "exports": [
         "LineChart"
       ],
-      "bytes": 3263,
-      "gzip": 1459
+      "bytes": 3305,
+      "gzip": 1460
     },
     {
       "module": "data/Skeleton.js",

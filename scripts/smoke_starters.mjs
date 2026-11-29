@@ -95,6 +95,31 @@ for (const width of widths) {
   }
 }
 
+// MD211: a long unbreakable member address must not push the ConsoleSettings page past a 320px viewport. The page's own
+// text is reused (the third member's address is swapped for a 55-character host name, no hyphen, nothing to break at), so
+// the check follows the markup, not a class name. Light and dark share the layout, so one theme is enough.
+pageErrors = [];
+await page.setViewportSize({ width: 320, height: 900 });
+await openAndWait(`${BASE}/starters/dashboard/ConsoleSettings.dc.html`, '.sc-host');
+await page.waitForTimeout(120);
+const longMember = await page.evaluate(() => {
+  const long = 'ProductionEuWestFernwickInternalHostname.fernwick.example';
+  const leaf = [...document.querySelectorAll('span')].find(node => node.children.length === 0 && node.textContent.trim() === 'june@fernwick.example');
+  if (!leaf) return { found: false };
+  leaf.textContent = long;
+  const row = leaf.closest('div');
+  return {
+    found: true,
+    page: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    row: row.scrollWidth - row.clientWidth,
+    tail: row.lastElementChild.getBoundingClientRect().right - document.documentElement.clientWidth,
+  };
+});
+if (!longMember.found) failures.push('ConsoleSettings @ 320px: the member address "june@fernwick.example" is not in the page, so the long-value check could not run');
+else if (longMember.page > 1 || longMember.row > 1 || longMember.tail > 0.5) {
+  failures.push(`ConsoleSettings @ 320px: a long member address overflows (page +${longMember.page}px, row +${longMember.row}px, role label ${longMember.tail.toFixed(1)}px past the viewport)`);
+}
+
 // The composed Tools screen exposed two visual regressions that a render-only
 // smoke could not see: an always-underlined pseudo-link and a 3-step rail that
 // ended at two-thirds width.
@@ -127,4 +152,4 @@ if (failures.length) {
   console.error(`starter smoke: ${failures.length} failure(s):\n  ${failures.join('\n  ')}`);
   process.exit(1);
 }
-console.log(`starter smoke: ${starterPages.length} pages × ${widths.length} widths, nav hover, and Tools layout passed`);
+console.log(`starter smoke: ${starterPages.length} pages × ${widths.length} widths, nav hover, a long member address, and Tools layout passed`);

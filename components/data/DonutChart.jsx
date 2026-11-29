@@ -66,10 +66,12 @@ export function DonutChart({ data = [], size = 140, thickness = 16, centerLabel,
         </div>
       </div>
       {data.length ? (
-        <table className="ef-donut__sr">
-          <thead><tr><th scope="col">Label</th><th scope="col">Value</th><th scope="col">Share</th></tr></thead>
-          <tbody>{segs.map(sg => <tr key={sg.i}><th scope="row">{sg.label}</th><td>{fmt(sg.value)}</td><td>{pct(sg.value)}</td></tr>)}</tbody>
-        </table>
+        <div className="ef-donut__sr">
+          <table>
+            <thead><tr><th scope="col">Label</th><th scope="col">Value</th><th scope="col">Share</th></tr></thead>
+            <tbody>{segs.map(sg => <tr key={sg.i}><th scope="row">{sg.label}</th><td>{fmt(sg.value)}</td><td>{pct(sg.value)}</td></tr>)}</tbody>
+          </table>
+        </div>
       ) : null}
       {/* The table above carries the same figures for assistive tech. */}
       <div className="ef-donut__legend" aria-hidden="true">

@@ -7,7 +7,7 @@
 </head>
 <body>
 <x-dc>
-<helmet><script src="./ds-base.js"></script><style>@view-transition{navigation:auto}::view-transition-group(*){animation-duration:var(--dur-base)}@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}html{background:#FAF9F6}@media(max-width:760px){.console-shell>header{height:auto!important;min-height:60px;padding:10px 16px!important;gap:8px!important;flex-wrap:wrap}.console-shell>header nav{order:3;width:100%;margin-left:0!important;overflow-x:auto}.console-shell>header>div:last-child x-import:first-child{display:none}.console-shell>main{padding:16px!important}}@media (pointer:coarse){header a[href],nav a[href],footer a[href]{min-height:var(--tap-min);display:inline-flex;align-items:center}}</style></helmet>
+<helmet><script src="./ds-base.js"></script><style>@view-transition{navigation:auto}::view-transition-group(*){animation-duration:var(--dur-base)}@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}html{background:#FAF9F6}@media(max-width:760px){.console-shell>header{height:auto!important;min-height:60px;padding:10px 16px!important;gap:8px!important;flex-wrap:wrap}.console-shell>header nav{order:3;width:100%;margin-left:0!important;overflow-x:auto}.console-shell>header>div:last-child x-import:first-child{display:none}.console-shell>main{padding:16px!important}}.cs-member>:first-child,.cs-member>:last-child{flex:none}.cs-member>:nth-child(2){min-width:0;overflow-wrap:break-word}@media (pointer:coarse){header a[href],nav a[href],footer a[href]{min-height:var(--tap-min);display:inline-flex;align-items:center}}</style></helmet>
 <div class="console-shell" data-theme="{{ theme }}" data-density="{{ density }}" style="min-height:100vh;background:var(--surface-page);color:var(--text-primary);font-family:var(--font-sans)">
 <header style="view-transition-name:shell-top;display:flex;align-items:center;gap:12px;height:60px;padding:0 24px;border-bottom:1px solid var(--border-default)">
 <span style="font-family:var(--font-display);font-weight:680;letter-spacing:-0.02em;font-size:19px">Fernwick</span>
@@ -48,17 +48,17 @@
 <div style="background:var(--surface-card);border:1px solid var(--border-default);border-radius:var(--radius-md)">
 <div style="display:flex;align-items:center;padding:16px 20px;border-bottom:1px solid var(--border-default)"><span style="font-size:16px;font-weight:600">Members</span><span style="margin-left:8px;font-size:13px;color:var(--text-muted)">3 of 50 seats</span><div style="margin-left:auto"><x-import component-from-global-scope="EfolusiDesignSystem_4ffc3d.Button" variant="secondary" size="sm" icon-left="plus" hint-size="86px,32px">Invite</x-import></div></div>
 <div style="display:flex;flex-direction:column">
-<div style="display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--border-default)">
+<div class="cs-member" style="display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--border-default)">
 <span style="width:28px;height:28px;border-radius:999px;background:var(--brand-950);color:var(--brand-50);display:grid;place-items:center;font-size:11px;font-weight:600">AO</span>
 <span><span style="display:block;font-size:14px;font-weight:600">Ada Obi</span><span style="display:block;font-size:12.5px;color:var(--text-muted)">ada@fernwick.example</span></span>
 <span style="margin-left:auto;font-size:13px;color:var(--text-secondary)">Owner</span>
 </div>
-<div style="display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--border-default)">
+<div class="cs-member" style="display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--border-default)">
 <span style="width:28px;height:28px;border-radius:999px;background:var(--brand-950);color:var(--brand-50);display:grid;place-items:center;font-size:11px;font-weight:600">FA</span>
 <span><span style="display:block;font-size:14px;font-weight:600">Femi Alade</span><span style="display:block;font-size:12.5px;color:var(--text-muted)">femi@fernwick.example</span></span>
 <span style="margin-left:auto;font-size:13px;color:var(--text-secondary)">Admin</span>
 </div>
-<div style="display:flex;align-items:center;gap:12px;padding:14px 20px">
+<div class="cs-member" style="display:flex;align-items:center;gap:12px;padding:14px 20px">
 <span style="width:28px;height:28px;border-radius:999px;background:var(--brand-950);color:var(--brand-50);display:grid;place-items:center;font-size:11px;font-weight:600">JP</span>
 <span><span style="display:block;font-size:14px;font-weight:600">June Park</span><span style="display:block;font-size:12.5px;color:var(--text-muted)">june@fernwick.example</span></span>
 <span style="margin-left:auto;font-size:13px;color:var(--text-secondary)">Member</span>

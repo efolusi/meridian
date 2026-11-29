@@ -285,6 +285,31 @@ if (await page.evaluate(() => CSS.supports('animation-timeline', 'scroll(self in
   console.log(`smoke: classless links are underlined in text and plain in navigation (${md97.cases.length} cases)`);
 }
 
+// MD211: one long unbreakable value (a host name) in each component that shows user data, on a 320px viewport. The fixture
+// page measures every case and leaves the result in window.__MD211__: a case fails when its box scrolls sideways or an element
+// sticks out of it, and the page fails when it scrolls sideways (the screen-reader tables of the charts did, with nothing
+// visible). Both themes, because the fixture is one page and the theme is a query.
+{
+  const fixture = await browser.newPage({ viewport: { width: 320, height: 800 }, reducedMotion: 'reduce' });
+  const wrong = [];
+  for (const theme of ['light', 'dark']) {
+    await fixture.goto(`${BASE}/tests/fixtures/md211-long-values.html?theme=${theme}`, { waitUntil: 'load', timeout: 60000 });
+    await fixture.waitForSelector('html[data-md211="ready"]', { timeout: 30000 });
+    const md211 = await fixture.evaluate(() => window.__MD211__);
+    if (md211.viewport !== 320) wrong.push(`${theme}: the fixture ran at ${md211.viewport}px, not 320px`);
+    if (md211.cases.length < 10) wrong.push(`${theme}: only ${md211.cases.length} cases ran`);
+    for (const c of md211.cases) if (!c.ok) wrong.push(`${theme}: ${c.name} is ${c.scroll}px wider than its ${c.box}px box`);
+    if (md211.page > 0) wrong.push(`${theme}: the page scrolls sideways by ${md211.page}px`);
+  }
+  await fixture.close();
+  if (wrong.length) {
+    console.error(`smoke: MD211 long-value case failed:\n  ${wrong.join('\n  ')}`);
+    await browser.close();
+    process.exit(1);
+  }
+  console.log('smoke: a long unbreakable value stays inside its component at 320px (light and dark)');
+}
+
 if (SHOTS) {
   fs.mkdirSync(SHOTS, { recursive: true });
   await page.evaluate(() => document.fonts.ready);

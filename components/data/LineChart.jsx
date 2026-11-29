@@ -51,10 +51,12 @@ export function LineChart({ data = [], height = 150, showArea = true, showDots =
         {hov != null && <line x1={x(hov)} x2={x(hov)} y1={PAD} y2={H - PAD} stroke="var(--border-strong)" strokeDasharray="3 3" vectorEffect="non-scaling-stroke" />}
       </svg>
       {n ? (
-        <table className="ef-linechart__sr">
-          <thead><tr><th scope="col">Label</th><th scope="col">Value</th></tr></thead>
-          <tbody>{data.map((d, i) => <tr key={i}><th scope="row">{name(d, i)}</th><td>{fmt(d.value)}</td></tr>)}</tbody>
-        </table>
+        <div className="ef-linechart__sr">
+          <table>
+            <thead><tr><th scope="col">Label</th><th scope="col">Value</th></tr></thead>
+            <tbody>{data.map((d, i) => <tr key={i}><th scope="row">{name(d, i)}</th><td>{fmt(d.value)}</td></tr>)}</tbody>
+          </table>
+        </div>
       ) : null}
       {hov != null && (
         <div aria-hidden="true" className="ef-linechart__tip" ref={styleRef({ left: cssPct(x(hov) / W * 100), top: cssPct(y(data[hov].value) / H * 100) })}>

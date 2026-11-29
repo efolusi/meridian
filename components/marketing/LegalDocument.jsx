@@ -44,8 +44,8 @@ function Block({ block, lang }) {
 }
 
 const CSS = `
-.ef-legal{width:100%;max-width:var(--container-text);margin-inline:auto;padding:var(--space-12) var(--space-6) var(--space-16);color:var(--text-primary);font-size:var(--text-md);line-height:var(--leading-relaxed)}
-.ef-legal__back{display:inline-flex;align-items:center;min-height:var(--tap-min);color:var(--text-secondary);text-decoration:none}
+.ef-legal{overflow-wrap:break-word;width:100%;max-width:var(--container-text);margin-inline:auto;padding:var(--space-12) var(--space-6) var(--space-16);color:var(--text-primary);font-size:var(--text-md);line-height:var(--leading-relaxed)}
+.ef-legal__back{display:inline-flex;align-items:center;max-width:100%;overflow-wrap:anywhere;min-height:var(--tap-min);color:var(--text-secondary);text-decoration:none}
 @media (hover:hover){.ef-legal__back:hover{color:var(--text-primary)}}
 .ef-legal h1{margin:var(--space-4) 0 var(--space-2);font-family:var(--font-display);font-size:var(--text-4xl);line-height:var(--leading-tight);letter-spacing:var(--tracking-display)}
 .ef-legal__meta{margin:0 0 var(--space-8);color:var(--text-muted);font-size:var(--text-sm)}
