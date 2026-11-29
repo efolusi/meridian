@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MD211 a long unbreakable value at 320px</title>
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  body{margin:0;font-family:var(--font-sans);background:var(--surface-page);color:var(--text-primary)}
+  .case{margin:0 16px 16px}
+  .case>h2{margin:0 0 4px;font:600 11px var(--font-mono);color:var(--text-muted)}
+  #out{white-space:pre-wrap;font:12px/1.4 var(--font-mono);margin:16px;color:var(--text-muted)}
+</style>
+<script src="../../node_modules/react/umd/react.production.min.js"></script>
+<script src="../../node_modules/react-dom/umd/react-dom.production.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+</head>
+<body>
+<!-- MD211: every case holds one component with one long unbreakable value (a host name, no space, no hyphen, so the browser
+     has no place to break it) in a 288px box, which is what a 320px page leaves inside a 16px gutter. The case fails when its box
+     scrolls sideways (scrollWidth over clientWidth), when any element inside it sticks out of the box on either side, or
+     when the page scrolls. Served by scripts/smoke_headless.mjs at a 320px
+     viewport, and by hand: python3 -m http.server from the repository root, open /tests/fixtures/md211-long-values.html
+     (?theme=dark for the dark theme). window.__MD211__ holds { cases: [{ name, box, scroll, ok }], page, viewport }. -->
+<div id="stage"></div>
+<pre id="out"></pre>
+<script>
+  const LONG = 'ProductionEuWestFernwickInternalHostname.fernwick.example';
+  const params = new URLSearchParams(location.search);
+  if (params.get('theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+  const DS = window.EfolusiDesignSystem_4ffc3d;
+  const h = React.createElement;
+  const series = [{ label: LONG, value: 40 }, { label: 'Short', value: 12 }, { label: 'Other', value: 7 }];
+  // One entry per component. The name is what the failure message prints.
+  const CASES = [
+    ['BarChart', () => h(DS.BarChart, { data: series })],
+    ['LineChart', () => h(DS.LineChart, { data: series })],
+    // The visible legend of a DonutChart still overflows with a long label: MD211 lists it as open, so this case hides it
+    // and tests the screen-reader table alone (the same label is in both).
+    ['DonutChart', () => h(DS.DonutChart, { data: series, centerLabel: 'Total', centerValue: '59' }), '.ef-donut__legend{display:none}'],
+    ['SourceCard', () => h(DS.SourceCard, { href: 'https://' + LONG, title: LONG, description: LONG, domain: LONG })],
+    ['EnvList', () => h(DS.EnvList, { vars: [{ name: LONG.toUpperCase(), value: LONG }, { name: 'REGION', value: LONG }] })],
+    ['ButtonTile', () => h(DS.ButtonTileGroup, null,
+      h(DS.ButtonTile, { icon: 'server', title: LONG, description: LONG }),
+      h(DS.ButtonTile, { icon: 'globe', title: 'Edge', description: 'Short' }),
+      h(DS.ButtonTile, { icon: 'database', title: 'Data', description: 'Short' }))],
+    ['Stat', () => h(DS.Stat, { label: LONG, value: LONG, delta: '+4', direction: 'up', hint: LONG })],
+    ['SectionHead', () => h(DS.SectionHead, { eyebrow: LONG, title: LONG, lede: LONG })],
+    ['Steps', () => h(DS.Steps, { orientation: 'horizontal', current: 1, items: [{ title: LONG, description: LONG }, { title: LONG }, { title: LONG, description: LONG }] })],
+    ['LegalDocument', () => h(DS.LegalDocument, {
+      title: LONG, meta: LONG, contentsLabel: 'Contents', lang: 'en',
+      backLink: { href: '#', label: LONG },
+      intro: ['Contact [' + LONG + '](https://' + LONG + ') about this.'],
+      sections: [{ id: 'one', head: LONG, blocks: [{ h3: LONG }, 'Write to [' + LONG + '](mailto:' + LONG + ').', { ul: ['[' + LONG + '](https://' + LONG + ')'] }] }],
+    })],
+  ];
+  const stage = document.getElementById('stage');
+  for (const [name, make, hide] of CASES) {
+    const box = document.createElement('div');
+    box.className = 'case';
+    box.dataset.case = name;
+    box.innerHTML = '<h2>' + name + '</h2><div class="box"></div>';
+    stage.appendChild(box);
+    if (hide) box.insertAdjacentHTML('afterbegin', '<style>[data-case="' + name + '"] ' + hide + '</style>');
+    ReactDOM.createRoot(box.lastChild).render(h(make));
+  }
+  // The result is read after the components (and the icon fetches they start) have painted, twice, so a late layout counts.
+  setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(() => {
+    const root = document.documentElement;
+    const cases = [...document.querySelectorAll('.case')].map((c) => {
+      const box = c.lastChild;
+      // scrollWidth does not see text that runs out of the start edge, so every element's own box is checked too (the
+      // screen-reader tables are clipped boxes and a display:none element has no box: both are left out).
+      const edge = box.getBoundingClientRect();
+      const out = [...box.querySelectorAll('*')].filter((el) => !el.closest('[class*="__sr"]')).map((el) => {
+        const r = el.getBoundingClientRect();
+        return r.width || r.height ? Math.max(r.right - edge.right, edge.left - r.left) : 0;
+      });
+      const scroll = Math.max(box.scrollWidth - box.clientWidth, Math.ceil(Math.max(0, ...out)));
+      return { name: c.dataset.case, box: box.clientWidth, scroll, ok: scroll <= 0 };
+    });
+    const page = root.scrollWidth - root.clientWidth;
+    window.__MD211__ = { cases, page, viewport: root.clientWidth };
+    document.getElementById('out').textContent = JSON.stringify(window.__MD211__, null, 1);
+    root.setAttribute('data-md211', 'ready');
+  })), 600);
+</script>
+</body>
+</html>

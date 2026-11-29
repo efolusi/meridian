@@ -8,7 +8,7 @@ const CSS = `
 .ef-section[data-ruled]{border-top:1px solid var(--border-default)}
 .ef-section[data-tone="band"]{background:var(--surface-brand);color:var(--text-on-brand)}
 .ef-section__inner{width:100%;max-width:var(--container-max);margin-inline:auto;padding-inline:var(--space-6)}
-.ef-section-head{display:flex;flex-direction:column;gap:var(--space-3);max-width:var(--container-text)}
+.ef-section-head{display:flex;flex-direction:column;gap:var(--space-3);overflow-wrap:break-word;max-width:var(--container-text)}
 .ef-section-head[data-align="center"]{margin-inline:auto;text-align:center;align-items:center}
 .ef-section-head__eyebrow{margin:0;font-family:var(--font-mono);font-size:var(--text-xs);font-weight:var(--weight-medium);letter-spacing:var(--tracking-wide);text-transform:uppercase;color:var(--text-muted)}
 .ef-section-head__title{margin:0;font-family:var(--font-display);font-size:clamp(var(--text-3xl),3.4vw,var(--text-4xl));font-weight:var(--weight-semibold);line-height:var(--leading-tight);letter-spacing:var(--tracking-tight);text-wrap:balance}

@@ -34,10 +34,12 @@ export function BarChart({ data = [], height = 140, highlightLast = 0, labels, f
         ))}
       </div>
       {vals.length ? (
-        <table className="ef-bars__sr">
-          <thead><tr><th scope="col">Label</th><th scope="col">Value</th></tr></thead>
-          <tbody>{vals.map((v, i) => <tr key={i}><th scope="row">{name(i)}</th><td>{fmt(v)}</td></tr>)}</tbody>
-        </table>
+        <div className="ef-bars__sr">
+          <table>
+            <thead><tr><th scope="col">Label</th><th scope="col">Value</th></tr></thead>
+            <tbody>{vals.map((v, i) => <tr key={i}><th scope="row">{name(i)}</th><td>{fmt(v)}</td></tr>)}</tbody>
+          </table>
+        </div>
       ) : null}
       {labels && labels.length ? <div className="ef-bars__labels" aria-hidden="true">{labels.map((l, i) => <span key={i}>{l}</span>)}</div> : null}
     </div>

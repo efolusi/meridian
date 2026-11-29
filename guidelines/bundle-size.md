@@ -13,9 +13,9 @@ CSS is not counted per component: `styles.css` ships every component style in on
 
 | File | Size | Gzip |
 | --- | ---: | ---: |
-| `@efolusi/meridian` | 381.0 kB | 87.2 kB |
-| `dist/components.css` | 270.7 kB | 38.5 kB |
-| `_ds_bundle.js` | 947.9 kB | 174.6 kB |
+| `@efolusi/meridian` | 381.2 kB | 87.2 kB |
+| `dist/components.css` | 271.2 kB | 38.6 kB |
+| `_ds_bundle.js` | 948.7 kB | 174.8 kB |
 
 The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the zero-build CDN bundle, which also carries each component's CSS. The root import is minified; the CSS and the CDN bundle are measured as shipped.
 
@@ -43,7 +43,7 @@ The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the
 | `ai/RichComposer.js` | RichComposer | 48.0 kB | 8.8 kB |
 | `ai/Sandbox.js` | Sandbox | 45.4 kB | 7.7 kB |
 | `ai/SelectionQuote.js` | SelectionQuote | 46.0 kB | 8.2 kB |
-| `ai/SourceCard.js` | SourceCard | 44.7 kB | 7.6 kB |
+| `ai/SourceCard.js` | SourceCard | 44.8 kB | 7.6 kB |
 | `ai/Suggestions.js` | Suggestions | 44.2 kB | 7.3 kB |
 | `ai/Task.js` | Task | 44.6 kB | 7.4 kB |
 | `ai/Todo.js` | Todo | 45.2 kB | 7.5 kB |
@@ -60,7 +60,7 @@ The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the
 | `code/Terminal.js` | Terminal | 1.3 kB | 0.6 kB |
 | `data/BarChart.js` | BarChart | 2.0 kB | 0.9 kB |
 | `data/Chart.js` | ChartStyle, ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent | 4.3 kB | 1.7 kB |
-| `data/DonutChart.js` | DonutChart | 2.9 kB | 1.2 kB |
+| `data/DonutChart.js` | DonutChart | 3.0 kB | 1.2 kB |
 | `data/EmptyState.js` | Empty, EmptyHeader, EmptyMedia, EmptyTitle, EmptyDescription, EmptyContent | 1.5 kB | 0.5 kB |
 | `data/KeyValueList.js` | KeyValueList | 0.9 kB | 0.5 kB |
 | `data/LineChart.js` | LineChart | 3.2 kB | 1.4 kB |

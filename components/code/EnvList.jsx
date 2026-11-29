@@ -14,8 +14,8 @@ const CSS = `
 .ef-env__list{padding:0 var(--space-2) var(--space-2)}
 .ef-env__row{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-1) var(--space-2);border-radius:var(--radius-sm)}
 @media (hover:hover){.ef-env__row:hover{background:var(--surface-subtle)}}
-.ef-env__name{flex:none;font-family:var(--font-mono);font-size:var(--text-sm);color:var(--text-muted)}
-.ef-env__val{flex:1;min-width:0;margin-inline-start:auto;text-align:end;font-family:var(--font-mono);font-size:var(--text-sm);color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ef-env__name{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--font-mono);font-size:var(--text-sm);color:var(--text-muted)}
+.ef-env__val{flex:1;min-width:4ch;margin-inline-start:auto;text-align:end;font-family:var(--font-mono);font-size:var(--text-sm);color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ef-env__row .ef-env__btn{width:var(--control-h-xs);height:var(--control-h-xs)}
 /* Revealed by a pointer that can hover; shown at rest where nothing hovers, so a touch user can copy and reveal a value. */
 @media (hover:hover){.ef-env__row .ef-env__btn{opacity:0}.ef-env__row:hover .ef-env__btn,.ef-env__row:focus-within .ef-env__btn{opacity:1}}
@@ -33,8 +33,8 @@ function Row({ v, visible }) {
   };
   return (
     <div className="ef-env__row">
-      <span className="ef-env__name">{v.name}</span>
-      <span className="ef-env__val">{masked ? MASK : v.value}</span>
+      <span className="ef-env__name" title={v.name}>{v.name}</span>
+      <span className="ef-env__val" title={masked ? undefined : v.value}>{masked ? MASK : v.value}</span>
       <button type="button" className={`ef-env__btn${copied ? ' ef-env__btn--done' : ''}`} aria-label={'Copy ' + v.name} onClick={copy}><Icon name={copied ? 'check' : 'copy'} size={12} /></button>
     </div>
   );
