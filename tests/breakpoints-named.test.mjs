@@ -12,7 +12,7 @@ import { BREAKPOINTS } from '../scripts/breakpoints.mjs';
 // they keep their own widths. The root HTML templates (404.html, hello.html, index.html, thumbnail.html) are read
 // too: consumers copy them.
 
-const SCOPE = /^(?:components\/.+\.jsx|tokens\/(?:base|layers)\.css|styles\.css|landing\.css|(?:404|hello|index|thumbnail)\.html)$/;
+const SCOPE = /^(?:components\/.+\.jsx|tokens\/(?:base|layers)\.css|styles\.css|landing\.css|not-found\.css|(?:404|hello|index|thumbnail)\.html)$/;
 const files = execFileSync('git', ['ls-files'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }).split('\n').filter((f) => SCOPE.test(f));
 const steps = Object.values(BREAKPOINTS);
 const onScale = (w) => (w.written.startsWith('max') ? steps.includes(w.width + 1) : steps.includes(w.width));
@@ -29,7 +29,7 @@ export const OWN_EDGE = [
   { file: 'components/navigation/TabBar.jsx', written: 'min-width: 720px', reason: 'from 720px the TopNav carries the same links, so the tab bar hides' },
   { file: 'landing.css', written: 'min-width: 641px', reason: 'the landing tablet spacing, as shipped in 2.7.0; the edge between 640 and 641 is not measured against efolusi.com' },
   { file: 'landing.css', written: 'min-width: 1021px', reason: 'the landing desktop spacing, as shipped in 2.7.0; not measured against efolusi.com' },
-  { file: 'tokens/base.css', written: 'min-width: 880px', reason: 'the 404 language grid: two sections side by side from 880px, where each column is 400px for text at most 34ch wide (scripts/check_not_found.mjs asserts 879 stacked, 880 side by side)' },
+  { file: 'not-found.css', written: 'min-width: 880px', reason: 'the 404 language grid: two sections side by side from 880px, where each column is 400px for text at most 34ch wide (scripts/check_not_found.mjs asserts 879 stacked, 880 side by side)' },
 ];
 // The list held 11 entries when the scale landed in 2.7.1. A new viewport width is a step of BREAKPOINTS, never a new entry.
 // Moving an own edge onto the scale removes its entry: lower this number in the same change.

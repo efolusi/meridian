@@ -13,7 +13,10 @@ import { EnvList } from '../components/code/EnvList.jsx';
 import { SourceCard } from '../components/ai/SourceCard.jsx';
 
 const LONG = 'ProductionEuWestFernwickInternalHostname.fernwick.example';
-const series = [{ label: LONG, value: 40 }, { label: 'Short', value: 12 }];
+const series = [
+  { label: LONG, value: 40 },
+  { label: 'Short', value: 12 },
+];
 const read = (file) => readFileSync(file, 'utf8');
 
 describe('the chart screen-reader table sits in a clipped box (MD211)', () => {
@@ -38,13 +41,24 @@ describe('the chart screen-reader table sits in a clipped box (MD211)', () => {
     });
     it(`${name}: the box keeps the visually-hidden rule (1px, clip, hidden overflow, nowrap, absolute)`, () => {
       const rule = new RegExp(`\\.${cls}\\{([^}]*)\\}`).exec(read(file))[1];
-      for (const part of ['position:absolute', 'width:1px', 'height:1px', 'overflow:hidden', 'clip:rect(0 0 0 0)', 'white-space:nowrap']) expect(rule).toContain(part);
+      for (const part of [
+        'position:absolute',
+        'width:1px',
+        'height:1px',
+        'overflow:hidden',
+        'clip:rect(0 0 0 0)',
+        'white-space:nowrap',
+      ])
+        expect(rule).toContain(part);
     });
   }
 });
 
 describe('EnvList keeps the full name and value reachable when a row truncates (MD211)', () => {
-  const vars = [{ name: 'DATABASE_URL_FOR_THE_PRIMARY_REGION', value: LONG }, { name: 'API_TOKEN', value: 'tok_live_9a41kzt3m8q2c2d8', secret: true }];
+  const vars = [
+    { name: 'DATABASE_URL_FOR_THE_PRIMARY_REGION', value: LONG },
+    { name: 'API_TOKEN', value: 'tok_live_9a41kzt3m8q2c2d8', secret: true },
+  ];
 
   it('puts the name and a visible value in title', () => {
     const { container } = render(<EnvList vars={vars} />);
@@ -80,7 +94,18 @@ describe('the long-value fixture and the smoke stay wired (MD211)', () => {
   const fixture = read('tests/fixtures/md211-long-values.html');
   const smoke = read('scripts/smoke_headless.mjs');
   const starters = read('scripts/smoke_starters.mjs');
-  const components = ['BarChart', 'LineChart', 'DonutChart', 'SourceCard', 'EnvList', 'ButtonTile', 'Stat', 'SectionHead', 'Steps', 'LegalDocument'];
+  const components = [
+    'BarChart',
+    'LineChart',
+    'DonutChart',
+    'SourceCard',
+    'EnvList',
+    'ButtonTile',
+    'Stat',
+    'SectionHead',
+    'Steps',
+    'LegalDocument',
+  ];
 
   it('has one case for each component', () => {
     for (const name of components) expect(fixture, name).toContain(`['${name}', () =>`);

@@ -2,5 +2,5 @@ Read-only mono value with copy (and reveal, for secrets). For API keys, IPs, DNS
 
 ```jsx
 <CopyField label="API key" value="ef_live_a91xK2mQ84vT" secret />
-<CopyField label="CNAME" value="app.efolusi.com" />
+<CopyField label="CNAME" value="app.acme.example" />
 ```

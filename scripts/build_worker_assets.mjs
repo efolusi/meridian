@@ -13,7 +13,7 @@ import { pathToFileURL } from 'node:url';
 
 export const PUBLIC_PATHS = [
   '404.html', 'hello.html', 'index.html',
-  '_ds_bundle.js', '_ds_manifest.json', 'styles.css', 'landing.css', 'tailwind.preset.js',
+  '_ds_bundle.js', '_ds_manifest.json', 'styles.css', 'landing.css', 'not-found.css', 'tailwind.preset.js',
   'tokens.json', 'registry.json', 'llms.txt', 'llms-full.txt',
   'README.md', 'ARCHITECTURE.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'SECURITY.md', 'LICENSE',
   'robots.txt', 'sitemap.xml', '_headers', '_redirects',

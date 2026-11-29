@@ -38,6 +38,14 @@ describe('size budget', () => {
     }
   });
 
+  it('budgets tokens/base.css below the 19,714 bytes it held before the 404 rules moved out (MD210), and the file is within it', () => {
+    const recorded = JSON.parse(readFileSync(new URL('../scripts/size_budget.json', import.meta.url), 'utf8'));
+    expect(recorded['tokens/base.css']).toBeLessThan(19714);
+    const actual = readFileSync(new URL('../tokens/base.css', import.meta.url)).length;
+    expect(overBudget({ 'tokens/base.css': actual }, { 'tokens/base.css': recorded['tokens/base.css'] })).toEqual([]);
+    expect(readFileSync(new URL('../tokens/base.css', import.meta.url), 'utf8')).not.toContain('ef-notfound');
+  });
+
   it('still fails artifacts missing from the budget or from the build', () => {
     expect(overBudget({ '_ds_bundle.js': 1, 'new.js': 1 }, budget)).toEqual([
       'new.js: not in the budget (run --update to adopt it)',

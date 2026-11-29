@@ -92,6 +92,7 @@ describe('the repository', () => {
     expect(SCAN.test('starters/dashboard/Dashboard.dc.html')).toBe(true);
     expect(SCAN.test('styles.css')).toBe(true);
     expect(SCAN.test('landing.css')).toBe(true);
+    expect(SCAN.test('not-found.css')).toBe(true);
     expect(SCAN.test('tokens/base.css')).toBe(true);
     for (const vendored of ['tokens/effects.css', 'tokens/colors.css', 'tokens/fonts.css', 'site/registry/button.json', '_ds_bundle.js']) {
       expect(SCAN.test(vendored), vendored).toBe(false);

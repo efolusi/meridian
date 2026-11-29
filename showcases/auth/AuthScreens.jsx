@@ -44,7 +44,7 @@ function AuthForm({ mode, onSwitch, onMode, onDone }) {
       </p>
       <form onSubmit={submit} style={{ display: 'flex', flexDirection: 'column', gap: 14, marginTop: 24 }}>
         {signup && <Input size="lg" label="Full name" placeholder="Ada Obi" autoFocus={standalone} autoComplete="off" />}
-        <Input size="lg" label="Work email" type="email" placeholder="you@company.com" iconLeft="mail" autoFocus={standalone && !signup} autoComplete="off" />
+        <Input size="lg" label="Work email" type="email" placeholder="you@company.example" iconLeft="mail" autoFocus={standalone && !signup} autoComplete="off" />
         <div style={{ position: 'relative' }}>
           <Input size="lg" label="Password" type={show ? 'text' : 'password'} placeholder={signup ? '12+ characters' : '••••••••••••'} iconLeft="lock" hint={signup ? 'At least 12 characters.' : undefined} autoComplete="off" />
           <button type="button" onClick={() => setShow(!show)} aria-label={show ? 'Hide password' : 'Show password'}
@@ -102,7 +102,7 @@ function ForgotForm({ onBack }) {
       <h1 style={{ fontSize: 26, fontWeight: 680 }}>Reset your password</h1>
       <p style={{ marginTop: 6, fontSize: 14, color: 'var(--text-secondary)' }}>Tell us your work email and we'll send a reset link.</p>
       <form onSubmit={submit} style={{ display: 'flex', flexDirection: 'column', gap: 14, marginTop: 24 }}>
-        <Input size="lg" label="Work email" type="email" placeholder="you@company.com" iconLeft="mail" autoFocus value={email} onChange={e => setEmail(e.target.value)} />
+        <Input size="lg" label="Work email" type="email" placeholder="you@company.example" iconLeft="mail" autoFocus value={email} onChange={e => setEmail(e.target.value)} />
         <Button size="lg" fullWidth loading={busy} iconRight={busy ? undefined : 'arrow-right'} type="submit">Send reset link</Button>
       </form>
       <p style={{ marginTop: 22, fontSize: 13, textAlign: 'center' }}>
@@ -123,7 +123,7 @@ function MagicForm({ onBack }) {
       <h1 style={{ fontSize: 26, fontWeight: 680 }}>Sign in with a magic link</h1>
       <p style={{ marginTop: 6, fontSize: 14, color: 'var(--text-secondary)' }}>No password needed. We'll email you a one-time sign-in link.</p>
       <form onSubmit={submit} style={{ display: 'flex', flexDirection: 'column', gap: 14, marginTop: 24 }}>
-        <Input size="lg" label="Work email" type="email" placeholder="you@company.com" iconLeft="mail" autoFocus value={email} onChange={e => setEmail(e.target.value)} />
+        <Input size="lg" label="Work email" type="email" placeholder="you@company.example" iconLeft="mail" autoFocus value={email} onChange={e => setEmail(e.target.value)} />
         <Button size="lg" fullWidth loading={busy} iconRight={busy ? undefined : 'send'} type="submit">Email me a magic link</Button>
       </form>
       <p style={{ marginTop: 22, fontSize: 13, textAlign: 'center' }}>

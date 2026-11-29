@@ -100,7 +100,7 @@ function BillingScreen({ notify }) {
           <Button size="sm" variant="secondary" iconLeft="pencil" style={{ marginTop: 16 }} onClick={() => notify('Secure link sent', 'Update your card from the email we just sent.')}>Update card</Button>
         </CardContent></Card>
       </div>
-      <Card><CardHeader><CardTitle>Invoices</CardTitle><CardDescription>Also emailed to billing@acme.co on the 1st.</CardDescription></CardHeader><CardContent style={{ paddingInline: 0, marginBlockEnd: 'calc(var(--card-spacing) * -1)' }}><Table rowKey="id" columns={[
+      <Card><CardHeader><CardTitle>Invoices</CardTitle><CardDescription>Also emailed to billing@acme.example on the 1st.</CardDescription></CardHeader><CardContent style={{ paddingInline: 0, marginBlockEnd: 'calc(var(--card-spacing) * -1)' }}><Table rowKey="id" columns={[
           { key: 'id', label: 'Invoice', render: v => <strong>#{v}</strong> },
           { key: 'date', label: 'Date' },
           { key: 'amount', label: 'Amount', numeric: true, align: 'end' },

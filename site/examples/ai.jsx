@@ -140,7 +140,7 @@ export function ConversationDemo() {
     ['assistant', 'Found 3 nonstops. Booking TP 1287: arrives 13:05, same fare class.'],
   ]);
   React.useEffect(() => {
-    const lines = ['Seat 14C held.', 'Fare confirmed, no change fee.', 'Ticket reissued. Confirmation sent to ada@acme.com.', 'Anything else before I close the run?'];
+    const lines = ['Seat 14C held.', 'Fare confirmed, no change fee.', 'Ticket reissued. Confirmation sent to ada@acme.example.', 'Anything else before I close the run?'];
     let i = 0;
     const t = setInterval(() => { if (i < lines.length) { const line = lines[i]; setMsgs(m => [...m, ['assistant', line]]); i++; } else clearInterval(t); }, 1800);
     return () => clearInterval(t);
@@ -174,7 +174,7 @@ export function AgentRunDemo() {
 export function CitationDemo() {
   const { Citation, SourceList } = window.EfolusiDesignSystem_4ffc3d;
   const SRC = [
-    { title: 'IATA quarterly fare report', domain: 'iata.org', description: 'Average one-way fares on intra-EU nonstops fell 12% quarter over quarter, led by morning departures.' },
+    { title: 'IATA quarterly fare report', domain: 'iata.example', description: 'Average one-way fares on intra-EU nonstops fell 12% quarter over quarter, led by morning departures.' },
     { title: 'Efolusi fare desk data, Q2', domain: 'efolusi.com', description: 'Bookings placed before 10:00 local carried the lowest average change fees across all carriers.' },
   ];
   return (
@@ -183,7 +183,7 @@ export function CitationDemo() {
         Nonstop fares to Lisbon dropped 12% this quarter<Citation index={1} sources={SRC} />, and morning departures hold the lowest change fees<Citation index={2} sources={[SRC[1]]} />. Hover a chip to preview.
       </p>
       <SourceList sources={[
-        { index: 1, title: 'IATA quarterly fare report', domain: 'iata.org' },
+        { index: 1, title: 'IATA quarterly fare report', domain: 'iata.example' },
         { index: 2, title: 'Efolusi fare desk data, Q2', domain: 'efolusi.com' },
       ]} />
     </div>
@@ -315,7 +315,7 @@ export function DocumentCardDemo() {
     <div style={{ width: '100%', maxWidth: 520 }}>
       <DocumentCard title="Incident summary: failed webhooks" meta="310 words" collapsedHeight={140}>
         <h3>What happened</h3>
-        <p>Between 02:10 and 02:14, 12 webhook deliveries to hooks.acme.io returned 503. The host was mid-deploy; our retry window (3 attempts over 40s) was shorter than the outage.</p>
+        <p>Between 02:10 and 02:14, 12 webhook deliveries to hooks.acme.example returned 503. The host was mid-deploy; our retry window (3 attempts over 40s) was shorter than the outage.</p>
         <h3>Fix</h3>
         <p>Backoff now stretches to 5 attempts over 6 minutes, with jitter. The failed batch was replayed at 14:06 and all 12 deliveries succeeded.</p>
         <p>Follow-up: alert when a single endpoint accounts for more than 80% of failures in any 5-minute window.</p>
@@ -380,7 +380,7 @@ export function SourceCardDemo() {
   return (
     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, width: '100%', maxWidth: 560 }}>
       <SourceCard domain="docs.fernwick.example" title="Webhook retry policy" description="Defaults, backoff windows, and how replays are deduplicated across attempts." />
-      <SourceCard variant="plain" domain="acme.statuspage.io" title="Acme: deploy window 02:00–02:20" description="Scheduled maintenance notice covering the outage." />
+      <SourceCard variant="plain" domain="status.acme.example" title="Acme: deploy window 02:00–02:20" description="Scheduled maintenance notice covering the outage." />
     </div>
   );
 }
