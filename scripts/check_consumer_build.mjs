@@ -115,11 +115,12 @@ function consumerSha(consumerDir) {
 }
 
 /**
- * Pack, install and build. Never throws for a gate failure: it returns
+ * Pack, install and build. Progress goes to `log` (stderr by default, so stdout is the
+ * one result line). Never throws for a gate failure: it returns
  * { ok, stage, output, ... } so a caller can print one report line.
  * stage is the step that failed, or 'build' when everything passed.
  */
-export function runConsumerCheck({ root = ROOT, consumerDir, packageDirs = PACKAGE_DIRS, keep = false, tmpRoot = os.tmpdir(), log = console.log }) {
+export function runConsumerCheck({ root = ROOT, consumerDir, packageDirs = PACKAGE_DIRS, keep = false, tmpRoot = os.tmpdir(), log = console.error }) {
   const startedAt = Date.now();
   const consumer = readJson(path.join(consumerDir, 'package.json'));
   const packageManager = detectPackageManager(consumerDir);
