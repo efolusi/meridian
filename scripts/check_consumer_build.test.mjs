@@ -36,7 +36,7 @@ const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'consumer-build-test-'));
 after(() => fs.rmSync(scratch, { recursive: true, force: true }));
 
 let counter = 0;
-const fresh = label => {
+const fresh = (label) => {
   const dir = path.join(scratch, `${label}-${counter++}`);
   fs.mkdirSync(dir, { recursive: true });
   return dir;
@@ -52,13 +52,16 @@ function write(file, text) {
 function fakeRoot({ umbrellaSource = 'export function Button() {}\n' } = {}) {
   const root = fresh('root');
   for (const [dir, name] of Object.entries(NAMES)) {
-    write(path.join(root, dir, 'package.json'), JSON.stringify({
-      name,
-      version: RC_VERSION,
-      type: 'module',
-      main: './index.js',
-      exports: { '.': './index.js', './package.json': './package.json' },
-    }));
+    write(
+      path.join(root, dir, 'package.json'),
+      JSON.stringify({
+        name,
+        version: RC_VERSION,
+        type: 'module',
+        main: './index.js',
+        exports: { '.': './index.js', './package.json': './package.json' },
+      }),
+    );
     write(path.join(root, dir, 'index.js'), dir === 'dist' ? umbrellaSource : 'export const ok = true;\n');
   }
   return root;
@@ -68,14 +71,24 @@ function fakeRoot({ umbrellaSource = 'export function Button() {}\n' } = {}) {
 // imports `Button` from the design system and fails the way a real build does.
 function fakeConsumer() {
   const dir = fresh('consumer');
-  write(path.join(dir, 'package.json'), JSON.stringify({
-    name: 'fake-consumer',
-    version: '0.0.1',
-    private: true,
-    dependencies: { '@efolusi/meridian': '1.0.0' },
-    scripts: { build: 'node build.mjs' },
-  }, null, 2));
-  write(path.join(dir, 'build.mjs'), "import { Button } from '@efolusi/meridian';\nif (typeof Button !== 'function') process.exit(1);\n");
+  write(
+    path.join(dir, 'package.json'),
+    JSON.stringify(
+      {
+        name: 'fake-consumer',
+        version: '0.0.1',
+        private: true,
+        dependencies: { '@efolusi/meridian': '1.0.0' },
+        scripts: { build: 'node build.mjs' },
+      },
+      null,
+      2,
+    ),
+  );
+  write(
+    path.join(dir, 'build.mjs'),
+    "import { Button } from '@efolusi/meridian';\nif (typeof Button !== 'function') process.exit(1);\n",
+  );
   write(path.join(dir, 'node_modules', 'stale', 'index.js'), 'stale\n');
   write(path.join(dir, '.env.local'), 'SECRET=1\n');
   return dir;
@@ -84,7 +97,7 @@ function fakeConsumer() {
 // A fingerprint of every file under a directory, to prove it was not written to.
 function fingerprint(dir) {
   const hash = crypto.createHash('sha256');
-  const walk = d => {
+  const walk = (d) => {
     for (const entry of fs.readdirSync(d, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
       const full = path.join(d, entry.name);
       hash.update(path.relative(dir, full));
@@ -130,7 +143,11 @@ describe('prepareConsumerCopy', () => {
     write(path.join(consumer, '.next', 'cache', 'x'), 'x');
     write(path.join(consumer, '.npmrc'), 'token=secret');
     write(path.join(consumer, 'app', 'page.js'), 'export default 1;\n');
-    const tarballs = Object.values(NAMES).map(name => ({ name, version: RC_VERSION, file: `/packed/${name.split('/')[1]}.tgz` }));
+    const tarballs = Object.values(NAMES).map((name) => ({
+      name,
+      version: RC_VERSION,
+      file: `/packed/${name.split('/')[1]}.tgz`,
+    }));
 
     const copy = prepareConsumerCopy({ consumerDir: consumer, workDir: fresh('copy'), tarballs });
 

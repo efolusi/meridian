@@ -32,14 +32,20 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 // The five lockstep packages, in the order publish.yml packs them. The MCP server
 // is versioned on its own and is not part of what a consumer installs.
-export const PACKAGE_DIRS = ['dist', 'packages/tokens/dist', 'packages/icons/dist', 'packages/guard/dist', 'packages/cli/dist'];
+export const PACKAGE_DIRS = [
+  'dist',
+  'packages/tokens/dist',
+  'packages/icons/dist',
+  'packages/guard/dist',
+  'packages/cli/dist',
+];
 
 // What a consumer's installed tree and secrets must not bring into the copy.
 const SKIPPED = new Set(['node_modules', '.git', '.next', '.open-next', '.wrangler', '.turbo', '.npmrc', '.dev.vars']);
-const isSkipped = name => SKIPPED.has(name) || name === '.env' || name.startsWith('.env.');
+const isSkipped = (name) => SKIPPED.has(name) || name === '.env' || name.startsWith('.env.');
 
 const TAIL_LINES = 60;
-const tail = text => text.trim().split('\n').slice(-TAIL_LINES).join('\n');
+const tail = (text) => text.trim().split('\n').slice(-TAIL_LINES).join('\n');
 
 function readJson(file) {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -69,14 +75,17 @@ function exec(cmd, args, { cwd, env }) {
 
 /** npm pack every package folder into outDir. Returns name, version and file per package. */
 export function packPackages({ root, dirs = PACKAGE_DIRS, outDir }) {
-  const missing = dirs.filter(d => !fs.existsSync(path.join(root, d, 'package.json')));
+  const missing = dirs.filter((d) => !fs.existsSync(path.join(root, d, 'package.json')));
   if (missing.length) {
     throw new Error(`not built: ${missing.join(', ')}. Run "npm run check" (or the build_* scripts) first.`);
   }
   fs.mkdirSync(outDir, { recursive: true });
-  return dirs.map(d => {
+  return dirs.map((d) => {
     const { name, version } = readJson(path.join(root, d, 'package.json'));
-    const run = exec('npm', ['pack', `./${d}`, '--pack-destination', outDir, '--json', '--ignore-scripts'], { cwd: root, env: process.env });
+    const run = exec('npm', ['pack', `./${d}`, '--pack-destination', outDir, '--json', '--ignore-scripts'], {
+      cwd: root,
+      env: process.env,
+    });
     if (!run.ok) throw new Error(`npm pack ./${d} failed:\n${tail(run.output)}`);
     const [{ filename }] = JSON.parse(run.output.slice(run.output.indexOf('[')));
     return { name, version, file: path.join(outDir, filename) };
@@ -92,7 +101,7 @@ export function prepareConsumerCopy({ consumerDir, workDir, tarballs }) {
   const copy = path.join(workDir, 'consumer');
   fs.cpSync(consumerDir, copy, {
     recursive: true,
-    filter: src => src === consumerDir || !isSkipped(path.basename(src)),
+    filter: (src) => src === consumerDir || !isSkipped(path.basename(src)),
   });
   const manifestFile = path.join(copy, 'package.json');
   const manifest = readJson(manifestFile);
@@ -108,9 +117,15 @@ export function prepareConsumerCopy({ consumerDir, workDir, tarballs }) {
 
 function consumerSha(consumerDir) {
   try {
-    const sha = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: consumerDir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    const sha = execFileSync('git', ['rev-parse', 'HEAD'], {
+      cwd: consumerDir,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
     if (/^[0-9a-f]{40}$/.test(sha)) return sha;
-  } catch { /* not a git checkout */ }
+  } catch {
+    /* not a git checkout */
+  }
   return null;
 }
 
@@ -120,14 +135,32 @@ function consumerSha(consumerDir) {
  * { ok, stage, output, ... } so a caller can print one report line.
  * stage is the step that failed, or 'build' when everything passed.
  */
-export function runConsumerCheck({ root = ROOT, consumerDir, packageDirs = PACKAGE_DIRS, keep = false, tmpRoot = os.tmpdir(), log = console.error }) {
+export function runConsumerCheck({
+  root = ROOT,
+  consumerDir,
+  packageDirs = PACKAGE_DIRS,
+  keep = false,
+  tmpRoot = os.tmpdir(),
+  log = console.error,
+}) {
   const startedAt = Date.now();
   const consumer = readJson(path.join(consumerDir, 'package.json'));
   const packageManager = detectPackageManager(consumerDir);
   const sha = consumerSha(consumerDir);
-  const result = { ok: false, stage: 'pack', output: '', consumer: consumer.name, consumerVersion: consumer.version, consumerSha: sha, packageManager, packages: [], version: null };
+  const result = {
+    ok: false,
+    stage: 'pack',
+    output: '',
+    consumer: consumer.name,
+    consumerVersion: consumer.version,
+    consumerSha: sha,
+    packageManager,
+    packages: [],
+    version: null,
+  };
   const workDir = fs.mkdtempSync(path.join(tmpRoot, 'meridian-consumer-'));
-  const finish = (stage, ok, output = '') => Object.assign(result, { ok, stage, output, seconds: Math.round((Date.now() - startedAt) / 1000) });
+  const finish = (stage, ok, output = '') =>
+    Object.assign(result, { ok, stage, output, seconds: Math.round((Date.now() - startedAt) / 1000) });
 
   try {
     log(`pack ${packageDirs.length} packages`);
@@ -139,9 +172,9 @@ export function runConsumerCheck({ root = ROOT, consumerDir, packageDirs = PACKA
     }
     // The report keeps names and versions; the tarball paths are temporary working state.
     result.packages = tarballs.map(({ name, version }) => ({ name, version }));
-    const versions = [...new Set(result.packages.map(p => p.version))];
+    const versions = [...new Set(result.packages.map((p) => p.version))];
     if (versions.length > 1) {
-      const each = result.packages.map(p => `${p.name}@${p.version}`).join(', ');
+      const each = result.packages.map((p) => `${p.name}@${p.version}`).join(', ');
       return finish('pack', false, `the five packages move in lockstep but are at ${versions.join(' and ')}: ${each}`);
     }
     result.version = versions[0];
@@ -155,9 +188,10 @@ export function runConsumerCheck({ root = ROOT, consumerDir, packageDirs = PACKA
       GITHUB_SHA: process.env.GITHUB_SHA || sha || '0'.repeat(40),
     };
 
-    const install = packageManager === 'pnpm'
-      ? ['pnpm', ['install', '--no-frozen-lockfile']]
-      : ['npm', ['install', '--no-audit', '--no-fund']];
+    const install =
+      packageManager === 'pnpm'
+        ? ['pnpm', ['install', '--no-frozen-lockfile']]
+        : ['npm', ['install', '--no-audit', '--no-fund']];
     log(`${packageManager} install in a copy of ${consumer.name}`);
     const installed = exec(install[0], install[1], { cwd: copy, env });
     if (!installed.ok) return finish('install', false, tail(installed.output));
@@ -165,7 +199,11 @@ export function runConsumerCheck({ root = ROOT, consumerDir, packageDirs = PACKA
     // The registry version the consumer pins must not have been installed instead.
     const umbrella = readJson(path.join(copy, 'node_modules', '@efolusi', 'meridian', 'package.json'));
     if (umbrella.version !== result.version) {
-      return finish('install', false, `installed @efolusi/meridian@${umbrella.version}, expected the packed release candidate ${result.version}`);
+      return finish(
+        'install',
+        false,
+        `installed @efolusi/meridian@${umbrella.version}, expected the packed release candidate ${result.version}`,
+      );
     }
 
     log(`${packageManager} run build`);
