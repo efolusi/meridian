@@ -39,7 +39,7 @@ function GeneralTab({ notify }) {
   );
 }
 
-const MEMBERS = [['Ada Obi', 'ada@acme.co', 'Owner'], ['Femi Alade', 'femi@acme.co', 'Admin'], ['June Park', 'june@acme.co', 'Member'], ['Sol Reyes', 'sol@acme.co', 'Member']];
+const MEMBERS = [['Ada Obi', 'ada@acme.example', 'Owner'], ['Femi Alade', 'femi@acme.example', 'Admin'], ['June Park', 'june@acme.example', 'Member'], ['Sol Reyes', 'sol@acme.example', 'Member']];
 function MembersTab({ notify }) {
   return (
     <Card><CardHeader><CardTitle>Members</CardTitle><CardDescription>4 of 5 seats used on the Growth plan.</CardDescription><CardAction><Button size="sm" iconLeft="plus" onClick={() => notify('Invite sent', "We'll email them a join link.")}>Invite</Button></CardAction></CardHeader><CardContent style={{ paddingInline: 0, marginBlockEnd: 'calc(var(--card-spacing) * -1)' }}><div>

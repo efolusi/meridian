@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
+  ALLOWED_EMAILS,
   ALLOWED_HOSTS,
   allowReason,
   demoHostInventory,
+  emailViolations,
   hostnames,
   isReserved,
   ownedDomainHits,
@@ -165,5 +167,85 @@ describe('the real tree', () => {
     const { ownedViolations, unusedAllowed } = scanTree(trackedFiles());
     expect(ownedViolations.map((v) => `${v.path}:${v.line}: ${v.host}`)).toEqual([]);
     expect(unusedAllowed).toEqual([]);
+  });
+});
+
+describe('host rule: demo content and docs name only reserved or allow-listed hosts', () => {
+  it('fails on a real domain of someone else, with the files naming it', () => {
+    const { hostViolations } = scanTree([
+      { path: 'site/examples/x.jsx', text: '<SourceCard domain="acme.co" />' },
+      { path: 'README.md', text: 'see https://news.acme.com/post' },
+    ]);
+    expect(hostViolations).toEqual([
+      { host: 'acme.co', paths: ['site/examples/x.jsx'] },
+      { host: 'news.acme.com', paths: ['README.md'] },
+    ]);
+  });
+
+  it('passes reserved names and allow-listed hosts, and leaves the changelog alone', () => {
+    const { hostViolations } = scanTree([
+      { path: 'site/examples/x.jsx', text: 'https://status.acme.example https://github.com/efolusi/meridian' },
+      { path: 'CHANGELOG.md', text: 'removed acme.co' },
+    ]);
+    expect(hostViolations).toEqual([]);
+  });
+
+  it('covers docs, not only demos', () => {
+    const { hostViolations } = scanTree([{ path: 'SUPPORT.md', text: 'ask at https://forum.acme.co' }]);
+    expect(hostViolations.map((v) => v.host)).toEqual(['forum.acme.co']);
+  });
+
+  it('gives every allow-listed host its reason (checked above) and keeps the list in sync with the tree', () => {
+    const { hostViolations, unusedAllowed } = scanTree(trackedFiles());
+    expect(hostViolations).toEqual([]);
+    expect(unusedAllowed).toEqual([]);
+  });
+});
+
+describe('mailbox rule: only hi@, security@ and noreply@ at efolusi.com', () => {
+  it('names exactly the three allowed addresses, each with a reason', () => {
+    expect(ALLOWED_EMAILS.map((a) => a.email)).toEqual([
+      'hi@efolusi.com',
+      'security@efolusi.com',
+      'noreply@efolusi.com',
+    ]);
+    for (const { reason } of ALLOWED_EMAILS) expect(reason.length).toBeGreaterThan(5);
+  });
+
+  it('allows the three, in any case, and samples on reserved names', () => {
+    expect(emailViolations('hi@efolusi.com Security@Efolusi.com noreply@efolusi.com')).toEqual([]);
+    expect(emailViolations('ada@fernwick.example ada@example.com t@example.invalid x@a.test')).toEqual([]);
+  });
+
+  it('fails on any other mailbox at efolusi.com: no alias', () => {
+    for (const box of ['admin', 'ops', 'support', 'hello', 'contact', 'hi+news', 'security2']) {
+      expect(
+        emailViolations(`\nmail ${box}@efolusi.com`).map((v) => v.email),
+        box,
+      ).toEqual([`${box}@efolusi.com`]);
+    }
+  });
+
+  it('fails on a mailbox at a real domain, even one on the host allow-list', () => {
+    expect(emailViolations('ada@acme.co and dev@github.com').map((v) => v.email)).toEqual([
+      'ada@acme.co',
+      'dev@github.com',
+    ]);
+  });
+
+  it('does not take package versions or scopes for mailboxes', () => {
+    expect(emailViolations('react-dom@18.3.1 meridian-tokens@2.7.2 @efolusi/meridian @fontsource/x')).toEqual([]);
+  });
+
+  it('scans demo content and docs through scanTree, not the changelog', () => {
+    const { emailViolations: bad } = scanTree([
+      { path: 'blocks/login.html', text: 'you@company.com' },
+      { path: 'CHANGELOG.md', text: 'ops@efolusi.com' },
+    ]);
+    expect(bad).toEqual([{ path: 'blocks/login.html', line: 1, email: 'you@company.com' }]);
+  });
+
+  it('the real tree shows no other mailbox', () => {
+    expect(scanTree(trackedFiles()).emailViolations).toEqual([]);
   });
 });

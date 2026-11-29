@@ -81,7 +81,7 @@ export function DialogDemo() {
   return (
     <Dialog><DialogTrigger asChild><Button variant="secondary">Invite member</Button></DialogTrigger><DialogContent>
       <DialogHeader><DialogTitle>Invite a member</DialogTitle><DialogDescription>They get Editor access by default.</DialogDescription></DialogHeader>
-      <div className="ef-dialog__body"><Input label="Email" placeholder="kofi@company.com" iconLeft="mail" /></div>
+      <div className="ef-dialog__body"><Input label="Email" placeholder="kofi@company.example" iconLeft="mail" /></div>
       <DialogFooter><DialogClose asChild><Button variant="ghost">Cancel</Button></DialogClose><DialogClose asChild><Button>Send invite</Button></DialogClose></DialogFooter>
     </DialogContent></Dialog>
   );

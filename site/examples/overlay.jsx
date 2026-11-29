@@ -56,7 +56,7 @@ export function DrawerDemo() {
   const { Drawer, DrawerTrigger, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription, DrawerFooter, DrawerClose, Button, KeyValueList } = window.EfolusiDesignSystem_4ffc3d;
   return <Drawer><DrawerTrigger asChild><Button variant="secondary">Review order</Button></DrawerTrigger><DrawerContent>
     <DrawerHeader><DrawerTitle>Order review</DrawerTitle><DrawerDescription>Confirm the account details before dispatch.</DrawerDescription></DrawerHeader>
-    <div style={{ padding: 24 }}><KeyValueList labelWidth={110} items={[{ label: 'Plan', value: 'Scale ($499/mo)' }, { label: 'Seats', value: '38 of 50' }, { label: 'Owner', value: 'ada@acme.com', mono: true }]} /></div>
+    <div style={{ padding: 24 }}><KeyValueList labelWidth={110} items={[{ label: 'Plan', value: 'Scale ($499/mo)' }, { label: 'Seats', value: '38 of 50' }, { label: 'Owner', value: 'ada@acme.example', mono: true }]} /></div>
     <DrawerFooter><DrawerClose asChild><Button variant="secondary">Cancel</Button></DrawerClose><DrawerClose asChild><Button>Dispatch</Button></DrawerClose></DrawerFooter>
   </DrawerContent></Drawer>;
 }
@@ -64,7 +64,7 @@ export function DrawerDemo() {
 // @demo Sheet Workspace settings
 export function SheetDemo() {
   const { Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetFooter, SheetClose, Button, Input } = window.EfolusiDesignSystem_4ffc3d;
-  return <Sheet><SheetTrigger asChild><Button variant="secondary">Edit workspace</Button></SheetTrigger><SheetContent side="right"><SheetHeader><SheetTitle>Workspace settings</SheetTitle><SheetDescription>Update the details shown to your team.</SheetDescription></SheetHeader><div style={{ display: 'grid', gap: 14, padding: 24 }}><Input label="Workspace name" defaultValue="Acme Operations" /><Input label="Billing email" defaultValue="ops@acme.co" /></div><SheetFooter><SheetClose asChild><Button variant="secondary">Cancel</Button></SheetClose><SheetClose asChild><Button>Save changes</Button></SheetClose></SheetFooter></SheetContent></Sheet>;
+  return <Sheet><SheetTrigger asChild><Button variant="secondary">Edit workspace</Button></SheetTrigger><SheetContent side="right"><SheetHeader><SheetTitle>Workspace settings</SheetTitle><SheetDescription>Update the details shown to your team.</SheetDescription></SheetHeader><div style={{ display: 'grid', gap: 14, padding: 24 }}><Input label="Workspace name" defaultValue="Acme Operations" /><Input label="Billing email" defaultValue="ops@acme.example" /></div><SheetFooter><SheetClose asChild><Button variant="secondary">Cancel</Button></SheetClose><SheetClose asChild><Button>Save changes</Button></SheetClose></SheetFooter></SheetContent></Sheet>;
 }
 
 // @demo HoverCard Person preview

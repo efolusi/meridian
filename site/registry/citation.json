@@ -25,7 +25,7 @@
     {
       "path": "components/ai/Citation.prompt.md",
       "type": "registry:component",
-      "content": "# Citation / SourceList\n\nInline superscript source chips + the source list they resolve to.\n\n`\u2026fares dropped 12%<Citation index={1} href=\"https://\u2026\" title=\"IATA report\" /> this quarter.`\n`<SourceList sources={[{ index: 1, title: 'IATA quarterly report', domain: 'iata.org', url: 'https://\u2026' }]} />`\n\nNumber citations in reading order; render SourceList once at the end of the message."
+      "content": "# Citation / SourceList\n\nInline superscript source chips + the source list they resolve to.\n\n`\u2026fares dropped 12%<Citation index={1} href=\"https://\u2026\" title=\"IATA report\" /> this quarter.`\n`<SourceList sources={[{ index: 1, title: 'IATA quarterly report', domain: 'iata.example', url: 'https://\u2026' }]} />`\n\nNumber citations in reading order; render SourceList once at the end of the message."
     }
   ],
   "categories": [

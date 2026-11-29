@@ -26,7 +26,7 @@
     {
       "path": "components/code/CopyField.prompt.md",
       "type": "registry:component",
-      "content": "Read-only mono value with copy (and reveal, for secrets). For API keys, IPs, DNS records.\n\n```jsx\n<CopyField label=\"API key\" value=\"ef_live_a91xK2mQ84vT\" secret />\n<CopyField label=\"CNAME\" value=\"app.efolusi.com\" />\n```\n"
+      "content": "Read-only mono value with copy (and reveal, for secrets). For API keys, IPs, DNS records.\n\n```jsx\n<CopyField label=\"API key\" value=\"ef_live_a91xK2mQ84vT\" secret />\n<CopyField label=\"CNAME\" value=\"app.acme.example\" />\n```\n"
     }
   ],
   "categories": [

@@ -32,7 +32,7 @@ function UsageChart({ notify }) {
 
 const EVENTS = [
   ['Femi Alade', 'rotated the production API key', '2m ago', 'key-round'],
-  ['June Park', 'invited sam@acme.co as Admin', '18m ago', 'mail'],
+  ['June Park', 'invited sam@acme.example as Admin', '18m ago', 'mail'],
   ['Trading', 'closed BTC-EUR position at +2.4%', '1h ago', 'chart-candlestick'],
   ['Sol Reyes', 'created project Q3 launch plan', '3h ago', 'folder'],
   ['Infrastructure', 'pg-prod-eu failover completed', '5h ago', 'server'],

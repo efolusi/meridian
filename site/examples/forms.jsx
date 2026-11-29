@@ -209,7 +209,7 @@ export function InputDemo() {
   return (
     <div style={{ width: 320, display: 'grid', gap: 14 }}>
       <Input aria-label="Project name" placeholder="Project name" />
-      <Input label="Work email" placeholder="ada@company.com" iconLeft="mail" hint="We only use this for run alerts." />
+      <Input label="Work email" placeholder="ada@company.example" iconLeft="mail" hint="We only use this for run alerts." />
       <Input type="file" aria-label="Upload receipt" />
     </div>
   );

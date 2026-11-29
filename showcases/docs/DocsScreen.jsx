@@ -73,12 +73,12 @@ const CONTENT = {
   tools: { lede: 'Tools are what the agent can touch: your infrastructure connections, file utilities, automation nodes, and HTTP.', tags: [['clock', '3 min'], ['bot', 'AI agents']], sections: [
     ['Built-in tools', 'db.read/db.write against connected databases, ssh.exec on connected hosts, files.convert, http.fetch, and automation.render. Each call is one line in the transcript.'],
     ['Custom tools', 'Register any HTTPS endpoint as a tool with a JSON schema. The agent learns it immediately.']],
-    code: ['javascript', "fernwick.agent.tools.register({\n  name: 'refund',\n  url: 'https://api.acme.co/refund',\n  schema: { orderId: 'string', amountCents: 'number' },\n});"],
+    code: ['javascript', "fernwick.agent.tools.register({\n  name: 'refund',\n  url: 'https://api.acme.example/refund',\n  schema: { orderId: 'string', amountCents: 'number' },\n});"],
     tip: ['Danger levels', "Mark tools destructive: true and the agent always asks before calling them."] },
   connections: { lede: 'Connect clouds, databases, caches, and SSH hosts through encrypted tunnels. Nothing is stored.', tags: [['clock', '4 min'], ['server', 'Infrastructure']], sections: [
     ['Creating a tunnel', 'Console → Infrastructure → Connect resource, or the CLI below. Fernwick keeps a keepalive tunnel and health-checks it every 30 seconds.'],
     ['Health & status', 'Resources report ok / degraded / down. Degraded fires a notification and shows amber in the console; the agent avoids degraded resources unless told otherwise.']],
-    code: ['bash', 'fernwick infra connect postgres \\\n  --host db.internal.acme.co:5432 \\\n  --region eu-west-1'],
+    code: ['bash', 'fernwick infra connect postgres \\\n  --host db.internal.acme.example:5432 \\\n  --region eu-west-1'],
     tip: ['Least privilege', 'Connect with a read-only role first; add write roles per-project when needed.'] },
   dns: { lede: 'Point domains at Fernwick, and DNS records, SSL certificates, and renewals manage themselves.', tags: [['clock', '3 min'], ['globe', 'Infrastructure']], sections: [
     ['Adding a domain', 'Add the domain, copy the two records below into your registrar, and verification runs automatically, usually in under a minute.'],

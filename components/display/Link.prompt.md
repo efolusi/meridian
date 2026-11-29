@@ -2,7 +2,7 @@ Styled anchor, underlined so a link in running text is not marked by colour alon
 
 ```jsx
 <Link href="/docs">the docs</Link>
-<Link external href="https://status.efolusi.com">API status</Link>
+<Link external href="https://status.acme.example">API status</Link>
 <Link standalone href="#">Explore AI agents</Link>
 <Link variant="quiet" href="/terms">Terms</Link>
 ```
