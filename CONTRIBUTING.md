@@ -27,7 +27,9 @@ npm run check        # what CI runs: every generator, then every gate
 npm run check:fix    # same, but regenerate stale generated files first
 ```
 
-A green run proves that the committed bundle rebuilds byte for byte from source, that every generated file is fresh, that contrast, keyboard contracts, server rendering and types hold, and that the npm packages build and import cleanly.
+A green run proves that the committed bundle rebuilds byte for byte from source, that every generated file is fresh, that contrast, keyboard contracts, server rendering and types hold, that the npm packages build and import cleanly, and that the static checks pass: lint (oxlint, `.oxlintrc.json`), format (oxfmt, `.oxfmtrc.json`) and dead code.
+
+Format and dead code are ratchets, because the code was written before they existed. A file that is not in `scripts/format_baseline.json` must be formatted (`npm run format -- <file>`); a file that is in it and becomes formatted must leave it. Unused declarations are counted per file in `scripts/dead_code_baseline.json`, and a count only goes down. A new orphan script or unused devDependency fails at once.
 
 One command is the whole contract: it is the same script CI executes, so a green run here means a green run there. The only thing it cannot cover locally is the browser: open `site/_smoke.html` after demo changes; it renders every demo and reports pass/fail in the page title.
 

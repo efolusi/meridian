@@ -1,0 +1,66 @@
+{
+  // Run by scripts/check_lint.mjs, on the files scripts/static_scope.mjs lists. Not the same file as
+  // _adherence.oxlintrc.json: that one is generated and ships to consumers.
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["oxc", "unicorn", "typescript", "react"],
+  "categories": { "correctness": "error" },
+  "rules": {
+    // Hook mistakes and missing list keys are bugs in a component library, so the react plugin is on for
+    // these two. Its other correctness rules are off, because they report 100 sites in components that are
+    // written on purpose: the components keep state in refs, read refs during render, and list the
+    // dependencies of an effect by hand.
+    "react/rules-of-hooks": "error",
+    "react/jsx-key": "error",
+    "react-hooks/exhaustive-deps": "off",
+    "react/refs": "off",
+    "react/set-state-in-effect": "off",
+    "react/immutability": "off",
+    "react/use-memo": "off",
+    "react/purity": "off",
+    "react/globals": "off",
+    // The showcases run in a page that provides React as a global, so they carry no import.
+    "react/jsx-no-undef": "off",
+
+    // Dead code, not lint: scripts/check_dead_code.mjs counts these against scripts/dead_code_baseline.json.
+    "no-unused-vars": "off",
+
+    // `cond && fn()` and `cond ? a() : b()` as a statement are how this codebase writes a guarded call.
+    "no-unused-expressions": ["error", { "allowShortCircuit": true, "allowTernary": true }],
+
+    // Style advice about allocation, not a defect, and the 9 byte-identical support.js copies carry 9 sites each.
+    "unicorn/no-useless-spread": "off",
+    "unicorn/no-useless-fallback-in-spread": "off",
+    "unicorn/prefer-string-starts-ends-with": "off"
+  },
+  "overrides": [
+    {
+      // Test fixtures render static arrays of elements.
+      "files": ["tests/**"],
+      "rules": { "react/jsx-key": "off" }
+    },
+    {
+      // These strip control characters from untrusted text (a URL, a copied value, a CLI argument): matching
+      // the control range is the point of the pattern.
+      "files": [
+        "components/ai/Citation.jsx",
+        "components/ai/SourceCard.jsx",
+        "components/ai/WebPreview.jsx",
+        "packages/cli/src/cli.mjs",
+        "packages/cli/src/paths.mjs"
+      ],
+      "rules": { "no-control-regex": "off" }
+    },
+    {
+      // Reading a computed style on its own line forces a style recalculation, so a transition that
+      // hover or focus started exists before the check measures it.
+      "files": ["scripts/check_button_cascade.mjs", "scripts/check_button_link.mjs"],
+      "rules": { "no-unused-expressions": "off" }
+    },
+    {
+      // A component edit needs the bundle recompiled (CLAUDE.md); this escape is harmless, so the file is
+      // listed here until its next real edit.
+      "files": ["components/ai/RichComposer.jsx"],
+      "rules": { "no-useless-escape": "off" }
+    }
+  ]
+}
