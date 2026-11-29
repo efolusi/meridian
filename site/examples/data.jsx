@@ -43,8 +43,8 @@ export function KeyValueListDemo() {
       <KeyValueList labelWidth={130} items={[
         { label: 'Status', value: <Badge variant="success"><Icon name="circle" size={8} strokeWidth={4} data-icon="inline-start" />Healthy</Badge> },
         { label: 'Region', value: 'eu-west-1' },
-        { label: 'Endpoint', value: 'api.acme.efolusi.com', mono: true },
-        { label: 'Last deploy', value: '2h ago by ada@acme.com' },
+        { label: 'Endpoint', value: 'api.acme.example', mono: true },
+        { label: 'Last deploy', value: '2h ago by ada@acme.example' },
       ]} />
     </div>
   );

@@ -3,13 +3,13 @@ const { Card, CardContent, Badge, Button, Input, NativeSelect, NativeSelectOptio
 function CustomerActionMenu({ trigger, items, onSelect, align = 'start' }) { return <DropdownMenu><DropdownMenuTrigger asChild>{trigger}</DropdownMenuTrigger><DropdownMenuContent align={align}>{items.map((item, index) => item === 'separator' ? <DropdownMenuSeparator key={'separator-' + index} /> : <DropdownMenuItem key={item.id} disabled={item.disabled} variant={item.danger ? 'danger' : 'default'} onSelect={() => { onSelect?.(item.id); item.onClick?.(); }}>{item.icon ? <Icon name={item.icon} size={16} /> : null}{item.label}</DropdownMenuItem>)}</DropdownMenuContent></DropdownMenu>; }
 
 const SEED = [
-  ['Acme Robotics', 'ada@acmerobotics.com', 'Growth', 'Active', '$1,240', 'AI agents'],
-  ['Bloom Health', 'ops@bloomhealth.io', 'Scale', 'Active', '$3,860', 'Infrastructure'],
-  ['Cardinal Freight', 'it@cardinalfreight.com', 'Growth', 'Trial', '$0', 'Trading'],
-  ['Delta Studios', 'hello@deltastudios.tv', 'Starter', 'Active', '$96', 'Automation'],
-  ['Everline', 'admin@everline.app', 'Scale', 'Past due', '$2,410', 'Finance'],
-  ['Foundry Labs', 'team@foundrylabs.dev', 'Growth', 'Active', '$1,870', 'File tools'],
-  ['Golden Gate Coffee', 'sam@ggcoffee.com', 'Starter', 'Churned', '$0', 'AI agents'],
+  ['Acme Robotics', 'ada@acmerobotics.example', 'Growth', 'Active', '$1,240', 'AI agents'],
+  ['Bloom Health', 'ops@bloomhealth.example', 'Scale', 'Active', '$3,860', 'Infrastructure'],
+  ['Cardinal Freight', 'it@cardinalfreight.example', 'Growth', 'Trial', '$0', 'Trading'],
+  ['Delta Studios', 'hello@deltastudios.example', 'Starter', 'Active', '$96', 'Automation'],
+  ['Everline', 'admin@everline.example', 'Scale', 'Past due', '$2,410', 'Finance'],
+  ['Foundry Labs', 'team@foundrylabs.example', 'Growth', 'Active', '$1,870', 'File tools'],
+  ['Golden Gate Coffee', 'sam@ggcoffee.example', 'Starter', 'Churned', '$0', 'AI agents'],
 ].map(([name, email, plan, status, mrr, product], i) => ({ id: i + 1, name, email, plan, status, mrr, product }));
 const BADGE_CLASS = { Active: 'ef-badge--success', Trial: 'ef-badge--accent', 'Past due': 'ef-badge--warning' };
 const STATUSES = ['Any status', 'Active', 'Trial', 'Past due', 'Churned'];
@@ -119,7 +119,7 @@ function CustomersScreen({ notify }) {
       </DrawerContent></Drawer>
       <Dialog open={adding} onOpenChange={setAdding}><DialogContent><DialogHeader><DialogTitle>Add customer</DialogTitle><DialogDescription>They'll start on a 14-day trial.</DialogDescription></DialogHeader><div className="ef-dialog__body"><div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           <Input label="Company" placeholder="Acme Robotics" autoFocus value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
-          <Input label="Billing email" type="email" placeholder="ops@acme.co" iconLeft="mail" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} />
+          <Input label="Billing email" type="email" placeholder="ops@acme.example" iconLeft="mail" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} />
           <Field><FieldLabel htmlFor="customer-plan">Plan</FieldLabel><NativeSelect id="customer-plan" value={form.plan} onChange={e => setForm({ ...form, plan: e.target.value })}>{['Starter', 'Growth', 'Scale'].map(value => <NativeSelectOption key={value} value={value}>{value}</NativeSelectOption>)}</NativeSelect></Field>
         </div></div><DialogFooter><DialogClose asChild><Button variant="ghost">Cancel</Button></DialogClose><Button onClick={addCustomer}>Add customer</Button></DialogFooter></DialogContent></Dialog>
     </div>

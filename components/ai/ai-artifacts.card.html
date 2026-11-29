@@ -24,7 +24,7 @@ function Demo() {
         ]} />
       </div>
       <Sandbox title="python analyze_failures.py" status="busy" defaultOpen tabs={[
-        { id: 'out', label: 'Output', content: <pre>Loaded 12 failed deliveries{'\n'}Grouping by endpoint… 1 host: hooks.acme.io{'\n'}Computing backoff windows…</pre> },
+        { id: 'out', label: 'Output', content: <pre>Loaded 12 failed deliveries{'\n'}Grouping by endpoint… 1 host: hooks.acme.example{'\n'}Computing backoff windows…</pre> },
         { id: 'code', label: 'Code', content: <pre>{'rows = load("failures.csv")\nby_host = group(rows, "endpoint")\nprint(backoff(by_host))'}</pre> },
       ]} />
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
@@ -33,7 +33,7 @@ function Demo() {
       </div>
       <DocumentCard title="Incident summary: failed webhooks" meta="310 words" collapsedHeight={150}>
         <h3>What happened</h3>
-        <p>Between 02:10 and 02:14, 12 webhook deliveries to hooks.acme.io returned 503. The host was mid-deploy; our retry window (3 attempts over 40s) was shorter than the outage.</p>
+        <p>Between 02:10 and 02:14, 12 webhook deliveries to hooks.acme.example returned 503. The host was mid-deploy; our retry window (3 attempts over 40s) was shorter than the outage.</p>
         <h3>Fix</h3>
         <p>Backoff now stretches to 5 attempts over 6 minutes, with jitter. The failed batch was replayed at 14:06 and all 12 deliveries succeeded. No customer data was lost.</p>
         <p>Follow-up: alert when a single endpoint accounts for more than 80% of failures in any 5-minute window.</p>

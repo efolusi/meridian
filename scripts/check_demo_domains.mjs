@@ -5,16 +5,19 @@
  * Meridian 2.7.1 shipped demo URLs on a domain Efolusi does not own. Anyone can
  * register such a domain and serve what they like to every page that copies the demo.
  *
- * Two parts:
+ * Three rules:
  *
  *   1. Fails when any tracked file names efolusi.<tld> for a tld other than
  *      com. The reverse-DNS key `com.efolusi.meridian` is not a hostname and
  *      stays. The whole tree is scanned, generated files included.
- *   2. Lists every hostname in demo content that is not reserved (*.example,
- *      *.invalid, *.test, localhost, the IANA example domains) and not on
- *      ALLOWED_HOSTS, each with the files that name it. The list does not fail
- *      the gate; it is the review queue. An allow-list entry that nothing uses
- *      any more fails, so the list stays short and true.
+ *   2. Fails when demo content or docs name a hostname that is not reserved
+ *      (*.example, *.invalid, *.test, localhost, the IANA example domains) and
+ *      not on ALLOWED_HOSTS, each entry with its reason. An allow-list entry
+ *      that nothing uses any more fails, so the list stays short and true.
+ *   3. Fails when demo content or docs show a mailbox on a domain that can
+ *      receive mail, other than the three in ALLOWED_EMAILS: hi@ (contact),
+ *      security@ (security reports), noreply@ (sender), all at efolusi.com.
+ *      No alias, no other mailbox. Samples use a reserved name.
  *
  *   node scripts/check_demo_domains.mjs           run the gate
  *   node scripts/check_demo_domains.mjs --list    also print the full inventory
@@ -34,6 +37,25 @@ export const ALLOWED_HOSTS = [
   { host: 'img.shields.io', reason: 'README status badges' },
   { host: 'unpkg.com', reason: 'pinned CDN URLs in install snippets, gated by check_cdn_sri.mjs' },
   { host: 'lucide.dev', reason: 'credit and licence link for the icon set' },
+  { host: 'komando.efolusi.com', reason: 'ours: the komando product site, named as a fact in the CSP guidance' },
+  { host: 'modelcontextprotocol.io', reason: 'credit link for the Model Context Protocol the mcp/ server implements' },
+  { host: 'npmjs.com', reason: 'the npm registry, named in the release steps' },
+  { host: 'opensource.org', reason: 'licence text link (Apache-2.0)' },
+  {
+    host: 'schema.org',
+    reason: 'JSON-LD vocabulary identifier in the site metadata, an identifier that is never fetched',
+  },
+  { host: 'www.w3.org', reason: 'XML namespace of an inline SVG data URI, an identifier that is never fetched' },
+];
+
+/**
+ * The only mailboxes demo content and docs may show on a domain that can receive mail.
+ * No alias, no other mailbox. Sample addresses stay on reserved names (ada@fernwick.example).
+ */
+export const ALLOWED_EMAILS = [
+  { email: 'hi@efolusi.com', reason: 'contact shown to users' },
+  { email: 'security@efolusi.com', reason: 'security reports, after GitHub private reporting' },
+  { email: 'noreply@efolusi.com', reason: 'sender address of mail we send' },
 ];
 
 const RESERVED_TLDS = new Set(['example', 'invalid', 'test', 'localhost']);
@@ -44,8 +66,13 @@ const DEMO_SCOPE = [
   /^components\/.*(\.prompt\.md|\.card\.html|\.jsx)$/,
   /^site\/examples\//,
   /^(blocks|showcases|starters|guidelines)\//,
-  /^(README\.md|hello\.html)$/,
+  /^[A-Za-z_-]+\.(md|html)$/,
+  /^(site\/[A-Za-z]+\.dc\.html|site\/support-patches\.md|mcp\/README\.md|skills\/.*\.md|\.github\/.*\.md)$/,
+  /^llms(-full)?\.txt$/,
 ];
+
+/** Release history and licence texts quote hosts and names of the past; they are not demo content or live docs. */
+const HISTORY = new Set(['CHANGELOG.md', 'THIRD_PARTY_NOTICES.md']);
 
 /** This script and its test name the pattern they police. */
 const SELF = new Set(['scripts/check_demo_domains.mjs', 'tests/check-demo-domains.test.mjs']);
@@ -62,6 +89,9 @@ const HOST_IN_URL = `(?:https?:)?//(${LABEL}(?:\\.${LABEL})*\\.[a-z]{2,})(?![a-z
 const HOST_BARE = `(?<![a-z0-9@_/.-])(${LABEL}(?:\\.${LABEL})*\\.(?:${TLDS}))(?![a-z0-9_-]|\\.[a-z0-9])`;
 const HOST_EMAIL = `@(${LABEL}(?:\\.${LABEL})*\\.[a-z]{2,})(?![a-z0-9-])`;
 const HOSTS = new RegExp(`${HOST_IN_URL}|${HOST_EMAIL}|${HOST_BARE}`, 'gi');
+
+// A mailbox: local part, @, a host whose last label is letters (so `react@18.3.1` and `@scope/pkg` are not mailboxes).
+const EMAIL = /(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@((?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,})(?![A-Za-z0-9-])/g;
 
 const lineOf = (text, index) => text.slice(0, index).split('\n').length;
 
@@ -87,6 +117,17 @@ export function hostnames(text) {
   return found;
 }
 
+/** Every mailbox named in the text that is neither on a reserved domain nor on ALLOWED_EMAILS. */
+export function emailViolations(text) {
+  const bad = [];
+  for (const m of text.matchAll(EMAIL)) {
+    const email = m[0].toLowerCase();
+    if (isReserved(m[1]) || ALLOWED_EMAILS.some((a) => a.email === email)) continue;
+    bad.push({ line: lineOf(text, m.index), email: m[0] });
+  }
+  return bad;
+}
+
 export function isReserved(host) {
   const h = host.toLowerCase();
   if (h === 'localhost') return true;
@@ -104,7 +145,7 @@ export function demoHostInventory(files) {
   const allowedUsed = new Set();
   let reservedCount = 0;
   for (const { path, text } of files) {
-    if (!DEMO_SCOPE.some((re) => re.test(path))) continue;
+    if (HISTORY.has(path) || !DEMO_SCOPE.some((re) => re.test(path))) continue;
     for (const { host } of hostnames(text)) {
       if (isReserved(host)) reservedCount += 1;
       else if (allowReason(host)) allowedUsed.add(host);
@@ -120,13 +161,19 @@ export function demoHostInventory(files) {
 
 export function scanTree(files) {
   const ownedViolations = [];
+  const emailBad = [];
+  for (const { path, text } of files) {
+    if (SELF.has(path) || HISTORY.has(path) || !DEMO_SCOPE.some((re) => re.test(path))) continue;
+    for (const { line, email } of emailViolations(text)) emailBad.push({ path, line, email });
+  }
   for (const { path, text } of files) {
     if (SELF.has(path)) continue;
     for (const { line, host } of ownedDomainHits(text)) ownedViolations.push({ path, line, host });
   }
   const inventory = demoHostInventory(files.filter(({ path }) => !SELF.has(path)));
   const unusedAllowed = ALLOWED_HOSTS.map((e) => e.host).filter((h) => !inventory.allowedUsed.has(h));
-  return { ownedViolations, unusedAllowed, inventory };
+  const hostViolations = [...inventory.unreviewed].map(([host, paths]) => ({ host, paths }));
+  return { ownedViolations, emailViolations: emailBad, hostViolations, unusedAllowed, inventory };
 }
 
 /** Tracked text files as { path, text }. */
@@ -144,13 +191,34 @@ export function trackedFiles() {
 }
 
 function main() {
-  const { ownedViolations, unusedAllowed, inventory } = scanTree(trackedFiles());
+  const {
+    ownedViolations,
+    emailViolations: emailBad,
+    hostViolations,
+    unusedAllowed,
+    inventory,
+  } = scanTree(trackedFiles());
   const out = [];
   if (ownedViolations.length) {
     out.push(
       "A domain that is not Efolusi's own appears in the tree. Use a reserved example name " +
         '(for example demo.fernwick.example) or efolusi.com:',
       ...ownedViolations.map((v) => `  ${v.path}:${v.line}: ${v.host}`),
+    );
+  }
+  if (hostViolations.length) {
+    out.push(
+      'Demo content and docs name a domain that is not reserved and not on the allow-list. Use a *.example, ' +
+        '*.test or *.invalid name, or add the host to ALLOWED_HOSTS with its reason:',
+      ...hostViolations.map((v) => `  ${v.host}: ${v.paths.join(', ')}`),
+    );
+  }
+  if (emailBad.length) {
+    out.push(
+      'Demo content and docs show a mailbox that is not allowed. Only ' +
+        `${ALLOWED_EMAILS.map((a) => a.email).join(', ')} may appear on a real domain; use a reserved name ` +
+        '(ada@fernwick.example) for samples:',
+      ...emailBad.map((v) => `  ${v.path}:${v.line}: ${v.email}`),
     );
   }
   if (unusedAllowed.length) {
@@ -172,7 +240,7 @@ function main() {
     process.exit(1);
   }
   process.stdout.write(
-    `demo domains: ok (${unreviewed.size} unreviewed hostnames; node scripts/check_demo_domains.mjs --list)\n`,
+    `demo domains: ok (${reservedCount} reserved-name mentions, ${allowedUsed.size} allowed hosts; node scripts/check_demo_domains.mjs --list)\n`,
   );
 }
 
