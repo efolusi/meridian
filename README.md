@@ -143,6 +143,18 @@ It is deliberately **not** part of the token contract: how much air sits between
 import '@efolusi/meridian/landing.css'
 ```
 
+## Not-found page (opt-in)
+
+`not-found.css` holds the rules of the shared 404 page (`404.html`, the `.ef-notfound` classes). Only that page loads it, after `styles.css`. Until 2.7.x these rules sat in `tokens/base.css`, which apps inline as critical CSS; now they do not weigh on any other page. See [frameworks.md](guidelines/frameworks.md#a-404-page-on-a-static-site).
+
+```html
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/not-found.css">
+```
+```js
+import '@efolusi/meridian/not-found.css'
+```
+
 ## Theming & density
 
 - **Dark theme:** set `data-theme="dark"` on `<html>` or any subtree. Only semantic aliases remap (espresso surfaces, cream text, caramel links, retuned status tints); ramps stay fixed. Components are theme-safe because they style against semantic tokens only.

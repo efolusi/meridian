@@ -1,6 +1,6 @@
 {
   "name": "@efolusi/meridian-tokens",
-  "version": "2.7.3",
+  "version": "2.8.0",
   "private": true,
   "description": "Workspace source for Meridian design tokens.",
   "type": "module",

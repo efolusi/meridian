@@ -1,6 +1,6 @@
 {
   "name": "@efolusi/meridian-icons",
-  "version": "2.7.3",
+  "version": "2.8.0",
   "private": true,
   "description": "Workspace source for Meridian icons.",
   "type": "module",

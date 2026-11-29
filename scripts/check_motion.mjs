@@ -20,7 +20,7 @@ export const ALLOWLIST_FILE = 'scripts/motion_allowlist.json';
 
 // What is scanned. The vendored token files (tokens/effects.css and its neighbours) define the tokens, so
 // they hold the literals; generated files (the bundle, the registry) follow their sources.
-export const SCAN = /^(?:components\/.+\.jsx|site\/(?!registry\/).+\.(?:css|html|jsx|js)|blocks\/.+\.html|starters\/.+\.(?:html|css|js|jsx)|styles\.css|landing\.css|tokens\/(?:base|layers)\.css)$/;
+export const SCAN = /^(?:components\/.+\.jsx|site\/(?!registry\/).+\.(?:css|html|jsx|js)|blocks\/.+\.html|starters\/.+\.(?:html|css|js|jsx)|styles\.css|landing\.css|not-found\.css|tokens\/(?:base|layers)\.css)$/;
 
 // CSS (transition-duration: …), a style object (transitionDuration: '…') and an assignment (el.style.transition = '…').
 // `=` must not start `==` or `===`, which compare.

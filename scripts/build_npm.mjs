@@ -182,6 +182,10 @@ for (const f of fs.readdirSync(path.join(ROOT, 'tokens')).sort()) {
 // every product re-deriving its own clamp.
 files.set('landing.css', fs.readFileSync(path.join(ROOT, 'landing.css'), 'utf8'));
 
+// The opt-in not-found layer (MD210): the rules of the shared 404 page, which only that page loads.
+// They sat in tokens/base.css, which apps inline as critical CSS.
+files.set('not-found.css', fs.readFileSync(path.join(ROOT, 'not-found.css'), 'utf8'));
+
 files.set('tokens.json', fs.readFileSync(path.join(ROOT, 'tokens.json'), 'utf8'));
 files.set('tailwind.preset.cjs', fs.readFileSync(path.join(ROOT, 'tailwind.preset.js'), 'utf8'));
 
@@ -229,6 +233,7 @@ files.set('package.json', JSON.stringify({
     // Explicit, because the './*' pattern would rewrite it to components.css.js.
     './components.css': './components.css',
     './landing.css': './landing.css',
+    './not-found.css': './not-found.css',
     './tokens/*': './tokens/*',
     // Tools read this directly; without an entry the './*' pattern rewrites it
     // to package.json.js and the read fails.

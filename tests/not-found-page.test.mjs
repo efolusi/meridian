@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest'
 // in the head before the stylesheet, so a saved efolusi-theme is applied before the first paint.
 const page = readFileSync('404.html', 'utf8')
 const base = readFileSync('tokens/base.css', 'utf8')
+const notFoundCss = readFileSync('not-found.css', 'utf8')
 const guide = readFileSync('guidelines/frameworks.md', 'utf8')
 
 describe('404.html, the shared not-found page', () => {
@@ -23,8 +24,8 @@ describe('404.html, the shared not-found page', () => {
     expect(head.indexOf('<script src="/browser/theme-init.js">')).toBeLessThan(head.indexOf('<link rel="stylesheet"'))
   })
 
-  it('loads one stylesheet and no framework', () => {
-    expect(page.match(/<link rel="stylesheet"[^>]*>/g)).toEqual(['<link rel="stylesheet" href="/styles.css">'])
+  it('loads two stylesheets, styles.css then not-found.css (MD210), and no framework', () => {
+    expect(page.match(/<link rel="stylesheet"[^>]*>/g)).toEqual(['<link rel="stylesheet" href="/styles.css">', '<link rel="stylesheet" href="/not-found.css">'])
   })
 
   it('says the same thing in English and in Indonesian, each section with its own lang and one link home', () => {
@@ -40,10 +41,11 @@ describe('404.html, the shared not-found page', () => {
     expect(page).toContain('src="/assets/favicon.svg" alt=""')
   })
 
-  it('has every ef-notfound class it uses in tokens/base.css', () => {
+  it('has every ef-notfound class it uses in not-found.css, and tokens/base.css carries none of them (MD210)', () => {
     const used = [...new Set(page.match(/ef-notfound[\w-]*/g))]
     expect(used.length).toBeGreaterThan(0)
-    for (const cls of used) expect(base, cls).toContain(`.${cls}`)
+    for (const cls of used) expect(notFoundCss, cls).toContain(`.${cls}`)
+    expect(base).not.toContain('ef-notfound')
   })
 })
 
@@ -51,7 +53,7 @@ describe('404.html, the shared not-found page', () => {
 // A fixed two-column grid put a single section in the left half. One column per section, as many as there are sections, does not.
 // Measured in a real browser, 375 to 1920px: scripts/check_not_found.mjs.
 describe('the language grid of the 404 page (MD149)', () => {
-  const wide = base.slice(base.indexOf('@media (min-width:880px){.ef-notfound__langs'))
+  const wide = notFoundCss.slice(notFoundCss.indexOf('@media (min-width:880px){.ef-notfound__langs'))
   it('is one column per section from 880px, not two fixed columns', () => {
     expect(wide).toMatch(/\.ef-notfound__langs\{[^}]*grid-auto-flow:column;grid-auto-columns:1fr/)
     expect(wide).not.toMatch(/\.ef-notfound__langs\{[^}]*grid-template-columns/)
