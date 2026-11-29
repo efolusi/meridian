@@ -4,10 +4,11 @@
 
 Semver level: PATCH.
 
-Meridian 2.7.3 fixes demo content and the gate only (MD208): no component, token or style changes.
+Meridian 2.7.3 fixes demo content, the gate and one starter's layout (MD208): no component, token or style changes.
 
 - **Demo content names only reserved example hosts (MD208).** 24 hostnames in demos, blocks, showcases, starters, guidelines and docs examples are now `*.example` names: the domains of other companies (`acme.co`, `acme.com`, `acmerobotics.com`, `company.com`, `acme.statuspage.io`, the customer names in the console showcase), the third-party hosts `iata.org` and `i.pravatar.cc`, and the sample hosts on `efolusi.com` (`status.`, `hooks.`, `api.`, `app.`, `edge.`). The same thing has the same name everywhere (`status.acme.example`, `hooks.acme.example`, `api.acme.example`). The avatar demo uses an inline SVG instead of a photo from a third-party host.
 - **The gate now fails on an unreviewed host and on any other mailbox (MD208).** `scripts/check_demo_domains.mjs` fails when demo content or docs name a host that is not `*.example`, `*.test`, `*.invalid`, `localhost`, an IANA example domain or an `ALLOWED_HOSTS` entry with its reason, and when they show a mailbox on a real domain other than `hi@efolusi.com` (contact), `security@efolusi.com` (security reports) and `noreply@efolusi.com` (sender). Samples stay on reserved names such as `ada@fernwick.example`. Docs are in scope now, not only demos.
+- **The Customer detail starter fits a 320px phone with the longer example host (MD208).** `starters/dashboard/CustomerDetail.dc.html`: on a phone the Activity and Details cards sit in one `1fr` column, and a grid child keeps `min-width:auto`, so the unbreakable `k.mensah@bloomhealth.example` made the column 336px wide inside a 288px box and the page scrolled sideways by 31px. The cards now take `min-width:0` and the Activity cells `overflow-wrap:anywhere`, so any long value wraps. The same fix is in `.cd-kpis`. The starter smoke (`scripts/smoke_starters.mjs`) caught it; its assertions are unchanged.
 - design-tokens stays vendored at v0.10.0 (no token changes). The bundle and the size budget are unchanged.
 - **What a consumer does.** Bump `@efolusi/meridian` to exactly 2.7.3. Nothing changes for a page that uses the library. A page that copied a demo shows the new example names.
 
