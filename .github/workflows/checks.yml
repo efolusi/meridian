@@ -81,6 +81,8 @@ jobs:
         run: '"$RUNNER_TEMP/pw-node" scripts/check_reduced_motion.mjs'
       - name: Menus take focus, answer the keyboard and keep text clear of the mark
         run: '"$RUNNER_TEMP/pw-node" scripts/check_menu_focus.mjs'
+      - name: Dialog, Drawer and Popover open from the keyboard, trap or route Tab, close on Escape and lock the page scroll
+        run: '"$RUNNER_TEMP/pw-node" scripts/check_overlay_keyboard.mjs'
       - name: A stacked hero pair of buttons has one width
         run: '"$RUNNER_TEMP/pw-node" scripts/check_hero_pair.mjs'
       - name: The shared 404 page follows the stored theme and centres its languages
