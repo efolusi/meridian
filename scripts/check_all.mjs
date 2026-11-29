@@ -111,6 +111,10 @@ const GATES = [
   ['Guard package imports and CLI', 'node', ['scripts/check_pkg_guard.mjs']],
   ['Indonesian descriptions cover the registry', 'node', ['scripts/check_descriptions_id.mjs']],
   ['Types compile', 'node', ['scripts/check_types.mjs']],
+  ['Static check helpers', 'node', ['--test', 'scripts/static_checks.test.mjs']],
+  ['Lint (oxlint)', 'node', ['scripts/check_lint.mjs']],
+  ['Format (oxfmt), baseline only shrinks', 'node', ['scripts/check_format.mjs']],
+  ['Dead code: unused declarations, orphan scripts, unused devDependencies', 'node', ['scripts/check_dead_code.mjs']],
   // Last, because it packs every dist/ the steps above built. showOutput: its result line is the release report line.
   ...(CONSUMER_DIR
     ? [['Consumer builds on the packed release candidate', 'node', ['scripts/check_consumer_build.mjs', '--consumer', CONSUMER_DIR], { showOutput: true }]]
