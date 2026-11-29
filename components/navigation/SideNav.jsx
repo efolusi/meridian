@@ -106,7 +106,7 @@ function LinkRow({ row, text, close }) {
       <span className="ef-sidenav__row-text">{label}</span>
       {external ? (
         <>
-          <Icon name="external-link" size={14} className="ef-sidenav__row-end" />
+          <Icon name="external-link" size={16} className="ef-sidenav__row-end" />
           <span className="ef-sidenav__sr">{`, ${text.newTab}`}</span>
         </>
       ) : null}
@@ -124,6 +124,8 @@ function AccountFoot({ account, collapsed, lang, labels, menuItems, onSignOut })
   const [minWidth, setMinWidth] = React.useState(0);
   const cardRef = React.useRef(null);
   const rows = account.items;
+  // The card's width goes to the panel as a custom property through the CSSOM (a style attribute is not allowed in a component).
+  const floor = (node) => { if (node && minWidth) node.style.setProperty('--ef-sidenav-menu-min', `${minWidth}px`); };
   // The menu is at least as wide as the card it opens from (216px in the rail, the drawer's width on a phone).
   const change = (next) => { setOpen(next); if (next) setMinWidth(Math.round(cardRef.current?.getBoundingClientRect().width || 0)); };
   const theme = (row, key) => (
@@ -159,7 +161,7 @@ function AccountFoot({ account, collapsed, lang, labels, menuItems, onSignOut })
         <DropdownMenuTrigger asChild>
           <AccountCard ref={cardRef} interactive name={account.name} email={account.email} image={account.image} compact={collapsed} />
         </DropdownMenuTrigger>
-        <DropdownMenuContent side="top" align="start" sideOffset={8} className="ef-sidenav__menu" style={minWidth ? { '--ef-sidenav-menu-min': `${minWidth}px` } : undefined}>
+        <DropdownMenuContent side="top" align="start" sideOffset={8} className="ef-sidenav__menu" ref={floor}>
           {rows ? (
             <>
               {rows.map((row, i) => {

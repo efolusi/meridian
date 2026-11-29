@@ -70,7 +70,7 @@ function Demo() {
                 { id: 'billing', label: 'Billing', icon: 'credit-card' },
               ]},
             ]}
-            account={{ name: 'Ada Obi', email: 'ada@example.com' }} onSignOut={() => {}} />
+            account={{ name: 'Ada Obi', email: 'ada@example.com', items: [{ kind: 'text', label: 'ada@example.com' }, { kind: 'theme' }, { kind: 'divider' }, { kind: 'link', id: 'help', label: 'Help', icon: 'life-buoy', href: '#help' }, { kind: 'divider' }] }} onSignOut={() => {}} />
           <div style={{ flex: 1, background: 'var(--surface-page)' }}>
             <TopNav title="Overview">
               <Input size="sm" placeholder="Search… ⌘K" iconLeft="search" style={{ width: 200 }} />
