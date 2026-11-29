@@ -1572,7 +1572,7 @@ Loading placeholder that accepts native div attributes, consumer classes, and re
 </section>
 ```
 
-Pass `shimmer` for a light band that sweeps across the block instead of a pulse. With reduced motion both variants show a still block.
+Pass `shimmer` for a light band that sweeps across the block instead of a pulse. With reduced motion neither sweeps: both pulse slowly in place, so the placeholder never looks frozen.
 
 ```jsx
 <Skeleton shimmer style={{ width: '100%', height: 12 }} />
@@ -1589,7 +1589,7 @@ Compose repeated text placeholders explicitly so their rhythm and final-line wid
 
 ```ts
 export interface SkeletonProps extends React.HTMLAttributes<HTMLDivElement> {
-  /** A light band sweeps across the block instead of the block pulsing. Reduced motion shows a still block. @default false */
+  /** A light band sweeps across the block instead of the block pulsing. Reduced motion drops the sweep for a slow pulse in place. @default false */
   shimmer?: boolean;
 }
 export declare const Skeleton: React.ForwardRefExoticComponent<SkeletonProps & React.RefAttributes<HTMLDivElement>>;

@@ -1,16 +1,16 @@
 {
   "totals": {
     "@efolusi/meridian": {
-      "bytes": 390097,
-      "gzip": 89282
+      "bytes": 390125,
+      "gzip": 89297
     },
     "dist/components.css": {
-      "bytes": 276342,
-      "gzip": 39294
+      "bytes": 277221,
+      "gzip": 39390
     },
     "_ds_bundle.js": {
-      "bytes": 969757,
-      "gzip": 178561
+      "bytes": 970683,
+      "gzip": 178812
     }
   },
   "modules": [
@@ -458,8 +458,8 @@
         "TableCell",
         "TableCaption"
       ],
-      "bytes": 52466,
-      "gzip": 10272
+      "bytes": 52494,
+      "gzip": 10287
     },
     {
       "module": "dates/Calendar.js",

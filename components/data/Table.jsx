@@ -47,6 +47,9 @@ const CSS = `
 .ef-table__msg{padding:var(--space-8) var(--table-pad-x);text-align:center;font-size:var(--text-md);color:var(--text-muted)}
 .ef-table__skel{height:12px;border-radius:var(--radius-sm);background:var(--surface-sunken);animation:ef-table-pulse 1.2s var(--ease-standard) infinite}
 @keyframes ef-table-pulse{50%{opacity:.45}}
+@keyframes ef-table-calm{0%,100%{opacity:1}50%{opacity:.6}}
+@media (prefers-reduced-motion:reduce){.ef-table__skel{background:var(--border-default);animation:ef-table-calm var(--dur-loop-slow) var(--ease-standard) infinite}}
+@media (forced-colors:active){.ef-table__skel{forced-color-adjust:none;background:GrayText}}
 `;
 
 const compare = (a, b) => {
@@ -151,7 +154,7 @@ export const Table = React.forwardRef(function Table({
   return (
     <div ref={mergeRefs(ref, wrapRef, wrapEl)} {...scrollRegion} {...rest}
       className={`ef-table-wrap${stickyHeader || maxHeight ? ' ef-table-wrap--sticky' : ''}`} style={style}>
-      <table className={`ef-table${dense ? ' ef-table--dense' : ''}${stickyHeader ? ' ef-table--sticky' : ''}${className ? ' ' + className : ''}`}>
+      <table aria-busy={loading ? 'true' : undefined} className={`ef-table${dense ? ' ef-table--dense' : ''}${stickyHeader ? ' ef-table--sticky' : ''}${className ? ' ' + className : ''}`}>
         <thead><tr>
           {selectable ? (
             <th className="ef-table__sel">
