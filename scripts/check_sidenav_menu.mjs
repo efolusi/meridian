@@ -89,29 +89,34 @@ const render = ({ lang, legacy, scene }) => {
   const App = () => {
     const [v, setV] = React.useState('settings');
     const nav = h(C.SideNav, {
-        storageKey: null,
-        ...(scene === 'collapsed' ? { collapsed: true } : {}),
-        brand: 'Meridian',
-        lang,
-        value: v,
-        onChange: setV,
-        onSignOut: () => {},
-        account: { name: 'Ayu Lestari Wulandari', email, ...(legacy ? {} : { items }) },
-        menuItems: [{ id: 'admin', label: T.admin, icon: 'layout-dashboard', onSelect: () => {} }],
-        groups: [
-          {
-            items: [
-              { id: 'home', label: T.overview, icon: 'house' },
-              { id: 'settings', label: T.settings, icon: 'settings' },
-            ],
-          },
-        ],
-      });
+      storageKey: null,
+      ...(scene === 'collapsed' ? { collapsed: true } : {}),
+      brand: 'Meridian',
+      lang,
+      value: v,
+      onChange: setV,
+      onSignOut: () => {},
+      account: { name: 'Ayu Lestari Wulandari', email, ...(legacy ? {} : { items }) },
+      menuItems: [{ id: 'admin', label: T.admin, icon: 'layout-dashboard', onSelect: () => {} }],
+      groups: [
+        {
+          items: [
+            { id: 'home', label: T.overview, icon: 'house' },
+            { id: 'settings', label: T.settings, icon: 'settings' },
+          ],
+        },
+      ],
+    });
     if (scene === 'drawer')
       return h(
         C.Drawer,
         { open: true, direction: 'left' },
-        h(C.DrawerContent, { style: { width: '100%', maxWidth: '100%', padding: 0 } }, h(C.DrawerTitle, { style: { position: 'absolute', clip: 'rect(0 0 0 0)' } }, 'Menu'), h('div', { style: { height: '100vh', display: 'flex' } }, nav)),
+        h(
+          C.DrawerContent,
+          { style: { width: '100%', maxWidth: '100%', padding: 0 } },
+          h(C.DrawerTitle, { style: { position: 'absolute', clip: 'rect(0 0 0 0)' } }, 'Menu'),
+          h('div', { style: { height: '100vh', display: 'flex' } }, nav),
+        ),
       );
     return h('div', { style: { display: 'flex', height: '100vh' } }, nav);
   };
@@ -124,7 +129,10 @@ const measureTheme = (theme) => {
   const parse = (s) => {
     const m = s.match(/^rgba?\(([^)]+)\)$/) || s.match(/^color\(srgb ([^)]+)\)$/);
     if (!m) throw new Error(`colour not understood: ${s}`);
-    const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number);
+    const p = m[1]
+      .split(/[ ,/]+/)
+      .filter(Boolean)
+      .map(Number);
     const rgb = s.startsWith('rgb') ? p.slice(0, 3).map((v) => v / 255) : p.slice(0, 3);
     return [...rgb, p.length > 3 ? p[3] : 1];
   };
@@ -137,7 +145,8 @@ const measureTheme = (theme) => {
     return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
   };
   const ratio = (a, b) => {
-    const x = lum(a), y = lum(b);
+    const x = lum(a),
+      y = lum(b);
     return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
   };
   const ground = (el) => {
@@ -164,13 +173,25 @@ const measureTheme = (theme) => {
   const other = theme === 'dark' ? 'light' : 'dark';
   const panelCss = 'color-mix(in srgb,var(--material-tint) calc(var(--material-thick) * 100%),transparent)';
   const menu = document.querySelector('[role=menu]');
-  const texts = [...menu.querySelectorAll('.ef-sidenav__menu-text,.ef-dropdown-menu__label,.ef-sidenav__choice-label,.ef-sidenav__option,[role=menuitem]')]
+  const texts = [
+    ...menu.querySelectorAll(
+      '.ef-sidenav__menu-text,.ef-dropdown-menu__label,.ef-sidenav__choice-label,.ef-sidenav__option,[role=menuitem]',
+    ),
+  ]
     .filter((el) => el.textContent.trim() && !el.querySelector('.ef-sidenav__option'))
     .map((el) => {
       const g = ground(el);
       const fg = over(parse(getComputedStyle(el).color), g);
       const on = el.getAttribute('aria-checked') === 'true';
-      return { name: el.textContent.trim().slice(0, 28), kind: el.classList.contains('ef-sidenav__option') ? (on ? 'chosen pill' : 'other pill') : el.className.split(' ')[0].replace('ef-', ''), ratio: ratio(fg, g) };
+      return {
+        name: el.textContent.trim().slice(0, 28),
+        kind: el.classList.contains('ef-sidenav__option')
+          ? on
+            ? 'chosen pill'
+            : 'other pill'
+          : el.className.split(' ')[0].replace('ef-', ''),
+        ratio: ratio(fg, g),
+      };
     });
   const choiceRows = [...menu.querySelectorAll('.ef-sidenav__choice')];
   const chosen = choiceRows.map((row) => row.querySelector('[aria-checked=true]')?.textContent.trim());
@@ -178,13 +199,21 @@ const measureTheme = (theme) => {
   const f = document.activeElement;
   if (f && f.closest('.ef-sidenav__choice')) {
     const shadow = getComputedStyle(f).boxShadow;
-    const layers = [...shadow.matchAll(/((?:rgba?|color)\([^)]*\))\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+(-?[\d.]+)px/g)].map((m) => ({ c: parse(m[1]), spread: Number(m[5]) }));
+    const layers = [
+      ...shadow.matchAll(/((?:rgba?|color)\([^)]*\))\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+(-?[\d.]+)px/g),
+    ].map((m) => ({ c: parse(m[1]), spread: Number(m[5]) }));
     const band = layers.sort((a, b) => b.spread - a.spread)[0];
     const g = ground(f.closest('.ef-sidenav__choice'));
     ring = band && { shadow, ratio: ratio(over(band.c, g), g) };
   }
   const chosenPill = menu.querySelector('.ef-sidenav__option[aria-checked=true]');
-  const pillEdge = chosenPill && { pillGroundVsPanel: ratio(over(parse(getComputedStyle(chosenPill).backgroundColor), ground(chosenPill.parentElement)), ground(chosenPill.parentElement)), borderVsPanel: ratio(parse(getComputedStyle(chosenPill).borderTopColor), ground(chosenPill.parentElement)) };
+  const pillEdge = chosenPill && {
+    pillGroundVsPanel: ratio(
+      over(parse(getComputedStyle(chosenPill).backgroundColor), ground(chosenPill.parentElement)),
+      ground(chosenPill.parentElement),
+    ),
+    borderVsPanel: ratio(parse(getComputedStyle(chosenPill).borderTopColor), ground(chosenPill.parentElement)),
+  };
   return {
     rootTheme: document.documentElement.getAttribute('data-theme'),
     panelBg: getComputedStyle(menu).backgroundColor,
@@ -230,198 +259,230 @@ try {
     cases.push({ width: 1280, theme, lang: 'en', legacy: false, scene: 'rail', how: 'device' });
   }
   for (const { width, theme, lang, legacy, scene, how } of cases) {
-          const where = `${scene === 'rail' ? '' : `${scene}, `}${width}px ${theme}${how === 'device' ? ' (device scheme, no stored choice)' : ''} ${lang}${legacy ? ' (today’s props)' : ''}`;
-          const ctx = await browser.newContext({
-            viewport: { width, height: 760 },
-            reducedMotion: 'reduce',
-            colorScheme: how === 'device' ? theme : theme === 'dark' ? 'light' : 'dark',
-          });
-          // The visitor's choice, set the documented way before any page script runs. The device scheme above is the
-          // opposite of the case on purpose, so a page that merely follows the device shows the wrong theme and the check fails.
-          if (how === 'stored')
-            await ctx.addInitScript((t) => {
-              try {
-                localStorage.setItem('efolusi-theme', t);
-              } catch {}
-            }, theme);
-          const page = await ctx.newPage();
-          const problems = [];
-          page.on('pageerror', (e) => problems.push(`page error: ${e.message}`));
-          await page.route(`${ORIGIN}/**`, async (route) => {
-            const pathname = decodeURIComponent(new URL(route.request().url()).pathname);
-            if (pathname === '/') return route.fulfill({ status: 200, contentType: 'text/html', body: page0() });
-            const file = path.join(root, pathname);
-            if (!file.startsWith(root)) return route.fulfill({ status: 403, body: '' });
-            try {
-              await route.fulfill({
-                status: 200,
-                contentType: types[path.extname(file)] || 'application/octet-stream',
-                body: await readFile(file),
-              });
-            } catch {
-              await route.fulfill({ status: 404, body: '' });
-            }
-          });
-          await page.goto(`${ORIGIN}/`, { waitUntil: 'load' });
-          await page.evaluate(({ fn, args }) => window.eval(`(${fn})`)(args), {
-            fn: render.toString(),
-            args: { lang, legacy, scene },
-          });
-          const card = page.locator('[data-slot="account-card"]');
-          await card.focus();
-          await page.keyboard.press('Enter');
-          await page.waitForSelector('[role=menu]', { state: 'visible' });
-          await page
-            .waitForFunction(() => document.activeElement?.getAttribute('role')?.startsWith('menuitem'), null, {
-              timeout: 2000,
-            })
-            .catch(() => {});
+    const where = `${scene === 'rail' ? '' : `${scene}, `}${width}px ${theme}${how === 'device' ? ' (device scheme, no stored choice)' : ''} ${lang}${legacy ? ' (today’s props)' : ''}`;
+    const ctx = await browser.newContext({
+      viewport: { width, height: 760 },
+      reducedMotion: 'reduce',
+      colorScheme: how === 'device' ? theme : theme === 'dark' ? 'light' : 'dark',
+    });
+    // The visitor's choice, set the documented way before any page script runs. The device scheme above is the
+    // opposite of the case on purpose, so a page that merely follows the device shows the wrong theme and the check fails.
+    if (how === 'stored')
+      await ctx.addInitScript((t) => {
+        try {
+          localStorage.setItem('efolusi-theme', t);
+        } catch {}
+      }, theme);
+    const page = await ctx.newPage();
+    const problems = [];
+    page.on('pageerror', (e) => problems.push(`page error: ${e.message}`));
+    await page.route(`${ORIGIN}/**`, async (route) => {
+      const pathname = decodeURIComponent(new URL(route.request().url()).pathname);
+      if (pathname === '/') return route.fulfill({ status: 200, contentType: 'text/html', body: page0() });
+      const file = path.join(root, pathname);
+      if (!file.startsWith(root)) return route.fulfill({ status: 403, body: '' });
+      try {
+        await route.fulfill({
+          status: 200,
+          contentType: types[path.extname(file)] || 'application/octet-stream',
+          body: await readFile(file),
+        });
+      } catch {
+        await route.fulfill({ status: 404, body: '' });
+      }
+    });
+    await page.goto(`${ORIGIN}/`, { waitUntil: 'load' });
+    await page.evaluate(({ fn, args }) => window.eval(`(${fn})`)(args), {
+      fn: render.toString(),
+      args: { lang, legacy, scene },
+    });
+    const card = page.locator('[data-slot="account-card"]');
+    await card.focus();
+    await page.keyboard.press('Enter');
+    await page.waitForSelector('[role=menu]', { state: 'visible' });
+    await page
+      .waitForFunction(() => document.activeElement?.getAttribute('role')?.startsWith('menuitem'), null, {
+        timeout: 2000,
+      })
+      .catch(() => {});
 
-          if (SHOTS) {
-            await page.waitForTimeout(250);
-            await page.screenshot({
-              path: path.join(SHOTS, `after-${legacy ? 'today-' : ''}${scene === 'rail' ? '' : `${scene}-`}${how === 'device' ? 'device-' : ''}${theme}-${lang}-${width}.png`),
-            });
-          }
+    if (SHOTS) {
+      await page.waitForTimeout(250);
+      await page.screenshot({
+        path: path.join(
+          SHOTS,
+          `after-${legacy ? 'today-' : ''}${scene === 'rail' ? '' : `${scene}-`}${how === 'device' ? 'device-' : ''}${theme}-${lang}-${width}.png`,
+        ),
+      });
+    }
 
+    // 0. The theme is the one the case names, and it is really painted.
+    const look = await page.evaluate(measureTheme, theme);
+    assert.equal(
+      look.rootTheme,
+      theme,
+      `${where}: the page root carries data-theme="${look.rootTheme}", not "${theme}"`,
+    );
+    assert.equal(
+      look.panelBg,
+      look.expectedBg,
+      `${where}: the menu panel is ${look.panelBg}, the ${theme} token gives ${look.expectedBg}`,
+    );
+    assert.notEqual(
+      look.panelBg,
+      look.otherBg,
+      `${where}: the menu panel is painted like the other theme (${look.otherBg})`,
+    );
+    assert.equal(
+      look.pageBg,
+      look.expectedPage,
+      `${where}: the page ground is ${look.pageBg}, the ${theme} token gives ${look.expectedPage}`,
+    );
+    assert.notEqual(look.pageBg, look.otherPage, `${where}: the page ground is the other theme's (${look.otherPage})`);
+    ok(4);
+    for (const t of look.texts)
+      assert.ok(
+        t.ratio >= 4.5,
+        `${where}: "${t.name}" (${t.kind}) is ${t.ratio.toFixed(2)}:1 on its ground, under 4.5:1`,
+      );
+    assert.ok(look.texts.length >= (legacy ? 3 : 9), `${where}: only ${look.texts.length} texts were measured`);
+    ok(look.texts.length);
+    if (!legacy) {
+      const theme_ = theme === 'dark' ? (lang === 'id' ? 'Gelap' : 'Dark') : lang === 'id' ? 'Terang' : 'Light';
+      assert.equal(look.chosen[0], theme_, `${where}: the Theme row has ${look.chosen[0]} chosen, not ${theme_}`);
+      assert.equal(
+        look.chosen[1],
+        lang === 'id' ? 'Indonesia' : 'English',
+        `${where}: the Language row has ${look.chosen[1]} chosen`,
+      );
+      assert.ok(
+        look.ring && look.ring.ratio >= 3,
+        `${where}: the focus ring is ${look.ring?.ratio.toFixed(2)}:1 on its ground, under 3:1 (${look.ring?.shadow})`,
+      );
+      ok(3);
+    }
+    if (process.env.LOOK)
+      console.log(
+        `${where}: ${JSON.stringify({ look: { ...look, texts: look.texts.map((t) => `${t.kind} ${t.name} ${t.ratio.toFixed(2)}`) } })}`,
+      );
 
-          // 0. The theme is the one the case names, and it is really painted.
-          const look = await page.evaluate(measureTheme, theme);
-          assert.equal(look.rootTheme, theme, `${where}: the page root carries data-theme="${look.rootTheme}", not "${theme}"`);
-          assert.equal(look.panelBg, look.expectedBg, `${where}: the menu panel is ${look.panelBg}, the ${theme} token gives ${look.expectedBg}`);
-          assert.notEqual(look.panelBg, look.otherBg, `${where}: the menu panel is painted like the other theme (${look.otherBg})`);
-          assert.equal(look.pageBg, look.expectedPage, `${where}: the page ground is ${look.pageBg}, the ${theme} token gives ${look.expectedPage}`);
-          assert.notEqual(look.pageBg, look.otherPage, `${where}: the page ground is the other theme's (${look.otherPage})`);
-          ok(4);
-          for (const t of look.texts)
-            assert.ok(t.ratio >= 4.5, `${where}: "${t.name}" (${t.kind}) is ${t.ratio.toFixed(2)}:1 on its ground, under 4.5:1`);
-          assert.ok(look.texts.length >= (legacy ? 3 : 9), `${where}: only ${look.texts.length} texts were measured`);
-          ok(look.texts.length);
-          if (!legacy) {
-            const theme_ = theme === 'dark' ? (lang === 'id' ? 'Gelap' : 'Dark') : lang === 'id' ? 'Terang' : 'Light';
-            assert.equal(look.chosen[0], theme_, `${where}: the Theme row has ${look.chosen[0]} chosen, not ${theme_}`);
-            assert.equal(look.chosen[1], lang === 'id' ? 'Indonesia' : 'English', `${where}: the Language row has ${look.chosen[1]} chosen`);
-            assert.ok(look.ring && look.ring.ratio >= 3, `${where}: the focus ring is ${look.ring?.ratio.toFixed(2)}:1 on its ground, under 3:1 (${look.ring?.shadow})`);
-            ok(3);
-          }
-          if (process.env.LOOK) console.log(`${where}: ${JSON.stringify({ look: { ...look, texts: look.texts.map((t) => `${t.kind} ${t.name} ${t.ratio.toFixed(2)}`) } })}`);
-
-          // 1. The width.
-          const m = await page.evaluate(() => {
-            const r = (el) => el.getBoundingClientRect();
-            const menu = document.querySelector('[role=menu]'),
-              c = document.querySelector('[data-slot="account-card"]');
-            const mr = r(menu);
-            const overflowing = [...menu.querySelectorAll('[role^=menuitem],.ef-sidenav__choice')]
-              .filter((el) => r(el).right > mr.right + 0.5)
-              .map((el) => el.textContent.trim());
-            const pillsOut = [...menu.querySelectorAll('.ef-sidenav__option')]
-              .filter((el) => r(el).right > mr.right || r(el).left < mr.left)
-              .map((el) => el.textContent);
+    // 1. The width.
+    const m = await page.evaluate(() => {
+      const r = (el) => el.getBoundingClientRect();
+      const menu = document.querySelector('[role=menu]'),
+        c = document.querySelector('[data-slot="account-card"]');
+      const mr = r(menu);
+      const overflowing = [...menu.querySelectorAll('[role^=menuitem],.ef-sidenav__choice')]
+        .filter((el) => r(el).right > mr.right + 0.5)
+        .map((el) => el.textContent.trim());
+      const pillsOut = [...menu.querySelectorAll('.ef-sidenav__option')]
+        .filter((el) => r(el).right > mr.right || r(el).left < mr.left)
+        .map((el) => el.textContent);
+      return {
+        width: mr.width,
+        left: mr.left,
+        right: mr.right,
+        card: r(c).width,
+        vw: innerWidth,
+        overflowing,
+        pillsOut,
+        scrollX: document.documentElement.scrollWidth - innerWidth,
+      };
+    });
+    assert.ok(m.width >= 208 - 0.5, `${where}: the menu is ${m.width}px wide, under the 208px floor`);
+    assert.ok(
+      m.width >= m.card - 0.5,
+      `${where}: the menu (${m.width}px) is narrower than the account card (${m.card}px)`,
+    );
+    assert.ok(m.width <= m.vw - 16 + 0.5, `${where}: the menu (${m.width}px) is wider than the viewport minus 16px`);
+    assert.ok(
+      m.left >= 0 && m.right <= m.vw,
+      `${where}: the menu leaves the viewport (${m.left} to ${m.right} of ${m.vw})`,
+    );
+    assert.deepEqual(m.pillsOut, [], `${where}: a pill leaves the menu`);
+    assert.equal(m.scrollX, 0, `${where}: the page scrolls sideways by ${m.scrollX}px`);
+    ok(6);
+    if (legacy) {
+      assert.ok(m.width > 128, `${where}: today's menu is still 128px wide`);
+      ok();
+    } else {
+      // 2. The choice row has no ground; the chosen pill is lifted and semibold.
+      const row = page.locator('.ef-sidenav__choice').first();
+      await row.hover();
+      const rowBg = await row.evaluate((el) => getComputedStyle(el).backgroundColor);
+      assert.match(rowBg, /rgba\(0, 0, 0, 0\)|transparent/, `${where}: the Theme row has a ground at hover (${rowBg})`);
+      const pills = await page.evaluate(() =>
+        [...document.querySelectorAll('.ef-sidenav__choice')].map((row) =>
+          [...row.querySelectorAll('.ef-sidenav__option')].map((p) => {
+            const cs = getComputedStyle(p);
             return {
-              width: mr.width,
-              left: mr.left,
-              right: mr.right,
-              card: r(c).width,
-              vw: innerWidth,
-              overflowing,
-              pillsOut,
-              scrollX: document.documentElement.scrollWidth - innerWidth,
+              text: p.textContent,
+              on: p.getAttribute('aria-checked') === 'true',
+              weight: Number(cs.fontWeight),
+              shadow: cs.boxShadow,
+              bg: cs.backgroundColor,
             };
-          });
-          assert.ok(m.width >= 208 - 0.5, `${where}: the menu is ${m.width}px wide, under the 208px floor`);
-          assert.ok(
-            m.width >= m.card - 0.5,
-            `${where}: the menu (${m.width}px) is narrower than the account card (${m.card}px)`,
-          );
-          assert.ok(
-            m.width <= m.vw - 16 + 0.5,
-            `${where}: the menu (${m.width}px) is wider than the viewport minus 16px`,
-          );
-          assert.ok(
-            m.left >= 0 && m.right <= m.vw,
-            `${where}: the menu leaves the viewport (${m.left} to ${m.right} of ${m.vw})`,
-          );
-          assert.deepEqual(m.pillsOut, [], `${where}: a pill leaves the menu`);
-          assert.equal(m.scrollX, 0, `${where}: the page scrolls sideways by ${m.scrollX}px`);
-          ok(6);
-          if (legacy) {
-            assert.ok(m.width > 128, `${where}: today's menu is still 128px wide`);
-            ok();
-          } else {
-            // 2. The choice row has no ground; the chosen pill is lifted and semibold.
-            const row = page.locator('.ef-sidenav__choice').first();
-            await row.hover();
-            const rowBg = await row.evaluate((el) => getComputedStyle(el).backgroundColor);
-            assert.match(
-              rowBg,
-              /rgba\(0, 0, 0, 0\)|transparent/,
-              `${where}: the Theme row has a ground at hover (${rowBg})`,
-            );
-            const pills = await page.evaluate(() =>
-              [...document.querySelectorAll('.ef-sidenav__choice')].map((row) =>
-                [...row.querySelectorAll('.ef-sidenav__option')].map((p) => {
-                  const cs = getComputedStyle(p);
-                  return {
-                    text: p.textContent,
-                    on: p.getAttribute('aria-checked') === 'true',
-                    weight: Number(cs.fontWeight),
-                    shadow: cs.boxShadow,
-                    bg: cs.backgroundColor,
-                  };
-                }),
-              ),
-            );
-            for (const row of pills) {
-              const on = row.find((p) => p.on),
-                off = row.find((p) => !p.on);
-              assert.ok(
-                on.weight >= 600 && off.weight < 600,
-                `${where}: the chosen pill ${on.text} is ${on.weight}, the other ${off.weight}`,
-              );
-              assert.notEqual(on.shadow, 'none', `${where}: the chosen pill ${on.text} is not lifted`);
-              assert.notEqual(on.bg, off.bg, `${where}: the chosen pill has the same ground as the other`);
-            }
-            ok(4);
+          }),
+        ),
+      );
+      for (const row of pills) {
+        const on = row.find((p) => p.on),
+          off = row.find((p) => !p.on);
+        assert.ok(
+          on.weight >= 600 && off.weight < 600,
+          `${where}: the chosen pill ${on.text} is ${on.weight}, the other ${off.weight}`,
+        );
+        assert.notEqual(on.shadow, 'none', `${where}: the chosen pill ${on.text} is not lifted`);
+        assert.notEqual(on.bg, off.bg, `${where}: the chosen pill has the same ground as the other`);
+      }
+      ok(4);
 
-            // 3. The keyboard: the pills in order, Space picks and the menu stays open.
-            const names = [];
-            await page.evaluate(() => document.querySelector('[role=menu] [role=menuitemradio]').focus());
-            for (let i = 0; i < 4; i += 1) {
-              names.push(await page.evaluate(() => document.activeElement.textContent.trim()));
-              await page.keyboard.press('ArrowDown');
-            }
-            assert.deepEqual(
-              names,
-              [...(lang === 'id' ? ['Terang', 'Gelap'] : ['Light', 'Dark']), 'Indonesia', 'English'],
-              `${where}: the arrows walk the pills in order (${names})`,
-            );
-            const other = theme === 'light' ? 'dark' : 'light';
-            await page.evaluate(
-              (t) =>
-                [...document.querySelectorAll('[role=menu] [role=menuitemradio]')]
-                  .find((el) => el.closest('.ef-sidenav__choice').textContent.length && el.textContent.trim() === t)
-                  ?.focus(),
-              other === 'dark' ? (lang === 'id' ? 'Gelap' : 'Dark') : lang === 'id' ? 'Terang' : 'Light',
-            );
-            await page.keyboard.press('Space');
-            await page.waitForFunction((t) => document.documentElement.getAttribute('data-theme') === t, other, {
-              timeout: 2000,
-            });
-            assert.equal(await page.locator('[role=menu]').count(), 1, `${where}: the menu closed after a pick`);
-            ok(3);
-          }
-          // 4. Escape closes the menu and focus returns to the card.
-          await page.keyboard.press('Escape');
-          await page.waitForSelector('[role=menu]', { state: 'detached' });
-          assert.equal(
-            await page.evaluate(() => document.activeElement?.getAttribute('data-slot')),
-            'account-card',
-            `${where}: Escape does not return focus to the card`,
-          );
-          assert.deepEqual(problems, [], `${where}: ${problems.join('; ')}`);
-          ok(2);
-          await ctx.close();
+      // 3. The keyboard: the pills in order, Space picks and the menu stays open.
+      const names = [];
+      await page.evaluate(() => document.querySelector('[role=menu] [role=menuitemradio]').focus());
+      for (let i = 0; i < 4; i += 1) {
+        names.push(await page.evaluate(() => document.activeElement.textContent.trim()));
+        await page.keyboard.press('ArrowDown');
+      }
+      assert.deepEqual(
+        names,
+        [...(lang === 'id' ? ['Terang', 'Gelap'] : ['Light', 'Dark']), 'Indonesia', 'English'],
+        `${where}: the arrows walk the pills in order (${names})`,
+      );
+      const other = theme === 'light' ? 'dark' : 'light';
+      await page.evaluate(
+        (t) =>
+          [...document.querySelectorAll('[role=menu] [role=menuitemradio]')]
+            .find((el) => el.closest('.ef-sidenav__choice').textContent.length && el.textContent.trim() === t)
+            ?.focus(),
+        other === 'dark' ? (lang === 'id' ? 'Gelap' : 'Dark') : lang === 'id' ? 'Terang' : 'Light',
+      );
+      await page.keyboard.press('Space');
+      await page.waitForFunction((t) => document.documentElement.getAttribute('data-theme') === t, other, {
+        timeout: 2000,
+      });
+      assert.equal(await page.locator('[role=menu]').count(), 1, `${where}: the menu closed after a pick`);
+      ok(3);
+    }
+    // 4. Escape closes the menu and focus returns to the card.
+    await page.keyboard.press('Escape');
+    await page.waitForSelector('[role=menu]', { state: 'detached' });
+    assert.equal(
+      await page.evaluate(() => document.activeElement?.getAttribute('data-slot')),
+      'account-card',
+      `${where}: Escape does not return focus to the card`,
+    );
+    if (scene === 'drawer') {
+      assert.equal(
+        await page.locator('[role=dialog]').count(),
+        1,
+        `${where}: Escape in the menu closed the drawer too`,
+      );
+      ok();
+    }
+    assert.deepEqual(problems, [], `${where}: ${problems.join('; ')}`);
+    ok(2);
+    await ctx.close();
   }
   console.log(`sidenav account menu: ${checked} checks passed in Chromium`);
 } finally {
