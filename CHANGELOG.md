@@ -1,11 +1,16 @@
 # Changelog
 
-## Unreleased
+## v2.9.1 - 2026-11-30
+
+Semver level: PATCH.
+
+Meridian 2.9.1 fixes a long `AlertAction` label that left a 320px card and widened the page (MD218). At normal content nothing changes: a short label is the same size as before, every demo has the same layout at 1280px, and the visual baselines do not move.
 
 - **A long `AlertAction` label wraps inside the `Alert` instead of leaving it (MD218).** Measured in a consumer at 320px with Indonesian text: the action button "Saya sudah membaca dan menyetujui" was 274px wide, ran from x=61 to x=335, left the card and widened the page to 335px. Cause: `.ef-btn` is `white-space:nowrap` with a fixed height (`--control-h-*`), and the Alert gave the Button in `.ef-alert__action` no way to give way, so a label wider than the text column of the card (the grid track is `minmax(0,1fr)`) stuck out of it and out of the page. Now a Button inside `.ef-alert__action` has `max-width:100%` and `white-space:normal`; for the sizes xs to xl its height is `auto` with the size's `--control-h-*` as a `min-height` (and `padding-block:var(--space-0-5)` for sm to xl), centred text. A short label is the same size as the same Button outside an Alert (measured for every size), so nothing changes at 1280px; the visual baselines do not move. The `link` variant and the icon sizes keep their own height. A browser check, `scripts/check_alert_action.mjs`, measures it at 320, 560 and 1280px, with and without the icon, light and dark.
 - **Bundle size (MD218).** Against main at 2.9.0: `_ds_bundle.js` +1,039 bytes (980,289 to 981,328), `dist/components.css` +1,039 bytes (280,823 to 281,862), the npm package total +1,039 bytes (1,675,933 to 1,676,972), `tokens/base.css` and the CLI package unchanged; `scripts/size_budget.json` is re-recorded to these sizes.
 - **Left open, in the MD218 row.** `CardFooter` with two buttons, one of them with this label, still leaves a 320px card (the footer is a non-wrapping flex row); the fix is `flex-wrap` on `.ef-card__footer` and needs its own picture and decision.
 - design-tokens stays vendored at v0.10.0 (no token changes).
+- **What a consumer does.** Bump `@efolusi/meridian` to exactly 2.9.1. A product that worked around the overflow (a `max-width` or `white-space` override on the Alert button, or a shorter label) deletes the workaround. Nothing else changes.
 
 ## v2.9.0 - 2026-11-30
 
