@@ -1,6 +1,6 @@
 # Collapsible
 
-Panel disclosure composable dengan state controlled maupun uncontrolled, dukungan keyboard native, kondisi disabled, dan content yang dapat dipaksa tetap terpasang.
+Composable disclosure panel with controlled and uncontrolled state, native keyboard support, a disabled state, and content that can be forced to stay mounted.
 
 ```jsx
 <Collapsible defaultOpen>
@@ -9,4 +9,4 @@ Panel disclosure composable dengan state controlled maupun uncontrolled, dukunga
 </Collapsible>
 ```
 
-Selalu susun trigger dan content secara eksplisit agar struktur interaksi tetap terlihat di source.
+Always compose the trigger and content explicitly so the interaction structure stays visible in the source.

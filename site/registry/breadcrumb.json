@@ -2,7 +2,7 @@
   "name": "breadcrumb",
   "type": "registry:ui",
   "title": "Breadcrumb + BreadcrumbList + BreadcrumbItem + BreadcrumbLink + BreadcrumbPage + BreadcrumbSeparator + BreadcrumbEllipsis",
-  "description": "Path trail composable dengan root navigasi, ordered list, item, link, halaman aktif, separator, dan ellipsis.",
+  "description": "Composable path trail with a navigation root, ordered list, item, link, current page, separator, and ellipsis.",
   "dependencies": [
     "react"
   ],
@@ -25,7 +25,7 @@
     {
       "path": "components/navigation/Breadcrumbs.prompt.md",
       "type": "registry:component",
-      "content": "# Breadcrumb\n\nPath trail composable dengan root navigasi, ordered list, item, link, halaman aktif, separator, dan ellipsis.\n\n```jsx\n<Breadcrumb>\n  <BreadcrumbList>\n    <BreadcrumbItem><BreadcrumbLink href=\"/docs\">Docs</BreadcrumbLink></BreadcrumbItem>\n    <BreadcrumbSeparator />\n    <BreadcrumbItem><BreadcrumbPage>Components</BreadcrumbPage></BreadcrumbItem>\n  </BreadcrumbList>\n</Breadcrumb>\n```\n"
+      "content": "# Breadcrumb\n\nComposable path trail with a navigation root, ordered list, item, link, current page, separator, and ellipsis.\n\n```jsx\n<Breadcrumb>\n  <BreadcrumbList>\n    <BreadcrumbItem><BreadcrumbLink href=\"/docs\">Docs</BreadcrumbLink></BreadcrumbItem>\n    <BreadcrumbSeparator />\n    <BreadcrumbItem><BreadcrumbPage>Components</BreadcrumbPage></BreadcrumbItem>\n  </BreadcrumbList>\n</Breadcrumb>\n```\n"
     }
   ],
   "categories": [
