@@ -3,7 +3,7 @@ import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSy
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, describe, expect, it, vi } from 'vitest'
-import { FORBIDDEN_PATHS, PUBLIC_PATHS, buildWorkerAssets } from '../scripts/build_worker_assets.mjs'
+import { FORBIDDEN_PATHS, MAX_HEADER_RULES, PUBLIC_PATHS, buildWorkerAssets } from '../scripts/build_worker_assets.mjs'
 
 // Each build clones and archives the whole repository, which takes longer than the 30 s default while the
 // full check runs its other test files in parallel.
@@ -286,6 +286,33 @@ describe('_headers is the one source of response headers', () => {
         for (const [name, values] of Object.entries(headersFor(`/browser/${version}/${file}`, built))) expect(values, `${version}/${file} ${name}`).toHaveLength(1)
       }
     }
+  })
+
+  it('gives an unpublished version and the unversioned path neither the immutable header nor CORS', () => {
+    const { text: built } = builtHeaders()
+    for (const path of ['/browser/9.9.9/marketing.js', '/browser/marketing.js']) {
+      const h = headersFor(path, built)
+      expect(h['cache-control'], path).not.toEqual(expect.arrayContaining([expect.stringContaining('immutable')]))
+      expect(h['access-control-allow-origin'], path).toBeUndefined()
+    }
+  })
+
+  // The tags of this repository, plus one more release: the _headers the next tag would build.
+  // Needs the tags in the checkout (the checks workflow fetches them).
+  const realTags = execFileSync('git', ['tag', '--list', 'v*'], { encoding: 'utf8' }).split('\n').filter(Boolean)
+  let builtReal
+  afterAll(() => { if (builtReal) rmSync(builtReal.dir, { recursive: true, force: true }) })
+
+  it.skipIf(!realTags.length)('keeps at least 20 header rules of headroom over the real tags plus one more release', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'meridian-worker-real-'))
+    builtReal = { dir }
+    execFileSync('git', ['clone', '--quiet', '--no-hardlinks', `file://${process.cwd()}`, dir])
+    const run = (...args) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid', ...args], { cwd: dir, encoding: 'utf8' })
+    run('tag', 'v99.0.0')
+    const out = buildWorkerAssets(run('rev-parse', 'HEAD').trim(), dir)
+    const count = parseHeaders(readFileSync(join(out, '_headers'), 'utf8')).length
+    expect(count).toBeLessThanOrEqual(MAX_HEADER_RULES)
+    expect(MAX_HEADER_RULES - count, `${count} rules of ${MAX_HEADER_RULES}`).toBeGreaterThanOrEqual(20)
   })
 
   it('fails the build before _headers passes the 100 rules Workers read', () => {
