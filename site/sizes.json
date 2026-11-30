@@ -1,16 +1,16 @@
 {
   "totals": {
     "@efolusi/meridian": {
-      "bytes": 393433,
-      "gzip": 90174
+      "bytes": 393548,
+      "gzip": 90205
     },
     "dist/components.css": {
-      "bytes": 283190,
-      "gzip": 40511
+      "bytes": 282176,
+      "gzip": 40423
     },
     "_ds_bundle.js": {
-      "bytes": 983649,
-      "gzip": 182568
+      "bytes": 982780,
+      "gzip": 182239
     }
   },
   "modules": [
@@ -536,8 +536,8 @@
         "CardFooter",
         "Card"
       ],
-      "bytes": 1928,
-      "gzip": 621
+      "bytes": 1951,
+      "gzip": 636
     },
     {
       "module": "display/Carousel.js",
@@ -605,8 +605,8 @@
         "ItemHeader",
         "ItemFooter"
       ],
-      "bytes": 3750,
-      "gzip": 1071
+      "bytes": 3773,
+      "gzip": 1085
     },
     {
       "module": "display/Kbd.js",
@@ -702,8 +702,8 @@
         "AlertDescription",
         "AlertAction"
       ],
-      "bytes": 46058,
-      "gzip": 7700
+      "bytes": 46081,
+      "gzip": 7716
     },
     {
       "module": "feedback/AlertDialog.js",
@@ -722,8 +722,8 @@
         "AlertDialogCancel",
         "AlertDialogAction"
       ],
-      "bytes": 7780,
-      "gzip": 2781
+      "bytes": 7803,
+      "gzip": 2811
     },
     {
       "module": "feedback/Banner.js",
@@ -1138,8 +1138,8 @@
         "Hero",
         "HeroAccent"
       ],
-      "bytes": 1333,
-      "gzip": 631
+      "bytes": 1356,
+      "gzip": 648
     },
     {
       "module": "marketing/LanguageSwitch.js",

@@ -37,7 +37,11 @@ export const Hero = React.forwardRef(function Hero(
       <div className="ef-hero__inner">
         <Heading className="ef-hero__title">{title}</Heading>
         {sub ? <p className="ef-hero__sub">{sub}</p> : null}
-        {actions ? <div className="ef-hero__actions">{actions}</div> : null}
+        {actions ? (
+          <div className="ef-hero__actions" data-wrap-buttons="">
+            {actions}
+          </div>
+        ) : null}
         {proof ? <div className="ef-hero__proof">{proof}</div> : null}
         {children}
       </div>

@@ -101,6 +101,19 @@ const DEPENDENCY_FIELDS = ['dependencies', 'devDependencies', 'optionalDependenc
 
 const posix = (p) => p.split(path.sep).join('/');
 
+// With `sharedWorkspaceLockfile: false` pnpm prints one list per package and keeps one lockfile per package.
+// The gate reads one lockfile, so that setting is refused here with its name rather than a parser error (MD227).
+function listedProjects(stdout) {
+  try {
+    return JSON.parse(stdout);
+  } catch {
+    throw new Error(
+      'pnpm did not print one list of the workspace packages. With sharedWorkspaceLockfile: false it prints one per package ' +
+        'and keeps one lockfile per package; the gate reads one lockfile, so it cannot check that workspace.',
+    );
+  }
+}
+
 /**
  * The package directories of a workspace consumer, relative and with "/", the root "."
  * first. The members come from the package manager itself (`pnpm ls -r`, `npm exec
@@ -123,7 +136,7 @@ export function findWorkspaceDirs(dir, packageManager = detectPackageManager(dir
   if (!run.ok) throw new Error(`could not list the workspace packages with ${packageManager}:\n${tail(run.output)}`);
   const listed =
     packageManager === 'pnpm'
-      ? JSON.parse(run.stdout).map((project) => project.path)
+      ? listedProjects(run.stdout).map((project) => project.path)
       : run.stdout
           .split('\n')
           .map((line) => line.trim())
@@ -241,7 +254,8 @@ export function pinnedPackages(copy, names, members = findWorkspaceDirs(copy)) {
 const unquote = (text) => text.trim().replace(/^(['"])(.*)\1$/, '$2');
 
 // The two parts of a pnpm lockfile the gate reads: `importers` (workspace dir to its direct
-// dependencies' versions) and `packages` (key to version, integrity and tarball or folder).
+// dependencies' versions) and `packages` (key to version, integrity, tarball or folder, and the
+// dependencies a tarball bundles).
 function parsePnpmLock(lockText) {
   const importers = new Map();
   const packages = new Map();
@@ -267,6 +281,19 @@ function parsePnpmLock(lockText) {
         entry = {};
         packages.set(unquote(text.replace(/:$/, '')), entry);
       } else if (indent === 4 && text.startsWith('version:')) entry.version = unquote(text.slice('version:'.length));
+      else if (indent === 4 && text.startsWith('bundledDependencies:')) {
+        // A block list (the items follow), a flow list, or `true` for every dependency.
+        const rest = text.slice('bundledDependencies:'.length).trim();
+        entry.bundled =
+          rest === 'true'
+            ? true
+            : rest
+                .replace(/^\[|\]$/g, '')
+                .split(',')
+                .map(unquote)
+                .filter(Boolean);
+      } else if (indent === 6 && Array.isArray(entry.bundled) && text.startsWith('- '))
+        entry.bundled.push(unquote(text.slice(2)));
       else if (indent === 4 && text.startsWith('resolution:')) {
         entry.integrity = text.match(/integrity:\s*([^,}\s]+)/)?.[1];
         entry.tarball = text.match(/tarball:\s*([^,}\s]+)/)?.[1];
@@ -374,6 +401,16 @@ export function lockfileCopyProblems({ copy, packageManager, version, tarballs }
   const text = fs.readFileSync(lockFile, 'utf8');
   if (packageManager === 'pnpm') {
     for (const [key, entry] of parsePnpmLock(text).packages) {
+      // A bundled copy sits inside the dependency's tarball: the lockfile lists no package for it (MD225).
+      if (entry.bundled === true) {
+        problems.push(
+          `${lockName}: ${key} bundles all its dependencies, so the lockfile cannot say whether one is Meridian`,
+        );
+      } else {
+        for (const bundled of entry.bundled ?? [])
+          if (integrity.has(bundled))
+            problems.push(`${lockName}: ${key} bundles ${bundled}, so it brings its own copy`);
+      }
       const at = key.indexOf('@', 1);
       const name = key.slice(0, at);
       if (!integrity.has(name)) continue;
