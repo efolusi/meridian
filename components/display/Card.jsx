@@ -23,7 +23,16 @@ const CSS = `
 .ef-card__description{font-size:var(--text-sm);line-height:var(--leading-relaxed);color:var(--text-muted)}
 .ef-card__action{grid-column:2;grid-row:1/span 2;align-self:start;justify-self:end}
 .ef-card__content{padding-inline:var(--card-spacing)}
-.ef-card__footer{display:flex;align-items:center;gap:var(--space-2);padding:var(--card-spacing);border-top:1px solid var(--border-default);background:var(--surface-subtle);border-end-start-radius:var(--radius-md);border-end-end-radius:var(--radius-md)}
+.ef-card__footer{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2);padding:var(--card-spacing);border-top:1px solid var(--border-default);background:var(--surface-subtle);border-end-start-radius:var(--radius-md);border-end-end-radius:var(--radius-md)}
+/* The footer wraps onto a second row when its buttons do not fit, and a label wider than the row wraps inside its own button instead of
+   leaving the card (MD220). The Button is nowrap with a fixed height, so two long labels, or one label wider than the footer, were cut off by
+   the card. Inside the footer it may wrap, with its size's height as the minimum, so a short label looks as it always did. */
+.ef-card__footer .ef-btn{max-width:100%;white-space:normal}
+.ef-card__footer .ef-btn--xs:not(.ef-btn--link){height:auto;min-height:var(--control-h-xs);text-align:center}
+.ef-card__footer .ef-btn--sm:not(.ef-btn--link){height:auto;min-height:var(--control-h-sm);padding-block:var(--space-0-5);text-align:center}
+.ef-card__footer .ef-btn--md:not(.ef-btn--link){height:auto;min-height:var(--control-h-md);padding-block:var(--space-0-5);text-align:center}
+.ef-card__footer .ef-btn--lg:not(.ef-btn--link){height:auto;min-height:var(--control-h-lg);padding-block:var(--space-0-5);text-align:center}
+.ef-card__footer .ef-btn--xl:not(.ef-btn--link){height:auto;min-height:var(--control-h-xl);padding-block:var(--space-0-5);text-align:center}
 `;
 
 function cx(base, className) {

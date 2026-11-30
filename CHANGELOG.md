@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- **A `CardFooter` wraps its buttons, and a long label wraps inside its own `Button` (MD220).** Found in the pattern search of MD218. Measured at 320px with Indonesian text in a Card: two buttons, "Saya sudah membaca dan menyetujui" (274px) and "Batal", ran to x=381 in a card that ends at x=304 and a footer whose inner edge is x=287; two medium labels ("Simpan semua perubahan", "Batalkan perubahan") ran to x=398; a single long label ran to x=307. The page did not widen only because the card has `overflow:hidden`: it cut the button off instead. Cause: `.ef-card__footer` was a non-wrapping flex row and `.ef-btn` is `white-space:nowrap` with a fixed height (`--control-h-*`), so nothing could give way. Now the footer has `flex-wrap:wrap` (the second button drops to a second row only when the two do not fit), and a Button inside `.ef-card__footer` has `max-width:100%` and `white-space:normal`; for the sizes xs to xl its height is `auto` with the size's `--control-h-*` as a `min-height` (and `padding-block:var(--space-0-5)` for sm to xl), centred text, as in the `Alert` action (MD218). A short label is the same size as the same Button outside a Card (measured for every size) and two short buttons stay on one row at 320px, so nothing changes at 1280px; the visual baselines do not move. The `link` variant and the icon sizes keep their own height. `Button` itself is unchanged: it still does not wrap outside the `Alert` action and the Card footer (decided in the MD220 note: a global change would reach every Button in the product, such as toolbars and joined button groups). **What a consumer does:** nothing; remove any `flex-wrap` or `white-space` override you put on a Card footer or its buttons. A browser check, `scripts/check_card_footer.mjs`, measures it at 320, 560 and 1280px, light and dark (red on main with 18 failed checks, green after).
+- **Bundle size (MD220).** Against the MD218 state on main: `_ds_bundle.js` +1,156 bytes (981,328 to 982,484), `dist/components.css` +1,156 bytes (281,862 to 283,018), the npm package total +1,156 bytes (1,676,972 to 1,678,128), `tokens/base.css` and the CLI package unchanged; `scripts/size_budget.json` is re-recorded to these sizes.
+- design-tokens stays vendored at v0.10.0 (no token changes).
+
 ## v2.9.1 - 2026-11-30
 
 Semver level: PATCH.

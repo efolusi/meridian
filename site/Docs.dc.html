@@ -308,6 +308,10 @@ class Component extends DCLogic {
         p('Open an issue describing the gap, agree on the API in the thread, then submit the three files plus a specimen entry. Versioning and release policy live in guidelines/governance.md; the full contribution guide is CONTRIBUTING.md at the repo root.', 'Buka issue yang menjelaskan celahnya, sepakati API di thread, lalu kirim ketiga berkas plus entri spesimen. Kebijakan versioning dan rilis ada di guidelines/governance.md; panduan kontribusi lengkap ada di CONTRIBUTING.md di root repo.'),
       ] },
       { group: 'Reference', id: 'changelog', title: 'Changelog', lede: 'Notable changes, newest first. Full history in CHANGELOG.md.', blocks: [
+        h2('unreleased', 'Unreleased', 'Belum dirilis'),
+        list([
+          ['A CardFooter wraps its buttons and a long label inside the Card (MD220).', 'With two long labels, or one label wider than the footer, the second button left a 320px card and the card cut it off. The footer now wraps onto a second row when its buttons do not fit, and a Button inside it wraps a label wider than the row, keeping its size height as a minimum. Short labels do not move, and Button itself is unchanged outside the footer.'],
+        ]),
         h2('v291', '2.9.1 (November 2026)', '2.9.1 (November 2026)'),
         list([
           ['A long AlertAction label wraps inside the Alert (MD218).', 'The Button kept white-space:nowrap and a fixed height inside the Alert, so "Saya sudah membaca dan menyetujui" (274px) left a 320px card and widened the page. The label now wraps, and the Button keeps its size height as a minimum, so a short label is unchanged.', 'Label AlertAction yang panjang turun ke baris berikutnya di dalam Alert (MD218).', 'Di dalam Alert, Button tetap white-space:nowrap dengan tinggi tetap, sehingga "Saya sudah membaca dan menyetujui" (274px) keluar dari kartu 320px dan melebarkan halaman. Kini label turun ke baris berikutnya, dan tinggi ukuran Button menjadi tinggi minimumnya, sehingga label pendek tidak berubah.'],
