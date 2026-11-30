@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **The `Recent activity` dividers of the dashboard starter run the full width (MD249). Starter files, no component, token or bundle change.** In `starters/dashboard/Dashboard.dc.html` (rows 1 and 2) and `starters/dashboard/CustomerDetail.dc.html` (rows 1 to 3 of `Activity`) the time cell had no `border-bottom`, so each divider stopped at the time column: about 180px short at 1280px. The time cell now carries the same `border-bottom:1px solid var(--border-default)` as the first cell. All nine journeys were read for the same pattern (a bordered table row with a cell that has no border): these two files were the only ones. `tests/apps-starters-contract.test.mjs` fails on any such row. Starters are copied by consumers: a product that copied either page copies the fix by copying the page again, or by adding the same `border-bottom` to the time cell of every row except the last.
+
 ## v2.9.4 - 2026-12-01
 
 Semver level: PATCH.
