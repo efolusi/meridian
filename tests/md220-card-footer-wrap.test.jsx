@@ -29,14 +29,24 @@ describe('the CardFooter wraps', () => {
   });
 
   it('Button itself is unchanged: it still does not wrap outside a container that allows it', () => {
-    const button = readFileSync('components/forms/Button.jsx', 'utf8');
-    expect(button).toContain('white-space:nowrap');
+    const button = readFileSync('components/forms/Button.jsx', 'utf8').split('\n');
+    const base = button.find((line) => line.startsWith('.ef-btn{display:inline-flex')) ?? '';
+    expect(base).toContain('white-space:nowrap');
   });
 
   it('only tokens are used: no raw length or colour in the new rules', () => {
     const added = rules.filter((l) => l.includes('.ef-card__footer .ef-btn'));
     expect(added.length).toBeGreaterThanOrEqual(6);
-    for (const l of added) expect(l).not.toMatch(/\d+px|#[0-9a-f]{3,8}\b|rgb\(/i);
+    // The one literal is the 1px sm padding (see the next test); every other length is a token.
+    for (const l of added) expect(l.replace('padding-block:1px', '')).not.toMatch(/\d+px|#[0-9a-f]{3,8}\b|rgb\(/i);
+  });
+
+  // At compact density sm is 24px high (tokens/spacing.css). A 2px padding-block makes a short sm label 25.5px there
+  // (13px x 1.5 line height + 4px + 2px border), so sm uses 1px (23.5px, under the 24px minimum). The browser check measures it in compact density.
+  it('sm keeps a 1px padding-block, so a short label is still its minimum height at compact density', () => {
+    const line = rule(`.ef-card__footer .ef-btn--sm:not(.ef-btn--link){`);
+    expect(line).toContain('padding-block:1px');
+    expect(line).not.toContain('padding-block:var(--space-0-5)');
   });
 });
 

@@ -248,6 +248,65 @@ describe('a choice row (Theme, Language)', () => {
     expect(at()).toBe('Dark');
   });
 
+  // A row of three: in a row of two, +1 and -1 land on the same pill, so the direction (and the RTL swap) can only be seen with three.
+  const sizeRow = [
+    {
+      kind: 'choice',
+      id: 'size',
+      label: 'Density',
+      value: 'b',
+      options: [
+        { value: 'a', label: 'Roomy' },
+        { value: 'b', label: 'Normal' },
+        { value: 'c', label: 'Tight' },
+      ],
+    },
+  ];
+  it('a row of three, left to right: ArrowRight goes to the next pill, ArrowLeft to the previous one, both wrap', () => {
+    rail({ account: account(sizeRow) });
+    openAt('Roomy');
+    press('ArrowRight');
+    expect(at()).toBe('Normal');
+    press('ArrowRight');
+    expect(at()).toBe('Tight');
+    press('ArrowRight');
+    expect(at()).toBe('Roomy');
+    press('ArrowLeft');
+    expect(at()).toBe('Tight');
+    press('ArrowLeft');
+    expect(at()).toBe('Normal');
+  });
+
+  it('a row of three under dir=rtl: ArrowLeft goes to the next pill, ArrowRight to the previous one, both wrap', () => {
+    render(
+      <DirectionProvider dir="rtl">
+        <SideNav groups={groups} value="home" account={account(sizeRow)} onSignOut={() => {}} />
+      </DirectionProvider>,
+    );
+    openAt('Roomy');
+    press('ArrowLeft');
+    expect(at()).toBe('Normal');
+    press('ArrowLeft');
+    expect(at()).toBe('Tight');
+    press('ArrowLeft');
+    expect(at()).toBe('Roomy');
+    press('ArrowRight');
+    expect(at()).toBe('Tight');
+    press('ArrowRight');
+    expect(at()).toBe('Normal');
+  });
+
+  it('leaves an arrow with Ctrl, Meta, Shift or Alt to the browser: focus stays on the pill', () => {
+    rail({ account: account(sizeRow) });
+    openAt('Normal');
+    for (const mod of ['ctrlKey', 'metaKey', 'shiftKey', 'altKey']) {
+      press('ArrowRight', { [mod]: true });
+      expect(at()).toBe('Normal');
+      press('ArrowLeft', { [mod]: true });
+      expect(at()).toBe('Normal');
+    }
+  });
+
   it('leaves ArrowUp, ArrowDown, Home, End and typeahead as they were, and ignores a modified arrow', () => {
     rail();
     openAt('Light');
