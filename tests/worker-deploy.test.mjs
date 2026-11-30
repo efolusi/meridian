@@ -378,10 +378,19 @@ describe('_headers is the one source of response headers', () => {
     try {
       execFileSync('git', ['clone', '--quiet', '--no-hardlinks', `file://${process.cwd()}`, dir])
       const run = (...args) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid', ...args], { cwd: dir, encoding: 'utf8' })
-      for (let i = 0; i < 90; i += 1) run('tag', `v8.${i}.0`)
-      const result = spawnSync('node', ['scripts/check_header_rules.mjs'], { cwd: dir, encoding: 'utf8' })
-      expect(result.status, result.stderr).toBe(1)
-      expect(result.stderr).toMatch(/rules/)
+      const check = () => spawnSync('node', ['scripts/check_header_rules.mjs'], { cwd: dir, encoding: 'utf8' })
+      const now = check()
+      expect(now.status, now.stderr).toBe(0)
+      // The script counts rules + 1 for the next release. 80 is the last count that passes (20 free); each more tag adds one rule.
+      const count = Number(/_headers rules: (\d+) of/.exec(now.stdout)[1])
+      for (let i = 0; i < 80 - count; i += 1) run('tag', `v8.${i}.0`)
+      const atLimit = check()
+      expect(atLimit.status, atLimit.stderr).toBe(0)
+      expect(atLimit.stdout).toMatch(/_headers rules: 80 of 100/)
+      run('tag', 'v8.999.0')
+      const over = check()
+      expect(over.status, over.stderr).toBe(1)
+      expect(over.stderr).toMatch(/81 rules/)
     } finally {
       rmSync(dir, { recursive: true, force: true })
     }
