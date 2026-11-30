@@ -28,6 +28,20 @@ import {
   workspaceLockProblems,
 } from './check_consumer_build.mjs';
 
+// Eleven cases run the real pnpm. A bare runner has none (Node 26 ships no corepack) and a test must not install one from the network, so
+// they are skipped with a reason, and node:test counts the skipped cases in its summary. The checks workflow installs pnpm at the version
+// sso pins and sets MERIDIAN_REQUIRE_PNPM=1; there a missing pnpm fails the test 'pnpm is present where it is required' below.
+// Asked from the temp folder: pnpm refuses to run inside this repo, which is configured for npm.
+const PNPM_PRESENT = spawnSync('pnpm', ['--version'], { stdio: 'ignore', cwd: os.tmpdir() }).status === 0;
+const needsPnpm = PNPM_PRESENT ? {} : { skip: 'needs pnpm: runs in the checks workflow' };
+
+describe('pnpm for the pnpm cases', () => {
+  it('pnpm is present where it is required', () => {
+    if (process.env.MERIDIAN_REQUIRE_PNPM === '1')
+      assert.ok(PNPM_PRESENT, 'MERIDIAN_REQUIRE_PNPM=1 but pnpm is not on PATH');
+  });
+});
+
 const SCRIPT = path.join(path.dirname(fileURLToPath(import.meta.url)), 'check_consumer_build.mjs');
 const RC_VERSION = '9.9.9';
 const NAMES = {
@@ -406,18 +420,22 @@ describe('prepareConsumerCopy: optional and peer dependencies', () => {
     assert.equal(out.dependencies['@efolusi/meridian-icons'], 'file:/packed/meridian-icons.tgz');
   });
 
-  it('pins a workspace member that names Meridian only as a peer, as a dev dependency, and keeps its peer range', () => {
-    const consumer = peerWorkspace('pnpm');
-    const copy = prepareConsumerCopy({ consumerDir: consumer, workDir: fresh('copy'), tarballs });
-    const member = JSON.parse(fs.readFileSync(path.join(copy, 'apps', 'web', 'package.json'), 'utf8'));
+  it(
+    'pins a workspace member that names Meridian only as a peer, as a dev dependency, and keeps its peer range',
+    needsPnpm,
+    () => {
+      const consumer = peerWorkspace('pnpm');
+      const copy = prepareConsumerCopy({ consumerDir: consumer, workDir: fresh('copy'), tarballs });
+      const member = JSON.parse(fs.readFileSync(path.join(copy, 'apps', 'web', 'package.json'), 'utf8'));
 
-    assert.deepEqual(member.devDependencies, { '@efolusi/meridian': 'file:/packed/meridian.tgz' });
-    assert.deepEqual(member.peerDependencies, { '@efolusi/meridian': '^9.0.0' });
-    assert.deepEqual(
-      pinnedPackages(copy, Object.values(NAMES)).map((p) => p.dir),
-      ['.', 'apps/web'],
-    );
-  });
+      assert.deepEqual(member.devDependencies, { '@efolusi/meridian': 'file:/packed/meridian.tgz' });
+      assert.deepEqual(member.peerDependencies, { '@efolusi/meridian': '^9.0.0' });
+      assert.deepEqual(
+        pinnedPackages(copy, Object.values(NAMES)).map((p) => p.dir),
+        ['.', 'apps/web'],
+      );
+    },
+  );
 
   it('writes npm overrides for all five packages into the root manifest, over what the consumer set', () => {
     const consumer = fakeConsumer();
@@ -435,15 +453,19 @@ describe('prepareConsumerCopy: optional and peer dependencies', () => {
 
 describe('findWorkspaceDirs: the package manager decides who the members are (MD222 finding 1)', () => {
   for (const [layout, { yaml, members }] of Object.entries(LAYOUTS)) {
-    it(`finds apps/web and libs/ui when pnpm-workspace.yaml has ${layout}, pins both and counts both`, () => {
-      const consumer = layoutConsumer(yaml);
-      assert.deepEqual(findWorkspaceDirs(consumer), ['.', ...members]);
+    it(
+      `finds apps/web and libs/ui when pnpm-workspace.yaml has ${layout}, pins both and counts both`,
+      needsPnpm,
+      () => {
+        const consumer = layoutConsumer(yaml);
+        assert.deepEqual(findWorkspaceDirs(consumer), ['.', ...members]);
 
-      const result = runConsumerCheck({ root: fakeRoot(), consumerDir: consumer, log: quiet });
-      assert.equal(result.ok, true, result.output);
-      assert.deepEqual(result.checked, ['.', 'apps/web', 'libs/ui']);
-      assert.match(summaryLine(result), /resolved 9\.9\.9 in 3 packages/);
-    });
+        const result = runConsumerCheck({ root: fakeRoot(), consumerDir: consumer, log: quiet });
+        assert.equal(result.ok, true, result.output);
+        assert.deepEqual(result.checked, ['.', 'apps/web', 'libs/ui']);
+        assert.match(summaryLine(result), /resolved 9\.9\.9 in 3 packages/);
+      },
+    );
   }
 });
 
@@ -594,7 +616,7 @@ describe('lockfileCopyProblems: every copy of the five packages in the lockfile 
 });
 
 describe('findWorkspaceDirs', () => {
-  it('reads the pnpm-workspace.yaml globs, minus its exclusions, and the root first', () => {
+  it('reads the pnpm-workspace.yaml globs, minus its exclusions, and the root first', needsPnpm, () => {
     const dir = fakeWorkspaceConsumer();
     write(path.join(dir, 'apps', 'docs', 'package.json'), JSON.stringify({ name: 'fake-docs' }));
     write(path.join(dir, 'apps', 'not-a-package', 'readme.md'), 'x');
@@ -629,7 +651,7 @@ describe('pinnedPackages and prepareConsumerCopy in a workspace', () => {
   const names = Object.values(NAMES);
   const tarballs = names.map((name) => ({ name, version: RC_VERSION, file: `/packed/${name.split('/')[1]}.tgz` }));
 
-  it('pins the packages a workspace package names, in the field it names them, and no others', () => {
+  it('pins the packages a workspace package names, in the field it names them, and no others', needsPnpm, () => {
     const consumer = fakeWorkspaceConsumer();
     write(
       path.join(consumer, 'apps', 'dev', 'package.json'),
@@ -806,30 +828,38 @@ describe('runConsumerCheck', () => {
     assert.equal(fingerprint(consumer), before, 'the consumer repository must not change');
   });
 
-  it('workspace: pins every package that names Meridian, and says which version it resolved and in how many packages', () => {
-    const consumer = fakeWorkspaceConsumer();
-    const before = fingerprint(consumer);
-    const result = runConsumerCheck({ root: fakeRoot(), consumerDir: consumer, log: quiet });
+  it(
+    'workspace: pins every package that names Meridian, and says which version it resolved and in how many packages',
+    needsPnpm,
+    () => {
+      const consumer = fakeWorkspaceConsumer();
+      const before = fingerprint(consumer);
+      const result = runConsumerCheck({ root: fakeRoot(), consumerDir: consumer, log: quiet });
 
-    assert.equal(result.ok, true, result.output);
-    assert.equal(result.packageManager, 'pnpm');
-    assert.deepEqual(result.checked, ['.', 'apps/web'], 'the excluded apps/ignored is neither pinned nor counted');
-    assert.match(summaryLine(result), /resolved 9\.9\.9 in 2 packages/);
-    assert.equal(fingerprint(consumer), before, 'the consumer repository must not change');
-  });
+      assert.equal(result.ok, true, result.output);
+      assert.equal(result.packageManager, 'pnpm');
+      assert.deepEqual(result.checked, ['.', 'apps/web'], 'the excluded apps/ignored is neither pinned nor counted');
+      assert.match(summaryLine(result), /resolved 9\.9\.9 in 2 packages/);
+      assert.equal(fingerprint(consumer), before, 'the consumer repository must not change');
+    },
+  );
 
-  it('workspace: fails at install, naming each package, when something makes apps/web resolve another version', () => {
-    const consumer = fakeWorkspaceConsumer({ forceStale: true });
-    const result = runConsumerCheck({ root: fakeRoot(), consumerDir: consumer, log: quiet });
+  it(
+    'workspace: fails at install, naming each package, when something makes apps/web resolve another version',
+    needsPnpm,
+    () => {
+      const consumer = fakeWorkspaceConsumer({ forceStale: true });
+      const result = runConsumerCheck({ root: fakeRoot(), consumerDir: consumer, log: quiet });
 
-    assert.equal(result.ok, false, 'a stale version in a workspace package must never pass');
-    assert.equal(result.stage, 'install');
-    assert.match(
-      result.output,
-      /^apps\/web: installed @efolusi\/meridian@1\.0\.0, expected the packed release candidate 9\.9\.9$/m,
-    );
-    assert.match(summaryLine(result), /^consumer build FAIL: .*failed at install$/);
-  });
+      assert.equal(result.ok, false, 'a stale version in a workspace package must never pass');
+      assert.equal(result.stage, 'install');
+      assert.match(
+        result.output,
+        /^apps\/web: installed @efolusi\/meridian@1\.0\.0, expected the packed release candidate 9\.9\.9$/m,
+      );
+      assert.match(summaryLine(result), /^consumer build FAIL: .*failed at install$/);
+    },
+  );
 
   it('npm workspace: pins the workspace package, and checks it in package-lock.json', () => {
     const consumer = fakeNpmWorkspaceConsumer();
@@ -911,21 +941,29 @@ describe('runConsumerCheck: second copies, peers and unsupported managers', () =
   );
 
   for (const packageManager of ['pnpm', 'npm']) {
-    it(`${packageManager}: a dependency of the consumer that itself depends on an old Meridian gets the candidate too`, () => {
-      const result = runConsumerCheck({
-        root: fakeRoot(),
-        consumerDir: transitiveWorkspace(packageManager),
-        log: quiet,
-      });
-      assert.equal(result.ok, true, result.output);
-      assert.equal(result.stage, 'build');
-    });
+    it(
+      `${packageManager}: a dependency of the consumer that itself depends on an old Meridian gets the candidate too`,
+      packageManager === 'pnpm' ? needsPnpm : {},
+      () => {
+        const result = runConsumerCheck({
+          root: fakeRoot(),
+          consumerDir: transitiveWorkspace(packageManager),
+          log: quiet,
+        });
+        assert.equal(result.ok, true, result.output);
+        assert.equal(result.stage, 'build');
+      },
+    );
 
-    it(`${packageManager}: a member that names Meridian only as a peer dependency is pinned, installed from the tarball and counted`, () => {
-      const result = runConsumerCheck({ root: fakeRoot(), consumerDir: peerWorkspace(packageManager), log: quiet });
-      assert.equal(result.ok, true, result.output);
-      assert.deepEqual(result.checked, ['.', packageManager === 'pnpm' ? 'apps/web' : 'packages/web']);
-    });
+    it(
+      `${packageManager}: a member that names Meridian only as a peer dependency is pinned, installed from the tarball and counted`,
+      packageManager === 'pnpm' ? needsPnpm : {},
+      () => {
+        const result = runConsumerCheck({ root: fakeRoot(), consumerDir: peerWorkspace(packageManager), log: quiet });
+        assert.equal(result.ok, true, result.output);
+        assert.deepEqual(result.checked, ['.', packageManager === 'pnpm' ? 'apps/web' : 'packages/web']);
+      },
+    );
   }
 
   it('a consumer on yarn or bun fails before anything is packed, saying it is unsupported, and is not installed with npm', () => {

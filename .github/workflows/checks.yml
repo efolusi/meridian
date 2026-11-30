@@ -31,10 +31,18 @@ jobs:
           node-version: '26.13.1'
       - name: Install build dependency
         run: npm ci --no-audit --no-fund
+      # The consumer-build gate tests (MD222) run the real pnpm in eleven cases. Node 26 ships no corepack, so pnpm comes from
+      # an exact-version npm install: 11.24.0 is what sso pins, published 2026-08-24 (97 days old, past the 14-day rule).
+      # publish.yml and deploy-production.yml do not install it: there those cases are skipped, counted in the test summary.
+      - name: Install pnpm (exact version)
+        run: npm install --global --no-audit --no-fund pnpm@11.24.0
 
       # The one gate list (scripts/check_all.mjs), the same command publish runs,
       # so a green PR cannot fail the release on a gate CI skipped.
       - name: All generators and gates (npm run check)
+        env:
+          # A missing pnpm fails the consumer-build gate test here instead of silently skipping its pnpm cases.
+          MERIDIAN_REQUIRE_PNPM: '1'
         run: npm run check
 
   smoke:
