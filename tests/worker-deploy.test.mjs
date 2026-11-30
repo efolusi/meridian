@@ -1,9 +1,9 @@
-import { execFileSync } from 'node:child_process'
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { execFileSync, spawnSync } from 'node:child_process'
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, describe, expect, it, vi } from 'vitest'
-import { FORBIDDEN_PATHS, PUBLIC_PATHS, buildWorkerAssets } from '../scripts/build_worker_assets.mjs'
+import { FORBIDDEN_PATHS, MAX_HEADER_RULES, MIN_HEADER_HEADROOM, PUBLIC_PATHS, buildWorkerAssets, headerBudgetProblem, headerRuleCount } from '../scripts/build_worker_assets.mjs'
 
 // Each build clones and archives the whole repository, which takes longer than the 30 s default while the
 // full check runs its other test files in parallel.
@@ -68,6 +68,9 @@ describe('Meridian production deploy to Cloudflare Workers', () => {
   it('binds the exact tagged SHA, checks it is on main and passed its checks, and runs the full gate', () => {
     expect(workflow).toContain('ref: ${{ github.sha }}')
     expect(workflow).toContain('[[ "$GITHUB_REF" == refs/tags/v* ]]')
+    // A published version is immutable: the tag must be vX.Y.Z and equal the package version.
+    expect(workflow).toContain('[[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\\.[0-9]+\\.[0-9]+$ ]]')
+    expect(workflow).toContain('[[ "$GITHUB_REF_NAME" == "v$(node -p "require(\'./package.json\').version")" ]]')
     expect(workflow).not.toContain('refs/heads/main')
     expect(workflow).toContain('[[ "$(git rev-parse HEAD)" == "$MERIDIAN_RELEASE_SHA" ]]')
     expect(workflow).toContain('git merge-base --is-ancestor "$MERIDIAN_RELEASE_SHA" FETCH_HEAD')
@@ -247,9 +250,9 @@ describe('_headers is the one source of response headers', () => {
     return { dir, run }
   }
 
-  // The immutable rule belongs to files that exist. _headers matches the request path, even
-  // when Workers answers it with the 404 page, so a wildcard rule would send a year-long
-  // immutable 404 for a version that was never published. The build writes exact-file rules.
+  // The immutable rule belongs to published versions: one /browser/<version>/* rule each. _headers matches the
+  // request path, even when Workers answers it with the 404 page, so a version that was never published must
+  // get no rule, or its 404 would carry a year-long immutable header.
   // One build serves both header tests: each build archives the whole repository.
   let builtOnce
   function builtHeaders() {
@@ -271,12 +274,28 @@ describe('_headers is the one source of response headers', () => {
         expect(h['access-control-allow-origin'], `${version}/${file}`).toEqual(['*'])
       }
     }
-    for (const missing of ['/browser/0.1.0/marketing.js', '/browser/9.9.9/marketing.js', '/browser/0.2.0/nope.js', '/browser/0.2.0/', '/browser/0.2.0']) {
+    for (const missing of ['/browser/0.1.0/marketing.js', '/browser/9.9.9/marketing.js', '/browser/0.2.0']) {
       const h = headersFor(missing, built)
       expect(h['cache-control'], missing).not.toEqual(expect.arrayContaining([expect.stringContaining('immutable')]))
       expect(h['access-control-allow-origin'], missing).toBeUndefined()
     }
     expect(headersFor('/browser/marketing.js', built)['cache-control']).toEqual(['no-cache'])
+  })
+
+  it('lets a missing file inside a published version carry the immutable header, which is harmless: the path never exists', () => {
+    const { text: built } = builtHeaders()
+    for (const path of ['/browser/0.2.0/nope.js', '/browser/0.2.0/']) {
+      const h = headersFor(path, built)
+      expect(h['cache-control'], path).toEqual(['public, max-age=31536000, immutable'])
+      expect(h['access-control-allow-origin'], path).toEqual(['*'])
+    }
+  })
+
+  it('writes one rule per published version folder and none per file', () => {
+    const { out, text: built } = builtHeaders()
+    const versions = readdirSync(join(out, 'browser')).filter((v) => /^\d/.test(v))
+    const versioned = parseHeaders(built).map((r) => r.path).filter((p) => p.startsWith('/browser/') && p !== '/browser/:file')
+    expect(versioned.sort()).toEqual(versions.map((v) => `/browser/${v}/*`).sort())
   })
 
   it('never sets one header twice on a built versioned path', () => {
@@ -288,12 +307,90 @@ describe('_headers is the one source of response headers', () => {
     }
   })
 
-  it('fails the build before _headers passes the 100 rules Workers read', () => {
+  it('gives an unpublished version and the unversioned path neither the immutable header nor CORS', () => {
+    const { text: built } = builtHeaders()
+    for (const path of ['/browser/9.9.9/marketing.js', '/browser/marketing.js']) {
+      const h = headersFor(path, built)
+      expect(h['cache-control'], path).not.toEqual(expect.arrayContaining([expect.stringContaining('immutable')]))
+      expect(h['access-control-allow-origin'], path).toBeUndefined()
+    }
+  })
+
+  // The tags of this repository, plus one more release: the _headers the next tag would build.
+  // Needs the tags in the checkout (the checks workflow fetches them).
+  const realTags = execFileSync('git', ['tag', '--list', 'v*'], { encoding: 'utf8' }).split('\n').filter(Boolean)
+  let builtReal
+  afterAll(() => { if (builtReal) rmSync(builtReal.dir, { recursive: true, force: true }) })
+
+  it.skipIf(!realTags.length)('keeps at least 20 header rules of headroom over the real tags plus one more release', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'meridian-worker-real-'))
+    builtReal = { dir }
+    execFileSync('git', ['clone', '--quiet', '--no-hardlinks', `file://${process.cwd()}`, dir])
+    const run = (...args) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid', ...args], { cwd: dir, encoding: 'utf8' })
+    run('tag', 'v99.0.0')
+    const out = buildWorkerAssets(run('rev-parse', 'HEAD').trim(), dir)
+    const count = parseHeaders(readFileSync(join(out, '_headers'), 'utf8')).length
+    expect(count).toBeLessThanOrEqual(MAX_HEADER_RULES)
+    expect(MAX_HEADER_RULES - count, `${count} rules of ${MAX_HEADER_RULES}`).toBeGreaterThanOrEqual(MIN_HEADER_HEADROOM)
+  })
+
+  it('counts a rule per path line and judges the budget: 100 at most, 20 of headroom', () => {
+    expect(headerRuleCount('# c\n/a\n  X: 1\n\n/b/*\n  Y: 2\n')).toBe(2)
+    expect(MIN_HEADER_HEADROOM).toBe(20)
+    expect(headerBudgetProblem(80)).toBeNull()
+    expect(headerBudgetProblem(81)).toMatch(/81 rules.*100.*20/)
+    expect(headerBudgetProblem(101)).toMatch(/101 rules.*100/)
+  })
+
+  it('builds at exactly 100 rules and fails at 101', () => {
     const { dir, run } = cloneWithReleases()
     try {
-      // Five browser files per release: twenty more releases push the file past the limit.
-      for (let i = 0; i < 20; i += 1) run('tag', `v1.${i}.0`)
-      expect(() => buildWorkerAssets(run('rev-parse', 'HEAD').trim(), dir)).toThrow(/100/)
+      const sha = run('rev-parse', 'HEAD').trim()
+      const count = () => parseHeaders(readFileSync(join(buildWorkerAssets(sha, dir), '_headers'), 'utf8')).length
+      const before = count()
+      // One rule per version: each more tagged release adds one rule.
+      const room = MAX_HEADER_RULES - before
+      for (let i = 0; i < room; i += 1) run('tag', `v1.${i}.0`)
+      expect(count()).toBe(MAX_HEADER_RULES)
+      run('tag', 'v1.999.0')
+      expect(() => buildWorkerAssets(sha, dir)).toThrow(/101 rules.*100/)
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
+  })
+
+  it('fails the build when a release tag has a folder under browser/, which would be published without a header', () => {
+    const { dir, run } = cloneWithReleases()
+    try {
+      mkdirSync(join(dir, 'browser', 'nested'))
+      writeFileSync(join(dir, 'browser', 'nested', 'a.js'), '// a\n')
+      run('add', '-A')
+      run('commit', '-qm', 'nested')
+      run('tag', 'v0.4.0')
+      expect(() => buildWorkerAssets(run('rev-parse', 'HEAD').trim(), dir)).toThrow(/folder under browser\//)
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
+  })
+
+  it('check_header_rules.mjs exits 1 when the real tags plus the next release leave under 20 rules of headroom', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'meridian-header-gate-'))
+    try {
+      execFileSync('git', ['clone', '--quiet', '--no-hardlinks', `file://${process.cwd()}`, dir])
+      const run = (...args) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid', ...args], { cwd: dir, encoding: 'utf8' })
+      const check = () => spawnSync('node', ['scripts/check_header_rules.mjs'], { cwd: dir, encoding: 'utf8' })
+      const now = check()
+      expect(now.status, now.stderr).toBe(0)
+      // The script counts rules + 1 for the next release. 80 is the last count that passes (20 free); each more tag adds one rule.
+      const count = Number(/_headers rules: (\d+) of/.exec(now.stdout)[1])
+      for (let i = 0; i < 80 - count; i += 1) run('tag', `v8.${i}.0`)
+      const atLimit = check()
+      expect(atLimit.status, atLimit.stderr).toBe(0)
+      expect(atLimit.stdout).toMatch(/_headers rules: 80 of 100/)
+      run('tag', 'v8.999.0')
+      const over = check()
+      expect(over.status, over.stderr).toBe(1)
+      expect(over.stderr).toMatch(/81 rules/)
     } finally {
       rmSync(dir, { recursive: true, force: true })
     }
@@ -333,5 +430,12 @@ describe('_headers is the one source of response headers', () => {
   it('checks out every tag in the deploy workflow', () => {
     expect(workflow).toMatch(/fetch-depth: 0/)
     expect(workflow).toMatch(/fetch-tags: true/)
+  })
+
+  it('checks out every tag in the gates job of the checks workflow, so the header budget runs on the real tags', () => {
+    const gates = readFileSync('.github/workflows/checks.yml', 'utf8')
+    const job = gates.slice(gates.indexOf('\n  gates:\n'), gates.indexOf('\n  smoke:\n'))
+    expect(job).toMatch(/fetch-depth: 0/)
+    expect(job).toMatch(/fetch-tags: true/)
   })
 })

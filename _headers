@@ -61,9 +61,9 @@
   Cache-Control: no-cache
 
 # The versioned copies (/browser/<version>/<file>) have no rule here. They never change once
-# published, so scripts/build_worker_assets.mjs appends an immutable, CORS rule for each file
-# it publishes. A wildcard would also match a version that was never published, and the 404
-# page would carry a year-long immutable header.
+# published (only a tag vX.Y.Z equal to the package version may publish one), so
+# scripts/build_worker_assets.mjs appends one immutable, CORS rule per published version:
+# /browser/<version>/*. A version that was never published has no rule, so its 404 stays uncached.
 
 /site/*
   Cache-Control: no-cache

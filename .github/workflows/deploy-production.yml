@@ -48,6 +48,9 @@ jobs:
         run: |
           set -Eeuo pipefail
           [[ "$GITHUB_REF" == refs/tags/v* ]]
+          # A published version is immutable: only a tag vX.Y.Z equal to the version in package.json may publish one.
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$GITHUB_REF_NAME" == "v$(node -p "require('./package.json').version")" ]]
           [[ "$(git rev-parse HEAD)" == "$MERIDIAN_RELEASE_SHA" ]]
           git fetch --no-tags origin main
           git merge-base --is-ancestor "$MERIDIAN_RELEASE_SHA" FETCH_HEAD

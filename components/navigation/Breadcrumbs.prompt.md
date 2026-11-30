@@ -1,6 +1,6 @@
 # Breadcrumb
 
-Path trail composable dengan root navigasi, ordered list, item, link, halaman aktif, separator, dan ellipsis.
+Composable path trail with a navigation root, ordered list, item, link, current page, separator, and ellipsis.
 
 ```jsx
 <Breadcrumb>
