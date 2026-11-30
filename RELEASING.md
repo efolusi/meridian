@@ -58,14 +58,14 @@ owner decision on the major number is recorded here.
 The npm build reads its version from `_ds_manifest.json`. These files carry it
 and must agree:
 
-| File | Field |
-|---|---|
-| `_ds_manifest.json` | `version`, **the source the build reads** |
-| `package.json` | `version` (tokens, icons, Guard, and CLI workspace versions match it; refresh `package-lock.json` with `npm install --package-lock-only` so its workspace entries follow) |
-| `CITATION.cff` | `version` (+ `date-released`) |
-| `site/DsSite.dc.html` | JSON-LD `softwareVersion` |
-| `CHANGELOG.md` | the release heading |
-| `site/Docs.dc.html` | the `X.Y.Z (Month YYYY)` changelog marker the public-facts gate checks |
+| File                  | Field                                                                                                                                                                     |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `_ds_manifest.json`   | `version`, **the source the build reads**                                                                                                                                 |
+| `package.json`        | `version` (tokens, icons, Guard, and CLI workspace versions match it; refresh `package-lock.json` with `npm install --package-lock-only` so its workspace entries follow) |
+| `CITATION.cff`        | `version` (+ `date-released`)                                                                                                                                             |
+| `site/DsSite.dc.html` | JSON-LD `softwareVersion`                                                                                                                                                 |
+| `CHANGELOG.md`        | the release heading                                                                                                                                                       |
+| `site/Docs.dc.html`   | the `X.Y.Z (Month YYYY)` changelog marker the public-facts gate checks                                                                                                    |
 
 `npm run check` fails when the manifest and package.json disagree.
 
@@ -111,8 +111,11 @@ the consumer (efolusi.com, the `efolusi/efolusi` repository):
    build output, `.env*` and `.npmrc`, with all five packages pointed at the tarballs
    in the root `package.json`. In a workspace the package manager itself lists the
    members (`pnpm ls -r`, `npm exec --workspaces`), and every member that names one of
-   the five (as a dependency, or only as a peer) gets its own pin rewritten, in the
-   field where it names it (MD222: sso pins Meridian in `apps/web`, not in its root).
+   the five gets its own pin rewritten (MD222: sso pins Meridian in `apps/web`, not in
+   its root). A member that names it as a dependency keeps it in the field where it
+   names it; a member that names it only as a peer gets it as a dev dependency.
+   A pnpm workspace with `sharedWorkspaceLockfile: false` is refused at this step: it
+   has one lockfile per package, and the gate reads one (MD227).
    A dependency of the consumer that itself asks for Meridian gets the tarball too: npm
    `overrides` in the copy's root `package.json`, and for pnpm a `.pnpmfile.cjs` hook
    (pnpm 11 reads no overrides from `package.json`; the consumer's own `.pnpmfile.cjs`
@@ -123,7 +126,11 @@ the consumer (efolusi.com, the `efolusi/efolusi` repository):
    - every package that pins one of the five has the candidate version in its own
      `node_modules` and in the lockfile, from the packed tarball;
    - every copy of the five that the lockfile holds, nested ones too, is the packed
-     tarball (source, version and the integrity of the packed file);
+     tarball (source, version and the integrity of the packed file). A pnpm lockfile
+     entry whose `bundledDependencies` names one of the five fails too, because that
+     copy sits inside the dependency's tarball and not in the lockfile as a package
+     (MD225); `bundledDependencies: true` fails, because the lockfile does not say what
+     is bundled;
    - every workspace package the lockfile knows was in the list the gate pinned from.
 
    Then it runs the consumer's `build` script. A pass therefore means the candidate
@@ -146,7 +153,9 @@ and consumer: it passes on a good candidate, fails when the candidate loses an
 export the consumer imports, and leaves the consumer unchanged either way. It also
 has a pnpm and an npm workspace, the workspace layouts a hand-written reader missed, a
 second copy of Meridian under a dependency, a peer-only member, and fails when a
-package resolves another version (MD222).
+package resolves another version (MD222). Each check after the install has a case that
+only it can fail: the lockfile scan (an npm nested override), the member cross-check (a
+member pnpm does not list) and the bundled copy (MD225, MD226, MD227).
 
 A consumer's own pnpm `overrides` entry in `pnpm-workspace.yaml` that forces another
 version wins over the pin. The gate then fails, naming each package that resolved it.
