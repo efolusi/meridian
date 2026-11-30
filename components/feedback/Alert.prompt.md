@@ -11,4 +11,4 @@ Notifikasi inline composable dengan varian `default`, `success`, `warning`, dan 
 
 Untuk warna status khusus, berikan `className` pada root dan tulis ikonnya sebagai child eksplisit.
 
-Label panjang pada `AlertAction` (misalnya "Saya sudah membaca dan menyetujui") membungkus ke baris berikutnya di dalam kartu, tidak keluar dari kartu dan tidak melebarkan halaman; label pendek tetap satu baris dengan ukuran Button biasa.
+Label panjang pada `AlertAction` (misalnya "Saya sudah membaca dan menyetujui") turun ke baris berikutnya di dalam kartu, tidak keluar dari kartu dan tidak melebarkan halaman; label pendek tetap satu baris dengan ukuran Button biasa.

@@ -3,7 +3,7 @@
 //     and stays inside the viewport at 1280px and at 320px, in English and with long Indonesian labels, light and dark;
 //   - today's menu (no `account.items`) is no longer 128px wide;
 //   - a choice row has no ground at hover; the chosen pill is semibold and lifted, the other is not;
-//   - from the keyboard: the arrows walk the pills in order, Space picks and the menu stays open, Escape closes and gives focus back to the card.
+//   - from the keyboard: Up and Down walk the pills in order, Left and Right move between the pills of one row (MD219), Space picks and the menu stays open, Escape closes and gives focus back to the card.
 //   - the theme is really the one the case names (MD217 follow-up: the first pictures called "dark" were light, because the page
 //     only carried data-theme="dark" and the SideNav's theme state replaced it with the device's theme on mount). A visitor's theme
 //     is set the documented way, before the page runs: the stored choice (localStorage `efolusi-theme`), or the device scheme with no choice.
@@ -122,6 +122,42 @@ const render = ({ lang, legacy, scene }) => {
     return h('div', { style: { display: 'flex', height: '100vh' } }, nav);
   };
   ReactDOM.flushSync(() => ReactDOM.createRoot(document.getElementById('host')).render(h(App)));
+};
+
+// A rail whose account menu is one choice row of THREE pills, under `dir`. In a row of two, +1 and -1 are the same pill, so only a row of
+// three shows which way Left and Right go and that dir=rtl swaps them (MD219).
+const renderThree = ({ dir }) => {
+  const C = window.EfolusiDesignSystem_4ffc3d,
+    h = React.createElement;
+  const nav = h(C.SideNav, {
+    storageKey: null,
+    brand: 'Meridian',
+    value: 'home',
+    onSignOut: () => {},
+    account: {
+      name: 'Ayu Lestari',
+      email: 'ayu@example.test',
+      items: [
+        {
+          kind: 'choice',
+          id: 'density',
+          label: 'Density',
+          value: 'b',
+          options: [
+            { value: 'a', label: 'Roomy' },
+            { value: 'b', label: 'Normal' },
+            { value: 'c', label: 'Tight' },
+          ],
+        },
+      ],
+    },
+    groups: [{ items: [{ id: 'home', label: 'Overview', icon: 'house' }] }],
+  });
+  ReactDOM.flushSync(() =>
+    ReactDOM.createRoot(document.getElementById('host')).render(
+      h(C.DirectionProvider, { dir }, h('div', { style: { display: 'flex', height: '100vh' } }, nav)),
+    ),
+  );
 };
 
 // Runs in the page. Measures the theme the menu really shows: the root attribute, the panel and page grounds against the
@@ -245,6 +281,23 @@ let checked = 0;
 const ok = (n = 1) => {
   checked += n;
 };
+// Serves the repo files and the page under ORIGIN, so the bundle loads as it does on the site.
+const serve = (page) =>
+  page.route(`${ORIGIN}/**`, async (route) => {
+    const pathname = decodeURIComponent(new URL(route.request().url()).pathname);
+    if (pathname === '/') return route.fulfill({ status: 200, contentType: 'text/html', body: page0() });
+    const file = path.join(root, pathname);
+    if (!file.startsWith(root)) return route.fulfill({ status: 403, body: '' });
+    try {
+      await route.fulfill({
+        status: 200,
+        contentType: types[path.extname(file)] || 'application/octet-stream',
+        body: await readFile(file),
+      });
+    } catch {
+      await route.fulfill({ status: 404, body: '' });
+    }
+  });
 if (SHOTS) await mkdir(SHOTS, { recursive: true });
 try {
   const cases = [];
@@ -278,21 +331,7 @@ try {
     const page = await ctx.newPage();
     const problems = [];
     page.on('pageerror', (e) => problems.push(`page error: ${e.message}`));
-    await page.route(`${ORIGIN}/**`, async (route) => {
-      const pathname = decodeURIComponent(new URL(route.request().url()).pathname);
-      if (pathname === '/') return route.fulfill({ status: 200, contentType: 'text/html', body: page0() });
-      const file = path.join(root, pathname);
-      if (!file.startsWith(root)) return route.fulfill({ status: 403, body: '' });
-      try {
-        await route.fulfill({
-          status: 200,
-          contentType: types[path.extname(file)] || 'application/octet-stream',
-          body: await readFile(file),
-        });
-      } catch {
-        await route.fulfill({ status: 404, body: '' });
-      }
-    });
+    await serve(page);
     await page.goto(`${ORIGIN}/`, { waitUntil: 'load' });
     await page.evaluate(({ fn, args }) => window.eval(`(${fn})`)(args), {
       fn: render.toString(),
@@ -458,6 +497,65 @@ try {
         [...(lang === 'id' ? ['Terang', 'Gelap'] : ['Light', 'Dark']), 'Indonesia', 'English'],
         `${where}: the arrows walk the pills in order (${names})`,
       );
+      // MD219: Left and Right move between the two pills of one row, wrap inside it, pick nothing, and leave the menu open.
+      const sideways = async (key) => {
+        await page.keyboard.press(key);
+        return page.evaluate(() => {
+          const el = document.activeElement;
+          return {
+            text: el.textContent.trim(),
+            checked: el.getAttribute('aria-checked'),
+          };
+        });
+      };
+      for (const [first, second] of [
+        lang === 'id' ? ['Terang', 'Gelap'] : ['Light', 'Dark'],
+        ['Indonesia', 'English'],
+      ]) {
+        await page.evaluate(
+          (t) =>
+            [...document.querySelectorAll('[role=menu] [role=menuitemradio]')]
+              .find((el) => el.textContent.trim() === t)
+              .focus(),
+          first,
+        );
+        const before = await page.evaluate(() =>
+          [...document.querySelectorAll('[role=menu] [role=menuitemradio]')]
+            .map((el) => el.getAttribute('aria-checked'))
+            .join(),
+        );
+        const rowOf = () => page.evaluate(() => document.activeElement.closest('.ef-sidenav__choice')?.textContent);
+        const rowBefore = await rowOf();
+        const right = await sideways('ArrowRight');
+        assert.equal(right.text, second, `${where}: ArrowRight from ${first} goes to ${right.text}, not ${second}`);
+        assert.equal((await sideways('ArrowLeft')).text, first, `${where}: ArrowLeft goes back to ${first}`);
+        assert.equal(
+          (await sideways('ArrowLeft')).text,
+          second,
+          `${where}: ArrowLeft from ${first} wraps to ${second}`,
+        );
+        assert.equal(
+          (await sideways('ArrowRight')).text,
+          first,
+          `${where}: ArrowRight from ${second} wraps to ${first}`,
+        );
+        assert.equal(await rowOf(), rowBefore, `${where}: focus left the row of ${first}`);
+        assert.equal(
+          await page.evaluate(() =>
+            [...document.querySelectorAll('[role=menu] [role=menuitemradio]')]
+              .map((el) => el.getAttribute('aria-checked'))
+              .join(),
+          ),
+          before,
+          `${where}: an arrow picked a pill`,
+        );
+        assert.equal(
+          await page.locator('[role=menu]').count(),
+          1,
+          `${where}: the menu closed on ArrowRight or ArrowLeft`,
+        );
+      }
+      ok(2);
       const other = theme === 'light' ? 'dark' : 'light';
       await page.evaluate(
         (t) =>
@@ -491,6 +589,62 @@ try {
     }
     assert.deepEqual(problems, [], `${where}: ${problems.join('; ')}`);
     ok(2);
+    await ctx.close();
+  }
+  // MD219: the direction of Left and Right in a row of three, left to right and under dir=rtl, and the modifier keys left to the browser.
+  for (const dir of ['ltr', 'rtl']) {
+    const where = `row of three, dir=${dir}`;
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 760 }, reducedMotion: 'reduce' });
+    const page = await ctx.newPage();
+    const problems = [];
+    page.on('pageerror', (e) => problems.push(`page error: ${e.message}`));
+    await serve(page);
+    await page.goto(`${ORIGIN}/`, { waitUntil: 'load' });
+    await page.evaluate(({ fn, args }) => window.eval(`(${fn})`)(args), { fn: renderThree.toString(), args: { dir } });
+    await page.locator('[data-slot="account-card"]').focus();
+    await page.keyboard.press('Enter');
+    await page.waitForSelector('[role=menu]', { state: 'visible' });
+    const focusPill = (t) =>
+      page.evaluate(
+        (name) =>
+          [...document.querySelectorAll('[role=menu] [role=menuitemradio]')]
+            .find((el) => el.textContent.trim() === name)
+            .focus(),
+        t,
+      );
+    const now = () => page.evaluate(() => document.activeElement.textContent.trim());
+    const checkedNow = () =>
+      page.evaluate(() =>
+        [...document.querySelectorAll('[role=menu] [role=menuitemradio]')]
+          .map((el) => el.getAttribute('aria-checked'))
+          .join(),
+      );
+    const pillsOnly = () =>
+      page.evaluate(() => document.activeElement.closest('[role=group]')?.getAttribute('aria-labelledby') != null);
+    const forward = dir === 'ltr' ? 'ArrowRight' : 'ArrowLeft';
+    const back = dir === 'ltr' ? 'ArrowLeft' : 'ArrowRight';
+    const before = await checkedNow();
+    await focusPill('Roomy');
+    for (const [key, expected] of [
+      [forward, 'Normal'],
+      [forward, 'Tight'],
+      [forward, 'Roomy'],
+      [back, 'Tight'],
+      [back, 'Normal'],
+    ]) {
+      await page.keyboard.press(key);
+      assert.equal(await now(), expected, `${where}: ${key} goes to ${await now()}, not ${expected}`);
+      assert.ok(await pillsOnly(), `${where}: focus left the row on ${key}`);
+    }
+    // Ctrl and Shift with an arrow are the browser's; focus stays on the pill (Alt and Meta are history keys in a browser).
+    for (const key of ['Control+ArrowRight', 'Control+ArrowLeft', 'Shift+ArrowRight', 'Shift+ArrowLeft']) {
+      await page.keyboard.press(key);
+      assert.equal(await now(), 'Normal', `${where}: ${key} moved focus to ${await now()}`);
+    }
+    assert.equal(await checkedNow(), before, `${where}: an arrow picked a pill`);
+    assert.equal(await page.locator('[role=menu]').count(), 1, `${where}: the menu closed on an arrow`);
+    assert.deepEqual(problems, [], `${where}: ${problems.join('; ')}`);
+    ok(17);
     await ctx.close();
   }
   console.log(`sidenav account menu: ${checked} checks passed in Chromium`);

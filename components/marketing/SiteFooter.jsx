@@ -29,7 +29,7 @@ const CSS = `
 
 const LABELS = {
   en: { newTab: '(opens in a new tab)', to: 'to', legal: 'Legal' },
-  id: { newTab: '(membuka tab baru)', to: 'sampai', legal: 'Informasi hukum' },
+  id: { newTab: '(membuka di tab baru)', to: 'sampai', legal: 'Informasi hukum' },
 };
 
 // The year is read from the clock at render, so nobody edits it every January. `year` wins over the clock (tests, and
