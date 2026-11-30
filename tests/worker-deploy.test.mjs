@@ -373,7 +373,7 @@ describe('_headers is the one source of response headers', () => {
     }
   })
 
-  it('check_header_rules.mjs exits 1 when the real tags plus the next release leave under 20 rules of headroom', () => {
+  it.skipIf(!realTags.length)('check_header_rules.mjs exits 1 when the real tags plus the next release leave under 20 rules of headroom', () => {
     const dir = mkdtempSync(join(tmpdir(), 'meridian-header-gate-'))
     try {
       execFileSync('git', ['clone', '--quiet', '--no-hardlinks', `file://${process.cwd()}`, dir])
@@ -435,6 +435,15 @@ describe('_headers is the one source of response headers', () => {
   it('checks out every tag in the gates job of the checks workflow, so the header budget runs on the real tags', () => {
     const gates = readFileSync('.github/workflows/checks.yml', 'utf8')
     const job = gates.slice(gates.indexOf('\n  gates:\n'), gates.indexOf('\n  smoke:\n'))
+    expect(job).toMatch(/fetch-depth: 0/)
+    expect(job).toMatch(/fetch-tags: true/)
+  })
+
+  it('checks out every tag in the build job of the publish workflow, which runs the same npm run check', () => {
+    const publish = readFileSync('.github/workflows/publish.yml', 'utf8')
+    const start = publish.indexOf('\n  build:\n')
+    const job = publish.slice(start, publish.indexOf('\n  publish:\n'))
+    expect(start).toBeGreaterThan(0)
     expect(job).toMatch(/fetch-depth: 0/)
     expect(job).toMatch(/fetch-tags: true/)
   })
