@@ -1210,6 +1210,6 @@ describe('the limit of the bundled-copy check (MD244)', () => {
     const limit = section.slice(0, section.indexOf('\n## ', 1)).replace(/\s+/g, ' ');
     assert.match(limit, /bundled one level further down/);
     assert.match(limit, /does not open tarballs/);
-    assert.match(limit, /npm pack --dry-run/);
+    assert.match(limit, /npm pack --dry-run --json/);
   });
 });
