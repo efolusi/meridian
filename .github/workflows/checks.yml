@@ -85,6 +85,8 @@ jobs:
         run: '"$RUNNER_TEMP/pw-node" scripts/check_sidenav_menu.mjs'
       - name: A long Alert action label wraps inside the card, and a short one keeps the Button's size
         run: '"$RUNNER_TEMP/pw-node" scripts/check_alert_action.mjs'
+      - name: A CardFooter wraps its buttons and a long label inside the card, and a short label keeps the Button's size
+        run: '"$RUNNER_TEMP/pw-node" scripts/check_card_footer.mjs'
       - name: Dialog, Drawer and Popover open from the keyboard, trap or route Tab, close on Escape and lock the page scroll
         run: '"$RUNNER_TEMP/pw-node" scripts/check_overlay_keyboard.mjs'
       - name: A stacked hero pair of buttons has one width

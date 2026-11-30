@@ -4,6 +4,7 @@ import { Icon } from '../icons/Icon.jsx';
 import { Badge } from '../display/Badge.jsx';
 import { useThemeState } from '../marketing/ThemeToggle.jsx';
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuRadioGroup, DropdownMenuRadioItem } from '../overlay/DropdownMenu.jsx';
+import { useDirection } from '../display/Direction.jsx';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../feedback/Tooltip.jsx';
 import { injectEfCss, useIsoLayoutEffect } from '../runtime/runtime.jsx';
 import { AccountCard } from './AccountCard.jsx';
@@ -81,15 +82,28 @@ const writeCollapsed = (key, collapsed) => {
 // each pill is a menuitemradio in a labelled group, so the menu's arrows walk through them and a screen reader says "Light, radio, checked".
 // A pick keeps the menu open (preventDefault on select), so the person sees the choice take effect.
 const stay = (event) => event.preventDefault();
+// Radio-group practice: Left and Right move focus between the pills of this row, wrapping inside it; under dir=rtl they swap, like the menu's own submenu keys.
+// Focus only: a pick is still Space or Enter. Up, Down, Home, End and typeahead are left to the menu, and a modified arrow is left to the browser.
+const betweenPills = (event, rtl) => {
+  if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+  if (!step) return;
+  const pills = Array.from(event.currentTarget.querySelectorAll('[role=menuitemradio]')).filter((pill) => !pill.disabled);
+  const from = pills.indexOf(event.target.closest?.('[role=menuitemradio]'));
+  if (from < 0) return;
+  event.preventDefault();
+  pills[(from + (rtl ? -step : step) + pills.length) % pills.length].focus();
+};
 function ChoiceRow({ label, icon, value, options, onChange }) {
   const labelId = React.useId();
+  const rtl = useDirection() === 'rtl';
   return (
     <div className="ef-sidenav__choice" data-slot="sidenav-menu-choice">
       <span className="ef-sidenav__choice-label" id={labelId}>
         {icon ? <Icon name={icon} size={16} /> : null}
         {label}
       </span>
-      <DropdownMenuRadioGroup value={value} onValueChange={(next) => { if (next !== value) onChange?.(next); }} aria-labelledby={labelId} className="ef-sidenav__segment">
+      <DropdownMenuRadioGroup value={value} onValueChange={(next) => { if (next !== value) onChange?.(next); }} aria-labelledby={labelId} className="ef-sidenav__segment" onKeyDown={(event) => betweenPills(event, rtl)}>
         {options.map((o) => <DropdownMenuRadioItem key={o.value} value={o.value} lang={o.lang} className="ef-sidenav__option" onSelect={stay}>{o.label}</DropdownMenuRadioItem>)}
       </DropdownMenuRadioGroup>
     </div>

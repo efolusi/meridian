@@ -124,10 +124,11 @@ try {
       }
   for (const width of [1280, 320])
     for (const theme of ['light', 'dark'])
-      cases.push({ width, theme, icon: true, lang: 'en', label: 'short', scene: 'sizes' });
+      for (const density of ['default', 'compact'])
+        cases.push({ width, theme, icon: true, lang: 'en', label: 'short', scene: 'sizes', density });
 
-  for (const { width, theme, icon, lang, label, scene } of cases) {
-    const where = `${scene === 'sizes' ? 'every size, ' : `${label} label, ${icon ? 'with' : 'without'} icon, `}${width}px ${theme} ${lang}`;
+  for (const { width, theme, icon, lang, label, scene, density } of cases) {
+    const where = `${scene === 'sizes' ? `every size, ${density} density, ` : `${label} label, ${icon ? 'with' : 'without'} icon, `}${width}px ${theme} ${lang}`;
     const ctx = await browser.newContext({
       viewport: { width, height: 760 },
       reducedMotion: 'reduce',
@@ -167,13 +168,16 @@ try {
     }, theme);
     assert.equal(dark, theme === 'dark', `${where}: the card is not painted in the ${theme} theme`);
     ok();
+    // Compact density is a token set on an ancestor (tokens/spacing.css): the size heights drop (sm 28px to 24px), so a padding that fits at 28px can push a short label past 24px.
+    if (density === 'compact')
+      await page.evaluate(() => document.documentElement.setAttribute('data-density', 'compact'));
 
     if (SHOTS) {
       await page.waitForTimeout(300); // the colour transition of a theme change has played
       await page.screenshot({
         path: path.join(
           SHOTS,
-          `after-${scene === 'sizes' ? 'sizes' : `${label}-${icon ? 'icon' : 'noicon'}`}-${theme}-${lang}-${width}.png`,
+          `after-${scene === 'sizes' ? `sizes-${density}` : `${label}-${icon ? 'icon' : 'noicon'}`}-${theme}-${lang}-${width}.png`,
         ),
         fullPage: true,
       });
