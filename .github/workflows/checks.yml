@@ -102,6 +102,8 @@ jobs:
         run: '"$RUNNER_TEMP/pw-node" scripts/check_actions_wrap.mjs'
       - name: The docs site fits a 320px phone, with a mouse and a touch screen, light and dark, and keeps its 1280px row
         run: '"$RUNNER_TEMP/pw-node" scripts/check_site_320.mjs'
+      - name: The component pages show their Indonesian guidance in Indonesian mode only
+        run: '"$RUNNER_TEMP/pw-node" scripts/check_site_guidance_id.mjs'
       - name: Dialog, Drawer and Popover open from the keyboard, trap or route Tab, close on Escape and lock the page scroll
         run: '"$RUNNER_TEMP/pw-node" scripts/check_overlay_keyboard.mjs'
       - name: A stacked hero pair of buttons has one width
