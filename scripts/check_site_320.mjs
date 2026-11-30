@@ -3,7 +3,9 @@
 //     at 320px with a mouse and with a touch screen (44px controls), and at 1280px as the control: the page does not scroll
 //     sideways (scrollWidth equals innerWidth) and no element sticks out of the screen on either side unless a scroll container
 //     of its own holds it;
-//   - every component page of the Components list at 320px (the Previous and Next row and the "Extends ..." note), light and dark;
+//   - every component page of the Components list at 320px (the Previous and Next row, the "Extends ..." note and the Source line),
+//     light and dark, in the site's own fonts and again in a wide stack (Verdana and Courier New): a runner without the site's
+//     fonts falls back to wider letters, and a page that fits by two pixels on one machine fails on the other;
 //   - the home page at 320px, English and Indonesian: the header keeps its menu, search, language and theme buttons, and the two
 //     hero buttons stack, one under the other, at one width;
 //   - the home page at 1280px keeps its row: the header links are visible and the hero buttons share one row;
@@ -11,6 +13,7 @@
 //   - the Charts donut stays inside its card at 320px.
 // The pages come from the repo through a route handler, React and Babel from node_modules instead of unpkg: no server, no network.
 // Every failed case is collected and listed (so a red run shows all its numbers); the exit code is 1 when any failed.
+// WIDE_ALL=1 runs every case in the wide stack (a diagnostic).
 // SHOTS=<dir> saves one PNG per case, named <PREFIX>-<page>-<theme>-<width>[-touch|-id].png (PREFIX defaults to "after").
 // Optional argv[2] is an installed playwright entrypoint; EXECUTABLE_PATH picks the browser.
 import { readFile, mkdir } from 'node:fs/promises';
@@ -127,14 +130,16 @@ for (const theme of ['light', 'dark']) {
   cases.push({ page: 'Components', item: 'Button', theme, width: 320, touch: true });
   cases.push({ page: 'Components', item: 'Button', theme, width: 1280 });
   cases.push({ page: 'Components', item: '*', theme, width: 320 });
+  cases.push({ page: 'Components', item: '*', theme, width: 320, wide: true });
   cases.push({ page: 'DsSite', theme, width: 320, lang: 'id' });
   cases.push({ page: 'DsSite', theme, width: 320, lang: 'id', touch: true });
 }
 
 const ONLY = process.env.ONLY ? new RegExp(process.env.ONLY) : null; // a diagnostic filter on the case label, for example ONLY="DsSite, 320"
 try {
-  for (const { page: name, item, theme, width, touch, lang } of cases) {
-    const where = `${name}${item ? `/${item}` : ''}${lang ? ` (${lang})` : ''}, ${width}px ${touch ? 'touch' : 'mouse'}, ${theme}`;
+  for (const { page: name, item, theme, width, touch, lang, wide: wideCase } of cases) {
+    const wide = wideCase || Boolean(process.env.WIDE_ALL);
+    const where = `${name}${item ? `/${item}` : ''}${lang ? ` (${lang})` : ''}${wide ? ' (wide fonts)' : ''}, ${width}px ${touch ? 'touch' : 'mouse'}, ${theme}`;
     if (ONLY && !ONLY.test(where)) continue;
     const ctx = await browser.newContext({
       viewport: { width, height: 760 },
@@ -180,6 +185,14 @@ try {
     await page.goto(`${ORIGIN}/site/${name}.dc.html`, { waitUntil: 'load' });
     await page.waitForSelector('header.site-top .site-theme', { timeout: 30000 });
     await page.waitForSelector('main h1, main h2', { timeout: 30000 });
+    if (wide)
+      await page.evaluate(() => {
+        // Inline custom properties beat the token files, so every font of the site turns wide at once.
+        const st = document.documentElement.style;
+        st.setProperty('--font-display', 'Verdana, "DejaVu Sans", sans-serif');
+        st.setProperty('--font-sans', 'Verdana, "DejaVu Sans", sans-serif');
+        st.setProperty('--font-mono', '"Courier New", "DejaVu Sans Mono", monospace');
+      });
     if (item === '*') {
       // Every component page of the Components list, one after the other in the same page (the hash picks the item).
       const found = await page.evaluate(
@@ -224,7 +237,7 @@ try {
       await page.screenshot({
         path: path.join(
           SHOTS,
-          `${PREFIX}-${name}${item ? `-${item === '*' ? 'all' : item}` : ''}-${theme}-${width}${touch ? '-touch' : ''}${lang ? `-${lang}` : ''}.png`,
+          `${PREFIX}-${name}${item ? `-${item === '*' ? 'all' : item}` : ''}-${theme}-${width}${touch ? '-touch' : ''}${lang ? `-${lang}` : ''}${wide ? '-wide' : ''}.png`,
         ),
         fullPage: false,
       });
