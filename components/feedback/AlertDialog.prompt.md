@@ -17,3 +17,5 @@ Use Alert Dialog for an important decision that must be acknowledged before work
   </AlertDialogContent>
 </AlertDialog>
 ```
+
+A long label on `AlertDialogAction` or `AlertDialogCancel` wraps inside its button; the dialog card stays inside a 320px screen, and a short label does not change.

@@ -195,6 +195,8 @@ Inline approval card for agent actions. Pending shows Approve/Reject, settled sh
 
 Use in the thread when the agent needs permission; use ConfirmDialog only for app-level modals. Nest a ToolCall or Diff as children to show exactly what runs.
 
+The approve and reject buttons move to a second row when they do not fit, and a long label wraps inside its button; the button height is a minimum, so a short label does not change.
+
 ```ts
 export interface ConfirmationProps {
   title: React.ReactNode;
@@ -946,6 +948,8 @@ A tool invocation receipt: mono tool name, live status (running/success/error), 
 `<ToolCall name="search_flights" status="success" args={{ from: 'LIS', before: '15:00' }} result="3 nonstops found" />`
 
 Errors open by default and show the error prop. Stack several inside a message or an AgentRun step. Use Terminal for raw logs instead.
+
+The approve and reject buttons move to a second row when they do not fit, and a long label wraps inside its button; the button height is a minimum, so a short label does not change.
 
 ```ts
 export interface ToolCallProps {
@@ -2300,6 +2304,8 @@ A compositional content row for lists and card-like collections. Use Field for f
 
 `Item` supports `variant="default|outline|muted"`, `size="default|sm|xs"`, `asChild`, and the cross-primitive `render` prop. `ItemHeader` and `ItemFooter` span the full row.
 
+Buttons in `ItemActions` move to a second row when they do not fit, and a long label wraps inside its button; it does not leave the `Item` or widen the page.
+
 ```ts
 export type ItemVariant = 'default' | 'outline' | 'muted';
 export type ItemSize = 'default' | 'sm' | 'xs';
@@ -2669,6 +2675,8 @@ Use Alert Dialog for an important decision that must be acknowledged before work
   </AlertDialogContent>
 </AlertDialog>
 ```
+
+A long label on `AlertDialogAction` or `AlertDialogCancel` wraps inside its button; the dialog card stays inside a 320px screen, and a short label does not change.
 
 ```ts
 import type * as React from 'react';
@@ -3211,6 +3219,8 @@ A band is the brand-colour section (`Section tone="band"`): cream in light, dark
   <Button variant="band" shape="pill" size="xl" iconBubble="arrow-right">See the products</Button>
 </Section>
 ```
+
+A Button stays on one line everywhere by default. A container that holds actions can set `data-wrap-buttons` on itself: a Button inside then wraps a label wider than the row, keeping its size height as the minimum, and a short label does not move. `AlertAction`, `CardFooter`, `ItemActions`, `AlertDialogFooter` and the actions of `Hero` set it; set it on your own action row for the same behaviour.
 
 ```ts
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement>, Pick<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'target' | 'rel' | 'download' | 'hrefLang' | 'referrerPolicy'> {
@@ -4056,6 +4066,8 @@ Wrap one word of the title in `HeroAccent` for the hand-drawn underline. It draw
   actions={<><Button shape="pill" size="xl" iconRight="arrow-right">Start free</Button><Button shape="pill" size="xl" variant="secondary">Read the docs</Button></>}
 />
 ```
+
+A long label on a button in `actions` (for example "Saya sudah membaca dan menyetujui") wraps inside its button on a narrow screen and does not leave it; a short label does not change.
 
 ```ts
 export interface HeroProps extends Omit<React.HTMLAttributes<HTMLElement>, 'title'> {
