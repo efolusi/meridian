@@ -65,4 +65,4 @@ A band is the brand-colour section (`Section tone="band"`): cream in light, dark
 </Section>
 ```
 
-A Button stays on one line everywhere by default. A container that holds actions can set `data-wrap-buttons` on itself: a Button inside then wraps a label wider than the row, keeping its size height as the minimum, and a short label does not move. `AlertAction`, `CardFooter`, `ItemActions`, `AlertDialogFooter` and the actions of `Hero` set it; set it on your own action row for the same behaviour.
+A Button stays on one line everywhere by default. A container that holds actions can set `data-wrap-buttons` on itself: a Button inside then wraps a label wider than the row, keeping its size height as the minimum, and a short label does not move. `AlertAction`, `CardFooter`, `CardAction`, `ItemActions`, `AlertDialogFooter`, `DialogFooter` (so `DrawerFooter` and `SheetFooter` too), the actions of `Hero` and the actions of `SiteHeader` set it; set it on your own action row for the same behaviour.

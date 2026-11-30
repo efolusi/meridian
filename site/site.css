@@ -132,9 +132,6 @@
 /* 320px phones (MD243), last in the file so it wins over the earlier header rules at the same weight. Below 400px the logo, the four header controls and the hero pair stop fitting a row: the page was 340px wide at 320.
    The header keeps every control and tightens (logo 96px, 12px edges, 4px between controls: 316px of a 320px bar with 44px touch
    targets) and the open menu hangs from the bar's right edge, not from its button; the hero pair stacks to one width, like the Hero block's pair (MD147). */
-@media (max-width:760px){
-.ef-donut{flex-wrap:wrap;justify-content:center}
-}
 @media (max-width:400px){
 .site-top{padding:0 12px!important;gap:8px!important}
 .site-top>div:last-child{gap:var(--space-1)!important}

@@ -2,7 +2,7 @@
 import React from 'react';
 import { injectEfCss, useIsoLayoutEffect } from '../runtime/runtime.jsx';
 const CSS = `
-.ef-donut{position:relative;display:flex;align-items:center;gap:var(--space-5)}
+.ef-donut{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-5)}
 .ef-donut__legend{display:flex;flex-direction:column;gap:var(--space-2)}
 .ef-donut__item{display:flex;align-items:center;gap:var(--space-2);font-size:var(--text-sm);color:var(--text-secondary);border:none;background:none;padding:0;cursor:default;font-family:var(--font-sans);text-align:start}
 .ef-donut__swatch{width:9px;height:9px;border-radius:var(--radius-xs);flex:none;overflow:hidden}

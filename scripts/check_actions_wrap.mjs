@@ -1,9 +1,14 @@
-// Real Chromium: the action buttons of Confirmation, ToolCall, Item, AlertDialog, Questionnaire and Hero stay inside their container
-// when a label is long (MD221, MD224). jsdom has no layout, so the geometry is measured here. For every container, at 320, 560 and
-// 1280px, in light and dark:
+// Real Chromium: the action buttons of Confirmation, ToolCall, Item, AlertDialog, Questionnaire, Hero, Dialog, Drawer, Sheet, Card,
+// SiteHeader, Banner, Toast and FeatureCard stay inside their container when a label is long (MD221, MD224, MD246), and the DonutChart
+// row wraps (MD248). jsdom has no layout, so the geometry is measured here. For every container, at 320, 560 and 1280px (a scene may
+// name its own widths), in light and dark:
 //   - every button stays inside the container's inner box, and the page does not scroll sideways;
 //   - the whole label is inside its button (no clipping, no ellipsis, no line outside the box);
-//   - a short label looks as before: one line, and the same width and height as the same button outside the container.
+//   - a short label looks as before: one line, and the same width and height as the same button outside the container (not checked
+//     where a scene says its buttons are stretched to the container's width on purpose: `stretchedAt`).
+// A scene lists `min` (how many buttons it holds, default 2), `kinds` (which label sets it runs, default long, mid, short) and `widths`.
+// The "xlong" label is wider than any row: only the Button's own wrapping (data-wrap-buttons) keeps it inside, so a container that lost
+// its opt-in turns red here even when its row already wraps. The donut scene measures its two parts (figure, legend) instead of buttons.
 // Components come from _ds_bundle.js with React from node_modules, served to the page by a route handler: no server, no network.
 // Every failed case is collected and listed (so a red run shows all its numbers); the exit code is 1 when any failed.
 // SHOTS=<dir> saves one PNG per case, named <PREFIX>-<scene>-<theme>-<width>.png (PREFIX defaults to "after").
@@ -28,17 +33,25 @@ const page0 =
 const LONG = 'Saya sudah membaca dan menyetujui';
 const MID = ['Simpan semua perubahan', 'Batalkan perubahan'];
 const SHORT = ['Batal', 'Simpan'];
+const XLONG = 'Saya sudah membaca dan menyetujui seluruh ketentuan layanan dan kebijakan privasi Efolusi';
 const LABELS = {
+  xlong: [XLONG, 'Batal'],
   long: [LONG, 'Batal'],
   mid: MID,
   short: SHORT,
 };
 // The buttons each container holds, as the page finds them. `box` is the element whose inner (content) box the buttons must stay in;
 // `frame` is the visible card around it, which must itself lie inside the viewport.
+const ALL_KINDS = ['long', 'mid', 'short', 'xlong'];
 const SCENES = {
   confirmation: { frame: '.ef-confirm', box: '.ef-confirm__actions', buttons: '.ef-confirm__btn' },
   toolcall: { frame: '.ef-toolcall', box: '.ef-toolcall__body', buttons: '.ef-toolcall__btn' },
-  item: { frame: '.ef-item', box: '.ef-item', buttons: '.ef-item__actions .ef-btn' },
+  item: {
+    frame: '.ef-item',
+    box: '.ef-item',
+    buttons: '.ef-item__actions .ef-btn',
+    kinds: ALL_KINDS,
+  },
   alertdialog: {
     frame: '.ef-alertdialog__content',
     box: '.ef-alertdialog__footer',
@@ -51,8 +64,78 @@ const SCENES = {
     buttons: '.ef-questionnaire__button:not([hidden])',
   },
   hero: { frame: '.ef-hero__inner', box: '.ef-hero__actions', buttons: '.ef-hero__actions .ef-btn', stretchedAt: 640 },
+  // MD246. Dialog, Drawer (bottom, its default) and Sheet (right, its default) footers: a column below 480px, so the buttons stretch.
+  dialog: {
+    frame: '.ef-dialog__content',
+    box: '.ef-dialog__footer',
+    buttons: '.ef-dialog__footer .ef-btn',
+    stretchedAt: 479,
+    kinds: ALL_KINDS,
+  },
+  drawer: {
+    frame: '.ef-drawer',
+    box: '.ef-drawer__footer',
+    buttons: '.ef-drawer__footer .ef-btn',
+    stretchedAt: 479,
+    kinds: ALL_KINDS,
+  },
+  sheet: {
+    frame: '.ef-sheet',
+    box: '.ef-sheet__footer',
+    buttons: '.ef-sheet__footer .ef-btn',
+    stretchedAt: 479,
+    kinds: ALL_KINDS,
+  },
+  // The action of a card header is one Button, in the second column of the header grid.
+  cardaction: {
+    frame: '.ef-card',
+    box: '.ef-card__header',
+    buttons: '.ef-card__action .ef-btn',
+    min: 1,
+    keep: { selector: '.ef-card__title', share: 0.35 },
+    kinds: ALL_KINDS,
+  },
+  // .ef-site-header__actions is hidden below 860px (the menu panel shows the same actions): measured at 880 and 1280, and the panel
+  // ("siteheaderpanel") at 320 and 560 with the menu open.
+  siteheader: {
+    frame: '.ef-site-header__inner',
+    box: '.ef-site-header__actions',
+    buttons: '.ef-site-header__actions .ef-btn',
+    widths: [1280, 880],
+    kinds: ALL_KINDS,
+  },
+  siteheaderpanel: {
+    frame: '.ef-site-header',
+    box: '.ef-site-header__panel-actions',
+    buttons: '.ef-site-header__panel-actions .ef-btn',
+    widths: [560, 320],
+    open: '.ef-site-header__menu',
+    kinds: ALL_KINDS,
+  },
+  // Not Buttons: the Banner action is the caller's own link-styled button, the Toast action is its own button, the FeatureCard
+  // call to action is a span. One of each.
+  // The FeatureCard call to action fills the card's width by layout (a column flex child), so it has no "same as outside" size.
+  banner: { frame: '.ef-banner', box: '.ef-banner', buttons: '.ef-banner__action', min: 1, kinds: ALL_KINDS },
+  toast: { frame: '.ef-toast', box: '.ef-toast__body', buttons: '.ef-toast__action', min: 1, kinds: ALL_KINDS },
+  featurecard: {
+    frame: '.ef-feature-card',
+    box: '.ef-feature-card',
+    buttons: '.ef-feature-card__cta',
+    min: 1,
+    sameSizeOutside: false,
+    kinds: ALL_KINDS,
+  },
+  // MD248: the donut row (figure, legend) wraps instead of leaving its column.
+  donut: {
+    frame: '.ef-donut',
+    box: '.ef-donut',
+    buttons: '.ef-donut__figure, .ef-donut__legend',
+    parts: true,
+    kinds: ['short'],
+  },
 };
 const KINDS = ['long', 'mid', 'short'];
+const WIDTHS = [1280, 560, 320];
 
 // Runs in the page: renders one scene with the given labels into #host.
 const render = ({ scene, labels }) => {
@@ -60,6 +143,16 @@ const render = ({ scene, labels }) => {
     h = React.createElement;
   const [first, second] = labels;
   const btn = (key, text, variant, size) => h(C.Button, { key, size: size || 'md', variant }, text);
+  const siteHeader = () =>
+    h(C.SiteHeader, {
+      brand: 'Efolusi',
+      links: [
+        { href: '#a', label: 'Produk' },
+        { href: '#b', label: 'Harga' },
+        { href: '#c', label: 'Dokumentasi' },
+      ],
+      actions: [btn('a', second, 'secondary', 'md'), btn('b', first, 'primary', 'md')],
+    });
   const scenes = {
     confirmation: () =>
       h(C.Confirmation, {
@@ -91,8 +184,7 @@ const render = ({ scene, labels }) => {
         ),
         h(C.ItemActions, null, btn('a', first, 'primary', 'sm'), btn('b', second, 'secondary', 'sm')),
       ),
-    // A Button trigger is on the page, as in every real use: AlertDialogAction and AlertDialogCancel only borrow the Button's classes, and the
-    // Button's CSS is injected when a Button renders.
+    // A Button trigger is on the page, as in every real use. A page with a dialog and no Button is pinned in md245-alertdialog-button-css.test.jsx.
     alertdialog: () =>
       h(
         React.Fragment,
@@ -114,6 +206,89 @@ const render = ({ scene, labels }) => {
           ),
         ),
       ),
+    dialog: () =>
+      h(
+        React.Fragment,
+        null,
+        h(C.Button, { variant: 'secondary' }, 'Buka'),
+        h(
+          C.Dialog,
+          { defaultOpen: true },
+          h(
+            C.DialogContent,
+            null,
+            h(C.DialogHeader, null, h(C.DialogTitle, null, 'Ketentuan platform'), h(C.DialogDescription, null, 'Baca dan setujui.')),
+            h(C.DialogFooter, null, btn('a', second, 'secondary'), btn('b', first, 'primary')),
+          ),
+        ),
+      ),
+    drawer: () =>
+      h(
+        C.Drawer,
+        { defaultOpen: true },
+        h(
+          C.DrawerContent,
+          null,
+          h(C.DrawerHeader, null, h(C.DrawerTitle, null, 'Ketentuan platform'), h(C.DrawerDescription, null, 'Baca dan setujui.')),
+          h(C.DrawerFooter, null, btn('a', second, 'secondary'), btn('b', first, 'primary')),
+        ),
+      ),
+    sheet: () =>
+      h(
+        C.Sheet,
+        { defaultOpen: true },
+        h(
+          C.SheetContent,
+          null,
+          h(C.SheetHeader, null, h(C.SheetTitle, null, 'Ketentuan platform'), h(C.SheetDescription, null, 'Baca dan setujui.')),
+          h(C.SheetFooter, null, btn('a', second, 'secondary'), btn('b', first, 'primary')),
+        ),
+      ),
+    cardaction: () =>
+      h(
+        C.Card,
+        null,
+        h(
+          C.CardHeader,
+          null,
+          h(C.CardTitle, null, 'Ketentuan platform'),
+          h(C.CardDescription, null, 'Baca dan setujui untuk melanjutkan.'),
+          h(C.CardAction, null, btn('a', first, 'primary', 'sm')),
+        ),
+      ),
+    siteheader: () => siteHeader(),
+    siteheaderpanel: () => siteHeader(),
+    banner: () =>
+      h(
+        C.Banner,
+        { tone: 'warning', icon: 'triangle-alert', action: h('button', { className: 'ef-banner__action' }, first) },
+        'Kartu Anda akan kedaluwarsa bulan depan.',
+      ),
+    toast: () =>
+      h(
+        React.Fragment,
+        null,
+        h(C.Toaster, null),
+        h(() => {
+          React.useEffect(() => {
+            C.toast.add({ title: 'Berkas dihapus', actionProps: { children: first, onClick: () => {} } });
+          }, []);
+          return null;
+        }),
+      ),
+    featurecard: () =>
+      h(C.FeatureCard, { href: '#', icon: 'sparkles', title: 'Ketentuan platform', body: 'Baca dan setujui untuk melanjutkan.', cta: first }),
+    donut: () =>
+      h(C.DonutChart, {
+        data: [
+          { label: 'Pembayaran', value: 40 },
+          { label: 'Langganan', value: 30 },
+          { label: 'Pengembalian', value: 20 },
+          { label: 'Lainnya', value: 10 },
+        ],
+        centerLabel: 'Total',
+        centerValue: 100,
+      }),
     questionnaire: () => {
       const items = [{ name: 'a' }, { name: 'b' }];
       return h(
@@ -146,7 +321,7 @@ const render = ({ scene, labels }) => {
 };
 
 // Runs in the page. Everything the checks read about the buttons of one scene.
-const measure = ({ frame: frameSel, box: boxSel, buttons: btnSel }) => {
+const measure = ({ frame: frameSel, box: boxSel, buttons: btnSel, keep }) => {
   const r = (el) => el.getBoundingClientRect();
   const box = document.querySelector(boxSel);
   const br0 = r(box),
@@ -173,6 +348,7 @@ const measure = ({ frame: frameSel, box: boxSel, buttons: btnSel }) => {
       text: btn.textContent,
       left: b.left,
       right: b.right,
+      top: b.top,
       width: b.width,
       height: b.height,
       lines: tops.length,
@@ -192,6 +368,7 @@ const measure = ({ frame: frameSel, box: boxSel, buttons: btnSel }) => {
     boxRight: br0.right,
     frame: { left: r(document.querySelector(frameSel)).left, right: r(document.querySelector(frameSel)).right },
     buttons,
+    keepWidth: keep ? document.querySelector(keep.selector).getBoundingClientRect().width : null,
     scrollX: document.documentElement.scrollWidth - innerWidth,
     vw: innerWidth,
   };
@@ -217,10 +394,10 @@ if (SHOTS) await mkdir(SHOTS, { recursive: true });
 try {
   for (const scene of Object.keys(SCENES)) {
     if (ONLY.length && !ONLY.includes(scene)) continue;
-    for (const width of [1280, 560, 320])
+    for (const width of SCENES[scene].widths || WIDTHS)
       for (const theme of ['light', 'dark'])
-        for (const kind of KINDS) {
-          const where = `${scene}, ${kind} labels, ${width}px ${theme}`;
+        for (const kind of SCENES[scene].kinds || KINDS) {
+          const where = `${scene}, ${SCENES[scene].parts ? 'chart' : `${kind} labels`}, ${width}px ${theme}`;
           const ctx = await browser.newContext({
             viewport: { width, height: 760 },
             reducedMotion: 'reduce',
@@ -249,6 +426,8 @@ try {
             fn: render.toString(),
             args: { scene, labels: LABELS[kind] },
           });
+          if (SCENES[scene].open) await page.click(SCENES[scene].open);
+          await page.waitForSelector(SCENES[scene].buttons.split(',')[0]);
           await page.evaluate(() => document.fonts.ready);
           await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
           if (SHOTS) {
@@ -261,7 +440,8 @@ try {
 
           const spec = SCENES[scene];
           const m = await page.evaluate(measure, spec);
-          check(m.buttons.length >= 2, `${where}: found ${m.buttons.length} buttons, expected 2 or more`);
+          const min = spec.min || 2;
+          check(m.buttons.length >= min, `${where}: found ${m.buttons.length} buttons, expected ${min} or more`);
           m.buttons.forEach((b, i) => {
             const n = `button ${i + 1} "${b.text}"`;
             check(
@@ -272,6 +452,7 @@ try {
               b.left >= m.inner.left - 0.5,
               `${where}: ${n} starts at x=${b.left.toFixed(0)}, before the inner edge x=${m.inner.left.toFixed(0)}`,
             );
+            if (spec.parts) return;
             check(b.clippedX <= 1, `${where}: ${n} label is clipped sideways by ${b.clippedX}px`);
             check(
               b.clippedY <= 1,
@@ -279,7 +460,7 @@ try {
             );
             check(!b.ellipsis, `${where}: ${n} label ends in an ellipsis`);
             check(!b.labelOut, `${where}: a line of ${n} lies outside the button`);
-            if (kind === 'short' && !(spec.stretchedAt && width <= spec.stretchedAt)) {
+            if (kind === 'short' && spec.sameSizeOutside !== false && !(spec.stretchedAt && width <= spec.stretchedAt)) {
               check(b.lines === 1, `${where}: ${n} takes ${b.lines} lines`);
               check(
                 Math.abs(b.width - b.freeWidth) <= 0.5,
@@ -291,6 +472,20 @@ try {
               );
             }
           });
+          if (spec.parts) {
+            // Wide enough for one row: the figure and the legend share it, as before.
+            const [figure, legend] = m.buttons;
+            if (width >= 560)
+              check(
+                Math.abs(figure.top - legend.top) <= figure.height,
+                `${where}: the chart left its row at ${width}px (figure top y=${figure.top.toFixed(0)}, legend top y=${legend.top.toFixed(0)})`,
+              );
+          }
+          if (spec.keep)
+            check(
+              m.keepWidth >= spec.keep.share * (m.inner.right - m.inner.left),
+              `${where}: ${spec.keep.selector} is ${m.keepWidth.toFixed(0)}px wide in a box ${(m.inner.right - m.inner.left).toFixed(0)}px wide; the action took its room`,
+            );
           check(
             m.boxRight <= m.vw + 0.5,
             `${where}: the container ends at x=${m.boxRight.toFixed(0)}, past the viewport (${m.vw}px)`,

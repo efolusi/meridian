@@ -88,6 +88,10 @@ const CSS = `
 // The bubble needs a filled or outlined surface to sit on and room for a circle: md, lg and xl, and not ghost, link or an icon size.
 const BUBBLE_SIZES = ['md', 'lg', 'xl'];
 const bubbleFits = (variant, size) => !['ghost', 'link'].includes(variant) && BUBBLE_SIZES.includes(size === 'default' ? 'md' : size);
+// The Button CSS, for a component that borrows the Button's classes without rendering a Button (AlertDialogAction, AlertDialogCancel).
+export function injectButtonCss() {
+  injectEfCss('ef-css-btn', CSS);
+}
 export function buttonVariants({ variant = 'default', size = 'default', shape = 'default', bubble = false, fullWidth = false, className = '' } = {}) {
   const mappedVariant = variant === 'default' ? 'primary' : variant;
   const mappedSize = size === 'default' ? 'md' : size;
@@ -119,7 +123,7 @@ const swallow = (handler, blocked) => (event) => { if (blocked) { event.preventD
 // A link that opens a new tab gets rel="noopener" unless the caller set a rel (an empty one counts as set).
 const defaultRel = ({ target, rel }) => (target === '_blank' && rel === undefined ? { rel: 'noopener' } : null);
 export const Button = React.forwardRef(function Button({ variant = 'default', size = 'default', shape = 'default', iconLeft, iconRight, iconBubble, fullWidth, loading, disabled, asChild = false, href, children, style, className, onClick, onAuxClick, ...rest }, ref) {
-  injectEfCss('ef-css-btn', CSS);
+  injectButtonCss();
   const bubble = Boolean(iconBubble) && bubbleFits(variant === 'default' ? 'primary' : variant, size);
   const classes = buttonVariants({ variant, size, shape, bubble, fullWidth, className });
   const inner = (label) => renderButtonInner({ size, iconLeft, iconRight, iconBubble, bubble, loading }, label);

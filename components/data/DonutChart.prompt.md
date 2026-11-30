@@ -5,3 +5,5 @@ Donut with center figure + legend; hover highlights a slice. Slices take `--char
   { label: 'AI agents', value: 4200 }, { label: 'Infrastructure', value: 2600 }, { label: 'Automation', value: 1600 },
 ]} />
 ```
+
+The figure and the legend share a row; in a column too narrow for both, the legend moves below the figure.

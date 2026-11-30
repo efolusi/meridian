@@ -74,7 +74,7 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
         <div className="ef-site-header__inner">
           <a className="ef-site-header__brand" href={brandHref} aria-label={brandLabel}>{brand}</a>
           <nav className="ef-site-header__nav" aria-label={text.nav}>{navLinks()}</nav>
-          <div className="ef-site-header__actions">{languageSwitch}{actions}</div>
+          <div className="ef-site-header__actions" data-wrap-buttons="">{languageSwitch}{actions}</div>
           <button ref={menuRef} type="button" className="ef-site-header__menu" aria-expanded={open} aria-controls={panelId} aria-label={text.menu} onClick={() => setOpen((v) => !v)}>
             <Icon name={open ? 'x' : 'menu'} size={20} aria-hidden="true" />
           </button>
@@ -82,7 +82,7 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
         <div id={panelId} className="ef-site-header__panel" data-open={open ? '' : undefined}>
           {navLinks(close)}
           {languageSwitch}
-          {actions ? <div className="ef-site-header__panel-actions">{actions}</div> : null}
+          {actions ? <div className="ef-site-header__panel-actions" data-wrap-buttons="">{actions}</div> : null}
         </div>
       </header>
     </>

@@ -1,16 +1,16 @@
 {
   "totals": {
     "@efolusi/meridian": {
-      "bytes": 393548,
-      "gzip": 90205
+      "bytes": 393640,
+      "gzip": 90220
     },
     "dist/components.css": {
-      "bytes": 282176,
-      "gzip": 40423
+      "bytes": 282232,
+      "gzip": 40449
     },
     "_ds_bundle.js": {
-      "bytes": 982780,
-      "gzip": 182239
+      "bytes": 983275,
+      "gzip": 182373
     }
   },
   "modules": [
@@ -536,8 +536,8 @@
         "CardFooter",
         "Card"
       ],
-      "bytes": 1951,
-      "gzip": 636
+      "bytes": 1974,
+      "gzip": 638
     },
     {
       "module": "display/Carousel.js",
@@ -740,8 +740,8 @@
       "exports": [
         "ConfirmDialog"
       ],
-      "bytes": 58472,
-      "gzip": 11806
+      "bytes": 58495,
+      "gzip": 11820
     },
     {
       "module": "feedback/Dialog.js",
@@ -758,8 +758,8 @@
         "DialogTitle",
         "DialogDescription"
       ],
-      "bytes": 52580,
-      "gzip": 9971
+      "bytes": 52603,
+      "gzip": 9986
     },
     {
       "module": "feedback/Loader.js",
@@ -868,8 +868,8 @@
       "exports": [
         "Button"
       ],
-      "bytes": 47622,
-      "gzip": 8394
+      "bytes": 47657,
+      "gzip": 8409
     },
     {
       "module": "forms/ButtonGroup.js",
@@ -1202,8 +1202,8 @@
       "exports": [
         "SiteHeader"
       ],
-      "bytes": 47434,
-      "gzip": 8271
+      "bytes": 47480,
+      "gzip": 8283
     },
     {
       "module": "marketing/ThemeToggle.js",
@@ -1454,8 +1454,8 @@
         "DrawerTitle",
         "DrawerDescription"
       ],
-      "bytes": 56134,
-      "gzip": 11122
+      "bytes": 56157,
+      "gzip": 11138
     },
     {
       "module": "overlay/DropdownMenu.js",
@@ -1527,8 +1527,8 @@
         "SheetTitle",
         "SheetDescription"
       ],
-      "bytes": 53678,
-      "gzip": 10162
+      "bytes": 53701,
+      "gzip": 10177
     },
     {
       "module": "runtime/runtime.js",

@@ -1706,6 +1706,7 @@
       ],
       "registryDependencies": [
         "https://meridian.efolusi.com/site/registry/meridian-base.json",
+        "https://meridian.efolusi.com/site/registry/button.json",
         "https://meridian.efolusi.com/site/registry/meridian-runtime.json"
       ],
       "files": [
@@ -1887,6 +1888,7 @@
       ],
       "registryDependencies": [
         "https://meridian.efolusi.com/site/registry/meridian-base.json",
+        "https://meridian.efolusi.com/site/registry/button.json",
         "https://meridian.efolusi.com/site/registry/meridian-runtime.json",
         "https://meridian.efolusi.com/site/registry/separator.json"
       ],
@@ -2195,6 +2197,7 @@
       ],
       "registryDependencies": [
         "https://meridian.efolusi.com/site/registry/meridian-base.json",
+        "https://meridian.efolusi.com/site/registry/button.json",
         "https://meridian.efolusi.com/site/registry/icon.json",
         "https://meridian.efolusi.com/site/registry/meridian-runtime.json"
       ],
@@ -2322,6 +2325,7 @@
       ],
       "registryDependencies": [
         "https://meridian.efolusi.com/site/registry/meridian-base.json",
+        "https://meridian.efolusi.com/site/registry/button.json",
         "https://meridian.efolusi.com/site/registry/iconbutton.json",
         "https://meridian.efolusi.com/site/registry/meridian-runtime.json",
         "https://meridian.efolusi.com/site/registry/portal.json"
@@ -3387,6 +3391,7 @@
       ],
       "registryDependencies": [
         "https://meridian.efolusi.com/site/registry/meridian-base.json",
+        "https://meridian.efolusi.com/site/registry/button.json",
         "https://meridian.efolusi.com/site/registry/meridian-runtime.json"
       ],
       "files": [
@@ -3598,6 +3603,7 @@
       ],
       "registryDependencies": [
         "https://meridian.efolusi.com/site/registry/meridian-base.json",
+        "https://meridian.efolusi.com/site/registry/button.json",
         "https://meridian.efolusi.com/site/registry/icon.json",
         "https://meridian.efolusi.com/site/registry/meridian-runtime.json",
         "https://meridian.efolusi.com/site/registry/skiplink.json"

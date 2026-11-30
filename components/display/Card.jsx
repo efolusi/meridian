@@ -17,7 +17,7 @@ const CSS = `
 .ef-card--composed>img:first-child{border-start-start-radius:var(--radius-md);border-start-end-radius:var(--radius-md)}
 .ef-card--composed>img:last-child{border-end-start-radius:var(--radius-md);border-end-end-radius:var(--radius-md)}
 .ef-card__header{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:min-content;align-items:start;gap:var(--space-1);padding-inline:var(--card-spacing,var(--space-5))}
-.ef-card__header:has(.ef-card__action){grid-template-columns:minmax(0,1fr) auto}
+.ef-card__header:has(.ef-card__action){grid-template-columns:minmax(0,1fr) fit-content(60%)}
 .ef-card__title{margin:0;font-family:var(--font-sans);font-size:var(--text-lg);font-weight:var(--weight-semibold);line-height:var(--leading-tight);letter-spacing:0;color:var(--text-primary)}
 .ef-card__title--display{font-family:var(--font-display);font-size:var(--text-2xl);font-weight:var(--weight-bold);line-height:var(--leading-snug);letter-spacing:var(--tracking-display)}
 .ef-card__description{font-size:var(--text-sm);line-height:var(--leading-relaxed);color:var(--text-muted)}
@@ -43,7 +43,7 @@ export const CardDescription = React.forwardRef(function CardDescription({ class
 });
 
 export const CardAction = React.forwardRef(function CardAction({ className, ...rest }, ref) {
-  return <div {...rest} ref={ref} data-slot="card-action" className={cx('ef-card__action', className)} />;
+  return <div {...rest} ref={ref} data-slot="card-action" data-wrap-buttons="" className={cx('ef-card__action', className)} />;
 });
 
 export const CardContent = React.forwardRef(function CardContent({ className, ...rest }, ref) {

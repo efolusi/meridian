@@ -12,7 +12,7 @@ const CSS = `
 .ef-dialog__title{margin:0;font-family:var(--font-display);font-size:var(--text-xl);font-weight:var(--weight-bold);line-height:var(--leading-tight);letter-spacing:var(--tracking-tight);color:var(--text-primary)}
 .ef-dialog__description{font-size:var(--text-md);line-height:var(--leading-relaxed);color:var(--text-secondary)}
 .ef-dialog__body{padding:var(--space-4) var(--space-6) var(--space-6)}.ef-dialog__typed{margin-top:var(--space-4)}.ef-dialog__footer{display:flex;flex-direction:column-reverse;gap:var(--space-2);padding:var(--space-4) var(--space-6);border-top:1px solid var(--border-default);background:var(--surface-subtle)}
-@media(min-width:480px){.ef-dialog__footer{flex-direction:row;justify-content:flex-end}}
+@media(min-width:480px){.ef-dialog__footer{flex-direction:row;flex-wrap:wrap;justify-content:flex-end}}
 @keyframes ef-fade{from{opacity:0}}@keyframes ef-pop{from{opacity:0;transform:scale(var(--motion-enter-scale-lg)) translateY(6px)}}
 /* Exit (MD121): the panel leaves over --dur-slow, the scrim lets go over --dur-fast. The scrim animates its colour, not its opacity, so the panel inside it stays visible for its whole exit. */
 @keyframes ef-fade-out{to{background-color:transparent}}@keyframes ef-pop-out{to{opacity:0;transform:scale(var(--motion-enter-scale-lg)) translateY(6px)}}
@@ -70,7 +70,7 @@ export const DialogContent = React.forwardRef(function DialogContent({ children,
   return <DialogPortal><DialogOverlay {...overlayProps} ref={mergeRefs(overlayRef, rootRef)} data-state={state}><div {...rest} ref={mergeRefs(ref, panelRef, styleRefUnder({ 'max-width': width }, style))} data-slot={slot} data-state={state} role="dialog" aria-modal="true" aria-labelledby={rest['aria-label'] ? undefined : ctx.titleId} aria-describedby={rest['aria-describedby'] ?? ctx.describedBy} tabIndex={-1} className={cx('ef-dialog__content', className)} style={style}><escapeLayerContext.Provider value={layer}>{children}</escapeLayerContext.Provider>{showCloseButton ? <div className="ef-dialog__close"><IconButton icon="x" label={closeLabel} size="sm" onClick={() => ctx.setOpen(false)} /></div> : null}</div></DialogOverlay></DialogPortal>;
 });
 export const DialogHeader = React.forwardRef(function DialogHeader({ className, slot = 'dialog-header', ...rest }, ref) { return <div {...rest} ref={ref} data-slot={slot} className={cx('ef-dialog__header', className)} />; });
-export const DialogFooter = React.forwardRef(function DialogFooter({ className, slot = 'dialog-footer', ...rest }, ref) { return <div {...rest} ref={ref} data-slot={slot} className={cx('ef-dialog__footer', className)} />; });
+export const DialogFooter = React.forwardRef(function DialogFooter({ className, slot = 'dialog-footer', ...rest }, ref) { return <div {...rest} ref={ref} data-slot={slot} data-wrap-buttons="" className={cx('ef-dialog__footer', className)} />; });
 export const DialogTitle = React.forwardRef(function DialogTitle({ className, id, slot = 'dialog-title', ...rest }, ref) { const ctx=React.useContext(DialogContext); return <h2 {...rest} ref={ref} id={id || (ctx && ctx.titleId)} data-slot={slot} className={cx('ef-dialog__title', className)} />; });
 export const DialogDescription = React.forwardRef(function DialogDescription({ className, id, slot = 'dialog-description', ...rest }, ref) {
   const ctx = React.useContext(DialogContext); const resolved = id || (ctx && ctx.descriptionId); const register = ctx && ctx.setDescribedBy;

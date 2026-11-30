@@ -31,3 +31,5 @@ CardTitle is a heading (`h2` by default; pass `as="h3"` for the level the page n
 ```
 
 Buttons in `CardFooter` move to a second row when they do not fit, and a long label (for example "Saya sudah membaca dan menyetujui") wraps onto the next line inside its button and does not leave the card; a short label stays on one line at the normal Button size.
+
+A Button in `CardAction` wraps a long label inside the header, and the action column takes at most 60% of the header, so the title keeps the rest.
