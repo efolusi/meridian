@@ -3,7 +3,7 @@
 //     and stays inside the viewport at 1280px and at 320px, in English and with long Indonesian labels, light and dark;
 //   - today's menu (no `account.items`) is no longer 128px wide;
 //   - a choice row has no ground at hover; the chosen pill is semibold and lifted, the other is not;
-//   - from the keyboard: the arrows walk the pills in order, Space picks and the menu stays open, Escape closes and gives focus back to the card.
+//   - from the keyboard: Up and Down walk the pills in order, Left and Right move between the pills of one row (MD219), Space picks and the menu stays open, Escape closes and gives focus back to the card.
 //   - the theme is really the one the case names (MD217 follow-up: the first pictures called "dark" were light, because the page
 //     only carried data-theme="dark" and the SideNav's theme state replaced it with the device's theme on mount). A visitor's theme
 //     is set the documented way, before the page runs: the stored choice (localStorage `efolusi-theme`), or the device scheme with no choice.
@@ -458,6 +458,63 @@ try {
         [...(lang === 'id' ? ['Terang', 'Gelap'] : ['Light', 'Dark']), 'Indonesia', 'English'],
         `${where}: the arrows walk the pills in order (${names})`,
       );
+      // MD219: Left and Right move between the two pills of one row, wrap inside it, pick nothing, and leave the menu open.
+      const sideways = async (key) => {
+        await page.keyboard.press(key);
+        return page.evaluate(() => {
+          const el = document.activeElement;
+          return {
+            text: el.textContent.trim(),
+            checked: el.getAttribute('aria-checked'),
+            row: el.closest('.ef-sidenav__choice')?.textContent.slice(0, 8),
+          };
+        });
+      };
+      for (const [first, second] of [
+        lang === 'id' ? ['Terang', 'Gelap'] : ['Light', 'Dark'],
+        ['Indonesia', 'English'],
+      ]) {
+        await page.evaluate(
+          (t) =>
+            [...document.querySelectorAll('[role=menu] [role=menuitemradio]')]
+              .find((el) => el.textContent.trim() === t)
+              .focus(),
+          first,
+        );
+        const before = await page.evaluate(() =>
+          [...document.querySelectorAll('[role=menu] [role=menuitemradio]')]
+            .map((el) => el.getAttribute('aria-checked'))
+            .join(),
+        );
+        const right = await sideways('ArrowRight');
+        assert.equal(right.text, second, `${where}: ArrowRight from ${first} goes to ${right.text}, not ${second}`);
+        assert.equal((await sideways('ArrowLeft')).text, first, `${where}: ArrowLeft goes back to ${first}`);
+        assert.equal(
+          (await sideways('ArrowLeft')).text,
+          second,
+          `${where}: ArrowLeft from ${first} wraps to ${second}`,
+        );
+        assert.equal(
+          (await sideways('ArrowRight')).text,
+          first,
+          `${where}: ArrowRight from ${second} wraps to ${first}`,
+        );
+        assert.equal(
+          await page.evaluate(() =>
+            [...document.querySelectorAll('[role=menu] [role=menuitemradio]')]
+              .map((el) => el.getAttribute('aria-checked'))
+              .join(),
+          ),
+          before,
+          `${where}: an arrow picked a pill`,
+        );
+        assert.equal(
+          await page.locator('[role=menu]').count(),
+          1,
+          `${where}: the menu closed on ArrowRight or ArrowLeft`,
+        );
+      }
+      ok(2);
       const other = theme === 'light' ? 'dark' : 'light';
       await page.evaluate(
         (t) =>

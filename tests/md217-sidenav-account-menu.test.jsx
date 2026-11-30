@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { SideNav } from '../components/navigation/SideNav.jsx';
+import { DirectionProvider } from '../components/display/Direction.jsx';
 
 // MD217 (owner, 2026-11-29, from pictures): the account menu of the rail foot can show, in this order, a quiet first line
 // (the email), a Theme row and a Language row (a label on the left, two pills on the right), link rows (Help, Terms,
@@ -183,6 +184,97 @@ describe('a choice row (Theme, Language)', () => {
       fireEvent.keyDown(menu, { key: 'ArrowDown' });
     }
     expect(names).toEqual(['Light', 'Dark', 'Indonesia', 'English', 'Help', 'Terms', 'Admin console']);
+  });
+
+  // MD219: radio-group practice. ArrowLeft and ArrowRight move between the pills of ONE row; ArrowUp and ArrowDown keep walking the whole menu.
+  // Focus moves, nothing is picked (a pick is Space or Enter), and the menu stays open.
+  const openAt = (name) => {
+    card().focus();
+    fireEvent.keyDown(card(), { key: 'Enter' });
+    screen.getByRole('menuitemradio', { name }).focus();
+    return screen.getByRole('menu');
+  };
+  const press = (key, init = {}) => fireEvent.keyDown(document.activeElement, { key, ...init });
+  const at = () => document.activeElement.textContent;
+
+  it('ArrowRight and ArrowLeft move between the pills of one choice row, and the menu stays open', () => {
+    rail();
+    openAt('Light');
+    press('ArrowRight');
+    expect(at()).toBe('Dark');
+    press('ArrowLeft');
+    expect(at()).toBe('Light');
+    expect(screen.getByRole('menu')).toBeTruthy();
+  });
+
+  it('wraps inside the row and never leaves it for the next row, a link or the trigger', () => {
+    rail();
+    openAt('Dark');
+    press('ArrowRight');
+    expect(at()).toBe('Light');
+    press('ArrowLeft');
+    expect(at()).toBe('Dark');
+    openAt('English');
+    press('ArrowRight');
+    expect(at()).toBe('Indonesia');
+    expect(
+      within(screen.getByRole('menu')).getByRole('group', { name: 'Language' }).contains(document.activeElement),
+    ).toBe(true);
+  });
+
+  it('only moves focus: nothing is picked and onChange is not called', () => {
+    const onLang = vi.fn();
+    rail({ onLang });
+    openAt('English');
+    press('ArrowLeft');
+    expect(at()).toBe('Indonesia');
+    expect(onLang).not.toHaveBeenCalled();
+    expect(screen.getByRole('menuitemradio', { name: 'English' }).getAttribute('aria-checked')).toBe('true');
+    expect(screen.getByRole('menuitemradio', { name: 'Indonesia' }).getAttribute('aria-checked')).toBe('false');
+  });
+
+  it('swaps under dir=rtl: ArrowLeft goes to the next pill in the row, ArrowRight to the previous one', () => {
+    render(
+      <DirectionProvider dir="rtl">
+        <SideNav groups={groups} value="home" account={account(rows())} onSignOut={() => {}} />
+      </DirectionProvider>,
+    );
+    openAt('Light');
+    press('ArrowLeft');
+    expect(at()).toBe('Dark');
+    press('ArrowRight');
+    expect(at()).toBe('Light');
+    press('ArrowLeft');
+    expect(at()).toBe('Dark');
+  });
+
+  it('leaves ArrowUp, ArrowDown, Home, End and typeahead as they were, and ignores a modified arrow', () => {
+    rail();
+    openAt('Light');
+    press('ArrowLeft', { altKey: true });
+    expect(at()).toBe('Light');
+    press('ArrowDown');
+    expect(at()).toBe('Dark');
+    press('ArrowDown');
+    expect(at()).toBe('Indonesia');
+    press('ArrowUp');
+    expect(at()).toBe('Dark');
+    press('End');
+    expect(at()).toBe('Sign out');
+    press('Home');
+    expect(at()).toBe('Light');
+    press('h');
+    expect(at().replace(/,.*$/, '')).toBe('Help');
+  });
+
+  it('does nothing on ArrowLeft or ArrowRight from a link row', () => {
+    rail();
+    card().focus();
+    fireEvent.keyDown(card(), { key: 'Enter' });
+    const help = screen.getByRole('menuitem', { name: 'Help' });
+    help.focus();
+    press('ArrowRight');
+    expect(document.activeElement).toBe(help);
   });
 
   // Radio-group practice: a menu that opens on a choice row puts focus on the CHOSEN pill, so the ring never reads as "Light is on" while Dark is.
