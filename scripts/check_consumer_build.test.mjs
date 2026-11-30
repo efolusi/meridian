@@ -28,7 +28,7 @@ import {
   workspaceLockProblems,
 } from './check_consumer_build.mjs';
 
-// Eleven cases run the real pnpm. A bare runner has none (Node 26 ships no corepack) and a test must not install one from the network, so
+// Fourteen cases run the real pnpm. A bare runner has none (Node 26 ships no corepack) and a test must not install one from the network, so
 // they are skipped with a reason, and node:test counts the skipped cases in its summary. The checks workflow installs pnpm at the version
 // sso pins and sets MERIDIAN_REQUIRE_PNPM=1; there a missing pnpm fails the test 'pnpm is present where it is required' below.
 // Asked from the temp folder: pnpm refuses to run inside this repo, which is configured for npm.
@@ -325,6 +325,94 @@ function peerWorkspace(packageManager) {
   return dir;
 }
 
+// MD226: an npm consumer where depx keeps the old Meridian by a nested override (`overrides: { depx: { ... } }`
+// is more specific than the root entry the gate writes). The root resolves the candidate and the build only
+// looks at the root's copy, so nothing but the lockfile scan can see the second, stale copy under depx.
+function nestedOverrideConsumer() {
+  const dir = fresh('nested-override');
+  write(
+    path.join(dir, 'package.json'),
+    JSON.stringify({
+      name: 'fake-nested-override',
+      private: true,
+      dependencies: { depx: 'file:vendor/depx' },
+      overrides: { depx: { '@efolusi/meridian': 'file:../stale' } },
+      scripts: { build: 'node build.mjs' },
+    }),
+  );
+  write(path.join(dir, 'package-lock.json'), '{}');
+  addDepx(dir);
+  write(path.join(dir, 'build.mjs'), BUTTON_BUILD);
+  return dir;
+}
+
+// MD226: a pnpm workspace with a member that names no Meridian package (apps/other) next to the one that pins it
+// (apps/web). Under the filter below pnpm lists only apps/web but still locks both, which is the case the
+// cross-check exists for: a member the listing missed. Both members build, because the filter also picks what
+// `pnpm run build` runs.
+function unlistedMemberWorkspace() {
+  const dir = fresh('unlisted-member');
+  write(path.join(dir, 'package.json'), JSON.stringify({ name: 'fake-unlisted', private: true }));
+  write(path.join(dir, 'pnpm-workspace.yaml'), "packages:\n  - 'apps/*'\n");
+  write(path.join(dir, 'pnpm-lock.yaml'), '');
+  addStale(dir);
+  write(
+    path.join(dir, 'apps', 'web', 'package.json'),
+    JSON.stringify({
+      name: 'fake-web',
+      private: true,
+      dependencies: { '@efolusi/meridian': 'file:../../vendor/stale' },
+      scripts: { build: 'node build.mjs' },
+    }),
+  );
+  write(path.join(dir, 'apps', 'web', 'build.mjs'), BUTTON_BUILD);
+  write(path.join(dir, 'apps', 'other', 'package.json'), JSON.stringify({ name: 'fake-other', private: true }));
+  return dir;
+}
+
+// MD225: a dependency whose tarball carries its own old Meridian in its node_modules and lists it as a
+// bundled dependency. pnpm records that only as `bundledDependencies:` in the lockfile, so the copy never
+// shows as a lockfile package. The build here ignores it: only the lockfile reader can see it.
+function bundledCopyConsumer(bundled) {
+  const dir = fresh('bundled-copy');
+  const pkg = path.join(dir, 'vendor', 'bund-src');
+  write(
+    path.join(pkg, 'node_modules', '@efolusi', 'meridian', 'package.json'),
+    JSON.stringify({ name: '@efolusi/meridian', version: '1.0.0', main: 'index.js' }),
+  );
+  write(path.join(pkg, 'node_modules', '@efolusi', 'meridian', 'index.js'), 'module.exports = {};\n');
+  write(
+    path.join(pkg, 'package.json'),
+    JSON.stringify({
+      name: 'bund',
+      version: '1.0.0',
+      main: 'index.js',
+      dependencies: { '@efolusi/meridian': '1.0.0' },
+      bundledDependencies: bundled,
+    }),
+  );
+  write(path.join(pkg, 'index.js'), 'module.exports = 1;\n');
+  const packed = spawnSync('npm', ['pack', '--ignore-scripts', '--pack-destination', path.join(dir, 'vendor')], {
+    cwd: pkg,
+    encoding: 'utf8',
+    shell: process.platform === 'win32',
+  });
+  assert.equal(packed.status, 0, packed.stderr);
+  fs.rmSync(pkg, { recursive: true });
+  write(
+    path.join(dir, 'package.json'),
+    JSON.stringify({
+      name: 'fake-bundled-copy',
+      private: true,
+      dependencies: { bund: 'file:vendor/bund-1.0.0.tgz' },
+      scripts: { build: 'node build.mjs' },
+    }),
+  );
+  write(path.join(dir, 'pnpm-lock.yaml'), '');
+  write(path.join(dir, 'build.mjs'), BUTTON_BUILD);
+  return dir;
+}
+
 const quiet = () => {};
 
 describe('detectPackageManager', () => {
@@ -566,6 +654,59 @@ describe('lockfileCopyProblems: every copy of the five packages in the lockfile 
     assert.deepEqual(problems, [
       `pnpm-lock.yaml: ${NAME}@file:../other.tgz is not the packed release candidate (its integrity is not the packed tarball's)`,
     ]);
+  });
+
+  describe('bundledDependencies in a pnpm lockfile (MD225)', () => {
+    // The entry goes into `packages:`, before `snapshots:`, where pnpm writes it.
+    const bundlingLock = (bundled, integrity) =>
+      pnpmLock([
+        { ref: 'file:../m.tgz', resolution: `integrity: ${integrity}, tarball: file:../m.tgz`, version: RC_VERSION },
+      ]).replace(
+        '\nsnapshots:',
+        `\n  'bund@file:vendor/bund.tgz':\n    resolution: {integrity: sha512-b, tarball: file:vendor/bund.tgz}\n    version: 1.0.0\n    bundledDependencies${bundled}\n\nsnapshots:`,
+      );
+
+    it('names a dependency that bundles one of the five, whatever else it bundles', () => {
+      const problems = run((copy, integrity) =>
+        write(
+          path.join(copy, 'pnpm-lock.yaml'),
+          bundlingLock(
+            ":\n      - left-pad\n      - '@efolusi/meridian-tokens'\n      - '@efolusi/meridian'",
+            integrity,
+          ),
+        ),
+      );
+      assert.deepEqual(problems, [
+        'pnpm-lock.yaml: bund@file:vendor/bund.tgz bundles @efolusi/meridian, so it brings its own copy',
+      ]);
+    });
+
+    it('reads a flow list as well as a block list', () => {
+      const problems = run((copy, integrity) =>
+        write(path.join(copy, 'pnpm-lock.yaml'), bundlingLock(": [left-pad, '@efolusi/meridian']", integrity)),
+      );
+      assert.deepEqual(problems, [
+        'pnpm-lock.yaml: bund@file:vendor/bund.tgz bundles @efolusi/meridian, so it brings its own copy',
+      ]);
+    });
+
+    it('ignores a dependency that bundles other packages only', () => {
+      assert.deepEqual(
+        run((copy, integrity) =>
+          write(path.join(copy, 'pnpm-lock.yaml'), bundlingLock(':\n      - left-pad', integrity)),
+        ),
+        [],
+      );
+    });
+
+    it('refuses a dependency that bundles everything (`true`): the lockfile does not say what', () => {
+      const problems = run((copy, integrity) =>
+        write(path.join(copy, 'pnpm-lock.yaml'), bundlingLock(': true', integrity)),
+      );
+      assert.deepEqual(problems, [
+        'pnpm-lock.yaml: bund@file:vendor/bund.tgz bundles all its dependencies, so the lockfile cannot say whether one is Meridian',
+      ]);
+    });
   });
 
   it('names a copy of Meridian that npm locked under another name (alias or folder dependency)', () => {
@@ -926,7 +1067,7 @@ describe('runConsumerCheck', () => {
   });
 });
 
-describe('runConsumerCheck: second copies, peers and unsupported managers', () => {
+describe('runConsumerCheck: second copies, peers, unsupported managers, and a case only each check can fail', () => {
   const env = {
     npm_config_registry: 'http://127.0.0.1:9/',
     pnpm_config_registry: 'http://127.0.0.1:9/',
@@ -966,16 +1107,84 @@ describe('runConsumerCheck: second copies, peers and unsupported managers', () =
     );
   }
 
-  it('a consumer on yarn or bun fails before anything is packed, saying it is unsupported, and is not installed with npm', () => {
+  it('a consumer on yarn or bun fails at prepare, after the pack, saying it is unsupported, and is not installed with npm', () => {
     for (const lock of ['yarn.lock', 'bun.lock']) {
       const consumer = fakeConsumer();
       write(path.join(consumer, lock), '');
       const result = runConsumerCheck({ root: fakeRoot(), consumerDir: consumer, log: quiet });
       assert.equal(result.ok, false);
       assert.equal(result.stage, 'prepare');
+      assert.equal(result.packages.length, 5, 'the five packages were packed before the manager was refused');
       assert.match(result.output, new RegExp(`unsupported package manager: ${lock.split('.')[0]}`));
       assert.match(summaryLine(result), /failed at prepare$/);
     }
+  });
+
+  // MD226: each of the three checks after the install has one case that only it can fail.
+  it('npm: a nested override that keeps an old Meridian under a dependency fails on the lockfile scan alone', () => {
+    const result = runConsumerCheck({ root: fakeRoot(), consumerDir: nestedOverrideConsumer(), log: quiet });
+    assert.equal(result.ok, false, 'the second, stale copy under depx must not pass');
+    assert.equal(result.stage, 'install');
+    assert.match(
+      result.output,
+      /^package-lock\.json: .*node_modules\/@efolusi\/meridian is not the packed release candidate \(/m,
+    );
+    assert.doesNotMatch(result.output, /installed @efolusi\/meridian@/, 'the root resolved the candidate');
+  });
+
+  it(
+    'pnpm: a member that pnpm does not list but the lockfile knows fails on the member cross-check alone',
+    needsPnpm,
+    () => {
+      const consumer = unlistedMemberWorkspace();
+      // pnpm_config_filter makes `pnpm ls -r` list apps/web only; the install still locks both members.
+      const saved = process.env.pnpm_config_filter;
+      process.env.pnpm_config_filter = 'fake-web';
+      let result;
+      try {
+        result = runConsumerCheck({ root: fakeRoot(), consumerDir: consumer, log: quiet });
+      } finally {
+        if (saved === undefined) delete process.env.pnpm_config_filter;
+        else process.env.pnpm_config_filter = saved;
+      }
+      assert.equal(result.ok, false, 'a member the gate did not list was neither pinned nor checked');
+      assert.equal(result.stage, 'install');
+      assert.equal(
+        result.output,
+        'apps/other: a workspace package of the lockfile that the gate did not find, so it was neither pinned nor checked',
+      );
+    },
+  );
+
+  // MD225
+  it(
+    'pnpm: a dependency that bundles an old Meridian in its tarball fails, naming the dependency and the package',
+    needsPnpm,
+    () => {
+      const result = runConsumerCheck({
+        root: fakeRoot(),
+        consumerDir: bundledCopyConsumer(['@efolusi/meridian']),
+        log: quiet,
+      });
+      assert.equal(result.ok, false, 'a bundled copy of Meridian must not pass');
+      assert.equal(result.stage, 'install');
+      assert.match(
+        result.output,
+        /^pnpm-lock\.yaml: bund@file:vendor\/bund-1\.0\.0\.tgz bundles @efolusi\/meridian, so it brings its own copy$/m,
+      );
+    },
+  );
+
+  // MD227
+  it('pnpm: sharedWorkspaceLockfile false is refused at prepare with a message that says why', needsPnpm, () => {
+    const consumer = fakeWorkspaceConsumer();
+    fs.appendFileSync(path.join(consumer, 'pnpm-workspace.yaml'), 'sharedWorkspaceLockfile: false\n');
+    const result = runConsumerCheck({ root: fakeRoot(), consumerDir: consumer, log: quiet });
+    assert.equal(result.ok, false);
+    assert.equal(result.stage, 'prepare');
+    assert.match(result.output, /sharedWorkspaceLockfile: false/);
+    assert.match(result.output, /one lockfile/);
+    assert.doesNotMatch(result.output, /JSON|Unexpected/, 'not a parser error');
   });
 });
 

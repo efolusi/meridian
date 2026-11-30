@@ -34,7 +34,7 @@ jobs:
           node-version: '26.13.1'
       - name: Install build dependency
         run: npm ci --no-audit --no-fund
-      # The consumer-build gate tests (MD222) run the real pnpm in eleven cases. Node 26 ships no corepack, so pnpm comes from
+      # The consumer-build gate tests (MD222) run the real pnpm in fourteen cases. Node 26 ships no corepack, so pnpm comes from
       # an exact-version npm install: 11.24.0 is what sso pins, published 2026-08-24 (97 days old, past the 14-day rule).
       # publish.yml and deploy-production.yml do not install it: there those cases are skipped, counted in the test summary.
       - name: Install pnpm (exact version)
