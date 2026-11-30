@@ -17,3 +17,5 @@ Use Alert Dialog for an important decision that must be acknowledged before work
   </AlertDialogContent>
 </AlertDialog>
 ```
+
+Label panjang pada `AlertDialogAction` atau `AlertDialogCancel` membungkus di dalam tombolnya; kartu dialog tetap di dalam layar 320px, dan label pendek tidak berubah.

@@ -148,7 +148,7 @@ export const AlertDialogHeader = React.forwardRef(function AlertDialogHeader({ c
 });
 
 export const AlertDialogFooter = React.forwardRef(function AlertDialogFooter({ className, ...rest }, ref) {
-  return <div {...rest} ref={ref} data-slot="alert-dialog-footer" className={`ef-alertdialog__footer${className ? ' ' + className : ''}`} />;
+  return <div {...rest} ref={ref} data-slot="alert-dialog-footer" data-wrap-buttons="" className={`ef-alertdialog__footer${className ? ' ' + className : ''}`} />;
 });
 
 export const AlertDialogMedia = React.forwardRef(function AlertDialogMedia({ className, ...rest }, ref) {
