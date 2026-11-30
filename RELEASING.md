@@ -90,7 +90,8 @@ version in `.nvmrc`: run `nvm use` (or install that version) before `npm ci`.
 3. `MERIDIAN_CONSUMER_DIR=<checkout of efolusi/efolusi> npm run check`: all gates green, locally,
    before anything is pushed, and the line `consumer build PASS: ...` in the output (see
    [A real consumer builds on the release candidate](#a-real-consumer-builds-on-the-release-candidate)).
-   Put that line in the release report.
+   Put that line in the release report: it names the version every package resolved
+   and how many packages were checked (`resolved 2.9.1 in 2 packages`).
 4. Commit and push. That is the release: the publish workflow sees the new
    version, re-runs the gates, publishes to npm, then pushes the tag and cuts
    the GitHub Release on its own.
@@ -107,10 +108,26 @@ the consumer (efolusi.com, the `efolusi/efolusi` repository):
 
 1. `npm pack` of the five lockstep packages, the same folders `publish.yml` packs.
 2. A copy of the consumer in a temporary directory, without its `node_modules`,
-   build output, `.env*` and `.npmrc`, with all five packages pointed at the tarballs.
+   build output, `.env*` and `.npmrc`, with all five packages pointed at the tarballs
+   in the root `package.json`. In a workspace the package manager itself lists the
+   members (`pnpm ls -r`, `npm exec --workspaces`), and every member that names one of
+   the five (as a dependency, or only as a peer) gets its own pin rewritten, in the
+   field where it names it (MD222: sso pins Meridian in `apps/web`, not in its root).
+   A dependency of the consumer that itself asks for Meridian gets the tarball too: npm
+   `overrides` in the copy's root `package.json`, and for pnpm a `.pnpmfile.cjs` hook
+   (pnpm 11 reads no overrides from `package.json`; the consumer's own `.pnpmfile.cjs`
+   is kept and runs first).
 3. The consumer's own package manager (pnpm or npm, by its lockfile) installs the
-   copy, the gate checks that the installed `@efolusi/meridian` is the candidate and
-   not the version the consumer pins, and runs the consumer's `build` script.
+   copy. A consumer on yarn or bun fails with "unsupported package manager": the gate
+   would otherwise install it with npm. After the install the gate fails unless:
+   - every package that pins one of the five has the candidate version in its own
+     `node_modules` and in the lockfile, from the packed tarball;
+   - every copy of the five that the lockfile holds, nested ones too, is the packed
+     tarball (source, version and the integrity of the packed file);
+   - every workspace package the lockfile knows was in the list the gate pinned from.
+
+   Then it runs the consumer's `build` script. A pass therefore means the candidate
+   was built in every package, not only the root.
 
 A build error, an install error, or a `dist/` folder that was not built fails the
 gate. The consumer's own directory is only read, never written. The gate needs the
@@ -126,7 +143,17 @@ set, `npm run check` says at the end that the consumer build did not run.
 
 `scripts/check_consumer_build.test.mjs` proves the gate on a small fake workspace
 and consumer: it passes on a good candidate, fails when the candidate loses an
-export the consumer imports, and leaves the consumer unchanged either way.
+export the consumer imports, and leaves the consumer unchanged either way. It also
+has a pnpm and an npm workspace, the workspace layouts a hand-written reader missed, a
+second copy of Meridian under a dependency, a peer-only member, and fails when a
+package resolves another version (MD222).
+
+A consumer's own pnpm `overrides` entry in `pnpm-workspace.yaml` that forces another
+version wins over the pin. The gate then fails, naming each package that resolved it.
+
+A `pnpm-workspace.yaml` that is not in the consumer's root is not read by pnpm, so it is
+not read by the gate either: its packages are not members, and the gate neither pins nor
+checks them.
 
 ## Rules the workflow enforces
 
