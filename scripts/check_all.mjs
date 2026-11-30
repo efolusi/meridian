@@ -82,6 +82,7 @@ const GATES = [
   ['Independent repository naming', 'node', ['scripts/check_independent_brand.mjs']],
   ['Demo content names only domains that are ours or reserved', 'node', ['scripts/check_demo_domains.mjs']],
   ['Workspace structure', 'node', ['scripts/check_workspaces.mjs']],
+  ['_headers stays under the Workers rule limit with room for 20', 'node', ['scripts/check_header_rules.mjs'], { showOutput: true }],
   ['Compatibility inventory', 'node', ['scripts/check_compatibility.mjs']],
   ['Vendored tokens match design-tokens', 'node', ['scripts/sync_tokens.mjs', '--check']],
   ['Contrast (WCAG AA token pairs)', 'python3', ['scripts/check_contrast.py']],

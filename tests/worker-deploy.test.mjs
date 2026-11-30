@@ -3,7 +3,7 @@ import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSy
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, describe, expect, it, vi } from 'vitest'
-import { FORBIDDEN_PATHS, MAX_HEADER_RULES, PUBLIC_PATHS, buildWorkerAssets } from '../scripts/build_worker_assets.mjs'
+import { FORBIDDEN_PATHS, MAX_HEADER_RULES, MIN_HEADER_HEADROOM, PUBLIC_PATHS, buildWorkerAssets, headerBudgetProblem, headerRuleCount } from '../scripts/build_worker_assets.mjs'
 
 // Each build clones and archives the whole repository, which takes longer than the 30 s default while the
 // full check runs its other test files in parallel.
@@ -247,9 +247,9 @@ describe('_headers is the one source of response headers', () => {
     return { dir, run }
   }
 
-  // The immutable rule belongs to files that exist. _headers matches the request path, even
-  // when Workers answers it with the 404 page, so a wildcard rule would send a year-long
-  // immutable 404 for a version that was never published. The build writes exact-file rules.
+  // The immutable rule belongs to published versions: one /browser/<version>/* rule each. _headers matches the
+  // request path, even when Workers answers it with the 404 page, so a version that was never published must
+  // get no rule, or its 404 would carry a year-long immutable header.
   // One build serves both header tests: each build archives the whole repository.
   let builtOnce
   function builtHeaders() {
@@ -271,12 +271,28 @@ describe('_headers is the one source of response headers', () => {
         expect(h['access-control-allow-origin'], `${version}/${file}`).toEqual(['*'])
       }
     }
-    for (const missing of ['/browser/0.1.0/marketing.js', '/browser/9.9.9/marketing.js', '/browser/0.2.0/nope.js', '/browser/0.2.0/', '/browser/0.2.0']) {
+    for (const missing of ['/browser/0.1.0/marketing.js', '/browser/9.9.9/marketing.js', '/browser/0.2.0']) {
       const h = headersFor(missing, built)
       expect(h['cache-control'], missing).not.toEqual(expect.arrayContaining([expect.stringContaining('immutable')]))
       expect(h['access-control-allow-origin'], missing).toBeUndefined()
     }
     expect(headersFor('/browser/marketing.js', built)['cache-control']).toEqual(['no-cache'])
+  })
+
+  it('lets a missing file inside a published version carry the immutable header, which is harmless: the path never exists', () => {
+    const { text: built } = builtHeaders()
+    for (const path of ['/browser/0.2.0/nope.js', '/browser/0.2.0/']) {
+      const h = headersFor(path, built)
+      expect(h['cache-control'], path).toEqual(['public, max-age=31536000, immutable'])
+      expect(h['access-control-allow-origin'], path).toEqual(['*'])
+    }
+  })
+
+  it('writes one rule per published version folder and none per file', () => {
+    const { out, text: built } = builtHeaders()
+    const versions = readdirSync(join(out, 'browser')).filter((v) => /^\d/.test(v))
+    const versioned = parseHeaders(built).map((r) => r.path).filter((p) => p.startsWith('/browser/') && p !== '/browser/:file')
+    expect(versioned.sort()).toEqual(versions.map((v) => `/browser/${v}/*`).sort())
   })
 
   it('never sets one header twice on a built versioned path', () => {
@@ -312,14 +328,22 @@ describe('_headers is the one source of response headers', () => {
     const out = buildWorkerAssets(run('rev-parse', 'HEAD').trim(), dir)
     const count = parseHeaders(readFileSync(join(out, '_headers'), 'utf8')).length
     expect(count).toBeLessThanOrEqual(MAX_HEADER_RULES)
-    expect(MAX_HEADER_RULES - count, `${count} rules of ${MAX_HEADER_RULES}`).toBeGreaterThanOrEqual(20)
+    expect(MAX_HEADER_RULES - count, `${count} rules of ${MAX_HEADER_RULES}`).toBeGreaterThanOrEqual(MIN_HEADER_HEADROOM)
+  })
+
+  it('counts a rule per path line and judges the budget: 100 at most, 20 of headroom', () => {
+    expect(headerRuleCount('# c\n/a\n  X: 1\n\n/b/*\n  Y: 2\n')).toBe(2)
+    expect(MIN_HEADER_HEADROOM).toBe(20)
+    expect(headerBudgetProblem(80)).toBeNull()
+    expect(headerBudgetProblem(81)).toMatch(/81 rules.*100.*20/)
+    expect(headerBudgetProblem(101)).toMatch(/101 rules.*100/)
   })
 
   it('fails the build before _headers passes the 100 rules Workers read', () => {
     const { dir, run } = cloneWithReleases()
     try {
-      // Five browser files per release: twenty more releases push the file past the limit.
-      for (let i = 0; i < 20; i += 1) run('tag', `v1.${i}.0`)
+      // One rule per version: eighty more releases push the file past the limit.
+      for (let i = 0; i < 80; i += 1) run('tag', `v1.${i}.0`)
       expect(() => buildWorkerAssets(run('rev-parse', 'HEAD').trim(), dir)).toThrow(/100/)
     } finally {
       rmSync(dir, { recursive: true, force: true })
@@ -360,5 +384,12 @@ describe('_headers is the one source of response headers', () => {
   it('checks out every tag in the deploy workflow', () => {
     expect(workflow).toMatch(/fetch-depth: 0/)
     expect(workflow).toMatch(/fetch-tags: true/)
+  })
+
+  it('checks out every tag in the gates job of the checks workflow, so the header budget runs on the real tags', () => {
+    const gates = readFileSync('.github/workflows/checks.yml', 'utf8')
+    const job = gates.slice(gates.indexOf('\n  gates:\n'), gates.indexOf('\n  smoke:\n'))
+    expect(job).toMatch(/fetch-depth: 0/)
+    expect(job).toMatch(/fetch-tags: true/)
   })
 })
