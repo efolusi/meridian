@@ -20,7 +20,7 @@ const tags = git('tag', '--list', 'v*')
   .split('\n')
   .filter((t) => /^v\d+\.\d+\.\d+$/.test(t));
 if (!tags.length) {
-  // publish.yml checks out without tags; the checks workflow and the deploy fetch them.
+  // Every workflow that runs npm run check fetches the tags (checks, publish build, deploy); a local checkout may not.
   console.log('not run: no v* tags in this checkout (fetch them to count the real rules)');
   process.exit(0);
 }
