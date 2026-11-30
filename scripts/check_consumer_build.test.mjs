@@ -1198,3 +1198,18 @@ describe('command line', () => {
     assert.match(run.stderr, /MERIDIAN_CONSUMER_DIR|--consumer/);
   });
 });
+
+describe('the limit of the bundled-copy check (MD244)', () => {
+  // The pnpm lockfile names what a tarball bundles one level deep (`bundledDependencies`), not what the
+  // bundled packages carry inside: A bundles `foo`, `foo` carries Meridian, the lockfile names `foo` only.
+  // The gate does not read tarballs, so it passes that case ('ignores a dependency that bundles other
+  // packages only' above); RELEASING.md says so, so a release is not signed off on a claim the gate does not make.
+  it('RELEASING.md says the gate does not see a Meridian bundled one level further down', () => {
+    const releasing = fs.readFileSync(path.join(path.dirname(SCRIPT), '..', 'RELEASING.md'), 'utf8');
+    const section = releasing.slice(releasing.indexOf('## A real consumer builds on the release candidate'));
+    const limit = section.slice(0, section.indexOf('\n## ', 1)).replace(/\s+/g, ' ');
+    assert.match(limit, /bundled one level further down/);
+    assert.match(limit, /does not open tarballs/);
+    assert.match(limit, /npm pack --dry-run/);
+  });
+});
