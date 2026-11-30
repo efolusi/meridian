@@ -38,7 +38,6 @@
 .hero-h1{font-size:38px!important}
 .hero-pad{padding-top:56px!important}
 }
-
 /* Header menu (≤1080px) and sidebar drawers (≤900px) — native details/summary */
 .site-menu{display:none;position:relative}
 .site-menu>summary{list-style:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid var(--border-strong);border-radius:var(--press-radius,var(--radius-sm));cursor:pointer;color:var(--text-primary);background:transparent}
@@ -128,4 +127,20 @@
   .site-spec-link,
   footer a { display: inline-flex !important; align-items: center; min-height: var(--tap-min, 44px); }
   footer .site-foot-row > span:first-child a { min-height: 0; padding-block: 14px; margin-block: -14px; }
+}
+
+/* 320px phones (MD243), last in the file so it wins over the earlier header rules at the same weight. Below 400px the logo, the four header controls and the hero pair stop fitting a row: the page was 340px wide at 320.
+   The header keeps every control and tightens (logo 96px, 12px edges, 4px between controls: 316px of a 320px bar with 44px touch
+   targets) and the open menu hangs from the bar's right edge, not from its button; the hero pair stacks to one width, like the Hero block's pair (MD147). */
+@media (max-width:760px){
+.ef-donut{flex-wrap:wrap;justify-content:center}
+}
+@media (max-width:400px){
+.site-top{padding:0 12px!important;gap:8px!important}
+.site-top>div:last-child{gap:var(--space-1)!important}
+.meridian-lockup{width:96px}
+.site-menu{position:static}
+.site-menu__panel{right:12px;min-width:min(190px,calc(100vw - 24px))}
+.hero-actions{flex-direction:column;align-items:stretch}
+.hero-actions .ef-btn{width:100%}
 }

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **The docs site fits a 320px phone (MD243). Site files only (`site/`), no component, token or bundle change.** Measured on the live site at 320px, light and dark: every page was 340px wide (the Components pages 380px) and scrolled sideways. Causes: the header row (logo 120px, menu, search, language and theme buttons, 14px apart) needs 352px, so the theme button ran to x=340 (x=372 with the 44px touch targets); the hero pair `Install Meridian` and `Browse components` is a non-wrapping row of 342px in a 284px column, so the first button started at x=-18; the Charts `DonutChart` (322px, a non-wrapping flex row) left its 238px column and card on both sides; the "Extends React.ButtonHTMLAttributes<...>" note on every component page is one 362px word; and the Previous and Next row of 133 component pages is two 170px buttons that cannot share 284px. Now, below 400px the header keeps every control and tightens (logo 96px, 12px edges, 4px between controls; the open menu hangs from the bar's right edge, so it stays on the screen), and the hero pair stacks at one width. Below 760px the donut wraps its legend under the figure when the column is too narrow for both; the note breaks anywhere and the Previous and Next row wraps when they do not fit. At 400px and wider nothing else moves (1280px is measured as the control). `scripts/check_site_320.mjs` measures it in Chromium (all pages, 135 component pages, mouse and touch, light and dark, English and Indonesian, 1280px as control) and runs in `checks.yml`.
+
 ## v2.9.3 - 2026-11-30
 
 Semver level: PATCH.
