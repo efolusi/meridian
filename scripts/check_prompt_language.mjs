@@ -2,8 +2,8 @@
 /**
  * A component prompt file is English, from the first line to the last (MD223).
  *
- * Five `*.prompt.md` files shipped with Indonesian prose: four whole descriptions and two
- * closing paragraphs. Because the registry description is the first prose line of the
+ * Five `*.prompt.md` files shipped with Indonesian prose: four whole descriptions and five
+ * closing paragraphs (nine lines). Because the registry description is the first prose line of the
  * file, those four also put Indonesian into registry.json, llms.txt and the docs cards.
  * The Indonesian text of a component lives in two places, both outside the prompt file:
  *
