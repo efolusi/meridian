@@ -11,15 +11,21 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { after, describe, it } from 'node:test';
+import { after, before, describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 import {
   PACKAGE_DIRS,
   detectPackageManager,
+  findWorkspaceDirs,
+  lockedWorkspaceDirs,
+  lockfileCopyProblems,
+  pinnedPackages,
   prepareConsumerCopy,
+  resolvedVersionProblems,
   runConsumerCheck,
   summaryLine,
+  workspaceLockProblems,
 } from './check_consumer_build.mjs';
 
 const SCRIPT = path.join(path.dirname(fileURLToPath(import.meta.url)), 'check_consumer_build.mjs');
@@ -94,6 +100,54 @@ function fakeConsumer() {
   return dir;
 }
 
+// A pnpm workspace like sso: the root names no Meridian package, `apps/web` pins an old
+// one (a local stale copy, so no registry is needed) and the root build runs apps/web's.
+// `forceStale` adds a pnpm override that makes every package resolve the old copy, as a
+// consumer's own override would, whatever the gate wrote into the manifests.
+function fakeWorkspaceConsumer({ forceStale = false } = {}) {
+  const dir = fresh('workspace');
+  const root = {
+    name: 'fake-workspace',
+    version: '0.0.1',
+    private: true,
+    scripts: { build: 'node apps/web/build.mjs' },
+  };
+  write(path.join(dir, 'package.json'), JSON.stringify(root, null, 2));
+  write(
+    path.join(dir, 'pnpm-workspace.yaml'),
+    `packages:\n  - 'apps/*'\n  - '!apps/ignored'\n${forceStale ? "overrides:\n  '@efolusi/meridian': 'file:./vendor/stale'\n" : ''}`,
+  );
+  write(path.join(dir, 'pnpm-lock.yaml'), '');
+  write(
+    path.join(dir, 'vendor', 'stale', 'package.json'),
+    JSON.stringify({ name: '@efolusi/meridian', version: '1.0.0', type: 'module', main: './index.js' }),
+  );
+  write(path.join(dir, 'vendor', 'stale', 'index.js'), 'export function Button() {}\n');
+  write(
+    path.join(dir, 'apps', 'web', 'package.json'),
+    JSON.stringify(
+      {
+        name: 'fake-web',
+        version: '0.0.1',
+        private: true,
+        dependencies: { '@efolusi/meridian': 'file:../../vendor/stale' },
+      },
+      null,
+      2,
+    ),
+  );
+  write(
+    path.join(dir, 'apps', 'web', 'build.mjs'),
+    "import { Button } from '@efolusi/meridian';\nif (typeof Button !== 'function') process.exit(1);\n",
+  );
+  // A package the workspace file excludes must be left alone and not be counted.
+  write(
+    path.join(dir, 'apps', 'ignored', 'package.json'),
+    JSON.stringify({ name: 'fake-ignored', dependencies: { '@efolusi/meridian': '1.0.0' } }),
+  );
+  return dir;
+}
+
 // A fingerprint of every file under a directory, to prove it was not written to.
 function fingerprint(dir) {
   const hash = crypto.createHash('sha256');
@@ -107,6 +161,154 @@ function fingerprint(dir) {
   };
   walk(dir);
   return hash.digest('hex');
+}
+
+// An npm workspace of the same shape: `packages/web` pins an old local copy, the root names no Meridian.
+function fakeNpmWorkspaceConsumer() {
+  const dir = fresh('npm-workspace');
+  write(
+    path.join(dir, 'package.json'),
+    JSON.stringify({
+      name: 'fake-npm-workspace',
+      private: true,
+      workspaces: ['packages/*'],
+      scripts: { build: 'node packages/web/build.mjs' },
+    }),
+  );
+  write(path.join(dir, 'package-lock.json'), '{}');
+  write(
+    path.join(dir, 'vendor', 'stale', 'package.json'),
+    JSON.stringify({ name: '@efolusi/meridian', version: '1.0.0', type: 'module', main: './index.js' }),
+  );
+  write(path.join(dir, 'vendor', 'stale', 'index.js'), 'export function Button() {}\n');
+  write(
+    path.join(dir, 'packages', 'web', 'package.json'),
+    JSON.stringify({
+      name: 'fake-npm-web',
+      version: '0.0.1',
+      private: true,
+      dependencies: { '@efolusi/meridian': 'file:../../vendor/stale' },
+    }),
+  );
+  write(
+    path.join(dir, 'packages', 'web', 'build.mjs'),
+    "import { Button } from '@efolusi/meridian';\nif (typeof Button !== 'function') process.exit(1);\n",
+  );
+  return dir;
+}
+
+// A pnpm workspace whose pnpm-workspace.yaml is `yaml`: apps/web and libs/ui pin an old local copy,
+// apps/ignored names no Meridian package. The layouts of MD222 finding 1 are all written here.
+function layoutConsumer(yaml) {
+  const dir = fresh('layout');
+  write(
+    path.join(dir, 'package.json'),
+    JSON.stringify({ name: 'fake-layout', private: true, scripts: { build: 'node apps/web/build.mjs' } }),
+  );
+  write(path.join(dir, 'pnpm-workspace.yaml'), yaml);
+  write(path.join(dir, 'pnpm-lock.yaml'), '');
+  addStale(dir);
+  const stalePin = { '@efolusi/meridian': 'file:../../vendor/stale' };
+  for (const [sub, name] of [
+    ['apps/web', 'fake-web'],
+    ['libs/ui', 'fake-ui'],
+  ]) {
+    write(
+      path.join(dir, sub, 'package.json'),
+      JSON.stringify({ name, version: '0.0.1', private: true, dependencies: stalePin }),
+    );
+  }
+  write(path.join(dir, 'apps', 'ignored', 'package.json'), JSON.stringify({ name: 'fake-ignored' }));
+  write(path.join(dir, 'apps', 'web', 'build.mjs'), BUTTON_BUILD);
+  return dir;
+}
+
+const LAYOUTS = {
+  'an unindented list': { yaml: 'packages:\n- apps/*\n- libs/*\n', members: ['apps/ignored', 'apps/web', 'libs/ui'] },
+  'a flow list': { yaml: "packages: ['apps/*', 'libs/*']\n", members: ['apps/ignored', 'apps/web', 'libs/ui'] },
+  'brace globs with an exclusion': {
+    yaml: "packages:\n  - '{apps,libs}/*'\n  - '!apps/ignored'\n",
+    members: ['apps/web', 'libs/ui'],
+  },
+  'a comment at column 0 inside the list': {
+    yaml: "packages:\n  - 'apps/*'\n# the libraries\n  - 'libs/*'\n",
+    members: ['apps/ignored', 'apps/web', 'libs/ui'],
+  },
+};
+
+const BUTTON_BUILD =
+  "import { Button } from '@efolusi/meridian';\nif (typeof Button !== 'function') process.exit(1);\n";
+
+// The old local copy an application pins in place of the registry (no network needed).
+function addStale(dir) {
+  write(
+    path.join(dir, 'vendor', 'stale', 'package.json'),
+    JSON.stringify({ name: '@efolusi/meridian', version: '1.0.0', type: 'module', main: './index.js' }),
+  );
+  write(path.join(dir, 'vendor', 'stale', 'index.js'), 'export function Button() {}\n');
+}
+
+// MD222 finding 2: apps/web uses `depx`, and `depx` itself depends on an old Meridian (a registry
+// dependency of a consumer that pins ^2.9.0 does the same). The build fails when depx sees it.
+const DEPX_BUILD = `import { createRequire } from 'node:module';
+const seen = createRequire(createRequire(import.meta.url).resolve('depx'))('@efolusi/meridian/package.json').version;
+if (seen !== '${RC_VERSION}') {
+  console.error('depx sees @efolusi/meridian@' + seen);
+  process.exit(1);
+}
+`;
+function addDepx(dir) {
+  write(
+    path.join(dir, 'vendor', 'depx', 'package.json'),
+    JSON.stringify({
+      name: 'depx',
+      version: '1.0.0',
+      main: 'index.js',
+      dependencies: { '@efolusi/meridian': 'file:../stale' },
+    }),
+  );
+  write(path.join(dir, 'vendor', 'depx', 'index.js'), 'module.exports = 1;\n');
+  addStale(dir);
+}
+function transitiveWorkspace(packageManager) {
+  const dir = fresh(`transitive-${packageManager}`);
+  const member = packageManager === 'pnpm' ? 'apps/web' : 'packages/web';
+  const root = { name: 'fake-transitive', private: true, scripts: { build: `node ${member}/build.mjs` } };
+  if (packageManager === 'npm') root.workspaces = ['packages/*'];
+  else write(path.join(dir, 'pnpm-workspace.yaml'), "packages:\n  - 'apps/*'\n");
+  write(path.join(dir, 'package.json'), JSON.stringify(root));
+  write(
+    path.join(dir, packageManager === 'pnpm' ? 'pnpm-lock.yaml' : 'package-lock.json'),
+    packageManager === 'pnpm' ? '' : '{}',
+  );
+  addDepx(dir);
+  write(
+    path.join(dir, member, 'package.json'),
+    JSON.stringify({ name: 'fake-web', private: true, dependencies: { depx: 'file:../../vendor/depx' } }),
+  );
+  write(path.join(dir, member, 'build.mjs'), DEPX_BUILD);
+  return dir;
+}
+
+// MD222 finding 3: a member that names Meridian only as a peer dependency. The package manager
+// would install a registry copy for it, so the tests make the registry unreachable.
+function peerWorkspace(packageManager) {
+  const dir = fresh(`peer-${packageManager}`);
+  const member = packageManager === 'pnpm' ? 'apps/web' : 'packages/web';
+  const root = { name: 'fake-peer', private: true, scripts: { build: `node ${member}/build.mjs` } };
+  if (packageManager === 'npm') root.workspaces = ['packages/*'];
+  else write(path.join(dir, 'pnpm-workspace.yaml'), "packages:\n  - 'apps/*'\n");
+  write(path.join(dir, 'package.json'), JSON.stringify(root));
+  write(
+    path.join(dir, packageManager === 'pnpm' ? 'pnpm-lock.yaml' : 'package-lock.json'),
+    packageManager === 'pnpm' ? '' : '{}',
+  );
+  write(
+    path.join(dir, member, 'package.json'),
+    JSON.stringify({ name: 'fake-web', private: true, peerDependencies: { '@efolusi/meridian': '^9.0.0' } }),
+  );
+  write(path.join(dir, member, 'build.mjs'), BUTTON_BUILD);
+  return dir;
 }
 
 const quiet = () => {};
@@ -127,6 +329,28 @@ describe('detectPackageManager', () => {
   it('reads the packageManager field when there is no lockfile', () => {
     const dir = fresh('pm');
     write(path.join(dir, 'package.json'), JSON.stringify({ packageManager: 'pnpm@11.24.0' }));
+    assert.equal(detectPackageManager(dir), 'pnpm');
+  });
+});
+
+describe('detectPackageManager: managers the gate cannot install with', () => {
+  it('names yarn and bun, by lockfile or by the packageManager field, instead of falling back to npm', () => {
+    for (const lock of ['yarn.lock', 'bun.lock', 'bun.lockb']) {
+      const dir = fresh('pm');
+      write(path.join(dir, lock), '');
+      assert.equal(detectPackageManager(dir), lock.startsWith('yarn') ? 'yarn' : 'bun', lock);
+    }
+    for (const manager of ['yarn@4.5.0', 'bun@1.1.0']) {
+      const dir = fresh('pm');
+      write(path.join(dir, 'package.json'), JSON.stringify({ packageManager: manager }));
+      assert.equal(detectPackageManager(dir), manager.split('@')[0], manager);
+    }
+  });
+
+  it('keeps pnpm and npm lockfiles ahead of a stray yarn.lock', () => {
+    const dir = fresh('pm');
+    write(path.join(dir, 'pnpm-lock.yaml'), '');
+    write(path.join(dir, 'yarn.lock'), '');
     assert.equal(detectPackageManager(dir), 'pnpm');
   });
 });
@@ -162,6 +386,412 @@ describe('prepareConsumerCopy', () => {
   });
 });
 
+describe('prepareConsumerCopy: optional and peer dependencies', () => {
+  const tarballs = Object.values(NAMES).map((name) => ({
+    name,
+    version: RC_VERSION,
+    file: `/packed/${name.split('/')[1]}.tgz`,
+  }));
+
+  it('moves a root optional dependency to the tarball like the other fields, never leaving both', () => {
+    const consumer = fakeConsumer();
+    const manifest = JSON.parse(fs.readFileSync(path.join(consumer, 'package.json'), 'utf8'));
+    manifest.optionalDependencies = { '@efolusi/meridian-icons': '1.0.0', left: '1.0.0' };
+    write(path.join(consumer, 'package.json'), JSON.stringify(manifest));
+
+    const copy = prepareConsumerCopy({ consumerDir: consumer, workDir: fresh('copy'), tarballs });
+    const out = JSON.parse(fs.readFileSync(path.join(copy, 'package.json'), 'utf8'));
+
+    assert.deepEqual(out.optionalDependencies, { left: '1.0.0' });
+    assert.equal(out.dependencies['@efolusi/meridian-icons'], 'file:/packed/meridian-icons.tgz');
+  });
+
+  it('pins a workspace member that names Meridian only as a peer, as a dev dependency, and keeps its peer range', () => {
+    const consumer = peerWorkspace('pnpm');
+    const copy = prepareConsumerCopy({ consumerDir: consumer, workDir: fresh('copy'), tarballs });
+    const member = JSON.parse(fs.readFileSync(path.join(copy, 'apps', 'web', 'package.json'), 'utf8'));
+
+    assert.deepEqual(member.devDependencies, { '@efolusi/meridian': 'file:/packed/meridian.tgz' });
+    assert.deepEqual(member.peerDependencies, { '@efolusi/meridian': '^9.0.0' });
+    assert.deepEqual(
+      pinnedPackages(copy, Object.values(NAMES)).map((p) => p.dir),
+      ['.', 'apps/web'],
+    );
+  });
+
+  it('writes npm overrides for all five packages into the root manifest, over what the consumer set', () => {
+    const consumer = fakeConsumer();
+    const manifest = JSON.parse(fs.readFileSync(path.join(consumer, 'package.json'), 'utf8'));
+    manifest.overrides = { left: '1.0.0', '@efolusi/meridian': '1.0.0' };
+    write(path.join(consumer, 'package.json'), JSON.stringify(manifest));
+
+    const copy = prepareConsumerCopy({ consumerDir: consumer, workDir: fresh('copy'), tarballs });
+    const { overrides } = JSON.parse(fs.readFileSync(path.join(copy, 'package.json'), 'utf8'));
+
+    assert.equal(overrides.left, '1.0.0');
+    for (const t of tarballs) assert.equal(overrides[t.name], `file:${t.file}`);
+  });
+});
+
+describe('findWorkspaceDirs: the package manager decides who the members are (MD222 finding 1)', () => {
+  for (const [layout, { yaml, members }] of Object.entries(LAYOUTS)) {
+    it(`finds apps/web and libs/ui when pnpm-workspace.yaml has ${layout}, pins both and counts both`, () => {
+      const consumer = layoutConsumer(yaml);
+      assert.deepEqual(findWorkspaceDirs(consumer), ['.', ...members]);
+
+      const result = runConsumerCheck({ root: fakeRoot(), consumerDir: consumer, log: quiet });
+      assert.equal(result.ok, true, result.output);
+      assert.deepEqual(result.checked, ['.', 'apps/web', 'libs/ui']);
+      assert.match(summaryLine(result), /resolved 9\.9\.9 in 3 packages/);
+    });
+  }
+});
+
+describe('lockedWorkspaceDirs and workspaceLockProblems: the lockfile must not know a member the gate missed', () => {
+  it('lists the importers of a pnpm lockfile, quoted keys included, without the root', () => {
+    const copy = fresh('locked');
+    write(
+      path.join(copy, 'pnpm-lock.yaml'),
+      "lockfileVersion: '9.0'\n\nimporters:\n\n  .: {}\n\n  apps/web:\n    dependencies:\n      left:\n        specifier: 1.0.0\n        version: 1.0.0\n\n  'libs/ui': {}\n\npackages: {}\n",
+    );
+    assert.deepEqual(lockedWorkspaceDirs({ copy, packageManager: 'pnpm' }), ['apps/web', 'libs/ui']);
+  });
+
+  it('names every locked workspace package that the gate did not return', () => {
+    assert.deepEqual(workspaceLockProblems({ members: ['.', 'apps/web'], locked: ['apps/web', 'libs/ui'] }), [
+      'libs/ui: a workspace package of the lockfile that the gate did not find, so it was neither pinned nor checked',
+    ]);
+    assert.deepEqual(workspaceLockProblems({ members: ['.', 'apps/web'], locked: ['apps/web'] }), []);
+  });
+});
+
+describe('lockfileCopyProblems: every copy of the five packages in the lockfile is the packed tarball (MD222 finding 2)', () => {
+  const NAME = '@efolusi/meridian';
+  const packed = () => {
+    const copy = fresh('scan');
+    const file = path.join(copy, 'm.tgz');
+    write(file, 'the packed bytes');
+    const integrity = `sha512-${crypto.createHash('sha512').update('the packed bytes').digest('base64')}`;
+    return { copy, integrity, tarballs: [{ name: NAME, version: RC_VERSION, file }] };
+  };
+  const pnpmLock = (entries) =>
+    `lockfileVersion: '9.0'\n\nimporters:\n\n  .: {}\n\npackages:\n${entries
+      .map(
+        ({ ref, resolution, version }) =>
+          `\n  '${NAME}@${ref}':\n    resolution: {${resolution}}\n${version ? `    version: ${version}\n` : ''}`,
+      )
+      .join('')}\nsnapshots:\n\n  '${NAME}@x': {}\n`;
+  const run = (setup, packageManager = 'pnpm') => {
+    const { copy, tarballs, integrity } = packed();
+    setup(copy, integrity);
+    return lockfileCopyProblems({ copy, packageManager, version: RC_VERSION, tarballs });
+  };
+
+  it('is empty when the only copy is the packed tarball, and ignores other packages', () => {
+    const problems = run((copy, integrity) =>
+      write(
+        path.join(copy, 'pnpm-lock.yaml'),
+        pnpmLock([
+          { ref: 'file:../m.tgz', resolution: `integrity: ${integrity}, tarball: file:../m.tgz`, version: RC_VERSION },
+        ]) + "\n  'left@1.0.0':\n    resolution: {integrity: sha512-x}\n",
+      ),
+    );
+    assert.deepEqual(problems, []);
+  });
+
+  it('names a second copy from the registry that sits next to the tarball', () => {
+    const problems = run((copy, integrity) =>
+      write(
+        path.join(copy, 'pnpm-lock.yaml'),
+        pnpmLock([
+          { ref: 'file:../m.tgz', resolution: `integrity: ${integrity}, tarball: file:../m.tgz`, version: RC_VERSION },
+          { ref: '2.9.0', resolution: 'integrity: sha512-zzz' },
+        ]),
+      ),
+    );
+    assert.deepEqual(problems, [
+      `pnpm-lock.yaml: ${NAME}@2.9.0 is not the packed release candidate (it is not a file: tarball)`,
+    ]);
+  });
+
+  it('names a copy from a folder, with its version', () => {
+    const problems = run((copy) =>
+      write(
+        path.join(copy, 'pnpm-lock.yaml'),
+        pnpmLock([
+          { ref: 'file:vendor/stale', resolution: 'directory: vendor/stale, type: directory', version: '1.0.0' },
+        ]),
+      ),
+    );
+    assert.deepEqual(problems, [
+      `pnpm-lock.yaml: ${NAME}@file:vendor/stale is not the packed release candidate (its version is 1.0.0)`,
+    ]);
+  });
+
+  it('names a tarball of the right version whose integrity is not the packed one (finding 6)', () => {
+    const problems = run((copy) =>
+      write(
+        path.join(copy, 'pnpm-lock.yaml'),
+        pnpmLock([
+          {
+            ref: 'file:../other.tgz',
+            resolution: 'integrity: sha512-other, tarball: file:../other.tgz',
+            version: RC_VERSION,
+          },
+        ]),
+      ),
+    );
+    assert.deepEqual(problems, [
+      `pnpm-lock.yaml: ${NAME}@file:../other.tgz is not the packed release candidate (its integrity is not the packed tarball's)`,
+    ]);
+  });
+
+  it('names a copy of Meridian that npm locked under another name (alias or folder dependency)', () => {
+    const problems = run((copy, integrity) => {
+      write(
+        path.join(copy, 'package-lock.json'),
+        JSON.stringify({
+          packages: {
+            [`node_modules/${NAME}`]: { version: RC_VERSION, resolved: 'file:../m.tgz', integrity },
+            'node_modules/meridian-old': {
+              name: NAME,
+              version: '1.0.0',
+              resolved: 'https://registry.npmjs.org/old.tgz',
+            },
+            'vendor/stale': { name: NAME, version: '1.0.0' },
+          },
+        }),
+      );
+    }, 'npm');
+    assert.equal(problems.length, 2);
+    assert.match(problems[0], /meridian-old is not the packed release candidate/);
+    assert.match(problems[1], /vendor\/stale is not the packed release candidate/);
+  });
+
+  it('checks every node_modules entry of an npm lockfile, nested ones too', () => {
+    const problems = run((copy, integrity) => {
+      const ok = { version: RC_VERSION, resolved: 'file:../m.tgz', integrity };
+      write(
+        path.join(copy, 'package-lock.json'),
+        JSON.stringify({
+          packages: {
+            [`node_modules/${NAME}`]: ok,
+            [`packages/web/node_modules/${NAME}`]: ok,
+            [`node_modules/dep/node_modules/${NAME}`]: {
+              version: '2.9.0',
+              resolved: 'https://registry.npmjs.org/x.tgz',
+              integrity: 'sha512-zzz',
+            },
+            [`node_modules/stale`]: { version: '1.0.0' },
+          },
+        }),
+      );
+    }, 'npm');
+    assert.deepEqual(problems, [
+      `package-lock.json: node_modules/dep/node_modules/${NAME} is not the packed release candidate (it is not a file: tarball)`,
+    ]);
+  });
+});
+
+describe('findWorkspaceDirs', () => {
+  it('reads the pnpm-workspace.yaml globs, minus its exclusions, and the root first', () => {
+    const dir = fakeWorkspaceConsumer();
+    write(path.join(dir, 'apps', 'docs', 'package.json'), JSON.stringify({ name: 'fake-docs' }));
+    write(path.join(dir, 'apps', 'not-a-package', 'readme.md'), 'x');
+    assert.deepEqual(findWorkspaceDirs(dir), ['.', 'apps/docs', 'apps/web']);
+  });
+
+  it('reads the npm and yarn "workspaces" field, as an array or as { packages }', () => {
+    for (const workspaces of [['packages/*'], { packages: ['packages/*'] }]) {
+      const dir = fresh('ws');
+      write(path.join(dir, 'package.json'), JSON.stringify({ name: 'root', workspaces }));
+      write(path.join(dir, 'packages', 'a', 'package.json'), JSON.stringify({ name: 'a' }));
+      write(path.join(dir, 'packages', 'deep', 'b', 'package.json'), JSON.stringify({ name: 'b' }));
+      assert.deepEqual(findWorkspaceDirs(dir), ['.', 'packages/a']);
+    }
+  });
+
+  it('matches "**" at any depth and never enters node_modules', () => {
+    const dir = fresh('ws');
+    write(path.join(dir, 'package.json'), JSON.stringify({ name: 'root', workspaces: ['libs/**'] }));
+    write(path.join(dir, 'libs', 'a', 'package.json'), JSON.stringify({ name: 'a' }));
+    write(path.join(dir, 'libs', 'x', 'y', 'package.json'), JSON.stringify({ name: 'y' }));
+    write(path.join(dir, 'libs', 'a', 'node_modules', 'dep', 'package.json'), JSON.stringify({ name: 'dep' }));
+    assert.deepEqual(findWorkspaceDirs(dir), ['.', 'libs/a', 'libs/x/y']);
+  });
+
+  it('is just the root for a single-package consumer', () => {
+    assert.deepEqual(findWorkspaceDirs(fakeConsumer()), ['.']);
+  });
+});
+
+describe('pinnedPackages and prepareConsumerCopy in a workspace', () => {
+  const names = Object.values(NAMES);
+  const tarballs = names.map((name) => ({ name, version: RC_VERSION, file: `/packed/${name.split('/')[1]}.tgz` }));
+
+  it('pins the packages a workspace package names, in the field it names them, and no others', () => {
+    const consumer = fakeWorkspaceConsumer();
+    write(
+      path.join(consumer, 'apps', 'dev', 'package.json'),
+      JSON.stringify({ name: 'fake-dev', devDependencies: { '@efolusi/meridian-tokens': '1.0.0', left: '1.0.0' } }),
+    );
+    write(
+      path.join(consumer, 'apps', 'plain', 'package.json'),
+      JSON.stringify({ name: 'fake-plain', dependencies: { left: '1.0.0' } }),
+    );
+
+    const copy = prepareConsumerCopy({ consumerDir: consumer, workDir: fresh('copy'), tarballs });
+    const read = (dir) => JSON.parse(fs.readFileSync(path.join(copy, dir, 'package.json'), 'utf8'));
+
+    assert.equal(read('apps/web').dependencies['@efolusi/meridian'], 'file:/packed/meridian.tgz');
+    assert.deepEqual(read('apps/dev').devDependencies, {
+      '@efolusi/meridian-tokens': 'file:/packed/meridian-tokens.tgz',
+      left: '1.0.0',
+    });
+    assert.equal(read('apps/dev').dependencies, undefined, 'a dev dependency stays a dev dependency');
+    assert.deepEqual(read('apps/plain'), { name: 'fake-plain', dependencies: { left: '1.0.0' } });
+    assert.equal(read('apps/ignored').dependencies['@efolusi/meridian'], '1.0.0', 'an excluded package is left alone');
+    assert.deepEqual(
+      pinnedPackages(copy, names).map((p) => p.dir),
+      ['.', 'apps/dev', 'apps/web'],
+    );
+  });
+});
+
+describe('resolvedVersionProblems', () => {
+  const NAME = '@efolusi/meridian';
+  const install = (copy, dir, version) =>
+    write(path.join(copy, dir, 'node_modules', NAME, 'package.json'), JSON.stringify({ name: NAME, version }));
+  const pnpmLock = (rows) =>
+    `lockfileVersion: '9.0'\n\nimporters:\n${rows
+      .map(
+        ([dir, version]) =>
+          `\n  ${dir}:\n    dependencies:\n      '${NAME}':\n        specifier: x\n        version: ${version}\n`,
+      )
+      .join(
+        '',
+      )}\npackages:\n\n  '${NAME}@file:../m.tgz':\n    resolution: {tarball: file:../m.tgz}\n    version: ${RC_VERSION}\n\n  '${NAME}@1.0.0':\n    resolution: {integrity: x}\n\nsnapshots:\n\n  '${NAME}@file:../m.tgz': {}\n`;
+  const pinned = [
+    { dir: '.', names: [NAME] },
+    { dir: 'apps/web', names: [NAME] },
+  ];
+
+  it('is empty when every package has the candidate in node_modules and in the pnpm lockfile', () => {
+    const copy = fresh('resolved');
+    install(copy, '.', RC_VERSION);
+    install(copy, 'apps/web', RC_VERSION);
+    write(
+      path.join(copy, 'pnpm-lock.yaml'),
+      pnpmLock([
+        ['.', 'file:../m.tgz'],
+        ['apps/web', 'file:../m.tgz'],
+      ]),
+    );
+    assert.deepEqual(resolvedVersionProblems({ copy, pinned, version: RC_VERSION, packageManager: 'pnpm' }), []);
+  });
+
+  it('names a package whose node_modules holds another version, or none (pnpm never reads a parent)', () => {
+    const copy = fresh('resolved');
+    install(copy, '.', RC_VERSION);
+    write(path.join(copy, 'pnpm-lock.yaml'), pnpmLock([['.', 'file:../m.tgz']]));
+    assert.deepEqual(resolvedVersionProblems({ copy, pinned, version: RC_VERSION, packageManager: 'pnpm' }), [
+      `apps/web: installed ${NAME}@nothing, expected the packed release candidate ${RC_VERSION}`,
+    ]);
+    install(copy, 'apps/web', '1.0.0');
+    assert.deepEqual(resolvedVersionProblems({ copy, pinned, version: RC_VERSION, packageManager: 'pnpm' }), [
+      `apps/web: installed ${NAME}@1.0.0, expected the packed release candidate ${RC_VERSION}`,
+    ]);
+  });
+
+  it('reads a pnpm lockfile entry that carries a peer-dependency suffix (found on sso web)', () => {
+    const copy = fresh('resolved');
+    install(copy, '.', RC_VERSION);
+    install(copy, 'apps/web', RC_VERSION);
+    const suffix = '(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)';
+    write(
+      path.join(copy, 'pnpm-lock.yaml'),
+      pnpmLock([
+        ['.', 'file:../m.tgz'],
+        ['apps/web', `file:../m.tgz${suffix}`],
+      ]),
+    );
+    assert.deepEqual(resolvedVersionProblems({ copy, pinned, version: RC_VERSION, packageManager: 'pnpm' }), []);
+  });
+
+  it('names a package the pnpm lockfile resolves to a registry version although node_modules is right', () => {
+    const copy = fresh('resolved');
+    install(copy, '.', RC_VERSION);
+    install(copy, 'apps/web', RC_VERSION);
+    write(
+      path.join(copy, 'pnpm-lock.yaml'),
+      pnpmLock([
+        ['.', 'file:../m.tgz'],
+        ['apps/web', '1.0.0'],
+      ]),
+    );
+    assert.deepEqual(resolvedVersionProblems({ copy, pinned, version: RC_VERSION, packageManager: 'pnpm' }), [
+      `apps/web: pnpm-lock.yaml resolves ${NAME}@1.0.0, expected the packed release candidate ${RC_VERSION}`,
+    ]);
+  });
+
+  it('names a package the npm lockfile resolves to another version, looking up through parent node_modules', () => {
+    const copy = fresh('resolved');
+    install(copy, '.', RC_VERSION);
+    const lock = (webVersion) =>
+      JSON.stringify({
+        packages: {
+          [`node_modules/${NAME}`]: { version: RC_VERSION, resolved: 'file:../m.tgz' },
+          ...(webVersion
+            ? { [`apps/web/node_modules/${NAME}`]: { version: webVersion, resolved: 'file:../m.tgz' } }
+            : {}),
+        },
+      });
+    write(path.join(copy, 'package-lock.json'), lock(null));
+    assert.deepEqual(resolvedVersionProblems({ copy, pinned, version: RC_VERSION, packageManager: 'npm' }), []);
+    write(path.join(copy, 'package-lock.json'), lock('1.0.0'));
+    install(copy, 'apps/web', RC_VERSION);
+    assert.deepEqual(resolvedVersionProblems({ copy, pinned, version: RC_VERSION, packageManager: 'npm' }), [
+      `apps/web: package-lock.json resolves ${NAME}@1.0.0, expected the packed release candidate ${RC_VERSION}`,
+    ]);
+  });
+
+  it('names a package whose lockfile holds the candidate version from the registry, not from the tarball', () => {
+    const copy = fresh('resolved');
+    install(copy, '.', RC_VERSION);
+    install(copy, 'apps/web', RC_VERSION);
+    write(
+      path.join(copy, 'pnpm-lock.yaml'),
+      pnpmLock([
+        ['.', 'file:../m.tgz'],
+        ['apps/web', RC_VERSION],
+      ]),
+    );
+    assert.deepEqual(resolvedVersionProblems({ copy, pinned, version: RC_VERSION, packageManager: 'pnpm' }), [
+      `apps/web: pnpm-lock.yaml resolves ${NAME}@${RC_VERSION} from ${RC_VERSION}, not from the packed tarball`,
+    ]);
+
+    const lock = {
+      packages: { [`node_modules/${NAME}`]: { version: RC_VERSION, resolved: 'https://registry.npmjs.org/x.tgz' } },
+    };
+    write(path.join(copy, 'package-lock.json'), JSON.stringify(lock));
+    assert.deepEqual(
+      resolvedVersionProblems({ copy, pinned: [pinned[0]], version: RC_VERSION, packageManager: 'npm' }),
+      [
+        `.: package-lock.json resolves ${NAME}@${RC_VERSION} from https://registry.npmjs.org/x.tgz, not from the packed tarball`,
+      ],
+    );
+  });
+
+  it('fails a package when there is no lockfile to check it in', () => {
+    const copy = fresh('resolved');
+    install(copy, '.', RC_VERSION);
+    assert.deepEqual(
+      resolvedVersionProblems({ copy, pinned: [pinned[0]], version: RC_VERSION, packageManager: 'pnpm' }),
+      [`.: no pnpm-lock.yaml after the install, so ${NAME} cannot be checked in it`],
+    );
+  });
+});
+
 describe('runConsumerCheck', () => {
   it('passes when the consumer builds on the packed release candidate, and the install is the candidate, not the registry pin', () => {
     const consumer = fakeConsumer();
@@ -174,6 +804,48 @@ describe('runConsumerCheck', () => {
     assert.equal(result.version, RC_VERSION);
     assert.equal(result.packages.length, 5);
     assert.equal(fingerprint(consumer), before, 'the consumer repository must not change');
+  });
+
+  it('workspace: pins every package that names Meridian, and says which version it resolved and in how many packages', () => {
+    const consumer = fakeWorkspaceConsumer();
+    const before = fingerprint(consumer);
+    const result = runConsumerCheck({ root: fakeRoot(), consumerDir: consumer, log: quiet });
+
+    assert.equal(result.ok, true, result.output);
+    assert.equal(result.packageManager, 'pnpm');
+    assert.deepEqual(result.checked, ['.', 'apps/web'], 'the excluded apps/ignored is neither pinned nor counted');
+    assert.match(summaryLine(result), /resolved 9\.9\.9 in 2 packages/);
+    assert.equal(fingerprint(consumer), before, 'the consumer repository must not change');
+  });
+
+  it('workspace: fails at install, naming each package, when something makes apps/web resolve another version', () => {
+    const consumer = fakeWorkspaceConsumer({ forceStale: true });
+    const result = runConsumerCheck({ root: fakeRoot(), consumerDir: consumer, log: quiet });
+
+    assert.equal(result.ok, false, 'a stale version in a workspace package must never pass');
+    assert.equal(result.stage, 'install');
+    assert.match(
+      result.output,
+      /^apps\/web: installed @efolusi\/meridian@1\.0\.0, expected the packed release candidate 9\.9\.9$/m,
+    );
+    assert.match(summaryLine(result), /^consumer build FAIL: .*failed at install$/);
+  });
+
+  it('npm workspace: pins the workspace package, and checks it in package-lock.json', () => {
+    const consumer = fakeNpmWorkspaceConsumer();
+    const result = runConsumerCheck({ root: fakeRoot(), consumerDir: consumer, log: quiet });
+
+    assert.equal(result.ok, true, result.output);
+    assert.equal(result.packageManager, 'npm');
+    assert.deepEqual(result.checked, ['.', 'packages/web']);
+    assert.match(summaryLine(result), /resolved 9\.9\.9 in 2 packages/);
+  });
+
+  it('single package: the summary names the version and one package', () => {
+    const result = runConsumerCheck({ root: fakeRoot(), consumerDir: fakeConsumer(), log: quiet });
+    assert.equal(result.ok, true, result.output);
+    assert.deepEqual(result.checked, ['.']);
+    assert.match(summaryLine(result), /resolved 9\.9\.9 in 1 package\b/);
   });
 
   it('fails at the build step when the release candidate lost an export the consumer imports (seeded fault)', () => {
@@ -221,6 +893,51 @@ describe('runConsumerCheck', () => {
     const result = runConsumerCheck({ root: fakeRoot(), consumerDir: fakeConsumer(), log: quiet, tmpRoot: tmp });
     assert.equal(result.ok, true, result.output);
     assert.deepEqual(fs.readdirSync(tmp), []);
+  });
+});
+
+describe('runConsumerCheck: second copies, peers and unsupported managers', () => {
+  const env = {
+    npm_config_registry: 'http://127.0.0.1:9/',
+    pnpm_config_registry: 'http://127.0.0.1:9/',
+    npm_config_fetch_retries: '0',
+    pnpm_config_fetch_retries: '0',
+  };
+  const saved = Object.fromEntries(Object.keys(env).map((k) => [k, process.env[k]]));
+  // A registry nobody answers on: a copy the gate does not pin cannot be fetched, so it shows as a failure.
+  before(() => Object.assign(process.env, env));
+  after(() =>
+    Object.keys(env).forEach((k) => (saved[k] === undefined ? delete process.env[k] : (process.env[k] = saved[k]))),
+  );
+
+  for (const packageManager of ['pnpm', 'npm']) {
+    it(`${packageManager}: a dependency of the consumer that itself depends on an old Meridian gets the candidate too`, () => {
+      const result = runConsumerCheck({
+        root: fakeRoot(),
+        consumerDir: transitiveWorkspace(packageManager),
+        log: quiet,
+      });
+      assert.equal(result.ok, true, result.output);
+      assert.equal(result.stage, 'build');
+    });
+
+    it(`${packageManager}: a member that names Meridian only as a peer dependency is pinned, installed from the tarball and counted`, () => {
+      const result = runConsumerCheck({ root: fakeRoot(), consumerDir: peerWorkspace(packageManager), log: quiet });
+      assert.equal(result.ok, true, result.output);
+      assert.deepEqual(result.checked, ['.', packageManager === 'pnpm' ? 'apps/web' : 'packages/web']);
+    });
+  }
+
+  it('a consumer on yarn or bun fails before anything is packed, saying it is unsupported, and is not installed with npm', () => {
+    for (const lock of ['yarn.lock', 'bun.lock']) {
+      const consumer = fakeConsumer();
+      write(path.join(consumer, lock), '');
+      const result = runConsumerCheck({ root: fakeRoot(), consumerDir: consumer, log: quiet });
+      assert.equal(result.ok, false);
+      assert.equal(result.stage, 'prepare');
+      assert.match(result.output, new RegExp(`unsupported package manager: ${lock.split('.')[0]}`));
+      assert.match(summaryLine(result), /failed at prepare$/);
+    }
   });
 });
 
