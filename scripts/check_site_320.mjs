@@ -75,7 +75,14 @@ const measure = () => {
 const measureHome = () => {
   const box = (el) => {
     const r = el.getBoundingClientRect();
-    return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, visible: r.width > 0 && getComputedStyle(el).display !== 'none' };
+    return {
+      left: r.left,
+      right: r.right,
+      top: r.top,
+      bottom: r.bottom,
+      width: r.width,
+      visible: r.width > 0 && getComputedStyle(el).display !== 'none',
+    };
   };
   const one = (sel) => document.querySelector(sel);
   const hero = [...document.querySelectorAll('.hero-pad .ef-btn')].map(box);
@@ -150,7 +157,12 @@ try {
     page.on('pageerror', (e) => problems.push(`page error: ${e.message}`));
     await page.route('**/*', async (route) => {
       const url = route.request().url();
-      if (VENDOR[url]) return route.fulfill({ status: 200, contentType: 'text/javascript', body: await readFile(path.join(root, VENDOR[url])) });
+      if (VENDOR[url])
+        return route.fulfill({
+          status: 200,
+          contentType: 'text/javascript',
+          body: await readFile(path.join(root, VENDOR[url])),
+        });
       if (!url.startsWith(`${ORIGIN}/`)) return route.abort();
       const pathname = decodeURIComponent(new URL(url).pathname);
       const file = path.join(root, pathname);
@@ -170,24 +182,30 @@ try {
     await page.waitForSelector('main h1, main h2', { timeout: 30000 });
     if (item === '*') {
       // Every component page of the Components list, one after the other in the same page (the hash picks the item).
-      const found = await page.evaluate(async ({ fn }) => {
-        const measurePage = window.eval(`(${fn})`);
-        const src = await (await fetch('./registry.js', { cache: 'no-store' })).text();
-        const groups = JSON.parse(src.slice(src.indexOf('['), src.lastIndexOf(';')));
-        const bad = [];
-        let n = 0;
-        for (const g of groups)
-          for (const it of g.items) {
-            location.hash = `${g.id}/${it.name}`;
-            await new Promise((r) => setTimeout(r, 350));
-            n += 1;
-            const m = measurePage();
-            if (m.out.length) bad.push(`${g.id}/${it.name}: ${m.out.slice(0, 2).join('; ')}`);
-          }
-        return { n, bad };
-      }, { fn: measure.toString() });
+      const found = await page.evaluate(
+        async ({ fn }) => {
+          const measurePage = window.eval(`(${fn})`);
+          const src = await (await fetch('./registry.js', { cache: 'no-store' })).text();
+          const groups = JSON.parse(src.slice(src.indexOf('['), src.lastIndexOf(';')));
+          const bad = [];
+          let n = 0;
+          for (const g of groups)
+            for (const it of g.items) {
+              location.hash = `${g.id}/${it.name}`;
+              await new Promise((r) => setTimeout(r, 350));
+              n += 1;
+              const m = measurePage();
+              if (m.out.length) bad.push(`${g.id}/${it.name}: ${m.out.slice(0, 2).join('; ')}`);
+            }
+          return { n, bad };
+        },
+        { fn: measure.toString() },
+      );
       check(found.n >= 130, `${where}: only ${found.n} component pages were visited`);
-      check(found.bad.length === 0, `${where}: ${found.bad.length} of ${found.n} component pages stick out of the screen: ${found.bad.slice(0, 4).join(' | ')}`);
+      check(
+        found.bad.length === 0,
+        `${where}: ${found.bad.length} of ${found.n} component pages stick out of the screen: ${found.bad.slice(0, 4).join(' | ')}`,
+      );
     } else if (item) {
       await page.evaluate(async (it) => {
         const src = await (await fetch('./registry.js', { cache: 'no-store' })).text();
@@ -204,13 +222,22 @@ try {
 
     if (SHOTS)
       await page.screenshot({
-        path: path.join(SHOTS, `${PREFIX}-${name}${item ? `-${item === '*' ? 'all' : item}` : ''}-${theme}-${width}${touch ? '-touch' : ''}${lang ? `-${lang}` : ''}.png`),
+        path: path.join(
+          SHOTS,
+          `${PREFIX}-${name}${item ? `-${item === '*' ? 'all' : item}` : ''}-${theme}-${width}${touch ? '-touch' : ''}${lang ? `-${lang}` : ''}.png`,
+        ),
         fullPage: false,
       });
 
     const m = await page.evaluate(measure);
-    check(m.sw === m.vw, `${where}: the page is ${m.sw}px wide in a ${m.vw}px screen (scrolls sideways by ${m.sw - m.vw}px)`);
-    check(m.out.length === 0, `${where}: ${m.out.length} element(s) stick out of the screen: ${m.out.slice(0, 6).join('; ')}`);
+    check(
+      m.sw === m.vw,
+      `${where}: the page is ${m.sw}px wide in a ${m.vw}px screen (scrolls sideways by ${m.sw - m.vw}px)`,
+    );
+    check(
+      m.out.length === 0,
+      `${where}: ${m.out.length} element(s) stick out of the screen: ${m.out.slice(0, 6).join('; ')}`,
+    );
 
     if (width < 1080 && !item) {
       // The header menu opened: its panel stays on the screen (it opens under the menu button and ends at the button's right edge).
@@ -230,16 +257,31 @@ try {
       const inside = (b) => b && b.left >= -0.5 && b.right <= width + 0.5;
       // The menu button shows below 1080px; above it the header links show instead.
       for (const k of width < 1080 ? ['menu', 'search', 'lang', 'theme'] : ['search', 'lang', 'theme'])
-        check(h[k] && h[k].visible && inside(h[k]), `${where}: the header ${k} button is ${h[k] ? `at x=${h[k].left.toFixed(0)}..${h[k].right.toFixed(0)}` : 'missing'}, not on the screen`);
+        check(
+          h[k] && h[k].visible && inside(h[k]),
+          `${where}: the header ${k} button is ${h[k] ? `at x=${h[k].left.toFixed(0)}..${h[k].right.toFixed(0)}` : 'missing'}, not on the screen`,
+        );
       check(h.hero.length === 2, `${where}: ${h.hero.length} hero buttons (expected 2)`);
       if (h.hero.length === 2) {
         const [a, b] = h.hero;
-        check(inside(a) && inside(b), `${where}: a hero button is cut off (x=${a.left.toFixed(0)}..${a.right.toFixed(0)} and x=${b.left.toFixed(0)}..${b.right.toFixed(0)})`);
+        check(
+          inside(a) && inside(b),
+          `${where}: a hero button is cut off (x=${a.left.toFixed(0)}..${a.right.toFixed(0)} and x=${b.left.toFixed(0)}..${b.right.toFixed(0)})`,
+        );
         if (width === 320) {
-          check(b.top >= a.bottom - 0.5, `${where}: the hero buttons share a row (tops y=${a.top.toFixed(0)} and y=${b.top.toFixed(0)}); they should stack`);
-          check(Math.abs(a.width - b.width) <= 0.5, `${where}: the stacked hero buttons are ${a.width.toFixed(0)}px and ${b.width.toFixed(0)}px wide, not one width`);
+          check(
+            b.top >= a.bottom - 0.5,
+            `${where}: the hero buttons share a row (tops y=${a.top.toFixed(0)} and y=${b.top.toFixed(0)}); they should stack`,
+          );
+          check(
+            Math.abs(a.width - b.width) <= 0.5,
+            `${where}: the stacked hero buttons are ${a.width.toFixed(0)}px and ${b.width.toFixed(0)}px wide, not one width`,
+          );
         } else {
-          check(Math.abs(a.top - b.top) <= 1, `${where}: the hero buttons left their row at ${width}px (tops y=${a.top.toFixed(0)} and y=${b.top.toFixed(0)})`);
+          check(
+            Math.abs(a.top - b.top) <= 1,
+            `${where}: the hero buttons left their row at ${width}px (tops y=${a.top.toFixed(0)} and y=${b.top.toFixed(0)})`,
+          );
           check(h.nav && h.nav.visible, `${where}: the header links are not visible at ${width}px`);
         }
       }
