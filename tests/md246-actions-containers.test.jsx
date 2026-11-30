@@ -14,7 +14,10 @@ import { SiteHeader } from '../components/marketing/SiteHeader.jsx';
 import { Button } from '../components/forms/Button.jsx';
 
 const read = (file) => readFileSync(file, 'utf8');
-const rule = (file, selector) => read(file).split('\n').find((line) => line.startsWith(selector)) ?? '';
+const rule = (file, selector) =>
+  read(file)
+    .split('\n')
+    .find((line) => line.startsWith(selector)) ?? '';
 const optsIn = (selector) => document.querySelector(selector).hasAttribute('data-wrap-buttons');
 
 describe('the footers of Dialog, Drawer and Sheet opt in', () => {
@@ -64,9 +67,10 @@ describe('the footers of Dialog, Drawer and Sheet opt in', () => {
   });
 
   it('the footer row wraps from 480px, where it stops being a column', () => {
-    const media = read('components/feedback/Dialog.jsx')
-      .split('\n')
-      .find((line) => line.startsWith('@media(min-width:480px){.ef-dialog__footer{')) ?? '';
+    const media =
+      read('components/feedback/Dialog.jsx')
+        .split('\n')
+        .find((line) => line.startsWith('@media(min-width:480px){.ef-dialog__footer{')) ?? '';
     expect(media).toContain('flex-direction:row');
     expect(media).toContain('flex-wrap:wrap');
   });

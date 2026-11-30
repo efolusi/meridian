@@ -217,7 +217,12 @@ const render = ({ scene, labels }) => {
           h(
             C.DialogContent,
             null,
-            h(C.DialogHeader, null, h(C.DialogTitle, null, 'Ketentuan platform'), h(C.DialogDescription, null, 'Baca dan setujui.')),
+            h(
+              C.DialogHeader,
+              null,
+              h(C.DialogTitle, null, 'Ketentuan platform'),
+              h(C.DialogDescription, null, 'Baca dan setujui.'),
+            ),
             h(C.DialogFooter, null, btn('a', second, 'secondary'), btn('b', first, 'primary')),
           ),
         ),
@@ -229,7 +234,12 @@ const render = ({ scene, labels }) => {
         h(
           C.DrawerContent,
           null,
-          h(C.DrawerHeader, null, h(C.DrawerTitle, null, 'Ketentuan platform'), h(C.DrawerDescription, null, 'Baca dan setujui.')),
+          h(
+            C.DrawerHeader,
+            null,
+            h(C.DrawerTitle, null, 'Ketentuan platform'),
+            h(C.DrawerDescription, null, 'Baca dan setujui.'),
+          ),
           h(C.DrawerFooter, null, btn('a', second, 'secondary'), btn('b', first, 'primary')),
         ),
       ),
@@ -240,7 +250,12 @@ const render = ({ scene, labels }) => {
         h(
           C.SheetContent,
           null,
-          h(C.SheetHeader, null, h(C.SheetTitle, null, 'Ketentuan platform'), h(C.SheetDescription, null, 'Baca dan setujui.')),
+          h(
+            C.SheetHeader,
+            null,
+            h(C.SheetTitle, null, 'Ketentuan platform'),
+            h(C.SheetDescription, null, 'Baca dan setujui.'),
+          ),
           h(C.SheetFooter, null, btn('a', second, 'secondary'), btn('b', first, 'primary')),
         ),
       ),
@@ -277,7 +292,13 @@ const render = ({ scene, labels }) => {
         }),
       ),
     featurecard: () =>
-      h(C.FeatureCard, { href: '#', icon: 'sparkles', title: 'Ketentuan platform', body: 'Baca dan setujui untuk melanjutkan.', cta: first }),
+      h(C.FeatureCard, {
+        href: '#',
+        icon: 'sparkles',
+        title: 'Ketentuan platform',
+        body: 'Baca dan setujui untuk melanjutkan.',
+        cta: first,
+      }),
     donut: () =>
       h(C.DonutChart, {
         data: [
@@ -460,7 +481,11 @@ try {
             );
             check(!b.ellipsis, `${where}: ${n} label ends in an ellipsis`);
             check(!b.labelOut, `${where}: a line of ${n} lies outside the button`);
-            if (kind === 'short' && spec.sameSizeOutside !== false && !(spec.stretchedAt && width <= spec.stretchedAt)) {
+            if (
+              kind === 'short' &&
+              spec.sameSizeOutside !== false &&
+              !(spec.stretchedAt && width <= spec.stretchedAt)
+            ) {
               check(b.lines === 1, `${where}: ${n} takes ${b.lines} lines`);
               check(
                 Math.abs(b.width - b.freeWidth) <= 0.5,
