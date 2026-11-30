@@ -13,3 +13,5 @@ Wrap one word of the title in `HeroAccent` for the hand-drawn underline. It draw
   actions={<><Button shape="pill" size="xl" iconRight="arrow-right">Start free</Button><Button shape="pill" size="xl" variant="secondary">Read the docs</Button></>}
 />
 ```
+
+A long label on a button in `actions` (for example "Saya sudah membaca dan menyetujui") wraps inside its button on a narrow screen and does not leave it; a short label does not change.

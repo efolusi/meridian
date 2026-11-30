@@ -26,6 +26,16 @@ const CSS = `
 .ef-btn--lg{height:var(--control-h-lg);padding:0 var(--space-5);font-size:var(--text-lg)}
 .ef-btn--xl{height:var(--control-h-xl);padding:0 var(--space-6);font-size:var(--text-lg)}
 .ef-btn--xs{height:var(--control-h-xs);padding:0 9px;font-size:var(--text-xs);gap:var(--gap-label-icon-sm)}
+/* A container that sets data-wrap-buttons lets a long label wrap inside its Button instead of leaving the container (MD218, MD220, MD221,
+   MD224). The Button is nowrap with a fixed height, so a label wider than the row stuck out of it. Inside the container it may wrap,
+   with its size's height as the minimum, so a short label looks as it always did. The sm padding is 1px: at compact density sm is 24px
+   high and 2px would make a short label 25.5px. Button stays unwrapped everywhere else. */
+[data-wrap-buttons] .ef-btn{max-width:100%;white-space:normal}
+[data-wrap-buttons] .ef-btn--xs:not(.ef-btn--link){height:auto;min-height:var(--control-h-xs);text-align:center}
+[data-wrap-buttons] .ef-btn--sm:not(.ef-btn--link){height:auto;min-height:var(--control-h-sm);padding-block:1px;text-align:center}
+[data-wrap-buttons] .ef-btn--md:not(.ef-btn--link){height:auto;min-height:var(--control-h-md);padding-block:var(--space-0-5);text-align:center}
+[data-wrap-buttons] .ef-btn--lg:not(.ef-btn--link){height:auto;min-height:var(--control-h-lg);padding-block:var(--space-0-5);text-align:center}
+[data-wrap-buttons] .ef-btn--xl:not(.ef-btn--link){height:auto;min-height:var(--control-h-xl);padding-block:var(--space-0-5);text-align:center}
 .ef-btn--icon,.ef-btn--icon-md{width:var(--control-h-md);height:var(--control-h-md);padding:0}
 .ef-btn--icon-xs{width:var(--control-h-xs);height:var(--control-h-xs);padding:0}
 .ef-btn--icon-sm{width:var(--control-h-sm);height:var(--control-h-sm);padding:0}

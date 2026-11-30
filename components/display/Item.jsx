@@ -16,7 +16,7 @@ const CSS = `
 .ef-item__content{display:flex;min-width:0;flex:1;flex-direction:column;gap:var(--space-1)}.ef-item__content+.ef-item__content{flex:none}
 .ef-item__title{display:flex;width:fit-content;align-items:center;gap:var(--space-2);font-size:var(--text-sm);font-weight:var(--weight-medium);line-height:1.35}
 .ef-item__description{display:-webkit-box;overflow:hidden;margin:0;color:var(--text-muted);font-size:var(--text-sm);font-weight:var(--weight-regular);line-height:1.5;text-wrap:balance;-webkit-box-orient:vertical;-webkit-line-clamp:2}.ef-item__description>a{text-decoration:underline;text-underline-offset:4px}@media (hover:hover){.ef-item__description>a:hover{color:var(--text-primary)}}
-.ef-item__actions{display:flex;flex:none;align-items:center;gap:var(--space-2);margin-inline-start:auto}.ef-item__header,.ef-item__footer{display:flex;flex-basis:100%;align-items:center;justify-content:space-between;gap:var(--space-2)}
+.ef-item__actions{display:flex;flex:none;flex-wrap:wrap;align-items:center;max-width:100%;gap:var(--space-2);margin-inline-start:auto}.ef-item__header,.ef-item__footer{display:flex;flex-basis:100%;align-items:center;justify-content:space-between;gap:var(--space-2)}
 .ef-item-separator{margin-block:0}
 `;
 
@@ -79,7 +79,7 @@ export const ItemDescription = React.forwardRef(function ItemDescription({ class
 });
 
 export const ItemActions = React.forwardRef(function ItemActions({ className, ...props }, ref) {
-  return <div ref={ref} data-slot="item-actions" className={classes('ef-item__actions', className)} {...props} />;
+  return <div ref={ref} data-slot="item-actions" data-wrap-buttons="" className={classes('ef-item__actions', className)} {...props} />;
 });
 
 export const ItemHeader = React.forwardRef(function ItemHeader({ className, ...props }, ref) {
