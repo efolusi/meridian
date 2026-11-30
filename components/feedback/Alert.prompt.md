@@ -1,6 +1,8 @@
 # Alert
 
-Notifikasi inline composable dengan varian `default`, `success`, `warning`, dan `danger`. Susun `AlertTitle`, `AlertDescription`, dan `AlertAction` sebagai children. Setiap varian punya ikon bawaan (`info`, `circle-check`, `triangle-alert`, `circle-alert`) supaya status tidak hanya dibawa warna; beri `icon="nama"` untuk ikon lain, `icon={false}` tanpa ikon, atau tulis `<Icon>` sebagai child untuk menggantinya. Tanpa ikon, teks mulai di tepi kiri tanpa celah. Ikon dari pihak ketiga atau yang terbungkus tidak dikenali sebagai ikon Anda, sehingga Alert menambahkan ikonnya sendiri: beri `data-slot="icon"` pada ikon Anda, atau pakai `icon={false}`.
+Composable inline notification with `default`, `success`, `warning`, and `danger` variants. Compose `AlertTitle`, `AlertDescription`, and `AlertAction` as children.
+
+Every variant has a built-in icon (`info`, `circle-check`, `triangle-alert`, `circle-alert`) so status is not carried by colour alone; pass `icon="name"` for another icon, `icon={false}` for no icon, or write an `<Icon>` as a child to replace it. Without an icon the text starts at the left edge with no gap. An icon from a third party, or one that is wrapped, is not recognised as your icon, so Alert adds its own: give your icon `data-slot="icon"`, or use `icon={false}`.
 
 ```jsx
 <Alert variant="danger">
@@ -9,6 +11,6 @@ Notifikasi inline composable dengan varian `default`, `success`, `warning`, dan 
 </Alert>
 ```
 
-Untuk warna status khusus, berikan `className` pada root dan tulis ikonnya sebagai child eksplisit.
+For a custom status colour, give the root a `className` and write the icon as an explicit child.
 
-Label panjang pada `AlertAction` (misalnya "Saya sudah membaca dan menyetujui") turun ke baris berikutnya di dalam kartu, tidak keluar dari kartu dan tidak melebarkan halaman; label pendek tetap satu baris dengan ukuran Button biasa.
+A long `AlertAction` label (for example "Saya sudah membaca dan menyetujui") wraps onto the next line inside the card: it does not leave the card or widen the page; a short label stays on one line at the normal Button size.

@@ -30,4 +30,4 @@ CardTitle is a heading (`h2` by default; pass `as="h3"` for the level the page n
 </Card>
 ```
 
-Tombol di `CardFooter` pindah ke baris kedua bila tidak muat, dan label panjang (misalnya "Saya sudah membaca dan menyetujui") turun ke baris berikutnya di dalam tombolnya, tidak keluar dari kartu; label pendek tetap satu baris dengan ukuran Button biasa.
+Buttons in `CardFooter` move to a second row when they do not fit, and a long label (for example "Saya sudah membaca dan menyetujui") wraps onto the next line inside its button and does not leave the card; a short label stays on one line at the normal Button size.

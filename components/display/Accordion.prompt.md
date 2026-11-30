@@ -1,6 +1,6 @@
 # Accordion
 
-Disclosure list composable dengan mode `single` atau `multiple`, state controlled maupun uncontrolled, navigasi keyboard, dan dukungan disabled.
+Composable disclosure list with `single` or `multiple` mode, controlled and uncontrolled state, keyboard navigation, and disabled support.
 
 ```jsx
 <Accordion type="single" collapsible>
@@ -11,4 +11,4 @@ Disclosure list composable dengan mode `single` atau `multiple`, state controlle
 </Accordion>
 ```
 
-Gunakan `type="multiple"` dan `defaultValue` untuk disclosure multi-select yang tidak dikontrol.
+Use `type="multiple"` with `defaultValue` for an uncontrolled multi-select disclosure.

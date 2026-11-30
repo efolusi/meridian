@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **One language per prompt file: `Accordion`, `Alert`, `Breadcrumbs`, `Card` and `Collapsible` `*.prompt.md` are English again (MD223). Words only, no render change.** Nine lines of those five files were Indonesian: the whole description of four of them and a closing paragraph in `Accordion`, `Alert` (two), `Card` and `Collapsible`. The registry takes a component's description from the first prose line of its prompt file, so `registry.json` and the registry item files carried an Indonesian description for `Accordion`, `Alert`, `Breadcrumb` and `Collapsible`, and `llms-full.txt` carried all nine lines (the docs site read its own English and Indonesian descriptions and was right). Each line is now English with the same content: nothing is dropped, and the long `Alert` description is split after its first two sentences, so its registry description is the short one. The Indonesian text moved unchanged to a new file, `site/guidance.id.json` (one list of paragraphs per component), beside `site/descriptions.id.json`. The decision: Indonesian guidance keeps its own file under `site/` because `AGENTS.md` writes every file of a repository in English, `descriptions.id.json` already holds the one-line Indonesian descriptions, and a prompt file is read by agents through the registry, `llms-full.txt` and the MCP server, which take one language. To undo: put the paragraphs back from `site/guidance.id.json` and delete the gate below. A new gate, `scripts/check_prompt_language.mjs` (in `npm run check`), fails when a prompt file has a line with two different Indonesian function words outside code and quoted examples, or when `guidance.id.json` holds a paragraph that is not Indonesian or names a component that does not exist; it was red on main with nine lines in these five files. A consumer has nothing to do; a consumer that copied one of the five prompt files gets the English text when it copies them again. The docs site does not show `guidance.id.json` yet; that is open in the MD223 row.
+- design-tokens stays vendored at v0.10.0 (no token changes).
+
 ## v2.9.2 - 2026-11-30
 
 Semver level: PATCH.

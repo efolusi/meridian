@@ -112,6 +112,7 @@ const GATES = [
   ['Guard sub-package builds', 'node', ['scripts/build_pkg_guard.mjs']],
   ['Guard package imports and CLI', 'node', ['scripts/check_pkg_guard.mjs']],
   ['Indonesian descriptions cover the registry', 'node', ['scripts/check_descriptions_id.mjs']],
+  ['A prompt file is English, Indonesian guidance is in site/guidance.id.json', 'node', ['scripts/check_prompt_language.mjs']],
   ['Types compile', 'node', ['scripts/check_types.mjs']],
   ['Static check helpers', 'node', ['--test', 'scripts/static_checks.test.mjs']],
   ['Lint (oxlint)', 'node', ['scripts/check_lint.mjs']],
