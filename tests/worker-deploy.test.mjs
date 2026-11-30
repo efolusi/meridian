@@ -1,5 +1,5 @@
-import { execFileSync } from 'node:child_process'
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { execFileSync, spawnSync } from 'node:child_process'
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, describe, expect, it, vi } from 'vitest'
@@ -68,6 +68,9 @@ describe('Meridian production deploy to Cloudflare Workers', () => {
   it('binds the exact tagged SHA, checks it is on main and passed its checks, and runs the full gate', () => {
     expect(workflow).toContain('ref: ${{ github.sha }}')
     expect(workflow).toContain('[[ "$GITHUB_REF" == refs/tags/v* ]]')
+    // A published version is immutable: the tag must be vX.Y.Z and equal the package version.
+    expect(workflow).toContain('[[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\\.[0-9]+\\.[0-9]+$ ]]')
+    expect(workflow).toContain('[[ "$GITHUB_REF_NAME" == "v$(node -p "require(\'./package.json\').version")" ]]')
     expect(workflow).not.toContain('refs/heads/main')
     expect(workflow).toContain('[[ "$(git rev-parse HEAD)" == "$MERIDIAN_RELEASE_SHA" ]]')
     expect(workflow).toContain('git merge-base --is-ancestor "$MERIDIAN_RELEASE_SHA" FETCH_HEAD')
@@ -339,12 +342,46 @@ describe('_headers is the one source of response headers', () => {
     expect(headerBudgetProblem(101)).toMatch(/101 rules.*100/)
   })
 
-  it('fails the build before _headers passes the 100 rules Workers read', () => {
+  it('builds at exactly 100 rules and fails at 101', () => {
     const { dir, run } = cloneWithReleases()
     try {
-      // One rule per version: eighty more releases push the file past the limit.
-      for (let i = 0; i < 80; i += 1) run('tag', `v1.${i}.0`)
-      expect(() => buildWorkerAssets(run('rev-parse', 'HEAD').trim(), dir)).toThrow(/100/)
+      const sha = run('rev-parse', 'HEAD').trim()
+      const count = () => parseHeaders(readFileSync(join(buildWorkerAssets(sha, dir), '_headers'), 'utf8')).length
+      const before = count()
+      // One rule per version: each more tagged release adds one rule.
+      const room = MAX_HEADER_RULES - before
+      for (let i = 0; i < room; i += 1) run('tag', `v1.${i}.0`)
+      expect(count()).toBe(MAX_HEADER_RULES)
+      run('tag', 'v1.999.0')
+      expect(() => buildWorkerAssets(sha, dir)).toThrow(/101 rules.*100/)
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
+  })
+
+  it('fails the build when a release tag has a folder under browser/, which would be published without a header', () => {
+    const { dir, run } = cloneWithReleases()
+    try {
+      mkdirSync(join(dir, 'browser', 'nested'))
+      writeFileSync(join(dir, 'browser', 'nested', 'a.js'), '// a\n')
+      run('add', '-A')
+      run('commit', '-qm', 'nested')
+      run('tag', 'v0.4.0')
+      expect(() => buildWorkerAssets(run('rev-parse', 'HEAD').trim(), dir)).toThrow(/folder under browser\//)
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
+  })
+
+  it('check_header_rules.mjs exits 1 when the real tags plus the next release leave under 20 rules of headroom', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'meridian-header-gate-'))
+    try {
+      execFileSync('git', ['clone', '--quiet', '--no-hardlinks', `file://${process.cwd()}`, dir])
+      const run = (...args) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid', ...args], { cwd: dir, encoding: 'utf8' })
+      for (let i = 0; i < 90; i += 1) run('tag', `v8.${i}.0`)
+      const result = spawnSync('node', ['scripts/check_header_rules.mjs'], { cwd: dir, encoding: 'utf8' })
+      expect(result.status, result.stderr).toBe(1)
+      expect(result.stderr).toMatch(/rules/)
     } finally {
       rmSync(dir, { recursive: true, force: true })
     }
