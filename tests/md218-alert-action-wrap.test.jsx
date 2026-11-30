@@ -6,7 +6,9 @@ import { describe, expect, it } from 'vitest';
 
 describe('the Alert action', () => {
   it('opts in to the Button wrap rules', () => {
-    expect(readFileSync('components/feedback/Alert.jsx', 'utf8')).toMatch(/data-slot="alert-action" data-wrap-buttons=""/);
+    expect(readFileSync('components/feedback/Alert.jsx', 'utf8')).toMatch(
+      /data-slot="alert-action" data-wrap-buttons=""/,
+    );
   });
 });
 

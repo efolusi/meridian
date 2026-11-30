@@ -6,4 +6,4 @@ A tool invocation receipt: mono tool name, live status (running/success/error), 
 
 Errors open by default and show the error prop. Stack several inside a message or an AgentRun step. Use Terminal for raw logs instead.
 
-Tombol setujui dan tolak pindah ke baris kedua bila tidak muat, dan label panjang membungkus di dalam tombolnya; tinggi tombol adalah tinggi minimum, jadi label pendek tidak berubah.
+The approve and reject buttons move to a second row when they do not fit, and a long label wraps inside its button; the button height is a minimum, so a short label does not change.

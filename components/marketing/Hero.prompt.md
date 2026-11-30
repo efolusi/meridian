@@ -14,4 +14,4 @@ Wrap one word of the title in `HeroAccent` for the hand-drawn underline. It draw
 />
 ```
 
-Label panjang pada tombol di `actions` (misalnya "Saya sudah membaca dan menyetujui") membungkus di dalam tombolnya pada layar sempit, tidak keluar dari layar; label pendek tidak berubah.
+A long label on a button in `actions` (for example "Saya sudah membaca dan menyetujui") wraps inside its button on a narrow screen and does not leave it; a short label does not change.

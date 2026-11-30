@@ -7,4 +7,4 @@ Inline approval card for agent actions. Pending shows Approve/Reject, settled sh
 
 Use in the thread when the agent needs permission; use ConfirmDialog only for app-level modals. Nest a ToolCall or Diff as children to show exactly what runs.
 
-Tombol setujui dan tolak pindah ke baris kedua bila tidak muat, dan label panjang membungkus di dalam tombolnya; tinggi tombol adalah tinggi minimum, jadi label pendek tidak berubah.
+The approve and reject buttons move to a second row when they do not fit, and a long label wraps inside its button; the button height is a minimum, so a short label does not change.

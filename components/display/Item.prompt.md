@@ -15,4 +15,4 @@ A compositional content row for lists and card-like collections. Use Field for f
 
 `Item` supports `variant="default|outline|muted"`, `size="default|sm|xs"`, `asChild`, and the cross-primitive `render` prop. `ItemHeader` and `ItemFooter` span the full row.
 
-Tombol di `ItemActions` pindah ke baris kedua bila tidak muat, dan label panjang membungkus di dalam tombolnya, tidak keluar dari `Item` dan tidak melebarkan halaman.
+Buttons in `ItemActions` move to a second row when they do not fit, and a long label wraps inside its button; it does not leave the `Item` or widen the page.
