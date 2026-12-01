@@ -98,7 +98,7 @@ describe('DESIGN.md tokens', () => {
 describe('DESIGN.md measurements', () => {
   const rows = lines
     .map((l) =>
-      /^\|\s*`(--(?:surface|text|border|accent|focus)-[\w-]+)`\s*\|.*\|\s*(\d+\.\d\d)\s*\|\s*(\d+\.\d\d)\s*\|\s*$/.exec(
+      /^\|\s*`(--(?:surface|text|border|accent|focus)(?:-[\w-]+)?)`\s*\|.*\|\s*(\d+\.\d\d)\s*\|\s*(\d+\.\d\d)\s*\|\s*$/.exec(
         l,
       ),
     )
@@ -117,6 +117,7 @@ describe('DESIGN.md measurements', () => {
         '--text-muted',
         '--border-default',
         '--border-control',
+        '--accent',
         '--accent-edge',
       ]),
     );
@@ -147,6 +148,71 @@ describe('DESIGN.md measurements', () => {
       while (j >= 0 && !lines[j].startsWith('#') && !lines[j].startsWith('|')) above.unshift(lines[j--]);
       expect(above.join(' '), `table at line ${i + 1}`).toMatch(/\b20\d\d-\d\d-\d\d\b/);
     }
+  });
+});
+
+// First declaration of every custom property in the files DESIGN.md quotes (the root block comes first in each).
+const firstValue = {};
+for (const f of ['typography.css', 'spacing.css', 'effects.css', 'base.css']) {
+  const text = readFileSync(`tokens/${f}`, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  for (const m of text.matchAll(/(--[a-z][\w-]*)\s*:\s*([^;}\n]+)/g))
+    if (!(m[1] in firstValue)) firstValue[m[1]] = m[2].trim();
+}
+const valueOf = (name) => {
+  let v = firstValue[name];
+  for (let i = 0; i < 5 && v !== undefined; i++) {
+    const ref = /^var\((--[\w-]+)\)$/.exec(v);
+    if (!ref) break;
+    v = firstValue[ref[1]];
+  }
+  return v;
+};
+const NUMBER = '(-?\\d*\\.?\\d+)(px|ms|em)?';
+const inline = new RegExp('`(--[a-z][\\w-]*)`\\s*\\(?\\s*' + NUMBER + '(?![\\w%]|\\.\\d)', 'g');
+const rowStart = new RegExp('^\\|\\s*`(--[a-z][\\w-]*)`\\s*\\|\\s*' + NUMBER + '\\s*\\|');
+// A claim is a token name in code, then a number and a unit: "`--radius-md` 16px", "`--space-1` (4px)", or a table row
+// whose second cell is the value.
+const claims = lines.flatMap((line, i) => {
+  const out = [...line.matchAll(inline)].map((m) => ({ line: i + 1, name: m[1], num: m[2], unit: m[3] ?? '' }));
+  const row = rowStart.exec(line);
+  if (row) out.push({ line: i + 1, name: row[1], num: row[2], unit: row[3] ?? '' });
+  return out;
+});
+
+describe('DESIGN.md token values', () => {
+  it('claims a value for the tokens it repeats (the reader of this file relies on them)', () => {
+    expect(claims.length).toBeGreaterThanOrEqual(50);
+    const names = claims.map((c) => c.name);
+    expect(names).toEqual(
+      expect.arrayContaining([
+        '--radius-md',
+        '--space-4',
+        '--control-h-md',
+        '--dur-fast',
+        '--text-lg',
+        '--tap-min',
+        '--sidebar-width',
+        '--weight-bold',
+        '--leading-tight',
+        '--tracking-display',
+        '--container-max',
+        '--motion-press',
+        '--opacity-disabled',
+      ]),
+    );
+  });
+
+  it('writes each claimed value as the tokens have it', () => {
+    const wrong = claims
+      .map((c) => {
+        const v = valueOf(c.name);
+        const m = v === undefined ? null : /^(-?\d*\.?\d+)(px|ms|em)?$/.exec(v);
+        if (!m) return `line ${c.line}: ${c.name} is ${v === undefined ? 'not declared' : `not a plain number (${v})`}`;
+        const same = Number(m[1]) === Number(c.num) && (m[2] ?? '') === c.unit;
+        return same ? null : `line ${c.line}: ${c.name} is ${v} in the tokens, DESIGN.md says ${c.num}${c.unit}`;
+      })
+      .filter(Boolean);
+    expect(wrong).toEqual([]);
   });
 });
 
