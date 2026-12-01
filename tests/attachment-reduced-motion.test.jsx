@@ -12,30 +12,54 @@ const reduceBlock = () => /@media\(prefers-reduced-motion:reduce\)\{((?:[^{}]*\{
 
 describe('Attachment title while it uploads or processes', () => {
   it('sweeps the gradient without a preference, as before', () => {
-    render(<Attachment state="uploading"><AttachmentTitle>report.pdf</AttachmentTitle></Attachment>);
-    expect(css()).toContain('.ef-attachment[data-state="uploading"].ef-attachment__title,.ef-attachment[data-state="processing"].ef-attachment__title{background:linear-gradient(90deg,var(--text-muted),var(--text-primary),var(--text-muted));background-size:200%100%;background-clip:text;color:transparent;animation:ef-attachment-shimmer1.5slinearinfinite}');
+    render(
+      <Attachment state="uploading">
+        <AttachmentTitle>report.pdf</AttachmentTitle>
+      </Attachment>,
+    );
+    expect(css()).toContain(
+      '.ef-attachment[data-state="uploading"].ef-attachment__title,.ef-attachment[data-state="processing"].ef-attachment__title{background:linear-gradient(90deg,var(--text-muted),var(--text-primary),var(--text-muted));background-size:200%100%;background-clip:text;color:transparent;animation:ef-attachment-shimmer1.5slinearinfinite}',
+    );
     expect(css()).toContain('@keyframesef-attachment-shimmer{to{background-position:-200%0}}');
   });
 
   it('rests under reduced motion: no sweep, the title colour back, and a slow opacity pulse in place', () => {
-    render(<Attachment state="processing"><AttachmentTitle>report.pdf</AttachmentTitle></Attachment>);
+    render(
+      <Attachment state="processing">
+        <AttachmentTitle>report.pdf</AttachmentTitle>
+      </Attachment>,
+    );
     const block = reduceBlock();
-    expect(block).toContain('.ef-attachment[data-state="uploading"].ef-attachment__title,.ef-attachment[data-state="processing"].ef-attachment__title{background:none;color:var(--text-primary);animation:ef-attachment-pulsevar(--dur-loop-slow)var(--ease-standard)infinite}');
+    expect(block).toContain(
+      '.ef-attachment[data-state="uploading"].ef-attachment__title,.ef-attachment[data-state="processing"].ef-attachment__title{background:none;color:var(--text-primary);animation:ef-attachment-pulsevar(--dur-loop-slow)var(--ease-standard)infinite}',
+    );
   });
 
   it('pulses between full opacity and --ef-pulse-floor only, so the text keeps its contrast at the dimmest frame', () => {
-    render(<Attachment state="uploading"><AttachmentTitle>report.pdf</AttachmentTitle></Attachment>);
+    render(
+      <Attachment state="uploading">
+        <AttachmentTitle>report.pdf</AttachmentTitle>
+      </Attachment>,
+    );
     expect(css()).toContain('@keyframesef-attachment-pulse{0%,100%{opacity:var(--ef-pulse-floor)}50%{opacity:1}}');
   });
 
   it('does not stop the loop under reduce: a frozen loader reads as a hung upload', () => {
-    render(<Attachment state="uploading"><AttachmentTitle>report.pdf</AttachmentTitle></Attachment>);
+    render(
+      <Attachment state="uploading">
+        <AttachmentTitle>report.pdf</AttachmentTitle>
+      </Attachment>,
+    );
     expect(reduceBlock()).toContain('animation:ef-attachment-pulse');
     expect(reduceBlock()).not.toMatch(/animation(-name)?:none/);
   });
 
   it('leaves a finished attachment alone', () => {
-    render(<Attachment state="done"><AttachmentTitle>report.pdf</AttachmentTitle></Attachment>);
+    render(
+      <Attachment state="done">
+        <AttachmentTitle>report.pdf</AttachmentTitle>
+      </Attachment>,
+    );
     expect(reduceBlock()).toContain('data-state="uploading"');
     expect(reduceBlock()).not.toMatch(/data-state="(done|error)"/);
   });
