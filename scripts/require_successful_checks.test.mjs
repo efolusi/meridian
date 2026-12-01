@@ -38,6 +38,26 @@ test('fails closed when exact-SHA checks are terminal red', async () => {
   }), /concluded failure/);
 });
 
+// MD254: without head_sha the lookup sees only the newest 100 main push runs, so a deploy of an older tag never finds its run.
+test('asks GitHub for the exact SHA, so an old tag is found beyond the newest 100 runs', async () => {
+  const urls = [];
+  const run = await requireSuccessfulChecks({
+    repository: 'efolusi/meridian', sha: SHA, token: 'test', intervalMs: 0,
+    fetchImpl: async url => {
+      urls.push(url);
+      return { ok: true, json: async () => ({ workflow_runs: [
+        { id: 5, head_sha: SHA, event: 'push', status: 'completed', conclusion: 'success' },
+      ] }) };
+    },
+    sleep: async () => {},
+  });
+  assert.equal(run.id, 5);
+  const query = new URL(urls[0]).searchParams;
+  assert.equal(query.get('head_sha'), SHA);
+  assert.equal(query.get('branch'), 'main');
+  assert.equal(query.get('event'), 'push');
+});
+
 const GREEN = { workflow_runs: [{ id: 9, head_sha: SHA, event: 'push', status: 'completed', conclusion: 'success' }] };
 const ok = payload => ({ ok: true, status: 200, json: async () => payload });
 const bad = status => ({ ok: false, status, json: async () => ({}) });
