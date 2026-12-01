@@ -30,11 +30,13 @@ describe('Attachment title while it uploads or processes', () => {
 
   it('does not stop the loop under reduce: a frozen loader reads as a hung upload', () => {
     render(<Attachment state="uploading"><AttachmentTitle>report.pdf</AttachmentTitle></Attachment>);
+    expect(reduceBlock()).toContain('animation:ef-attachment-pulse');
     expect(reduceBlock()).not.toMatch(/animation(-name)?:none/);
   });
 
   it('leaves a finished attachment alone', () => {
     render(<Attachment state="done"><AttachmentTitle>report.pdf</AttachmentTitle></Attachment>);
+    expect(reduceBlock()).toContain('data-state="uploading"');
     expect(reduceBlock()).not.toMatch(/data-state="(done|error)"/);
   });
 });
