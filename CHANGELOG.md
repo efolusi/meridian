@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **`cross-spawn` 7.1.0 in the lockfile (MD265). Security, no library change.** Dependabot alert 1 (GHSA-ghv9-86vm-4v8m, critical): `cross-spawn` 7.0.6 allows command injection on Windows when a batch file is spawned. It is a transitive dependency of `@modelcontextprotocol/sdk` (`^7.0.5`), so `package-lock.json` now resolves it to 7.1.0 (no `package.json` range changes; the dependencies of 7.1.0 are the same three ranges as 7.0.6). Windows batch files only: Meridian's own scripts and the MCP server spawn nothing on Windows, and the publish runs on Ubuntu. `@efolusi/meridian-mcp` 0.1.7 goes out with this release so a project that runs the server through `npx` gets the fixed copy: the `decide` job of `publish.yml` reads `mcp/package.json`, finds 0.1.7 not yet on the registry and publishes it with the tag run (the `read-back` job then checks it is readable). No component, CSS, token or bundle byte changes.
+
 ## v2.9.7 - 2026-12-01
 
 Semver level: PATCH.
