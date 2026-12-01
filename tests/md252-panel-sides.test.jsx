@@ -45,12 +45,15 @@ describe('the sides the check runs are real sides of the components', () => {
 });
 
 describe('the browser check runs every side', () => {
-  it.each(['drawertop', 'drawerleft', 'drawerright', 'sheettop', 'sheetleft', 'sheetbottom'])('has a scene for %s', (scene) => {
-    expect(script).toMatch(new RegExp(`\\n  ${scene}: panelFooter\\(`));
-  });
+  it.each(['drawertop', 'drawerleft', 'drawerright', 'sheettop', 'sheetleft', 'sheetbottom'])(
+    'has a scene for %s',
+    (scene) => {
+      expect(script).toMatch(new RegExp(`\\n  ${scene}: panelFooter\\(`));
+    },
+  );
 
   it('opens each side by its scene name (Drawer direction, Sheet side)', () => {
-    expect(script).toContain("direction: side");
+    expect(script).toContain('direction: side');
     expect(script).toContain('{ side }');
     expect(script).toMatch(/\['top', 'left', 'right'\]\.map\(\(side\) => \[`drawer\$\{side\}`, side\]\)/);
     expect(script).toMatch(/\['top', 'left', 'bottom'\]\.map\(\(side\) => \[`sheet\$\{side\}`, side\]\)/);
@@ -72,7 +75,17 @@ describe('the browser check fails a footer that stops wrapping', () => {
     const step = workflow.split('\n').find((line) => line.includes('scripts/check_actions_wrap.mjs')) ?? '';
     expect(step).toContain('check_actions_wrap.mjs');
     const name = workflow.split('\n')[workflow.split('\n').indexOf(step) - 1];
-    for (const word of ['Dialog', 'Drawer', 'Sheet', 'Card', 'SiteHeader', 'Banner', 'Toast', 'FeatureCard', 'DonutChart'])
+    for (const word of [
+      'Dialog',
+      'Drawer',
+      'Sheet',
+      'Card',
+      'SiteHeader',
+      'Banner',
+      'Toast',
+      'FeatureCard',
+      'DonutChart',
+    ])
       expect(name).toContain(word);
   });
 });
