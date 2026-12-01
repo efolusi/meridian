@@ -6,8 +6,10 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 const registry = (name) => JSON.parse(readFileSync(`site/registry/${name}.json`, 'utf8'));
-// The newest release section: the text between the first "## v" heading and the second.
-const newest = readFileSync('CHANGELOG.md', 'utf8').split(/^## v\d/m)[1];
+// The v2.9.5 section, which holds the MD247 entry: the text between its "## v2.9.5" heading and the next "## v" heading.
+const newest = readFileSync('CHANGELOG.md', 'utf8')
+  .split(/^## v/m)
+  .find((section) => section.startsWith('2.9.5 '));
 
 describe('a scene where only the hook decides', () => {
   const script = readFileSync('scripts/check_actions_wrap.mjs', 'utf8');
