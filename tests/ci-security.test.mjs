@@ -227,11 +227,12 @@ describe('publish keeps third-party code and publish rights in separate jobs', (
   const release = jobOf(publish, 'release')
   const deploy = jobOf(publish, 'deploy')
 
-  it('has decide, build, publish, release and deploy jobs chained by needs', () => {
-    expect(Object.keys(runsOn(publish))).toEqual(['decide', 'build', 'publish', 'release', 'deploy'])
+  it('has decide, build, publish, read-back, release and deploy jobs chained by needs', () => {
+    expect(Object.keys(runsOn(publish))).toEqual(['decide', 'build', 'publish', 'read-back', 'release', 'deploy'])
     expect(build).toMatch(/\n {4}needs: decide\n/)
     expect(pub).toMatch(/\n {4}needs: build\n/)
-    expect(release).toMatch(/\n {4}needs: \[build, publish\]\n/)
+    expect(jobOf(publish, 'read-back')).toMatch(/\n {4}needs: publish\n/)
+    expect(release).toMatch(/\n {4}needs: \[build, publish, read-back\]\n/)
     expect(deploy).toMatch(/\n {4}needs: \[build, release\]\n/)
   })
 

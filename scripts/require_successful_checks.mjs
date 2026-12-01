@@ -17,7 +17,7 @@ export function selectExactRun(runs, sha) {
 
 export async function requireSuccessfulChecks({
   repository,
-  sha,
+  sha: shaInput,
   token,
   timeoutMs = DEFAULT_TIMEOUT_MS,
   intervalMs = 10_000,
@@ -28,7 +28,9 @@ export async function requireSuccessfulChecks({
   now = Date.now,
 }) {
   assert.match(repository, /^[^/]+\/[^/]+$/, 'repository must be owner/name');
-  assert.match(sha, /^[0-9a-f]{40}$/i, 'sha must be a full commit SHA');
+  assert.match(shaInput, /^[0-9a-f]{40}$/i, 'sha must be a full commit SHA');
+  // GitHub reports head_sha in lower case and selectExactRun compares with ===.
+  const sha = shaInput.toLowerCase();
   assert.ok(token, 'GITHUB_TOKEN is required');
   const deadline = now() + timeoutMs;
   // head_sha keeps the lookup on this commit's runs: without it only the newest 100 main pushes are listed

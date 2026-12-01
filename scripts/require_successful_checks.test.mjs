@@ -39,23 +39,47 @@ test('fails closed when exact-SHA checks are terminal red', async () => {
 });
 
 // MD254: without head_sha the lookup sees only the newest 100 main push runs, so a deploy of an older tag never finds its run.
+// The fake answers like GitHub: 100 runs of other commits, unless the query filters by head_sha.
 test('asks GitHub for the exact SHA, so an old tag is found beyond the newest 100 runs', async () => {
   const urls = [];
+  const other = Array.from({ length: 100 }, (_, i) => ({
+    id: 1000 + i, head_sha: 'c'.repeat(40), event: 'push', status: 'completed', conclusion: 'success',
+  }));
   const run = await requireSuccessfulChecks({
-    repository: 'efolusi/meridian', sha: SHA, token: 'test', intervalMs: 0,
+    repository: 'efolusi/meridian', sha: SHA, token: 'test', intervalMs: 0, timeoutMs: 1_000,
     fetchImpl: async url => {
       urls.push(url);
-      return { ok: true, json: async () => ({ workflow_runs: [
-        { id: 5, head_sha: SHA, event: 'push', status: 'completed', conclusion: 'success' },
-      ] }) };
+      const filtered = new URL(url).searchParams.get('head_sha') === SHA;
+      return { ok: true, json: async () => ({ workflow_runs: filtered
+        ? [{ id: 5, head_sha: SHA, event: 'push', status: 'completed', conclusion: 'success' }]
+        : other }) };
     },
     sleep: async () => {},
+    now: (() => { let t = 0; return () => (t += 1); })(),
   });
   assert.equal(run.id, 5);
   const query = new URL(urls[0]).searchParams;
   assert.equal(query.get('head_sha'), SHA);
   assert.equal(query.get('branch'), 'main');
   assert.equal(query.get('event'), 'push');
+});
+
+// MD258: the SHA check accepts upper case, so the lookup and the comparison must too.
+test('an upper-case SHA is lower-cased before the lookup and the comparison', async () => {
+  const urls = [];
+  const run = await requireSuccessfulChecks({
+    repository: 'efolusi/meridian', sha: SHA.toUpperCase(), token: 'test', intervalMs: 0, timeoutMs: 1_000,
+    fetchImpl: async url => {
+      urls.push(url);
+      return { ok: true, json: async () => ({ workflow_runs: [
+        { id: 6, head_sha: SHA, event: 'push', status: 'completed', conclusion: 'success' },
+      ] }) };
+    },
+    sleep: async () => {},
+    now: (() => { let t = 0; return () => (t += 1); })(),
+  });
+  assert.equal(run.id, 6);
+  assert.equal(new URL(urls[0]).searchParams.get('head_sha'), SHA);
 });
 
 const GREEN = { workflow_runs: [{ id: 9, head_sha: SHA, event: 'push', status: 'completed', conclusion: 'success' }] };

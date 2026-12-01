@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **The publish run reads every version back from the registry (MD260). Release path, no library change.** A new job `read-back` of `publish.yml` runs after `publish` and `scripts/wait_for_registry.mjs` polls `npm view <name>@<version> version` for every package in `packages.tsv` (the CLI package skipped when it is not on npm, as `Publish` does) for up to 15 minutes in all, and fails naming the package and the wait with "the registry may be slow: check again before a rerun"; the `release` job needs it, so no tag is cut before every version is readable. In the v2.9.6 run the mcp package took about 5 minutes to show. A failed read-back reruns alone. `tests/wait-for-registry.test.mjs` covers the script and the job.
+- **`scripts/require_successful_checks.mjs` lower-cases the SHA (MD258). Release path, no library change.** The check accepted an upper-case SHA and the comparison did not, so one would have waited the full 60 minutes. The MD254 test now fakes GitHub's answer: 100 runs of other commits unless the query carries `head_sha`.
+
 ## v2.9.6 - 2026-12-01
 
 Semver level: PATCH.

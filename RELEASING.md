@@ -18,6 +18,13 @@ A tag pushed with `GITHUB_TOKEN` starts no workflow, so `publish.yml` starts the
 deploy itself: its `deploy` job, the only one with `actions: write`, runs
 `deploy-production.yml` on the new tag after the release is cut.
 
+npm can accept a publish and show the version on the registry minutes later (v2.9.6:
+the mcp package took about 5 minutes). The `read-back` job of `publish.yml` polls
+`npm view <name>@<version> version` for every package for up to 15 minutes in all
+(`scripts/wait_for_registry.mjs`), and the tag and Release wait for it. If it fails
+with "the registry may be slow", check the registry again before rerunning anything:
+rerun the failed `read-back` job alone, not the publish.
+
 **This is a monorepo of five published lockstep packages.** One version bump
 publishes all five at the same version: the `@efolusi/meridian` umbrella plus
 the standalone `@efolusi/meridian-tokens`, `@efolusi/meridian-icons`,

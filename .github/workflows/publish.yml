@@ -302,10 +302,41 @@ jobs:
             fi
           done < packages.tsv
 
+  # npm accepts a publish and can show the version on the registry minutes later
+  # (v2.9.6: the mcp package took about 5 minutes). This job reads every version
+  # back, for up to 15 minutes in all, so a run that cannot be read fails here
+  # with the package named, and no tag is cut before then. It is its own job so
+  # that the publish job, the only one with the OIDC identity, still runs no
+  # repository code; this one holds no credential and only reads the registry.
+  # A failed read-back reruns alone: the publish above is not repeated.
+  read-back:
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: '26.13.1'
+          package-manager-cache: false
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: npm-packages
+          path: ${{ runner.temp }}/npm-packages
+
+      - name: Every published version is readable on the registry
+        run: node scripts/wait_for_registry.mjs "$RUNNER_TEMP/npm-packages/packages.tsv"
+
   # Tag and GitHub Release for the auto path. Releases created with GITHUB_TOKEN
   # do not trigger other workflows, so this cannot re-enter the release path.
   release:
-    needs: [build, publish]
+    needs: [build, publish, read-back]
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 10
