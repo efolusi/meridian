@@ -27,6 +27,8 @@ const CSS = `
 .ef-attachment-group{display:flex;gap:var(--space-2);max-width:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;mask-image:linear-gradient(to right,transparent,currentColor 14px,currentColor calc(100% - 14px),transparent);padding-inline:var(--space-4)}
 .ef-attachment-group>.ef-attachment{flex:0 0 auto;min-width:220px;scroll-snap-align:start}
 @keyframes ef-attachment-shimmer{to{background-position:-200% 0}}
+@keyframes ef-attachment-pulse{0%,100%{opacity:var(--ef-pulse-floor)}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.ef-attachment[data-state="uploading"] .ef-attachment__title,.ef-attachment[data-state="processing"] .ef-attachment__title{background:none;color:var(--text-primary);animation:ef-attachment-pulse var(--dur-loop-slow) var(--ease-standard) infinite}}
 `;
 
 const classes = (base, className) => base + (className ? ' ' + className : '');
