@@ -4,9 +4,12 @@
 // name its own widths), in light and dark:
 //   - every button stays inside the container's inner box, and the page does not scroll sideways;
 //   - the whole label is inside its button (no clipping, no ellipsis, no line outside the box);
+//   - where a scene sets `rowWrap` (the Dialog, Drawer and Sheet footers), from that width up: buttons that do not fit one row sit in
+//     more than one row, and buttons that fit sit in one (a footer that stops wrapping squeezes them into one row instead);
 //   - a short label looks as before: one line, and the same width and height as the same button outside the container (not checked
 //     where a scene says its buttons are stretched to the container's width on purpose: `stretchedAt`).
-// A scene lists `min` (how many buttons it holds, default 2), `kinds` (which label sets it runs, default long, mid, short) and `widths`.
+// Drawer and Sheet run on every side (MD252). A scene lists `min` (how many buttons it holds, default 2), `kinds` (which label sets it
+// runs, default long, mid, short) and `widths`.
 // The "xlong" label is wider than any row: only the Button's own wrapping (data-wrap-buttons) keeps it inside, so a container that lost
 // its opt-in turns red here even when its row already wraps. The donut scene measures its two parts (figure, legend) instead of buttons.
 // Components come from _ds_bundle.js with React from node_modules, served to the page by a route handler: no server, no network.
@@ -43,6 +46,15 @@ const LABELS = {
 // The buttons each container holds, as the page finds them. `box` is the element whose inner (content) box the buttons must stay in;
 // `frame` is the visible card around it, which must itself lie inside the viewport.
 const ALL_KINDS = ['long', 'mid', 'short', 'xlong'];
+// A Drawer or Sheet footer: the Dialog footer's rules (a column below 480px, a wrapping row from 480px).
+const panelFooter = (kind) => ({
+  frame: `.ef-${kind}`,
+  box: `.ef-${kind}__footer`,
+  buttons: `.ef-${kind}__footer .ef-btn`,
+  stretchedAt: 479,
+  rowWrap: 480,
+  kinds: ALL_KINDS,
+});
 const SCENES = {
   confirmation: { frame: '.ef-confirm', box: '.ef-confirm__actions', buttons: '.ef-confirm__btn' },
   toolcall: { frame: '.ef-toolcall', box: '.ef-toolcall__body', buttons: '.ef-toolcall__btn' },
@@ -70,22 +82,19 @@ const SCENES = {
     box: '.ef-dialog__footer',
     buttons: '.ef-dialog__footer .ef-btn',
     stretchedAt: 479,
+    rowWrap: 480,
     kinds: ALL_KINDS,
   },
-  drawer: {
-    frame: '.ef-drawer',
-    box: '.ef-drawer__footer',
-    buttons: '.ef-drawer__footer .ef-btn',
-    stretchedAt: 479,
-    kinds: ALL_KINDS,
-  },
-  sheet: {
-    frame: '.ef-sheet',
-    box: '.ef-sheet__footer',
-    buttons: '.ef-sheet__footer .ef-btn',
-    stretchedAt: 479,
-    kinds: ALL_KINDS,
-  },
+  drawer: panelFooter('drawer'),
+  sheet: panelFooter('sheet'),
+  // MD252: the sides those two defaults do not reach. A left or right panel is min(75vw, 384px) wide: 240px at 320px, narrower than
+  // the Dialog.
+  drawertop: panelFooter('drawer'),
+  drawerleft: panelFooter('drawer'),
+  drawerright: panelFooter('drawer'),
+  sheettop: panelFooter('sheet'),
+  sheetleft: panelFooter('sheet'),
+  sheetbottom: panelFooter('sheet'),
   // The action of a card header is one Button, in the second column of the header grid.
   cardaction: {
     frame: '.ef-card',
@@ -153,6 +162,23 @@ const render = ({ scene, labels }) => {
       ],
       actions: [btn('a', second, 'secondary', 'md'), btn('b', first, 'primary', 'md')],
     });
+  // Drawer takes `direction` on the root, Sheet takes `side` on the content.
+  const panel = (kind, side) =>
+    h(
+      C[kind],
+      { defaultOpen: true, ...(kind === 'Drawer' && side ? { direction: side } : {}) },
+      h(
+        C[`${kind}Content`],
+        kind === 'Sheet' && side ? { side } : null,
+        h(
+          C[`${kind}Header`],
+          null,
+          h(C[`${kind}Title`], null, 'Ketentuan platform'),
+          h(C[`${kind}Description`], null, 'Baca dan setujui.'),
+        ),
+        h(C[`${kind}Footer`], null, btn('a', second, 'secondary'), btn('b', first, 'primary')),
+      ),
+    );
   const scenes = {
     confirmation: () =>
       h(C.Confirmation, {
@@ -227,38 +253,15 @@ const render = ({ scene, labels }) => {
           ),
         ),
       ),
-    drawer: () =>
-      h(
-        C.Drawer,
-        { defaultOpen: true },
-        h(
-          C.DrawerContent,
-          null,
-          h(
-            C.DrawerHeader,
-            null,
-            h(C.DrawerTitle, null, 'Ketentuan platform'),
-            h(C.DrawerDescription, null, 'Baca dan setujui.'),
-          ),
-          h(C.DrawerFooter, null, btn('a', second, 'secondary'), btn('b', first, 'primary')),
-        ),
-      ),
-    sheet: () =>
-      h(
-        C.Sheet,
-        { defaultOpen: true },
-        h(
-          C.SheetContent,
-          null,
-          h(
-            C.SheetHeader,
-            null,
-            h(C.SheetTitle, null, 'Ketentuan platform'),
-            h(C.SheetDescription, null, 'Baca dan setujui.'),
-          ),
-          h(C.SheetFooter, null, btn('a', second, 'secondary'), btn('b', first, 'primary')),
-        ),
-      ),
+    // The side comes from the scene name; "drawer" and "sheet" alone are the defaults (bottom, right).
+    ...Object.fromEntries(
+      [
+        ['drawer', undefined],
+        ...['top', 'left', 'right'].map((side) => [`drawer${side}`, side]),
+        ['sheet', undefined],
+        ...['top', 'left', 'bottom'].map((side) => [`sheet${side}`, side]),
+      ].map(([name, side]) => [name, () => panel(name.startsWith('drawer') ? 'Drawer' : 'Sheet', side)]),
+    ),
     cardaction: () =>
       h(
         C.Card,
@@ -386,6 +389,7 @@ const measure = ({ frame: frameSel, box: boxSel, buttons: btnSel, keep }) => {
   free.remove();
   return {
     inner,
+    gap: parseFloat(bs.columnGap) || 0,
     boxRight: br0.right,
     frame: { left: r(document.querySelector(frameSel)).left, right: r(document.querySelector(frameSel)).right },
     buttons,
@@ -497,6 +501,24 @@ try {
               );
             }
           });
+          if (spec.rowWrap && width >= spec.rowWrap) {
+            // A row that wraps (MD252): buttons that do not fit side by side go to a second row at their own width, and buttons that
+            // fit share one row. A footer that stopped wrapping squeezes them into one row instead; each label then wraps inside
+            // its shrunk button and every check above stays green.
+            const need = m.buttons.reduce((sum, b) => sum + b.freeWidth, 0) + m.gap * (m.buttons.length - 1);
+            const room = m.inner.right - m.inner.left;
+            const rows = new Set(m.buttons.map((b) => Math.round(b.top))).size;
+            if (need > room + 1)
+              check(
+                rows > 1,
+                `${where}: the buttons need ${need.toFixed(0)}px side by side in a row ${room.toFixed(0)}px wide, and sit in one row (squeezed, not wrapped)`,
+              );
+            if (need < room - 1)
+              check(
+                rows === 1,
+                `${where}: the buttons fit one row (${need.toFixed(0)}px of ${room.toFixed(0)}px) and sit in ${rows} rows`,
+              );
+          }
           if (spec.parts) {
             // Wide enough for one row: the figure and the legend share it, as before.
             const [figure, legend] = m.buttons;
