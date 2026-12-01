@@ -268,6 +268,50 @@ describe('publish keeps third-party code and publish rights in separate jobs', (
     expect(pub).toContain("if: github.event_name != 'workflow_dispatch' || inputs.dry_run == false")
   })
 
+  // What the read-back job must not hold. It reads the registry with no credential, so a later edit that gives it
+  // a secret, an environment, a token scope or dependency code would sit beside the publish identity's trust level.
+  const readBackViolations = (block) => {
+    const code = withoutComments(block)
+    const found = []
+    if (JSON.stringify(jobPermissions(block)) !== JSON.stringify({ contents: 'read' })) found.push('permissions')
+    if (/\n {4}environment:/.test(code)) found.push('environment')
+    if (/secrets\./.test(code)) found.push('secrets')
+    if (/\bnpm (ci|run)\b/.test(code)) found.push('npm ci/run')
+    if (/id-token/.test(code)) found.push('id-token')
+    return found
+  }
+
+  it('read-back reads the registry with contents: read, no environment, no secret, no dependency code and no id-token', () => {
+    const readBack = jobOf(publish, 'read-back')
+    expect(jobPermissions(readBack)).toEqual({ contents: 'read' })
+    expect(readBack).not.toMatch(/\n {4}environment:/)
+    expect(readBackViolations(readBack)).toEqual([])
+  })
+
+  it('read-back rules go red against a mutant of the workflow text', () => {
+    const readBack = jobOf(publish, 'read-back')
+    const mutate = (from, to) => {
+      expect(readBack).toContain(from)
+      return readBack.replace(from, to)
+    }
+    const perms = '    permissions:\n      contents: read\n'
+    const step = '        run: node scripts/wait_for_registry.mjs'
+    const mutants = {
+      'an environment': [mutate(perms, `    environment: npm-publish\n${perms}`), 'environment'],
+      'a second permission': [mutate(perms, `${perms}      actions: write\n`), 'permissions'],
+      'write instead of read': [mutate(perms, '    permissions:\n      contents: write\n'), 'permissions'],
+      'no permissions map': [mutate(perms, ''), 'permissions'],
+      'write-all on one line': [mutate(perms, '    permissions: write-all\n'), 'permissions'],
+      'id-token': [mutate(perms, `${perms}      id-token: write\n`), 'id-token'],
+      'a secret': [mutate(step, `        env:\n          T: \${{ secrets.NPM_TOKEN }}\n${step}`), 'secrets'],
+      'npm ci': [mutate(step, `        run: npm ci\n      - name: x\n${step}`), 'npm ci/run'],
+      'npm run': [mutate(step, `        run: npm run build\n      - name: x\n${step}`), 'npm ci/run'],
+    }
+    for (const [name, [text, rule]] of Object.entries(mutants)) {
+      expect(readBackViolations(text), name).toContain(rule)
+    }
+  })
+
   it('tags and cuts the Release in its own job, the only one with a write token', () => {
     expect(jobPermissions(release)).toEqual({ contents: 'write' })
     const code = withoutComments(release)

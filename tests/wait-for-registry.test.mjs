@@ -1,4 +1,7 @@
-import { readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   DEFAULT_TIMEOUT_MS,
@@ -13,12 +16,20 @@ import {
 // fails with a message that says the registry may be slow.
 
 const MIN = 60_000;
-const TSV = [
-  'meridian-2.9.7.tgz\t@efolusi/meridian\t2.9.7',
-  'efolusi-meridian-mcp-0.1.7.tgz\t@efolusi/meridian-mcp\t0.1.7',
-  '',
-].join('\n');
-const PACKAGES = parsePackages(TSV);
+// The six rows the build job writes, in its order.
+const ROWS = [
+  ['meridian-2.9.7.tgz', '@efolusi/meridian', '2.9.7'],
+  ['efolusi-meridian-tokens-2.9.7.tgz', '@efolusi/meridian-tokens', '2.9.7'],
+  ['efolusi-meridian-icons-2.9.7.tgz', '@efolusi/meridian-icons', '2.9.7'],
+  ['efolusi-meridian-guard-2.9.7.tgz', '@efolusi/meridian-guard', '2.9.7'],
+  ['efolusi-meridian-mcp-0.1.7.tgz', '@efolusi/meridian-mcp', '0.1.7'],
+  ['efolusi-meridian-cli-2.9.7.tgz', '@efolusi/meridian-cli', '2.9.7'],
+];
+const tsv = (rows) => rows.map((row) => row.join('\t')).join('\n') + '\n';
+const TSV = tsv(ROWS);
+const toPackage = ([file, name, version]) => ({ file, name, version });
+// The poll tests need two packages only; they do not go through the parser.
+const PACKAGES = [toPackage(ROWS[0]), toPackage(ROWS[4])];
 
 // A fake clock: sleeping advances it, so a 15 minute wait costs no real time.
 function fakeClock() {
@@ -54,10 +65,7 @@ function run(clock, view, extra = {}) {
 
 describe('registry read-back (MD260)', () => {
   it('reads the tab-separated packages list written by the build job', () => {
-    expect(PACKAGES).toEqual([
-      { file: 'meridian-2.9.7.tgz', name: '@efolusi/meridian', version: '2.9.7' },
-      { file: 'efolusi-meridian-mcp-0.1.7.tgz', name: '@efolusi/meridian-mcp', version: '0.1.7' },
-    ]);
+    expect(parsePackages(TSV)).toEqual(ROWS.map(toPackage));
   });
 
   it('passes at once when every version is already on the registry', async () => {
@@ -171,6 +179,156 @@ describe('publish.yml read-back job (MD260)', () => {
 
   it('is required by the release job, so no tag is cut before every version is readable', () => {
     expect(jobBlock('release')).toMatch(/\n {4}needs: \[build, publish, read-back\]\n/);
+  });
+});
+
+describe('parsePackages checks the rows of packages.tsv (MD263)', () => {
+  const parse = (rows) => () => parsePackages(tsv(rows));
+  const replaceRow = (index, row) => ROWS.map((r, i) => (i === index ? row : r));
+
+  it('accepts the six rows the build job writes, and ignores blank lines', () => {
+    expect(parsePackages(`\n${TSV}\n`)).toHaveLength(6);
+  });
+
+  it('rejects an empty list: an empty packages.tsv must not pass the read-back', () => {
+    expect(() => parsePackages('')).toThrow(/packages\.tsv.*6 rows.*0/);
+    expect(() => parsePackages('\n\n')).toThrow(/6 rows/);
+  });
+
+  it('rejects a list with fewer or more than six rows', () => {
+    expect(parse(ROWS.slice(0, 5))).toThrow(/6 rows.*5/);
+    expect(parse([...ROWS, ['extra.tgz', '@efolusi/extra', '1.0.0']])).toThrow(/6 rows.*7/);
+  });
+
+  it('rejects a name that does not start with @efolusi/, so none can reach npm view as an option', () => {
+    for (const name of ['--registry=http://example.test', '-x', 'meridian', 'lodash', '@other/meridian', '@efolusi/']) {
+      expect(parse(replaceRow(1, ['a.tgz', name, '2.9.7'])), name).toThrow(/name/);
+    }
+  });
+
+  it('rejects a version that is not a semver version', () => {
+    for (const version of ['', 'latest', '2.9', 'v2.9.7', '2.9.7 ', '^2.9.7', '2.9.7;x']) {
+      expect(parse(replaceRow(2, ['a.tgz', '@efolusi/meridian-icons', version])), version).toThrow(/version/);
+    }
+  });
+
+  it('accepts a pre-release version', () => {
+    expect(parse(replaceRow(2, ['a.tgz', '@efolusi/meridian-icons', '2.10.0-beta.1']))).not.toThrow();
+  });
+
+  it('rejects an empty file name and a row without three fields', () => {
+    expect(parse(replaceRow(3, ['', '@efolusi/meridian-guard', '2.9.7']))).toThrow(/file/);
+    expect(() => parsePackages(TSV.replace('\t2.9.7\n', '\n'))).toThrow(/3 fields/);
+    expect(() => parsePackages(TSV.replace('\t2.9.7\n', '\t2.9.7\textra\n'))).toThrow(/3 fields/);
+  });
+
+  it('names the line that is wrong', () => {
+    expect(parse(replaceRow(4, ['a.tgz', 'nope', '0.1.7']))).toThrow(/line 5/);
+  });
+});
+
+// MD261: the step runs in the publish job, which holds no repository code, so its rule for the CLI package is
+// shell. It runs here against a fake npm on PATH.
+describe('publish.yml Publish step skips the CLI package only on E404 (MD261)', () => {
+  const src = readFileSync('.github/workflows/publish.yml', 'utf8');
+  const stepScript = (text) => {
+    const body = text.match(/ {6}- name: Publish\n {8}working-directory: .*\n {8}run: \|\n((?: {10}.*\n|\n)+)/)?.[1];
+    return body?.replace(/^ {10}/gm, '');
+  };
+  const script = stepScript(src);
+
+  // The step before MD261: any failure of `npm view NAME name` skips the CLI package.
+  const ANY_ERROR_SKIP = `while IFS="$(printf '\\t')" read -r file name ver; do
+  if [ "$name" = @efolusi/meridian-cli ] && ! npm view "$name" name >/dev/null 2>&1; then
+    echo "::warning::$name is not on npm yet, so it is skipped. Do the first publish in RELEASING.md."
+    continue
+  fi
+  if npm view "$name@$ver" version >/dev/null 2>&1; then
+    echo "$name@$ver already published - skipping"
+  else
+    echo "publishing $name@$ver from $file"
+    npm publish "./$file" --access public --provenance
+  fi
+done < packages.tsv
+`;
+
+  // What `npm view @efolusi/meridian-cli name` does, per mode. Every other `npm view` says "not published".
+  const FAKE_NPM = `#!/bin/sh
+echo "$*" >> "$CALLS"
+if [ "$1 $2 $3" = "view @efolusi/meridian-cli name" ]; then
+  case "$CLI" in
+    present) echo @efolusi/meridian-cli; exit 0 ;;
+    e404) printf 'npm error code E404\\nnpm error 404 Not Found\\n' >&2; exit 1 ;;
+    e503) printf 'npm error code E503\\nnpm error 503 Service Unavailable\\n' >&2; exit 1 ;;
+    reset) printf 'npm error code ECONNRESET\\nnpm error network request failed\\n' >&2; exit 1 ;;
+    silent) exit 1 ;;
+  esac
+fi
+[ "$1" = publish ] && exit 0
+[ "$1" = view ] && exit 1
+exit 2
+`;
+
+  function observe(text, cli) {
+    const dir = mkdtempSync(join(tmpdir(), 'publish-step-'));
+    try {
+      mkdirSync(join(dir, 'bin'));
+      writeFileSync(join(dir, 'bin', 'npm'), FAKE_NPM);
+      chmodSync(join(dir, 'bin', 'npm'), 0o755);
+      writeFileSync(join(dir, 'packages.tsv'), tsv([ROWS[0], ROWS[4], ROWS[5]]));
+      const run = spawnSync('bash', ['-e', '-c', text], {
+        cwd: dir,
+        encoding: 'utf8',
+        env: { PATH: `${join(dir, 'bin')}:${process.env.PATH}`, CALLS: join(dir, 'calls'), CLI: cli },
+      });
+      const calls = readFileSync(join(dir, 'calls'), 'utf8').split('\n');
+      return {
+        ok: run.status === 0,
+        publishedUmbrella: calls.includes('publish ./meridian-2.9.7.tgz --access public --provenance'),
+        publishedCli: calls.includes('publish ./efolusi-meridian-cli-2.9.7.tgz --access public --provenance'),
+        warned: run.stdout.includes('::warning::@efolusi/meridian-cli is not on npm yet'),
+        errored: run.stdout.includes('::error::'),
+      };
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }
+
+  const PUBLISHES = { ok: true, publishedUmbrella: true, publishedCli: true, warned: false, errored: false };
+  const SKIPS = { ok: true, publishedUmbrella: true, publishedCli: false, warned: true, errored: false };
+  const FAILS = { ok: false, publishedUmbrella: true, publishedCli: false, warned: false, errored: true };
+
+  it('finds the step in the workflow', () => {
+    expect(script).toContain('npm publish "./$file" --access public --provenance');
+  });
+
+  it('publishes the CLI package when it is on npm', () => {
+    expect(observe(script, 'present')).toEqual(PUBLISHES);
+  });
+
+  it('skips the CLI package with a warning when npm answers E404 for its name', () => {
+    expect(observe(script, 'e404')).toEqual(SKIPS);
+  });
+
+  it('fails the step, closed and with an error, on a 5xx, a network error or a silent failure', () => {
+    for (const cli of ['e503', 'reset', 'silent']) {
+      expect(observe(script, cli), cli).toEqual(FAILS);
+    }
+  });
+
+  it('goes red against the old rule that skipped the CLI package on any error', () => {
+    expect(observe(ANY_ERROR_SKIP, 'present')).toEqual(PUBLISHES);
+    expect(observe(ANY_ERROR_SKIP, 'e404')).toEqual({ ...SKIPS, warned: true });
+    for (const cli of ['e503', 'reset', 'silent']) {
+      expect(observe(ANY_ERROR_SKIP, cli), cli).not.toEqual(FAILS);
+      expect(observe(ANY_ERROR_SKIP, cli).publishedCli, cli).toBe(false);
+    }
+  });
+
+  it('goes red against a rule that matches no E404 at all', () => {
+    const neverSkip = script.replace(/grep -Eqw E404/, 'false');
+    expect(neverSkip).not.toBe(script);
+    expect(observe(neverSkip, 'e404')).not.toEqual(SKIPS);
   });
 });
 
