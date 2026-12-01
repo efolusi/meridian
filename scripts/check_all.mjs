@@ -178,8 +178,10 @@ if (stale.length > 0) {
 process.stdout.write('\ngates\n')
 for (const [label, cmd, args, options] of GATES) {
   const result = run(cmd, args)
-  process.stdout.write(`  ${result.ok ? 'ok  ' : 'FAIL'} ${label}\n`)
-  if (result.ok && options?.showOutput) process.stdout.write(`       ${result.output.trim()}\n`)
+  // A gate that prints "not run: ..." did not check anything, so it must not read as a pass.
+  const skipped = result.ok && /^not run:/.test(result.output.trim())
+  process.stdout.write(`  ${result.ok ? (skipped ? 'SKIP' : 'ok  ') : 'FAIL'} ${label}\n`)
+  if (result.ok && (skipped || options?.showOutput)) process.stdout.write(`       ${result.output.trim()}\n`)
   if (!result.ok) failures.push([label, result.output])
 }
 

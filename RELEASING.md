@@ -42,6 +42,10 @@ that last changed the `version` line of `mcp/package.json`. Such a change is not
 on npm yet: bump the version in the same pull request or the release commit. The
 gate needs full git history, so it reports "not run" in a shallow checkout. If you
 bump the version and then change `mcp/` again before the release, bump once more.
+The rule covers the whole folder, so a change to `mcp/smoke.mjs` alone (not in the
+package's `files`) also asks for a bump: one rule that never has to copy the `files`
+list, and an extra patch version costs nothing. A commit that only reformats
+`mcp/package.json` does not count as a bump; the gate reads the parsed version.
 
 ## Which number moves
 
