@@ -22,8 +22,13 @@ npm can accept a publish and show the version on the registry minutes later (v2.
 the mcp package took about 5 minutes). The `read-back` job of `publish.yml` polls
 `npm view <name>@<version> version` for every package for up to 15 minutes in all
 (`scripts/wait_for_registry.mjs`), and the tag and Release wait for it. If it fails
-with "the registry may be slow", check the registry again before rerunning anything:
-rerun the failed `read-back` job alone, not the publish.
+with "the registry may be slow", check the registry again before rerunning anything.
+A version that is still missing after the wait means npm never took it (for example the
+`publish` job skipped it): rerun `publish`, which is idempotent, since it skips a version
+it can see and npm refuses a second publish of one. If `read-back` failed with every
+version visible by now, rerun `read-back` alone. The `Publish` step skips
+`@efolusi/meridian-cli` only when npm answers E404 for its name; any other error from npm
+fails the step, and the rerun of `publish` tries again.
 
 **This is a monorepo of five published lockstep packages.** One version bump
 publishes all five at the same version: the `@efolusi/meridian` umbrella plus

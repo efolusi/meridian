@@ -290,9 +290,18 @@ jobs:
         working-directory: ${{ runner.temp }}/npm-packages
         run: |
           while IFS="$(printf '\t')" read -r file name ver; do
-            if [ "$name" = @efolusi/meridian-cli ] && ! npm view "$name" name >/dev/null 2>&1; then
-              echo "::warning::$name is not on npm yet, so it is skipped. Do the first publish in RELEASING.md."
-              continue
+            if [ "$name" = @efolusi/meridian-cli ]; then
+              # Skip only on E404 for the name (the rule of scripts/wait_for_registry.mjs). Any other
+              # error fails the step: a rerun of this job is idempotent and tries again.
+              if err="$(npm view "$name" name 2>&1 >/dev/null)"; then
+                :
+              elif printf '%s' "$err" | grep -Eqw E404; then
+                echo "::warning::$name is not on npm yet, so it is skipped. Do the first publish in RELEASING.md."
+                continue
+              else
+                echo "::error::npm could not tell whether $name is on npm. Rerun this job."
+                exit 1
+              fi
             fi
             if npm view "$name@$ver" version >/dev/null 2>&1; then
               echo "$name@$ver already published — skipping"
@@ -308,7 +317,8 @@ jobs:
   # with the package named, and no tag is cut before then. It is its own job so
   # that the publish job, the only one with the OIDC identity, still runs no
   # repository code; this one holds no credential and only reads the registry.
-  # A failed read-back reruns alone: the publish above is not repeated.
+  # A version still missing after the wait needs a rerun of publish (idempotent); a failed
+  # read-back with every version visible reruns alone.
   read-back:
     needs: publish
     runs-on: ubuntu-latest
