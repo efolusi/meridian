@@ -6,7 +6,8 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 const registry = (name) => JSON.parse(readFileSync(`site/registry/${name}.json`, 'utf8'));
-const unreleased = readFileSync('CHANGELOG.md', 'utf8').split(/^## v\d/m)[0];
+// The newest release section: the text between the first "## v" heading and the second.
+const newest = readFileSync('CHANGELOG.md', 'utf8').split(/^## v\d/m)[1];
 
 describe('a scene where only the hook decides', () => {
   const script = readFileSync('scripts/check_actions_wrap.mjs', 'utf8');
@@ -33,6 +34,6 @@ describe('the registry items of the containers that set the hook', () => {
 
 describe('the CHANGELOG parity sentence', () => {
   it('names the widths skipped for Hero and AlertDialog', () => {
-    expect(unreleased).toMatch(/skip[^.]*Hero[^.]*640px[^.]*AlertDialog[^.]*520px/);
+    expect(newest).toMatch(/skip[^.]*Hero[^.]*640px[^.]*AlertDialog[^.]*520px/);
   });
 });
