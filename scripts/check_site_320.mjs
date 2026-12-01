@@ -9,7 +9,12 @@
 //   - the home page at 320px, English and Indonesian: the header keeps its menu, search, language and theme buttons, and the two
 //     hero buttons stack, one under the other, at one width;
 //   - the home page at 1280px keeps its row: the header links are visible and the hero buttons share one row;
-//   - the header menu, opened, stays on the screen at 320px;
+//   - the header menu, opened, stays on the screen at 320px, and at 400px and below it ends 12px inside the bar's right edge;
+//   - with a touch screen the four header controls are 44px by 44px (and the page reports a coarse pointer, so the touch cases
+//     cannot quietly measure the mouse sizes);
+//   - the hero pair wraps (the row's own flex-wrap) when a long label leaves no room for both buttons in a row, at 480px;
+//   - the width sweep (MD250): every page and six component pages through 37 widths from 321 to 1280px, light only: the page does
+//     not scroll sideways at any of them;
 //   - the Charts donut stays inside its card at 320px.
 // The pages come from the repo through a route handler, React and Babel from node_modules instead of unpkg: no server, no network.
 // Every failed case is collected and listed (so a red run shows all its numbers); the exit code is 1 when any failed.
@@ -25,6 +30,16 @@ const SHOTS = process.env.SHOTS || '';
 const PREFIX = process.env.PREFIX || 'after';
 
 const PAGES = ['DsSite', 'Docs', 'Components', 'Blocks', 'Examples', 'Charts', 'Themes', 'Colors'];
+// The sweep: every page of the site, and the component pages that carry the widest content (a wide table, a code block, charts,
+// the sidebar, cards, the button page).
+const SWEEP = [
+  ...PAGES.map((name) => ({ name })),
+  ...['Button', 'DonutChart', 'Table', 'Card', 'Sidebar', 'CodeBlock'].map((item) => ({ name: 'Components', item })),
+];
+const SWEEP_WIDTHS = [
+  321, 360, 375, 390, 400, 401, 414, 430, 480, 540, 600, 640, 700, 760, 761, 800, 850, 899, 900, 901, 920, 940, 960,
+  977, 978, 1000, 1024, 1079, 1080, 1081, 1100, 1152, 1200, 1220, 1221, 1279, 1280,
+];
 const VENDOR = {
   'https://unpkg.com/react@18.3.1/umd/react.production.min.js': 'node_modules/react/umd/react.production.min.js',
   'https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js':
@@ -119,6 +134,52 @@ const check = (cond, msg) => {
 };
 if (SHOTS) await mkdir(SHOTS, { recursive: true });
 
+// One browser context with the stored theme and language, the way a visitor has them. The device scheme is the opposite of the
+// stored theme on purpose: only the stored theme may decide.
+const openContext = async ({ width, theme, touch, lang }) => {
+  const ctx = await browser.newContext({
+    viewport: { width, height: 760 },
+    reducedMotion: 'reduce',
+    hasTouch: Boolean(touch),
+    isMobile: Boolean(touch),
+    colorScheme: theme === 'dark' ? 'light' : 'dark',
+  });
+  await ctx.addInitScript(
+    ({ t, l }) => {
+      try {
+        localStorage.setItem('efolusi-theme', t);
+        localStorage.setItem('efolusi-site-lang', l);
+      } catch {}
+    },
+    { t: theme, l: lang || 'en' },
+  );
+  return ctx;
+};
+
+// The pages come from the repo, React and Babel from node_modules, and every other request is aborted.
+const serve = async (route) => {
+  const url = route.request().url();
+  if (VENDOR[url])
+    return route.fulfill({
+      status: 200,
+      contentType: 'text/javascript',
+      body: await readFile(path.join(root, VENDOR[url])),
+    });
+  if (!url.startsWith(`${ORIGIN}/`)) return route.abort();
+  const pathname = decodeURIComponent(new URL(url).pathname);
+  const file = path.join(root, pathname);
+  if (!file.startsWith(root)) return route.fulfill({ status: 403, body: '' });
+  try {
+    await route.fulfill({
+      status: 200,
+      contentType: types[path.extname(file)] || 'application/octet-stream',
+      body: await readFile(file),
+    });
+  } catch {
+    await route.fulfill({ status: 404, body: '' });
+  }
+};
+
 const cases = [];
 for (const theme of ['light', 'dark']) {
   for (const page of PAGES) {
@@ -133,55 +194,20 @@ for (const theme of ['light', 'dark']) {
   cases.push({ page: 'Components', item: '*', theme, width: 320, wide: true });
   cases.push({ page: 'DsSite', theme, width: 320, lang: 'id' });
   cases.push({ page: 'DsSite', theme, width: 320, lang: 'id', touch: true });
+  cases.push({ page: 'DsSite', theme, width: 480, longHero: true });
 }
 
 const ONLY = process.env.ONLY ? new RegExp(process.env.ONLY) : null; // a diagnostic filter on the case label, for example ONLY="DsSite, 320"
 try {
-  for (const { page: name, item, theme, width, touch, lang, wide: wideCase } of cases) {
+  for (const { page: name, item, theme, width, touch, lang, longHero, wide: wideCase } of cases) {
     const wide = wideCase || Boolean(process.env.WIDE_ALL);
-    const where = `${name}${item ? `/${item}` : ''}${lang ? ` (${lang})` : ''}${wide ? ' (wide fonts)' : ''}, ${width}px ${touch ? 'touch' : 'mouse'}, ${theme}`;
+    const where = `${name}${item ? `/${item}` : ''}${lang ? ` (${lang})` : ''}${longHero ? ' (long hero label)' : ''}${wide ? ' (wide fonts)' : ''}, ${width}px ${touch ? 'touch' : 'mouse'}, ${theme}`;
     if (ONLY && !ONLY.test(where)) continue;
-    const ctx = await browser.newContext({
-      viewport: { width, height: 760 },
-      reducedMotion: 'reduce',
-      hasTouch: Boolean(touch),
-      isMobile: Boolean(touch),
-      colorScheme: theme === 'dark' ? 'light' : 'dark', // the device scheme is the opposite on purpose: only the stored theme may decide
-    });
-    await ctx.addInitScript(
-      ({ t, l }) => {
-        try {
-          localStorage.setItem('efolusi-theme', t);
-          localStorage.setItem('efolusi-site-lang', l);
-        } catch {}
-      },
-      { t: theme, l: lang || 'en' },
-    );
+    const ctx = await openContext({ width, theme, touch, lang });
     const page = await ctx.newPage();
     const problems = [];
     page.on('pageerror', (e) => problems.push(`page error: ${e.message}`));
-    await page.route('**/*', async (route) => {
-      const url = route.request().url();
-      if (VENDOR[url])
-        return route.fulfill({
-          status: 200,
-          contentType: 'text/javascript',
-          body: await readFile(path.join(root, VENDOR[url])),
-        });
-      if (!url.startsWith(`${ORIGIN}/`)) return route.abort();
-      const pathname = decodeURIComponent(new URL(url).pathname);
-      const file = path.join(root, pathname);
-      if (!file.startsWith(root)) return route.fulfill({ status: 403, body: '' });
-      try {
-        await route.fulfill({
-          status: 200,
-          contentType: types[path.extname(file)] || 'application/octet-stream',
-          body: await readFile(file),
-        });
-      } catch {
-        await route.fulfill({ status: 404, body: '' });
-      }
-    });
+    await page.route('**/*', serve);
     await page.goto(`${ORIGIN}/site/${name}.dc.html`, { waitUntil: 'load' });
     await page.waitForSelector('header.site-top .site-theme', { timeout: 30000 });
     await page.waitForSelector('main h1, main h2', { timeout: 30000 });
@@ -230,6 +256,16 @@ try {
     }
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(1200); // the demos and the home frame have rendered
+    if (longHero)
+      // A label that fits one button but not both side by side: the pair has to wrap onto a second row.
+      await page.evaluate(() => {
+        const label = [...document.querySelectorAll('.hero-actions .ef-btn')][0];
+        const walk = document.createTreeWalker(label, NodeFilter.SHOW_TEXT);
+        let longest = null;
+        for (let n = walk.nextNode(); n; n = walk.nextNode())
+          if (!longest || n.data.length > longest.data.length) longest = n;
+        longest.data = 'Saya sudah membaca dan menyetujui Meridian';
+      });
     const painted = await page.evaluate(() => document.documentElement.getAttribute('data-theme'));
     check(painted === theme, `${where}: the page painted the ${painted} theme, not ${theme}`);
 
@@ -263,6 +299,11 @@ try {
         o.left >= -0.5 && o.right <= width + 0.5,
         `${where}: the open menu panel runs x=${o.left.toFixed(0)}..${o.right.toFixed(0)} in a ${width}px screen`,
       );
+      if (width <= 400)
+        check(
+          Math.abs(o.right - (width - 12)) <= 0.5,
+          `${where}: the open menu panel ends at x=${o.right.toFixed(0)}, not 12px inside the bar's right edge (x=${width - 12})`,
+        );
       await page.click('.site-menu > summary');
     }
     if (name === 'DsSite') {
@@ -274,6 +315,17 @@ try {
           h[k] && h[k].visible && inside(h[k]),
           `${where}: the header ${k} button is ${h[k] ? `at x=${h[k].left.toFixed(0)}..${h[k].right.toFixed(0)}` : 'missing'}, not on the screen`,
         );
+      if (touch) {
+        check(
+          await page.evaluate(() => matchMedia('(pointer: coarse)').matches),
+          `${where}: the page does not report a coarse pointer, so the touch sizes below are not the touch rules`,
+        );
+        for (const k of width < 1080 ? ['menu', 'search', 'lang', 'theme'] : ['search', 'lang', 'theme'])
+          check(
+            h[k] && h[k].width >= 43.5 && h[k].bottom - h[k].top >= 43.5,
+            `${where}: the header ${k} button is ${h[k] ? `${h[k].width.toFixed(0)}px by ${(h[k].bottom - h[k].top).toFixed(0)}px` : 'missing'}, not 44px by 44px`,
+          );
+      }
       check(h.hero.length === 2, `${where}: ${h.hero.length} hero buttons (expected 2)`);
       if (h.hero.length === 2) {
         const [a, b] = h.hero;
@@ -289,6 +341,11 @@ try {
           check(
             Math.abs(a.width - b.width) <= 0.5,
             `${where}: the stacked hero buttons are ${a.width.toFixed(0)}px and ${b.width.toFixed(0)}px wide, not one width`,
+          );
+        } else if (longHero) {
+          check(
+            b.top >= a.bottom - 0.5,
+            `${where}: the hero buttons stay in one row (tops y=${a.top.toFixed(0)} and y=${b.top.toFixed(0)}, x=${a.left.toFixed(0)}..${b.right.toFixed(0)}); the second should wrap under the first`,
           );
         } else {
           check(
@@ -306,6 +363,47 @@ try {
         `${where}: the donut runs x=${d.left.toFixed(0)}..${d.right.toFixed(0)} in a card at x=${d.cardLeft.toFixed(0)}..${d.cardRight.toFixed(0)}`,
       );
     }
+    check(problems.length === 0, `${where}: ${problems.join('; ')}`);
+    await ctx.close();
+  }
+
+  // The width sweep (MD250): one page load per page, then the window is resized through 37 widths, 321 to 1280, with the edges of
+  // every breakpoint of site.css (400/401, 760/761, 900/901, 1080/1081) and the whole 901..977 band that scrolled on Charts.
+  // Light only: dark changes colours, not the layout. Every width that scrolls sideways or has an element sticking out is listed.
+  for (const { name, item } of SWEEP) {
+    const where = `sweep ${name}${item ? `/${item}` : ''}`;
+    if (ONLY && !ONLY.test(where)) continue;
+    const ctx = await openContext({ width: 1280, theme: 'light' });
+    const page = await ctx.newPage();
+    const problems = [];
+    page.on('pageerror', (e) => problems.push(`page error: ${e.message}`));
+    await page.route('**/*', serve);
+    await page.goto(`${ORIGIN}/site/${name}.dc.html`, { waitUntil: 'load' });
+    await page.waitForSelector('header.site-top .site-theme', { timeout: 30000 });
+    await page.waitForSelector('main h1, main h2', { timeout: 30000 });
+    if (item) {
+      await page.evaluate(async (it) => {
+        const src = await (await fetch('./registry.js', { cache: 'no-store' })).text();
+        const groups = JSON.parse(src.slice(src.indexOf('['), src.lastIndexOf(';')));
+        const g = groups.find((x) => x.items.some((i) => i.name === it));
+        location.hash = `${g.id}/${it}`;
+      }, item);
+      await page.waitForSelector('.sc-host-x', { state: 'attached', timeout: 30000 });
+    }
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(1200);
+    const bad = [];
+    for (const w of SWEEP_WIDTHS) {
+      await page.setViewportSize({ width: w, height: 760 });
+      await page.waitForTimeout(80);
+      const m = await page.evaluate(measure);
+      if (m.sw !== m.vw || m.out.length)
+        bad.push(`${w}px: page ${m.sw}px wide${m.out.length ? `, ${m.out.slice(0, 2).join('; ')}` : ''}`);
+    }
+    check(
+      bad.length === 0,
+      `${where}: scrolls sideways or sticks out at ${bad.length} of ${SWEEP_WIDTHS.length} widths: ${bad.join(' | ')}`,
+    );
     check(problems.length === 0, `${where}: ${problems.join('; ')}`);
     await ctx.close();
   }
