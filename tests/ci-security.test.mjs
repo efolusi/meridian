@@ -211,14 +211,26 @@ function jobOf(src, job) {
   return next === -1 ? body : body.slice(0, next + 1)
 }
 
-// A job's `permissions:` map; null when the job declares none.
-function jobPermissions(block) {
-  const m = block?.match(/\n {4}permissions:\n((?: {6}[a-z-]+: [a-z]+.*\n)+)/)
-  if (!m) return null
-  return Object.fromEntries([...m[1].matchAll(/^ {6}([a-z-]+): ([a-z]+)/gm)].map(([, k, v]) => [k, v]))
-}
-
 const withoutComments = (block) => (block ?? '').replace(/^\s*#.*\n/gm, '')
+
+// A job's `permissions:` map; null when the job declares none. Every line under the key, up to the next key of the
+// job, is read (comment and blank lines skipped, quotes dropped); a line that is not `scope: value` throws.
+function jobPermissions(block) {
+  const code = withoutComments(block)
+  if (/\n {4}permissions: *\S/.test(code)) throw new Error('permissions is not a map')
+  const key = '\n    permissions:\n'
+  const start = code.indexOf(key)
+  if (start === -1) return null
+  const permissions = {}
+  for (const line of code.slice(start + key.length).split('\n')) {
+    if (line.trim() === '') continue
+    if (/^ {0,4}\S/.test(line)) break
+    const m = line.match(/^ {6}([a-z-]+): (["']?)([a-z]+)\2(?: +#.*)?$/)
+    if (!m) throw new Error(`cannot read the permission line: ${line}`)
+    permissions[m[1]] = m[3]
+  }
+  return permissions
+}
 
 describe('publish keeps third-party code and publish rights in separate jobs', () => {
   const publish = workflows['publish.yml']
@@ -273,10 +285,14 @@ describe('publish keeps third-party code and publish rights in separate jobs', (
   const readBackViolations = (block) => {
     const code = withoutComments(block)
     const found = []
-    if (JSON.stringify(jobPermissions(block)) !== JSON.stringify({ contents: 'read' })) found.push('permissions')
+    try {
+      if (JSON.stringify(jobPermissions(block)) !== JSON.stringify({ contents: 'read' })) found.push('permissions')
+    } catch {
+      found.push('permissions')
+    }
     if (/\n {4}environment:/.test(code)) found.push('environment')
-    if (/secrets\./.test(code)) found.push('secrets')
-    if (/\bnpm (ci|run)\b/.test(code)) found.push('npm ci/run')
+    if (/\bsecrets\b/.test(code)) found.push('secrets')
+    if (/\b(npm (ci|install|i|run|exec)|npx)\b/.test(code)) found.push('npm ci/run')
     if (/id-token/.test(code)) found.push('id-token')
     return found
   }
@@ -299,13 +315,21 @@ describe('publish keeps third-party code and publish rights in separate jobs', (
     const mutants = {
       'an environment': [mutate(perms, `    environment: npm-publish\n${perms}`), 'environment'],
       'a second permission': [mutate(perms, `${perms}      actions: write\n`), 'permissions'],
+      'a permission after a comment': [mutate(perms, `${perms}      # note\n      actions: write\n`), 'permissions'],
+      'a permission after a blank line': [mutate(perms, `${perms}\n      actions: write\n`), 'permissions'],
+      'a quoted permission': [mutate(perms, `${perms}      actions: "write"\n`), 'permissions'],
       'write instead of read': [mutate(perms, '    permissions:\n      contents: write\n'), 'permissions'],
       'no permissions map': [mutate(perms, ''), 'permissions'],
       'write-all on one line': [mutate(perms, '    permissions: write-all\n'), 'permissions'],
       'id-token': [mutate(perms, `${perms}      id-token: write\n`), 'id-token'],
       'a secret': [mutate(step, `        env:\n          T: \${{ secrets.NPM_TOKEN }}\n${step}`), 'secrets'],
+      'a secret by index': [mutate(step, `        env:\n          T: \${{ secrets['X'] }}\n${step}`), 'secrets'],
+      'all secrets': [mutate(step, `        env:\n          T: \${{ toJSON(secrets) }}\n${step}`), 'secrets'],
       'npm ci': [mutate(step, `        run: npm ci\n      - name: x\n${step}`), 'npm ci/run'],
+      'npm install': [mutate(step, `        run: npm install\n      - name: x\n${step}`), 'npm ci/run'],
       'npm run': [mutate(step, `        run: npm run build\n      - name: x\n${step}`), 'npm ci/run'],
+      'npm exec': [mutate(step, `        run: npm exec foo\n      - name: x\n${step}`), 'npm ci/run'],
+      npx: [mutate(step, `        run: npx foo\n      - name: x\n${step}`), 'npm ci/run'],
     }
     for (const [name, [text, rule]] of Object.entries(mutants)) {
       expect(readBackViolations(text), name).toContain(rule)

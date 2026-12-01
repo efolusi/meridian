@@ -79,7 +79,7 @@ export async function waitForRegistry({
       const names = pending.map((pkg) => `${pkg.name}@${pkg.version}`).join(', ');
       throw new Error(
         `${names} still not on the registry after waiting ${Math.round(timeoutMs / 60_000)} minutes. ` +
-          'npm accepted the publish, so the registry may be slow: check again before a rerun.',
+          'npm accepted the publish, so the registry may be slow, or the publish job skipped the version: see RELEASING.md.',
       );
     }
     log(`waiting for the registry: ${pending.map((pkg) => `${pkg.name}@${pkg.version}`).join(', ')}`);

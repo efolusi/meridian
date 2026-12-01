@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   DEFAULT_TIMEOUT_MS,
+  EXPECTED_ROWS,
   NPM_TIMEOUT_MS,
   parsePackages,
   registryReader,
@@ -18,7 +19,7 @@ import {
 const MIN = 60_000;
 // The six rows the build job writes, in its order.
 const ROWS = [
-  ['meridian-2.9.7.tgz', '@efolusi/meridian', '2.9.7'],
+  ['efolusi-meridian-2.9.7.tgz', '@efolusi/meridian', '2.9.7'],
   ['efolusi-meridian-tokens-2.9.7.tgz', '@efolusi/meridian-tokens', '2.9.7'],
   ['efolusi-meridian-icons-2.9.7.tgz', '@efolusi/meridian-icons', '2.9.7'],
   ['efolusi-meridian-guard-2.9.7.tgz', '@efolusi/meridian-guard', '2.9.7'],
@@ -102,7 +103,7 @@ describe('registry read-back (MD260)', () => {
     expect(error.message).toContain('@efolusi/meridian-mcp@0.1.7');
     expect(error.message).toContain('15 minutes');
     expect(error.message).toMatch(/registry may be slow/);
-    expect(error.message).toMatch(/before a rerun/);
+    expect(error.message).toMatch(/publish job skipped the version: see RELEASING\.md/);
     expect(error.message).not.toContain('@efolusi/meridian@2.9.7');
   });
 
@@ -227,6 +228,28 @@ describe('parsePackages checks the rows of packages.tsv (MD263)', () => {
   });
 });
 
+describe('the six rows follow the workflow (MD263)', () => {
+  const src = readFileSync('.github/workflows/publish.yml', 'utf8');
+  // The package directories a step loops over: `for d in a b c; do` inside the step of that name.
+  const loopOf = (stepName) => {
+    const start = src.indexOf(`- name: ${stepName}\n`);
+    expect(start, stepName).toBeGreaterThan(-1);
+    const step = src.slice(start, src.indexOf('\n      - ', start + 1));
+    return step
+      .match(/for (?:d|dir) in ([^;\n]+); do/)?.[1]
+      .trim()
+      .split(/\s+/);
+  };
+
+  it('lists as many package directories in the pack step as parsePackages expects rows', () => {
+    expect(loopOf('Pack the verified packages')).toHaveLength(EXPECTED_ROWS);
+  });
+
+  it('lists the same directories in the step that checks a version still needs publishing', () => {
+    expect(loopOf('At least one package must still need publishing')).toEqual(loopOf('Pack the verified packages'));
+  });
+});
+
 // MD261: the step runs in the publish job, which holds no repository code, so its rule for the CLI package is
 // shell. It runs here against a fake npm on PATH.
 describe('publish.yml Publish step skips the CLI package only on E404 (MD261)', () => {
@@ -284,7 +307,7 @@ exit 2
       const calls = readFileSync(join(dir, 'calls'), 'utf8').split('\n');
       return {
         ok: run.status === 0,
-        publishedUmbrella: calls.includes('publish ./meridian-2.9.7.tgz --access public --provenance'),
+        publishedUmbrella: calls.includes('publish ./efolusi-meridian-2.9.7.tgz --access public --provenance'),
         publishedCli: calls.includes('publish ./efolusi-meridian-cli-2.9.7.tgz --access public --provenance'),
         warned: run.stdout.includes('::warning::@efolusi/meridian-cli is not on npm yet'),
         errored: run.stdout.includes('::error::'),
