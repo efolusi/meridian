@@ -1,7 +1,7 @@
 // Real Chromium: the action buttons of Confirmation, ToolCall, Item, AlertDialog, Questionnaire, Hero, Dialog, Drawer, Sheet, Card,
 // SiteHeader, Banner, Toast and FeatureCard stay inside their container when a label is long (MD221, MD224, MD246), and the DonutChart
 // row wraps (MD248). jsdom has no layout, so the geometry is measured here. For every container, at 320, 560 and 1280px (a scene may
-// name its own widths), in light and dark:
+// name its own widths; the Dialog, Drawer and Sheet footers also run at 500px, MD259), in light and dark:
 //   - every button stays inside the container's inner box, and the page does not scroll sideways;
 //   - the whole label is inside its button (no clipping, no ellipsis, no line outside the box);
 //   - where a scene sets `rowWrap` (the Dialog, Drawer and Sheet footers), from that width up: buttons that do not fit one row sit in
@@ -46,6 +46,9 @@ const LABELS = {
 // The buttons each container holds, as the page finds them. `box` is the element whose inner (content) box the buttons must stay in;
 // `frame` is the visible card around it, which must itself lie inside the viewport.
 const ALL_KINDS = ['long', 'mid', 'short', 'xlong'];
+// The widths of the scenes that set `rowWrap` (MD259): 500px sits between the column below 480px and the 560px run, where the row
+// first wraps and a panel is still narrow.
+const ROW_WRAP_WIDTHS = [1280, 560, 500, 320];
 // A Drawer or Sheet footer: the Dialog footer's rules (a column below 480px, a wrapping row from 480px).
 const panelFooter = (kind) => ({
   frame: `.ef-${kind}`,
@@ -53,6 +56,7 @@ const panelFooter = (kind) => ({
   buttons: `.ef-${kind}__footer .ef-btn`,
   stretchedAt: 479,
   rowWrap: 480,
+  widths: ROW_WRAP_WIDTHS,
   kinds: ALL_KINDS,
 });
 const SCENES = {
@@ -83,6 +87,7 @@ const SCENES = {
     buttons: '.ef-dialog__footer .ef-btn',
     stretchedAt: 479,
     rowWrap: 480,
+    widths: ROW_WRAP_WIDTHS,
     kinds: ALL_KINDS,
   },
   drawer: panelFooter('drawer'),
