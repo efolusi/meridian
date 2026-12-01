@@ -31,7 +31,9 @@ export async function requireSuccessfulChecks({
   assert.match(sha, /^[0-9a-f]{40}$/i, 'sha must be a full commit SHA');
   assert.ok(token, 'GITHUB_TOKEN is required');
   const deadline = now() + timeoutMs;
-  const url = `https://api.github.com/repos/${repository}/actions/workflows/checks.yml/runs?branch=main&event=push&per_page=100`;
+  // head_sha keeps the lookup on this commit's runs: without it only the newest 100 main pushes are listed
+  // and a deploy of an older tag would wait out the whole limit.
+  const url = `https://api.github.com/repos/${repository}/actions/workflows/checks.yml/runs?branch=main&event=push&head_sha=${sha}&per_page=100`;
 
   // A 5xx or a network error is GitHub being briefly unavailable: retry with backoff
   // inside the same time limit. A 4xx is a real answer (token, repository, rate limit)
