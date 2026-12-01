@@ -17,6 +17,7 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { z } from 'zod';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { docsName, findItem, isComponent } from './names.mjs';
 
 const SOURCE = (process.env.MERIDIAN_SOURCE || 'https://meridian.efolusi.com').replace(/\/$/, '');
 const isURL = /^https?:\/\//.test(SOURCE);
@@ -36,15 +37,18 @@ async function index() {
   if (!_index) _index = await readJSON('site/registry.json');
   return _index;
 }
-// UI components only (the registry also carries blocks and starters).
+// UI components only: the registry also carries blocks, starters and the shared runtime helpers.
 async function components() {
-  return (await index()).items.filter((it) => it.type === 'registry:ui');
+  return (await index()).items.filter(isComponent);
 }
-// The name becomes a file path, so only registry item names get through.
+// A name is a docs name or a registry item name. It becomes a file path only
+// after it has been matched to an item of the index, and then the item's own name is used.
 const COMPONENT_NAME = /^[a-z][a-z0-9-]*$/i;
 async function component(name) {
   if (!COMPONENT_NAME.test(name)) throw new Error(`invalid component name ${JSON.stringify(name)}`);
-  return readJSON(`site/registry/${name.toLowerCase()}.json`);
+  const item = findItem((await index()).items, name);
+  if (!item) throw new Error(`no component named ${JSON.stringify(name)}`);
+  return { item, full: await readJSON(`site/registry/${item.name}.json`) };
 }
 
 const { version } = JSON.parse(await fs.readFile(new URL('./package.json', import.meta.url), 'utf8'));
@@ -60,8 +64,9 @@ server.registerTool(
   async ({ category }) => {
     let items = await components();
     if (category) items = items.filter((it) => (it.categories || []).some((c) => c.toLowerCase() === category.toLowerCase()));
-    const lines = items.map((it) => `- ${it.title || it.name}${(it.categories || []).length ? ` [${it.categories.join(', ')}]` : ''} — ${it.description || ''}`);
-    return { content: [{ type: 'text', text: `${items.length} components (source: ${SOURCE})\n${lines.join('\n')}` }] };
+    const lines = items.map((it) => `- ${docsName(it)}${(it.categories || []).length ? ` [${it.categories.join(', ')}]` : ''} — ${it.description || ''}`);
+    const categories = new Set(items.flatMap((it) => it.categories || []));
+    return { content: [{ type: 'text', text: `${items.length} components in ${categories.size} categories (source: ${SOURCE})\n${lines.join('\n')}` }] };
   }
 );
 
@@ -70,12 +75,14 @@ server.registerTool(
   {
     title: 'Get a Meridian component',
     description: "Full detail for one component by name: description, dependencies, and every file's real content — the .jsx source, the .d.ts types, and the .prompt.md usage guide. Use this before writing code that uses the component.",
-    inputSchema: { name: z.string().describe('Component name, e.g. "Button", "Calendar", "NumberInput".') },
+    inputSchema: { name: z.string().describe('Component name as list_components prints it, e.g. "Button", "Calendar", "NumberInput". The registry item name (e.g. "radio-group") and the name of any part the component exports also work, in any case.') },
   },
   async ({ name }) => {
-    let c;
+    let c, shown;
     try {
-      c = await component(name);
+      const found = await component(name);
+      c = found.full;
+      shown = docsName(found.item);
     } catch {
       return { content: [{ type: 'text', text: `No component named "${name}". Call list_components to see valid names.` }], isError: true };
     }
@@ -93,7 +100,7 @@ server.registerTool(
         return `\n\n### ${where} (${f.type})\n${body}`;
       })
       .join('');
-    return { content: [{ type: 'text', text: `# ${c.title || c.name}\n${c.description || ''}${dep}${files}` }] };
+    return { content: [{ type: 'text', text: `# ${shown}\n${c.description || ''}${dep}${files}` }] };
   }
 );
 
@@ -107,10 +114,10 @@ server.registerTool(
   async ({ query }) => {
     const q = query.toLowerCase();
     const hits = (await components()).filter((it) =>
-      [it.name, it.title, it.description, ...(it.categories || [])].filter(Boolean).some((s) => String(s).toLowerCase().includes(q))
+      [it.name, docsName(it), it.title, it.description, ...(it.categories || [])].filter(Boolean).some((s) => String(s).toLowerCase().includes(q))
     );
     if (!hits.length) return { content: [{ type: 'text', text: `No components match "${query}".` }] };
-    return { content: [{ type: 'text', text: hits.map((it) => `- ${it.title || it.name} — ${it.description || ''}`).join('\n') }] };
+    return { content: [{ type: 'text', text: hits.map((it) => `- ${docsName(it)} — ${it.description || ''}`).join('\n') }] };
   }
 );
 

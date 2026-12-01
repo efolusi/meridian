@@ -1,13 +1,14 @@
 import { assertItemName } from './paths.mjs';
+import { findItem } from './names.mjs';
 import { dependencyName, RegistryError } from './registry.mjs';
 
 export const MAX_ITEMS = 500;
 
 /**
- * Loads the requested items and every item they depend on through
- * registryDependencies. Returns them dependencies first, each once. A cycle
- * is not an error (copying files has no order problem), it just stops there.
- * A dependency that is not in the registry fails with the chain that asked
+ * Loads the requested items (by registry name, docs name or exported name) and
+ * every item they depend on through registryDependencies. Returns them
+ * dependencies first, each once. A cycle is not an error (copying files has
+ * no order problem), it just stops there. A dependency that is not in the registry fails with the chain that asked
  * for it, for example `icon (needed by button)`.
  */
 export async function resolveItems(names, registry) {
@@ -40,7 +41,23 @@ export async function resolveItems(names, registry) {
     ordered.push(item);
   }
 
-  for (const name of names) await visit(assertItemName(name.toLowerCase()), []);
+  // An item name is tried first. Any other name is looked up in the registry
+  // index by its docs name or an exported name (Radio, Toaster, FeatureCard).
+  async function registryName(input) {
+    const name = assertItemName(input.toLowerCase());
+    try {
+      await load(name, []);
+      return name;
+    } catch (error) {
+      if (!(error instanceof RegistryError)) throw error;
+      // A registry without an index cannot map a docs name: the not-found error stands.
+      const found = findItem(await registry.index().catch(() => []), input);
+      if (!found) throw error;
+      return found.name;
+    }
+  }
+
+  for (const input of names) await visit(await registryName(input), []);
   return ordered;
 }
 

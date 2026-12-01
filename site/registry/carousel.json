@@ -32,5 +32,8 @@
   "categories": [
     "display"
   ],
+  "meta": {
+    "docsName": "Carousel"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }

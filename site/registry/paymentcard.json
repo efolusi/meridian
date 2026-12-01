@@ -30,5 +30,8 @@
   "categories": [
     "finance"
   ],
+  "meta": {
+    "docsName": "PaymentCard"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }

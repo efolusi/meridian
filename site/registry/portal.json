@@ -30,5 +30,8 @@
   "categories": [
     "overlay"
   ],
+  "meta": {
+    "docsName": "Portal"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }

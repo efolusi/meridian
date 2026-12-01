@@ -29,5 +29,8 @@
   "categories": [
     "display"
   ],
+  "meta": {
+    "docsName": "DirectionProvider"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }

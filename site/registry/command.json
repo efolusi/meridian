@@ -32,5 +32,8 @@
   "categories": [
     "overlay"
   ],
+  "meta": {
+    "docsName": "Command"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }

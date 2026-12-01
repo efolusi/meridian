@@ -31,5 +31,8 @@
   "categories": [
     "ai"
   ],
+  "meta": {
+    "docsName": "Confirmation"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }

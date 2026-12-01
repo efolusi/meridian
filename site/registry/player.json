@@ -31,5 +31,8 @@
   "categories": [
     "ai"
   ],
+  "meta": {
+    "docsName": "Player"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }

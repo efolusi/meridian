@@ -30,5 +30,8 @@
   "categories": [
     "ai"
   ],
+  "meta": {
+    "docsName": "UsageMeter"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }

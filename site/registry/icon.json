@@ -42,5 +42,8 @@
   "categories": [
     "icons"
   ],
+  "meta": {
+    "docsName": "Icon"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }

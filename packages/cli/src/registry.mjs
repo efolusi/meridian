@@ -91,7 +91,7 @@ function localRegistry(dir) {
       const items = [];
       for (const name of names) {
         const item = await this.item(name);
-        items.push({ name: item.name, type: item.type, description: item.description });
+        items.push({ name: item.name, type: item.type, title: item.title, description: item.description, meta: item.meta });
       }
       return items;
     },
@@ -198,7 +198,9 @@ export function parseItem(text, expectedName, label = expectedName) {
   return {
     name: raw.name,
     type: typeof raw.type === 'string' ? raw.type : '',
+    title: typeof raw.title === 'string' ? raw.title : '',
     description: typeof raw.description === 'string' ? raw.description : '',
+    meta: docsMeta(raw),
     dependencies: stringList(raw.dependencies, `${label}: dependencies`).map(spec => {
       if (!NPM_SPEC.test(spec)) throw new UnsafeError(`${label}: ${JSON.stringify(spec)} is not an npm package name`);
       return spec;
@@ -217,8 +219,18 @@ function parseIndex(text, label) {
     .map(item => ({
       name: item.name,
       type: typeof item.type === 'string' ? item.type : '',
+      title: typeof item.title === 'string' ? item.title : '',
       description: typeof item.description === 'string' ? item.description : '',
+      meta: docsMeta(item),
     }));
+}
+
+const DOCS_NAME = /^[A-Za-z][A-Za-z0-9]{0,99}$/;
+
+/** The one meta field the CLI reads: the name the docs list a component by. Printed in a terminal, so it is a plain identifier or nothing. */
+function docsMeta(raw) {
+  const docsName = raw.meta?.docsName;
+  return typeof docsName === 'string' && DOCS_NAME.test(docsName) ? { docsName } : undefined;
 }
 
 function stringList(value, label) {

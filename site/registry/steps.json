@@ -31,5 +31,8 @@
   "categories": [
     "navigation"
   ],
+  "meta": {
+    "docsName": "Steps"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }

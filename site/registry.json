@@ -120,7 +120,10 @@
       ],
       "categories": [
         "ai"
-      ]
+      ],
+      "meta": {
+        "docsName": "AgentRun"
+      }
     },
     {
       "name": "bubble",
@@ -150,7 +153,10 @@
       ],
       "categories": [
         "ai"
-      ]
+      ],
+      "meta": {
+        "docsName": "Bubble"
+      }
     },
     {
       "name": "chatmessage",
@@ -183,7 +189,10 @@
       ],
       "categories": [
         "ai"
-      ]
+      ],
+      "meta": {
+        "docsName": "ChatMessage"
+      }
     },
     {
       "name": "citation",
@@ -214,7 +223,10 @@
       ],
       "categories": [
         "ai"
-      ]
+      ],
+      "meta": {
+        "docsName": "Citation"
+      }
     },
     {
       "name": "confirmation",
@@ -245,7 +257,10 @@
       ],
       "categories": [
         "ai"
-      ]
+      ],
+      "meta": {
+        "docsName": "Confirmation"
+      }
     },
     {
       "name": "conversation",
@@ -276,7 +291,10 @@
       ],
       "categories": [
         "ai"
-      ]
+      ],
+      "meta": {
+        "docsName": "Conversation"
+      }
     },
     {
       "name": "documentcard",
@@ -307,7 +325,10 @@
       ],
       "categories": [
         "ai"
-      ]
+      ],
+      "meta": {
+        "docsName": "DocumentCard"
+      }
     },
     {
       "name": "feedbackbar",
@@ -338,7 +359,10 @@
       ],
       "categories": [
         "ai"
-      ]
+      ],
+      "meta": {
+        "docsName": "FeedbackBar"
+      }
     },
     {
       "name": "generatedimage",
@@ -369,7 +393,10 @@
       ],
       "categories": [
         "ai"
-      ]
+      ],
+      "meta": {
+        "docsName": "GeneratedImage"
+      }
     },
     {
       "name": "marker",
@@ -399,7 +426,10 @@
       ],
       "categories": [
         "ai"
-      ]
+      ],
+      "meta": {
+        "docsName": "Marker"
+      }
     },
     {
       "name": "message",
@@ -429,7 +459,10 @@
       ],
       "categories": [
         "ai"
-      ]
+      ],
+      "meta": {
+        "docsName": "Message"
+      }
     },
     {
       "name": "message-scroller",
@@ -460,7 +493,10 @@
       ],
       "categories": [
         "ai"
-      ]
+      ],
+      "meta": {
+        "docsName": "MessageScroller"
+      }
     },
     {
       "name": "modelselector",
@@ -492,7 +528,10 @@
       ],
       "categories": [
         "ai"
-      ]
+      ],
+      "meta": {
+        "docsName": "ModelSelector"
+      }
     },
     {
       "name": "player",
@@ -523,7 +562,10 @@
       ],
       "categories": [
         "ai"
-      ]
+      ],
+      "meta": {
+        "docsName": "Player"
+      }
     },
     {
       "name": "promptcomposer",
@@ -555,7 +597,10 @@
       ],
       "categories": [
         "ai"
-      ]
+      ],
+      "meta": {
+        "docsName": "PromptComposer"
+      }
     },
     {
       "name": "promptsteps",
@@ -587,7 +632,10 @@
       ],
       "categories": [
         "ai"
-      ]
+      ],
+      "meta": {
+        "docsName": "PromptSteps"
+      }
     },
     {
       "name": "reasoning",
@@ -618,7 +666,10 @@
       ],
       "categories": [
         "ai"
-      ]
+      ],
+      "meta": {
+        "docsName": "Reasoning"
+      }
     },
     {
       "name": "richcomposer",
@@ -649,7 +700,10 @@
       ],
       "categories": [
         "ai"
-      ]
+      ],
+      "meta": {
+        "docsName": "RichComposer"
+      }
     },
     {
       "name": "sandbox",
@@ -680,7 +734,10 @@
       ],
       "categories": [
         "ai"
-      ]
+      ],
+      "meta": {
+        "docsName": "Sandbox"
+      }
     },
     {
       "name": "selectionquote",
@@ -711,7 +768,10 @@
       ],
       "categories": [
         "ai"
-      ]
+      ],
+      "meta": {
+        "docsName": "SelectionQuote"
+      }
     },
     {
       "name": "sourcecard",
@@ -742,7 +802,10 @@
       ],
       "categories": [
         "ai"
-      ]
+      ],
+      "meta": {
+        "docsName": "SourceCard"
+      }
     },
     {
       "name": "suggestions",
@@ -773,7 +836,10 @@
       ],
       "categories": [
         "ai"
-      ]
+      ],
+      "meta": {
+        "docsName": "Suggestions"
+      }
     },
     {
       "name": "task",
@@ -804,7 +870,10 @@
       ],
       "categories": [
         "ai"
-      ]
+      ],
+      "meta": {
+        "docsName": "Task"
+      }
     },
     {
       "name": "todo",
@@ -835,7 +904,10 @@
       ],
       "categories": [
         "ai"
-      ]
+      ],
+      "meta": {
+        "docsName": "Todo"
+      }
     },
     {
       "name": "toolcall",
@@ -866,7 +938,10 @@
       ],
       "categories": [
         "ai"
-      ]
+      ],
+      "meta": {
+        "docsName": "ToolCall"
+      }
     },
     {
       "name": "transcript",
@@ -897,7 +972,10 @@
       ],
       "categories": [
         "ai"
-      ]
+      ],
+      "meta": {
+        "docsName": "Transcript"
+      }
     },
     {
       "name": "usagemeter",
@@ -927,7 +1005,10 @@
       ],
       "categories": [
         "ai"
-      ]
+      ],
+      "meta": {
+        "docsName": "UsageMeter"
+      }
     },
     {
       "name": "webpreview",
@@ -958,7 +1039,10 @@
       ],
       "categories": [
         "ai"
-      ]
+      ],
+      "meta": {
+        "docsName": "WebPreview"
+      }
     },
     {
       "name": "codeblock",
@@ -989,7 +1073,10 @@
       ],
       "categories": [
         "code"
-      ]
+      ],
+      "meta": {
+        "docsName": "CodeBlock"
+      }
     },
     {
       "name": "console",
@@ -1020,7 +1107,10 @@
       ],
       "categories": [
         "code"
-      ]
+      ],
+      "meta": {
+        "docsName": "Console"
+      }
     },
     {
       "name": "copyfield",
@@ -1052,7 +1142,10 @@
       ],
       "categories": [
         "code"
-      ]
+      ],
+      "meta": {
+        "docsName": "CopyField"
+      }
     },
     {
       "name": "diff",
@@ -1083,7 +1176,10 @@
       ],
       "categories": [
         "code"
-      ]
+      ],
+      "meta": {
+        "docsName": "Diff"
+      }
     },
     {
       "name": "envlist",
@@ -1114,7 +1210,10 @@
       ],
       "categories": [
         "code"
-      ]
+      ],
+      "meta": {
+        "docsName": "EnvList"
+      }
     },
     {
       "name": "exception",
@@ -1145,7 +1244,10 @@
       ],
       "categories": [
         "code"
-      ]
+      ],
+      "meta": {
+        "docsName": "Exception"
+      }
     },
     {
       "name": "terminal",
@@ -1175,7 +1277,10 @@
       ],
       "categories": [
         "code"
-      ]
+      ],
+      "meta": {
+        "docsName": "Terminal"
+      }
     },
     {
       "name": "barchart",
@@ -1205,7 +1310,10 @@
       ],
       "categories": [
         "data"
-      ]
+      ],
+      "meta": {
+        "docsName": "BarChart"
+      }
     },
     {
       "name": "chart",
@@ -1236,7 +1344,10 @@
       ],
       "categories": [
         "data"
-      ]
+      ],
+      "meta": {
+        "docsName": "Chart"
+      }
     },
     {
       "name": "donutchart",
@@ -1266,7 +1377,10 @@
       ],
       "categories": [
         "data"
-      ]
+      ],
+      "meta": {
+        "docsName": "DonutChart"
+      }
     },
     {
       "name": "empty",
@@ -1296,7 +1410,10 @@
       ],
       "categories": [
         "data"
-      ]
+      ],
+      "meta": {
+        "docsName": "Empty"
+      }
     },
     {
       "name": "keyvaluelist",
@@ -1326,7 +1443,10 @@
       ],
       "categories": [
         "data"
-      ]
+      ],
+      "meta": {
+        "docsName": "KeyValueList"
+      }
     },
     {
       "name": "linechart",
@@ -1356,7 +1476,10 @@
       ],
       "categories": [
         "data"
-      ]
+      ],
+      "meta": {
+        "docsName": "LineChart"
+      }
     },
     {
       "name": "skeleton",
@@ -1386,7 +1509,10 @@
       ],
       "categories": [
         "data"
-      ]
+      ],
+      "meta": {
+        "docsName": "Skeleton"
+      }
     },
     {
       "name": "sparkline",
@@ -1415,7 +1541,10 @@
       ],
       "categories": [
         "data"
-      ]
+      ],
+      "meta": {
+        "docsName": "Sparkline"
+      }
     },
     {
       "name": "stat",
@@ -1445,7 +1574,10 @@
       ],
       "categories": [
         "data"
-      ]
+      ],
+      "meta": {
+        "docsName": "Stat"
+      }
     },
     {
       "name": "statusdot",
@@ -1475,7 +1607,10 @@
       ],
       "categories": [
         "data"
-      ]
+      ],
+      "meta": {
+        "docsName": "StatusDot"
+      }
     },
     {
       "name": "table",
@@ -1507,7 +1642,10 @@
       ],
       "categories": [
         "data"
-      ]
+      ],
+      "meta": {
+        "docsName": "Table"
+      }
     },
     {
       "name": "calendar",
@@ -1540,7 +1678,10 @@
       ],
       "categories": [
         "dates"
-      ]
+      ],
+      "meta": {
+        "docsName": "Calendar"
+      }
     },
     {
       "name": "timepicker",
@@ -1573,7 +1714,10 @@
       ],
       "categories": [
         "dates"
-      ]
+      ],
+      "meta": {
+        "docsName": "TimePicker"
+      }
     },
     {
       "name": "accordion",
@@ -1604,7 +1748,10 @@
       ],
       "categories": [
         "display"
-      ]
+      ],
+      "meta": {
+        "docsName": "Accordion"
+      }
     },
     {
       "name": "aspectratio",
@@ -1634,7 +1781,10 @@
       ],
       "categories": [
         "display"
-      ]
+      ],
+      "meta": {
+        "docsName": "AspectRatio"
+      }
     },
     {
       "name": "avatar",
@@ -1664,7 +1814,10 @@
       ],
       "categories": [
         "display"
-      ]
+      ],
+      "meta": {
+        "docsName": "Avatar"
+      }
     },
     {
       "name": "badge",
@@ -1694,7 +1847,10 @@
       ],
       "categories": [
         "display"
-      ]
+      ],
+      "meta": {
+        "docsName": "Badge"
+      }
     },
     {
       "name": "card",
@@ -1725,7 +1881,10 @@
       ],
       "categories": [
         "display"
-      ]
+      ],
+      "meta": {
+        "docsName": "Card"
+      }
     },
     {
       "name": "carousel",
@@ -1757,7 +1916,10 @@
       ],
       "categories": [
         "display"
-      ]
+      ],
+      "meta": {
+        "docsName": "Carousel"
+      }
     },
     {
       "name": "collapsible",
@@ -1787,7 +1949,10 @@
       ],
       "categories": [
         "display"
-      ]
+      ],
+      "meta": {
+        "docsName": "Collapsible"
+      }
     },
     {
       "name": "decor",
@@ -1817,7 +1982,10 @@
       ],
       "categories": [
         "display"
-      ]
+      ],
+      "meta": {
+        "docsName": "Decor"
+      }
     },
     {
       "name": "direction",
@@ -1846,7 +2014,10 @@
       ],
       "categories": [
         "display"
-      ]
+      ],
+      "meta": {
+        "docsName": "DirectionProvider"
+      }
     },
     {
       "name": "divider",
@@ -1876,7 +2047,10 @@
       ],
       "categories": [
         "display"
-      ]
+      ],
+      "meta": {
+        "docsName": "Divider"
+      }
     },
     {
       "name": "item",
@@ -1908,7 +2082,10 @@
       ],
       "categories": [
         "display"
-      ]
+      ],
+      "meta": {
+        "docsName": "Item"
+      }
     },
     {
       "name": "kbd",
@@ -1938,7 +2115,10 @@
       ],
       "categories": [
         "display"
-      ]
+      ],
+      "meta": {
+        "docsName": "Kbd"
+      }
     },
     {
       "name": "link",
@@ -1969,7 +2149,10 @@
       ],
       "categories": [
         "display"
-      ]
+      ],
+      "meta": {
+        "docsName": "Link"
+      }
     },
     {
       "name": "resizablepanelgroup",
@@ -2000,7 +2183,10 @@
       ],
       "categories": [
         "display"
-      ]
+      ],
+      "meta": {
+        "docsName": "ResizablePanelGroup"
+      }
     },
     {
       "name": "scrollarea",
@@ -2030,7 +2216,10 @@
       ],
       "categories": [
         "display"
-      ]
+      ],
+      "meta": {
+        "docsName": "ScrollArea"
+      }
     },
     {
       "name": "separator",
@@ -2060,7 +2249,10 @@
       ],
       "categories": [
         "display"
-      ]
+      ],
+      "meta": {
+        "docsName": "Separator"
+      }
     },
     {
       "name": "tag",
@@ -2091,7 +2283,10 @@
       ],
       "categories": [
         "display"
-      ]
+      ],
+      "meta": {
+        "docsName": "Tag"
+      }
     },
     {
       "name": "timeline",
@@ -2122,7 +2317,10 @@
       ],
       "categories": [
         "display"
-      ]
+      ],
+      "meta": {
+        "docsName": "Timeline"
+      }
     },
     {
       "name": "toolbar",
@@ -2154,7 +2352,10 @@
       ],
       "categories": [
         "display"
-      ]
+      ],
+      "meta": {
+        "docsName": "Toolbar"
+      }
     },
     {
       "name": "treelist",
@@ -2185,7 +2386,10 @@
       ],
       "categories": [
         "display"
-      ]
+      ],
+      "meta": {
+        "docsName": "TreeList"
+      }
     },
     {
       "name": "alert",
@@ -2217,7 +2421,10 @@
       ],
       "categories": [
         "feedback"
-      ]
+      ],
+      "meta": {
+        "docsName": "Alert"
+      }
     },
     {
       "name": "alertdialog",
@@ -2249,7 +2456,10 @@
       ],
       "categories": [
         "feedback"
-      ]
+      ],
+      "meta": {
+        "docsName": "AlertDialog"
+      }
     },
     {
       "name": "banner",
@@ -2281,7 +2491,10 @@
       ],
       "categories": [
         "feedback"
-      ]
+      ],
+      "meta": {
+        "docsName": "Banner"
+      }
     },
     {
       "name": "confirmdialog",
@@ -2313,7 +2526,10 @@
       ],
       "categories": [
         "feedback"
-      ]
+      ],
+      "meta": {
+        "docsName": "ConfirmDialog"
+      }
     },
     {
       "name": "dialog",
@@ -2346,7 +2562,10 @@
       ],
       "categories": [
         "feedback"
-      ]
+      ],
+      "meta": {
+        "docsName": "Dialog"
+      }
     },
     {
       "name": "loader",
@@ -2376,7 +2595,10 @@
       ],
       "categories": [
         "feedback"
-      ]
+      ],
+      "meta": {
+        "docsName": "Loader"
+      }
     },
     {
       "name": "progress",
@@ -2406,7 +2628,10 @@
       ],
       "categories": [
         "feedback"
-      ]
+      ],
+      "meta": {
+        "docsName": "Progress"
+      }
     },
     {
       "name": "spinner",
@@ -2436,7 +2661,10 @@
       ],
       "categories": [
         "feedback"
-      ]
+      ],
+      "meta": {
+        "docsName": "Spinner"
+      }
     },
     {
       "name": "toast",
@@ -2469,7 +2697,10 @@
       ],
       "categories": [
         "feedback"
-      ]
+      ],
+      "meta": {
+        "docsName": "Toaster"
+      }
     },
     {
       "name": "tooltip",
@@ -2500,7 +2731,10 @@
       ],
       "categories": [
         "feedback"
-      ]
+      ],
+      "meta": {
+        "docsName": "Tooltip"
+      }
     },
     {
       "name": "attachment",
@@ -2531,7 +2765,10 @@
       ],
       "categories": [
         "files"
-      ]
+      ],
+      "meta": {
+        "docsName": "Attachment"
+      }
     },
     {
       "name": "filedrop",
@@ -2562,7 +2799,10 @@
       ],
       "categories": [
         "files"
-      ]
+      ],
+      "meta": {
+        "docsName": "FileDrop"
+      }
     },
     {
       "name": "filetile",
@@ -2595,7 +2835,10 @@
       ],
       "categories": [
         "files"
-      ]
+      ],
+      "meta": {
+        "docsName": "FileTile"
+      }
     },
     {
       "name": "filetypeicon",
@@ -2626,7 +2869,10 @@
       ],
       "categories": [
         "files"
-      ]
+      ],
+      "meta": {
+        "docsName": "FileTypeIcon"
+      }
     },
     {
       "name": "paymentcard",
@@ -2656,7 +2902,10 @@
       ],
       "categories": [
         "finance"
-      ]
+      ],
+      "meta": {
+        "docsName": "PaymentCard"
+      }
     },
     {
       "name": "button",
@@ -2687,7 +2936,10 @@
       ],
       "categories": [
         "forms"
-      ]
+      ],
+      "meta": {
+        "docsName": "Button"
+      }
     },
     {
       "name": "buttongroup",
@@ -2718,7 +2970,10 @@
       ],
       "categories": [
         "forms"
-      ]
+      ],
+      "meta": {
+        "docsName": "ButtonGroup"
+      }
     },
     {
       "name": "buttontile",
@@ -2749,7 +3004,10 @@
       ],
       "categories": [
         "forms"
-      ]
+      ],
+      "meta": {
+        "docsName": "ButtonTile"
+      }
     },
     {
       "name": "checkbox",
@@ -2781,7 +3039,10 @@
       ],
       "categories": [
         "forms"
-      ]
+      ],
+      "meta": {
+        "docsName": "Checkbox"
+      }
     },
     {
       "name": "combobox",
@@ -2814,7 +3075,10 @@
       ],
       "categories": [
         "forms"
-      ]
+      ],
+      "meta": {
+        "docsName": "Combobox"
+      }
     },
     {
       "name": "field",
@@ -2844,7 +3108,10 @@
       ],
       "categories": [
         "forms"
-      ]
+      ],
+      "meta": {
+        "docsName": "Field"
+      }
     },
     {
       "name": "iconbutton",
@@ -2875,7 +3142,10 @@
       ],
       "categories": [
         "forms"
-      ]
+      ],
+      "meta": {
+        "docsName": "IconButton"
+      }
     },
     {
       "name": "input",
@@ -2907,7 +3177,10 @@
       ],
       "categories": [
         "forms"
-      ]
+      ],
+      "meta": {
+        "docsName": "Input"
+      }
     },
     {
       "name": "inputgroup",
@@ -2938,7 +3211,10 @@
       ],
       "categories": [
         "forms"
-      ]
+      ],
+      "meta": {
+        "docsName": "InputGroup"
+      }
     },
     {
       "name": "inputotp",
@@ -2968,7 +3244,10 @@
       ],
       "categories": [
         "forms"
-      ]
+      ],
+      "meta": {
+        "docsName": "InputOTP"
+      }
     },
     {
       "name": "label",
@@ -2998,7 +3277,10 @@
       ],
       "categories": [
         "forms"
-      ]
+      ],
+      "meta": {
+        "docsName": "Label"
+      }
     },
     {
       "name": "nativeselect",
@@ -3029,7 +3311,10 @@
       ],
       "categories": [
         "forms"
-      ]
+      ],
+      "meta": {
+        "docsName": "NativeSelect"
+      }
     },
     {
       "name": "numberinput",
@@ -3061,7 +3346,10 @@
       ],
       "categories": [
         "forms"
-      ]
+      ],
+      "meta": {
+        "docsName": "NumberInput"
+      }
     },
     {
       "name": "questionnaire",
@@ -3091,7 +3379,10 @@
       ],
       "categories": [
         "forms"
-      ]
+      ],
+      "meta": {
+        "docsName": "Questionnaire"
+      }
     },
     {
       "name": "radio-group",
@@ -3122,7 +3413,10 @@
       ],
       "categories": [
         "forms"
-      ]
+      ],
+      "meta": {
+        "docsName": "Radio"
+      }
     },
     {
       "name": "select",
@@ -3154,7 +3448,10 @@
       ],
       "categories": [
         "forms"
-      ]
+      ],
+      "meta": {
+        "docsName": "Select"
+      }
     },
     {
       "name": "slider",
@@ -3185,7 +3482,10 @@
       ],
       "categories": [
         "forms"
-      ]
+      ],
+      "meta": {
+        "docsName": "Slider"
+      }
     },
     {
       "name": "switch",
@@ -3216,7 +3516,10 @@
       ],
       "categories": [
         "forms"
-      ]
+      ],
+      "meta": {
+        "docsName": "Switch"
+      }
     },
     {
       "name": "textarea",
@@ -3248,7 +3551,10 @@
       ],
       "categories": [
         "forms"
-      ]
+      ],
+      "meta": {
+        "docsName": "Textarea"
+      }
     },
     {
       "name": "toggle",
@@ -3278,7 +3584,10 @@
       ],
       "categories": [
         "forms"
-      ]
+      ],
+      "meta": {
+        "docsName": "Toggle"
+      }
     },
     {
       "name": "icon",
@@ -3318,7 +3627,10 @@
       ],
       "categories": [
         "icons"
-      ]
+      ],
+      "meta": {
+        "docsName": "Icon"
+      }
     },
     {
       "name": "counter",
@@ -3348,7 +3660,10 @@
       ],
       "categories": [
         "marketing"
-      ]
+      ],
+      "meta": {
+        "docsName": "Counter"
+      }
     },
     {
       "name": "featuregrid",
@@ -3379,7 +3694,10 @@
       ],
       "categories": [
         "marketing"
-      ]
+      ],
+      "meta": {
+        "docsName": "FeatureCard"
+      }
     },
     {
       "name": "hero",
@@ -3410,7 +3728,10 @@
       ],
       "categories": [
         "marketing"
-      ]
+      ],
+      "meta": {
+        "docsName": "Hero"
+      }
     },
     {
       "name": "languageswitch",
@@ -3440,7 +3761,10 @@
       ],
       "categories": [
         "marketing"
-      ]
+      ],
+      "meta": {
+        "docsName": "LanguageSwitch"
+      }
     },
     {
       "name": "legaldocument",
@@ -3470,7 +3794,10 @@
       ],
       "categories": [
         "marketing"
-      ]
+      ],
+      "meta": {
+        "docsName": "LegalDocument"
+      }
     },
     {
       "name": "marquee",
@@ -3501,7 +3828,10 @@
       ],
       "categories": [
         "marketing"
-      ]
+      ],
+      "meta": {
+        "docsName": "Marquee"
+      }
     },
     {
       "name": "reveal",
@@ -3531,7 +3861,10 @@
       ],
       "categories": [
         "marketing"
-      ]
+      ],
+      "meta": {
+        "docsName": "Reveal"
+      }
     },
     {
       "name": "section",
@@ -3561,7 +3894,10 @@
       ],
       "categories": [
         "marketing"
-      ]
+      ],
+      "meta": {
+        "docsName": "Section"
+      }
     },
     {
       "name": "sitefooter",
@@ -3591,7 +3927,10 @@
       ],
       "categories": [
         "marketing"
-      ]
+      ],
+      "meta": {
+        "docsName": "SiteFooter"
+      }
     },
     {
       "name": "siteheader",
@@ -3624,7 +3963,10 @@
       ],
       "categories": [
         "marketing"
-      ]
+      ],
+      "meta": {
+        "docsName": "SiteHeader"
+      }
     },
     {
       "name": "themetoggle",
@@ -3655,7 +3997,10 @@
       ],
       "categories": [
         "marketing"
-      ]
+      ],
+      "meta": {
+        "docsName": "ThemeToggle"
+      }
     },
     {
       "name": "accountcard",
@@ -3687,7 +4032,10 @@
       ],
       "categories": [
         "navigation"
-      ]
+      ],
+      "meta": {
+        "docsName": "AccountCard"
+      }
     },
     {
       "name": "breadcrumb",
@@ -3718,7 +4066,10 @@
       ],
       "categories": [
         "navigation"
-      ]
+      ],
+      "meta": {
+        "docsName": "Breadcrumb"
+      }
     },
     {
       "name": "menubar",
@@ -3750,7 +4101,10 @@
       ],
       "categories": [
         "navigation"
-      ]
+      ],
+      "meta": {
+        "docsName": "Menubar"
+      }
     },
     {
       "name": "navigationmenu",
@@ -3782,7 +4136,10 @@
       ],
       "categories": [
         "navigation"
-      ]
+      ],
+      "meta": {
+        "docsName": "NavigationMenu"
+      }
     },
     {
       "name": "pagecontrol",
@@ -3812,7 +4169,10 @@
       ],
       "categories": [
         "navigation"
-      ]
+      ],
+      "meta": {
+        "docsName": "PageControl"
+      }
     },
     {
       "name": "pagination",
@@ -3843,7 +4203,10 @@
       ],
       "categories": [
         "navigation"
-      ]
+      ],
+      "meta": {
+        "docsName": "Pagination"
+      }
     },
     {
       "name": "segmentedcontrol",
@@ -3874,7 +4237,10 @@
       ],
       "categories": [
         "navigation"
-      ]
+      ],
+      "meta": {
+        "docsName": "SegmentedControl"
+      }
     },
     {
       "name": "sidenav",
@@ -3911,7 +4277,10 @@
       ],
       "categories": [
         "navigation"
-      ]
+      ],
+      "meta": {
+        "docsName": "SideNav"
+      }
     },
     {
       "name": "sidebar",
@@ -3943,7 +4312,10 @@
       ],
       "categories": [
         "navigation"
-      ]
+      ],
+      "meta": {
+        "docsName": "Sidebar"
+      }
     },
     {
       "name": "skiplink",
@@ -3973,7 +4345,10 @@
       ],
       "categories": [
         "navigation"
-      ]
+      ],
+      "meta": {
+        "docsName": "SkipLink"
+      }
     },
     {
       "name": "steps",
@@ -4004,7 +4379,10 @@
       ],
       "categories": [
         "navigation"
-      ]
+      ],
+      "meta": {
+        "docsName": "Steps"
+      }
     },
     {
       "name": "tabbar",
@@ -4035,7 +4413,10 @@
       ],
       "categories": [
         "navigation"
-      ]
+      ],
+      "meta": {
+        "docsName": "TabBar"
+      }
     },
     {
       "name": "tabs",
@@ -4067,7 +4448,10 @@
       ],
       "categories": [
         "navigation"
-      ]
+      ],
+      "meta": {
+        "docsName": "Tabs"
+      }
     },
     {
       "name": "topnav",
@@ -4097,7 +4481,10 @@
       ],
       "categories": [
         "navigation"
-      ]
+      ],
+      "meta": {
+        "docsName": "TopNav"
+      }
     },
     {
       "name": "command",
@@ -4129,7 +4516,10 @@
       ],
       "categories": [
         "overlay"
-      ]
+      ],
+      "meta": {
+        "docsName": "Command"
+      }
     },
     {
       "name": "contextmenu",
@@ -4162,7 +4552,10 @@
       ],
       "categories": [
         "overlay"
-      ]
+      ],
+      "meta": {
+        "docsName": "ContextMenu"
+      }
     },
     {
       "name": "drawer",
@@ -4194,7 +4587,10 @@
       ],
       "categories": [
         "overlay"
-      ]
+      ],
+      "meta": {
+        "docsName": "Drawer"
+      }
     },
     {
       "name": "dropdownmenu",
@@ -4227,7 +4623,10 @@
       ],
       "categories": [
         "overlay"
-      ]
+      ],
+      "meta": {
+        "docsName": "DropdownMenu"
+      }
     },
     {
       "name": "hovercard",
@@ -4258,7 +4657,10 @@
       ],
       "categories": [
         "overlay"
-      ]
+      ],
+      "meta": {
+        "docsName": "HoverCard"
+      }
     },
     {
       "name": "popover",
@@ -4289,7 +4691,10 @@
       ],
       "categories": [
         "overlay"
-      ]
+      ],
+      "meta": {
+        "docsName": "Popover"
+      }
     },
     {
       "name": "portal",
@@ -4319,7 +4724,10 @@
       ],
       "categories": [
         "overlay"
-      ]
+      ],
+      "meta": {
+        "docsName": "Portal"
+      }
     },
     {
       "name": "sheet",
@@ -4350,7 +4758,10 @@
       ],
       "categories": [
         "overlay"
-      ]
+      ],
+      "meta": {
+        "docsName": "Sheet"
+      }
     },
     {
       "name": "block-activity-feed",

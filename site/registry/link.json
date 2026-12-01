@@ -31,5 +31,8 @@
   "categories": [
     "display"
   ],
+  "meta": {
+    "docsName": "Link"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }

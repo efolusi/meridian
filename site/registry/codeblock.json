@@ -31,5 +31,8 @@
   "categories": [
     "code"
   ],
+  "meta": {
+    "docsName": "CodeBlock"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }

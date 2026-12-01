@@ -31,5 +31,8 @@
   "categories": [
     "navigation"
   ],
+  "meta": {
+    "docsName": "Pagination"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }

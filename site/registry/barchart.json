@@ -30,5 +30,8 @@
   "categories": [
     "data"
   ],
+  "meta": {
+    "docsName": "BarChart"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }

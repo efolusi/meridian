@@ -31,5 +31,8 @@
   "categories": [
     "overlay"
   ],
+  "meta": {
+    "docsName": "HoverCard"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }

@@ -31,5 +31,8 @@
   "categories": [
     "overlay"
   ],
+  "meta": {
+    "docsName": "Popover"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }

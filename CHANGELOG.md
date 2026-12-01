@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+Semver level: PATCH (a name that did not resolve now does; no name, file or install path changes).
+
+- **The MCP server and the CLI find a component by the name the docs list it by (MD269). VISIBLE CHANGE for an agent or a person using `get_component` or `meridian add`: names that failed now work, none stops working.** The registry items are named by the build (`radio-group`, `toast`, `featuregrid`), which is the install contract, so they are not renamed. The docs list `Radio`, `Toaster`, `FeatureCard` and other components under their exported names, and eight of them could not be found with `get_component` or `add`. Both now accept the docs name, the registry name and the name of any part the component exports, in any case. The registry carries the docs name in `meta.docsName` (derived by `scripts/build_registry.py` from the docs catalogue `site/registry.js`, never written twice); the rules live in `packages/cli/src/names.mjs`, and `scripts/build_pkg_cli.mjs` generates `mcp/names.mjs` from it.
+- **`list_components` and `meridian list` print the docs name, and the count is the docs count (MD269).** `list_components` said 138 components in 14 categories because the shared runtime helper (`meridian-runtime`, category `foundation`) counted as a component. It is left out of the list: 137 components in 13 categories, as the docs say. The runtime item is still installed as a dependency and still found by its registry name.
+- **Tests (MD269).** `tests/component-names.test.mjs` walks every docs name through the CLI resolver and through `get_component` on the MCP server, every registry name too, and checks the count, the categories, the absence of the runtime item and that no spelling finds two components.
+- **Package size (MD269).** The CLI package total goes from 49,924 to 53,212 bytes (+3,288: `names.mjs` and the docs-name printing); `scripts/size_budget.json` is re-recorded. The bundle, `dist/components.css` and the npm package are unchanged.
+- **Versions (MD269).** `@efolusi/meridian-mcp` 0.1.7 to 0.1.8 (its code changed; `names.mjs` joins its `files`). `@efolusi/meridian-cli` moves with the lockstep release.
+- design-tokens stays vendored at v0.10.0 (no token changes).
+- **What a consumer does.** Nothing. Run `@efolusi/meridian-mcp` 0.1.8 to use the docs names in an agent; a script that read the `list_components` count as 138 reads 137.
+
 ## v2.9.8 - 2026-12-01
 
 Semver level: PATCH.

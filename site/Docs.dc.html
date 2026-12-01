@@ -308,6 +308,11 @@ class Component extends DCLogic {
         p('Open an issue describing the gap, agree on the API in the thread, then submit the three files plus a specimen entry. Versioning and release policy live in guidelines/governance.md; the full contribution guide is CONTRIBUTING.md at the repo root.', 'Buka issue yang menjelaskan celahnya, sepakati API di thread, lalu kirim ketiga berkas plus entri spesimen. Kebijakan versioning dan rilis ada di guidelines/governance.md; panduan kontribusi lengkap ada di CONTRIBUTING.md di root repo.'),
       ] },
       { group: 'Reference', id: 'changelog', title: 'Changelog', lede: 'Notable changes, newest first. Full history in CHANGELOG.md.', blocks: [
+        h2('unreleased', 'Unreleased', 'Belum dirilis'),
+        list([
+          ['The MCP server and the CLI find a component by its docs name (MD269).', 'get_component and meridian add take the name the docs list (Radio, Toaster, FeatureCard), the registry name (radio-group) or the name of an exported part, in any case. The eight docs names that failed now work and no name stops working. The registry names stay the install contract.'],
+          ['list_components and meridian list print the docs name, and the count is the docs count (MD269).', 'The shared runtime helper no longer counts as a component: 137 components in 13 categories, not 138 in 14. It is still installed as a dependency.'],
+        ]),
         h2('v298', '2.9.8 (December 2026)', '2.9.8 (December 2026)'),
         list([
           ['A rerun of a failed publish no longer skips the CLI package on a network error (MD261).', 'The Publish step skipped the CLI package whenever npm failed for any reason. It now skips it only when npm answers 404 for its name; any other error fails the step, and rerunning publish tries again. Release path only, no library change.', 'Menjalankan ulang publikasi yang gagal tidak lagi melewati paket CLI saat terjadi galat jaringan (MD261).', 'Langkah Publish dulu melewati paket CLI setiap kali npm gagal karena alasan apa pun. Kini langkah itu hanya melewatinya bila npm menjawab 404 untuk namanya; galat lain menggagalkan langkah, dan menjalankan ulang publish mencoba lagi. Hanya jalur rilis, tanpa perubahan pada pustaka.'],

@@ -31,5 +31,8 @@
   "categories": [
     "ai"
   ],
+  "meta": {
+    "docsName": "SelectionQuote"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }

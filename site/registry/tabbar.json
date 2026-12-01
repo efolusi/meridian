@@ -31,5 +31,8 @@
   "categories": [
     "navigation"
   ],
+  "meta": {
+    "docsName": "TabBar"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }

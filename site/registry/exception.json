@@ -31,5 +31,8 @@
   "categories": [
     "code"
   ],
+  "meta": {
+    "docsName": "Exception"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }

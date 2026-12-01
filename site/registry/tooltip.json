@@ -31,5 +31,8 @@
   "categories": [
     "feedback"
   ],
+  "meta": {
+    "docsName": "Tooltip"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }

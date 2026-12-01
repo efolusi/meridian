@@ -31,5 +31,8 @@
   "categories": [
     "code"
   ],
+  "meta": {
+    "docsName": "Console"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }

@@ -32,5 +32,8 @@
   "categories": [
     "ai"
   ],
+  "meta": {
+    "docsName": "PromptComposer"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }

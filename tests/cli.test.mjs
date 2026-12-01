@@ -63,6 +63,9 @@ function fakeRegistry(items) {
       if (!byName.has(name)) throw new RegistryError(`"${name}" is not in the registry`);
       return byName.get(name);
     },
+    async index() {
+      return items;
+    },
   };
 }
 
@@ -362,7 +365,7 @@ describe('meridian bin against site/registry', () => {
   it('adds an item with its registry dependencies, then reports them unchanged', () => {
     const first = run('add', 'dialog', '--registry', SITE_REGISTRY, '--dir', 'app');
     expect(first.status, first.stderr).toBe(0);
-    expect(first.stdout).toContain('Items: meridian-base, icon, meridian-runtime, button, iconbutton, portal, dialog');
+    expect(first.stdout).toContain('Items: meridian-base, Icon, meridian-runtime, Button, IconButton, Portal, Dialog');
     expect(first.stdout).toContain('npm install react');
 
     const second = run('add', 'dialog', '--registry', SITE_REGISTRY, '--dir', 'app');
@@ -374,7 +377,7 @@ describe('meridian bin against site/registry', () => {
   it.each(['drawer', 'sheet'])('add %s brings button', name => {
     const result = run('add', name, '--registry', SITE_REGISTRY, '--dir', 'app');
     expect(result.status, result.stderr).toBe(0);
-    expect(result.stdout).toMatch(/Items: .*\bbutton\b/);
+    expect(result.stdout).toMatch(/Items: .*\bButton\b/);
   });
 
   it('writes the same bytes the registry carries', async () => {
@@ -390,7 +393,7 @@ describe('meridian bin against site/registry', () => {
     expect(result.status).toBe(0);
     const index = JSON.parse(await fs.readFile(path.resolve('site/registry.json'), 'utf8'));
     expect(result.stdout.trim().split('\n')).toHaveLength(index.items.length);
-    expect(result.stdout).toMatch(/^button +The action button/m);
+    expect(result.stdout).toMatch(/^Button +The action button/m);
   });
 
   // Imports can span lines (`import {\n  Dialog,\n} from '../feedback/Dialog.jsx'`);

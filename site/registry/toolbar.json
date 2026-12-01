@@ -32,5 +32,8 @@
   "categories": [
     "display"
   ],
+  "meta": {
+    "docsName": "Toolbar"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }

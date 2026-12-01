@@ -31,5 +31,8 @@
   "categories": [
     "ai"
   ],
+  "meta": {
+    "docsName": "Task"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }
