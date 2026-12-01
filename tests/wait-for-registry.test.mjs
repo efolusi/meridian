@@ -1,6 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_TIMEOUT_MS, parsePackages, waitForRegistry } from '../scripts/wait_for_registry.mjs';
+import {
+  DEFAULT_TIMEOUT_MS,
+  NPM_TIMEOUT_MS,
+  parsePackages,
+  registryReader,
+  waitForRegistry,
+} from '../scripts/wait_for_registry.mjs';
 
 // MD260: npm accepts a publish and the version can show on the registry minutes later (v2.9.6: the mcp package
 // took about 5 minutes). The release waits for every version to be readable, and a version that never shows
@@ -18,7 +24,10 @@ const PACKAGES = parsePackages(TSV);
 function fakeClock() {
   const clock = { t: 0, slept: [] };
   clock.now = () => clock.t;
-  clock.sleep = async ms => { clock.slept.push(ms); clock.t += ms; };
+  clock.sleep = async (ms) => {
+    clock.slept.push(ms);
+    clock.t += ms;
+  };
   return clock;
 }
 
@@ -71,13 +80,16 @@ describe('registry read-back (MD260)', () => {
     const clock = fakeClock();
     const { view, calls } = registry(clock, { '@efolusi/meridian-mcp@0.1.7': 2 * MIN });
     await run(clock, view);
-    expect(calls.filter(c => c.startsWith('@efolusi/meridian@'))).toHaveLength(1);
+    expect(calls.filter((c) => c.startsWith('@efolusi/meridian@'))).toHaveLength(1);
   });
 
   it('fails when a version stays absent, naming the package, the wait and the slow registry', async () => {
     const clock = fakeClock();
     const { view } = registry(clock, { '@efolusi/meridian-mcp@0.1.7': Infinity });
-    const error = await run(clock, view).then(() => null, e => e);
+    const error = await run(clock, view).then(
+      () => null,
+      (e) => e,
+    );
     expect(error).toBeInstanceOf(Error);
     expect(error.message).toContain('@efolusi/meridian-mcp@0.1.7');
     expect(error.message).toContain('15 minutes');
@@ -89,7 +101,10 @@ describe('registry read-back (MD260)', () => {
   it('names every package that is still absent', async () => {
     const clock = fakeClock();
     const { view } = registry(clock, { '@efolusi/meridian@2.9.7': Infinity, '@efolusi/meridian-mcp@0.1.7': Infinity });
-    const error = await run(clock, view).then(() => null, e => e);
+    const error = await run(clock, view).then(
+      () => null,
+      (e) => e,
+    );
     expect(error.message).toContain('@efolusi/meridian@2.9.7');
     expect(error.message).toContain('@efolusi/meridian-mcp@0.1.7');
   });
@@ -117,7 +132,7 @@ describe('registry read-back (MD260)', () => {
   it('skips a package the way Publish does, and never reads it', async () => {
     const clock = fakeClock();
     const { view, calls } = registry(clock, { '@efolusi/meridian-mcp@0.1.7': Infinity });
-    await run(clock, view, { skip: async name => name === '@efolusi/meridian-mcp' });
+    await run(clock, view, { skip: async (name) => name === '@efolusi/meridian-mcp' });
     expect(calls).toEqual(['@efolusi/meridian@2.9.7']);
   });
 });
@@ -141,7 +156,10 @@ describe('publish.yml read-back job (MD260)', () => {
 
   it('holds no npm credential and no OIDC identity: it only reads the registry', () => {
     expect(job).not.toMatch(/id-token/);
-    const code = src.split('\n').filter(line => !line.trim().startsWith('#')).join('\n');
+    const code = src
+      .split('\n')
+      .filter((line) => !line.trim().startsWith('#'))
+      .join('\n');
     expect(code).not.toMatch(/NODE_AUTH_TOKEN|NPM_TOKEN/);
     expect(job).toMatch(/contents: read/);
   });
@@ -154,9 +172,102 @@ describe('publish.yml read-back job (MD260)', () => {
   it('is required by the release job, so no tag is cut before every version is readable', () => {
     expect(jobBlock('release')).toMatch(/\n {4}needs: \[build, publish, read-back\]\n/);
   });
+});
 
-  it('skips the CLI package when it is not on npm, the way Publish does', () => {
-    const script = readFileSync('scripts/wait_for_registry.mjs', 'utf8');
-    expect(script).toContain('@efolusi/meridian-cli');
+// What `npm view` does, as execFile reports it: a resolved { stdout }, or a rejected error that carries stderr.
+function npmFake({ stdout = '', error } = {}) {
+  const calls = [];
+  const exec = async (file, args, options) => {
+    calls.push({ file, args, options });
+    if (error) throw error;
+    return { stdout, stderr: '' };
+  };
+  return { exec, calls };
+}
+const notFound = () =>
+  Object.assign(new Error('Command failed: npm view'), {
+    code: 1,
+    stderr:
+      'npm error code E404\nnpm error 404 Not Found - GET https://registry.npmjs.org/@efolusi%2fmeridian-cli - Not found\n',
+  });
+const serverError = () =>
+  Object.assign(new Error('Command failed: npm view'), {
+    code: 1,
+    stderr:
+      'npm error code E503\nnpm error 503 Service Unavailable - GET https://registry.npmjs.org/@efolusi%2fmeridian-cli\n',
+  });
+const networkError = () =>
+  Object.assign(new Error('Command failed: npm view'), {
+    code: 1,
+    stderr: 'npm error code ECONNRESET\nnpm error network request failed\n',
+  });
+const timedOut = () =>
+  Object.assign(new Error('Command failed: npm view'), { killed: true, signal: 'SIGTERM', stderr: '' });
+
+describe('npm adapter (MD260)', () => {
+  it('asks npm for the field of name@version, with a timeout so a hung npm cannot stall the job', async () => {
+    const { exec, calls } = npmFake({ stdout: '2.9.7\n' });
+    await registryReader(exec).view('@efolusi/meridian', '2.9.7');
+    expect(calls).toEqual([
+      { file: 'npm', args: ['view', '@efolusi/meridian@2.9.7', 'version'], options: { timeout: NPM_TIMEOUT_MS } },
+    ]);
+    expect(NPM_TIMEOUT_MS).toBe(60_000);
+  });
+
+  describe('view', () => {
+    it('sees a version when npm prints exactly that version', async () => {
+      expect(await registryReader(npmFake({ stdout: '2.9.7\n' }).exec).view('@efolusi/meridian', '2.9.7')).toBe(true);
+    });
+
+    it('does not see a version when npm prints something else, such as a range or another version', async () => {
+      for (const stdout of ['2.9.6\n', '2.9.7-beta.1\n', '2.9.7\n2.9.8\n', "version = '2.9.7'\n"]) {
+        expect(await registryReader(npmFake({ stdout }).exec).view('@efolusi/meridian', '2.9.7'), stdout).toBe(false);
+      }
+    });
+
+    it('does not see a version when npm prints nothing', async () => {
+      expect(await registryReader(npmFake({ stdout: '' }).exec).view('@efolusi/meridian', '2.9.7')).toBe(false);
+      expect(await registryReader(npmFake({ stdout: '\n' }).exec).view('@efolusi/meridian', '2.9.7')).toBe(false);
+    });
+
+    it('does not see a version on E404, and the poll keeps going on any other failure', async () => {
+      expect(await registryReader(npmFake({ error: notFound() }).exec).view('@efolusi/meridian', '2.9.7')).toBe(false);
+      for (const error of [networkError(), serverError(), timedOut()]) {
+        const seen = await registryReader(npmFake({ error }).exec)
+          .view('@efolusi/meridian', '2.9.7')
+          .catch(() => false);
+        expect(seen).toBe(false);
+      }
+    });
+  });
+
+  describe('skip (the CLI package that is not on npm yet)', () => {
+    const CLI = '@efolusi/meridian-cli';
+
+    it('skips the CLI package only when npm answers E404 for its name', async () => {
+      const { exec, calls } = npmFake({ error: notFound() });
+      expect(await registryReader(exec).skip(CLI)).toBe(true);
+      expect(calls[0].args).toEqual(['view', CLI, 'name']);
+    });
+
+    it('does not skip the CLI package when it is on npm', async () => {
+      expect(await registryReader(npmFake({ stdout: `${CLI}\n` }).exec).skip(CLI)).toBe(false);
+    });
+
+    it('does not skip the CLI package on a network error, a 5xx or a timeout: it stays polled', async () => {
+      for (const error of [networkError(), serverError(), timedOut()]) {
+        expect(await registryReader(npmFake({ error }).exec).skip(CLI)).toBe(false);
+      }
+    });
+
+    it('does not skip the CLI package when npm prints nothing and no error', async () => {
+      expect(await registryReader(npmFake({ stdout: '' }).exec).skip(CLI)).toBe(false);
+    });
+
+    it('never skips another package, and does not ask npm about it', async () => {
+      const { exec, calls } = npmFake({ error: notFound() });
+      expect(await registryReader(exec).skip('@efolusi/meridian')).toBe(false);
+      expect(calls).toEqual([]);
+    });
   });
 });

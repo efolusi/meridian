@@ -17,8 +17,8 @@ const CLI_PACKAGE = '@efolusi/meridian-cli';
 export function parsePackages(tsv) {
   return tsv
     .split('\n')
-    .filter(line => line.trim() !== '')
-    .map(line => {
+    .filter((line) => line.trim() !== '')
+    .map((line) => {
       const [file, name, version] = line.split('\t');
       return { file, name, version };
     });
@@ -30,7 +30,7 @@ export async function waitForRegistry({
   skip = async () => false,
   timeoutMs = DEFAULT_TIMEOUT_MS,
   intervalMs = 15_000,
-  sleep = ms => new Promise(resolve => setTimeout(resolve, ms)),
+  sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
   now = Date.now,
   log = console.log,
 }) {
@@ -63,32 +63,58 @@ export async function waitForRegistry({
     pending = missing;
     if (pending.length === 0) break;
     if (now() >= deadline) {
-      const names = pending.map(pkg => `${pkg.name}@${pkg.version}`).join(', ');
+      const names = pending.map((pkg) => `${pkg.name}@${pkg.version}`).join(', ');
       throw new Error(
-        `${names} still not on the registry after waiting ${Math.round(timeoutMs / 60_000)} minutes. `
-        + 'npm accepted the publish, so the registry may be slow: check again before a rerun.',
+        `${names} still not on the registry after waiting ${Math.round(timeoutMs / 60_000)} minutes. ` +
+          'npm accepted the publish, so the registry may be slow: check again before a rerun.',
       );
     }
-    log(`waiting for the registry: ${pending.map(pkg => `${pkg.name}@${pkg.version}`).join(', ')}`);
+    log(`waiting for the registry: ${pending.map((pkg) => `${pkg.name}@${pkg.version}`).join(', ')}`);
     await sleep(Math.min(intervalMs, deadline - now()));
   }
 }
 
-async function npmView(spec, field) {
-  try {
-    const { stdout } = await run('npm', ['view', spec, field]);
-    return stdout.trim() !== '';
-  } catch {
-    return false;
+// A hung npm must not hold the job until its own timeout.
+export const NPM_TIMEOUT_MS = 60_000;
+
+// npm prints `npm error code E404` on stderr for a package or version the registry does not have.
+function isNotFound(error) {
+  return /\bE404\b/.test(`${error?.stderr ?? ''}`);
+}
+
+// `exec` is the execFile promise; a test passes a fake.
+export function registryReader(exec = run) {
+  async function npmView(spec, field) {
+    const { stdout } = await exec('npm', ['view', spec, field], { timeout: NPM_TIMEOUT_MS });
+    return stdout.trim();
   }
+
+  return {
+    // True only when npm prints exactly the version. Any error but E404 is thrown, and the poll counts it as "not seen".
+    async view(name, version) {
+      try {
+        return (await npmView(`${name}@${version}`, 'version')) === version;
+      } catch (error) {
+        if (isNotFound(error)) return false;
+        throw error;
+      }
+    },
+    // Only an E404 for the name means "not on npm yet". A network error, a 5xx or a timeout keeps the package polled.
+    async skip(name) {
+      if (name !== CLI_PACKAGE) return false;
+      try {
+        await npmView(name, 'name');
+        return false;
+      } catch (error) {
+        return isNotFound(error);
+      }
+    },
+  };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const file = process.argv[2];
   if (!file) throw new Error('usage: node scripts/wait_for_registry.mjs <packages.tsv>');
-  await waitForRegistry({
-    packages: parsePackages(readFileSync(file, 'utf8')),
-    view: (name, version) => npmView(`${name}@${version}`, 'version'),
-    skip: async name => name === CLI_PACKAGE && !(await npmView(name, 'name')),
-  });
+  const { view, skip } = registryReader();
+  await waitForRegistry({ packages: parsePackages(readFileSync(file, 'utf8')), view, skip });
 }
