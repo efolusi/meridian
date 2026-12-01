@@ -9,7 +9,7 @@ The layout is Meridian's own, organized by purpose: /site is the docs website; /
 ## Start here
 
 - /README.md: overview, principles, content fundamentals
-- /DESIGN.md: the design decisions in one page (colours, type, layout, elevation, shapes, states, breakpoints) and the known gaps; read it before designing
+- DESIGN.md (https://github.com/efolusi/meridian/blob/main/DESIGN.md): the design decisions in one page (colours, type, layout, elevation, shapes, states, breakpoints) and the known gaps; read it before designing
 - /llms-full.txt: the entire system in one fetch: every component's exports, usage guidance, and typed props, plus token names (generated)
 - /skills/SKILL.md: the agent skill: how to build product interfaces with Meridian
 - /styles.css: stylesheet entry (imports /tokens/*)
