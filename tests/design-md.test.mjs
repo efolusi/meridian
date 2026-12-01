@@ -71,7 +71,8 @@ describe('DESIGN.md structure', () => {
 })
 
 describe('DESIGN.md tokens', () => {
-  const named = [...new Set(design.match(/--[a-z][a-z0-9]*(?:-[a-z0-9]+)*/g) ?? [])]
+  // A name ending in -* is a family (`--text-*`), not a token.
+  const named = [...new Set([...design.matchAll(/(?<![\w-])(--[a-z][a-z0-9]*(?:-[a-z0-9]+)*)(-?\*)?/g)].filter((m) => !m[2]).map((m) => m[1]))]
 
   it('names tokens', () => {
     expect(named.length).toBeGreaterThan(60)
@@ -89,12 +90,15 @@ describe('DESIGN.md tokens', () => {
 
 describe('DESIGN.md measurements', () => {
   const rows = lines
-    .map((l) => /^\|\s*`(--surface-[\w-]+)`\s*\|.*\|\s*([\d.]+)\s*\|\s*([\d.]+)\s*\|\s*$/.exec(l))
+    .map((l) => /^\|\s*`(--(?:surface|text|border|accent|focus)-[\w-]+)`\s*\|.*\|\s*(\d+\.\d\d)\s*\|\s*(\d+\.\d\d)\s*\|\s*$/.exec(l))
     .filter(Boolean)
 
-  it('has a surface ladder with a measured row for each surface it measures', () => {
+  it('has a measured row for each surface of the ladder, and for text, borders and the accent', () => {
     expect(rows.map((r) => r[1])).toEqual(
-      expect.arrayContaining(['--surface-page', '--surface-subtle', '--surface-sunken', '--surface-card', '--surface-elevated']),
+      expect.arrayContaining([
+        '--surface-page', '--surface-subtle', '--surface-sunken', '--surface-card', '--surface-elevated',
+        '--text-primary', '--text-secondary', '--text-muted', '--border-default', '--border-control', '--accent-edge',
+      ]),
     )
   })
 
@@ -103,17 +107,23 @@ describe('DESIGN.md measurements', () => {
     expect([against(light), against(dark)]).toEqual([l, d])
   })
 
-  it('puts a date on every block that states a ratio', () => {
+  it('puts a date on every block that states a measured ratio (two decimals, 4.53:1); a threshold such as 3:1 needs none', () => {
     const blocks = design.split(/\n\s*\n/)
-    const undated = blocks.filter((b) => /\b\d+(\.\d+)?:1\b/.test(b) && !/\b20\d\d-\d\d-\d\d\b/.test(b))
+    const undated = blocks.filter((b) => /\b\d+\.\d\d:1\b/.test(b) && !/\b20\d\d-\d\d-\d\d\b/.test(b))
     expect(undated).toEqual([])
   })
 
-  it('dates the surface ladder (the table rows hold bare numbers)', () => {
-    const at = design.indexOf('| Token | Use | Light | Dark |')
-    expect(at).toBeGreaterThan(0)
-    const before = design.slice(Math.max(0, at - 600), at)
-    expect(before).toMatch(/\b20\d\d-\d\d-\d\d\b/)
+  it('dates every ratio table (its rows hold bare numbers)', () => {
+    const header = '| Token | Use | Light | Dark |'
+    const tables = lines.map((l, i) => (l === header ? i : -1)).filter((i) => i >= 0)
+    expect(tables.length).toBeGreaterThanOrEqual(4)
+    for (const i of tables) {
+      // The date sits in the text just above the table, back to the previous heading or table.
+      let j = i - 1
+      const above = []
+      while (j >= 0 && !lines[j].startsWith('#') && !lines[j].startsWith('|')) above.unshift(lines[j--])
+      expect(above.join(' '), `table at line ${i + 1}`).toMatch(/\b20\d\d-\d\d-\d\d\b/)
+    }
   })
 })
 

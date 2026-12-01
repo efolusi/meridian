@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **`DESIGN.md` names the design decisions in one page (MD164). Documentation and a test, no component, CSS, token or bundle change.** The new file at the repo root follows the design-references checklist (overview, colors, typography, layout, elevation, shapes, components and states, do and don't, responsive behavior, iteration guide, known gaps) and is true of the code of 2026-12-01: the surface, text, border and accent ratios are computed from `tokens/colors.css` and dated, and the disagreements with `guidelines/brand.md` (MD174 to MD187) and the open defects (MD165 and others) are listed under Known gaps with their row ids. `README.md`, `llms.txt` and `skills/SKILL.md` point to it. `tests/design-md.test.mjs` fails when a `--token` it names does not exist in `tokens/*.css`, when a ratio no longer matches the tokens or has no date, when a named path is missing, when the section order changes, or when the breakpoint steps differ from `scripts/breakpoints.mjs`.
+
 ## v2.9.7 - 2026-12-01
 
 Semver level: PATCH.
