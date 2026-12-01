@@ -370,6 +370,13 @@ describe('meridian bin against site/registry', () => {
     expect(second.stdout).toContain('0 file(s) written');
   });
 
+  // Drawer and Sheet carry the wrap hook through the Dialog footer; the wrap rules live in Button.
+  it.each(['drawer', 'sheet'])('add %s brings button', name => {
+    const result = run('add', name, '--registry', SITE_REGISTRY, '--dir', 'app');
+    expect(result.status, result.stderr).toBe(0);
+    expect(result.stdout).toMatch(/Items: .*\bbutton\b/);
+  });
+
   it('writes the same bytes the registry carries', async () => {
     expect(run('add', 'button', '--registry', SITE_REGISTRY, '--dir', 'app').status).toBe(0);
     const source = JSON.parse(await fs.readFile(path.join(SITE_REGISTRY, 'button.json'), 'utf8'));
