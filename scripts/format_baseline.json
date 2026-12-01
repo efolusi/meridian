@@ -202,7 +202,6 @@
     "components/overlay/Sheet.d.ts",
     "components/overlay/Sheet.jsx",
     "components/runtime/runtime.jsx",
-    "mcp/server.mjs",
     "mcp/smoke.mjs",
     "packages/cli/bin/meridian.js",
     "packages/cli/src/cli.mjs",
