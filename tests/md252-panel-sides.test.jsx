@@ -74,7 +74,11 @@ describe('the browser check fails a footer that stops wrapping', () => {
   it('the CI step names the containers the script runs, the donut included', () => {
     const step = workflow.split('\n').find((line) => line.includes('scripts/check_actions_wrap.mjs')) ?? '';
     expect(step).toContain('check_actions_wrap.mjs');
-    const name = workflow.split('\n')[workflow.split('\n').indexOf(step) - 1];
+    // The step's name and the comment lines right above it (MD259: the name is short, the list of containers is the comment).
+    const lines = workflow.split('\n');
+    let from = lines.indexOf(step) - 1;
+    while (lines[from - 1].trim().startsWith('#')) from -= 1;
+    const name = lines.slice(from, lines.indexOf(step)).join(' ');
     for (const word of [
       'Dialog',
       'Drawer',

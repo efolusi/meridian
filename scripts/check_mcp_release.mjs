@@ -4,7 +4,8 @@
 // that changed the parsed "version" of mcp/package.json is the release of that version; any file
 // under mcp/ that differs from that commit means the package changed and the version was not bumped.
 // A commit that only reformats package.json keeps the parsed version, so it is not a release.
-// The rule reads commits only: edits not yet committed are not seen when this runs locally.
+// It compares the baseline with the working tree, so an edit not yet committed (a changed file, or a new one that .gitignore
+// does not cover) fails locally too (MD259); in CI the tree is the checkout and the two readings are the same.
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -53,7 +54,10 @@ export function mcpReleaseProblem(git) {
       message: `${PACKAGE} was deleted or has no version in ${short}; restore it or publish the package from another place`,
     };
   }
-  const changed = git('diff', '--name-only', '--no-renames', baseline, 'HEAD', '--', 'mcp').split('\n').filter(Boolean);
+  const changed = [
+    ...git('diff', '--name-only', '--no-renames', baseline, '--', 'mcp').split('\n'),
+    ...git('ls-files', '--others', '--exclude-standard', '--', 'mcp').split('\n'),
+  ].filter(Boolean);
   if (changed.length) {
     return {
       ok: false,
