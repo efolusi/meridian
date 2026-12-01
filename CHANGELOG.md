@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+Semver level: MINOR (new keys in a public file, no key renamed or removed; `guidelines/governance.md` calls a new token surface minor).
+
+- **`tailwind.preset.js` carries every colour token of `tokens/colors.css` (MD271). VISIBLE CHANGE for a Tailwind consumer: more utilities, none removed.** `scripts/build_tokens.py` named the colour families in a hand-written regex, so `copper`, `info`, `status`, `tone`, `field`, `state` and `avatar` (46 tokens) never reached the preset: `bg-copper-400` or a status colour did not exist. The script now reads the colour tokens from `tokens/colors.css`: a custom property whose value, following `var()` references, is a colour, whatever its first dash-separated segment is. A family added to that file appears in the preset with no edit to the script. Shadows and plain numbers stay out of `colors` (`focus-ring` and `focus-ring-danger` are box-shadows, `field-strength` is a number). The key of every new colour follows the rule the old ones use: the whole token name, so `bg-status-success-bg`, `text-status-danger-text`, `bg-state-hover-on-card`, `bg-tone-band-fill`, and the value is `var(--<name>)`, which follows light and dark with no `dark:` variant. The 115 keys that were there keep their name and value. `tests/tokens-layer.test.mjs` reads `tokens/colors.css` itself and fails, naming the families, when the preset drops one.
+- **Package size (MD271).** The npm package total goes from 1,679,261 to 1,681,541 bytes (+2,280: the 46 new keys of `tailwind.preset.cjs`); `scripts/size_budget.json` is re-recorded. The bundle and `dist/components.css` are unchanged.
+- design-tokens stays vendored at v0.10.0 (no token changes).
+- **What a consumer does.** A Tailwind consumer who wants the new colours rebuilds with the new preset; nothing to change otherwise. A product that mapped these tokens by hand in its own `tailwind.config.js` (`copper`, `status`) can delete that mapping.
+
 ## v2.9.8 - 2026-12-01
 
 Semver level: PATCH.
