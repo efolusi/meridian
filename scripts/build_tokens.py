@@ -21,25 +21,46 @@ def parse_root(css):
     return declarations(m.group(1)) if m else {}
 
 # The type scale shares the text- prefix with the text colours, so it has to be
-# recognised before the colour families or every size lands under `colors`.
+# recognised before the colour tokens or every size lands under `colors`.
 FONT_SIZE = re.compile(r"^text-(\d?xs|sm|md|lg|\d?xl)$")
-COLOR = re.compile(r"^(sand|brand|cocoa|caramel|peach|cream|success|warning|danger|surface|text|border|accent|overlay|code|media|chart|focus-ring)")
+COLOR_VALUE = re.compile(
+    r"^(#[0-9a-f]{3,8}|(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix)\(.*\)|transparent|currentcolor)$",
+    re.I)
 
-def tailwind_preset(tokens):
+def resolves_to_color(name, tokens, seen=()):
+    """True when the custom property's value, following var() references, is a colour."""
+    value = tokens.get(name, "")
+    ref = re.fullmatch(r"var\(--([\w-]+)\)", value)
+    if ref and ref.group(1) not in seen:
+        return resolves_to_color(ref.group(1), tokens, seen + (name,))
+    return bool(COLOR_VALUE.match(value))
+
+def color_tokens(tokens, color_names):
+    """The colour tokens of tokens/colors.css, in file order.
+
+    Every family comes from that file: a token whose value is a colour (shadows
+    such as focus-ring and plain numbers such as field-strength are not) is a
+    colour, whatever its first dash-separated segment is. A new family needs no
+    edit here.
+    """
+    return [n for n in color_names if resolves_to_color(n, tokens)]
+
+def tailwind_preset(tokens, color_names):
     colors, space, radius, shadow, fontsize, z = {}, {}, {}, {}, {}, {}
+    for name in color_tokens(tokens, color_names):
+        colors[name] = f"var(--{name})"
     for name, value in tokens.items():
         ref = f"var(--{name})"
+        if name in colors:
+            continue
         if FONT_SIZE.match(name):
             fontsize[name[5:]] = ref
-        elif COLOR.match(name) and name not in ("focus-ring", "focus-ring-danger"):
-            colors[name] = ref
         elif name.startswith("space-"):
             space[name[6:]] = ref
         elif name.startswith("radius-"):
             radius[name[7:]] = ref
         elif name.startswith("shadow-"):
             shadow[name[7:]] = ref
-
         elif name.startswith("z-"):
             z[name[2:]] = ref
     theme = {"colors": colors, "spacing": space, "borderRadius": radius,
@@ -51,10 +72,13 @@ def tailwind_preset(tokens):
             f"module.exports = {{ theme: {{ extend: {body} }} }};\n")
 
 def main():
-    tokens = {}
+    tokens, color_names = {}, []
     for f in FILES:
-        tokens.update(parse_root((ROOT / "tokens" / f).read_text()))
-    (ROOT / "tailwind.preset.js").write_text(tailwind_preset(tokens))
+        declared = parse_root((ROOT / "tokens" / f).read_text())
+        tokens.update(declared)
+        if f == "colors.css":
+            color_names = list(declared)
+    (ROOT / "tailwind.preset.js").write_text(tailwind_preset(tokens, color_names))
     print(f"tailwind.preset.js: {len(tokens)} tokens")
 
 if __name__ == "__main__":

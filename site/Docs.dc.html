@@ -312,6 +312,7 @@ class Component extends DCLogic {
         list([
           ['The MCP server and the CLI find a component by its docs name (MD269).', 'get_component and meridian add take the name the docs list (Radio, Toaster, FeatureCard), the registry name (radio-group) or the name of an exported part, in any case. The eight docs names that failed now work and no name stops working. The registry names stay the install contract.'],
           ['list_components and meridian list print the docs name, and the count is the docs count (MD269).', 'The shared runtime helper no longer counts as a component: 137 components in 13 categories, not 138 in 14. It is still installed as a dependency.'],
+          ['The Tailwind preset carries every colour token (MD271).', 'tailwind.preset.js now holds the copper, info, status, tone, field, state and avatar colours (46 tokens) beside the families it had, read from tokens/colors.css by scripts/build_tokens.py: bg-copper-400, bg-status-success-bg and text-status-danger-text exist and follow light and dark. No key is renamed or removed.'],
         ]),
         h2('v298', '2.9.8 (December 2026)', '2.9.8 (December 2026)'),
         list([
