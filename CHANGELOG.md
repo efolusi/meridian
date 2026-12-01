@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- **A failed `publish` rerun no longer skips the CLI package on a network error (MD261). Release path, no library change.** The `Publish` step of `publish.yml` skipped `@efolusi/meridian-cli` when `npm view <name> name` failed for any reason, so a network blip skipped its publish with only a warning, and `read-back` then waited 15 minutes and failed. It now skips the package only when npm answers E404 for its name, the same rule as `read-back`; any other error fails the step, and rerunning `publish` tries again (it is idempotent: it skips a version it can see, and npm refuses a second publish of one). `RELEASING.md` now says that a version still missing after the wait needs a rerun of `publish`, and that a failed `read-back` with every version visible reruns alone. `tests/wait-for-registry.test.mjs` runs the step against a fake npm and goes red against the old rule.
+- **Tests pin the `read-back` job tightly (MD262). Tests only.** `tests/ci-security.test.mjs` asserts that the job's permissions are exactly `contents: read` and that it has no `environment:`, no `secrets.`, no `npm ci` or `npm run` and no `id-token`, and shows each rule going red against a mutant of the workflow text.
+- **`parsePackages` checks the rows of `packages.tsv` (MD263, MD264). Release path, no library change.** `scripts/wait_for_registry.mjs` now throws a clear error unless the list holds exactly six rows, each with three tab-separated fields, a non-empty file, a name that starts with `@efolusi/` and a semver version. An empty list no longer passes `read-back` without reading anything, and a name cannot reach `npm view` as an option or put a workflow command in the log.
+
 ## v2.9.7 - 2026-12-01
 
 Semver level: PATCH.
