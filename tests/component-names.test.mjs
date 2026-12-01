@@ -221,4 +221,13 @@ describe('the shared name rules', () => {
     expect(generated.endsWith(source)).toBe(true);
     expect(JSON.parse(fs.readFileSync(path.join(ROOT, 'mcp/package.json'), 'utf8')).files).toContain('names.mjs');
   });
+
+  it('an index from before meta.docsName still lists every component, without the runtime item', () => {
+    const old = registryItems.map(({ meta, ...item }) => item);
+    const components = old.filter(isComponent);
+    expect(components.length).toBe(uiItems.length - 1);
+    expect(components.some((item) => item.name === 'meridian-runtime')).toBe(false);
+    expect(docsName(old.find((item) => item.name === 'radio-group'))).toBe('radio-group');
+    expect(findItem(old, 'Radio-Group')?.name).toBe('radio-group');
+  });
 });

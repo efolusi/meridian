@@ -10,14 +10,20 @@
 
 const TITLE_SEPARATOR = ' + ';
 
-/** A UI component: a registry:ui item that has a docs name. The shared runtime item has none. */
+/**
+ * A UI component: a registry:ui item that is not the shared runtime helper. An index
+ * built before `meta.docsName` existed (an older Meridian copy) has no docs names, so
+ * the runtime item is also told apart by its name, and such an index still lists
+ * every component under its registry name.
+ */
 export function isComponent(item) {
-  return item.type === 'registry:ui' && typeof item.meta?.docsName === 'string';
+  if (item.type !== 'registry:ui') return false;
+  return typeof item.meta?.docsName === 'string' || item.name !== 'meridian-runtime';
 }
 
 /** The name people see: the docs name of a component, the registry name of anything else. */
 export function docsName(item) {
-  return isComponent(item) ? item.meta.docsName : item.name;
+  return isComponent(item) ? (item.meta?.docsName ?? item.name) : item.name;
 }
 
 /**
@@ -25,7 +31,7 @@ export function docsName(item) {
  * each name the item exports (the registry title lists them joined by " + ").
  */
 export function componentKeys(item) {
-  return [item.name, item.meta.docsName, ...String(item.title ?? '').split(TITLE_SEPARATOR)].filter(Boolean);
+  return [item.name, item.meta?.docsName, ...String(item.title ?? '').split(TITLE_SEPARATOR)].filter(Boolean);
 }
 
 /**
