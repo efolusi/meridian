@@ -102,7 +102,7 @@ describe('the guard stills every element that is not a loading loop', () => {
 describe('a pulse never dips below the contrast floor', () => {
   // The pulses keep running under reduce, so axe or a reader can land on the dimmest frame. Measured from the tokens
   // (light and dark, every surface): --text-muted needs opacity .91 for 4.5:1, the strictest case. See tokens/base.css.
-  const PULSES = ['ef-loader-pulse', 'ef-attachment-pulse','ef-genimg-status-pulse', 'ef-task-pulse', 'ef-reasoning-pulse', 'ef-toolcall-pulse']
+  const PULSES = ['ef-loader-pulse', 'ef-attachment-pulse', 'ef-genimg-status-pulse', 'ef-task-pulse', 'ef-reasoning-pulse', 'ef-toolcall-pulse']
   it('--ef-pulse-floor is one value, at or above the strictest measured floor', () => {
     const floor = /--ef-pulse-floor:\s*(\.\d+|0\.\d+)/.exec(base)
     expect(floor, 'the --ef-pulse-floor declaration').not.toBeNull()

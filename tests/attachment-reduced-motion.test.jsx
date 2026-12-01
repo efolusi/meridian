@@ -33,6 +33,10 @@ describe('Attachment title while it uploads or processes', () => {
     expect(block).toContain(
       '.ef-attachment[data-state="uploading"].ef-attachment__title,.ef-attachment[data-state="processing"].ef-attachment__title{background:none;color:var(--text-primary);animation:ef-attachment-pulsevar(--dur-loop-slow)var(--ease-standard)infinite}',
     );
+    // Same weight as the base rule: the reduce block must come after it, or the sweep wins under reduce.
+    expect(css().indexOf('@media(prefers-reduced-motion:reduce)')).toBeGreaterThan(
+      css().indexOf('animation:ef-attachment-shimmer1.5s'),
+    );
   });
 
   it('pulses between full opacity and --ef-pulse-floor only, so the text keeps its contrast at the dimmest frame', () => {
