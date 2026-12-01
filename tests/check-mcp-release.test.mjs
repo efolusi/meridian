@@ -9,7 +9,10 @@ const roots = [];
 afterAll(() => roots.forEach((dir) => rmSync(dir, { recursive: true, force: true })));
 
 const run = (cwd, ...args) =>
-  execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.com', '-c', 'commit.gpgsign=false', ...args], { cwd, encoding: 'utf8' }).trim();
+  execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.com', '-c', 'commit.gpgsign=false', ...args], {
+    cwd,
+    encoding: 'utf8',
+  }).trim();
 
 // A throwaway repo with a real history, so the rule is tried against git and not against a mock.
 function repo() {
@@ -19,7 +22,8 @@ function repo() {
   mkdirSync(path.join(dir, 'mcp'));
   mkdirSync(path.join(dir, 'src'));
   const write = (file, text) => writeFileSync(path.join(dir, file), text);
-  const pkg = (version, license = 'Apache-2.0') => JSON.stringify({ name: '@efolusi/meridian-mcp', version, license }, null, 2) + '\n';
+  const pkg = (version, license = 'Apache-2.0') =>
+    JSON.stringify({ name: '@efolusi/meridian-mcp', version, license }, null, 2) + '\n';
   const commit = (message) => {
     run(dir, 'add', '-A');
     run(dir, 'commit', '-q', '-m', message);

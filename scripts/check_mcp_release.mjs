@@ -18,7 +18,11 @@ export function mcpReleaseProblem(git) {
   // parent there may not be the real one. The checks and publish workflows fetch full history.
   const parents = git('rev-list', '--parents', '-n', '1', baseline).split(' ').length - 1;
   if (!parents && git('rev-parse', '--is-shallow-repository') === 'true') {
-    return { ok: true, skipped: true, message: 'not run: shallow checkout, the commit that set the mcp version is not in it (fetch full history)' };
+    return {
+      ok: true,
+      skipped: true,
+      message: 'not run: shallow checkout, the commit that set the mcp version is not in it (fetch full history)',
+    };
   }
   const version = JSON.parse(git('show', `${baseline}:mcp/package.json`)).version;
   const changed = git('diff', '--name-only', baseline, 'HEAD', '--', 'mcp').split('\n').filter(Boolean);
