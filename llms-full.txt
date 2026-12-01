@@ -1449,7 +1449,7 @@ Donut with center figure + legend; hover highlights a slice. Slices take `--char
 ]} />
 ```
 
-The figure and the legend share a row; in a column too narrow for both, the legend moves below the figure. The legend keeps the width of its longest label and does not shrink beside the figure, so a label of about 40 characters moves it below the figure even in a 400px column.
+The figure and the legend share a row; in a column too narrow for both, the legend moves below the figure. The legend keeps the width of its longest label and does not shrink beside the figure, so a label of about 27 to 30 characters (the letters decide) moves it below the figure in a 400px column.
 
 ```ts
 export interface DonutSlice { label: string; value: number; /** Defaults to brand palette */ color?: string; }
