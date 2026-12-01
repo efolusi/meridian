@@ -13,15 +13,28 @@ export const DEFAULT_TIMEOUT_MS = 15 * 60_000;
 // The first publish of the CLI package is manual (RELEASING.md); until it is on npm, `Publish` skips it.
 const CLI_PACKAGE = '@efolusi/meridian-cli';
 
-// packages.tsv from the build job: file, name and version on each line, separated by tabs.
+// packages.tsv from the build job: file, name and version on each line, separated by tabs. The build job packs
+// exactly these six packages, so any other shape is a build defect and fails here with a clear error.
+export const EXPECTED_ROWS = 6;
+const NAME = /^@efolusi\/[a-z0-9][a-z0-9._-]*$/;
+const SEMVER = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
+
 export function parsePackages(tsv) {
-  return tsv
-    .split('\n')
-    .filter((line) => line.trim() !== '')
-    .map((line) => {
-      const [file, name, version] = line.split('\t');
-      return { file, name, version };
-    });
+  const lines = tsv.split('\n').filter((line) => line.trim() !== '');
+  if (lines.length !== EXPECTED_ROWS) {
+    throw new Error(`packages.tsv must list ${EXPECTED_ROWS} rows, found ${lines.length}.`);
+  }
+  return lines.map((line, index) => {
+    const fields = line.split('\t');
+    const where = `packages.tsv line ${index + 1}`;
+    if (fields.length !== 3)
+      throw new Error(`${where}: expected 3 fields (file, name, version), found ${fields.length}.`);
+    const [file, name, version] = fields;
+    if (file === '') throw new Error(`${where}: the file is empty.`);
+    if (!NAME.test(name)) throw new Error(`${where}: the name must start with @efolusi/ and hold a package name.`);
+    if (!SEMVER.test(version)) throw new Error(`${where}: the version is not a semver version.`);
+    return { file, name, version };
+  });
 }
 
 export async function waitForRegistry({
@@ -66,7 +79,7 @@ export async function waitForRegistry({
       const names = pending.map((pkg) => `${pkg.name}@${pkg.version}`).join(', ');
       throw new Error(
         `${names} still not on the registry after waiting ${Math.round(timeoutMs / 60_000)} minutes. ` +
-          'npm accepted the publish, so the registry may be slow: check again before a rerun.',
+          'npm accepted the publish, so the registry may be slow, or the publish job skipped the version: see RELEASING.md.',
       );
     }
     log(`waiting for the registry: ${pending.map((pkg) => `${pkg.name}@${pkg.version}`).join(', ')}`);
