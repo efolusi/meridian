@@ -65,4 +65,18 @@ describe('starters', () => {
     }
     expect(wrong).toEqual([])
   })
+  // A bordered table row carries the divider on every cell: a cell without
+  // `border-bottom` leaves a gap in the line (MD249).
+  it('puts the row divider on every cell of a bordered table row', () => {
+    const hits = []
+    for (const { file, text } of pages) {
+      for (const row of text.matchAll(/<tr\b[^>]*>[\s\S]*?<\/tr>/g)) {
+        const cells = [...row[0].matchAll(/<t[dh]\b[^>]*>/g)].map(m => /border-bottom/.test(m[0]))
+        if (cells.some(Boolean) && !cells.every(Boolean)) {
+          hits.push(`${file}:${text.slice(0, row.index).split('\n').length}`)
+        }
+      }
+    }
+    expect(hits).toEqual([])
+  })
 })

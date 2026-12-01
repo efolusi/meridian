@@ -13,9 +13,9 @@ CSS is not counted per component: `styles.css` ships every component style in on
 
 | File | Size | Gzip |
 | --- | ---: | ---: |
-| `@efolusi/meridian` | 384.3 kB | 88.1 kB |
+| `@efolusi/meridian` | 384.4 kB | 88.1 kB |
 | `dist/components.css` | 275.6 kB | 39.5 kB |
-| `_ds_bundle.js` | 959.7 kB | 178.0 kB |
+| `_ds_bundle.js` | 960.2 kB | 178.1 kB |
 
 The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the zero-build CDN bundle, which also carries each component's CSS. The root import is minified; the CSS and the CDN bundle are measured as shipped.
 
@@ -95,7 +95,7 @@ The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the
 | `feedback/AlertDialog.js` | AlertDialog, AlertDialogTrigger, AlertDialogPortal, AlertDialogOverlay, AlertDialogContent, AlertDialogHeader, AlertDialogFooter, AlertDialogMedia, AlertDialogTitle, AlertDialogDescription, AlertDialogCancel, AlertDialogAction | 7.6 kB | 2.7 kB |
 | `feedback/Banner.js` | Banner | 44.8 kB | 7.5 kB |
 | `feedback/ConfirmDialog.js` | ConfirmDialog | 57.1 kB | 11.5 kB |
-| `feedback/Dialog.js` | Dialog, DialogTrigger, DialogPortal, DialogOverlay, DialogClose, DialogContent, DialogHeader, DialogFooter, DialogTitle, DialogDescription | 51.3 kB | 9.7 kB |
+| `feedback/Dialog.js` | Dialog, DialogTrigger, DialogPortal, DialogOverlay, DialogClose, DialogContent, DialogHeader, DialogFooter, DialogTitle, DialogDescription | 51.4 kB | 9.8 kB |
 | `feedback/Loader.js` | Loader | 1.0 kB | 0.5 kB |
 | `feedback/Progress.js` | Progress | 1.5 kB | 0.8 kB |
 | `feedback/Spinner.js` | Spinner | 0.7 kB | 0.4 kB |
@@ -136,7 +136,7 @@ The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the
 | `marketing/Reveal.js` | Reveal | 1.4 kB | 0.8 kB |
 | `marketing/Section.js` | Section, SectionHead | 1.2 kB | 0.5 kB |
 | `marketing/SiteFooter.js` | SiteFooter | 2.8 kB | 1.0 kB |
-| `marketing/SiteHeader.js` | SiteHeader | 46.3 kB | 8.1 kB |
+| `marketing/SiteHeader.js` | SiteHeader | 46.4 kB | 8.1 kB |
 | `marketing/ThemeToggle.js` | ThemeToggle | 47.0 kB | 8.6 kB |
 | `navigation/AccountCard.js` | AccountCard | 45.8 kB | 8.0 kB |
 | `navigation/Breadcrumbs.js` | Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis | 46.0 kB | 7.7 kB |

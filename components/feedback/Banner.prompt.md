@@ -7,3 +7,5 @@ Full-width strip above the app chrome for trials, incidents, and announcements. 
 ```
 
 `action` takes a node and renders it as-is, so the caller owns its interaction.
+
+A long action label wraps inside its own button: the action takes at most 60% of the banner, so the text keeps the rest.

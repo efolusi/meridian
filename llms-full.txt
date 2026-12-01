@@ -1449,6 +1449,8 @@ Donut with center figure + legend; hover highlights a slice. Slices take `--char
 ]} />
 ```
 
+The figure and the legend share a row; in a column too narrow for both, the legend moves below the figure.
+
 ```ts
 export interface DonutSlice { label: string; value: number; /** Defaults to brand palette */ color?: string; }
 export interface DonutChartProps {
@@ -2073,6 +2075,8 @@ CardTitle is a heading (`h2` by default; pass `as="h3"` for the level the page n
 ```
 
 Buttons in `CardFooter` move to a second row when they do not fit, and a long label (for example "Saya sudah membaca dan menyetujui") wraps onto the next line inside its button and does not leave the card; a short label stays on one line at the normal Button size.
+
+A Button in `CardAction` wraps a long label inside the header, and the action column takes at most 60% of the header, so the title keeps the rest.
 
 ```ts
 import type * as React from 'react';
@@ -2725,6 +2729,8 @@ Full-width strip above the app chrome for trials, incidents, and announcements. 
 
 `action` takes a node and renders it as-is, so the caller owns its interaction.
 
+A long action label wraps inside its own button: the action takes at most 60% of the banner, so the text keeps the rest.
+
 ```ts
 export interface BannerProps {
   /** @default 'neutral' */
@@ -2792,6 +2798,8 @@ Compose `Dialog`, `DialogTrigger`, `DialogContent`, `DialogHeader`, `DialogTitle
 ```
 
 `width` caps max-width (default 440). Footer sits on a sunken sand strip.
+
+Buttons in `DialogFooter` (and so in `DrawerFooter` and `SheetFooter`) move to a second row when they do not fit, and a long label wraps inside its button; it does not leave the panel. A short label stays on one line at the normal Button size.
 
 ```ts
 export interface DialogRootProps { open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void; children?: React.ReactNode; }
@@ -3220,7 +3228,7 @@ A band is the brand-colour section (`Section tone="band"`): cream in light, dark
 </Section>
 ```
 
-A Button stays on one line everywhere by default. A container that holds actions can set `data-wrap-buttons` on itself: a Button inside then wraps a label wider than the row, keeping its size height as the minimum, and a short label does not move. `AlertAction`, `CardFooter`, `ItemActions`, `AlertDialogFooter` and the actions of `Hero` set it; set it on your own action row for the same behaviour.
+A Button stays on one line everywhere by default. A container that holds actions can set `data-wrap-buttons` on itself: a Button inside then wraps a label wider than the row, keeping its size height as the minimum, and a short label does not move. `AlertAction`, `CardFooter`, `CardAction`, `ItemActions`, `AlertDialogFooter`, `DialogFooter` (so `DrawerFooter` and `SheetFooter` too), the actions of `Hero` and the actions of `SiteHeader` set it; set it on your own action row for the same behaviour.
 
 ```ts
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement>, Pick<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'target' | 'rel' | 'download' | 'hrefLang' | 'referrerPolicy'> {
@@ -4368,6 +4376,8 @@ Meridian fetches nothing: the account entry, the `ThemeToggle` and the main call
 ```
 
 On a site without React, render the same markup and load `browser/marketing.js` for the menu; see [theming § Plain HTML sites](../../guidelines/theming.md#plain-html-sites).
+
+The Buttons in `actions`, in the header and in the menu panel, wrap a long label inside the button instead of widening the page.
 
 ```ts
 export interface SiteHeaderLink {

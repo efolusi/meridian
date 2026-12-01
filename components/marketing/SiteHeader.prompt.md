@@ -14,3 +14,5 @@ Meridian fetches nothing: the account entry, the `ThemeToggle` and the main call
 ```
 
 On a site without React, render the same markup and load `browser/marketing.js` for the menu; see [theming § Plain HTML sites](../../guidelines/theming.md#plain-html-sites).
+
+The Buttons in `actions`, in the header and in the menu panel, wrap a long label inside the button instead of widening the page.

@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { buttonVariants } from '../forms/Button.jsx';
+import { buttonVariants, injectButtonCss } from '../forms/Button.jsx';
 import { injectEfCss, mergeRefs, useIsoLayoutEffect, usePresence } from '../runtime/runtime.jsx';
 import { Portal, useEscapeLayer, useScrollLock, escapeLayerContext, useHydrated } from '../overlay/Portal.jsx';
 
@@ -170,6 +170,7 @@ export const AlertDialogDescription = React.forwardRef(function AlertDialogDescr
 
 function createAction(name, slot, variant, closes) {
   return React.forwardRef(function AlertDialogButton({ asChild = false, children, className, onClick, variant: selectedVariant = variant, size = 'default', ...rest }, ref) {
+    if (!asChild) injectButtonCss();
     const ctx = useAlertDialog(name);
     const props = {
       ...rest,

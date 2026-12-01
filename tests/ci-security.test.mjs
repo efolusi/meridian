@@ -119,6 +119,13 @@ describe('CI runner isolation', () => {
     expect(Object.keys(workflows).sort()).toEqual(['checks.yml', 'deploy-production.yml', 'publish.yml', 'update-visual-baselines.yml'])
   })
 
+  it('keeps the docs site check in smoke, a required status check, with room for the width sweep', () => {
+    const src = workflows['checks.yml']
+    const smoke = src.slice(src.indexOf('\n  smoke:'))
+    expect(smoke).toContain('scripts/check_site_320.mjs')
+    expect(Number(smoke.match(/timeout-minutes:\s*(\d+)/)[1])).toBeGreaterThanOrEqual(40)
+  })
+
   it('does not leave a checkout token in .git/config for PR code to read', () => {
     const src = workflows['checks.yml']
     const checkouts = src.match(/uses: actions\/checkout@.*\n(?: {8}.*\n)*/g) ?? []

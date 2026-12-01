@@ -11,3 +11,5 @@ Compose `Dialog`, `DialogTrigger`, `DialogContent`, `DialogHeader`, `DialogTitle
 ```
 
 `width` caps max-width (default 440). Footer sits on a sunken sand strip.
+
+Buttons in `DialogFooter` (and so in `DrawerFooter` and `SheetFooter`) move to a second row when they do not fit, and a long label wraps inside its button; it does not leave the panel. A short label stays on one line at the normal Button size.

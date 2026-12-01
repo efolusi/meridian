@@ -157,6 +157,18 @@ package resolves another version (MD222). Each check after the install has a cas
 only it can fail: the lockfile scan (an npm nested override), the member cross-check (a
 member pnpm does not list) and the bundled copy (MD225, MD226, MD227).
 
+A limit of the bundled-copy check (MD244): the gate does not see a Meridian bundled one
+level further down. The lockfile names what a dependency bundles, and not what the
+bundled package carries inside. A dependency `A` that bundles `foo`, where `foo` carries
+its own copy of Meridian, shows `A` with `bundledDependencies: [foo]` and nothing else,
+so the gate passes it. The gate does not open tarballs: finding that copy would mean
+reading the installed tree of each bundling dependency, whose layout differs by package
+manager. When a consumer depends on a package with `bundledDependencies`, whoever cuts
+the release looks at what it carries before the release report says the build used the
+candidate everywhere: `npm pack --dry-run --json` in the dependency lists every file of
+the tarball, bundled copies included (a plain `--dry-run` shows only `foo`), or look in
+the `node_modules` of the packed tarball.
+
 A consumer's own pnpm `overrides` entry in `pnpm-workspace.yaml` that forces another
 version wins over the pin. The gate then fails, naming each package that resolved it.
 

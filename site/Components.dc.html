@@ -81,6 +81,9 @@
 <div style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">docs / components / {{ activeGroupId }}</div>
 <h1 class="ef-page-title" style="margin:8px 0 0">{{ activeName }}</h1>
 <p style="font-size:16.5px;line-height:1.6;color:var(--text-secondary);margin:10px 0 0;text-wrap:pretty">{{ activeDesc }}</p>
+<sc-if value="{{ hasGuidance }}" hint-placeholder-val="{{ false }}"><div data-guidance-id>
+<sc-for list="{{ guidance }}" as="gp" hint-placeholder-count="2"><p style="font-size:14.5px;line-height:1.6;color:var(--text-secondary);margin:10px 0 0;text-wrap:pretty">{{ gp.text }}</p></sc-for>
+</div></sc-if>
 <sc-if value="{{ hasHero }}" hint-placeholder-val="{{ false }}">
 <div id="sec-preview" style="margin-top:26px"><x-import component-from-global-scope="MeridianLiveFrame" file="{{ heroFile }}" exp="{{ heroExp }}" hint-size="100%,420px"></x-import></div>
 </sc-if>
@@ -319,7 +322,7 @@ window.MeridianLiveFrame = (() => {
   return MeridianLiveFrame;
 })();
 class Component extends DCLogic {
-  state = { dark: false, groups: null, ns: 'EfolusiDesignSystem_4ffc3d', gi: 0, ii: 0, demoMaps: {}, interfaces: {}, descId: {} };
+  state = { dark: false, groups: null, ns: 'EfolusiDesignSystem_4ffc3d', gi: 0, ii: 0, demoMaps: {}, interfaces: {}, descId: {}, guideId: {} };
   componentDidMount() {
     
     this.setState({ dark: document.documentElement.getAttribute('data-theme') === 'dark' });
@@ -336,6 +339,9 @@ class Component extends DCLogic {
     // Indonesian per-component descriptions, keyed by component name. English
     // stays canonical in the registry; this only supplies the id variant.
     fetch('./descriptions.id.json', { cache: 'no-store' }).then(r => r.json()).then(descId => this.setState({ descId })).catch(() => {});
+    // Longer Indonesian guidance (a list of paragraphs per component, MD223), shown
+    // under the description in Indonesian mode only.
+    fetch('./guidance.id.json', { cache: 'no-store' }).then(r => r.json()).then(guideId => this.setState({ guideId })).catch(() => {});
     // Re-render the sidebar group labels when the language changes. renderVals
     // reads the language live; an instance counter guarantees a state change so
     // the re-render never gets skipped.
@@ -421,11 +427,14 @@ class Component extends DCLogic {
       { id: 'sec-api', label: tS('API reference') },
     ].filter(Boolean).map(t => ({ label: t.label, go: () => this.jump(t.id) }));
     const SC = 'scr' + 'ipt';
+    const guidance = lang === 'id' && a ? ((this.state.guideId || {})[a.name] || []).map(text => ({ text })) : [];
     return {
       navGroups,
       ready: !!a,
       activeName: a ? a.name : '',
       activeDesc: a ? ((lang === 'id' && (this.state.descId || {})[a.name]) || a.desc || (lang === 'id' ? ('Bagian dari grup ' + tG(g.label) + '.') : ('Part of the ' + g.label + ' group.'))) : '',
+      hasGuidance: guidance.length > 0,
+      guidance,
       activeGroupId: g ? g.id : '',
       activeGroupLabel: g ? tG(g.label) : '',
       activeCard: g ? g.card : '',

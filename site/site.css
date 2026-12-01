@@ -9,6 +9,8 @@
 [data-theme="dark"] .meridian-lockup--dark{display:block}
 .site-nav::-webkit-scrollbar{display:none}
 .site-search{width:220px;height:36px}
+/* A two-column page grid shrinks with its container at every width (MD250): without min-width:0 a `1fr` track never goes below its widest card (454px and 478px on Charts), so 901 to 977px scrolled sideways. */
+.grid-2>*{min-width:0}
 @media (max-width:1080px){
 .site-toc{display:none!important}
 .site-top{gap:16px!important}
@@ -22,7 +24,6 @@
 @media (max-width:900px){
 .site-side{display:none!important}
 .grid-2{grid-template-columns:1fr!important}
-.grid-2>*{min-width:0}
 .grid-4{grid-template-columns:1fr 1fr!important}
 }
 @media (max-width:760px){
@@ -129,12 +130,9 @@
   footer .site-foot-row > span:first-child a { min-height: 0; padding-block: 14px; margin-block: -14px; }
 }
 
-/* 320px phones (MD243), last in the file so it wins over the earlier header rules at the same weight. Below 400px the logo, the four header controls and the hero pair stop fitting a row: the page was 340px wide at 320.
+/* 320px phones (MD243), last in the file so it wins over the earlier header rules at the same weight. At 400px and below the logo, the four header controls and the hero pair stop fitting a row: the page was 340px wide at 320.
    The header keeps every control and tightens (logo 96px, 12px edges, 4px between controls: 316px of a 320px bar with 44px touch
    targets) and the open menu hangs from the bar's right edge, not from its button; the hero pair stacks to one width, like the Hero block's pair (MD147). */
-@media (max-width:760px){
-.ef-donut{flex-wrap:wrap;justify-content:center}
-}
 @media (max-width:400px){
 .site-top{padding:0 12px!important;gap:8px!important}
 .site-top>div:last-child{gap:var(--space-1)!important}

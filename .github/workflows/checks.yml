@@ -50,7 +50,10 @@ jobs:
 
   smoke:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    # 45, not 30 (MD250): smoke took about 21 of 30 minutes with the 320px cases; the width sweep adds 14 page loads of 37 widths each,
+    # and the check also runs in a wide font stack, so the estimate is about 30. 45 leaves half again as headroom. The site check is a
+    # step here, not a job of its own, because only gates and smoke are required status checks of protect-main.
+    timeout-minutes: 45
     env:
       # Browsers and their system libs come from the Playwright image, so the
       # smoke run and the baselines render with the same pinned browsers (docker
@@ -98,10 +101,12 @@ jobs:
         run: '"$RUNNER_TEMP/pw-node" scripts/check_alert_action.mjs'
       - name: A CardFooter wraps its buttons and a long label inside the card, and a short label keeps the Button's size
         run: '"$RUNNER_TEMP/pw-node" scripts/check_card_footer.mjs'
+      - name: The docs site fits a 320px phone, keeps its 1280px row, and does not scroll sideways at any of 37 widths
+        run: '"$RUNNER_TEMP/pw-node" scripts/check_site_320.mjs'
       - name: The action buttons of Confirmation, ToolCall, Item, AlertDialog, Questionnaire and Hero stay inside their container, and a short label keeps its size
         run: '"$RUNNER_TEMP/pw-node" scripts/check_actions_wrap.mjs'
-      - name: The docs site fits a 320px phone, with a mouse and a touch screen, light and dark, and keeps its 1280px row
-        run: '"$RUNNER_TEMP/pw-node" scripts/check_site_320.mjs'
+      - name: The component pages show their Indonesian guidance in Indonesian mode only
+        run: '"$RUNNER_TEMP/pw-node" scripts/check_site_guidance_id.mjs'
       - name: Dialog, Drawer and Popover open from the keyboard, trap or route Tab, close on Escape and lock the page scroll
         run: '"$RUNNER_TEMP/pw-node" scripts/check_overlay_keyboard.mjs'
       - name: A stacked hero pair of buttons has one width

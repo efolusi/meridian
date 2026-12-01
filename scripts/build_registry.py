@@ -94,6 +94,11 @@ def _registry_deps(jsx, name_of_source):
         dep = name_of_source.get(rel)
         if dep:
             deps.add(dep)
+    # A container that sets data-wrap-buttons relies on the wrap rules that live in Button's CSS (MD224), without importing Button.
+    if "data-wrap-buttons" in jsx.read_text():
+        button = name_of_source.get(BUTTON_SOURCE)
+        if button:
+            deps.add(button)
     return sorted(deps)
 
 
@@ -101,6 +106,7 @@ def _registry_deps(jsx, name_of_source):
 # site serves them, so the registry ships a generated stand-in at the same target.
 REG_SRC = ROOT / "registry"
 ICON_SOURCE = "components/icons/Icon.jsx"
+BUTTON_SOURCE = "components/forms/Button.jsx"
 FONT_CDN = "https://cdn.jsdelivr.net/npm/@efolusi/meridian-tokens@{version}/assets/fonts/"
 
 
