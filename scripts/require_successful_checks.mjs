@@ -4,6 +4,10 @@ import { pathToFileURL } from 'node:url';
 
 const TERMINAL = new Set(['completed']);
 
+// Longer than the slowest checks.yml job (45 minutes) plus queue time. The timeouts of the jobs that call this
+// script (publish build, production deploy) must stay above this wait plus their own work: tests/checks-wait.test.mjs.
+export const DEFAULT_TIMEOUT_MS = 60 * 60_000;
+
 export function selectExactRun(runs, sha) {
   const exact = runs
     .filter(run => run?.head_sha === sha && run?.event === 'push')
@@ -15,7 +19,7 @@ export async function requireSuccessfulChecks({
   repository,
   sha,
   token,
-  timeoutMs = 20 * 60_000,
+  timeoutMs = DEFAULT_TIMEOUT_MS,
   intervalMs = 10_000,
   retryBaseMs = 2_000,
   retryMaxMs = 30_000,
@@ -82,6 +86,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     repository: process.env.GITHUB_REPOSITORY ?? '',
     sha: process.env.GITHUB_SHA ?? '',
     token: process.env.GITHUB_TOKEN ?? '',
-    timeoutMs: Number(process.env.CHECKS_GATE_TIMEOUT_MS ?? 20 * 60_000),
+    timeoutMs: Number(process.env.CHECKS_GATE_TIMEOUT_MS ?? DEFAULT_TIMEOUT_MS),
   });
 }
