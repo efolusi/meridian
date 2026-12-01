@@ -6,8 +6,10 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 const registry = (name) => JSON.parse(readFileSync(`site/registry/${name}.json`, 'utf8'));
-// The newest release section: the text between the first "## v" heading and the second.
-const newest = readFileSync('CHANGELOG.md', 'utf8').split(/^## v\d/m)[1];
+// The v2.9.5 section, which holds the MD247 entry: the text between its "## v2.9.5" heading and the next "## v" heading.
+const newest = readFileSync('CHANGELOG.md', 'utf8')
+  .split(/^## v/m)
+  .find((section) => section.startsWith('2.9.5 '));
 
 describe('a scene where only the hook decides', () => {
   const script = readFileSync('scripts/check_actions_wrap.mjs', 'utf8');
@@ -23,8 +25,14 @@ describe('a scene where only the hook decides', () => {
 });
 
 describe('the registry items of the containers that set the hook', () => {
-  it.each(['card', 'alert', 'item', 'hero', 'alertdialog'])('%s lists button.json', (name) => {
+  it.each(['card', 'alert', 'item', 'hero', 'alertdialog', 'dialog', 'siteheader'])('%s lists button.json', (name) => {
     expect(registry(name).registryDependencies.some((url) => url.endsWith('/button.json'))).toBe(true);
+  });
+
+  // Drawer and Sheet reuse the Dialog footer, so they reach button.json through dialog.json.
+  it.each(['drawer', 'sheet'])('%s lists dialog.json, which lists button.json', (name) => {
+    expect(registry(name).registryDependencies.some((url) => url.endsWith('/dialog.json'))).toBe(true);
+    expect(registry('dialog').registryDependencies.some((url) => url.endsWith('/button.json'))).toBe(true);
   });
 
   it('the generator derives it from the attribute, not from a list', () => {

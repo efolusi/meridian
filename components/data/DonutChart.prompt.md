@@ -6,4 +6,4 @@ Donut with center figure + legend; hover highlights a slice. Slices take `--char
 ]} />
 ```
 
-The figure and the legend share a row; in a column too narrow for both, the legend moves below the figure.
+The figure and the legend share a row; in a column too narrow for both, the legend moves below the figure. The legend keeps the width of its longest label and does not shrink beside the figure, so a label of about 40 characters moves it below the figure even in a 400px column.

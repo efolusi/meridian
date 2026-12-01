@@ -125,6 +125,6 @@ describe('the browser check', () => {
     'toast',
     'featurecard',
   ])('has a scene for %s', (scene) => {
-    expect(script).toMatch(new RegExp(`\\n  ${scene}: \\{`));
+    expect(script).toMatch(new RegExp(`\\n  ${scene}: (\\{|panelFooter\\()`));
   });
 });

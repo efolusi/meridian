@@ -103,7 +103,7 @@ jobs:
         run: '"$RUNNER_TEMP/pw-node" scripts/check_card_footer.mjs'
       - name: The docs site fits a 320px phone, keeps its 1280px row, and does not scroll sideways at any of 37 widths
         run: '"$RUNNER_TEMP/pw-node" scripts/check_site_320.mjs'
-      - name: The action buttons of Confirmation, ToolCall, Item, AlertDialog, Questionnaire and Hero stay inside their container, and a short label keeps its size
+      - name: The action buttons of Confirmation, ToolCall, Item, AlertDialog, Questionnaire, Hero, Dialog, Drawer, Sheet (every side), Card, SiteHeader, Banner, Toast and FeatureCard stay inside their container, the DonutChart row wraps, and a short label keeps its size
         run: '"$RUNNER_TEMP/pw-node" scripts/check_actions_wrap.mjs'
       - name: The component pages show their Indonesian guidance in Indonesian mode only
         run: '"$RUNNER_TEMP/pw-node" scripts/check_site_guidance_id.mjs'
