@@ -5,8 +5,15 @@
 // re-render or route on the client keep working.
 // CSP: no eval, no HTML strings, no style attributes; values go through the CSSOM.
 import {
-  LABELS, THEME_CHANGE_EVENT, THEME_PREFERENCES, THEME_STORAGE_KEY,
-  applyTheme, readThemePreference, resolveTheme, swapTheme, writeThemePreference,
+  LABELS,
+  THEME_CHANGE_EVENT,
+  THEME_PREFERENCES,
+  THEME_STORAGE_KEY,
+  applyTheme,
+  readThemePreference,
+  resolveTheme,
+  swapTheme,
+  writeThemePreference,
 } from './theme.js';
 
 const MARQUEE_LABELS = {
@@ -28,7 +35,8 @@ const closedLabel = new WeakMap();
 const MARQUEE = '[data-slot="marquee"]';
 const active = new WeakMap();
 
-const langOf = (el) => ((el.closest('[lang]')?.getAttribute('lang') || '').toLowerCase().startsWith('id') ? 'id' : 'en');
+const langOf = (el) =>
+  (el.closest('[lang]')?.getAttribute('lang') || '').toLowerCase().startsWith('id') ? 'id' : 'en';
 const otherOf = (shown) => THEME_PREFERENCES.find((t) => t !== shown);
 
 function labelToggles(root) {
@@ -57,12 +65,19 @@ function prepareMarquees(root) {
       marquee.style.setProperty('--ef-marquee-duration', duration);
     }
     const button = marquee.querySelector('.ef-marquee__pause');
-    if (button && !button.hasAttribute('aria-label')) setPaused(marquee, button, button.getAttribute('aria-pressed') === 'true');
+    if (button && !button.hasAttribute('aria-label'))
+      setPaused(marquee, button, button.getAttribute('aria-pressed') === 'true');
   }
 }
 
 // What SiteHeader does with its own state, for the same markup without React: the panel, aria-expanded, the button's name and
 // focus (into the panel on opening, back to the button on closing unless focus already left for the page).
+// The panel is as high as the room under the bar: the bar's real bottom edge is read, so a banner above the bar is accounted for.
+function setBarBottom(button) {
+  const bar = button.closest('[data-slot="site-header"]');
+  bar?.style.setProperty('--ef-site-header-bottom', `${Math.ceil(bar.getBoundingClientRect().bottom)}px`);
+}
+
 function setMenu(button, open, restoreFocus = true) {
   const panel = button.ownerDocument.getElementById(button.getAttribute('aria-controls') || '');
   if (open) {
@@ -76,8 +91,10 @@ function setMenu(button, open, restoreFocus = true) {
   }
   button.setAttribute('aria-expanded', String(open));
   panel?.toggleAttribute('data-open', open);
-  if (open) panel?.querySelector(FOCUSABLE)?.focus();
-  else if (restoreFocus) button.focus();
+  if (open) {
+    setBarBottom(button);
+    panel?.querySelector(FOCUSABLE)?.focus({ preventScroll: true });
+  } else if (restoreFocus) button.focus({ preventScroll: true });
 }
 
 const menuOf = (el) => el.closest('[data-slot="site-header"]')?.querySelector('.ef-site-header__menu');
@@ -89,9 +106,13 @@ export function init(root = document) {
   const refresh = () => {
     labelToggles(root);
     prepareMarquees(root);
-    for (const header of root.querySelectorAll('[data-slot="site-header"]')) header.toggleAttribute('data-scrolled', win.scrollY > 4);
+    for (const header of root.querySelectorAll('[data-slot="site-header"]'))
+      header.toggleAttribute('data-scrolled', win.scrollY > 4);
   };
-  const sync = () => { applyTheme(readThemePreference()); labelToggles(root); };
+  const sync = () => {
+    applyTheme(readThemePreference());
+    labelToggles(root);
+  };
   if (active.has(root)) {
     sync();
     refresh();
@@ -112,7 +133,10 @@ export function init(root = document) {
     }
     // A tap on the scrim, or choosing a link or an action in the panel, closes the menu. A switch of the settings group, such as the
     // theme button, keeps it open.
-    const closing = target.closest(SCRIM) || target.closest(PANEL_LINK) || (target.closest(PANEL_BUTTON) && !target.closest(PANEL_SETTINGS) ? target : null);
+    const closing =
+      target.closest(SCRIM) ||
+      target.closest(PANEL_LINK) ||
+      (target.closest(PANEL_BUTTON) && !target.closest(PANEL_SETTINGS) ? target : null);
     const owner = closing ? menuOf(closing) : null;
     if (owner?.getAttribute('aria-expanded') === 'true') {
       setMenu(owner, false);
@@ -134,21 +158,35 @@ export function init(root = document) {
     const open = header?.querySelector(`${MENU}[aria-expanded="true"]`);
     if (open && e.relatedTarget instanceof Element && !header.contains(e.relatedTarget)) setMenu(open, false, false);
   };
+  const onResize = () => {
+    for (const open of root.querySelectorAll(`${MENU}[aria-expanded="true"]`)) setBarBottom(open);
+  };
   const narrow = win.matchMedia?.(NARROW);
   // A window widened with the menu open: the panel is gone, so the state goes with it.
   const onNarrow = () => {
     if (narrow.matches) return;
     for (const open of root.querySelectorAll(`${MENU}[aria-expanded="true"]`)) setMenu(open, false, false);
   };
-  const onStorage = (e) => { if (e.key === null || e.key === THEME_STORAGE_KEY) sync(); };
-  const onScroll = () => { for (const h of root.querySelectorAll('[data-slot="site-header"]')) h.toggleAttribute('data-scrolled', win.scrollY > 4); };
+  const onStorage = (e) => {
+    if (e.key === null || e.key === THEME_STORAGE_KEY) sync();
+  };
+  const onScroll = () => {
+    for (const h of root.querySelectorAll('[data-slot="site-header"]'))
+      h.toggleAttribute('data-scrolled', win.scrollY > 4);
+  };
   // With no choice yet, follow the device. Nothing is stored.
   const media = win.matchMedia?.('(prefers-color-scheme: dark)');
-  const onMedia = () => { if (!readThemePreference()) { swapTheme(() => applyTheme(null)); labelToggles(root); } };
+  const onMedia = () => {
+    if (!readThemePreference()) {
+      swapTheme(() => applyTheme(null));
+      labelToggles(root);
+    }
+  };
   const observer = new win.MutationObserver(refresh);
 
   root.addEventListener('click', onClick);
   root.addEventListener('focusout', onFocusOut);
+  win.addEventListener('resize', onResize);
   narrow?.addEventListener('change', onNarrow);
   doc.addEventListener('keydown', onKey);
   win.addEventListener(THEME_CHANGE_EVENT, sync);
@@ -162,6 +200,7 @@ export function init(root = document) {
   const cleanup = () => {
     root.removeEventListener('click', onClick);
     root.removeEventListener('focusout', onFocusOut);
+    win.removeEventListener('resize', onResize);
     narrow?.removeEventListener('change', onNarrow);
     doc.removeEventListener('keydown', onKey);
     win.removeEventListener(THEME_CHANGE_EVENT, sync);

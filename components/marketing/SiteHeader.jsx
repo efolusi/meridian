@@ -29,7 +29,7 @@ const CSS = `
      and the page behind it does not scroll (its scroll position stays). Above 860px none of this applies, so a window widened while
      the menu is open lets go of the page again. */
   html:has(.ef-site-header__panel[data-open]){overflow:hidden}
-  .ef-site-header__panel[data-open]{display:flex;flex-direction:column;gap:var(--space-5);position:absolute;z-index:1;inset-inline:0;inset-block-start:100%;max-block-size:calc(100vh - 100%);max-block-size:calc(100dvh - 100%);overflow-y:auto;overscroll-behavior:contain;padding:var(--space-3) var(--space-6) var(--space-6);background:var(--surface-page);border-block:1px solid var(--border-default);box-shadow:var(--shadow-md)}
+  .ef-site-header__panel[data-open]{display:flex;flex-direction:column;gap:var(--space-5);position:absolute;z-index:1;inset-inline:0;inset-block-start:100%;max-block-size:calc(100vh - var(--ef-site-header-bottom,100%));max-block-size:calc(100dvh - var(--ef-site-header-bottom,100%));overflow-y:auto;overscroll-behavior:contain;padding:var(--space-3) var(--space-6) var(--space-6);background:var(--surface-page);border-block:1px solid var(--border-default);box-shadow:var(--shadow-md)}
   .ef-site-header__panel[data-open]~.ef-site-header__scrim{display:block;position:absolute;z-index:0;inset-inline:0;inset-block-start:100%;block-size:100vh;block-size:100dvh;background:var(--overlay-scrim)}
   .ef-site-header__panel-nav{display:flex;flex-direction:column;gap:var(--space-1)}
   .ef-site-header__panel .ef-site-header__link{min-height:var(--tap-min);padding-inline:var(--space-2);border-radius:var(--radius-sm)}
@@ -45,13 +45,43 @@ const CSS = `
 `;
 
 const LABELS = {
-  en: { menu: 'Menu', close: 'Close menu', skip: 'Skip to content', nav: 'Main', settings: 'Settings', language: 'Language', theme: 'Theme' },
-  id: { menu: 'Menu', close: 'Tutup menu', skip: 'Lewati ke konten', nav: 'Utama', settings: 'Pengaturan', language: 'Bahasa', theme: 'Tema' },
+  en: {
+    menu: 'Menu',
+    close: 'Close menu',
+    skip: 'Skip to content',
+    nav: 'Main',
+    settings: 'Settings',
+    language: 'Language',
+    theme: 'Theme',
+  },
+  id: {
+    menu: 'Menu',
+    close: 'Tutup menu',
+    skip: 'Lewati ke konten',
+    nav: 'Utama',
+    settings: 'Pengaturan',
+    language: 'Bahasa',
+    theme: 'Tema',
+  },
 };
 const FOCUSABLE = 'a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])';
 
 export const SiteHeader = React.forwardRef(function SiteHeader(
-  { brand, brandHref = '/', brandLabel, links = [], actions, languageSwitch, themeToggle, linkComponent, lang = 'en', labels, skipHref = '#main', className, ...rest },
+  {
+    brand,
+    brandHref = '/',
+    brandLabel,
+    links = [],
+    actions,
+    languageSwitch,
+    themeToggle,
+    linkComponent,
+    lang = 'en',
+    labels,
+    skipHref = '#main',
+    className,
+    ...rest
+  },
   ref,
 ) {
   injectEfCss('ef-css-site-header', CSS);
@@ -70,22 +100,35 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Closing hands focus back to the menu button, except when focus already left for the page or the window got wide.
+  // Closing hands focus back to the menu button, except when focus already left for the page or the window got wide. Focus never scrolls
+  // the page (a page with scroll-padding-top would jump).
   const close = (restoreFocus = true) => {
     setOpen(false);
-    if (restoreFocus) menuRef.current?.focus();
+    if (restoreFocus) menuRef.current?.focus({ preventScroll: true });
+  };
+  // The panel is as high as the room under the bar: the bar's real bottom edge is read, so a banner above the bar is accounted for.
+  const measureBar = () => {
+    const bar = menuRef.current?.closest('[data-slot="site-header"]');
+    bar?.style.setProperty('--ef-site-header-bottom', `${Math.ceil(bar.getBoundingClientRect().bottom)}px`);
   };
 
   React.useEffect(() => {
     if (!open) return undefined;
-    panelRef.current?.querySelector(FOCUSABLE)?.focus();
-    const onKey = (e) => { if (e.key === 'Escape') close(); };
+    measureBar();
+    panelRef.current?.querySelector(FOCUSABLE)?.focus({ preventScroll: true });
+    const onKey = (e) => {
+      if (e.key === 'Escape') close();
+    };
     const wide = window.matchMedia?.('(max-width: 860px)');
-    const onWide = () => { if (!wide.matches) close(false); };
+    const onWide = () => {
+      if (!wide.matches) close(false);
+    };
     document.addEventListener('keydown', onKey);
+    window.addEventListener('resize', measureBar);
     wide?.addEventListener('change', onWide);
     return () => {
       document.removeEventListener('keydown', onKey);
+      window.removeEventListener('resize', measureBar);
       wide?.removeEventListener('change', onWide);
     };
   }, [open]);
@@ -96,40 +139,108 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
     else if (ref) ref.current = node;
   };
   // Tabbing out of the open menu into the page closes it. A click on the scrim has no focus target, so it is the scrim's own handler.
-  const onBlur = (e) => { rest.onBlur?.(e); if (open && e.relatedTarget && !headerRef.current?.contains(e.relatedTarget)) close(false); };
+  const onBlur = (e) => {
+    rest.onBlur?.(e);
+    if (open && e.relatedTarget && !headerRef.current?.contains(e.relatedTarget)) close(false);
+  };
   // Choosing a link or an action closes the menu; a switch of the settings group, such as the theme button, keeps it open.
   const onPanelClick = (e) => {
     const el = e.target instanceof Element ? e.target : null;
-    if (el && (el.closest('a[href]') || (el.closest('button') && !el.closest('.ef-site-header__panel-settings')))) close();
+    if (el && (el.closest('a[href]') || (el.closest('button') && !el.closest('.ef-site-header__panel-settings'))))
+      close();
   };
-  const navLinks = () => links.map((l) => (
-    renderLink(linkComponent, { key: l.href, className: 'ef-site-header__link', href: l.href, 'aria-current': l.current ? 'page' : undefined }, l.label)
-  ));
+  const navLinks = () =>
+    links.map((l) =>
+      renderLink(
+        linkComponent,
+        {
+          key: l.href,
+          className: 'ef-site-header__link',
+          href: l.href,
+          'aria-current': l.current ? 'page' : undefined,
+        },
+        l.label,
+      ),
+    );
   const hasSettings = Boolean(languageSwitch || themeToggle);
 
   return (
     <>
       <SkipLink href={skipHref}>{text.skip}</SkipLink>
-      <header {...rest} ref={setRefs} onBlur={onBlur} data-slot="site-header" data-scrolled={scrolled ? '' : undefined} className={`ef-site-header${className ? ` ${className}` : ''}`}>
+      <header
+        {...rest}
+        ref={setRefs}
+        onBlur={onBlur}
+        data-slot="site-header"
+        data-scrolled={scrolled ? '' : undefined}
+        className={`ef-site-header${className ? ` ${className}` : ''}`}
+      >
         <div className="ef-site-header__inner">
-          {renderLink(linkComponent, { className: 'ef-site-header__brand', href: brandHref, 'aria-label': brandLabel }, brand)}
-          <nav className="ef-site-header__nav" aria-label={text.nav}>{navLinks()}</nav>
-          <div className="ef-site-header__actions" data-wrap-buttons="">{languageSwitch}{themeToggle}{actions}</div>
-          <button ref={menuRef} type="button" className="ef-site-header__menu" aria-expanded={open} aria-controls={panelId} aria-label={open ? text.close : text.menu} onClick={() => (open ? close() : setOpen(true))}>
+          {renderLink(
+            linkComponent,
+            { className: 'ef-site-header__brand', href: brandHref, 'aria-label': brandLabel },
+            brand,
+          )}
+          <nav className="ef-site-header__nav" aria-label={text.nav}>
+            {navLinks()}
+          </nav>
+          <div className="ef-site-header__actions" data-wrap-buttons="">
+            {languageSwitch}
+            {themeToggle}
+            {actions}
+          </div>
+          <button
+            ref={menuRef}
+            type="button"
+            className="ef-site-header__menu"
+            aria-expanded={open}
+            aria-controls={panelId}
+            aria-label={open ? text.close : text.menu}
+            onClick={() => (open ? close() : setOpen(true))}
+          >
             <Icon name={open ? 'x' : 'menu'} size={20} aria-hidden="true" />
           </button>
         </div>
-        <div ref={panelRef} id={panelId} className="ef-site-header__panel" data-open={open ? '' : undefined} onClick={onPanelClick}>
-          {links.length ? <nav className="ef-site-header__panel-nav" aria-label={text.menu}>{navLinks()}</nav> : null}
-          {actions ? <div className="ef-site-header__panel-actions" data-wrap-buttons="">{actions}</div> : null}
+        <div
+          ref={panelRef}
+          id={panelId}
+          className="ef-site-header__panel"
+          data-open={open ? '' : undefined}
+          onClick={onPanelClick}
+        >
+          {links.length ? (
+            <nav className="ef-site-header__panel-nav" aria-label={text.menu}>
+              {navLinks()}
+            </nav>
+          ) : null}
+          {actions ? (
+            <div className="ef-site-header__panel-actions" data-wrap-buttons="">
+              {actions}
+            </div>
+          ) : null}
           {hasSettings ? (
             <div className="ef-site-header__panel-settings" role="group" aria-label={text.settings}>
-              {languageSwitch ? <div className="ef-site-header__setting"><span className="ef-site-header__setting-label">{text.language}</span>{languageSwitch}</div> : null}
-              {themeToggle ? <div className="ef-site-header__setting"><span className="ef-site-header__setting-label">{text.theme}</span>{themeToggle}</div> : null}
+              {languageSwitch ? (
+                <div className="ef-site-header__setting">
+                  <span className="ef-site-header__setting-label">{text.language}</span>
+                  {languageSwitch}
+                </div>
+              ) : null}
+              {themeToggle ? (
+                <div className="ef-site-header__setting">
+                  <span className="ef-site-header__setting-label">{text.theme}</span>
+                  {themeToggle}
+                </div>
+              ) : null}
             </div>
           ) : null}
         </div>
-        <div className="ef-site-header__scrim" data-slot="site-header-scrim" aria-hidden="true" onClick={() => close()} />
+        <div
+          className="ef-site-header__scrim"
+          data-slot="site-header-scrim"
+          aria-hidden="true"
+          onClick={() => close()}
+        />
       </header>
     </>
   );

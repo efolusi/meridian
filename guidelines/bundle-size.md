@@ -13,9 +13,9 @@ CSS is not counted per component: `styles.css` ships every component style in on
 
 | File | Size | Gzip |
 | --- | ---: | ---: |
-| `@efolusi/meridian` | 385.9 kB | 88.5 kB |
+| `@efolusi/meridian` | 386.2 kB | 88.6 kB |
 | `dist/components.css` | 277.7 kB | 40.0 kB |
-| `_ds_bundle.js` | 965.7 kB | 179.5 kB |
+| `_ds_bundle.js` | 966.4 kB | 179.7 kB |
 
 The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the zero-build CDN bundle, which also carries each component's CSS. The root import is minified; the CSS and the CDN bundle are measured as shipped.
 
@@ -136,7 +136,7 @@ The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the
 | `marketing/Reveal.js` | Reveal | 1.4 kB | 0.8 kB |
 | `marketing/Section.js` | Section, SectionHead | 1.2 kB | 0.5 kB |
 | `marketing/SiteFooter.js` | SiteFooter | 3.0 kB | 1.1 kB |
-| `marketing/SiteHeader.js` | SiteHeader | 47.9 kB | 8.7 kB |
+| `marketing/SiteHeader.js` | SiteHeader | 48.2 kB | 8.8 kB |
 | `marketing/ThemeToggle.js` | ThemeToggle | 47.0 kB | 8.6 kB |
 | `navigation/AccountCard.js` | AccountCard | 45.8 kB | 8.0 kB |
 | `navigation/Breadcrumbs.js` | Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis | 46.0 kB | 7.7 kB |
