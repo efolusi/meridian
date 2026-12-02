@@ -115,12 +115,12 @@ describe('SiteFooter columns, socials and legal links', () => {
         legal={[{ label: 'Terms', href }]}
       />,
     );
-  const anchors = (container) =>
+  const anchors = () =>
     ['About', 'Social', 'Terms'].map((name) => ({ name, el: screen.getByRole('link', { name: new RegExp(name) }) }));
 
   it.each([...SAFE, TEL])('keeps %s in all three lists', (href) => {
-    const { container } = footer(href);
-    for (const { el } of anchors(container)) expect(el.getAttribute('href')).toBe(href);
+    footer(href);
+    for (const { el } of anchors()) expect(el.getAttribute('href')).toBe(href);
   });
 
   it.each(DANGEROUS)('draws the links for %j without an address', (href) => {
