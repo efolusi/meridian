@@ -152,9 +152,10 @@ const SAFE_SCHEMES = ['https', 'http', 'mailto'];
  * relative path (no scheme), in any letter case, and returns the address without the spaces around it. For any other
  * scheme, an empty value or a value that is not a string it returns undefined and the caller draws no such link.
  * A browser drops tabs and line breaks inside a scheme (`jav\tascript:`), so the check drops them too.
+ * `{ tel: true }` also keeps `tel:`, for a link where a phone number makes sense.
  * Lowercase: internal.
  */
-export function safeHref(value) {
+export function safeHref(value, { tel = false } = {}) {
   if (typeof value !== 'string') return undefined;
   let start = 0;
   let end = value.length;
@@ -163,7 +164,7 @@ export function safeHref(value) {
   const href = value.slice(start, end);
   if (!href) return undefined;
   const scheme = /^([a-z][a-z0-9+.-]*):/i.exec(href.replace(/[\t\n\r]/g, ''));
-  if (scheme && !SAFE_SCHEMES.includes(scheme[1].toLowerCase())) return undefined;
+  if (scheme && !SAFE_SCHEMES.includes(scheme[1].toLowerCase()) && !(tel && scheme[1].toLowerCase() === 'tel')) return undefined;
   return href;
 }
 /**

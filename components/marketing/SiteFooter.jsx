@@ -42,7 +42,7 @@ function copyrightYears(year, since, to) {
 function FooterLink({ link, text, className }) {
   const external = link.external ?? /^https?:\/\//.test(link.href);
   return (
-    <a className={className} href={link.href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} aria-label={link.ariaLabel}>
+    <a className={className} href={safeHref(link.href, { tel: true })} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} aria-label={link.ariaLabel}>
       {link.icon ?? link.label}
       {external && !link.ariaLabel ? <span className="ef-site-footer__sr"> {text.newTab}</span> : null}
     </a>

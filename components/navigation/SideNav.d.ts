@@ -16,7 +16,7 @@ export type SideNavAccountRow =
   /** A row with a label on the left and two or more pills on the right (for example Language). The product owns the value: pass the current one and change it in `onChange`. A pick keeps the menu open. */
   | { kind: 'choice'; id: string; label: string; /** A Meridian icon name drawn before the label. */ icon?: string; value: string; options: SideNavChoiceOption[]; /** Called with the picked value; not called for the one already checked. */ onChange?: (value: string) => void }
   /** A real `<a>` row (middle press and copy address work). The menu closes when it is pressed. */
-  | { kind: 'link'; id: string; label: string; icon?: string; href: string; /** Opens a new tab (`rel="noopener noreferrer"`), draws the external-link icon and adds the words of `labels.newTab` for a screen reader. */ external?: boolean }
+  | { kind: 'link'; id: string; label: string; icon?: string; /** Only https, http, mailto, tel and a relative path are used (any letter case, spaces around are trimmed); any other scheme, such as `javascript:` or `data:`, draws the row without an address. */ href: string; /** Opens a new tab (`rel="noopener noreferrer"`), draws the external-link icon and adds the words of `labels.newTab` for a screen reader. */ external?: boolean }
   /** A line between groups. Meridian adds none of its own to a menu with `account.items`. */
   | { kind: 'divider'; id?: string };
 export interface SideNavAccount {

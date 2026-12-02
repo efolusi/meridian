@@ -64,7 +64,7 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
 
   const close = () => setOpen(false);
   const navLinks = (onClick) => links.map((l) => (
-    <a key={l.href} className="ef-site-header__link" href={l.href} aria-current={l.current ? 'page' : undefined} onClick={onClick}>{l.label}</a>
+    <a key={l.href} className="ef-site-header__link" href={safeHref(l.href, { tel: true })} aria-current={l.current ? 'page' : undefined} onClick={onClick}>{l.label}</a>
   ));
 
   return (

@@ -4327,6 +4327,7 @@ The bottom row is `© {year} {name}`, then the `legal` links (terms, privacy not
 ```ts
 export interface SiteFooterLink {
   label: React.ReactNode;
+  /** Only https, http, mailto, tel and a relative path are used (any letter case, spaces around are trimmed); any other scheme, such as `javascript:` or `data:`, draws the link without an address. The same rule holds for `socials`. */
   href: string;
   /** Opens in a new tab with a hidden "(opens in a new tab)". @default true for http(s) links */
   external?: boolean;
@@ -4387,6 +4388,7 @@ The Buttons in `actions`, in the header and in the menu panel, wrap a long label
 ```ts
 export interface SiteHeaderLink {
   label: React.ReactNode;
+  /** Only https, http, mailto, tel and a relative path are used (any letter case, spaces around are trimmed); any other scheme, such as `javascript:` or `data:`, draws the link without an address. */
   href: string;
   /** Marks the page you are on (aria-current="page"). */
   current?: boolean;
@@ -4831,7 +4833,7 @@ export type SideNavAccountRow =
   /** A row with a label on the left and two or more pills on the right (for example Language). The product owns the value: pass the current one and change it in `onChange`. A pick keeps the menu open. */
   | { kind: 'choice'; id: string; label: string; /** A Meridian icon name drawn before the label. */ icon?: string; value: string; options: SideNavChoiceOption[]; /** Called with the picked value; not called for the one already checked. */ onChange?: (value: string) => void }
   /** A real `<a>` row (middle press and copy address work). The menu closes when it is pressed. */
-  | { kind: 'link'; id: string; label: string; icon?: string; href: string; /** Opens a new tab (`rel="noopener noreferrer"`), draws the external-link icon and adds the words of `labels.newTab` for a screen reader. */ external?: boolean }
+  | { kind: 'link'; id: string; label: string; icon?: string; /** Only https, http, mailto, tel and a relative path are used (any letter case, spaces around are trimmed); any other scheme, such as `javascript:` or `data:`, draws the row without an address. */ href: string; /** Opens a new tab (`rel="noopener noreferrer"`), draws the external-link icon and adds the words of `labels.newTab` for a screen reader. */ external?: boolean }
   /** A line between groups. Meridian adds none of its own to a menu with `account.items`. */
   | { kind: 'divider'; id?: string };
 export interface SideNavAccount {
@@ -4960,12 +4962,12 @@ export const SidebarSeparator: React.ForwardRefExoticComponent<React.HTMLAttribu
 export interface SidebarComposableProps extends React.HTMLAttributes<HTMLElement> { render?: React.ReactElement }
 export const SidebarGroupLabel: React.ForwardRefExoticComponent<SidebarComposableProps & React.RefAttributes<HTMLElement>>;
 export const SidebarGroupAction: React.ForwardRefExoticComponent<SidebarComposableProps & React.RefAttributes<HTMLElement>>;
-export interface SidebarMenuButtonProps extends React.HTMLAttributes<HTMLElement> { render?: React.ReactElement; href?: string; isActive?: boolean; size?: 'default' | 'sm' | 'lg'; tooltip?: React.ReactNode }
+export interface SidebarMenuButtonProps extends React.HTMLAttributes<HTMLElement> { render?: React.ReactElement; /** Only https, http, mailto and a relative path are used (any letter case, spaces around are trimmed); any other scheme, such as `javascript:`, `data:` or `tel:`, draws a button with no address. */ href?: string; isActive?: boolean; size?: 'default' | 'sm' | 'lg'; tooltip?: React.ReactNode }
 export const SidebarMenuButton: React.ForwardRefExoticComponent<SidebarMenuButtonProps & React.RefAttributes<HTMLElement>>;
 export interface SidebarMenuActionProps extends SidebarComposableProps { showOnHover?: boolean }
 export const SidebarMenuAction: React.ForwardRefExoticComponent<SidebarMenuActionProps & React.RefAttributes<HTMLElement>>;
 export const SidebarMenuBadge: React.ForwardRefExoticComponent<React.HTMLAttributes<HTMLSpanElement> & React.RefAttributes<HTMLSpanElement>>;
-export interface SidebarMenuSubButtonProps extends SidebarComposableProps { href?: string; isActive?: boolean; size?: 'sm' | 'md' }
+export interface SidebarMenuSubButtonProps extends SidebarComposableProps { /** The same rule as `SidebarMenuButton`. */ href?: string; isActive?: boolean; size?: 'sm' | 'md' }
 export const SidebarMenuSubButton: React.ForwardRefExoticComponent<SidebarMenuSubButtonProps & React.RefAttributes<HTMLElement>>;
 export interface SidebarMenuSkeletonProps extends React.HTMLAttributes<HTMLDivElement> { showIcon?: boolean }
 export const SidebarMenuSkeleton: React.ForwardRefExoticComponent<SidebarMenuSkeletonProps & React.RefAttributes<HTMLDivElement>>;
@@ -5050,6 +5052,7 @@ Use `TabBar` on phone screens for three to five top destinations. It floats abov
 export interface TabBarItem {
   id: string;
   label: React.ReactNode;
+  /** Only https, http, mailto and a relative path are used (any letter case, spaces around are trimmed); any other scheme, such as `javascript:`, `data:` or `tel:`, draws the item without an address. */
   href: string;
   /** Lucide icon name */
   icon?: string;

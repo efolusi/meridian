@@ -118,7 +118,7 @@ function ChoiceRow({ label, icon, value, options, onChange }) {
 function LinkRow({ row, text, close }) {
   const { href, label, icon, external } = row;
   return (
-    <a role="menuitem" data-slot="sidenav-menu-link" href={href} className="ef-dropdown-menu__item" {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+    <a role="menuitem" data-slot="sidenav-menu-link" href={safeHref(href, { tel: true })} className="ef-dropdown-menu__item" {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       onClick={close} onKeyDown={(event) => { if (event.key === ' ') { event.preventDefault(); event.currentTarget.click(); } }}>
       {icon ? <Icon name={icon} size={16} /> : null}
       <span className="ef-sidenav__row-text">{label}</span>

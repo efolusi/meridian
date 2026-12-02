@@ -1,16 +1,16 @@
 {
   "totals": {
     "@efolusi/meridian": {
-      "bytes": 394290,
-      "gzip": 90424
+      "bytes": 394388,
+      "gzip": 90483
     },
     "dist/components.css": {
       "bytes": 283121,
       "gzip": 40622
     },
     "_ds_bundle.js": {
-      "bytes": 986037,
-      "gzip": 183168
+      "bytes": 986458,
+      "gzip": 183301
     }
   },
   "modules": [
@@ -1193,8 +1193,8 @@
       "exports": [
         "SiteFooter"
       ],
-      "bytes": 3271,
-      "gzip": 1246
+      "bytes": 3328,
+      "gzip": 1273
     },
     {
       "module": "marketing/SiteHeader.js",
@@ -1202,8 +1202,8 @@
       "exports": [
         "SiteHeader"
       ],
-      "bytes": 47843,
-      "gzip": 8533
+      "bytes": 47900,
+      "gzip": 8562
     },
     {
       "module": "marketing/ThemeToggle.js",
@@ -1317,8 +1317,8 @@
       "exports": [
         "SideNav"
       ],
-      "bytes": 72385,
-      "gzip": 15966
+      "bytes": 72442,
+      "gzip": 15994
     },
     {
       "module": "navigation/Sidebar.js",
@@ -1348,8 +1348,8 @@
         "SidebarMenuSubButton",
         "SidebarMenuSkeleton"
       ],
-      "bytes": 53293,
-      "gzip": 10026
+      "bytes": 53663,
+      "gzip": 10232
     },
     {
       "module": "navigation/SkipLink.js",
@@ -1375,8 +1375,8 @@
       "exports": [
         "TabBar"
       ],
-      "bytes": 45347,
-      "gzip": 7556
+      "bytes": 45754,
+      "gzip": 7787
     },
     {
       "module": "navigation/Tabs.js",
@@ -1536,8 +1536,8 @@
       "exports": [
         "shared helpers"
       ],
-      "bytes": 2597,
-      "gzip": 1402
+      "bytes": 2642,
+      "gzip": 1422
     }
   ]
 }

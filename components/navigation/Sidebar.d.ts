@@ -16,12 +16,12 @@ export const SidebarSeparator: React.ForwardRefExoticComponent<React.HTMLAttribu
 export interface SidebarComposableProps extends React.HTMLAttributes<HTMLElement> { render?: React.ReactElement }
 export const SidebarGroupLabel: React.ForwardRefExoticComponent<SidebarComposableProps & React.RefAttributes<HTMLElement>>;
 export const SidebarGroupAction: React.ForwardRefExoticComponent<SidebarComposableProps & React.RefAttributes<HTMLElement>>;
-export interface SidebarMenuButtonProps extends React.HTMLAttributes<HTMLElement> { render?: React.ReactElement; href?: string; isActive?: boolean; size?: 'default' | 'sm' | 'lg'; tooltip?: React.ReactNode }
+export interface SidebarMenuButtonProps extends React.HTMLAttributes<HTMLElement> { render?: React.ReactElement; /** Only https, http, mailto and a relative path are used (any letter case, spaces around are trimmed); any other scheme, such as `javascript:`, `data:` or `tel:`, draws a button with no address. */ href?: string; isActive?: boolean; size?: 'default' | 'sm' | 'lg'; tooltip?: React.ReactNode }
 export const SidebarMenuButton: React.ForwardRefExoticComponent<SidebarMenuButtonProps & React.RefAttributes<HTMLElement>>;
 export interface SidebarMenuActionProps extends SidebarComposableProps { showOnHover?: boolean }
 export const SidebarMenuAction: React.ForwardRefExoticComponent<SidebarMenuActionProps & React.RefAttributes<HTMLElement>>;
 export const SidebarMenuBadge: React.ForwardRefExoticComponent<React.HTMLAttributes<HTMLSpanElement> & React.RefAttributes<HTMLSpanElement>>;
-export interface SidebarMenuSubButtonProps extends SidebarComposableProps { href?: string; isActive?: boolean; size?: 'sm' | 'md' }
+export interface SidebarMenuSubButtonProps extends SidebarComposableProps { /** The same rule as `SidebarMenuButton`. */ href?: string; isActive?: boolean; size?: 'sm' | 'md' }
 export const SidebarMenuSubButton: React.ForwardRefExoticComponent<SidebarMenuSubButtonProps & React.RefAttributes<HTMLElement>>;
 export interface SidebarMenuSkeletonProps extends React.HTMLAttributes<HTMLDivElement> { showIcon?: boolean }
 export const SidebarMenuSkeleton: React.ForwardRefExoticComponent<SidebarMenuSkeletonProps & React.RefAttributes<HTMLDivElement>>;
