@@ -6,7 +6,7 @@ export interface SiteFooterLink {
 }
 export interface SiteFooterProps extends React.HTMLAttributes<HTMLElement> {
   brand?: React.ReactNode;
-  /** @default '/' */
+  /** Where the brand goes. Only https, http, mailto and a relative path are used (any letter case, spaces around are trimmed); any other scheme, such as `javascript:` or `data:`, falls back to the default. @default '/' */
   brandHref?: string;
   tagline?: React.ReactNode;
   /** Link groups, each a small nav with its own heading. */

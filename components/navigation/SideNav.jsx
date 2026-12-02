@@ -6,7 +6,7 @@ import { useThemeState } from '../marketing/ThemeToggle.jsx';
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuRadioGroup, DropdownMenuRadioItem } from '../overlay/DropdownMenu.jsx';
 import { useDirection } from '../display/Direction.jsx';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../feedback/Tooltip.jsx';
-import { injectEfCss, useIsoLayoutEffect } from '../runtime/runtime.jsx';
+import { injectEfCss, safeHref, useIsoLayoutEffect } from '../runtime/runtime.jsx';
 import { AccountCard } from './AccountCard.jsx';
 const CSS = `
 .ef-sidenav{display:flex;flex-direction:column;width:240px;flex:none;overflow:hidden;background:var(--surface-subtle);border-inline-end:1px solid var(--border-default);align-self:stretch}
@@ -252,6 +252,8 @@ export function SideNav({ brand = 'Meridian', brandBadge, brandHref, logoSrc, gr
   const showToggle = collapsible && !phone && (!controlled || !!onCollapsedChange);
   const text = { ...(LABELS[lang] || LABELS.en), ...labels };
   const railTip = (label, side = 'right') => (collapsed ? <TooltipContent side={side}>{label}</TooltipContent> : null);
+  const homeHref = safeHref(brandHref);
+  const homeName = `${brand}, ${text.home}`;
   const brandMark = (
     <>
       {logoSrc ? <img src={logoSrc} alt="" width={30} height={16} className="ef-sidenav__logo" /> : null}
@@ -262,10 +264,15 @@ export function SideNav({ brand = 'Meridian', brandBadge, brandHref, logoSrc, gr
   return (
     <aside {...rest} id={id || railId} data-collapsed={collapsed ? '' : undefined} data-ready={ready ? '' : undefined} className={`ef-sidenav${className ? ' ' + className : ''}`} style={style}>
       <div className="ef-sidenav__brand">
-        {brandHref ? (
-          <a className="ef-sidenav__home" href={brandHref} aria-label={`${brand}, ${text.home}`}>
-            {brandMark}
-          </a>
+        {homeHref ? (
+          <Tooltip open={collapsed ? undefined : false}>
+            <TooltipTrigger asChild>
+              <a className="ef-sidenav__home" href={homeHref} aria-label={homeName}>
+                {brandMark}
+              </a>
+            </TooltipTrigger>
+            {railTip(homeName)}
+          </Tooltip>
         ) : brandMark}
         {brandBadge ? <Badge variant="brand" className="ef-sidenav__badge">{brandBadge}</Badge> : null}
         {showToggle ? (

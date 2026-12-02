@@ -59,7 +59,7 @@ export interface SideNavProps {
   brand?: string;
   /** An optional tag next to the brand (for example 'Console'). None by default: the head holds the brand and the collapse button only. It is hidden while the rail is collapsed. */
   brandBadge?: React.ReactNode;
-  /** Where the brand goes when pressed: the logo, the mark and the name become one real `<a href>` (middle press and copy address work; no `target`, so it opens in the same tab). Its accessible name is the brand, then the words of `labels.home` after a comma (an `aria-label` that starts with the visible name). The badge and the collapse button stay outside it. None by default: without it the brand is not a link and the head is drawn as before. Use the product's home, or the company site. */
+  /** Where the brand goes when pressed: the logo, the mark and the name become one real `<a href>` (middle press and copy address work; no `target`, so it opens in the same tab). Its accessible name is the brand, then the words of `labels.home` after a comma (an `aria-label` that starts with the visible name). The badge and the collapse button stay outside it. None by default: without it the brand is not a link and the head is drawn as before. Use the product's home, or the company site. Only https, http, mailto and a relative path are drawn (any letter case, spaces around are trimmed); any other scheme, such as `javascript:` or `data:`, draws no link, as if the prop were not given. While the rail is collapsed the link has the tooltip of the other rows (its name). */
   brandHref?: string;
   logoSrc?: string;
   groups: SideNavGroup[];
