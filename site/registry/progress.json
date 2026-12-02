@@ -30,5 +30,8 @@
   "categories": [
     "feedback"
   ],
+  "meta": {
+    "docsName": "Progress"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }

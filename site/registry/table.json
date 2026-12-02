@@ -32,5 +32,8 @@
   "categories": [
     "data"
   ],
+  "meta": {
+    "docsName": "Table"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }

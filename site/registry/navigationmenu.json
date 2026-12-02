@@ -32,5 +32,8 @@
   "categories": [
     "navigation"
   ],
+  "meta": {
+    "docsName": "NavigationMenu"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }

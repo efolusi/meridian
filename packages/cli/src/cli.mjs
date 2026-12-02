@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { DiskError, UnsafeError } from './paths.mjs';
+import { docsName } from './names.mjs';
 import { DEFAULT_REGISTRY, openRegistry, RegistryError } from './registry.mjs';
 import { npmDependencies, resolveItems } from './resolve.mjs';
 import { applyPlan, planWrites } from './write.mjs';
@@ -18,6 +19,9 @@ const HELP = `meridian: copy Meridian components into your project
 Usage:
   meridian add <name...> [options]   copy items and the items they depend on
   meridian list [options]            show every item with a one-line description
+
+Name a component by its docs name (Button, Radio, Toaster) or by its registry
+item name (button, radio-group), in any case. list prints the docs name.
 
 Options:
   --registry <url|dir>  registry folder (default ${DEFAULT_REGISTRY})
@@ -104,8 +108,9 @@ function shellArg(spec) {
 async function list(options, io) {
   const registry = await openRegistry(options.registry, { fetchImpl: io.fetchImpl });
   const items = await registry.index();
-  const width = Math.min(32, Math.max(0, ...items.map(item => item.name.length)));
-  for (const item of items) io.stdout.write(`${item.name.padEnd(width)}  ${plain(item.description)}\n`);
+  const names = items.map(docsName);
+  const width = Math.min(32, Math.max(0, ...names.map(name => name.length)));
+  items.forEach((item, index) => io.stdout.write(`${names[index].padEnd(width)}  ${plain(item.description)}\n`));
   return EXIT.OK;
 }
 
@@ -116,7 +121,7 @@ async function add(options, io) {
   const plan = await planWrites(items, dir, { overwrite: options.overwrite });
   const out = line => io.stdout.write(`${line}\n`);
 
-  out(`Items: ${items.map(item => item.name).join(', ')}`);
+  out(`Items: ${items.map(docsName).join(', ')}`);
   out(`Target: ${dir}`);
 
   const conflicts = plan.filter(entry => entry.status === 'conflict');

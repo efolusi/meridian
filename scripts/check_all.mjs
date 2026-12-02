@@ -33,6 +33,7 @@ const CONSUMER_DIR = process.env.MERIDIAN_CONSUMER_DIR ?? ''
 const GENERATORS = [
   ['python3', ['scripts/build_registry.py']],
   ['node', ['scripts/build_docs_registry.mjs']],
+  ['node', ['scripts/build_adherence_rules.mjs']],
   ['python3', ['scripts/build_tokens.py']],
   ['python3', ['scripts/build_interfaces.py']],
   ['python3', ['scripts/build_llms.py']],
@@ -60,6 +61,7 @@ const GENERATED_PATHS = [
   'site/registry',
   'site/registry.json',
   'site/registry.js',
+  '_adherence.oxlintrc.json',
   'site/interfaces.json',
   'tailwind.preset.js',
   'llms-full.txt',

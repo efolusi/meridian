@@ -30,5 +30,8 @@
   "categories": [
     "forms"
   ],
+  "meta": {
+    "docsName": "Toggle"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }

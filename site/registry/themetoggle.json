@@ -31,5 +31,8 @@
   "categories": [
     "marketing"
   ],
+  "meta": {
+    "docsName": "ThemeToggle"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }

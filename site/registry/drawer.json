@@ -32,5 +32,8 @@
   "categories": [
     "overlay"
   ],
+  "meta": {
+    "docsName": "Drawer"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }

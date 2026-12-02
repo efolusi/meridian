@@ -31,5 +31,8 @@
   "categories": [
     "display"
   ],
+  "meta": {
+    "docsName": "Card"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }

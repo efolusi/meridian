@@ -30,5 +30,8 @@
   "categories": [
     "display"
   ],
+  "meta": {
+    "docsName": "Kbd"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }

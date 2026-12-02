@@ -33,5 +33,8 @@
   "categories": [
     "dates"
   ],
+  "meta": {
+    "docsName": "Calendar"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }

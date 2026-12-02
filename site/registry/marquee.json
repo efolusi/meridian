@@ -31,5 +31,8 @@
   "categories": [
     "marketing"
   ],
+  "meta": {
+    "docsName": "Marquee"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }

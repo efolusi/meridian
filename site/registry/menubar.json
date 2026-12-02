@@ -32,5 +32,8 @@
   "categories": [
     "navigation"
   ],
+  "meta": {
+    "docsName": "Menubar"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }

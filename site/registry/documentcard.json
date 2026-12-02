@@ -31,5 +31,8 @@
   "categories": [
     "ai"
   ],
+  "meta": {
+    "docsName": "DocumentCard"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }

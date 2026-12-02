@@ -30,5 +30,8 @@
   "categories": [
     "display"
   ],
+  "meta": {
+    "docsName": "Collapsible"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }

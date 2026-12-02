@@ -74,6 +74,26 @@ def _source_to_item_name():
     } | {RUNTIME_SOURCE: RUNTIME_ITEM}, by_source
 
 
+def _docs_names():
+    """Map a component sourcePath to the name the docs catalogue lists it by.
+
+    site/registry.js is the docs catalogue (build_docs_registry.mjs keeps it).
+    A source file with no entry there is named by its file (Chart.jsx: Chart).
+    """
+    manifest = json.loads((ROOT / "_ds_manifest.json").read_text())
+    source_of = {c["name"]: c["sourcePath"] for c in manifest["components"]}
+    text = (WWW / "registry.js").read_text()
+    groups = json.loads(text[text.index("["):text.rindex(";")])
+    docs = {}
+    for group in groups:
+        for entry in group["items"]:
+            docs.setdefault(source_of[entry["name"]], []).append(entry["name"])
+    for source, names in docs.items():
+        if len(names) > 1:
+            raise SystemExit(f"{source}: the docs list {len(names)} names for one component: {', '.join(names)}")
+    return {source: names[0] for source, names in docs.items()}
+
+
 def _registry_deps(jsx, name_of_source):
     """Every other registry item this component's imports require.
 
@@ -272,6 +292,7 @@ def runtime_item(embed):
 
 def component_items(embed):
     name_of_source, by_source = _source_to_item_name()
+    docs_name_of = _docs_names()
     items = []
     for source, names in sorted(by_source.items()):
         jsx = ROOT / source
@@ -305,6 +326,8 @@ def component_items(embed):
             "registryDependencies": reg_deps,
             "files": files,
             "categories": [group],
+            # The name the docs list it by. The item name above is the install contract; this is what people see.
+            "meta": {"docsName": docs_name_of.get(source, jsx.stem)},
         }
         items.append(item)
     return items

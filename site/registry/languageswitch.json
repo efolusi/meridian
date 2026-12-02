@@ -30,5 +30,8 @@
   "categories": [
     "marketing"
   ],
+  "meta": {
+    "docsName": "LanguageSwitch"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }

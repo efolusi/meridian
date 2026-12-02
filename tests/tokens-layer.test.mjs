@@ -31,6 +31,51 @@ describe('Tailwind preset matches the token roles', () => {
   })
 })
 
+// The list under test is read from its one source, tokens/colors.css: every
+// custom property it declares whose value resolves to a colour. A family added
+// to that file has to appear in the preset with no edit to this test.
+describe('Tailwind preset carries every token colour', () => {
+  const TOKEN_FILES = ['colors', 'typography', 'spacing', 'effects']
+  const COLOUR_VALUE = /^(#[0-9a-f]{3,8}|(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix)\(.*\)|transparent|currentcolor)$/i
+  const strip = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '')
+  const declarations = (css) => [...strip(css).matchAll(/--([\w-]+)\s*:\s*([^;]+);/g)].map(([, name, value]) => [name, value.trim()])
+
+  const raw = new Map()
+  for (const file of TOKEN_FILES) {
+    for (const [name, value] of declarations(readFileSync(`tokens/${file}.css`, 'utf8'))) if (!raw.has(name)) raw.set(name, value)
+  }
+  function isColour(name, seen = new Set()) {
+    const value = raw.get(name)
+    const ref = value?.match(/^var\(--([\w-]+)\)$/)
+    if (ref && !seen.has(ref[1])) return isColour(ref[1], seen.add(name))
+    return COLOUR_VALUE.test(value ?? '')
+  }
+  const colourTokens = [...new Set(declarations(readFileSync('tokens/colors.css', 'utf8')).map(([name]) => name))].filter((name) => isColour(name))
+  const familyOf = (name) => name.split('-')[0]
+  const preset = loadPreset()
+
+  it('reads the families the hand-written list once dropped', () => {
+    const families = new Set(colourTokens.map(familyOf))
+    for (const family of ['copper', 'info', 'status', 'tone', 'field', 'state', 'avatar']) expect(families, family).toContain(family)
+  })
+
+  it('maps every colour token of every family, as var(--name)', () => {
+    const missing = colourTokens.filter((name) => preset.colors[name] !== `var(--${name})`)
+    const families = [...new Set(missing.map(familyOf))]
+    expect(missing, `preset.colors lacks tokens of the families: ${families.join(', ')}`).toEqual([])
+  })
+
+  it('keeps shadows and plain numbers out of colors', () => {
+    for (const name of ['focus-ring', 'focus-ring-danger', 'field-strength']) {
+      expect(preset.colors, `${name} is not a colour`).not.toHaveProperty(name)
+    }
+  })
+
+  it('holds nothing in colors that colors.css does not declare as a colour', () => {
+    expect(Object.keys(preset.colors).filter((name) => !colourTokens.includes(name))).toEqual([])
+  })
+})
+
 describe('tokens.json types', () => {
   const tokens = JSON.parse(readFileSync('tokens.json', 'utf8'))
 

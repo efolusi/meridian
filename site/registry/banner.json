@@ -32,5 +32,8 @@
   "categories": [
     "feedback"
   ],
+  "meta": {
+    "docsName": "Banner"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }

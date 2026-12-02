@@ -32,5 +32,8 @@
   "categories": [
     "forms"
   ],
+  "meta": {
+    "docsName": "Input"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }

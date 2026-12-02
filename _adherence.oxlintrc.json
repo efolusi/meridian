@@ -61,148 +61,104 @@
         "message": "<AccordionItem> doesn't accept that prop. Declared props: id, title, content."
       },
       {
-        "selector": "JSXOpeningElement[name.name='AspectRatio'] > JSXAttribute > JSXIdentifier[name!=/^(?:ratio|children|style|className|key|ref|className|style|children)$/]",
-        "message": "<AspectRatio> doesn't accept that prop. Declared props: ratio, children, style, className."
-      },
-      {
-        "selector": "JSXOpeningElement[name.name='Banner'] > JSXAttribute > JSXIdentifier[name!=/^(?:tone|icon|action|onAction|onDismiss|children|style|className|key|ref|className|style|children)$/]",
-        "message": "<Banner> doesn't accept that prop. Declared props: tone, icon, action, onAction, onDismiss, children, style, className."
+        "selector": "JSXOpeningElement[name.name='Banner'] > JSXAttribute > JSXIdentifier[name!=/^(?:tone|icon|action|onDismiss|children|style|className|key|ref)$/]",
+        "message": "<Banner> doesn't accept that prop. Declared props: tone, icon, action, onDismiss, children, style, className."
       },
       {
         "selector": "JSXOpeningElement[name.name='Banner'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:neutral|brand|warning|danger)$/]",
         "message": "<Banner> tone must be one of 'neutral' | 'brand' | 'warning' | 'danger'."
       },
       {
-        "selector": "JSXOpeningElement[name.name='BarChart'] > JSXAttribute > JSXIdentifier[name!=/^(?:data|height|highlightLast|labels|formatValue|style|className|key|ref|className|style|children)$/]",
-        "message": "<BarChart> doesn't accept that prop. Declared props: data, height, highlightLast, labels, formatValue, style, className."
+        "selector": "JSXOpeningElement[name.name='BarChart'] > JSXAttribute > JSXIdentifier[name!=/^(?:data|height|highlightLast|labels|format|locale|aria-label|style|className|key|ref|children)$/]",
+        "message": "<BarChart> doesn't accept that prop. Declared props: data, height, highlightLast, labels, format, locale, aria-label, style, className."
       },
       {
         "selector": "JSXOpeningElement[name.name='BreadcrumbItem'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|href|onClick|key|ref|className|style|children)$/]",
         "message": "<BreadcrumbItem> doesn't accept that prop. Declared props: label, href, onClick."
       },
       {
-        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|size|iconLeft|iconRight|fullWidth|loading|children|key|ref|className|style|children)$/]",
-        "message": "<Button> doesn't accept that prop. Declared props: variant, size, iconLeft, iconRight, fullWidth, loading, children."
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:default|ghost|secondary|link|primary|danger|brand|band)$/]",
+        "message": "<Button> variant must be one of 'default' | 'ghost' | 'secondary' | 'link' | 'primary' | 'danger' | 'brand' | 'band'."
       },
       {
-        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:primary|secondary|ghost|danger|brand)$/]",
-        "message": "<Button> variant must be one of 'primary' | 'secondary' | 'ghost' | 'danger' | 'brand'."
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:default|xs|sm|lg|icon|icon-xs|icon-sm|icon-lg|md|xl)$/]",
+        "message": "<Button> size must be one of 'default' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg' | 'md' | 'xl'."
       },
       {
-        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:sm|md|lg)$/]",
-        "message": "<Button> size must be one of 'sm' | 'md' | 'lg'."
-      },
-      {
-        "selector": "JSXOpeningElement[name.name='ButtonGroup'] > JSXAttribute > JSXIdentifier[name!=/^(?:children|key|ref|className|style|children)$/]",
-        "message": "<ButtonGroup> doesn't accept that prop. Declared props: children."
-      },
-      {
-        "selector": "JSXOpeningElement[name.name='ButtonTile'] > JSXAttribute > JSXIdentifier[name!=/^(?:icon|title|description|selected|disabled|onClick|style|className|key|ref|className|style|children)$/]",
+        "selector": "JSXOpeningElement[name.name='ButtonTile'] > JSXAttribute > JSXIdentifier[name!=/^(?:icon|title|description|selected|disabled|onClick|style|className|key|ref|children)$/]",
         "message": "<ButtonTile> doesn't accept that prop. Declared props: icon, title, description, selected, disabled, onClick, style, className."
       },
       {
-        "selector": "JSXOpeningElement[name.name='Calendar'] > JSXAttribute > JSXIdentifier[name!=/^(?:value|onChange|style|className|key|ref|className|style|children)$/]",
-        "message": "<Calendar> doesn't accept that prop. Declared props: value, onChange, style, className."
-      },
-      {
-        "selector": "JSXOpeningElement[name.name='Carousel'] > JSXAttribute > JSXIdentifier[name!=/^(?:orientation|opts|plugins|setApi|children|dir|role|aria-label|aria-labelledby|className|style|id|tabIndex|onKeyDown|key|ref)$/]",
-        "message": "<Carousel> accepts the stable composition props orientation, opts, plugins, setApi, children, and native region attributes."
-      },
-      {
-        "selector": "JSXOpeningElement[name.name='ChatMessage'] > JSXAttribute > JSXIdentifier[name!=/^(?:role|name|time|streaming|actions|children|style|className|key|ref|className|style|children)$/]",
-        "message": "<ChatMessage> doesn't accept that prop. Declared props: role, name, time, streaming, actions, children, style, className."
+        "selector": "JSXOpeningElement[name.name='ChatMessage'] > JSXAttribute > JSXIdentifier[name!=/^(?:role|name|time|streaming|actions|onCopy|onRetry|children|style|className|key|ref)$/]",
+        "message": "<ChatMessage> doesn't accept that prop. Declared props: role, name, time, streaming, actions, onCopy, onRetry, children, style, className."
       },
       {
         "selector": "JSXOpeningElement[name.name='ChatMessage'] > JSXAttribute[name.name='role'] > Literal[value!=/^(?:user|assistant|system)$/]",
         "message": "<ChatMessage> role must be one of 'user' | 'assistant' | 'system'."
       },
       {
-        "selector": "JSXOpeningElement[name.name='Checkbox'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|description|key|ref|className|style|children)$/]",
-        "message": "<Checkbox> doesn't accept that prop. Declared props: label, description."
+        "selector": "JSXOpeningElement[name.name='CodeBlock'] > JSXAttribute > JSXIdentifier[name!=/^(?:lang|title|maxHeight|clip|clipHeight|children|style|className|key|ref)$/]",
+        "message": "<CodeBlock> doesn't accept that prop. Declared props: lang, title, maxHeight, clip, clipHeight, children, style, className."
       },
       {
-        "selector": "JSXOpeningElement[name.name='CodeBlock'] > JSXAttribute > JSXIdentifier[name!=/^(?:lang|title|maxHeight|children|style|className|key|ref|className|style|children)$/]",
-        "message": "<CodeBlock> doesn't accept that prop. Declared props: lang, title, maxHeight, children, style, className."
-      },
-      {
-        "selector": "JSXOpeningElement[name.name='Confirmation'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|description|tone|state|defaultState|onStateChange|icon|approveLabel|rejectLabel|approvedNote|rejectedNote|children|style|className|key|ref|className|style|children)$/]",
-        "message": "<Confirmation> doesn't accept that prop. Declared props: title, description, tone, state, defaultState, onStateChange, icon, approveLabel, rejectLabel, approvedNote, rejectedNote, children, style, className."
+        "selector": "JSXOpeningElement[name.name='Confirmation'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|description|tone|status|defaultStatus|onStatusChange|icon|approveLabel|rejectLabel|approvedNote|rejectedNote|children|style|className|key|ref)$/]",
+        "message": "<Confirmation> doesn't accept that prop. Declared props: title, description, tone, status, defaultStatus, onStatusChange, icon, approveLabel, rejectLabel, approvedNote, rejectedNote, children, style, className."
       },
       {
         "selector": "JSXOpeningElement[name.name='Confirmation'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:default|danger)$/]",
         "message": "<Confirmation> tone must be one of 'default' | 'danger'."
       },
       {
-        "selector": "JSXOpeningElement[name.name='Confirmation'] > JSXAttribute[name.name='state'] > Literal[value!=/^(?:pending|approved|rejected)$/]",
-        "message": "<Confirmation> state must be one of 'pending' | 'approved' | 'rejected'."
-      },
-      {
-        "selector": "JSXOpeningElement[name.name='Confirmation'] > JSXAttribute[name.name='defaultState'] > Literal[value!=/^(?:pending|approved|rejected)$/]",
-        "message": "<Confirmation> defaultState must be one of 'pending' | 'approved' | 'rejected'."
-      },
-      {
-        "selector": "JSXOpeningElement[name.name='ConfirmDialog'] > JSXAttribute > JSXIdentifier[name!=/^(?:open|onClose|onConfirm|title|description|confirmLabel|cancelLabel|tone|typeToConfirm|children|key|ref|className|style|children)$/]",
-        "message": "<ConfirmDialog> doesn't accept that prop. Declared props: open, onClose, onConfirm, title, description, confirmLabel, cancelLabel, tone, typeToConfirm, children."
+        "selector": "JSXOpeningElement[name.name='ConfirmDialog'] > JSXAttribute > JSXIdentifier[name!=/^(?:open|onOpenChange|onConfirm|title|description|confirmLabel|cancelLabel|tone|typeToConfirm|children|key|ref|className|style)$/]",
+        "message": "<ConfirmDialog> doesn't accept that prop. Declared props: open, onOpenChange, onConfirm, title, description, confirmLabel, cancelLabel, tone, typeToConfirm, children."
       },
       {
         "selector": "JSXOpeningElement[name.name='ConfirmDialog'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:danger|primary)$/]",
         "message": "<ConfirmDialog> tone must be one of 'danger' | 'primary'."
       },
       {
-        "selector": "JSXOpeningElement[name.name='Conversation'] > JSXAttribute > JSXIdentifier[name!=/^(?:height|autoStick|jumpLabel|padding|children|style|className|key|ref|className|style|children)$/]",
-        "message": "<Conversation> doesn't accept that prop. Declared props: height, autoStick, jumpLabel, padding, children, style, className."
+        "selector": "JSXOpeningElement[name.name='Conversation'] > JSXAttribute > JSXIdentifier[name!=/^(?:height|autoStick|jumpLabel|padding|label|aria-label|aria-labelledby|children|style|className|key|ref)$/]",
+        "message": "<Conversation> doesn't accept that prop. Declared props: height, autoStick, jumpLabel, padding, label, aria-label, aria-labelledby, children, style, className."
       },
       {
-        "selector": "JSXOpeningElement[name.name='CopyField'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|value|secret|style|className|key|ref|className|style|children)$/]",
-        "message": "<CopyField> doesn't accept that prop. Declared props: label, value, secret, style, className."
-      },
-      {
-        "selector": "JSXOpeningElement[name.name='Divider'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|vertical|style|className|key|ref|className|style|children)$/]",
+        "selector": "JSXOpeningElement[name.name='Divider'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|vertical|style|className|key|ref|children)$/]",
         "message": "<Divider> doesn't accept that prop. Declared props: label, vertical, style, className."
       },
       {
-        "selector": "JSXOpeningElement[name.name='DocumentCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|meta|icon|collapsedHeight|defaultOpen|onCopy|actions|children|style|className|key|ref|className|style|children)$/]",
+        "selector": "JSXOpeningElement[name.name='DocumentCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|meta|icon|collapsedHeight|defaultOpen|onCopy|actions|children|style|className|key|ref)$/]",
         "message": "<DocumentCard> doesn't accept that prop. Declared props: title, meta, icon, collapsedHeight, defaultOpen, onCopy, actions, children, style, className."
       },
       {
-        "selector": "JSXOpeningElement[name.name='Drawer'] > JSXAttribute > JSXIdentifier[name!=/^(?:open|defaultOpen|onOpenChange|direction|dismissible|modal|handleOnly|children|key)$/]",
-        "message": "<Drawer> doesn't accept that prop. Declared props: open, defaultOpen, onOpenChange, direction, dismissible, modal, handleOnly, children."
+        "selector": "JSXOpeningElement[name.name='Drawer'] > JSXAttribute > JSXIdentifier[name!=/^(?:open|defaultOpen|onOpenChange|direction|dismissible|handleOnly|children|key|ref|className|style)$/]",
+        "message": "<Drawer> doesn't accept that prop. Declared props: open, defaultOpen, onOpenChange, direction, dismissible, handleOnly, children."
       },
       {
         "selector": "JSXOpeningElement[name.name='Drawer'] > JSXAttribute[name.name='direction'] > Literal[value!=/^(?:top|right|bottom|left)$/]",
         "message": "<Drawer> direction must be one of 'top' | 'right' | 'bottom' | 'left'."
       },
       {
-        "selector": "JSXOpeningElement[name.name='FeedbackBar'] > JSXAttribute > JSXIdentifier[name!=/^(?:onFeedback|copyText|onCopy|onRetry|note|style|className|key|ref|className|style|children)$/]",
+        "selector": "JSXOpeningElement[name.name='FeedbackBar'] > JSXAttribute > JSXIdentifier[name!=/^(?:onFeedback|copyText|onCopy|onRetry|note|style|className|key|ref|children)$/]",
         "message": "<FeedbackBar> doesn't accept that prop. Declared props: onFeedback, copyText, onCopy, onRetry, note, style, className."
       },
       {
-        "selector": "JSXOpeningElement[name.name='FileDrop'] > JSXAttribute > JSXIdentifier[name!=/^(?:onFiles|accept|multiple|title|hint|style|className|key|ref|className|style|children)$/]",
-        "message": "<FileDrop> doesn't accept that prop. Declared props: onFiles, accept, multiple, title, hint, style, className."
-      },
-      {
-        "selector": "JSXOpeningElement[name.name='FileTile'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|size|kind|status|progress|error|onRemove|actions|style|className|key|ref|className|style|children)$/]",
-        "message": "<FileTile> doesn't accept that prop. Declared props: name, size, kind, status, progress, error, onRemove, actions, style, className."
+        "selector": "JSXOpeningElement[name.name='FileDrop'] > JSXAttribute > JSXIdentifier[name!=/^(?:onFiles|onReject|maxSize|accept|multiple|title|hint|style|className|key|ref|children)$/]",
+        "message": "<FileDrop> doesn't accept that prop. Declared props: onFiles, onReject, maxSize, accept, multiple, title, hint, style, className."
       },
       {
         "selector": "JSXOpeningElement[name.name='FileTile'] > JSXAttribute[name.name='kind'] > Literal[value!=/^(?:image|video|audio|code|archive|doc)$/]",
         "message": "<FileTile> kind must be one of 'image' | 'video' | 'audio' | 'code' | 'archive' | 'doc'."
       },
       {
-        "selector": "JSXOpeningElement[name.name='FileTypeIcon'] > JSXAttribute > JSXIdentifier[name!=/^(?:ext|size|showExt|style|className|key|ref|className|style|children)$/]",
+        "selector": "JSXOpeningElement[name.name='FileTypeIcon'] > JSXAttribute > JSXIdentifier[name!=/^(?:ext|size|showExt|style|className|key|ref|children)$/]",
         "message": "<FileTypeIcon> doesn't accept that prop. Declared props: ext, size, showExt, style, className."
       },
       {
-        "selector": "JSXOpeningElement[name.name='HoverCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:open|defaultOpen|onOpenChange|openDelay|closeDelay|key|ref|className|style|children)$/]",
+        "selector": "JSXOpeningElement[name.name='HoverCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:open|defaultOpen|onOpenChange|openDelay|closeDelay|children|key|ref|className|style)$/]",
         "message": "<HoverCard> doesn't accept that prop. Declared props: open, defaultOpen, onOpenChange, openDelay, closeDelay, children."
       },
       {
-        "selector": "JSXOpeningElement[name.name='Icon'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|size|strokeWidth|title|className|style|key|ref|className|style|children)$/]",
+        "selector": "JSXOpeningElement[name.name='Icon'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|size|strokeWidth|title|className|style|key|ref|children)$/]",
         "message": "<Icon> doesn't accept that prop. Declared props: name, size, strokeWidth, title, className, style."
-      },
-      {
-        "selector": "JSXOpeningElement[name.name='IconButton'] > JSXAttribute > JSXIdentifier[name!=/^(?:icon|label|variant|size|key|ref|className|style|children)$/]",
-        "message": "<IconButton> doesn't accept that prop. Declared props: icon, label, variant, size."
       },
       {
         "selector": "JSXOpeningElement[name.name='IconButton'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:quiet|outline|solid)$/]",
@@ -211,30 +167,6 @@
       {
         "selector": "JSXOpeningElement[name.name='IconButton'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:sm|md|lg)$/]",
         "message": "<IconButton> size must be one of 'sm' | 'md' | 'lg'."
-      },
-      {
-        "selector": "JSXOpeningElement[name.name='Input'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|hint|error|iconLeft|size|invalid|key|ref|className|style|children)$/]",
-        "message": "<Input> doesn't accept that prop. Declared props: label, hint, error, iconLeft, size, invalid."
-      },
-      {
-        "selector": "JSXOpeningElement[name.name='Input'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:sm|md|lg)$/]",
-        "message": "<Input> size must be one of 'sm' | 'md' | 'lg'."
-      },
-      {
-        "selector": "JSXOpeningElement[name.name='Kbd'] > JSXAttribute > JSXIdentifier[name!=/^(?:children|style|className|key|ref|className|style|children)$/]",
-        "message": "<Kbd> doesn't accept that prop. Declared props: children, style, className."
-      },
-      {
-        "selector": "JSXOpeningElement[name.name='Label'] > JSXAttribute > JSXIdentifier[name!=/^(?:htmlFor|required|hint|children|style|className|key|ref|className|style|children)$/]",
-        "message": "<Label> doesn't accept that prop. Declared props: htmlFor, required, hint, children, style, className."
-      },
-      {
-        "selector": "JSXOpeningElement[name.name='Link'] > JSXAttribute > JSXIdentifier[name!=/^(?:external|icon|variant|standalone|children|key|ref|className|style|children)$/]",
-        "message": "<Link> doesn't accept that prop. Declared props: external, icon, variant, standalone, children."
-      },
-      {
-        "selector": "JSXOpeningElement[name.name='Item'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|size|render|asChild|key|ref|className|style|children)$/]",
-        "message": "<Item> doesn't accept that prop. Declared props: variant, size, render, asChild, className, style, children."
       },
       {
         "selector": "JSXOpeningElement[name.name='Item'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:default|outline|muted)$/]",
@@ -249,7 +181,7 @@
         "message": "<Link> variant must be one of 'default' | 'quiet'."
       },
       {
-        "selector": "JSXOpeningElement[name.name='Loader'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|dots|duration|children|style|className|key|ref|className|style|children)$/]",
+        "selector": "JSXOpeningElement[name.name='Loader'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|dots|duration|children|style|className|key|ref)$/]",
         "message": "<Loader> doesn't accept that prop. Declared props: variant, dots, duration, children, style, className."
       },
       {
@@ -257,11 +189,11 @@
         "message": "<Loader> variant must be one of 'pulse' | 'shimmer'."
       },
       {
-        "selector": "JSXOpeningElement[name.name='PageControl'] > JSXAttribute > JSXIdentifier[name!=/^(?:count|index|onChange|label|style|className|key|ref|className|style|children)$/]",
+        "selector": "JSXOpeningElement[name.name='PageControl'] > JSXAttribute > JSXIdentifier[name!=/^(?:count|index|onChange|label|style|className|key|ref|children)$/]",
         "message": "<PageControl> doesn't accept that prop. Declared props: count, index, onChange, label, style, className."
       },
       {
-        "selector": "JSXOpeningElement[name.name='PaymentCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|number|expiry|network|variant|frozen|style|className|key|ref|className|style|children)$/]",
+        "selector": "JSXOpeningElement[name.name='PaymentCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|number|expiry|network|variant|frozen|style|className|key|ref|children)$/]",
         "message": "<PaymentCard> doesn't accept that prop. Declared props: name, number, expiry, network, variant, frozen, style, className."
       },
       {
@@ -269,39 +201,23 @@
         "message": "<PaymentCard> variant must be one of 'espresso' | 'caramel' | 'paper'."
       },
       {
-        "selector": "JSXOpeningElement[name.name='Progress'] > JSXAttribute > JSXIdentifier[name!=/^(?:value|max|label|showValue|format|tone|style|className|key|ref|className|style|children)$/]",
-        "message": "<Progress> doesn't accept that prop. Declared props: value, max, label, showValue, format, tone, style, className."
-      },
-      {
         "selector": "JSXOpeningElement[name.name='Progress'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:default|warning|danger)$/]",
         "message": "<Progress> tone must be one of 'default' | 'warning' | 'danger'."
       },
       {
-        "selector": "JSXOpeningElement[name.name='PromptComposer'] > JSXAttribute > JSXIdentifier[name!=/^(?:value|defaultValue|onChange|onSend|placeholder|rows|disabled|attachments|hint|style|className|key|ref|className|style|children)$/]",
-        "message": "<PromptComposer> doesn't accept that prop. Declared props: value, defaultValue, onChange, onSend, placeholder, rows, disabled, attachments, hint, style, className."
+        "selector": "JSXOpeningElement[name.name='PromptComposer'] > JSXAttribute > JSXIdentifier[name!=/^(?:value|defaultValue|onChange|onSend|onAttach|onVoice|busy|onStop|placeholder|aria-label|aria-labelledby|rows|disabled|attachments|hint|style|className|key|ref|children)$/]",
+        "message": "<PromptComposer> doesn't accept that prop. Declared props: value, defaultValue, onChange, onSend, onAttach, onVoice, busy, onStop, placeholder, aria-label, aria-labelledby, rows, disabled, attachments, hint, style, className."
       },
       {
-        "selector": "JSXOpeningElement[name.name='Radio'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|description|key|ref|className|style|children)$/]",
-        "message": "<Radio> doesn't accept that prop. Declared props: label, description."
-      },
-      {
-        "selector": "JSXOpeningElement[name.name='Reasoning'] > JSXAttribute > JSXIdentifier[name!=/^(?:streaming|duration|label|defaultOpen|open|onOpenChange|children|style|className|key|ref|className|style|children)$/]",
+        "selector": "JSXOpeningElement[name.name='Reasoning'] > JSXAttribute > JSXIdentifier[name!=/^(?:streaming|duration|label|defaultOpen|open|onOpenChange|children|style|className|key|ref)$/]",
         "message": "<Reasoning> doesn't accept that prop. Declared props: streaming, duration, label, defaultOpen, open, onOpenChange, children, style, className."
       },
       {
-        "selector": "JSXOpeningElement[name.name='ScrollArea'] > JSXAttribute > JSXIdentifier[name!=/^(?:maxHeight|height|children|key|ref|className|style|children)$/]",
-        "message": "<ScrollArea> doesn't accept that prop. Declared props: maxHeight, height, children."
+        "selector": "JSXOpeningElement[name.name='Select'] > JSXAttribute > JSXIdentifier[name!=/^(?:value|defaultValue|onValueChange|open|defaultOpen|onOpenChange|disabled|name|required|children|key|ref|className|style)$/]",
+        "message": "<Select> doesn't accept that prop. Declared props: value, defaultValue, onValueChange, open, defaultOpen, onOpenChange, disabled, name, required, children."
       },
       {
-        "selector": "JSXOpeningElement[name.name='Select'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|hint|options|size|invalid|key|ref|className|style|children)$/]",
-        "message": "<Select> doesn't accept that prop. Declared props: label, hint, options, size, invalid."
-      },
-      {
-        "selector": "JSXOpeningElement[name.name='Select'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:sm|md|lg)$/]",
-        "message": "<Select> size must be one of 'sm' | 'md' | 'lg'."
-      },
-      {
-        "selector": "JSXOpeningElement[name.name='SourceCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:href|title|description|domain|favicon|icon|thumbnail|variant|onClick|style|className|key|ref|className|style|children)$/]",
+        "selector": "JSXOpeningElement[name.name='SourceCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:href|title|description|domain|favicon|icon|thumbnail|variant|onClick|style|className|key|ref|children)$/]",
         "message": "<SourceCard> doesn't accept that prop. Declared props: href, title, description, domain, favicon, icon, thumbnail, variant, onClick, style, className."
       },
       {
@@ -309,7 +225,7 @@
         "message": "<SourceCard> variant must be one of 'card' | 'plain'."
       },
       {
-        "selector": "JSXOpeningElement[name.name='Sparkline'] > JSXAttribute > JSXIdentifier[name!=/^(?:data|width|height|direction|strokeWidth|area|style|className|key|ref|className|style|children)$/]",
+        "selector": "JSXOpeningElement[name.name='Sparkline'] > JSXAttribute > JSXIdentifier[name!=/^(?:data|width|height|direction|strokeWidth|area|style|className|key|ref|children)$/]",
         "message": "<Sparkline> doesn't accept that prop. Declared props: data, width, height, direction, strokeWidth, area, style, className."
       },
       {
@@ -317,7 +233,7 @@
         "message": "<Sparkline> direction must be one of 'up' | 'down' | 'flat'."
       },
       {
-        "selector": "JSXOpeningElement[name.name='Stat'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|value|delta|direction|hint|style|className|key|ref|className|style|children)$/]",
+        "selector": "JSXOpeningElement[name.name='Stat'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|value|delta|direction|hint|style|className|key|ref|children)$/]",
         "message": "<Stat> doesn't accept that prop. Declared props: label, value, delta, direction, hint, style, className."
       },
       {
@@ -325,39 +241,19 @@
         "message": "<Stat> direction must be one of 'up' | 'down' | 'flat'."
       },
       {
-        "selector": "JSXOpeningElement[name.name='StatusDot'] > JSXAttribute > JSXIdentifier[name!=/^(?:status|statusLabel|label|pulse|style|className|key|ref|children)$/]",
-        "message": "<StatusDot> doesn't accept that prop. Declared props: status, statusLabel, label, pulse, style, className."
-      },
-      {
         "selector": "JSXOpeningElement[name.name='StatusDot'] > JSXAttribute[name.name='status'] > Literal[value!=/^(?:success|warning|danger|busy|neutral)$/]",
         "message": "<StatusDot> status must be one of 'success' | 'warning' | 'danger' | 'busy' | 'neutral'."
-      },
-      {
-        "selector": "JSXOpeningElement[name.name='Switch'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|size|key|ref|className|style|children)$/]",
-        "message": "<Switch> doesn't accept that prop. Declared props: label, size."
       },
       {
         "selector": "JSXOpeningElement[name.name='Switch'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:sm|md)$/]",
         "message": "<Switch> size must be one of 'sm' | 'md'."
       },
       {
-        "selector": "JSXOpeningElement[name.name='Tag'] > JSXAttribute > JSXIdentifier[name!=/^(?:icon|onRemove|onClick|children|key|ref|className|style|children)$/]",
-        "message": "<Tag> doesn't accept that prop. Declared props: icon, onRemove, onClick, children."
-      },
-      {
-        "selector": "JSXOpeningElement[name.name='Textarea'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|hint|error|invalid|key|ref|className|style|children)$/]",
-        "message": "<Textarea> doesn't accept that prop. Declared props: label, hint, error, invalid."
-      },
-      {
-        "selector": "JSXOpeningElement[name.name='Toggle'] > JSXAttribute > JSXIdentifier[name!=/^(?:pressed|defaultPressed|onPressedChange|variant|size|disabled|type|name|value|aria-label|aria-labelledby|onClick|children|key|ref|className|style|id|tabIndex)$/]",
-        "message": "<Toggle> accepts canonical pressed state, variant, size, native button attributes, and children."
-      },
-      {
         "selector": "JSXOpeningElement[name.name='Toggle'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:default|sm|lg)$/]",
         "message": "<Toggle> size must be one of 'default' | 'sm' | 'lg'."
       },
       {
-        "selector": "JSXOpeningElement[name.name='ToolCall'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|status|args|result|error|streaming|onApprove|onReject|approveLabel|rejectLabel|icon|defaultOpen|children|style|className|key|ref|className|style|children)$/]",
+        "selector": "JSXOpeningElement[name.name='ToolCall'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|status|args|result|error|streaming|onApprove|onReject|approveLabel|rejectLabel|icon|defaultOpen|children|style|className|key|ref)$/]",
         "message": "<ToolCall> doesn't accept that prop. Declared props: name, status, args, result, error, streaming, onApprove, onReject, approveLabel, rejectLabel, icon, defaultOpen, children, style, className."
       },
       {
@@ -365,16 +261,8 @@
         "message": "<ToolCall> status must be one of 'pending' | 'approval' | 'busy' | 'success' | 'danger'."
       },
       {
-        "selector": "JSXOpeningElement[name.name='TopNav'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|leading|children|style|className|key|ref|className|style|children)$/]",
-        "message": "<TopNav> doesn't accept that prop. Declared props: title, leading, children, style, className."
-      },
-      {
-        "selector": "JSXOpeningElement[name.name='UsageMeter'] > JSXAttribute > JSXIdentifier[name!=/^(?:used|limit|label|unit|cost|hint|warnAt|animated|format|style|className|key|ref|className|style|children)$/]",
-        "message": "<UsageMeter> doesn't accept that prop. Declared props: used, limit, label, unit, cost, hint, warnAt, animated, format, style, className."
-      },
-      {
-        "selector": "JSXOpeningElement[name.name='InputOTP'] > JSXAttribute > JSXIdentifier[name!=/^(?:maxLength|value|defaultValue|onChange|onComplete|pattern|disabled|containerClassName|children|className|style|inputMode|autoComplete|id|name|aria-label|aria-labelledby|aria-describedby|aria-invalid|key|ref)$/]",
-        "message": "<InputOTP> accepts the stable code-input props, composition children, and native input attributes."
+        "selector": "JSXOpeningElement[name.name='TopNav'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|leading|children|floating|sticky|lang|labels|style|className|key|ref)$/]",
+        "message": "<TopNav> doesn't accept that prop. Declared props: title, leading, children, floating, sticky, lang, labels, style, className."
       }
     ]
   },

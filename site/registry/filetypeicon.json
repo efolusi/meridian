@@ -31,5 +31,8 @@
   "categories": [
     "files"
   ],
+  "meta": {
+    "docsName": "FileTypeIcon"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }

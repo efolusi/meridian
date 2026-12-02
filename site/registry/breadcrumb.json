@@ -31,5 +31,8 @@
   "categories": [
     "navigation"
   ],
+  "meta": {
+    "docsName": "Breadcrumb"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }

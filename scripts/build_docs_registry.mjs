@@ -21,7 +21,8 @@ const DESCRIPTION_OVERRIDES = {
   NativeSelect: 'Browser-native select with Meridian sizing, mobile picker behavior, option, and optgroup parts.',
   Select: 'Composable custom select with controlled state, anchored content, groups, labels, separators, and keyboard navigation.',
   Avatar: 'Composable avatar with explicit image, fallback, badge, group, and group-count parts in three named sizes.',
-  Badge: 'Compact status, category, or link label with canonical variants and explicit child composition.',
+  Badge: 'Compact status, category, or link label with eleven typed variants (including accent and warning) and explicit child composition.',
+  Progress: 'Accessible 8px progress bar for usage meters and multi-step flows: determinate, complete or indeterminate.',
   LanguageSwitch: 'The language switch: one short code per language, each a link to the same page in that language with hreflang and lang; the current language is marked and is not a link. 44px targets at a coarse pointer.',
   SiteFooter: 'Marketing footer: brand and tagline, social icons, link columns, and a bottom row with the copyright (the year is computed at render), the legal links, and a language switch.',
   Card: 'Composable surface with header, title, description, action, content, and footer parts; supports compact, elevated, and interactive treatments.',
@@ -45,12 +46,79 @@ const DESCRIPTION_OVERRIDES = {
 }
 
 const componentItems = install.items.filter(item => item.type === 'registry:ui')
-const itemBySource = new Map(componentItems.map(item => [item.files.find(file => file.path.endsWith('.jsx'))?.path, item]))
+// An item is found by the source file of its component. Icon ships a copy of its
+// source under registry/, so the .d.ts path (components/icons/Icon.d.ts) names the
+// source too: without it Icon was documented with no props at all.
+const itemBySource = new Map(componentItems.flatMap(item => [
+  [item.files.find(file => file.path.endsWith('.jsx'))?.path, item],
+  ...item.files.filter(file => file.path.endsWith('.d.ts')).map(file => [file.path.replace(/\.d\.ts$/, '.jsx'), item]),
+]))
 const manifestByName = new Map(manifest.components.map(component => [component.name, component]))
 const demoNames = new Set()
 for (const file of fs.readdirSync(path.join(ROOT, 'site/examples')).filter(name => name.endsWith('.jsx'))) {
   const text = fs.readFileSync(path.join(ROOT, 'site/examples', file), 'utf8')
   for (const match of text.matchAll(/^\/\/ @demo\s+(\S+)/gm)) demoNames.add(match[1])
+}
+
+function propsOf(members, source, previous) {
+  const oldByName = new Map((previous.props || []).map(prop => [prop.n, prop]))
+  return members.flatMap(member => {
+    if (!ts.isPropertySignature(member) || !member.name || !member.type) return []
+    const propName = member.name.getText(source).replace(/^['"]|['"]$/g, '')
+    const jsdoc = ts.getJSDocCommentsAndTags(member)
+      .map(node => node.getText(source).replace(/^\/\*\*|\*\/$/g, '').replace(/^\s*\*\s?/gm, '').trim())
+      .join('\n')
+    const defaultMatch = jsdoc.match(/@default\s+([^\n]+)/)
+    const description = jsdoc.replace(/\s*@default\s+[^\n]+/, '').trim()
+    const old = oldByName.get(propName)
+    return [{
+      n: propName,
+      t: member.type.getText(source),
+      req: !member.questionToken,
+      d: description || old?.d || '',
+      def: defaultMatch?.[1]?.trim() || old?.def || null,
+    }]
+  })
+}
+
+/**
+ * A component with no `<Name>Props` interface (Dialog, Sheet, InputGroup,
+ * Empty, MessageScroller) is documented by the props type of its own exported
+ * declaration: the parameter of `export declare function Name(props: X)` or the
+ * first type argument of `ForwardRefExoticComponent<X & RefAttributes<...>>`.
+ * A local interface or alias is read for its members; any other type is listed as
+ * what the component extends. The docs never keep a hand-written table for it.
+ */
+function rootProps(source, name, previous) {
+  let root
+  for (const node of source.statements) {
+    if (ts.isFunctionDeclaration(node) && node.name?.text === name) root = node.parameters[0]?.type
+    if (ts.isVariableStatement(node)) {
+      for (const declared of node.declarationList.declarations) {
+        if (declared.name.getText(source) === name && declared.type && ts.isTypeReferenceNode(declared.type)) root = declared.type.typeArguments?.[0]
+      }
+    }
+  }
+  if (!root) return previous
+  const members = []
+  const inherited = []
+  const local = type => source.statements.find(node =>
+    (ts.isInterfaceDeclaration(node) || ts.isTypeAliasDeclaration(node)) && node.name.text === type)
+  const collect = type => {
+    if (ts.isTypeLiteralNode(type)) members.push(...type.members)
+    else if (ts.isIntersectionTypeNode(type)) type.types.forEach(collect)
+    else if (ts.isParenthesizedTypeNode(type)) collect(type.type)
+    else if (/RefAttributes\b/.test(type.getText(source))) return
+    else if (ts.isTypeReferenceNode(type) && local(type.typeName.getText(source))) {
+      const declaration = local(type.typeName.getText(source))
+      if (ts.isInterfaceDeclaration(declaration)) {
+        members.push(...declaration.members)
+        for (const clause of declaration.heritageClauses || []) inherited.push(...clause.types.map(entry => entry.getText(source)))
+      } else collect(declaration.type)
+    } else inherited.push(type.getText(source))
+  }
+  collect(root)
+  return { ext: inherited.join(' & ') || null, props: propsOf(members, source, previous) }
 }
 
 function interfaceProps(file, name, previous = { ext: null, props: [] }) {
@@ -60,7 +128,7 @@ function interfaceProps(file, name, previous = { ext: null, props: [] }) {
   const propsName = `${name}Props`
   const declaration = source.statements.find(node =>
     (ts.isInterfaceDeclaration(node) || ts.isTypeAliasDeclaration(node)) && node.name.text === propsName)
-  if (!declaration) return previous
+  if (!declaration) return rootProps(source, name, previous)
 
   const members = []
   const inherited = []
@@ -80,24 +148,7 @@ function interfaceProps(file, name, previous = { ext: null, props: [] }) {
     inherited.push(declaration.type.getText(source))
   }
 
-  const oldByName = new Map((previous.props || []).map(prop => [prop.n, prop]))
-  const props = members.flatMap(member => {
-    if (!ts.isPropertySignature(member) || !member.name || !member.type) return []
-    const propName = member.name.getText(source).replace(/^['"]|['"]$/g, '')
-    const jsdoc = ts.getJSDocCommentsAndTags(member)
-      .map(node => node.getText(source).replace(/^\/\*\*|\*\/$/g, '').replace(/^\s*\*\s?/gm, '').trim())
-      .join('\n')
-    const defaultMatch = jsdoc.match(/@default\s+([^\n]+)/)
-    const description = jsdoc.replace(/\s*@default\s+[^\n]+/, '').trim()
-    const old = oldByName.get(propName)
-    return [{
-      n: propName,
-      t: member.type.getText(source),
-      req: !member.questionToken,
-      d: description || old?.d || '',
-      def: defaultMatch?.[1]?.trim() || old?.def || null,
-    }]
-  })
+  const props = propsOf(members, source, previous)
   return { ext: inherited.join(' & ') || null, props }
 }
 

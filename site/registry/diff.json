@@ -31,5 +31,8 @@
   "categories": [
     "code"
   ],
+  "meta": {
+    "docsName": "Diff"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }

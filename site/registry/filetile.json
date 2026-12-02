@@ -33,5 +33,8 @@
   "categories": [
     "files"
   ],
+  "meta": {
+    "docsName": "FileTile"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }

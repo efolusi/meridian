@@ -29,5 +29,8 @@
   "categories": [
     "data"
   ],
+  "meta": {
+    "docsName": "Sparkline"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }

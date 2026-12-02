@@ -30,5 +30,8 @@
   "categories": [
     "ai"
   ],
+  "meta": {
+    "docsName": "Marker"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }

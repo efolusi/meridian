@@ -31,5 +31,8 @@
   "categories": [
     "ai"
   ],
+  "meta": {
+    "docsName": "MessageScroller"
+  },
   "$schema": "https://ui.shadcn.com/schema/registry-item.json"
 }
