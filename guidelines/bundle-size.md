@@ -13,9 +13,9 @@ CSS is not counted per component: `styles.css` ships every component style in on
 
 | File | Size | Gzip |
 | --- | ---: | ---: |
-| `@efolusi/meridian` | 385.9 kB | 88.4 kB |
+| `@efolusi/meridian` | 385.9 kB | 88.5 kB |
 | `dist/components.css` | 277.7 kB | 40.0 kB |
-| `_ds_bundle.js` | 964.9 kB | 179.2 kB |
+| `_ds_bundle.js` | 965.7 kB | 179.5 kB |
 
 The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the zero-build CDN bundle, which also carries each component's CSS. The root import is minified; the CSS and the CDN bundle are measured as shipped.
 
@@ -135,8 +135,8 @@ The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the
 | `marketing/Marquee.js` | Marquee | 45.1 kB | 7.7 kB |
 | `marketing/Reveal.js` | Reveal | 1.4 kB | 0.8 kB |
 | `marketing/Section.js` | Section, SectionHead | 1.2 kB | 0.5 kB |
-| `marketing/SiteFooter.js` | SiteFooter | 2.8 kB | 1.0 kB |
-| `marketing/SiteHeader.js` | SiteHeader | 47.8 kB | 8.6 kB |
+| `marketing/SiteFooter.js` | SiteFooter | 3.0 kB | 1.1 kB |
+| `marketing/SiteHeader.js` | SiteHeader | 47.9 kB | 8.7 kB |
 | `marketing/ThemeToggle.js` | ThemeToggle | 47.0 kB | 8.6 kB |
 | `navigation/AccountCard.js` | AccountCard | 45.8 kB | 8.0 kB |
 | `navigation/Breadcrumbs.js` | Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis | 46.0 kB | 7.7 kB |
@@ -160,4 +160,4 @@ The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the
 | `overlay/Popover.js` | Popover, PopoverTrigger, PopoverContent, PopoverHeader, PopoverTitle, PopoverDescription | 7.7 kB | 3.0 kB |
 | `overlay/Portal.js` | Portal | 3.1 kB | 1.4 kB |
 | `overlay/Sheet.js` | Sheet, SheetTrigger, SheetClose, SheetContent, SheetHeader, SheetFooter, SheetTitle, SheetDescription | 52.4 kB | 9.9 kB |
-| `runtime/runtime.js` | shared helpers | 2.2 kB | 1.2 kB |
+| `runtime/runtime.js` | shared helpers | 2.3 kB | 1.3 kB |

@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss } from '../runtime/runtime.jsx';
+import { injectEfCss, renderLink } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { SkipLink } from '../navigation/SkipLink.jsx';
 
@@ -51,7 +51,7 @@ const LABELS = {
 const FOCUSABLE = 'a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])';
 
 export const SiteHeader = React.forwardRef(function SiteHeader(
-  { brand, brandHref = '/', brandLabel, links = [], actions, languageSwitch, themeToggle, lang = 'en', labels, skipHref = '#main', className, ...rest },
+  { brand, brandHref = '/', brandLabel, links = [], actions, languageSwitch, themeToggle, linkComponent, lang = 'en', labels, skipHref = '#main', className, ...rest },
   ref,
 ) {
   injectEfCss('ef-css-site-header', CSS);
@@ -103,7 +103,7 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
     if (el && (el.closest('a[href]') || (el.closest('button') && !el.closest('.ef-site-header__panel-settings')))) close();
   };
   const navLinks = () => links.map((l) => (
-    <a key={l.href} className="ef-site-header__link" href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a>
+    renderLink(linkComponent, { key: l.href, className: 'ef-site-header__link', href: l.href, 'aria-current': l.current ? 'page' : undefined }, l.label)
   ));
   const hasSettings = Boolean(languageSwitch || themeToggle);
 
@@ -112,7 +112,7 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
       <SkipLink href={skipHref}>{text.skip}</SkipLink>
       <header {...rest} ref={setRefs} onBlur={onBlur} data-slot="site-header" data-scrolled={scrolled ? '' : undefined} className={`ef-site-header${className ? ` ${className}` : ''}`}>
         <div className="ef-site-header__inner">
-          <a className="ef-site-header__brand" href={brandHref} aria-label={brandLabel}>{brand}</a>
+          {renderLink(linkComponent, { className: 'ef-site-header__brand', href: brandHref, 'aria-label': brandLabel }, brand)}
           <nav className="ef-site-header__nav" aria-label={text.nav}>{navLinks()}</nav>
           <div className="ef-site-header__actions" data-wrap-buttons="">{languageSwitch}{themeToggle}{actions}</div>
           <button ref={menuRef} type="button" className="ef-site-header__menu" aria-expanded={open} aria-controls={panelId} aria-label={open ? text.close : text.menu} onClick={() => (open ? close() : setOpen(true))}>

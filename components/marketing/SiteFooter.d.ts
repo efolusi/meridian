@@ -1,3 +1,4 @@
+import type { SiteLinkProps } from './SiteHeader.jsx';
 export interface SiteFooterLink {
   label: React.ReactNode;
   href: string;
@@ -23,6 +24,8 @@ export interface SiteFooterProps extends React.HTMLAttributes<HTMLElement> {
   legal?: SiteFooterLink[];
   /** The language slot of the bottom row: give it a `LanguageSwitch`. */
   languageSwitch?: React.ReactNode;
+  /** The component that draws the brand link, the column links and the legal links: pass your router's `Link` so a client-routed site keeps client navigation. Links to another site (`external`, or an `http(s)` address) and the social icons stay plain `<a>` elements, and so does the `languageSwitch`. Without it every link is a plain `<a>`. @default 'a' */
+  linkComponent?: React.ElementType<SiteLinkProps>;
   /** The rest of the bottom row after the copyright, the legal links and the language switch: a made-in line. */
   bottom?: React.ReactNode;
   /** Language of the built-in labels (new tab, year range, legal nav). @default 'en' */

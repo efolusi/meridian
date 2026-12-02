@@ -19,6 +19,6 @@ Each target is 44px at a coarse pointer. At a fine pointer `size="md"` (default)
 />
 ```
 
-It renders plain `<a>` elements, as `SiteHeader` and `SiteFooter` do: a language change loads the page in the other language, so a full navigation is right. With Next.js, build each `href` from the locale route; `next/link` is not needed. `SiteHeader` renders `languageSwitch` twice (the bar and the phone menu), so the switch uses no `id`.
+It renders plain `<a>` elements, as `SiteHeader` and `SiteFooter` do: a language change loads the page in the other language, so a full navigation is right. With Next.js, build each `href` from the locale route; `next/link` is not needed (and `SiteHeader`'s `linkComponent` does not draw it). `SiteHeader` renders `languageSwitch` twice (the bar and the phone menu), so the switch uses no `id`.
 
 On a site without React, copy the markup: `<nav class="ef-language-switch" data-size="md" aria-label="Language"><ul class="ef-language-switch__list"><li><span class="ef-language-switch__item" role="link" aria-disabled="true" aria-current="true" lang="id" aria-label="Bahasa Indonesia (ID)">ID</span></li><li><a class="ef-language-switch__item" href="/en/" hreflang="en" lang="en" aria-label="English (EN)">EN</a></li></ul></nav>`.

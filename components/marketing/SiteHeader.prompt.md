@@ -8,6 +8,8 @@ The menu has three parts, top to bottom: the `links` as 44px rows; the `actions`
 
 Meridian fetches nothing: the account entry and the main call to action go in `actions`, the `ThemeToggle` in `themeToggle` and a `LanguageSwitch` in `languageSwitch` (the same component the `SiteFooter` takes). Each slot renders twice, once in the bar and once in the menu (only one shows at a time), so put no `id` inside them and keep any state they need outside. Do not put the `ThemeToggle` in `actions`: it would be drawn as a loose control among the full-width buttons. Mark the page you are on with `current`, give every link a real destination, and point `skipHref` at the page's `<main id>`.
 
+A client-routed site (Next.js, React Router) passes its router's link as `linkComponent`, so the brand link and the navigation links, in the bar and in the phone menu, keep client navigation: `<SiteHeader linkComponent={Link} … />` with `import Link from 'next/link'`. It receives the props of an `<a>` (`href`, `className`, `aria-current`, `aria-label`, `children`) and renders the `<a>`. Without it every link is a plain `<a>`, as before. The skip link, the `languageSwitch` and the `actions` are not drawn by it: the skip link is a hash jump, a language change loads the page in the other language, and the `actions` are yours. Choosing a link made by the component closes the phone menu like any link.
+
 ```jsx
 <SiteHeader
   brand={<><img src="/logo.png" alt="" width="28" height="28" />Komando</>}

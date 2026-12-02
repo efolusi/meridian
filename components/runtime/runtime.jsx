@@ -195,3 +195,10 @@ export function mergeRefs(...refs) {
     }
   };
 }
+
+// An internal link of a header or footer: a plain <a>, or the page's own link component (`linkComponent`: a router's Link) so a client-routed
+// site keeps client navigation. The component gets the props of an <a> (href, className, aria-*) and children, and renders the <a>.
+// A function that returns an element, not a component made during render.
+export function renderLink(linkComponent, props, ...children) {
+  return React.createElement(linkComponent || 'a', props, ...children);
+}
