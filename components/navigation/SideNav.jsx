@@ -42,6 +42,9 @@ const CSS = `
 .ef-sidenav__choice .ef-sidenav__option[aria-checked=true]:focus-visible{box-shadow:var(--shadow-sm),var(--focus-ring)}
 .ef-sidenav__option .ef-dropdown-menu__indicator{display:none}
 .ef-sidenav__logo{object-fit:contain}
+/* The brand link (brandHref): the logo, the mark and the name in one link. It repeats the head's own row layout so the brand does not move; the badge and the collapse button stay outside it. */
+.ef-sidenav__home{display:flex;align-items:center;gap:var(--space-2);color:inherit;text-decoration:none;border-radius:var(--radius-sm)}
+.ef-sidenav__home:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-sidenav__name{font-family:var(--font-display);font-weight:680;letter-spacing:-0.02em;font-size:var(--text-xl)}
 .ef-sidenav__mark{display:none;font-family:var(--font-display);font-weight:680;font-size:var(--text-xl);line-height:1}
 .ef-sidenav__badge{margin-inline-start:auto}
@@ -52,6 +55,7 @@ const CSS = `
 .ef-sidenav[data-collapsed]{width:72px}
 .ef-sidenav[data-collapsed] .ef-sidenav__brand{flex-direction:column;justify-content:center;gap:var(--space-2);padding:var(--space-4) 0 var(--space-3)}
 .ef-sidenav[data-collapsed] .ef-sidenav__toggle{margin-inline-start:0}
+.ef-sidenav[data-collapsed] .ef-sidenav__home{flex-direction:column;justify-content:center;gap:var(--space-2)}
 .ef-sidenav[data-collapsed] .ef-sidenav__mark{display:inline}
 .ef-sidenav[data-collapsed] .ef-sidenav__logo+.ef-sidenav__mark{display:none}
 .ef-sidenav[data-collapsed] .ef-sidenav__item{justify-content:center;gap:0;padding:0}
@@ -65,8 +69,8 @@ const CSS = `
 @media (prefers-reduced-motion:reduce){.ef-sidenav__choice .ef-sidenav__option{transition:none}}
 `;
 const LABELS = {
-  en: { theme: 'Theme', light: 'Light', dark: 'Dark', signOut: 'Sign out', newTab: 'opens in a new tab', collapse: 'Collapse sidebar', expand: 'Expand sidebar' },
-  id: { theme: 'Tema', light: 'Terang', dark: 'Gelap', signOut: 'Keluar', newTab: 'membuka di tab baru', collapse: 'Ciutkan sidebar', expand: 'Perluas sidebar' },
+  en: { home: 'to the home page', theme: 'Theme', light: 'Light', dark: 'Dark', signOut: 'Sign out', newTab: 'opens in a new tab', collapse: 'Collapse sidebar', expand: 'Expand sidebar' },
+  id: { home: 'ke beranda', theme: 'Tema', light: 'Terang', dark: 'Gelap', signOut: 'Keluar', newTab: 'membuka di tab baru', collapse: 'Ciutkan sidebar', expand: 'Perluas sidebar' },
 };
 // The rail is one stored choice per viewer on this origin: '1' collapsed, '0' expanded.
 const COLLAPSE_KEY = 'efolusi-sidenav-collapsed';
@@ -214,7 +218,7 @@ function AccountFoot({ account, collapsed, lang, labels, menuItems, onSignOut })
     </div>
   );
 }
-export function SideNav({ brand = 'Meridian', brandBadge, logoSrc, groups, value, onChange, collapsed: collapsedProp, defaultCollapsed = false, onCollapsedChange, collapsible = true, storageKey = COLLAPSE_KEY, account, menuItems, onSignOut, lang = 'en', labels, style, className, id, ...rest }) {
+export function SideNav({ brand = 'Meridian', brandBadge, brandHref, logoSrc, groups, value, onChange, collapsed: collapsedProp, defaultCollapsed = false, onCollapsedChange, collapsible = true, storageKey = COLLAPSE_KEY, account, menuItems, onSignOut, lang = 'en', labels, style, className, id, ...rest }) {
   injectEfCss('ef-css-sidenav', CSS);
   const railId = React.useId();
   const controlled = collapsedProp !== undefined;
@@ -248,12 +252,21 @@ export function SideNav({ brand = 'Meridian', brandBadge, logoSrc, groups, value
   const showToggle = collapsible && !phone && (!controlled || !!onCollapsedChange);
   const text = { ...(LABELS[lang] || LABELS.en), ...labels };
   const railTip = (label, side = 'right') => (collapsed ? <TooltipContent side={side}>{label}</TooltipContent> : null);
+  const brandMark = (
+    <>
+      {logoSrc ? <img src={logoSrc} alt="" width={30} height={16} className="ef-sidenav__logo" /> : null}
+      <span className="ef-sidenav__mark" aria-hidden="true">{brand.slice(0, 1)}</span>
+      <span className="ef-sidenav__name">{brand}</span>
+    </>
+  );
   return (
     <aside {...rest} id={id || railId} data-collapsed={collapsed ? '' : undefined} data-ready={ready ? '' : undefined} className={`ef-sidenav${className ? ' ' + className : ''}`} style={style}>
       <div className="ef-sidenav__brand">
-        {logoSrc ? <img src={logoSrc} alt="" width={30} height={16} className="ef-sidenav__logo" /> : null}
-        <span className="ef-sidenav__mark" aria-hidden="true">{brand.slice(0, 1)}</span>
-        <span className="ef-sidenav__name">{brand}</span>
+        {brandHref ? (
+          <a className="ef-sidenav__home" href={brandHref} aria-label={`${brand}, ${text.home}`}>
+            {brandMark}
+          </a>
+        ) : brandMark}
         {brandBadge ? <Badge variant="brand" className="ef-sidenav__badge">{brandBadge}</Badge> : null}
         {showToggle ? (
           <Tooltip>

@@ -37,6 +37,8 @@ export interface SideNavMenuItem {
   onSelect?: (event: React.SyntheticEvent) => void;
 }
 export interface SideNavLabels {
+  /** The screen-reader words after the brand in the brand link (`brandHref`); they follow the brand name after a comma. @default 'to the home page' ('ke beranda' with lang="id") */
+  home?: string;
   /** The heading of the theme group in the account menu. @default 'Theme' ('Tema' with lang="id") */
   theme?: string;
   /** The radio for the light theme. The menu has no System radio: the theme contract is light and dark only (MD47). @default 'Light' ('Terang') */
@@ -57,6 +59,8 @@ export interface SideNavProps {
   brand?: string;
   /** An optional tag next to the brand (for example 'Console'). None by default: the head holds the brand and the collapse button only. It is hidden while the rail is collapsed. */
   brandBadge?: React.ReactNode;
+  /** Where the brand goes when pressed: the logo, the mark and the name become one real `<a href>` (middle press and copy address work; no `target`, so it opens in the same tab). Its accessible name is the brand, then the words of `labels.home` after a comma (an `aria-label` that starts with the visible name). The badge and the collapse button stay outside it. None by default: without it the brand is not a link and the head is drawn as before. Use the product's home, or the company site. */
+  brandHref?: string;
   logoSrc?: string;
   groups: SideNavGroup[];
   /** Active item id */
