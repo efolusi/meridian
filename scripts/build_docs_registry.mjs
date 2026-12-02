@@ -15,6 +15,9 @@ const iconCount = fs.readdirSync(path.join(ROOT, 'assets/icons')).filter(name =>
 // Descriptions are editorial, but these entries describe contracts that have
 // changed or were truncated by the old prompt importer. Keep the corrections
 // beside the generator so a rebuild cannot silently resurrect stale copy.
+// These take their description from the first line of the component's own prompt file, the one place it is written.
+const DESCRIPTION_FROM_PROMPT = new Set(['SegmentedControl'])
+
 const DESCRIPTION_OVERRIDES = {
   ButtonGroup: 'Attaches adjacent buttons into one segment with shared borders and squared inner corners. Use it for tightly related actions of equal rank.',
   InputGroup: 'Composable bordered control row with explicit input, textarea, addon, text, and button parts.',
@@ -162,6 +165,10 @@ for (const group of groups) {
     doc.ext = typed.ext
     doc.props = typed.props
     if (DESCRIPTION_OVERRIDES[doc.name]) doc.desc = DESCRIPTION_OVERRIDES[doc.name]
+    if (DESCRIPTION_FROM_PROMPT.has(doc.name)) {
+      const promptFile = path.join(ROOT, component.sourcePath.replace(/\.jsx$/, '.prompt.md'))
+      doc.desc = fs.readFileSync(promptFile, 'utf8').split('\n')[0].trim()
+    }
   }
 }
 

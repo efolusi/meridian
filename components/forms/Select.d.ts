@@ -4,7 +4,7 @@ export type SelectTriggerProps = React.ComponentPropsWithoutRef<'button'>;
 export declare const SelectTrigger: React.ForwardRefExoticComponent<SelectTriggerProps & React.RefAttributes<HTMLButtonElement>>;
 export interface SelectValueProps { placeholder?: React.ReactNode; children?: React.ReactNode; className?: string }
 export declare function SelectValue(props: SelectValueProps): React.JSX.Element;
-export type SelectContentProps = React.ComponentPropsWithoutRef<'div'> & { position?: 'item-aligned' | 'popper'; align?: 'start' | 'center' | 'end'; sideOffset?: number };
+export type SelectContentProps = React.ComponentPropsWithoutRef<'div'> & { /** Accepted and ignored: the content is always anchored below the trigger (the `popper` behaviour). */ position?: 'item-aligned' | 'popper'; align?: 'start' | 'center' | 'end'; sideOffset?: number };
 export declare const SelectContent: React.ForwardRefExoticComponent<SelectContentProps & React.RefAttributes<HTMLDivElement>>;
 export declare const SelectGroup: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<'div'> & React.RefAttributes<HTMLDivElement>>;
 export declare const SelectLabel: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<'div'> & React.RefAttributes<HTMLDivElement>>;

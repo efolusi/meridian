@@ -5,7 +5,7 @@ export declare const DialogTrigger: React.ForwardRefExoticComponent<React.Button
 export declare function DialogPortal(props: { children?: React.ReactNode; container?: HTMLElement }): React.JSX.Element | null;
 export declare const DialogOverlay: React.ForwardRefExoticComponent<React.HTMLAttributes<HTMLDivElement> & { slot?: string } & React.RefAttributes<HTMLDivElement>>;
 export declare const DialogClose: React.ForwardRefExoticComponent<React.ButtonHTMLAttributes<HTMLButtonElement> & { asChild?: boolean; slot?: string } & React.RefAttributes<HTMLButtonElement>>;
-export interface DialogContentProps extends React.HTMLAttributes<HTMLDivElement> { width?: number | string; showCloseButton?: boolean; closeLabel?: string; onEscapeKeyDown?: (event: KeyboardEvent) => void; slot?: string; }
+export interface DialogContentProps extends React.HTMLAttributes<HTMLDivElement> { width?: number | string; showCloseButton?: boolean; closeLabel?: string; onEscapeKeyDown?: (event: KeyboardEvent) => void; /** Props for the dimmed overlay element that wraps the panel. */ overlayProps?: React.HTMLAttributes<HTMLDivElement>; /** Ref to the overlay element. */ overlayRef?: React.Ref<HTMLDivElement>; slot?: string; }
 export declare const DialogContent: React.ForwardRefExoticComponent<DialogContentProps & React.RefAttributes<HTMLDivElement>>;
 export declare const DialogHeader: React.ForwardRefExoticComponent<DialogSlotProps & React.RefAttributes<HTMLDivElement>>;
 export declare const DialogFooter: React.ForwardRefExoticComponent<DialogSlotProps & React.RefAttributes<HTMLDivElement>>;
