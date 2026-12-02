@@ -1,6 +1,8 @@
 'use client';
 import React from 'react';
-import { injectEfCss, renderLink } from '../runtime/runtime.jsx';
+import { injectEfCss, isElementOfType, renderLink } from '../runtime/runtime.jsx';
+import { LanguageSwitch } from './LanguageSwitch.jsx';
+import { ThemeToggle } from './ThemeToggle.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { SkipLink } from '../navigation/SkipLink.jsx';
 
@@ -20,6 +22,9 @@ const CSS = `
 .ef-site-header__menu{display:none;align-items:center;justify-content:center;width:var(--control-h-md);height:var(--control-h-md);padding:0;border:0;border-radius:var(--radius-full);background:transparent;color:var(--text-primary);cursor:pointer}
 @media (hover:hover){.ef-site-header__menu:hover{background:var(--surface-sunken)}}
 .ef-site-header__menu:active{background:var(--state-pressed)}
+.ef-site-header__menu [data-icon="x"]{display:none}
+.ef-site-header__menu[aria-expanded="true"] [data-icon="menu"]{display:none}
+.ef-site-header__menu[aria-expanded="true"] [data-icon="x"]{display:inline-flex}
 .ef-site-header__panel{display:none}
 .ef-site-header__scrim{display:none}
 @media (max-width:860px){
@@ -64,6 +69,28 @@ const LABELS = {
     theme: 'Tema',
   },
 };
+// A ThemeToggle or a LanguageSwitch passed in `actions` (how the docs told consumers to do it) is a setting: it is drawn in the settings
+// group like the same element passed in its own slot, not among the buttons. The slot given wins; any other element stays in `actions`.
+function takeSettings(actions, { languageSwitch, themeToggle }) {
+  const taken = {};
+  const rest = [];
+  const walk = (node) =>
+    React.Children.toArray(node).forEach((child) => {
+      if (React.isValidElement(child) && child.type === React.Fragment) return walk(child.props.children);
+      if (!themeToggle && !taken.themeToggle && isElementOfType(child, ThemeToggle)) taken.themeToggle = child;
+      else if (!languageSwitch && !taken.languageSwitch && isElementOfType(child, LanguageSwitch))
+        taken.languageSwitch = child;
+      else rest.push(React.isValidElement(child) ? React.cloneElement(child, { key: `a${rest.length}` }) : child);
+      return undefined;
+    });
+  walk(actions);
+  if (!taken.themeToggle && !taken.languageSwitch) return { actions, languageSwitch, themeToggle };
+  return {
+    actions: rest.length ? rest : null,
+    languageSwitch: languageSwitch ?? taken.languageSwitch,
+    themeToggle: themeToggle ?? taken.themeToggle,
+  };
+}
 const FOCUSABLE = 'a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])';
 
 export const SiteHeader = React.forwardRef(function SiteHeader(
@@ -72,9 +99,9 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
     brandHref = '/',
     brandLabel,
     links = [],
-    actions,
-    languageSwitch,
-    themeToggle,
+    actions: actionsProp,
+    languageSwitch: languageSwitchProp,
+    themeToggle: themeToggleProp,
     linkComponent,
     lang = 'en',
     labels,
@@ -86,6 +113,10 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
 ) {
   injectEfCss('ef-css-site-header', CSS);
   const text = { ...(LABELS[lang] || LABELS.en), ...labels };
+  const { actions, languageSwitch, themeToggle } = takeSettings(actionsProp, {
+    languageSwitch: languageSwitchProp,
+    themeToggle: themeToggleProp,
+  });
   const [open, setOpen] = React.useState(false);
   const [scrolled, setScrolled] = React.useState(false);
   const panelId = React.useId();
@@ -143,11 +174,11 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
     rest.onBlur?.(e);
     if (open && e.relatedTarget && !headerRef.current?.contains(e.relatedTarget)) close(false);
   };
-  // Choosing a link or an action closes the menu; a switch of the settings group, such as the theme button, keeps it open.
+  // Choosing a link or an action closes the menu; a switch of the settings group, or any theme toggle, keeps it open.
   const onPanelClick = (e) => {
     const el = e.target instanceof Element ? e.target : null;
-    if (el && (el.closest('a[href]') || (el.closest('button') && !el.closest('.ef-site-header__panel-settings'))))
-      close();
+    if (!el || el.closest('[data-slot="theme-toggle"]')) return;
+    if (el.closest('a[href]') || (el.closest('button') && !el.closest('.ef-site-header__panel-settings'))) close();
   };
   const navLinks = () =>
     links.map((l) =>
@@ -196,9 +227,11 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
             aria-expanded={open}
             aria-controls={panelId}
             aria-label={open ? text.close : text.menu}
+            data-label-close={text.close}
             onClick={() => (open ? close() : setOpen(true))}
           >
-            <Icon name={open ? 'x' : 'menu'} size={20} aria-hidden="true" />
+            <Icon name="menu" size={20} data-icon="menu" aria-hidden="true" />
+            <Icon name="x" size={20} data-icon="x" aria-hidden="true" />
           </button>
         </div>
         <div

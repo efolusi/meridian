@@ -1,16 +1,16 @@
 {
   "totals": {
     "@efolusi/meridian": {
-      "bytes": 395481,
-      "gzip": 90706
+      "bytes": 396298,
+      "gzip": 90992
     },
     "dist/components.css": {
-      "bytes": 284395,
-      "gzip": 40959
+      "bytes": 284605,
+      "gzip": 40995
     },
     "_ds_bundle.js": {
-      "bytes": 989562,
-      "gzip": 184018
+      "bytes": 991510,
+      "gzip": 184527
     }
   },
   "modules": [
@@ -1202,8 +1202,8 @@
       "exports": [
         "SiteHeader"
       ],
-      "bytes": 49343,
-      "gzip": 8968
+      "bytes": 54559,
+      "gzip": 11028
     },
     {
       "module": "marketing/ThemeToggle.js",

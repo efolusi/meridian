@@ -25,10 +25,11 @@ const TOGGLE = '[data-slot="theme-toggle"]:not([data-ef-react])';
 const MENU = '[data-slot="site-header"] .ef-site-header__menu';
 const PANEL_LINK = '[data-slot="site-header"] .ef-site-header__panel a[href]';
 const PANEL_BUTTON = '[data-slot="site-header"] .ef-site-header__panel button';
-const PANEL_SETTINGS = '.ef-site-header__panel-settings';
+// a switch of the settings group, or any theme toggle, keeps the menu open
+const PANEL_KEEPS_OPEN = '.ef-site-header__panel-settings, [data-slot="theme-toggle"]';
 const SCRIM = '[data-slot="site-header-scrim"]';
 const FOCUSABLE = 'a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])';
-// The button's name while the menu is open, as SiteHeader's `close` label. The name it had closed is put back on closing.
+// The button's name while the menu is open when the markup carries no data-label-close (SiteHeader's `close` label). The name it had closed is put back on closing.
 const MENU_LABELS = { en: 'Close menu', id: 'Tutup menu' };
 const NARROW = '(max-width: 860px)';
 const closedLabel = new WeakMap();
@@ -82,7 +83,7 @@ function setMenu(button, open, restoreFocus = true) {
   const panel = button.ownerDocument.getElementById(button.getAttribute('aria-controls') || '');
   if (open) {
     if (!closedLabel.has(button)) closedLabel.set(button, button.getAttribute('aria-label'));
-    button.setAttribute('aria-label', MENU_LABELS[langOf(button)]);
+    button.setAttribute('aria-label', button.dataset.labelClose || MENU_LABELS[langOf(button)]);
   } else if (closedLabel.has(button)) {
     const name = closedLabel.get(button);
     closedLabel.delete(button);
@@ -136,7 +137,7 @@ export function init(root = document) {
     const closing =
       target.closest(SCRIM) ||
       target.closest(PANEL_LINK) ||
-      (target.closest(PANEL_BUTTON) && !target.closest(PANEL_SETTINGS) ? target : null);
+      (target.closest(PANEL_BUTTON) && !target.closest(PANEL_KEEPS_OPEN) ? target : null);
     const owner = closing ? menuOf(closing) : null;
     if (owner?.getAttribute('aria-expanded') === 'true') {
       setMenu(owner, false);
