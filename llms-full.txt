@@ -5534,7 +5534,7 @@ export declare const SheetDescription: React.ForwardRefExoticComponent<DialogSlo
 
 ## Design tokens
 
-310 custom property names by file (names only; resolve current values from /styles.css, which imports these files, or /tokens.json):
+314 custom property names by file (names only; resolve current values from /styles.css, which imports these files, or /tokens.json):
 
 ### /tokens/base.css
 
@@ -5794,6 +5794,10 @@ export declare const SheetDescription: React.ForwardRefExoticComponent<DialogSlo
 --avatar-lg
 --avatar-md
 --avatar-sm
+--breakpoint-lg
+--breakpoint-md
+--breakpoint-sm
+--breakpoint-xs
 --container-max
 --container-text
 --control-h-lg
