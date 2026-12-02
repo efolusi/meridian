@@ -149,6 +149,8 @@ const measure = () => {
     panelScroll: { scrollHeight: panel.scrollHeight, clientHeight: panel.clientHeight },
     layoutLeft: Math.round(rect(q('h1')).left),
     clientWidth: document.documentElement.clientWidth,
+    // the width the page lays out in: the root's clientWidth drops the scrollbar when the page is locked even if the gutter is kept
+    pageWidth: document.body.getBoundingClientRect().width,
     navLabel: panel.querySelector('nav')?.getAttribute('aria-label'),
     dialog:
       !!panel.closest('[role="dialog"],[aria-modal]') || panel.hasAttribute('role') || panel.hasAttribute('aria-modal'),
@@ -235,7 +237,8 @@ const near = (a, b, tol = 1) => Math.abs(a - b) <= tol;
 // A tap that finds nothing to tap is a failed check, not a crash: the rest of the run still reports. The tap lands on the middle of the
 // element where it is: Playwright's own tap and click scroll the element into view first, and with the page's scroll-padding-top that
 // moves the page and hides the moves the checks look for.
-const tap = async (page, selector) => {
+// `touch` says which input the context has: a phone-width window with touch taps, a narrowed desktop window (hasTouch off) clicks.
+const tap = async (page, selector, { touch = page.viewportSize().width < 860 } = {}) => {
   const box = await page
     .locator(selector)
     .first()
@@ -248,7 +251,7 @@ const tap = async (page, selector) => {
   }
   const x = box.x + box.width / 2;
   const y = box.y + box.height / 2;
-  if (page.viewportSize().width < 860) await page.touchscreen.tap(x, y);
+  if (touch) await page.touchscreen.tap(x, y);
   else await page.mouse.click(x, y);
 };
 
@@ -549,12 +552,12 @@ try {
       await ctx.close();
       continue;
     }
-    await tap(page, '.ef-site-header__menu');
+    await tap(page, '.ef-site-header__menu', { touch: false });
     await page.waitForTimeout(250);
     const after = await page.evaluate(measure);
     check(
-      after.clientWidth === before.clientWidth,
-      `${where}: the page width went from ${before.clientWidth}px to ${after.clientWidth}px when the menu opened`,
+      after.pageWidth === before.pageWidth,
+      `${where}: the page width went from ${before.pageWidth}px to ${after.pageWidth}px when the menu opened`,
     );
     check(
       after.layoutLeft === before.layoutLeft,
