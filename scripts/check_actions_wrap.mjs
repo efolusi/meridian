@@ -401,7 +401,9 @@ const measure = ({ frame: frameSel, box: boxSel, buttons: btnSel, keep }) => {
     frame: { left: r(document.querySelector(frameSel)).left, right: r(document.querySelector(frameSel)).right },
     buttons,
     keepWidth: keep ? document.querySelector(keep.selector).getBoundingClientRect().width : null,
-    scrollX: document.documentElement.scrollWidth - innerWidth,
+    // Never negative: with `scrollbar-gutter: stable` (an open phone menu reserves it) the root's scrollWidth is the width without the
+    // gutter, 15px under innerWidth with classic scrollbars. That page is not scrolling sideways; only a positive number is.
+    scrollX: Math.max(0, document.documentElement.scrollWidth - innerWidth),
     vw: innerWidth,
   };
 };
