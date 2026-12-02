@@ -4,17 +4,11 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { act, fireEvent, render } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { SiteHeader } from '../components/marketing/SiteHeader.jsx';
-import { ThemeToggle } from '../components/marketing/ThemeToggle.jsx';
-import { LanguageSwitch } from '../components/marketing/LanguageSwitch.jsx';
 import { init } from '../browser/marketing.js';
 
 const links = [
   { label: 'Docs', href: '#docs' },
   { label: 'Pricing', href: '#pricing' },
-];
-const languages = [
-  { code: 'id', label: 'ID', href: '#id', name: 'Bahasa Indonesia' },
-  { code: 'en', label: 'EN', href: '#en', name: 'English' },
 ];
 const css = () => document.getElementById('ef-css-site-header').textContent;
 let cleanup = () => {};

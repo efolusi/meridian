@@ -91,7 +91,7 @@ describe('SiteHeader linkComponent', () => {
     expect(document.activeElement).toBe(button);
   });
 
-  it('is the same markup as before without the prop: plain anchors only, nothing marked', () => {
+  it("draws plain anchors only, nothing marked, with no prop, with undefined and with 'a' (equal to each other)", () => {
     const html = renderToStaticMarkup(header());
     expect(html).not.toContain('data-router');
     const withDefault = renderToStaticMarkup(header({ linkComponent: undefined }));

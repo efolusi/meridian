@@ -22,7 +22,7 @@ export interface SiteHeaderProps extends React.HTMLAttributes<HTMLElement> {
   brandLabel?: string;
   /** Primary links. Each needs a real destination. */
   links?: SiteHeaderLink[];
-  /** The product's own controls: account entry and the main call to action. In the bar they sit as given; in the phone menu the buttons are full width and large, and the one that comes last here (the primary) is on top. Rendered twice (the bar and the phone menu; one is hidden), so put no `id` inside and keep any state outside. */
+  /** The product's own controls: account entry and the main call to action. In the bar they sit as given; a `ThemeToggle` or a `LanguageSwitch` found here is drawn in the settings group of the phone menu as its own slot would be (the slot wins when both are given); in the phone menu the buttons are full width and large, and the one that comes last here (the primary) is on top. Rendered twice (the bar and the phone menu; one is hidden), so put no `id` inside and keep any state outside. */
   actions?: React.ReactNode;
   /** The language slot, before `themeToggle` and `actions`: give it a `LanguageSwitch`. In the phone menu it sits in the labelled settings group. Rendered twice like `actions`. */
   languageSwitch?: React.ReactNode;
