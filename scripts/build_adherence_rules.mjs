@@ -95,6 +95,28 @@ for (const rule of rules) {
     });
   }
 }
+// A component that extends native attributes has no closed prop list, but its own string-literal
+// props still have a closed set of values: add the value rule for every such prop of a component
+// that already has a rule (a prop that takes any string, such as `type` from the native attributes,
+// is not in the type's own list and gets none).
+const known = new Set(regenerated.map((rule) => rule.selector));
+const covered = new Set(
+  rules.map((rule) => (rule.selector.match(PROP_RULE) || rule.selector.match(VALUE_RULE))?.[1]).filter(Boolean),
+);
+for (const name of covered) {
+  const doc = docs.get(name);
+  if (!doc) continue;
+  for (const entry of doc.props) {
+    const values = literalValues(entry.t, aliasesOf(name));
+    if (!values) continue;
+    const selector = `JSXOpeningElement[name.name='${name}'] > JSXAttribute[name.name='${entry.n}'] > Literal[value!=/^(?:${values.join('|')})$/]`;
+    if (known.has(selector)) continue;
+    regenerated.push({
+      selector,
+      message: `<${name}> ${entry.n} must be one of ${values.map((value) => `'${value}'`).join(' | ')}.`,
+    });
+  }
+}
 adherence.rules['no-restricted-syntax'] = [level, ...regenerated];
 
 // Same escaping as json.dumps in sync_manifest.py, which also writes this file.

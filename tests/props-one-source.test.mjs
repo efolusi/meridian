@@ -147,4 +147,47 @@ describe('the lint rules follow the type', () => {
     }
     expect(wrong).toEqual([]);
   });
+
+  it('keeps value rules for the string-literal props of components that extend native attributes', () => {
+    const rules = JSON.parse(read('_adherence.oxlintrc.json'))
+      .rules['no-restricted-syntax'].map((rule) => rule.selector)
+      .join('\n');
+    for (const [name, prop] of [
+      ['Confirmation', 'status'],
+      ['Toggle', 'variant'],
+      ['Button', 'shape'],
+      ['Button', 'variant'],
+    ]) {
+      expect(rules, `${name}.${prop}`).toContain(`name.name='${name}'] > JSXAttribute[name.name='${prop}']`);
+    }
+  });
+});
+
+describe('the types hold what the components read', () => {
+  it('Toast types custom, Dialog types the overlay props, Select says position is ignored', () => {
+    expect(read('components/feedback/Toast.jsx')).toContain("item.type === 'custom'");
+    expect(read('components/feedback/Toast.d.ts')).toMatch(/ToastType = [^;]*'custom'/);
+    expect(read('components/feedback/Dialog.jsx')).toContain('overlayProps');
+    expect(read('components/feedback/Dialog.d.ts')).toMatch(/overlayProps\?:/);
+    expect(read('components/feedback/Dialog.d.ts')).toMatch(/overlayRef\?:/);
+    expect(read('components/forms/Select.d.ts')).toMatch(/ignored[^}]*position\?:/);
+  });
+
+  it('the Button prompt names every variant and size of its type', () => {
+    const dts = read('components/forms/Button.d.ts');
+    const prompt = read('components/forms/Button.prompt.md');
+    const variants = literalValues(dts.match(/variant\?: ([^;]+);/)[1], dts);
+    const sizes = literalValues(dts.match(/size\?: ([^;]+);/)[1], dts);
+    for (const variant of variants) expect(prompt, `variant ${variant}`).toMatch(new RegExp('`' + variant + '`'));
+    for (const size of sizes.filter((value) => !['default', 'md', 'sm', 'lg'].includes(value))) {
+      expect(prompt, `size ${size}`).toMatch(new RegExp('`' + size + '`'));
+    }
+    expect(prompt).not.toMatch(/espresso ink/);
+  });
+
+  it('SegmentedControl is described as the glass control it is', () => {
+    const entry = docs.find((item) => item.name === 'SegmentedControl');
+    expect(entry.desc).toMatch(/glass/);
+    expect(entry.desc).not.toMatch(/sand|hairline/);
+  });
 });

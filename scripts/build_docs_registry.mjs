@@ -21,6 +21,7 @@ const DESCRIPTION_OVERRIDES = {
   NativeSelect: 'Browser-native select with Meridian sizing, mobile picker behavior, option, and optgroup parts.',
   Select: 'Composable custom select with controlled state, anchored content, groups, labels, separators, and keyboard navigation.',
   Avatar: 'Composable avatar with explicit image, fallback, badge, group, and group-count parts in three named sizes.',
+  SegmentedControl: 'Inline toggle for 2 to 5 options on a clear-glass track; the active segment is thick glass. Use it for views and ranges, and Tabs for page sections.',
   Badge: 'Compact status, category, or link label with eleven typed variants (including accent and warning) and explicit child composition.',
   Progress: 'Accessible 8px progress bar for usage meters and multi-step flows: determinate, complete or indeterminate.',
   LanguageSwitch: 'The language switch: one short code per language, each a link to the same page in that language with hreflang and lang; the current language is marked and is not a link. 44px targets at a coarse pointer.',
