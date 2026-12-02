@@ -33,7 +33,7 @@ const CSS = `
   /* The open menu lies over the page under the bar and moves nothing: the panel is out of the flow, a scrim dims the page below it,
      and the page behind it does not scroll (its scroll position stays). Above 860px none of this applies, so a window widened while
      the menu is open lets go of the page again. */
-  html:has(.ef-site-header__panel[data-open]){overflow:hidden}
+  html:has(.ef-site-header__panel[data-open]){overflow:hidden;scrollbar-gutter:stable}
   .ef-site-header__panel[data-open]{display:flex;flex-direction:column;gap:var(--space-5);position:absolute;z-index:1;inset-inline:0;inset-block-start:100%;max-block-size:calc(100vh - var(--ef-site-header-bottom,100%));max-block-size:calc(100dvh - var(--ef-site-header-bottom,100%));overflow-y:auto;overscroll-behavior:contain;padding:var(--space-3) var(--space-6) var(--space-6);background:var(--surface-page);border-block:1px solid var(--border-default);box-shadow:var(--shadow-md)}
   .ef-site-header__panel[data-open]~.ef-site-header__scrim{display:block;position:absolute;z-index:0;inset-inline:0;inset-block-start:100%;block-size:100vh;block-size:100dvh;background:var(--overlay-scrim)}
   .ef-site-header__panel-nav{display:flex;flex-direction:column;gap:var(--space-1)}
@@ -122,7 +122,6 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
   const panelId = React.useId();
   const menuRef = React.useRef(null);
   const panelRef = React.useRef(null);
-  const headerRef = React.useRef(null);
 
   React.useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 4);
@@ -164,15 +163,10 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
     };
   }, [open]);
 
-  const setRefs = (node) => {
-    headerRef.current = node;
-    if (typeof ref === 'function') ref(node);
-    else if (ref) ref.current = node;
-  };
   // Tabbing out of the open menu into the page closes it. A click on the scrim has no focus target, so it is the scrim's own handler.
   const onBlur = (e) => {
     rest.onBlur?.(e);
-    if (open && e.relatedTarget && !headerRef.current?.contains(e.relatedTarget)) close(false);
+    if (open && e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) close(false);
   };
   // Choosing a link or an action closes the menu; a switch of the settings group, or any theme toggle, keeps it open.
   const onPanelClick = (e) => {
@@ -200,7 +194,7 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
       <SkipLink href={skipHref}>{text.skip}</SkipLink>
       <header
         {...rest}
-        ref={setRefs}
+        ref={ref}
         onBlur={onBlur}
         data-slot="site-header"
         data-scrolled={scrolled ? '' : undefined}

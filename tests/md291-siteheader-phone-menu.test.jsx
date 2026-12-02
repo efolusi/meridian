@@ -140,7 +140,7 @@ describe('the CSS: over the page on a phone, nothing changes on a desktop', () =
 
   it('keeps the page behind from scrolling while the menu is open, and lets go above 860px', () => {
     const { inside, outside } = narrow();
-    expect(inside).toContain('html:has(.ef-site-header__panel[data-open]){overflow:hidden}');
+    expect(inside).toContain('html:has(.ef-site-header__panel[data-open]){overflow:hidden;scrollbar-gutter:stable}');
     expect(outside).not.toContain('overflow:hidden');
   });
 
