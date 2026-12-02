@@ -16,7 +16,7 @@ export type SideNavAccountRow =
   /** A row with a label on the left and two or more pills on the right (for example Language). The product owns the value: pass the current one and change it in `onChange`. A pick keeps the menu open. */
   | { kind: 'choice'; id: string; label: string; /** A Meridian icon name drawn before the label. */ icon?: string; value: string; options: SideNavChoiceOption[]; /** Called with the picked value; not called for the one already checked. */ onChange?: (value: string) => void }
   /** A real `<a>` row (middle press and copy address work). The menu closes when it is pressed. */
-  | { kind: 'link'; id: string; label: string; icon?: string; href: string; /** Opens a new tab (`rel="noopener noreferrer"`), draws the external-link icon and adds the words of `labels.newTab` for a screen reader. */ external?: boolean }
+  | { kind: 'link'; id: string; label: string; icon?: string; /** Only https, http, mailto, tel and a relative path are used (any letter case, spaces around are trimmed); any other scheme, such as `javascript:` or `data:`, draws the row without an address. */ href: string; /** Opens a new tab (`rel="noopener noreferrer"`), draws the external-link icon and adds the words of `labels.newTab` for a screen reader. */ external?: boolean }
   /** A line between groups. Meridian adds none of its own to a menu with `account.items`. */
   | { kind: 'divider'; id?: string };
 export interface SideNavAccount {
@@ -37,6 +37,8 @@ export interface SideNavMenuItem {
   onSelect?: (event: React.SyntheticEvent) => void;
 }
 export interface SideNavLabels {
+  /** The screen-reader words after the brand in the brand link (`brandHref`); they follow the brand name after a comma. @default 'to the home page' ('ke beranda' with lang="id") */
+  home?: string;
   /** The heading of the theme group in the account menu. @default 'Theme' ('Tema' with lang="id") */
   theme?: string;
   /** The radio for the light theme. The menu has no System radio: the theme contract is light and dark only (MD47). @default 'Light' ('Terang') */
@@ -57,6 +59,8 @@ export interface SideNavProps {
   brand?: string;
   /** An optional tag next to the brand (for example 'Console'). None by default: the head holds the brand and the collapse button only. It is hidden while the rail is collapsed. */
   brandBadge?: React.ReactNode;
+  /** Where the brand goes when pressed: the logo, the mark and the name become one real `<a href>` (middle press and copy address work; no `target`, so it opens in the same tab). Its accessible name is the brand, then the words of `labels.home` after a comma (an `aria-label` that starts with the visible name). The badge and the collapse button stay outside it. None by default: without it the brand is not a link and the head is drawn as before. Use the product's home, or the company site. Only https, http, mailto and a relative path are drawn (any letter case, spaces around are trimmed); any other scheme, such as `javascript:` or `data:`, draws no link, as if the prop were not given. While the rail is collapsed the link has the tooltip of the other rows (its name). */
+  brandHref?: string;
   logoSrc?: string;
   groups: SideNavGroup[];
   /** Active item id */

@@ -1,5 +1,6 @@
 export interface SiteHeaderLink {
   label: React.ReactNode;
+  /** Only https, http, mailto, tel and a relative path are used (any letter case, spaces around are trimmed); any other scheme, such as `javascript:` or `data:`, draws the link without an address. */
   href: string;
   /** Marks the page you are on (aria-current="page"). */
   current?: boolean;
@@ -7,7 +8,7 @@ export interface SiteHeaderLink {
 export interface SiteHeaderProps extends React.HTMLAttributes<HTMLElement> {
   /** The logo and name. Give `brandLabel` when the brand is an image only. */
   brand: React.ReactNode;
-  /** @default '/' */
+  /** Where the brand goes. Only https, http, mailto and a relative path are used (any letter case, spaces around are trimmed); any other scheme, such as `javascript:` or `data:`, falls back to the default. @default '/' */
   brandHref?: string;
   brandLabel?: string;
   /** Primary links. Each needs a real destination. */

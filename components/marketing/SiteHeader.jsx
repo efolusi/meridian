@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss } from '../runtime/runtime.jsx';
+import { injectEfCss, safeHref } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { SkipLink } from '../navigation/SkipLink.jsx';
 
@@ -34,7 +34,7 @@ const CSS = `
 const LABELS = { en: { menu: 'Menu', skip: 'Skip to content', nav: 'Main' }, id: { menu: 'Menu', skip: 'Lewati ke konten', nav: 'Utama' } };
 
 export const SiteHeader = React.forwardRef(function SiteHeader(
-  { brand, brandHref = '/', brandLabel, links = [], actions, languageSwitch, lang = 'en', labels, skipHref = '#main', className, ...rest },
+  { brand, brandHref, brandLabel, links = [], actions, languageSwitch, lang = 'en', labels, skipHref = '#main', className, ...rest },
   ref,
 ) {
   injectEfCss('ef-css-site-header', CSS);
@@ -64,7 +64,7 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
 
   const close = () => setOpen(false);
   const navLinks = (onClick) => links.map((l) => (
-    <a key={l.href} className="ef-site-header__link" href={l.href} aria-current={l.current ? 'page' : undefined} onClick={onClick}>{l.label}</a>
+    <a key={l.href} className="ef-site-header__link" href={safeHref(l.href, { tel: true })} aria-current={l.current ? 'page' : undefined} onClick={onClick}>{l.label}</a>
   ));
 
   return (
@@ -72,7 +72,7 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
       <SkipLink href={skipHref}>{text.skip}</SkipLink>
       <header {...rest} ref={ref} data-slot="site-header" data-scrolled={scrolled ? '' : undefined} className={`ef-site-header${className ? ` ${className}` : ''}`}>
         <div className="ef-site-header__inner">
-          <a className="ef-site-header__brand" href={brandHref} aria-label={brandLabel}>{brand}</a>
+          <a className="ef-site-header__brand" href={safeHref(brandHref) ?? '/'} aria-label={brandLabel}>{brand}</a>
           <nav className="ef-site-header__nav" aria-label={text.nav}>{navLinks()}</nav>
           <div className="ef-site-header__actions" data-wrap-buttons="">{languageSwitch}{actions}</div>
           <button ref={menuRef} type="button" className="ef-site-header__menu" aria-expanded={open} aria-controls={panelId} aria-label={text.menu} onClick={() => setOpen((v) => !v)}>

@@ -1,12 +1,13 @@
 export interface SiteFooterLink {
   label: React.ReactNode;
+  /** Only https, http, mailto, tel and a relative path are used (any letter case, spaces around are trimmed); any other scheme, such as `javascript:` or `data:`, draws the link without an address. The same rule holds for `socials`. */
   href: string;
   /** Opens in a new tab with a hidden "(opens in a new tab)". @default true for http(s) links */
   external?: boolean;
 }
 export interface SiteFooterProps extends React.HTMLAttributes<HTMLElement> {
   brand?: React.ReactNode;
-  /** @default '/' */
+  /** Where the brand goes. Only https, http, mailto and a relative path are used (any letter case, spaces around are trimmed); any other scheme, such as `javascript:` or `data:`, falls back to the default. @default '/' */
   brandHref?: string;
   tagline?: React.ReactNode;
   /** Link groups, each a small nav with its own heading. */
