@@ -13,9 +13,9 @@ CSS is not counted per component: `styles.css` ships every component style in on
 
 | File | Size | Gzip |
 | --- | ---: | ---: |
-| `@efolusi/meridian` | 386.9 kB | 88.8 kB |
-| `dist/components.css` | 278.0 kB | 40.0 kB |
-| `_ds_bundle.js` | 968.1 kB | 180.2 kB |
+| `@efolusi/meridian` | 387.7 kB | 89.1 kB |
+| `dist/components.css` | 278.5 kB | 40.2 kB |
+| `_ds_bundle.js` | 970.9 kB | 181.0 kB |
 
 The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the zero-build CDN bundle, which also carries each component's CSS. The root import is minified; the CSS and the CDN bundle are measured as shipped.
 
@@ -135,8 +135,8 @@ The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the
 | `marketing/Marquee.js` | Marquee | 45.1 kB | 7.7 kB |
 | `marketing/Reveal.js` | Reveal | 1.4 kB | 0.8 kB |
 | `marketing/Section.js` | Section, SectionHead | 1.2 kB | 0.5 kB |
-| `marketing/SiteFooter.js` | SiteFooter | 3.0 kB | 1.1 kB |
-| `marketing/SiteHeader.js` | SiteHeader | 53.2 kB | 10.7 kB |
+| `marketing/SiteFooter.js` | SiteFooter | 3.3 kB | 1.3 kB |
+| `marketing/SiteHeader.js` | SiteHeader | 53.6 kB | 10.9 kB |
 | `marketing/ThemeToggle.js` | ThemeToggle | 47.0 kB | 8.6 kB |
 | `navigation/AccountCard.js` | AccountCard | 45.8 kB | 8.0 kB |
 | `navigation/Breadcrumbs.js` | Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis | 46.0 kB | 7.7 kB |
@@ -145,11 +145,11 @@ The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the
 | `navigation/PageControl.js` | PageControl | 0.7 kB | 0.4 kB |
 | `navigation/Pagination.js` | Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis | 45.8 kB | 7.6 kB |
 | `navigation/SegmentedControl.js` | SegmentedControl | 44.3 kB | 7.4 kB |
-| `navigation/SideNav.js` | SideNav | 70.1 kB | 15.4 kB |
-| `navigation/Sidebar.js` | SidebarProvider, Sidebar, SidebarTrigger, SidebarRail, SidebarInset, SidebarHeader, SidebarFooter, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarMenu, SidebarMenuItem, SidebarMenuSub, SidebarMenuSubItem, SidebarInput, SidebarSeparator, SidebarGroupLabel, SidebarGroupAction, SidebarMenuButton, SidebarMenuAction, SidebarMenuBadge, SidebarMenuSubButton, SidebarMenuSkeleton | 52.0 kB | 9.8 kB |
+| `navigation/SideNav.js` | SideNav | 70.7 kB | 15.6 kB |
+| `navigation/Sidebar.js` | SidebarProvider, Sidebar, SidebarTrigger, SidebarRail, SidebarInset, SidebarHeader, SidebarFooter, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarMenu, SidebarMenuItem, SidebarMenuSub, SidebarMenuSubItem, SidebarInput, SidebarSeparator, SidebarGroupLabel, SidebarGroupAction, SidebarMenuButton, SidebarMenuAction, SidebarMenuBadge, SidebarMenuSubButton, SidebarMenuSkeleton | 52.4 kB | 10.0 kB |
 | `navigation/SkipLink.js` | SkipLink | 0.7 kB | 0.5 kB |
 | `navigation/Steps.js` | Steps | 44.7 kB | 7.4 kB |
-| `navigation/TabBar.js` | TabBar | 44.3 kB | 7.4 kB |
+| `navigation/TabBar.js` | TabBar | 44.7 kB | 7.6 kB |
 | `navigation/Tabs.js` | Tabs, TabsList, TabsTrigger, TabsContent | 47.0 kB | 8.3 kB |
 | `navigation/TopNav.js` | TopNav | 0.8 kB | 0.5 kB |
 | `overlay/Command.js` | Command, CommandDialog, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem, CommandShortcut, CommandSeparator | 55.6 kB | 11.1 kB |
@@ -160,4 +160,4 @@ The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the
 | `overlay/Popover.js` | Popover, PopoverTrigger, PopoverContent, PopoverHeader, PopoverTitle, PopoverDescription | 7.7 kB | 3.0 kB |
 | `overlay/Portal.js` | Portal | 3.1 kB | 1.4 kB |
 | `overlay/Sheet.js` | Sheet, SheetTrigger, SheetClose, SheetContent, SheetHeader, SheetFooter, SheetTitle, SheetDescription | 52.4 kB | 9.9 kB |
-| `runtime/runtime.js` | shared helpers | 2.3 kB | 1.3 kB |
+| `runtime/runtime.js` | shared helpers | 2.7 kB | 1.4 kB |

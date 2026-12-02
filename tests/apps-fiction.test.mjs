@@ -17,7 +17,7 @@ const sources = [...walk('showcases'), ...walk('blocks'), ...walk('starters')]
   .map(file => ({ file, text: readFileSync(file, 'utf8') }))
 
 // What may still say Meridian: the kit's own tab title on a block or showcase
-// page ("Pricing block | Meridian") and sentences about the design system
+// page ("Pricing block · Meridian") and sentences about the design system
 // itself ("composed from Meridian components").
 function productText(file, text) {
   let t = text.replace(/Meridian components/g, '')

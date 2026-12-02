@@ -1,7 +1,7 @@
 'use client';
 import React from 'react';
 import { Icon } from '../icons/Icon.jsx';
-import { injectEfCss } from '../runtime/runtime.jsx';
+import { injectEfCss, safeHref } from '../runtime/runtime.jsx';
 // A floating chrome-glass tab bar for phones (design-tokens docs/glass.md). It sits above the home
 // indicator (safe-area inset) and hides from 720px up, where the TopNav carries the same links.
 // While it shows, the scroll port keeps --ef-tabbar-space free at the bottom, so a focused element is never
@@ -24,7 +24,7 @@ export function TabBar({ items = [], value, lang = 'en', labels, style, classNam
   return (
     <nav aria-label={text.nav} {...rest} className={`ef-tabbar ef-glass ef-glass--chrome ef-glass--blur${className ? ' ' + className : ''}`} style={style}>
       {items.map((item) => (
-        <a key={item.id} href={item.href} className="ef-tabbar__item" aria-current={value === item.id ? 'page' : undefined}>
+        <a key={item.id} href={safeHref(item.href)} className="ef-tabbar__item" aria-current={value === item.id ? 'page' : undefined}>
           {item.icon ? <Icon name={item.icon} size={20} /> : null}
           {item.label}
         </a>

@@ -4330,13 +4330,14 @@ A client-routed site passes its router's link as `linkComponent` (`import Link f
 import type { SiteLinkProps } from './SiteHeader.jsx';
 export interface SiteFooterLink {
   label: React.ReactNode;
+  /** Only https, http, mailto, tel and a relative path are used (any letter case, spaces around are trimmed); any other scheme, such as `javascript:` or `data:`, draws the link without an address. The same rule holds for `socials`. */
   href: string;
   /** Opens in a new tab with a hidden "(opens in a new tab)". @default true for http(s) links */
   external?: boolean;
 }
 export interface SiteFooterProps extends React.HTMLAttributes<HTMLElement> {
   brand?: React.ReactNode;
-  /** @default '/' */
+  /** Where the brand goes. Only https, http, mailto and a relative path are used (any letter case, spaces around are trimmed); any other scheme, such as `javascript:` or `data:`, falls back to the default. @default '/' */
   brandHref?: string;
   tagline?: React.ReactNode;
   /** Link groups, each a small nav with its own heading. */
@@ -4409,6 +4410,7 @@ export interface SiteLinkProps {
 }
 export interface SiteHeaderLink {
   label: React.ReactNode;
+  /** Only https, http, mailto, tel and a relative path are used (any letter case, spaces around are trimmed); any other scheme, such as `javascript:` or `data:`, draws the link without an address. */
   href: string;
   /** Marks the page you are on (aria-current="page"). */
   current?: boolean;
@@ -4416,7 +4418,7 @@ export interface SiteHeaderLink {
 export interface SiteHeaderProps extends React.HTMLAttributes<HTMLElement> {
   /** The logo and name. Give `brandLabel` when the brand is an image only. */
   brand: React.ReactNode;
-  /** @default '/' */
+  /** Where the brand goes. Only https, http, mailto and a relative path are used (any letter case, spaces around are trimmed); any other scheme, such as `javascript:` or `data:`, falls back to the default. @default '/' */
   brandHref?: string;
   brandLabel?: string;
   /** Primary links. Each needs a real destination. */
@@ -4783,10 +4785,10 @@ export declare function SegmentedControl(props: SegmentedControlProps): React.JS
 
 Group: navigation · Source: /components/navigation/SideNav.jsx · Exports: SideNav
 
-The product sidebar: head (brand and one collapse button), grouped nav with icons and badges, and the foot (the account card and its menu). 240px on `--surface-subtle`, 72px when collapsed.
+The product sidebar: head (brand, optionally a link to the product's home, and one collapse button), grouped nav with icons and badges, and the foot (the account card and its menu). 240px on `--surface-subtle`, 72px when collapsed.
 
 ```jsx
-<SideNav logoSrc="assets/meridian.svg" value={nav} onChange={setNav}
+<SideNav logoSrc="assets/meridian.svg" brandHref="/" value={nav} onChange={setNav}
   groups={[
     { items: [{ id: 'overview', label: 'Overview', icon: 'layout-dashboard' }, { id: 'customers', label: 'Customers', icon: 'users', badge: 128 }] },
     { label: 'Products', items: [{ id: 'agent', label: 'AI agents', icon: 'bot' }] },
@@ -4831,6 +4833,7 @@ The foot shows when `account` is given.
 - **Width (every menu, with or without `items`).** The menu is as wide as its longest row, at least as wide as the account card it opens from (and never under 208px), and never wider than the viewport minus 16px; a longer label is cut with an ellipsis. Before 2.9.0 the declared 208px never applied and the menu was 128px wide.
 
 - `lang="id"` writes the menu in Indonesian ("Tema", "Terang", "Gelap", "Keluar"). `labels` overrides any word.
+- **The brand link: `brandHref`.** Give it and the logo, the mark and the name become one real `<a href>` (middle press and copy address work; same tab, no `target`). Leave it out and the brand is plain text, as before. Use it so the brand goes home: `<SideNav brand="Efolusi" brandHref="https://efolusi.com" ... />`. The link's name (an `aria-label`) is the brand, then ", to the home page" ("Efolusi, ke beranda" with `lang="id"`; `labels.home` overrides the words), so it starts with the visible name. It takes the focus ring of the other controls, does not change the head's size or the brand's place, and the badge and the collapse button stay outside it. Collapsed, the logo (or the first letter) stays the link, the name stays as its accessible name, and the link shows the same tooltip as the rows (its name). Only https, http, mailto and a relative path are drawn (any letter case, spaces around are trimmed); any other scheme (`javascript:`, `data:`) draws no link, as if the prop were left out. `SiteHeader` and `SiteFooter` use the same rule for their `brandHref`, and fall back to `/` instead.
 - **The head** holds the brand and ONE icon button that collapses and expands the rail (`aria-expanded`, `aria-controls` the rail, label "Collapse sidebar" or "Expand sidebar", "Ciutkan sidebar" or "Perluas sidebar" with `lang="id"`; it also has a tooltip). There is no section tag by default: `brandBadge` stays an option for a product with a real need, and it is hidden while collapsed.
 - **Collapsed** is the icon rail: nav rows show the icon only, each with a Meridian tooltip on hover and on keyboard focus, the card shows the avatar alone inside the same border and opens the same menu. Every label, the name and the email stay in the DOM as accessible names. A nav item with a `badge` shows a dot. The width animates by the `--dur-slow` and `--ease-standard` tokens and does not animate under reduced motion.
 - **State.** Leave `collapsed` out and the rail keeps its own state: `defaultCollapsed` is the first state, and the choice is stored per viewer on this origin (`storageKey`, default `efolusi-sidenav-collapsed`; `null` stores nothing). The stored choice is read before the first paint and the width starts animating only after that frame, so a returning viewer never sees the rail slide into place. Server HTML shows `defaultCollapsed`; pass it from your own cookie if the first paint before scripts must match too. `collapsed` with `onCollapsedChange` is the controlled form (the product stores it); `collapsed` alone draws no button; `collapsible={false}` draws none either.
@@ -4857,7 +4860,7 @@ export type SideNavAccountRow =
   /** A row with a label on the left and two or more pills on the right (for example Language). The product owns the value: pass the current one and change it in `onChange`. A pick keeps the menu open. */
   | { kind: 'choice'; id: string; label: string; /** A Meridian icon name drawn before the label. */ icon?: string; value: string; options: SideNavChoiceOption[]; /** Called with the picked value; not called for the one already checked. */ onChange?: (value: string) => void }
   /** A real `<a>` row (middle press and copy address work). The menu closes when it is pressed. */
-  | { kind: 'link'; id: string; label: string; icon?: string; href: string; /** Opens a new tab (`rel="noopener noreferrer"`), draws the external-link icon and adds the words of `labels.newTab` for a screen reader. */ external?: boolean }
+  | { kind: 'link'; id: string; label: string; icon?: string; /** Only https, http, mailto, tel and a relative path are used (any letter case, spaces around are trimmed); any other scheme, such as `javascript:` or `data:`, draws the row without an address. */ href: string; /** Opens a new tab (`rel="noopener noreferrer"`), draws the external-link icon and adds the words of `labels.newTab` for a screen reader. */ external?: boolean }
   /** A line between groups. Meridian adds none of its own to a menu with `account.items`. */
   | { kind: 'divider'; id?: string };
 export interface SideNavAccount {
@@ -4878,6 +4881,8 @@ export interface SideNavMenuItem {
   onSelect?: (event: React.SyntheticEvent) => void;
 }
 export interface SideNavLabels {
+  /** The screen-reader words after the brand in the brand link (`brandHref`); they follow the brand name after a comma. @default 'to the home page' ('ke beranda' with lang="id") */
+  home?: string;
   /** The heading of the theme group in the account menu. @default 'Theme' ('Tema' with lang="id") */
   theme?: string;
   /** The radio for the light theme. The menu has no System radio: the theme contract is light and dark only (MD47). @default 'Light' ('Terang') */
@@ -4898,6 +4903,8 @@ export interface SideNavProps {
   brand?: string;
   /** An optional tag next to the brand (for example 'Console'). None by default: the head holds the brand and the collapse button only. It is hidden while the rail is collapsed. */
   brandBadge?: React.ReactNode;
+  /** Where the brand goes when pressed: the logo, the mark and the name become one real `<a href>` (middle press and copy address work; no `target`, so it opens in the same tab). Its accessible name is the brand, then the words of `labels.home` after a comma (an `aria-label` that starts with the visible name). The badge and the collapse button stay outside it. None by default: without it the brand is not a link and the head is drawn as before. Use the product's home, or the company site. Only https, http, mailto and a relative path are drawn (any letter case, spaces around are trimmed); any other scheme, such as `javascript:` or `data:`, draws no link, as if the prop were not given. While the rail is collapsed the link has the tooltip of the other rows (its name). */
+  brandHref?: string;
   logoSrc?: string;
   groups: SideNavGroup[];
   /** Active item id */
@@ -4982,12 +4989,12 @@ export const SidebarSeparator: React.ForwardRefExoticComponent<React.HTMLAttribu
 export interface SidebarComposableProps extends React.HTMLAttributes<HTMLElement> { render?: React.ReactElement }
 export const SidebarGroupLabel: React.ForwardRefExoticComponent<SidebarComposableProps & React.RefAttributes<HTMLElement>>;
 export const SidebarGroupAction: React.ForwardRefExoticComponent<SidebarComposableProps & React.RefAttributes<HTMLElement>>;
-export interface SidebarMenuButtonProps extends React.HTMLAttributes<HTMLElement> { render?: React.ReactElement; href?: string; isActive?: boolean; size?: 'default' | 'sm' | 'lg'; tooltip?: React.ReactNode }
+export interface SidebarMenuButtonProps extends React.HTMLAttributes<HTMLElement> { render?: React.ReactElement; /** Only https, http, mailto and a relative path are used (any letter case, spaces around are trimmed); any other scheme, such as `javascript:`, `data:` or `tel:`, draws a button with no address. */ href?: string; isActive?: boolean; size?: 'default' | 'sm' | 'lg'; tooltip?: React.ReactNode }
 export const SidebarMenuButton: React.ForwardRefExoticComponent<SidebarMenuButtonProps & React.RefAttributes<HTMLElement>>;
 export interface SidebarMenuActionProps extends SidebarComposableProps { showOnHover?: boolean }
 export const SidebarMenuAction: React.ForwardRefExoticComponent<SidebarMenuActionProps & React.RefAttributes<HTMLElement>>;
 export const SidebarMenuBadge: React.ForwardRefExoticComponent<React.HTMLAttributes<HTMLSpanElement> & React.RefAttributes<HTMLSpanElement>>;
-export interface SidebarMenuSubButtonProps extends SidebarComposableProps { href?: string; isActive?: boolean; size?: 'sm' | 'md' }
+export interface SidebarMenuSubButtonProps extends SidebarComposableProps { /** The same rule as `SidebarMenuButton`. */ href?: string; isActive?: boolean; size?: 'sm' | 'md' }
 export const SidebarMenuSubButton: React.ForwardRefExoticComponent<SidebarMenuSubButtonProps & React.RefAttributes<HTMLElement>>;
 export interface SidebarMenuSkeletonProps extends React.HTMLAttributes<HTMLDivElement> { showIcon?: boolean }
 export const SidebarMenuSkeleton: React.ForwardRefExoticComponent<SidebarMenuSkeletonProps & React.RefAttributes<HTMLDivElement>>;
@@ -5072,6 +5079,7 @@ Use `TabBar` on phone screens for three to five top destinations. It floats abov
 export interface TabBarItem {
   id: string;
   label: React.ReactNode;
+  /** Only https, http, mailto and a relative path are used (any letter case, spaces around are trimmed); any other scheme, such as `javascript:`, `data:` or `tel:`, draws the item without an address. */
   href: string;
   /** Lucide icon name */
   icon?: string;

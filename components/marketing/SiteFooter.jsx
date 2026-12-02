@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss, renderLink } from '../runtime/runtime.jsx';
+import { injectEfCss, renderLink, safeHref } from '../runtime/runtime.jsx';
 
 const CSS = `
 .ef-site-footer{border-top:1px solid var(--border-default);background:var(--surface-subtle);color:var(--text-secondary)}
@@ -44,14 +44,14 @@ function FooterLink({ link, text, className, linkComponent }) {
   const external = link.external ?? /^https?:\/\//.test(link.href);
   return renderLink(
     external ? 'a' : linkComponent,
-    { className, href: link.href, ...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {}), 'aria-label': link.ariaLabel },
+    { className, href: safeHref(link.href, { tel: true }), ...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {}), 'aria-label': link.ariaLabel },
     link.icon ?? link.label,
     external && !link.ariaLabel ? <span className="ef-site-footer__sr"> {text.newTab}</span> : null,
   );
 }
 
 export const SiteFooter = React.forwardRef(function SiteFooter(
-  { brand, brandHref = '/', tagline, columns = [], socials = [], bottom, name, year, since, legal = [], languageSwitch, linkComponent, lang = 'en', labels, className, children, ...rest },
+  { brand, brandHref, tagline, columns = [], socials = [], bottom, name, year, since, legal = [], languageSwitch, linkComponent, lang = 'en', labels, className, children, ...rest },
   ref,
 ) {
   injectEfCss('ef-css-site-footer', CSS);
@@ -62,7 +62,7 @@ export const SiteFooter = React.forwardRef(function SiteFooter(
       <div className="ef-site-footer__inner">
         <div className="ef-site-footer__top">
           <div className="ef-site-footer__brand">
-            {brand ? renderLink(linkComponent, { className: 'ef-site-footer__brand-link', href: brandHref }, brand) : null}
+            {brand ? renderLink(linkComponent, { className: 'ef-site-footer__brand-link', href: safeHref(brandHref) ?? '/' }, brand) : null}
             {tagline ? <p className="ef-site-footer__tagline">{tagline}</p> : null}
             {socials.length ? (
               <ul className="ef-site-footer__socials">

@@ -1,6 +1,7 @@
 export interface TabBarItem {
   id: string;
   label: React.ReactNode;
+  /** Only https, http, mailto and a relative path are used (any letter case, spaces around are trimmed); any other scheme, such as `javascript:`, `data:` or `tel:`, draws the item without an address. */
   href: string;
   /** Lucide icon name */
   icon?: string;

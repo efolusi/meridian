@@ -145,6 +145,28 @@ export function isElementOfType(child, Component) {
   if (type && type.$$typeof === LAZY_TYPE && typeof type._init === 'function') type = type._init(type._payload);
   return type === Component;
 }
+const SAFE_SCHEMES = ['https', 'http', 'mailto'];
+/**
+ * The address a brand link may carry (`brandHref` of SideNav, SiteHeader and SiteFooter). React 18 renders a
+ * `javascript:` or `data:` address raw, so one helper decides for all three. It keeps https, http, mailto and a
+ * relative path (no scheme), in any letter case, and returns the address without the spaces around it. For any other
+ * scheme, an empty value or a value that is not a string it returns undefined and the caller draws no such link.
+ * A browser drops tabs and line breaks inside a scheme (`jav\tascript:`), so the check drops them too.
+ * `{ tel: true }` also keeps `tel:`, for a link where a phone number makes sense.
+ * Lowercase: internal.
+ */
+export function safeHref(value, { tel = false } = {}) {
+  if (typeof value !== 'string') return undefined;
+  let start = 0;
+  let end = value.length;
+  while (start < end && value.charCodeAt(start) <= 32) start += 1;
+  while (end > start && value.charCodeAt(end - 1) <= 32) end -= 1;
+  const href = value.slice(start, end);
+  if (!href) return undefined;
+  const scheme = /^([a-z][a-z0-9+.-]*):/i.exec(href.replace(/[\t\n\r]/g, ''));
+  if (scheme && !SAFE_SCHEMES.includes(scheme[1].toLowerCase()) && !(tel && scheme[1].toLowerCase() === 'tel')) return undefined;
+  return href;
+}
 /**
  * The CSS kill-switch cannot reach JS-driven motion — rAF count-ups and
  * scrollTo({behavior:'smooth'}) — so those call sites ask here. Lowercase: internal.

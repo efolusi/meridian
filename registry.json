@@ -4248,7 +4248,7 @@
       "name": "sidenav",
       "type": "registry:ui",
       "title": "SideNav",
-      "description": "The product sidebar: head (brand and one collapse button), grouped nav with icons and badges, and the foot (the account card and its menu). 240px on `--surface-subtle`, 72px when collapsed.",
+      "description": "The product sidebar: head (brand, optionally a link to the product's home, and one collapse button), grouped nav with icons and badges, and the foot (the account card and its menu). 240px on `--surface-subtle`, 72px when collapsed.",
       "dependencies": [
         "react"
       ],

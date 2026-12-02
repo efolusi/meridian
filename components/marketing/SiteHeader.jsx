@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss, isElementOfType, renderLink } from '../runtime/runtime.jsx';
+import { injectEfCss, isElementOfType, renderLink, safeHref } from '../runtime/runtime.jsx';
 import { LanguageSwitch } from './LanguageSwitch.jsx';
 import { ThemeToggle } from './ThemeToggle.jsx';
 import { Icon } from '../icons/Icon.jsx';
@@ -96,7 +96,7 @@ const FOCUSABLE = 'a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"]
 export const SiteHeader = React.forwardRef(function SiteHeader(
   {
     brand,
-    brandHref = '/',
+    brandHref,
     brandLabel,
     links = [],
     actions: actionsProp,
@@ -181,7 +181,7 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
         {
           key: l.href,
           className: 'ef-site-header__link',
-          href: l.href,
+          href: safeHref(l.href, { tel: true }),
           'aria-current': l.current ? 'page' : undefined,
         },
         l.label,
@@ -203,7 +203,7 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
         <div className="ef-site-header__inner">
           {renderLink(
             linkComponent,
-            { className: 'ef-site-header__brand', href: brandHref, 'aria-label': brandLabel },
+            { className: 'ef-site-header__brand', href: safeHref(brandHref) ?? '/', 'aria-label': brandLabel },
             brand,
           )}
           <nav className="ef-site-header__nav" aria-label={text.nav}>
