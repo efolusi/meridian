@@ -1,7 +1,8 @@
 import * as React from 'react';
 
 export type ToastPosition = 'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right';
-export type ToastType = 'default' | 'success' | 'info' | 'warning' | 'danger' | 'loading';
+/** `custom` renders `title`, a React element, as the whole toast with no Meridian chrome around it. */
+export type ToastType = 'default' | 'success' | 'info' | 'warning' | 'danger' | 'loading' | 'custom';
 export interface ToastOptions {
   id?: string | number;
   title: React.ReactNode;

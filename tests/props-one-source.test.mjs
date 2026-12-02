@@ -147,4 +147,121 @@ describe('the lint rules follow the type', () => {
     }
     expect(wrong).toEqual([]);
   });
+
+  it('keeps value rules for the string-literal props of components that extend native attributes', () => {
+    const rules = JSON.parse(read('_adherence.oxlintrc.json'))
+      .rules['no-restricted-syntax'].map((rule) => rule.selector)
+      .join('\n');
+    for (const [name, prop] of [
+      ['Confirmation', 'status'],
+      ['Toggle', 'variant'],
+      ['Button', 'shape'],
+      ['Button', 'variant'],
+    ]) {
+      expect(rules, `${name}.${prop}`).toContain(`name.name='${name}'] > JSXAttribute[name.name='${prop}']`);
+    }
+  });
+});
+
+describe('the prop naming rule in DESIGN.md and STYLEGUIDE.md is true of the types', () => {
+  const allDts = () => docs.map((item) => ({ name: item.name, dts: dtsOf(item.name) })).filter((item) => item.dts);
+  const declares = (dts, prop) => new RegExp(`(^|[\\s{;,])${prop}\\??\\s*:`).test(dts);
+  const axisLine = (file, marker) =>
+    read(file)
+      .split('\n')
+      .find((line) => line.includes(marker));
+
+  it('holds no per-component list of size or tone values: the .d.ts is that list', () => {
+    for (const [file, marker] of [
+      ['DESIGN.md', '**Variant axes:**'],
+      ['STYLEGUIDE.md', '- Variant axes:'],
+    ]) {
+      const line = axisLine(file, marker);
+      expect(line, `${file} lost its Variant axes line`).toBeTruthy();
+      expect(line, `${file} names component values by hand`).not.toMatch(/`[\w-]+ \| [\w-]+/);
+      expect(line, `${file} names a component beside size or tone`).not.toMatch(
+        /\b(Banner|Progress|Avatar|Card|Switch|Toggle|AlertDialog|Pagination|Sidebar)\b/,
+      );
+    }
+  });
+
+  it('never `color` for a visual axis: no props interface has a `color` member (a data point may)', () => {
+    // A props member sits on its own line at two spaces; DonutSlice.color is data, on a one-line interface.
+    expect(
+      allDts()
+        .filter((item) => /^  color\??:/m.test(item.dts))
+        .map((item) => item.name),
+    ).toEqual([]);
+  });
+
+  it('component data keeps its own name: Toast type, Terminal line type, FileTile kind', () => {
+    for (const [file, prop] of [
+      ['components/feedback/Toast.d.ts', 'type'],
+      ['components/code/Terminal.d.ts', 'type'],
+      ['components/files/FileTile.d.ts', 'kind'],
+    ]) {
+      expect(declares(read(file), prop), `${file} ${prop}`).toBe(true);
+    }
+  });
+
+  it('Spinner has no size', () => {
+    expect(declares(dtsOf('Spinner'), 'size')).toBe(false);
+  });
+
+  it('only Icon, FileTypeIcon and DonutChart type size as a number (pixels); a new one is a decision', () => {
+    const numeric = allDts().filter((item) => /(^|[\s{;,])size\?\s*:\s*number\s*;/.test(item.dts));
+    expect(numeric.map((item) => item.name).sort()).toEqual(['DonutChart', 'FileTypeIcon', 'Icon']);
+  });
+
+  it('the Button variants DESIGN.md lists are the variants of Button.d.ts', () => {
+    const dts = read('components/forms/Button.d.ts');
+    const typed = literalValues(dts.match(/variant\?: ([^;]+);/)[1], dts);
+    const line = read('DESIGN.md').match(/Button variants: (.*?)\.(?: |$)/m)[1];
+    const listed = [...line.matchAll(/`([\w-]+)`/g)].map((match) => match[1]);
+    expect([...listed].sort()).toEqual([...typed].sort());
+  });
+});
+
+describe('the types hold what the components read', () => {
+  it('Toast types custom, Dialog types the overlay props, Select says position is ignored', () => {
+    expect(read('components/feedback/Toast.jsx')).toContain("item.type === 'custom'");
+    expect(read('components/feedback/Toast.d.ts')).toMatch(/ToastType = [^;]*'custom'/);
+    expect(read('components/feedback/Dialog.jsx')).toContain('overlayProps');
+    expect(read('components/feedback/Dialog.d.ts')).toMatch(/overlayProps\?:/);
+    expect(read('components/feedback/Dialog.d.ts')).toMatch(/overlayRef\?:/);
+    expect(read('components/forms/Select.d.ts')).toMatch(/ignored[^}]*position\?:/);
+  });
+
+  it('the Button prompt names every variant and size of its type, each in its own sentence', () => {
+    const dts = read('components/forms/Button.d.ts');
+    const prompt = read('components/forms/Button.prompt.md');
+    const variants = literalValues(dts.match(/variant\?: ([^;]+);/)[1], dts);
+    const sizes = literalValues(dts.match(/size\?: ([^;]+);/)[1], dts);
+    // `link` and `default` also appear elsewhere in the prompt, so a match anywhere proves nothing:
+    // each value is read inside the sentence that lists its kind.
+    const sentence = (start, end) => {
+      const from = prompt.indexOf(start);
+      expect(from, `Button.prompt.md lost "${start}"`).toBeGreaterThan(-1);
+      return prompt.slice(from, prompt.indexOf(end, from));
+    };
+    const variantSentence = sentence('Variants:', 'Sizes');
+    const sizeSentence = sentence('Sizes', '\n\n');
+    for (const variant of variants) expect(variantSentence, `variant ${variant}`).toContain('`' + variant + '`');
+    for (const size of sizes.filter((value) => !['default', 'md', 'sm', 'lg'].includes(value))) {
+      expect(sizeSentence, `size ${size}`).toContain('`' + size + '`');
+    }
+    expect(sizeSentence, 'sm, md and lg').toContain('`sm|md|lg`');
+    expect(prompt).not.toMatch(/espresso ink/);
+  });
+
+  it('SegmentedControl is described as the glass control it is', () => {
+    const entry = docs.find((item) => item.name === 'SegmentedControl');
+    expect(entry.desc).toMatch(/glass/);
+    expect(entry.desc).not.toMatch(/sand|hairline/);
+    // The description is the first line of the prompt, not a second copy: run node scripts/build_docs_registry.mjs.
+    const firstLine = read(sourceOf.get('SegmentedControl').replace(/\.jsx$/, '.prompt.md'))
+      .split('\n')[0]
+      .trim();
+    expect(entry.desc).toBe(firstLine);
+  });
 });

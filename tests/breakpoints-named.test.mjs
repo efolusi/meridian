@@ -67,6 +67,16 @@ describe('breakpoint scale (MD167)', () => {
     expect(steps).toEqual([...steps].sort((a, b) => a - b));
   });
 
+  it('the steps are the --breakpoint-* tokens of tokens/spacing.css, the one place the widths are written', () => {
+    const written = {};
+    for (const line of readFileSync('tokens/spacing.css', 'utf8').split('\n')) {
+      const [name, value] = line.trim().replace(/;$/, '').split(/:\s*/);
+      if (name?.startsWith('--breakpoint-')) written[name.slice('--breakpoint-'.length)] = value;
+    }
+    expect(Object.keys(written), 'the token file defines exactly these four steps').toEqual(['xs', 'sm', 'md', 'lg']);
+    expect(Object.fromEntries(Object.entries(BREAKPOINTS).map(([step, width]) => [step, `${width}px`]))).toEqual(written);
+  });
+
   it('every viewport width in the library is on the scale or an own edge with a reason', () => {
     const bad = files.flatMap((file) => viewportWidths(readFileSync(file, 'utf8')).filter((w) => !onScale(w) && !isOwn(file, w)).map((w) => `${file}:${w.line} ${w.written}`));
     expect(bad).toEqual([]);

@@ -2,7 +2,7 @@
 
 The entire design system in one file, generated from llms.txt, components/*/, and tokens/*.css by scripts/build_llms.py. Do not edit by hand. The short map of the repository is /llms.txt.
 
-> Meridian is a general-purpose open-source design system by Efolusi: 137 accessible React components, 301 design tokens (light, dark, compact), blocks, charts, and full example apps, served browser-native with zero build step. Apache-2.0 licensed.
+> Meridian is a general-purpose open-source design system by Efolusi: 137 accessible React components, 305 design tokens (light, dark, compact), blocks, charts, and full example apps, served browser-native with zero build step. Apache-2.0 licensed.
 
 Live docs: https://meridian.efolusi.com · Source: https://github.com/efolusi/meridian · License: Apache-2.0
 
@@ -2813,7 +2813,7 @@ export declare const DialogTrigger: React.ForwardRefExoticComponent<React.Button
 export declare function DialogPortal(props: { children?: React.ReactNode; container?: HTMLElement }): React.JSX.Element | null;
 export declare const DialogOverlay: React.ForwardRefExoticComponent<React.HTMLAttributes<HTMLDivElement> & { slot?: string } & React.RefAttributes<HTMLDivElement>>;
 export declare const DialogClose: React.ForwardRefExoticComponent<React.ButtonHTMLAttributes<HTMLButtonElement> & { asChild?: boolean; slot?: string } & React.RefAttributes<HTMLButtonElement>>;
-export interface DialogContentProps extends React.HTMLAttributes<HTMLDivElement> { width?: number | string; showCloseButton?: boolean; closeLabel?: string; onEscapeKeyDown?: (event: KeyboardEvent) => void; slot?: string; }
+export interface DialogContentProps extends React.HTMLAttributes<HTMLDivElement> { width?: number | string; showCloseButton?: boolean; closeLabel?: string; onEscapeKeyDown?: (event: KeyboardEvent) => void; /** Props for the dimmed overlay element that wraps the panel. */ overlayProps?: React.HTMLAttributes<HTMLDivElement>; /** Ref to the overlay element. */ overlayRef?: React.Ref<HTMLDivElement>; slot?: string; }
 export declare const DialogContent: React.ForwardRefExoticComponent<DialogContentProps & React.RefAttributes<HTMLDivElement>>;
 export declare const DialogHeader: React.ForwardRefExoticComponent<DialogSlotProps & React.RefAttributes<HTMLDivElement>>;
 export declare const DialogFooter: React.ForwardRefExoticComponent<DialogSlotProps & React.RefAttributes<HTMLDivElement>>;
@@ -2930,7 +2930,8 @@ Toasts follow the notice rules in design-tokens `docs/motion.md` (WCAG 2.2.1):
 import * as React from 'react';
 
 export type ToastPosition = 'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right';
-export type ToastType = 'default' | 'success' | 'info' | 'warning' | 'danger' | 'loading';
+/** `custom` renders `title`, a React element, as the whole toast with no Meridian chrome around it. */
+export type ToastType = 'default' | 'success' | 'info' | 'warning' | 'danger' | 'loading' | 'custom';
 export interface ToastOptions {
   id?: string | number;
   title: React.ReactNode;
@@ -3173,7 +3174,7 @@ The action button: primary for the one main action per view, secondary/ghost for
 <Button variant="ghost">Cancel</Button>
 ```
 
-Variants: `primary` (espresso ink), `secondary` (transparent, edged with `--border-control`, the form-control edge: 3:1 against every surface in light and dark, WCAG 1.4.11), `ghost`, `danger`, `brand` (cocoa, for marketing/brand moments only), `band` (for a button on a `Section tone="band"`, see below). Sizes `sm|md|lg` (28/36/44px), and `xl` (52px) for the hero call to action on a marketing page. `loading` swaps in a spinner; labels are verbs in sentence case ("Save changes", never "Submit").
+Variants: `default` and `primary` (the accent fill, copper, with its edge and `--accent-contrast` text), `secondary` (transparent, edged with `--border-control`, the form-control edge: 3:1 against every surface in light and dark, WCAG 1.4.11), `ghost`, `link`, `danger`, `brand` (cocoa, for marketing/brand moments only), `band` (for a button on a `Section tone="band"`, see below). Sizes `xs` (24px), `sm|md|lg` (28/36/44px), and `xl` (52px) for the hero call to action on a marketing page. `icon` (the `md` height), `icon-xs`, `icon-sm` and `icon-lg` make a square icon-only button of the same heights; `default` is the `md` height. `loading` swaps in a spinner; labels are verbs in sentence case ("Save changes", never "Submit").
 
 To make every pressable thing on the page a pill, set `data-shape="pill"` once on `<html>` or `<body>` instead of passing `shape` to each Button: the corners change for Button, IconButton, Tag and Badge, and for the text fields, with no change to padding. Without the attribute nothing changes. See `guidelines/theming.md`, section Shape.
 
@@ -3823,7 +3824,7 @@ export type SelectTriggerProps = React.ComponentPropsWithoutRef<'button'>;
 export declare const SelectTrigger: React.ForwardRefExoticComponent<SelectTriggerProps & React.RefAttributes<HTMLButtonElement>>;
 export interface SelectValueProps { placeholder?: React.ReactNode; children?: React.ReactNode; className?: string }
 export declare function SelectValue(props: SelectValueProps): React.JSX.Element;
-export type SelectContentProps = React.ComponentPropsWithoutRef<'div'> & { position?: 'item-aligned' | 'popper'; align?: 'start' | 'center' | 'end'; sideOffset?: number };
+export type SelectContentProps = React.ComponentPropsWithoutRef<'div'> & { /** Accepted and ignored: the content is always anchored below the trigger (the `popper` behaviour). */ position?: 'item-aligned' | 'popper'; align?: 'start' | 'center' | 'end'; sideOffset?: number };
 export declare const SelectContent: React.ForwardRefExoticComponent<SelectContentProps & React.RefAttributes<HTMLDivElement>>;
 export declare const SelectGroup: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<'div'> & React.RefAttributes<HTMLDivElement>>;
 export declare const SelectLabel: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<'div'> & React.RefAttributes<HTMLDivElement>>;
@@ -5533,7 +5534,7 @@ export declare const SheetDescription: React.ForwardRefExoticComponent<DialogSlo
 
 ## Design tokens
 
-310 custom property names by file (names only; resolve current values from /styles.css, which imports these files, or /tokens.json):
+314 custom property names by file (names only; resolve current values from /styles.css, which imports these files, or /tokens.json):
 
 ### /tokens/base.css
 
@@ -5793,6 +5794,10 @@ export declare const SheetDescription: React.ForwardRefExoticComponent<DialogSlo
 --avatar-lg
 --avatar-md
 --avatar-sm
+--breakpoint-lg
+--breakpoint-md
+--breakpoint-sm
+--breakpoint-xs
 --container-max
 --container-text
 --control-h-lg

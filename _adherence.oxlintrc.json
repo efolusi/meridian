@@ -263,6 +263,26 @@
       {
         "selector": "JSXOpeningElement[name.name='TopNav'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|leading|children|floating|sticky|lang|labels|style|className|key|ref)$/]",
         "message": "<TopNav> doesn't accept that prop. Declared props: title, leading, children, floating, sticky, lang, labels, style, className."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='shape'] > Literal[value!=/^(?:default|pill)$/]",
+        "message": "<Button> shape must be one of 'default' | 'pill'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Confirmation'] > JSXAttribute[name.name='status'] > Literal[value!=/^(?:pending|approved|rejected)$/]",
+        "message": "<Confirmation> status must be one of 'pending' | 'approved' | 'rejected'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Confirmation'] > JSXAttribute[name.name='defaultStatus'] > Literal[value!=/^(?:pending|approved|rejected)$/]",
+        "message": "<Confirmation> defaultStatus must be one of 'pending' | 'approved' | 'rejected'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Toggle'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:default|outline)$/]",
+        "message": "<Toggle> variant must be one of 'default' | 'outline'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TopNav'] > JSXAttribute[name.name='lang'] > Literal[value!=/^(?:en|id)$/]",
+        "message": "<TopNav> lang must be one of 'en' | 'id'."
       }
     ]
   },
@@ -1573,6 +1593,10 @@
       "--brand-800",
       "--brand-900",
       "--brand-950",
+      "--breakpoint-lg",
+      "--breakpoint-md",
+      "--breakpoint-sm",
+      "--breakpoint-xs",
       "--caramel-500",
       "--chart-1",
       "--chart-2",
@@ -1876,6 +1900,10 @@
       "--brand-800": "color",
       "--brand-900": "color",
       "--brand-950": "color",
+      "--breakpoint-lg": "spacing",
+      "--breakpoint-md": "spacing",
+      "--breakpoint-sm": "spacing",
+      "--breakpoint-xs": "spacing",
       "--caramel-500": "color",
       "--chart-1": "color",
       "--chart-2": "color",
