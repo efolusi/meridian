@@ -11,9 +11,9 @@ The conventions that keep many hands producing one system. CONTRIBUTING.md says 
 
 ## Props
 
-- Variant axes: `variant` (visual style), `size` (`sm | md | lg`; Avatar `default | sm | lg`, Card `default | sm`), `tone` (semantic color on Banner and Progress; Alert, Badge and Item carry it in `variant`). Never `color` for a visual axis. A prop that names what the data is keeps that name: Toast `type`, Terminal line `type`, FileTile `kind`.
+- Variant axes: `variant` (visual style), `size` (scale), `tone` (semantic color). The values a component takes are the unions in its own `.d.ts`; this file holds no per-component list of them. Never `color` for a visual axis. A prop that names what the data is keeps that name: Toast `type`, Terminal line `type`, FileTile `kind`.
 - Uncontrolled defaults: `defaultOpen`, `defaultValue`. Events: `onChange`, `onOpenChange`, `onX`. Booleans are bare (`open`, `disabled`), never `isOpen`.
-- Numeric `size` (Icon) is a documented exception: it means pixels; Spinner has no `size`. Do not add new dual-meaning props.
+- A numeric `size` is a documented exception: it means pixels; Spinner has no `size`. Do not add new dual-meaning props.
 - Every prop appears in the `.d.ts` with JSDoc and `@default` where applicable. The registry generates docs from it; an undocumented prop is unfinished work.
 
 ## Styling

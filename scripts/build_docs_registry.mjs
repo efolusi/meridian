@@ -15,13 +15,15 @@ const iconCount = fs.readdirSync(path.join(ROOT, 'assets/icons')).filter(name =>
 // Descriptions are editorial, but these entries describe contracts that have
 // changed or were truncated by the old prompt importer. Keep the corrections
 // beside the generator so a rebuild cannot silently resurrect stale copy.
+// These take their description from the first line of the component's own prompt file, the one place it is written.
+const DESCRIPTION_FROM_PROMPT = new Set(['SegmentedControl'])
+
 const DESCRIPTION_OVERRIDES = {
   ButtonGroup: 'Attaches adjacent buttons into one segment with shared borders and squared inner corners. Use it for tightly related actions of equal rank.',
   InputGroup: 'Composable bordered control row with explicit input, textarea, addon, text, and button parts.',
   NativeSelect: 'Browser-native select with Meridian sizing, mobile picker behavior, option, and optgroup parts.',
   Select: 'Composable custom select with controlled state, anchored content, groups, labels, separators, and keyboard navigation.',
   Avatar: 'Composable avatar with explicit image, fallback, badge, group, and group-count parts in three named sizes.',
-  SegmentedControl: 'Inline toggle for 2 to 5 options on a clear-glass track; the active segment is thick glass. Use it for views and ranges, and Tabs for page sections.',
   Badge: 'Compact status, category, or link label with eleven typed variants (including accent and warning) and explicit child composition.',
   Progress: 'Accessible 8px progress bar for usage meters and multi-step flows: determinate, complete or indeterminate.',
   LanguageSwitch: 'The language switch: one short code per language, each a link to the same page in that language with hreflang and lang; the current language is marked and is not a link. 44px targets at a coarse pointer.',
@@ -163,6 +165,10 @@ for (const group of groups) {
     doc.ext = typed.ext
     doc.props = typed.props
     if (DESCRIPTION_OVERRIDES[doc.name]) doc.desc = DESCRIPTION_OVERRIDES[doc.name]
+    if (DESCRIPTION_FROM_PROMPT.has(doc.name)) {
+      const promptFile = path.join(ROOT, component.sourcePath.replace(/\.jsx$/, '.prompt.md'))
+      doc.desc = fs.readFileSync(promptFile, 'utf8').split('\n')[0].trim()
+    }
   }
 }
 

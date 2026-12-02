@@ -53,6 +53,7 @@ KIND_RULES = [
     ("--space-", "spacing"),
     ("--control-h-", "spacing"),
     ("--table-pad-", "spacing"),
+    ("--breakpoint-", "spacing"),
     ("--container-max", "spacing"),
     ("--container-text", "font"),
     ("--font-", "font"),
