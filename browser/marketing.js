@@ -16,6 +16,15 @@ const MARQUEE_LABELS = {
 // A toggle React renders (data-ef-react) is React's; this script leaves it alone.
 const TOGGLE = '[data-slot="theme-toggle"]:not([data-ef-react])';
 const MENU = '[data-slot="site-header"] .ef-site-header__menu';
+const PANEL_LINK = '[data-slot="site-header"] .ef-site-header__panel a[href]';
+const PANEL_BUTTON = '[data-slot="site-header"] .ef-site-header__panel button';
+const PANEL_SETTINGS = '.ef-site-header__panel-settings';
+const SCRIM = '[data-slot="site-header-scrim"]';
+const FOCUSABLE = 'a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])';
+// The button's name while the menu is open, as SiteHeader's `close` label. The name it had closed is put back on closing.
+const MENU_LABELS = { en: 'Close menu', id: 'Tutup menu' };
+const NARROW = '(max-width: 860px)';
+const closedLabel = new WeakMap();
 const MARQUEE = '[data-slot="marquee"]';
 const active = new WeakMap();
 
@@ -52,11 +61,26 @@ function prepareMarquees(root) {
   }
 }
 
-function setMenu(button, open) {
+// What SiteHeader does with its own state, for the same markup without React: the panel, aria-expanded, the button's name and
+// focus (into the panel on opening, back to the button on closing unless focus already left for the page).
+function setMenu(button, open, restoreFocus = true) {
   const panel = button.ownerDocument.getElementById(button.getAttribute('aria-controls') || '');
+  if (open) {
+    if (!closedLabel.has(button)) closedLabel.set(button, button.getAttribute('aria-label'));
+    button.setAttribute('aria-label', MENU_LABELS[langOf(button)]);
+  } else if (closedLabel.has(button)) {
+    const name = closedLabel.get(button);
+    closedLabel.delete(button);
+    if (name === null) button.removeAttribute('aria-label');
+    else button.setAttribute('aria-label', name);
+  }
   button.setAttribute('aria-expanded', String(open));
   panel?.toggleAttribute('data-open', open);
+  if (open) panel?.querySelector(FOCUSABLE)?.focus();
+  else if (restoreFocus) button.focus();
 }
+
+const menuOf = (el) => el.closest('[data-slot="site-header"]')?.querySelector('.ef-site-header__menu');
 
 /** Wire every theme toggle, site header and marquee under root. Returns a function that unwires them. */
 export function init(root = document) {
@@ -86,6 +110,14 @@ export function init(root = document) {
       setMenu(menu, menu.getAttribute('aria-expanded') !== 'true');
       return;
     }
+    // A tap on the scrim, or choosing a link or an action in the panel, closes the menu. A switch of the settings group, such as the
+    // theme button, keeps it open.
+    const closing = target.closest(SCRIM) || target.closest(PANEL_LINK) || (target.closest(PANEL_BUTTON) && !target.closest(PANEL_SETTINGS) ? target : null);
+    const owner = closing ? menuOf(closing) : null;
+    if (owner?.getAttribute('aria-expanded') === 'true') {
+      setMenu(owner, false);
+      return;
+    }
     const pause = target.closest('.ef-marquee__pause');
     const marquee = pause?.closest(MARQUEE);
     if (marquee) setPaused(marquee, pause, pause.getAttribute('aria-pressed') !== 'true');
@@ -95,7 +127,18 @@ export function init(root = document) {
     const open = root.querySelector(`${MENU}[aria-expanded="true"]`);
     if (!open) return;
     setMenu(open, false);
-    open.focus();
+  };
+  // Focus tabbing out of the open menu into the page closes it. A tap on the scrim has no focus target, so it is the click above.
+  const onFocusOut = (e) => {
+    const header = e.target instanceof Element ? e.target.closest('[data-slot="site-header"]') : null;
+    const open = header?.querySelector(`${MENU}[aria-expanded="true"]`);
+    if (open && e.relatedTarget instanceof Element && !header.contains(e.relatedTarget)) setMenu(open, false, false);
+  };
+  const narrow = win.matchMedia?.(NARROW);
+  // A window widened with the menu open: the panel is gone, so the state goes with it.
+  const onNarrow = () => {
+    if (narrow.matches) return;
+    for (const open of root.querySelectorAll(`${MENU}[aria-expanded="true"]`)) setMenu(open, false, false);
   };
   const onStorage = (e) => { if (e.key === null || e.key === THEME_STORAGE_KEY) sync(); };
   const onScroll = () => { for (const h of root.querySelectorAll('[data-slot="site-header"]')) h.toggleAttribute('data-scrolled', win.scrollY > 4); };
@@ -105,6 +148,8 @@ export function init(root = document) {
   const observer = new win.MutationObserver(refresh);
 
   root.addEventListener('click', onClick);
+  root.addEventListener('focusout', onFocusOut);
+  narrow?.addEventListener('change', onNarrow);
   doc.addEventListener('keydown', onKey);
   win.addEventListener(THEME_CHANGE_EVENT, sync);
   win.addEventListener('storage', onStorage);
@@ -116,6 +161,8 @@ export function init(root = document) {
 
   const cleanup = () => {
     root.removeEventListener('click', onClick);
+    root.removeEventListener('focusout', onFocusOut);
+    narrow?.removeEventListener('change', onNarrow);
     doc.removeEventListener('keydown', onKey);
     win.removeEventListener(THEME_CHANGE_EVENT, sync);
     win.removeEventListener('storage', onStorage);

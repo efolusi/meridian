@@ -124,6 +124,8 @@ const SCENES = {
     buttons: '.ef-site-header__panel-actions .ef-btn',
     widths: [560, 320],
     open: '.ef-site-header__menu',
+    // the phone menu stretches its buttons to the panel's width and sets them large on purpose (MD291)
+    stretchedAt: 560,
     kinds: ALL_KINDS,
   },
   // Not Buttons: the Banner action is the caller's own link-styled button, the Toast action is its own button, the FeatureCard

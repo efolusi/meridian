@@ -21,20 +21,37 @@ const CSS = `
 @media (hover:hover){.ef-site-header__menu:hover{background:var(--surface-sunken)}}
 .ef-site-header__menu:active{background:var(--state-pressed)}
 .ef-site-header__panel{display:none}
+.ef-site-header__scrim{display:none}
 @media (max-width:860px){
   .ef-site-header__nav,.ef-site-header__actions{display:none}
   .ef-site-header__menu{display:inline-flex;margin-inline-start:auto}
-  .ef-site-header__panel[data-open]{display:flex;flex-direction:column;gap:var(--space-1);padding:var(--space-3) var(--space-6) var(--space-6);border-top:1px solid var(--border-default)}
+  /* The open menu lies over the page under the bar and moves nothing: the panel is out of the flow, a scrim dims the page below it,
+     and the page behind it does not scroll (its scroll position stays). Above 860px none of this applies, so a window widened while
+     the menu is open lets go of the page again. */
+  html:has(.ef-site-header__panel[data-open]){overflow:hidden}
+  .ef-site-header__panel[data-open]{display:flex;flex-direction:column;gap:var(--space-5);position:absolute;z-index:1;inset-inline:0;inset-block-start:100%;max-block-size:calc(100vh - 100%);max-block-size:calc(100dvh - 100%);overflow-y:auto;overscroll-behavior:contain;padding:var(--space-3) var(--space-6) var(--space-6);background:var(--surface-page);border-block:1px solid var(--border-default);box-shadow:var(--shadow-md)}
+  .ef-site-header__panel[data-open]~.ef-site-header__scrim{display:block;position:absolute;z-index:0;inset-inline:0;inset-block-start:100%;block-size:100vh;block-size:100dvh;background:var(--overlay-scrim)}
+  .ef-site-header__panel-nav{display:flex;flex-direction:column;gap:var(--space-1)}
   .ef-site-header__panel .ef-site-header__link{min-height:var(--tap-min);padding-inline:var(--space-2);border-radius:var(--radius-sm)}
-  .ef-site-header__panel-actions{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-3)}
+  /* The actions are full-width buttons, large; the primary one comes first, as in the footer of a Dialog on a phone. */
+  .ef-site-header__panel-actions{display:flex;flex-direction:column-reverse;gap:var(--space-3)}
+  .ef-site-header__panel-actions .ef-btn:not(.ef-btn--link){width:100%;height:auto;min-height:var(--control-h-lg);padding-inline:var(--space-5);font-size:var(--text-lg)}
+  .ef-site-header__panel-settings{display:flex;flex-direction:column;border-block-start:1px solid var(--border-default)}
+  .ef-site-header__setting{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);min-height:calc(var(--tap-min) + var(--space-3));border-block-end:1px solid var(--border-default)}
+  .ef-site-header__setting:last-child{border-block-end:0}
+  .ef-site-header__setting-label{color:var(--text-primary);font-size:var(--text-md);font-weight:var(--weight-medium)}
 }
 @media (prefers-reduced-motion:reduce){.ef-site-header,.ef-site-header__link{transition:none}}
 `;
 
-const LABELS = { en: { menu: 'Menu', skip: 'Skip to content', nav: 'Main' }, id: { menu: 'Menu', skip: 'Lewati ke konten', nav: 'Utama' } };
+const LABELS = {
+  en: { menu: 'Menu', close: 'Close menu', skip: 'Skip to content', nav: 'Main', settings: 'Settings', language: 'Language', theme: 'Theme' },
+  id: { menu: 'Menu', close: 'Tutup menu', skip: 'Lewati ke konten', nav: 'Utama', settings: 'Pengaturan', language: 'Bahasa', theme: 'Tema' },
+};
+const FOCUSABLE = 'a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])';
 
 export const SiteHeader = React.forwardRef(function SiteHeader(
-  { brand, brandHref = '/', brandLabel, links = [], actions, languageSwitch, lang = 'en', labels, skipHref = '#main', className, ...rest },
+  { brand, brandHref = '/', brandLabel, links = [], actions, languageSwitch, themeToggle, lang = 'en', labels, skipHref = '#main', className, ...rest },
   ref,
 ) {
   injectEfCss('ef-css-site-header', CSS);
@@ -43,6 +60,8 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
   const [scrolled, setScrolled] = React.useState(false);
   const panelId = React.useId();
   const menuRef = React.useRef(null);
+  const panelRef = React.useRef(null);
+  const headerRef = React.useRef(null);
 
   React.useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 4);
@@ -51,39 +70,66 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  // Closing hands focus back to the menu button, except when focus already left for the page or the window got wide.
+  const close = (restoreFocus = true) => {
+    setOpen(false);
+    if (restoreFocus) menuRef.current?.focus();
+  };
+
   React.useEffect(() => {
     if (!open) return undefined;
-    const onKey = (e) => {
-      if (e.key !== 'Escape') return;
-      setOpen(false);
-      menuRef.current?.focus();
-    };
+    panelRef.current?.querySelector(FOCUSABLE)?.focus();
+    const onKey = (e) => { if (e.key === 'Escape') close(); };
+    const wide = window.matchMedia?.('(max-width: 860px)');
+    const onWide = () => { if (!wide.matches) close(false); };
     document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
+    wide?.addEventListener('change', onWide);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      wide?.removeEventListener('change', onWide);
+    };
   }, [open]);
 
-  const close = () => setOpen(false);
-  const navLinks = (onClick) => links.map((l) => (
-    <a key={l.href} className="ef-site-header__link" href={l.href} aria-current={l.current ? 'page' : undefined} onClick={onClick}>{l.label}</a>
+  const setRefs = (node) => {
+    headerRef.current = node;
+    if (typeof ref === 'function') ref(node);
+    else if (ref) ref.current = node;
+  };
+  // Tabbing out of the open menu into the page closes it. A click on the scrim has no focus target, so it is the scrim's own handler.
+  const onBlur = (e) => { rest.onBlur?.(e); if (open && e.relatedTarget && !headerRef.current?.contains(e.relatedTarget)) close(false); };
+  // Choosing a link or an action closes the menu; a switch of the settings group, such as the theme button, keeps it open.
+  const onPanelClick = (e) => {
+    const el = e.target instanceof Element ? e.target : null;
+    if (el && (el.closest('a[href]') || (el.closest('button') && !el.closest('.ef-site-header__panel-settings')))) close();
+  };
+  const navLinks = () => links.map((l) => (
+    <a key={l.href} className="ef-site-header__link" href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a>
   ));
+  const hasSettings = Boolean(languageSwitch || themeToggle);
 
   return (
     <>
       <SkipLink href={skipHref}>{text.skip}</SkipLink>
-      <header {...rest} ref={ref} data-slot="site-header" data-scrolled={scrolled ? '' : undefined} className={`ef-site-header${className ? ` ${className}` : ''}`}>
+      <header {...rest} ref={setRefs} onBlur={onBlur} data-slot="site-header" data-scrolled={scrolled ? '' : undefined} className={`ef-site-header${className ? ` ${className}` : ''}`}>
         <div className="ef-site-header__inner">
           <a className="ef-site-header__brand" href={brandHref} aria-label={brandLabel}>{brand}</a>
           <nav className="ef-site-header__nav" aria-label={text.nav}>{navLinks()}</nav>
-          <div className="ef-site-header__actions" data-wrap-buttons="">{languageSwitch}{actions}</div>
-          <button ref={menuRef} type="button" className="ef-site-header__menu" aria-expanded={open} aria-controls={panelId} aria-label={text.menu} onClick={() => setOpen((v) => !v)}>
+          <div className="ef-site-header__actions" data-wrap-buttons="">{languageSwitch}{themeToggle}{actions}</div>
+          <button ref={menuRef} type="button" className="ef-site-header__menu" aria-expanded={open} aria-controls={panelId} aria-label={open ? text.close : text.menu} onClick={() => (open ? close() : setOpen(true))}>
             <Icon name={open ? 'x' : 'menu'} size={20} aria-hidden="true" />
           </button>
         </div>
-        <div id={panelId} className="ef-site-header__panel" data-open={open ? '' : undefined}>
-          {navLinks(close)}
-          {languageSwitch}
+        <div ref={panelRef} id={panelId} className="ef-site-header__panel" data-open={open ? '' : undefined} onClick={onPanelClick}>
+          {links.length ? <nav className="ef-site-header__panel-nav" aria-label={text.menu}>{navLinks()}</nav> : null}
           {actions ? <div className="ef-site-header__panel-actions" data-wrap-buttons="">{actions}</div> : null}
+          {hasSettings ? (
+            <div className="ef-site-header__panel-settings" role="group" aria-label={text.settings}>
+              {languageSwitch ? <div className="ef-site-header__setting"><span className="ef-site-header__setting-label">{text.language}</span>{languageSwitch}</div> : null}
+              {themeToggle ? <div className="ef-site-header__setting"><span className="ef-site-header__setting-label">{text.theme}</span>{themeToggle}</div> : null}
+            </div>
+          ) : null}
         </div>
+        <div className="ef-site-header__scrim" data-slot="site-header-scrim" aria-hidden="true" onClick={() => close()} />
       </header>
     </>
   );

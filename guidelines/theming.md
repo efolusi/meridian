@@ -244,7 +244,7 @@ The unversioned `/browser/` files change with each release and serve meridian.ef
 
 Both files keep `data-theme` on `<html>` at the resolved `light` or `dark`, and `marketing.js` re-resolves it when the device changes while there is no stored choice. Code that reads the theme should compare `data-theme` with `"dark"`, not test whether the attribute exists.
 
-`marketing.js` wires the markup the React components render, by `data-slot`: the theme toggle, the `SiteHeader` mobile menu and the `Marquee` pause button. It also wires markup added later. `init(root)` returns a cleanup function, for content you mount yourself.
+`marketing.js` wires the markup the React components render, by `data-slot`: the theme toggle, the `SiteHeader` phone menu and the `Marquee` pause button. For the header it does what the component does: the menu button toggles `aria-expanded` and `data-open` on the panel, takes the name "Close menu" ("Tutup menu" under `lang="id"`) while open and puts its own name back, moves focus into the panel and back to the button, and closes on Escape, on a tap on the `data-slot="site-header-scrim"` element, on choosing a link or an action in the panel, when focus tabs out into the page and when the window grows wider than 860px. Render the header with `renderToStaticMarkup` and the scrim and the settings group come with it. It also wires markup added later. `init(root)` returns a cleanup function, for content you mount yourself.
 
 ```html
 <button type="button" data-slot="theme-toggle" class="ef-theme-toggle">

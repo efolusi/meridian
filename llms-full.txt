@@ -4112,7 +4112,7 @@ Group: marketing · Source: /components/marketing/LanguageSwitch.jsx · Exports:
 
 The language switch of every Efolusi site: one short code per language (ID, EN), each a link to the same page in that language.
 
-Put it in the `actions` of `SiteHeader` beside `ThemeToggle`, or in the language slot of `SiteFooter`. It lives in the marketing group with the header and footer that hold it. Use it where a page can be read in more than one language.
+Put it in the `languageSwitch` slot of `SiteHeader` (the theme button goes in its `themeToggle` slot), or in the language slot of `SiteFooter`. It lives in the marketing group with the header and footer that hold it. Use it where a page can be read in more than one language.
 
 Give every language its own `href` (the product knows the other URL; Meridian fetches and stores nothing). Each link carries `hreflang` and `lang` with the language's code, and an accessible name that spells the language in itself and ends with the visible code: `Bahasa Indonesia (ID)`, `English (EN)`, so a voice user can say "click ID". The language in use is marked `aria-current="true"` and is not a link: a link to the page you are on does nothing. Pass `name` for any code other than `en` and `id`.
 
@@ -4129,7 +4129,7 @@ Each target is 44px at a coarse pointer. At a fine pointer `size="md"` (default)
 />
 ```
 
-It renders plain `<a>` elements, as `SiteHeader` and `SiteFooter` do: a language change loads the page in the other language, so a full navigation is right. With Next.js, build each `href` from the locale route; `next/link` is not needed. `SiteHeader` renders `actions` twice (the bar and the mobile panel), so the switch uses no `id`.
+It renders plain `<a>` elements, as `SiteHeader` and `SiteFooter` do: a language change loads the page in the other language, so a full navigation is right. With Next.js, build each `href` from the locale route; `next/link` is not needed. `SiteHeader` renders `languageSwitch` twice (the bar and the phone menu), so the switch uses no `id`.
 
 On a site without React, copy the markup: `<nav class="ef-language-switch" data-size="md" aria-label="Language"><ul class="ef-language-switch__list"><li><span class="ef-language-switch__item" role="link" aria-disabled="true" aria-current="true" lang="id" aria-label="Bahasa Indonesia (ID)">ID</span></li><li><a class="ef-language-switch__item" href="/en/" hreflang="en" lang="en" aria-label="English (EN)">EN</a></li></ul></nav>`.
 
@@ -4367,22 +4367,27 @@ Group: marketing · Source: /components/marketing/SiteHeader.jsx · Exports: Sit
 
 # SiteHeader
 
-The header of every Efolusi product page. It brings the skip link, the brand, the primary links, an `actions` slot and a mobile menu below 860px (Escape closes it and returns focus to the button). Mark the page you are on with `current`, give every link a real destination, and point `skipHref` at the page's `<main id>`.
+The header of every Efolusi product page. It brings the skip link, the brand, the primary links, the `languageSwitch`, `themeToggle` and `actions` slots, and a phone menu below 860px.
 
-Meridian fetches nothing: the account entry, the `ThemeToggle` and the main call to action go in `actions`. `actions` renders twice, once in the bar and once in the mobile panel (only one shows at a time), so put no `id` inside it and keep any state it needs outside the slot. `languageSwitch` takes a `LanguageSwitch` (the same component the `SiteFooter` takes), shown before `actions` in the bar and in the mobile panel; it renders twice for the same reason, so give it no `id`. Set `lang="id"` for the Indonesian labels.
+On a phone the bar holds the brand and the menu button. The open menu lies over the page under the bar and moves nothing: a scrim (`--overlay-scrim`) dims the page below it, the page behind it does not scroll and keeps its scroll position, and a tap on the scrim, Escape, the close button (the menu button turns into an X and is named "Close menu") or choosing a link or an action closes it. Focus goes into the menu when it opens and back to the menu button when it closes. The menu is a navigation named "Menu" (`labels.menu`), not a dialog: Tab can leave it, and tabbing into the page closes it.
+
+The menu has three parts, top to bottom: the `links` as 44px rows; the `actions` as full-width large buttons, the one that comes last in `actions` (the primary) on top, as in the footer of a Dialog on a phone; and a group named "Settings" with a labelled row for the `languageSwitch` ("Language") and one for the `themeToggle` ("Theme"), each row 56px high. A switch in that group, such as the theme button, keeps the menu open. Set `lang="id"` for the Indonesian labels; `labels` overrides `menu`, `close`, `skip`, `nav`, `settings`, `language` and `theme`.
+
+Meridian fetches nothing: the account entry and the main call to action go in `actions`, the `ThemeToggle` in `themeToggle` and a `LanguageSwitch` in `languageSwitch` (the same component the `SiteFooter` takes). Each slot renders twice, once in the bar and once in the menu (only one shows at a time), so put no `id` inside them and keep any state they need outside. Do not put the `ThemeToggle` in `actions`: it would be drawn as a loose control among the full-width buttons. Mark the page you are on with `current`, give every link a real destination, and point `skipHref` at the page's `<main id>`.
 
 ```jsx
 <SiteHeader
   brand={<><img src="/logo.png" alt="" width="28" height="28" />Komando</>}
   links={[{ label: 'Docs', href: '/en/docs', current: true }, { label: 'Pricing', href: '/en/pricing' }]}
   languageSwitch={<LanguageSwitch current="en" languages={[{ code: 'id', label: 'ID', href: '/id/docs', name: 'Bahasa Indonesia' }, { code: 'en', label: 'EN', href: '/en/docs', name: 'English' }]} />}
-  actions={<><ThemeToggle /><Button shape="pill" size="sm">Get in touch</Button></>}
+  themeToggle={<ThemeToggle />}
+  actions={<Button shape="pill" size="sm">Get in touch</Button>}
 />
 ```
 
-On a site without React, render the same markup and load `browser/marketing.js` for the menu; see [theming § Plain HTML sites](../../guidelines/theming.md#plain-html-sites).
+On a site without React, render the same markup (the React component's server output, `renderToStaticMarkup(<SiteHeader … />)`, is exactly it) and load `browser/marketing.js` for the menu: it does what the component does, with the same states (`aria-expanded`, the button's name, `data-open` on the panel, focus). The scrim and the scroll lock are CSS and need nothing. The X in the button is the page's own: swap the button's icon when `aria-expanded` changes, as the komando site does. See [theming § Plain HTML sites](../../guidelines/theming.md#plain-html-sites).
 
-The Buttons in `actions`, in the header and in the menu panel, wrap a long label inside the button instead of widening the page.
+The Buttons in `actions`, in the bar and in the menu, wrap a long label inside the button instead of widening the page.
 
 ```ts
 export interface SiteHeaderLink {
@@ -4399,17 +4404,20 @@ export interface SiteHeaderProps extends React.HTMLAttributes<HTMLElement> {
   brandLabel?: string;
   /** Primary links. Each needs a real destination. */
   links?: SiteHeaderLink[];
-  /** The product's own controls: account entry, ThemeToggle, the main call to action. Rendered twice (the bar and the mobile panel; one is hidden), so put no `id` inside and keep any state outside. */
+  /** The product's own controls: account entry and the main call to action. In the bar they sit as given; in the phone menu the buttons are full width and large, and the one that comes last here (the primary) is on top. Rendered twice (the bar and the phone menu; one is hidden), so put no `id` inside and keep any state outside. */
   actions?: React.ReactNode;
-  /** The language slot, before `actions`: give it a `LanguageSwitch`. Rendered twice like `actions` (the bar and the mobile panel; one is hidden). */
+  /** The language slot, before `themeToggle` and `actions`: give it a `LanguageSwitch`. In the phone menu it sits in the labelled settings group. Rendered twice like `actions`. */
   languageSwitch?: React.ReactNode;
-  /** Language of the built-in labels (menu, skip link, nav name). @default 'en' */
+  /** The theme slot, after `languageSwitch`: give it a `ThemeToggle`. In the phone menu it sits in the labelled settings group, beside its label. Rendered twice like `actions`. */
+  themeToggle?: React.ReactNode;
+  /** Language of the built-in labels. @default 'en' */
   lang?: 'en' | 'id';
-  labels?: Partial<Record<'menu' | 'skip' | 'nav', string>>;
+  /** Built-in labels: the menu button (`menu`, and `close` while it is open), the skip link, the bar's nav name, and the phone menu's settings group (`settings`, `language`, `theme`). */
+  labels?: Partial<Record<'menu' | 'close' | 'skip' | 'nav' | 'settings' | 'language' | 'theme', string>>;
   /** Target of the skip link, the id of the page's <main>. @default '#main' */
   skipHref?: string;
 }
-/** A sticky marketing header with a skip link, primary links, an actions slot and a mobile menu (Escape closes it). */
+/** A sticky marketing header with a skip link, primary links, language, theme and actions slots, and a phone menu that lies over the page (a tap on the scrim, Escape, the close button or choosing a link closes it). */
 export declare const SiteHeader: React.ForwardRefExoticComponent<SiteHeaderProps & React.RefAttributes<HTMLElement>>;
 ```
 

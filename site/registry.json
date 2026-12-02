@@ -3936,7 +3936,7 @@
       "name": "siteheader",
       "type": "registry:ui",
       "title": "SiteHeader",
-      "description": "The header of every Efolusi product page. It brings the skip link, the brand, the primary links, an `actions` slot and a mobile menu below 860px (Escape closes it and returns focus to the button). Mark the page you are on with `current`, give every link a real destination, and point `skipHref` at th",
+      "description": "The header of every Efolusi product page. It brings the skip link, the brand, the primary links, the `languageSwitch`, `themeToggle` and `actions` slots, and a phone menu below 860px.",
       "dependencies": [
         "react"
       ],

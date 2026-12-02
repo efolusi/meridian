@@ -111,6 +111,7 @@ const KEEPS_ITS_SHADOW = {
   'components/navigation/NavigationMenu.jsx': 'menu panel and viewport',
   'components/navigation/SegmentedControl.jsx': 'the thumb of a control',
   'components/navigation/SideNav.jsx': 'the lifted pill of a choice row in the account menu (the thumb of a control)',
+  'components/marketing/SiteHeader.jsx': 'the open phone menu lies over the page (a menu panel)',
   'components/navigation/SkipLink.jsx': 'a link that appears over the page on focus',
   'components/overlay/ContextMenu.jsx': 'menu',
   'components/overlay/DropdownMenu.jsx': 'menu',
