@@ -1,7 +1,6 @@
 {
   "reason": "These files were written before the formatter and do not match .oxfmtrc.json yet. They are formatted when next rewritten, and leave this list then; no mass reformat commit.",
   "files": [
-    "browser/marketing.js",
     "components/ai/AgentRun.jsx",
     "components/ai/Bubble.d.ts",
     "components/ai/Bubble.jsx",
@@ -162,7 +161,6 @@
     "components/marketing/Reveal.jsx",
     "components/marketing/Section.d.ts",
     "components/marketing/SiteFooter.jsx",
-    "components/marketing/SiteHeader.jsx",
     "components/marketing/ThemeToggle.d.ts",
     "components/marketing/ThemeToggle.jsx",
     "components/navigation/AccountCard.jsx",

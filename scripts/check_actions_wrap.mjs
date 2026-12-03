@@ -124,6 +124,8 @@ const SCENES = {
     buttons: '.ef-site-header__panel-actions .ef-btn',
     widths: [560, 320],
     open: '.ef-site-header__menu',
+    // the phone menu stretches its buttons to the panel's width and sets them large on purpose (MD291)
+    stretchedAt: 560,
     kinds: ALL_KINDS,
   },
   // Not Buttons: the Banner action is the caller's own link-styled button, the Toast action is its own button, the FeatureCard
@@ -399,7 +401,9 @@ const measure = ({ frame: frameSel, box: boxSel, buttons: btnSel, keep }) => {
     frame: { left: r(document.querySelector(frameSel)).left, right: r(document.querySelector(frameSel)).right },
     buttons,
     keepWidth: keep ? document.querySelector(keep.selector).getBoundingClientRect().width : null,
-    scrollX: document.documentElement.scrollWidth - innerWidth,
+    // Never negative: with `scrollbar-gutter: stable` (an open phone menu reserves it) the root's scrollWidth is the width without the
+    // gutter, 15px under innerWidth with classic scrollbars. That page is not scrolling sideways; only a positive number is.
+    scrollX: Math.max(0, document.documentElement.scrollWidth - innerWidth),
     vw: innerWidth,
   };
 };

@@ -107,6 +107,9 @@ jobs:
       # Card, SiteHeader, Banner, Toast, FeatureCard, and the DonutChart row.
       - name: Action buttons stay inside their container, the DonutChart row wraps, and a short label keeps its size
         run: '"$RUNNER_TEMP/pw-node" scripts/check_actions_wrap.mjs'
+      # The phone menu of SiteHeader (MD291): React and the plain markup of browser/marketing.js, at 360 and 390px, light and dark.
+      - name: The SiteHeader phone menu lies over the page, moves nothing, takes and returns focus, and closes four ways
+        run: '"$RUNNER_TEMP/pw-node" scripts/check_site_header_menu.mjs'
       - name: The component pages show their Indonesian guidance in Indonesian mode only
         run: '"$RUNNER_TEMP/pw-node" scripts/check_site_guidance_id.mjs'
       - name: Dialog, Drawer and Popover open from the keyboard, trap or route Tab, close on Escape and lock the page scroll

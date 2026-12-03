@@ -55,6 +55,8 @@ import { Button, Dialog } from '@efolusi/meridian';
 
 Every component module already carries the `"use client"` directive, so importing one into a Server Component is not a build error: the client boundary is handled for you, and you do not add `"use client"` yourself. Server-rendered HTML is styled on first paint (the component CSS is a static stylesheet, not injected by JS), so there is no unstyled flash and no hydration mismatch.
 
+`SiteHeader` and `SiteFooter` draw plain `<a>` elements, which load a page on each click. Pass Next's link as `linkComponent` (`import Link from 'next/link'`, then `<SiteHeader linkComponent={Link} … />`) to keep client navigation for the brand and the navigation links.
+
 ## Vite (or any React bundler)
 
 ```bash

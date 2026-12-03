@@ -4,6 +4,8 @@ The footer of every Efolusi product page: the brand and a one-line tagline, soci
 
 The bottom row is `© {year} {name}`, then the `legal` links (terms, privacy notice and others, a `nav` named "Legal"), then the `languageSwitch` slot (a `LanguageSwitch`), then `bottom` for anything else. Never type the year: `year` is read from `new Date().getFullYear()` at render. Pass `year` only to pin it (tests, a server render that must match the browser across New Year). `since` makes a range, `{since} to {year}` (`{since} sampai {year}` with `lang="id"`), when it is before the year. A legal link is 24px tall at least at a fine pointer and 44px at a coarse pointer.
 
+A client-routed site passes its router's link as `linkComponent` (`import Link from 'next/link'`): the brand link, the column links and the legal links then keep client navigation. A link to another site (`external`, or an `http(s)` address) and the social icons stay plain `<a>` elements, because they open a new tab. Without the prop every link is a plain `<a>`, as before.
+
 ```jsx
 <SiteFooter
   brand="Komando"

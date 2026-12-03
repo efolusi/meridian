@@ -1,0 +1,592 @@
+// Real Chromium: the phone menu of SiteHeader lies over the page (MD291). jsdom has no layout, so the geometry is measured here.
+// At 360 and 390px (touch), light and dark, for the React component and for the same markup wired by browser/marketing.js:
+//   - opening the menu moves nothing: the document, the first heading and the bar keep their height and place;
+//   - the panel lies under the bar, inside the viewport, over a scrim from --overlay-scrim; the scrim is what a tap below the panel hits;
+//   - the page behind does not scroll while the menu is open, and its scroll position is the same after it closes;
+//   - focus goes into the panel on opening and back to the menu button on closing (Escape, the close button, the scrim, a link);
+//   - the button's name and aria-expanded follow the state; the panel is a labelled navigation, not a dialog;
+//   - layout: link rows 44px high and as wide as the panel, action buttons as wide as the panel and at least 44px high with the
+//     primary on top, then the labelled settings group with rows at least 56px high;
+//   - a window widened to 1280px with the menu open lets go of the page and closes the menu; at 1280px the bar is a single row, the
+//     panel and the scrim are not shown, and the menu button is hidden;
+//   - motion: the panel and the scrim open and close at once (no animation, so reduced motion has nothing to stop).
+// Components come from _ds_bundle.js with React from node_modules, served to the page by a route handler: no server, no network.
+// Every failed case is collected and listed; the exit code is 1 when any failed.
+// SHOTS=<dir> saves a PNG of the closed and open state per case, named <PREFIX>-<mode>-<theme>-<width>-<state>.png (PREFIX "after").
+// Optional argv[2] is an installed playwright entrypoint; EXECUTABLE_PATH picks the browser.
+import { readFile, mkdir } from 'node:fs/promises';
+import path from 'node:path';
+const { chromium } = await import(process.argv[2] || 'playwright');
+const root = new URL('../', import.meta.url).pathname;
+const ORIGIN = 'http://meridian.test';
+const SHOTS = process.env.SHOTS || '';
+const PREFIX = process.env.PREFIX || 'after';
+
+const page0 =
+  () => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/styles.css">
+<style>html{scroll-padding-top:32px}</style>
+<script src="/node_modules/react/umd/react.development.js"></script>
+<script src="/node_modules/react-dom/umd/react-dom.development.js"></script>
+<script src="/_ds_bundle.js"></script></head><body style="margin:0;background:var(--surface-page)"><div id="host"></div></body></html>`;
+
+// Runs in the page: the header and a page long enough to scroll. `mode` "plain" copies the markup React made into a container React
+// does not own and lets browser/marketing.js wire it, as a site without React does.
+const render = async ({ mode, banner, themeIn }) => {
+  const C = window.EfolusiDesignSystem_4ffc3d;
+  const h = React.createElement;
+  const host = document.getElementById('host');
+  const languages = [
+    { code: 'id', label: 'ID', href: '#id', name: 'Bahasa Indonesia' },
+    { code: 'en', label: 'EN', href: '#en', name: 'English' },
+  ];
+  const tree = h(
+    React.Fragment,
+    null,
+    banner
+      ? h(
+          'div',
+          { id: 'banner', style: { height: '40px', background: 'var(--surface-sunken)' } },
+          'An announcement above the bar',
+        )
+      : null,
+    h(C.SiteHeader, {
+      brand: 'Komando',
+      brandHref: '#',
+      links: [
+        { href: '#docs', label: 'Docs', current: true },
+        { href: '#pricing', label: 'Pricing' },
+        { href: '#security', label: 'Security' },
+      ],
+      languageSwitch: h(C.LanguageSwitch, { current: 'en', languages }),
+      ...(themeIn === 'actions' ? {} : { themeToggle: h(C.ThemeToggle) }),
+      actions: [
+        ...(themeIn === 'actions' ? [h(C.ThemeToggle, { key: 't' })] : []),
+        h(C.Button, { key: 'a', size: 'sm', variant: 'secondary', shape: 'pill' }, 'Sign in'),
+        h(C.Button, { key: 'b', size: 'sm', variant: 'primary', shape: 'pill' }, 'Start free'),
+      ],
+    }),
+    h(
+      'main',
+      { id: 'main', style: { padding: '24px 24px 4000px' } },
+      h('h1', null, 'A page that scrolls'),
+      h('p', null, 'The text under the header.'),
+    ),
+  );
+  const root = ReactDOM.createRoot(host);
+  ReactDOM.flushSync(() => root.render(tree));
+  // the glyphs of the menu button load once
+  await new Promise((r) => setTimeout(r, 300));
+  if (mode === 'plain') {
+    const html = host.innerHTML;
+    root.unmount();
+    host.innerHTML = html;
+    // marketing.js wires what is on the page when it loads
+    await import('/browser/marketing.js');
+  }
+};
+
+// Runs in the page. Everything the checks read in one state.
+const measure = () => {
+  const q = (s) => document.querySelector(s);
+  const rect = (el) => {
+    // the element may not exist (a header without the scrim): every number is then 0
+    const r = el ? el.getBoundingClientRect() : { top: 0, bottom: 0, left: 0, right: 0, width: 0, height: 0 };
+    return { top: r.top, bottom: r.bottom, left: r.left, right: r.right, width: r.width, height: r.height };
+  };
+  const shown = (el) => !!el && getComputedStyle(el).display !== 'none' && el.getBoundingClientRect().width > 0;
+  const header = q('[data-slot="site-header"]');
+  const button = q('.ef-site-header__menu');
+  const panel = q('.ef-site-header__panel');
+  const scrim = q('.ef-site-header__scrim');
+  const panelStyle = getComputedStyle(panel);
+  const links = [...panel.querySelectorAll('.ef-site-header__panel-nav a')].map(rect);
+  const buttons = [...panel.querySelectorAll('.ef-site-header__panel-actions .ef-btn')].map((b) => ({
+    ...rect(b),
+    text: b.textContent,
+  }));
+  const rows = [...panel.querySelectorAll('.ef-site-header__setting')].map((r) => ({
+    ...rect(r),
+    label: r.querySelector('.ef-site-header__setting-label')?.textContent,
+  }));
+  const active = document.activeElement;
+  const x = Math.round(innerWidth / 2);
+  const panelBottom = shown(panel) ? panel.getBoundingClientRect().bottom : 0;
+  const y = Math.min(innerHeight - 8, Math.round(panelBottom + 24));
+  const hit = document.elementFromPoint(x, y);
+  return {
+    vw: innerWidth,
+    vh: innerHeight,
+    scrollHeight: document.documentElement.scrollHeight,
+    scrollY: Math.round(scrollY),
+    htmlOverflow: getComputedStyle(document.documentElement).overflowY,
+    h1Top: Math.round(rect(q('h1')).top + scrollY),
+    header: rect(header),
+    expanded: button.getAttribute('aria-expanded'),
+    name: button.getAttribute('aria-label'),
+    buttonShown: shown(button),
+    panelOpen: panel.hasAttribute('data-open'),
+    panelShown: shown(panel),
+    panelPosition: panelStyle.position,
+    panelRect: rect(panel),
+    panelPad: { left: parseFloat(panelStyle.paddingLeft), right: parseFloat(panelStyle.paddingRight) },
+    panelAnimation: panelStyle.animationName,
+    scrimShown: shown(scrim),
+    scrimRect: rect(scrim),
+    scrimColor: scrim ? getComputedStyle(scrim).backgroundColor : 'rgba(0, 0, 0, 0)',
+    scrimAnimation: scrim ? getComputedStyle(scrim).animationName : 'none',
+    hit: { x, y, scrim: hit === scrim, below: y > panelBottom, tag: hit?.tagName, cls: String(hit?.className || '') },
+    focus: {
+      onButton: active === button,
+      inPanel: panel.contains(active),
+      what: `${active?.tagName}.${String(active?.className || '').slice(0, 40)}`,
+    },
+    icons: [...button.querySelectorAll('[data-slot="icon"]')].filter(shown).map((i) => i.getAttribute('data-icon')),
+    themeIn: {
+      settings: !!panel.querySelector('.ef-site-header__panel-settings [data-slot="theme-toggle"]'),
+      actions: !!panel.querySelector('.ef-site-header__panel-actions [data-slot="theme-toggle"]'),
+    },
+    panelScroll: { scrollHeight: panel.scrollHeight, clientHeight: panel.clientHeight },
+    layoutLeft: Math.round(rect(q('h1')).left),
+    clientWidth: document.documentElement.clientWidth,
+    // the width the page lays out in: the root's clientWidth drops the scrollbar when the page is locked even if the gutter is kept
+    pageWidth: document.body.getBoundingClientRect().width,
+    navLabel: panel.querySelector('nav')?.getAttribute('aria-label'),
+    dialog:
+      !!panel.closest('[role="dialog"],[aria-modal]') || panel.hasAttribute('role') || panel.hasAttribute('aria-modal'),
+    links,
+    buttons,
+    rows,
+    settingsName: panel.querySelector('[role="group"]')?.getAttribute('aria-label'),
+    bar: ['.ef-site-header__brand', '.ef-site-header__nav', '.ef-site-header__actions'].map((s) => {
+      const el = q(s);
+      return { s, shown: shown(el), ...(shown(el) ? rect(el) : {}) };
+    }),
+  };
+};
+
+const types = {
+  '.html': 'text/html',
+  '.css': 'text/css',
+  '.js': 'text/javascript',
+  '.svg': 'image/svg+xml',
+  '.woff2': 'font/woff2',
+};
+const browser = await chromium.launch(
+  process.env.EXECUTABLE_PATH ? { executablePath: process.env.EXECUTABLE_PATH } : {},
+);
+let checked = 0;
+const failures = [];
+const skipped = [];
+const check = (cond, msg) => {
+  checked += 1;
+  if (!cond) failures.push(msg);
+};
+if (SHOTS) await mkdir(SHOTS, { recursive: true });
+
+async function start(
+  width,
+  theme,
+  mode,
+  {
+    reducedMotion = 'no-preference',
+    height = 760,
+    banner = false,
+    themeIn = 'slot',
+    touch = width < 860,
+    from = browser,
+  } = {},
+) {
+  const ctx = await from.newContext({
+    viewport: { width, height },
+    hasTouch: touch,
+    isMobile: touch,
+    deviceScaleFactor: 2,
+    reducedMotion,
+    colorScheme: theme === 'dark' ? 'light' : 'dark', // the device scheme is the opposite on purpose: only data-theme may decide
+  });
+  const page = await ctx.newPage();
+  const problems = [];
+  page.on('pageerror', (e) => problems.push(`page error: ${e.message}`));
+  await page.route(`${ORIGIN}/**`, async (route) => {
+    const pathname = decodeURIComponent(new URL(route.request().url()).pathname);
+    if (pathname === '/') return route.fulfill({ status: 200, contentType: 'text/html', body: page0() });
+    const file = path.join(root, pathname);
+    if (!file.startsWith(root)) return route.fulfill({ status: 403, body: '' });
+    try {
+      await route.fulfill({
+        status: 200,
+        contentType: types[path.extname(file)] || 'application/octet-stream',
+        body: await readFile(file),
+      });
+    } catch {
+      await route.fulfill({ status: 404, body: '' });
+    }
+  });
+  await page.goto(`${ORIGIN}/`, { waitUntil: 'load' });
+  await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
+  await page.evaluate(render, { mode, banner, themeIn });
+  // the ThemeToggle follows the device scheme when it mounts; the run wants the theme it asked for
+  await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(250);
+  return { ctx, page, problems };
+}
+
+const near = (a, b, tol = 1) => Math.abs(a - b) <= tol;
+// A tap that finds nothing to tap is a failed check, not a crash: the rest of the run still reports. The tap lands on the middle of the
+// element where it is: Playwright's own tap and click scroll the element into view first, and with the page's scroll-padding-top that
+// moves the page and hides the moves the checks look for.
+// `touch` says which input the context has: a phone-width window with touch taps, a narrowed desktop window (hasTouch off) clicks.
+const tap = async (page, selector, { touch = page.viewportSize().width < 860 } = {}) => {
+  const box = await page
+    .locator(selector)
+    .first()
+    .boundingBox({ timeout: 3000 })
+    .catch(() => null);
+  if (!box) {
+    checked += 1;
+    failures.push(`nothing to tap for ${selector}`);
+    return;
+  }
+  const x = box.x + box.width / 2;
+  const y = box.y + box.height / 2;
+  if (touch) await page.touchscreen.tap(x, y);
+  else await page.mouse.click(x, y);
+};
+
+try {
+  for (const mode of ['react', 'plain'])
+    for (const width of [360, 390])
+      for (const theme of ['light', 'dark']) {
+        const where = `${mode}, ${width}px ${theme}`;
+        const { ctx, page, problems } = await start(width, theme, mode);
+        const shot = (state) =>
+          SHOTS
+            ? page.screenshot({ path: path.join(SHOTS, `${PREFIX}-${mode}-${theme}-${width}-${state}.png`) })
+            : null;
+        await shot('closed');
+        await page.evaluate(() => window.scrollTo(0, 300));
+        await page.waitForTimeout(100);
+        const closed = await page.evaluate(measure);
+        check(
+          closed.expanded === 'false' && closed.name === 'Menu',
+          `${where}: closed, the button reads expanded=${closed.expanded} name="${closed.name}"`,
+        );
+        check(
+          closed.buttonShown && !closed.panelShown && !closed.scrimShown,
+          `${where}: closed, the button is ${closed.buttonShown ? 'shown' : 'hidden'}, panel ${closed.panelShown}, scrim ${closed.scrimShown}`,
+        );
+        check(closed.scrollY === 300, `${where}: the test page did not scroll to 300 (${closed.scrollY})`);
+
+        await tap(page, '.ef-site-header__menu');
+        await page.waitForTimeout(300);
+        const o = await page.evaluate(measure);
+        await shot('open');
+        check(
+          o.expanded === 'true' && o.panelOpen && o.panelShown,
+          `${where}: open, expanded=${o.expanded}, data-open ${o.panelOpen}, panel shown ${o.panelShown}`,
+        );
+        check(o.name === 'Close menu', `${where}: open, the button is named "${o.name}"`);
+        check(
+          o.icons.length === 1 && o.icons[0] === 'x',
+          `${where}: open, the menu button shows ${JSON.stringify(o.icons)}, expected one X`,
+        );
+        check(
+          closed.icons.length === 1 && closed.icons[0] === 'menu',
+          `${where}: closed, the menu button shows ${JSON.stringify(closed.icons)}, expected one menu icon`,
+        );
+        check(
+          o.scrollHeight === closed.scrollHeight,
+          `${where}: opening the menu changed the document height from ${closed.scrollHeight}px to ${o.scrollHeight}px`,
+        );
+        check(
+          o.h1Top === closed.h1Top,
+          `${where}: opening the menu moved the first heading from y=${closed.h1Top} to y=${o.h1Top}`,
+        );
+        check(
+          near(o.header.height, closed.header.height, 0.5),
+          `${where}: the bar grew from ${closed.header.height}px to ${o.header.height}px`,
+        );
+        check(
+          o.panelPosition === 'absolute',
+          `${where}: the open panel is position:${o.panelPosition}, not out of the flow`,
+        );
+        check(
+          near(o.panelRect.top, o.header.bottom, 1),
+          `${where}: the panel starts at y=${o.panelRect.top.toFixed(0)}, the bar ends at y=${o.header.bottom.toFixed(0)}`,
+        );
+        check(
+          o.panelRect.left >= -0.5 && o.panelRect.right <= o.vw + 0.5,
+          `${where}: the panel runs from x=${o.panelRect.left.toFixed(0)} to x=${o.panelRect.right.toFixed(0)}, outside the viewport (${o.vw}px)`,
+        );
+        check(
+          o.panelRect.bottom <= o.vh + 0.5,
+          `${where}: the panel ends at y=${o.panelRect.bottom.toFixed(0)}, below the viewport (${o.vh}px)`,
+        );
+        check(
+          o.scrimShown && near(o.scrimRect.top, o.header.bottom, 1) && o.scrimRect.height >= o.vh - o.header.bottom - 1,
+          `${where}: the scrim is ${o.scrimShown ? `${o.scrimRect.height.toFixed(0)}px high from y=${o.scrimRect.top.toFixed(0)}` : 'not shown'}`,
+        );
+        check(o.scrimColor !== 'rgba(0, 0, 0, 0)', `${where}: the scrim has no colour`);
+        check(
+          o.hit.below && o.hit.scrim,
+          `${where}: a tap at (${o.hit.x}, ${o.hit.y}) below the panel hits <${o.hit.tag} class="${o.hit.cls}">, not the scrim`,
+        );
+        check(o.htmlOverflow === 'hidden', `${where}: open, the page can still scroll (overflow-y ${o.htmlOverflow})`);
+        check(o.scrollY === 300, `${where}: opening the menu moved the page from y=300 to y=${o.scrollY}`);
+        await page.mouse.move(o.vw / 2, o.vh - 20);
+        await page.mouse.wheel(0, 500);
+        await page.waitForTimeout(150);
+        const scrolled = await page.evaluate(() => Math.round(scrollY));
+        check(scrolled === 300, `${where}: the page scrolled to y=${scrolled} behind the open menu`);
+        check(o.focus.inPanel, `${where}: on opening, focus is on ${o.focus.what}, not in the panel`);
+        check(o.navLabel === 'Menu', `${where}: the panel navigation is named "${o.navLabel}"`);
+        check(!o.dialog, `${where}: the panel is a dialog`);
+        check(o.links.length === 3, `${where}: the panel shows ${o.links.length} links, expected 3`);
+        const innerLeft = o.panelRect.left + o.panelPad.left;
+        const innerRight = o.panelRect.right - o.panelPad.right;
+        const innerW = innerRight - innerLeft;
+        o.links.forEach((l, i) => {
+          check(l.height >= 43.5, `${where}: link ${i + 1} is ${l.height.toFixed(0)}px high, under 44px`);
+          check(
+            l.width >= innerW - 1,
+            `${where}: link ${i + 1} is ${l.width.toFixed(0)}px wide in a panel ${innerW.toFixed(0)}px wide (a row spans the width)`,
+          );
+        });
+        check(o.buttons.length === 2, `${where}: the panel shows ${o.buttons.length} action buttons, expected 2`);
+        o.buttons.forEach((b) => {
+          check(
+            near(b.width, innerW, 1),
+            `${where}: button "${b.text}" is ${b.width.toFixed(0)}px wide in a panel ${innerW.toFixed(0)}px wide`,
+          );
+          check(b.height >= 43.5, `${where}: button "${b.text}" is ${b.height.toFixed(0)}px high, under 44px`);
+        });
+        if (o.buttons.length === 2) {
+          const [top, bottom] = o.buttons[0].top < o.buttons[1].top ? o.buttons : [o.buttons[1], o.buttons[0]];
+          check(
+            top.text === 'Start free' && bottom.text === 'Sign in',
+            `${where}: the primary is not on top (order: ${top.text}, ${bottom.text})`,
+          );
+          check(top.top >= (o.links[2]?.bottom ?? 0), `${where}: the actions start above the last link`);
+        }
+        check(o.settingsName === 'Settings', `${where}: the settings group is named "${o.settingsName}"`);
+        check(
+          o.rows.length === 2 && o.rows[0]?.label === 'Language' && o.rows[1]?.label === 'Theme',
+          `${where}: the settings rows are ${JSON.stringify(o.rows.map((r) => r.label))}`,
+        );
+        o.rows.forEach((r) =>
+          check(
+            r.height >= 55.5,
+            `${where}: the settings row "${r.label}" is ${r.height.toFixed(0)}px high, under 56px`,
+          ),
+        );
+        if (o.buttons.length && o.rows.length)
+          check(
+            o.rows[0].top >= Math.max(...o.buttons.map((b) => b.bottom)),
+            `${where}: the settings group does not come after the actions`,
+          );
+
+        // a switch in the panel keeps the menu open
+        await tap(page, '.ef-site-header__panel [data-slot="theme-toggle"]');
+        await page.waitForTimeout(150);
+        const afterToggle = await page.evaluate(() =>
+          document.querySelector('.ef-site-header__menu').getAttribute('aria-expanded'),
+        );
+        check(afterToggle === 'true', `${where}: the theme button in the panel closed the menu`);
+        await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
+
+        // every way to close it
+        const closers = {
+          Escape: () => page.keyboard.press('Escape'),
+          'the close button': () => tap(page, '.ef-site-header__menu'),
+          'the scrim': async () => {
+            const m = await page.evaluate(measure);
+            await page.touchscreen.tap(m.hit.x, m.hit.y);
+          },
+          'a link': () => tap(page, '.ef-site-header__panel-nav a:nth-child(2)'),
+          'the call to action': () => tap(page, '.ef-site-header__panel-actions .ef-btn'),
+        };
+        for (const [name, close] of Object.entries(closers)) {
+          const before = await page.evaluate(measure);
+          if (before.expanded !== 'true') {
+            await tap(page, '.ef-site-header__menu');
+            await page.waitForTimeout(200);
+          }
+          await close();
+          await page.waitForTimeout(250);
+          const c = await page.evaluate(measure);
+          check(
+            c.expanded === 'false' && !c.panelOpen && !c.panelShown && !c.scrimShown,
+            `${where}: after ${name}, expanded=${c.expanded}, panel shown ${c.panelShown}, scrim shown ${c.scrimShown}`,
+          );
+          check(c.name === 'Menu', `${where}: after ${name}, the button is named "${c.name}"`);
+          check(c.focus.onButton, `${where}: after ${name}, focus is on ${c.focus.what}, not the menu button`);
+          check(c.htmlOverflow !== 'hidden', `${where}: after ${name}, the page still cannot scroll`);
+          // a link to a place on the page may move the page; every other way leaves it where it was
+          if (name !== 'a link' && name !== 'the call to action')
+            check(c.scrollY === 300, `${where}: after ${name}, the page is at y=${c.scrollY}, was y=300`);
+          check(
+            c.scrollHeight === closed.scrollHeight,
+            `${where}: after ${name}, the document is ${c.scrollHeight}px high, was ${closed.scrollHeight}px`,
+          );
+        }
+
+        // a window widened with the menu open
+        await page.evaluate(() => window.scrollTo(0, 300));
+        const wasClosed = await page.evaluate(
+          () => document.querySelector('.ef-site-header__menu').getAttribute('aria-expanded') === 'false',
+        );
+        if (wasClosed) await tap(page, '.ef-site-header__menu');
+        await page.waitForTimeout(200);
+        await page.setViewportSize({ width: 1280, height: 760 });
+        await page.waitForTimeout(250);
+        const wide = await page.evaluate(measure);
+        check(
+          wide.expanded === 'false' && !wide.panelShown && !wide.scrimShown,
+          `${where}: widened to 1280px with the menu open, expanded=${wide.expanded}, panel ${wide.panelShown}, scrim ${wide.scrimShown}`,
+        );
+        check(wide.htmlOverflow !== 'hidden', `${where}: widened to 1280px, the page cannot scroll`);
+        await page.setViewportSize({ width, height: 760 });
+        await page.waitForTimeout(250);
+        const back = await page.evaluate(measure);
+        check(back.expanded === 'false' && !back.panelShown, `${where}: narrowed again, the menu came back open`);
+        check(problems.length === 0, `${where}: ${problems.join('; ')}`);
+        await ctx.close();
+      }
+
+  // desktop: the bar is one row and the phone menu does not exist
+  for (const mode of ['react', 'plain'])
+    for (const theme of ['light', 'dark']) {
+      const where = `${mode}, 1280px ${theme}`;
+      const { ctx, page, problems } = await start(1280, theme, mode);
+      const m = await page.evaluate(measure);
+      if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `${PREFIX}-${mode}-${theme}-1280-closed.png`) });
+      check(
+        !m.buttonShown && !m.panelShown && !m.scrimShown,
+        `${where}: the menu button is ${m.buttonShown}, the panel ${m.panelShown}, the scrim ${m.scrimShown}`,
+      );
+      const [brand, nav, actions] = m.bar;
+      check(
+        brand.shown && nav.shown && actions.shown,
+        `${where}: the bar shows brand ${brand.shown}, links ${nav.shown}, actions ${actions.shown}`,
+      );
+      const mid = (r) => (r.top + r.bottom) / 2;
+      check(
+        near(mid(brand), mid(nav), 2) && near(mid(brand), mid(actions), 2),
+        `${where}: the bar is not one row (centres ${[brand, nav, actions].map((r) => mid(r).toFixed(0)).join(', ')})`,
+      );
+      check(m.htmlOverflow !== 'hidden', `${where}: the page cannot scroll`);
+      check(problems.length === 0, `${where}: ${problems.join('; ')}`);
+      await ctx.close();
+    }
+
+  // something above the bar (a banner): the panel is sized from the bar's real bottom edge, and a tall panel can be scrolled to its end
+  for (const mode of ['react', 'plain']) {
+    const where = `${mode}, 360x375, a banner above the bar`;
+    const { ctx, page, problems } = await start(360, 'light', mode, { height: 375, banner: true });
+    await tap(page, '.ef-site-header__menu');
+    await page.waitForTimeout(250);
+    const m = await page.evaluate(measure);
+    check(m.header.top >= 39, `${where}: the bar is at y=${m.header.top.toFixed(0)}, the banner is not above it`);
+    check(
+      m.panelRect.bottom <= m.vh + 0.5,
+      `${where}: the panel ends at y=${m.panelRect.bottom.toFixed(0)}, below the window (${m.vh}px)`,
+    );
+    check(
+      m.panelScroll.scrollHeight > m.panelScroll.clientHeight,
+      `${where}: the panel (${m.panelScroll.scrollHeight}px of content) does not scroll in a window this small`,
+    );
+    const last = await page.evaluate(() => {
+      const panel = document.querySelector('.ef-site-header__panel');
+      panel.scrollTop = panel.scrollHeight;
+      const rows = [...panel.querySelectorAll('.ef-site-header__setting')];
+      return { bottom: rows[rows.length - 1].getBoundingClientRect().bottom, vh: innerHeight };
+    });
+    check(
+      last.bottom <= last.vh + 0.5,
+      `${where}: scrolled to its end the last row is at y=${last.bottom.toFixed(0)}, below the window (${last.vh}px)`,
+    );
+    check(problems.length === 0, `${where}: ${problems.join('; ')}`);
+    await ctx.close();
+  }
+
+  // a ThemeToggle passed the old way, in `actions`: drawn in the settings group, and using it does not close the menu
+  for (const mode of ['react', 'plain']) {
+    const where = `${mode}, 390px, the ThemeToggle in actions`;
+    const { ctx, page, problems } = await start(390, 'light', mode, { themeIn: 'actions' });
+    await tap(page, '.ef-site-header__menu');
+    await page.waitForTimeout(250);
+    const m = await page.evaluate(measure);
+    check(
+      m.themeIn.settings && !m.themeIn.actions,
+      `${where}: the toggle is in the settings group ${m.themeIn.settings}, among the actions ${m.themeIn.actions}`,
+    );
+    check(
+      m.rows.length === 2 && m.rows[1]?.label === 'Theme',
+      `${where}: the settings rows are ${JSON.stringify(m.rows.map((r) => r.label))}`,
+    );
+    check(m.buttons.length === 2, `${where}: the panel shows ${m.buttons.length} action buttons, expected 2`);
+    await tap(page, '.ef-site-header__panel [data-slot="theme-toggle"]');
+    await page.waitForTimeout(150);
+    const still = await page.evaluate(() =>
+      document.querySelector('.ef-site-header__menu').getAttribute('aria-expanded'),
+    );
+    check(still === 'true', `${where}: using the toggle closed the menu`);
+    check(problems.length === 0, `${where}: ${problems.join('; ')}`);
+    await ctx.close();
+  }
+
+  // a narrowed desktop window with a scrollbar that takes room: the page behind does not shift when the menu opens and locks the scroll.
+  // Only where the system draws classic scrollbars (Linux, as in CI); a Mac with overlay scrollbars skips it, and the run says so.
+  const classic = await chromium.launch({
+    ...(process.env.EXECUTABLE_PATH ? { executablePath: process.env.EXECUTABLE_PATH } : {}),
+    ignoreDefaultArgs: ['--hide-scrollbars'],
+  });
+  for (const mode of ['react', 'plain']) {
+    const where = `${mode}, 700px desktop window with scrollbars`;
+    const { ctx, page, problems } = await start(700, 'light', mode, { touch: false, from: classic });
+    const before = await page.evaluate(measure);
+    if (before.clientWidth === before.vw) {
+      skipped.push(`${where}: this system draws overlay scrollbars, so the scrollbar gutter is not measured`);
+      await ctx.close();
+      continue;
+    }
+    await tap(page, '.ef-site-header__menu', { touch: false });
+    await page.waitForTimeout(250);
+    const after = await page.evaluate(measure);
+    check(
+      after.pageWidth === before.pageWidth,
+      `${where}: the page width went from ${before.pageWidth}px to ${after.pageWidth}px when the menu opened`,
+    );
+    check(
+      after.layoutLeft === before.layoutLeft,
+      `${where}: the heading moved from x=${before.layoutLeft} to x=${after.layoutLeft}`,
+    );
+    check(problems.length === 0, `${where}: ${problems.join('; ')}`);
+    await ctx.close();
+  }
+  await classic.close();
+
+  // motion: none, in either preference
+  for (const motion of ['reduce', 'no-preference']) {
+    const where = `390px, ${motion}`;
+    const { ctx, page } = await start(390, 'light', 'react', { reducedMotion: motion });
+    await tap(page, '.ef-site-header__menu');
+    const m = await page.evaluate(measure);
+    check(
+      m.panelAnimation === 'none' && m.scrimAnimation === 'none',
+      `${where}: the panel animates with "${m.panelAnimation}" and the scrim with "${m.scrimAnimation}", expected none`,
+    );
+    await ctx.close();
+  }
+} finally {
+  await browser.close();
+}
+if (failures.length) {
+  console.error(`site header menu: ${failures.length} of ${checked} checks FAILED in Chromium`);
+  for (const f of failures) console.error(`  - ${f}`);
+  process.exit(1);
+}
+for (const note of skipped) console.log(`note: skipped, ${note}`);
+console.log(`site header menu: ${checked} checks passed in Chromium`);
