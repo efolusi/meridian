@@ -1,16 +1,16 @@
 {
   "totals": {
     "@efolusi/meridian": {
-      "bytes": 396993,
-      "gzip": 91245
+      "bytes": 397124,
+      "gzip": 91297
     },
     "dist/components.css": {
       "bytes": 285146,
       "gzip": 41141
     },
     "_ds_bundle.js": {
-      "bytes": 994442,
-      "gzip": 185493
+      "bytes": 994965,
+      "gzip": 185701
     }
   },
   "modules": [
@@ -1348,8 +1348,8 @@
         "SidebarMenuSubButton",
         "SidebarMenuSkeleton"
       ],
-      "bytes": 53663,
-      "gzip": 10232
+      "bytes": 53791,
+      "gzip": 10279
     },
     {
       "module": "navigation/SkipLink.js",

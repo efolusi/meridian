@@ -308,10 +308,16 @@ class Component extends DCLogic {
         p('Open an issue describing the gap, agree on the API in the thread, then submit the three files plus a specimen entry. Versioning and release policy live in guidelines/governance.md; the full contribution guide is CONTRIBUTING.md at the repo root.', 'Buka issue yang menjelaskan celahnya, sepakati API di thread, lalu kirim ketiga berkas plus entri spesimen. Kebijakan versioning dan rilis ada di guidelines/governance.md; panduan kontribusi lengkap ada di CONTRIBUTING.md di root repo.'),
       ] },
       { group: 'Reference', id: 'changelog', title: 'Changelog', lede: 'Notable changes, newest first. Full history in CHANGELOG.md.', blocks: [
-        h2('unreleased', 'Unreleased', 'Belum dirilis'),
+        h2('v2110', '2.11.0 (December 2026)', '2.11.0 (December 2026)'),
         list([
+          ['The SiteHeader phone menu lies over the page (MD291).', 'On a phone the open menu no longer pushes the page down: it sits under the bar over a scrim, with link rows, full-width action buttons with the primary on top and a labelled Settings group. The page behind does not scroll, and Escape, the scrim, the close button and a link close it. SiteHeader gains an optional themeToggle prop and four labels. Nothing changes above 860px.'],
+          ['SiteHeader and SiteFooter take linkComponent (MD293).', 'Pass a router\'s Link (next/link, React Router) and the brand, navigation, column and legal links are drawn by it, so a client-routed site keeps client navigation. Without the prop every link is the plain anchor it was. An address safeHref refused is a plain anchor without an address, never handed to the component.'],
+          ['SideNav takes brandHref (MD275).', 'The logo, the mark and the name become one link to the product home, named with labels.home ("to the home page", "ke beranda"). Without the prop nothing changes.'],
+          ['Link lists refuse an address with a script scheme.', 'SideNav account links, SiteHeader links, SiteFooter links, TabBar items, Sidebar buttons and every brandHref keep https, http, mailto, tel (where a phone link fits) and relative paths. An item with any other scheme stays with its label and no link; with linkComponent it is a plain anchor without an address.'],
+          ['One page-title shape and the legal name (MD281).', 'The docs, blocks, starters and showcases pages read "Page · Product", and LICENSE names PT Efolusi Dunia Teknologi.'],
           ['The types hold what the components read (MD272).', 'ToastType has custom, DialogContent types overlayProps and overlayRef, and Select position is marked as ignored. Nothing is removed and nothing looks different.'],
           ['The Button prompt, the SegmentedControl text and the prop naming rule match the code (MD272).', 'Every Button variant and size is listed, SegmentedControl is described as glass, and DESIGN.md and STYLEGUIDE.md say that the .d.ts of a component is the list of its size and tone values. Lint gains value rules for string-literal props.'],
+          ['A Sidebar button with a refused address is a plain button when render is a component (MD275).', 'SidebarMenuButton and SidebarMenuSubButton hand a router\'s Link only an address that was kept; for an address with a script scheme the item is a plain button instead of a thrown error. A plain element in render is kept as before.'],
         ]),
         h2('v2100', '2.10.0 (December 2026)', '2.10.0 (December 2026)'),
         list([
