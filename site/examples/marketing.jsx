@@ -135,7 +135,8 @@ export function SiteHeaderDemo() {
       brandHref="#"
       links={[{ label: 'Docs', href: '#docs', current: true }, { label: 'Pricing', href: '#pricing' }, { label: 'Changelog', href: '#changelog' }]}
       languageSwitch={<LanguageSwitch current="en" languages={[{ code: 'id', label: 'ID', href: '#id', name: 'Bahasa Indonesia' }, { code: 'en', label: 'EN', href: '#en', name: 'English' }]} />}
-      actions={<><ThemeToggle /><Button shape="pill" size="sm">Get in touch</Button></>}
+      themeToggle={<ThemeToggle />}
+      actions={<Button shape="pill" size="sm">Get in touch</Button>}
       skipHref="#docs"
     />
   );
