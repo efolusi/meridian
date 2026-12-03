@@ -312,6 +312,7 @@ class Component extends DCLogic {
         list([
           ['The types hold what the components read (MD272).', 'ToastType has custom, DialogContent types overlayProps and overlayRef, and Select position is marked as ignored. Nothing is removed and nothing looks different.'],
           ['The Button prompt, the SegmentedControl text and the prop naming rule match the code (MD272).', 'Every Button variant and size is listed, SegmentedControl is described as glass, and DESIGN.md and STYLEGUIDE.md say that the .d.ts of a component is the list of its size and tone values. Lint gains value rules for string-literal props.'],
+          ['A Sidebar button with a refused address is a plain button when render is a component (MD275).', 'SidebarMenuButton and SidebarMenuSubButton hand a router\'s Link only an address that was kept; for an address with a script scheme the item is a plain button instead of a thrown error. A plain element in render is kept as before.'],
         ]),
         h2('v2100', '2.10.0 (December 2026)', '2.10.0 (December 2026)'),
         list([
