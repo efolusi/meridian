@@ -140,12 +140,8 @@ code,pre,kbd{font-family:var(--font-mono)}
    component may carry an !important outline: tests/md78-forced-colors-focus.test.mjs
    scans them. Highlight is a system colour, so it survives the forced palette. */
 @media (forced-colors:active){:focus-visible{outline:2px solid Highlight!important;outline-offset:2px}.ef-glass{background:Canvas;border-color:CanvasText;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}.ef-glass-field::before{display:none}}
-/* Page transition (MD-M4). A page change inside one origin cross-fades the old page into the new one instead of cutting. One at-rule
-   turns it on for every page that loads this file; the root fade takes the tokens (--dur-base on --ease-enter, opacity only) in
-   place of the browser's 250 ms ease. Under reduce the rule above runs the 120 ms fade, and this one does not apply. A page opts out
-   with data-page-transition="off" on <html>: the groups and the snapshots do not animate, so the swap is instant. A page people change
-   many times a day sets the two root pseudo-elements to --dur-fast, as the docs site does. A single-page app calls
-   document.startViewTransition itself and gets the same timing. At-rules cannot sit in a cascade layer: unlayered on purpose. */
+/* Page transition (MD300): a page change in one origin cross-fades over --dur-base on --ease-enter, opacity only (the browser's default is 250 ms
+   ease). Opt out with data-page-transition="off" on <html>. Under reduce the rule above runs the 120 ms fade. Unlayered: an at-rule cannot sit in a layer. */
 @view-transition{navigation:auto}
 @media (prefers-reduced-motion:no-preference){::view-transition-old(root),::view-transition-new(root){animation-duration:var(--dur-base);animation-timing-function:var(--ease-enter)}}
 html[data-page-transition="off"]::view-transition-group(*),html[data-page-transition="off"]::view-transition-old(*),html[data-page-transition="off"]::view-transition-new(*){animation:none!important}

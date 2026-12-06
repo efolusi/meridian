@@ -38,7 +38,10 @@ export function splitSelectors(list) {
   for (const ch of list) {
     if (ch === '(' || ch === '[') depth += 1;
     if (ch === ')' || ch === ']') depth -= 1;
-    if (ch === ',' && depth === 0) { parts.push(cur); cur = ''; } else cur += ch;
+    if (ch === ',' && depth === 0) {
+      parts.push(cur);
+      cur = '';
+    } else cur += ch;
   }
   parts.push(cur);
   return parts.map((p) => p.trim()).filter(Boolean);
@@ -50,7 +53,11 @@ export function baseOf(selector) {
   let out = '';
   for (let i = 0; i < selector.length;) {
     const m = STATE.exec(selector.slice(i));
-    if (!m) { out += selector[i]; i += 1; continue; }
+    if (!m) {
+      out += selector[i];
+      i += 1;
+      continue;
+    }
     i += m[0].length;
     if (selector[i] === '(') {
       let depth = 0;
@@ -61,7 +68,10 @@ export function baseOf(selector) {
       } while (depth > 0 && i < selector.length);
     }
   }
-  return out.replace(/\[(data-state|aria-[\w-]+|data-[\w-]+|disabled)[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();
+  return out
+    .replace(/\[(data-state|aria-[\w-]+|data-[\w-]+|disabled)[^\]]*\]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 // The selector with every :not(...) taken out, so a state named only to be excluded (`:active:not(:disabled)`) is not read as a state the element draws.
@@ -76,7 +86,10 @@ export function withoutNot(selector) {
         else if (selector[i] === ')') depth -= 1;
         i += 1;
       } while (depth > 0 && i < selector.length);
-    } else { out += selector[i]; i += 1; }
+    } else {
+      out += selector[i];
+      i += 1;
+    }
   }
   return out;
 }
@@ -103,7 +116,9 @@ export function outsideHoverMedia(text) {
 }
 
 export function componentFiles() {
-  return execFileSync('git', ['ls-files', '-z', 'components'], { cwd: ROOT, encoding: 'utf8' }).split('\0').filter((f) => f.endsWith('.jsx') && f !== 'components/runtime/runtime.jsx');
+  return execFileSync('git', ['ls-files', '-z', 'components'], { cwd: ROOT, encoding: 'utf8' })
+    .split('\0')
+    .filter((f) => f.endsWith('.jsx') && f !== 'components/runtime/runtime.jsx');
 }
 
 // The CSS a component injects: the template literals named CSS, CSS_*, and the like.
@@ -114,7 +129,8 @@ export function gapsOf(name, text) {
   const gaps = { pressed: [], hover: [], plainHover: [], focusVisible: [], disabled: [], loading: [] };
   const css = cssOf(text);
   const rules = rulesOf(css);
-  const has = (state, base) => rules.some((r) => state.test(r.selector) && splitSelectors(r.selector).some((s) => baseOf(s) === base));
+  const has = (state, base) =>
+    rules.some((r) => state.test(r.selector) && splitSelectors(r.selector).some((s) => baseOf(s) === base));
   let pressable = false;
   for (const r of rules) {
     if (!/cursor:\s*pointer/.test(r.body)) continue;
@@ -133,7 +149,11 @@ export function gapsOf(name, text) {
   // A control that can be disabled (its markup takes `disabled`) draws it. A link, a header or a chip that never is, is not a gap.
   const markup = text.replace(/const [A-Z_]*CSS[A-Z_]* = `[\s\S]*?`;/g, '');
   const canBeDisabled = /(^|[^[:\w-])disabled\b|aria-disabled|data-disabled/.test(markup);
-  if (canBeDisabled && !rules.some((r) => /:disabled|\[disabled|\[aria-disabled|\[data-disabled|--disabled/.test(withoutNot(r.selector)))) gaps.disabled.push(name);
+  if (
+    canBeDisabled &&
+    !rules.some((r) => /:disabled|\[disabled|\[aria-disabled|\[data-disabled|--disabled/.test(withoutNot(r.selector)))
+  )
+    gaps.disabled.push(name);
   if (/type=["']submit|type:\s*["']submit/.test(text) && !/\bloading\b/.test(text)) gaps.loading.push(name);
   return gaps;
 }
@@ -156,10 +176,15 @@ export function problems(gaps = findGaps(), listed = allowlist()) {
   const out = [];
   for (const kind of Object.keys(gaps)) {
     const entries = listed[kind] ?? {};
-    for (const key of gaps[kind]) if (!entries[key]) out.push(`${kind}: ${key} is missing the state and has no allowlist entry`);
+    for (const key of gaps[kind])
+      if (!entries[key]) out.push(`${kind}: ${key} is missing the state and has no allowlist entry`);
     for (const [key, reason] of Object.entries(entries)) {
-      if (!gaps[kind].includes(key)) out.push(`${kind}: ${key} is on the allowlist but has no gap any more; remove the entry (the list only shrinks)`);
-      else if (typeof reason !== 'string' || reason.trim().split(/\s+/).length < 4) out.push(`${kind}: ${key} has no reason (write why in a sentence)`);
+      if (!gaps[kind].includes(key))
+        out.push(
+          `${kind}: ${key} is on the allowlist but has no gap any more; remove the entry (the list only shrinks)`,
+        );
+      else if (typeof reason !== 'string' || reason.trim().split(/\s+/).length < 4)
+        out.push(`${kind}: ${key} has no reason (write why in a sentence)`);
     }
   }
   return out;
@@ -172,5 +197,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     process.exit(1);
   }
   const gaps = findGaps();
-  console.log(`State coverage: every pressable element draws its states (${Object.entries(gaps).map(([k, v]) => `${v.length} ${k}`).join(', ')} allowlisted).`);
+  console.log(
+    `State coverage: every pressable element draws its states (${Object.entries(gaps)
+      .map(([k, v]) => `${v.length} ${k}`)
+      .join(', ')} allowlisted).`,
+  );
 }

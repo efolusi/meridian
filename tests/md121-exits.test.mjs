@@ -39,6 +39,7 @@ const NO_EXIT = {
   'ef-hero-draw': 'a line drawn once on first load, not something that leaves',
   'ef-navigation-menu-in': 'the panel stays mounted and hidden; moving between two panels is a transition, not an exit',
   'ef-navigation-menu-viewport': 'the viewport stays mounted and hidden, as the panel does',
+  'ef-busy-in': 'the fade-in of the Button spinner (MD299); the spinner is a status mark inside the button, removed with it, not an overlay that leaves',
 }
 
 const text = (file) => readFileSync(file, 'utf8')

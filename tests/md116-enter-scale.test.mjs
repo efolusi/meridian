@@ -34,10 +34,9 @@ describe('the enter scale is a token', () => {
     expect(kf('ef-alertdialog-pop')).toContain('scale(var(--motion-enter-scale-lg))')
   })
 
-  it('tooltip, dropdown, context menu and toast enter from the small scale', () => {
+  it('tooltip, dropdown and toast enter from the small scale (the context menu has no enter: MD298)', () => {
     expect(kf('ef-tooltip-in')).toContain('scale(var(--motion-enter-scale-sm))')
     expect(kf('ef-dropdown-menu-in')).toContain('scale(var(--motion-enter-scale-sm))')
-    expect(kf('ef-context-menu-in')).toContain('scale(var(--motion-enter-scale-sm))')
     expect(kf('ef-toast-in')).toContain('scale(var(--motion-enter-scale-sm))')
   })
 })
