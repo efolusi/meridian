@@ -63,7 +63,7 @@ A popup scales from the side that faces its trigger, never from the centre, wher
 
 Travel only as far as shows where the thing came from.
 
-A panel on glass arrives by transform only, from the side that faces its trigger: `DropdownMenu` and `Popover` over `--dur-base`, `HoverCard` over `--dur-fast` (it opens on hover, like a `Tooltip`), each travelling `--shift-sm` (4 px) away from the trigger, and `DropdownMenu` also scaling from `--motion-enter-scale-sm`. A menu a person opens many times a day has no enter motion and only the exit: `ContextMenu` and the `Command` palette.
+A menu or popover on glass moves and fades in, from the side that faces its trigger: `DropdownMenu` and `Popover` move over `--dur-base`, `HoverCard` over `--dur-fast` (it opens on hover, like a `Tooltip`), each travelling `--shift-sm` (4 px) away from the trigger, and `DropdownMenu` also scaling from `--motion-enter-scale-sm`. The opacity is its own animation over `--dur-fast` on `--ease-enter`: the panel is opaque after 120 ms, so text does not read through it for the whole move. A sheet or drawer never fades (it is large, and text would read through it), and a menu a person opens many times a day has no enter motion and only the exit: `ContextMenu` and the `Command` palette.
 
 ## Exits
 
@@ -83,9 +83,9 @@ Every overlay that animates in animates out: `Popover`, `HoverCard`, `Tooltip`, 
 | Kind | Exit |
 |---|---|
 | A panel on a solid surface (`Select`, `Combobox`, `TimePicker`, `ModelSelector`, `Citation`, `Tooltip`, `Toast`, `Dialog`, `AlertDialog`) and the jump button | Opacity to 0 and back to the value the enter started from (scale, shift). The scrim of a dialog lets go over `--dur-fast`, so the panel inside stays visible for its own exit. |
-| A panel on thick glass (`Popover`, `HoverCard`, `DropdownMenu`, `ContextMenu`) | The enter's transform backwards, no opacity: glass never fades (design-tokens docs/glass.md). |
-| A sheet or drawer on glass | Slides fully out the way it came, no opacity. |
-| Under reduced motion | A solid panel fades out over `--dur-fast`. A glass panel goes at once. |
+| A menu or popover on thick glass (`Popover`, `HoverCard`, `DropdownMenu`) | Opacity to 0 and the enter's transform backwards, over `--dur-fast`. `ContextMenu` scales in place, no opacity. |
+| A sheet or drawer on glass | Slides fully out the way it came, no opacity: a sheet stays opaque while it moves (design-tokens docs/glass.md). |
+| Under reduced motion | A solid panel, a menu and a popover fade in and out over `--dur-fast`. A sheet, a drawer or the context menu goes at once. |
 
 ## Press
 
