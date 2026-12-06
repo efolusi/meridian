@@ -16,7 +16,7 @@ const CSS = `
 .ef-carousel[data-align="center"] .ef-carousel__item{scroll-snap-align:center}
 .ef-carousel[data-align="end"] .ef-carousel__item{scroll-snap-align:end}
 .ef-carousel__content[data-orientation="vertical"] .ef-carousel__item{min-height:0;padding-inline-start:0;padding-block-start:var(--carousel-gap,var(--space-4))}
-.ef-carousel__nav{position:absolute;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border:1px solid var(--border-strong);border-radius:var(--radius-full);background:var(--surface-card);color:var(--text-secondary);cursor:pointer;box-shadow:var(--shadow-sm);transition:color var(--dur-fast) var(--ease-enter),transform var(--dur-fast) var(--ease-enter);z-index:1}
+.ef-carousel__nav{position:absolute;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border:1px solid var(--border-strong);border-radius:var(--radius-full);background:var(--surface-card);color:var(--text-secondary);cursor:pointer;box-shadow:var(--shadow-sm);transition:color var(--dur-fast) var(--ease-enter),transform var(--dur-fast) var(--ease-enter),background-color var(--dur-fast) var(--ease-enter);z-index:1}
 @media (hover:hover){.ef-carousel__nav:hover:not(:disabled){color:var(--text-primary)}}
 .ef-carousel__nav:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-carousel__nav:disabled{opacity:.35;cursor:default}
@@ -25,6 +25,8 @@ const CSS = `
 .ef-carousel[data-orientation="vertical"]>.ef-carousel__nav--previous{inset-inline-start:50%;inset-block-start:-14px;top:auto;transform:translateX(-50%)}
 .ef-carousel[data-orientation="vertical"]>.ef-carousel__nav--next{inset-inline-end:auto;inset-inline-start:50%;inset-block-end:-14px;top:auto;transform:translateX(-50%)}
 @media (pointer:coarse){.ef-carousel__nav{min-width:var(--tap-min);min-height:var(--tap-min)}}
+/* pressed (MD-M1): one step deeper than hover, never on a disabled control */
+.ef-carousel__nav:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 
 const CarouselCtx = React.createContext(null);

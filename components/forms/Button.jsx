@@ -3,7 +3,7 @@ import React from 'react';
 import { Icon } from '../icons/Icon.jsx';
 import { injectEfCss, mergeRefs } from '../runtime/runtime.jsx';
 const CSS = `
-.ef-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--gap-label-icon);text-decoration:none;border:1px solid transparent;border-radius:var(--press-radius,var(--radius-sm));font-family:var(--font-sans);font-weight:var(--weight-semibold);cursor:pointer;white-space:nowrap;user-select:none;transition:background var(--dur-fast) var(--ease-enter),border-color var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter),box-shadow var(--dur-fast) var(--ease-enter),transform var(--dur-fast) var(--ease-enter)}
+.ef-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--gap-label-icon);text-decoration:none;border:1px solid transparent;border-radius:var(--press-radius,var(--radius-sm));font-family:var(--font-sans);font-weight:var(--weight-semibold);cursor:pointer;white-space:nowrap;user-select:none;transition:background var(--dur-fast) var(--ease-enter),border-color var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter),box-shadow var(--dur-fast) var(--ease-enter),transform var(--dur-fast) var(--ease-enter),filter var(--dur-fast) var(--ease-enter)}
 .ef-btn{line-height:var(--leading-normal)}
 .ef-btn--pill{border-radius:var(--radius-full)}
 .ef-btn--pill.ef-btn--xs{padding-inline:var(--space-3)}
@@ -45,14 +45,19 @@ const CSS = `
 .ef-btn--primary:active{background:var(--accent-active);--ef-btn-fill:var(--accent-active)}
 .ef-btn--secondary{background:transparent;color:var(--text-primary);border-color:var(--border-control);--ef-btn-ink:var(--text-primary);--ef-btn-fill:var(--surface-page)}
 @media (hover:hover){.ef-btn--secondary:hover{background:var(--surface-sunken)}}
+.ef-btn--secondary:active{background:var(--state-pressed)}
 .ef-btn--ghost{background:transparent;color:var(--text-secondary)}
 @media (hover:hover){.ef-btn--ghost:hover{background:var(--surface-sunken);color:var(--text-primary)}}
+.ef-btn--ghost:active{background:var(--state-pressed);color:var(--text-primary)}
 .ef-btn--danger{background:var(--status-danger-solid);color:var(--status-danger-on-solid);--ef-btn-ink:var(--status-danger-on-solid);--ef-btn-fill:var(--status-danger-solid)}
 @media (hover:hover){.ef-btn--danger:hover{background:var(--danger-700);--ef-btn-fill:var(--danger-700)}}
+.ef-btn--danger:active{filter:brightness(.92)}
 .ef-btn--brand{background:var(--surface-brand);color:var(--text-on-brand);--ef-btn-ink:var(--text-on-brand);--ef-btn-fill:var(--surface-brand)}
 @media (hover:hover){.ef-btn--brand:hover{background:var(--surface-brand-hover);--ef-btn-fill:var(--surface-brand-hover)}}
+.ef-btn--brand:active{filter:brightness(.92)}
 .ef-btn--link{height:auto;padding:0;background:transparent;color:var(--text-link);text-underline-offset:4px}
 @media (hover:hover){.ef-btn--link:hover{color:var(--text-link-hover);text-decoration:none}}
+.ef-btn--link:active{color:var(--text-link-hover)}
 @keyframes ef-spin{to{transform:rotate(360deg)}}
 .ef-btn__spin{display:inline-flex;animation:ef-spin var(--dur-spin) linear infinite}
 /* The trailing arrow bubble (MD94, iconBubble). The bubble takes the button's label colour (--ef-btn-ink) and the arrow takes

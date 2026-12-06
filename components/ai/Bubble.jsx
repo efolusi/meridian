@@ -25,6 +25,8 @@ const CSS = `
 .ef-bubble__reactions[data-side="bottom"]{inset-block-end:0;transform:translateY(75%)}
 .ef-bubble__reactions[data-align="start"]{inset-inline-start:12px}
 .ef-bubble__reactions[data-align="end"]{inset-inline-end:12px}
+/* pressed (MD-M1): one step deeper than hover, never on a disabled control */
+.ef-bubble__content:is(button,a):active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){filter:brightness(.92)}
 `;
 
 function classes(base, className) {

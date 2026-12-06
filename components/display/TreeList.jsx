@@ -18,6 +18,8 @@ const CSS = `
 .ef-tree__row--sel .ef-tree__icon{color:inherit}
 .ef-tree__count{margin-inline-start:auto;font-family:var(--font-mono);font-size:var(--text-2xs);color:var(--text-muted)}
 @media (pointer:coarse){.ef-tree__row{min-height:var(--tap-min)}}
+/* pressed (MD-M1): one step deeper than hover, never on a disabled control */
+.ef-tree__row:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 function Node({ node, depth, open, sel, toggle, select }) {
   const kids = node.children || [];

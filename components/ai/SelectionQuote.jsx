@@ -10,6 +10,8 @@ const CSS = `
 @media (hover:hover){.ef-selq__btn:hover{color:var(--text-primary);background:var(--surface-subtle)}}
 .ef-selq__btn:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-selq__sep{width:1px;height:16px;background:var(--border-default);margin:0 var(--space-1)}
+/* pressed (MD-M1): one step deeper than hover, never on a disabled control */
+.ef-selq__btn:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 export function SelectionQuote({ children, actions = [{ id: 'quote', label: 'Quote', icon: 'corner-up-left' }], onAction, style, className, ...rest }) {
   injectEfCss('ef-css-selq', CSS);

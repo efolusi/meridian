@@ -15,7 +15,7 @@ const CSS = `
 .ef-cal__grid{display:grid;grid-template-columns:repeat(7,36px);gap:var(--space-0-5)}
 .ef-cal__row{display:contents}
 .ef-cal__dow{text-align:center;font-size:var(--text-xs);font-weight:var(--weight-semibold);color:var(--text-muted);padding:var(--space-1) 0}
-.ef-cal__day{position:relative;display:grid;width:36px;height:34px;place-items:center;border:1px solid transparent;border-radius:var(--radius-sm);background:none;color:var(--text-primary);font:inherit;font-size:var(--text-sm);cursor:pointer}
+.ef-cal__day{position:relative;display:grid;width:36px;height:34px;place-items:center;border:1px solid transparent;border-radius:var(--radius-sm);background:none;color:var(--text-primary);font:inherit;font-size:var(--text-sm);cursor:pointer;transition:background-color var(--dur-fast) var(--ease-enter),filter var(--dur-fast) var(--ease-enter)}
 @media (hover:hover){.ef-cal__day:hover:not(:disabled){background:var(--surface-sunken)}}
 .ef-cal__day:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-cal__day:disabled{cursor:not-allowed;opacity:.35}
@@ -27,6 +27,9 @@ const CSS = `
 .ef-cal__day[data-range-end="true"]{border-start-start-radius:0;border-end-start-radius:0}
 /* Touch: fixed-size targets grow to --tap-min; small glyph buttons keep their look and get a centred --tap-min hit area instead. */
 @media (pointer:coarse){.ef-cal{min-width:0}.ef-cal__month-wrap{width:auto}.ef-cal__grid{grid-template-columns:repeat(7,var(--tap-min))}.ef-cal__day{width:var(--tap-min);height:var(--tap-min)}}
+/* pressed (MD-M1): one step deeper than hover, never on a disabled control */
+.ef-cal__day:not([data-selected="true"]):active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
+.ef-cal__day[data-selected="true"]:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){filter:brightness(.92)}
 `;
 const sameDay = (a, b) => !!a && !!b && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
 const startDay = date => new Date(date.getFullYear(), date.getMonth(), date.getDate());

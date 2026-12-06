@@ -19,6 +19,8 @@ const CSS = `
 @media (pointer:coarse){.ef-tabs__tab{height:var(--tap-min)}}
 /* Reduced motion: nothing moves or resizes; the end state is shown at once. */
 @media (prefers-reduced-motion:reduce){.ef-tabs__ink{transition:none}}
+/* pressed (MD-M1): one step deeper than hover, never on a disabled control */
+.ef-tabs__tab:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 const TabsContext = React.createContext(null);
 export const Tabs = React.forwardRef(function Tabs({ items, _noPanels = false, value: valueProp, defaultValue, onValueChange, onChange, orientation = 'horizontal', children, style, className, ...rest }, fRef) {

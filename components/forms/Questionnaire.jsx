@@ -22,9 +22,12 @@ const CSS = `
 .ef-questionnaire__required{font-size:var(--text-sm);font-weight:var(--weight-regular);color:var(--text-secondary)}
 .ef-questionnaire__error{font-size:var(--text-sm);color:var(--status-danger-text)}
 .ef-questionnaire__actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:var(--space-2)}
-.ef-questionnaire__button{min-height:var(--control-h-md);padding:0 var(--space-4);border:1px solid var(--border-default);border-radius:var(--radius-md);background:var(--surface-card);color:var(--text-primary);font:inherit;font-weight:var(--weight-medium);cursor:pointer}
+.ef-questionnaire__button{min-height:var(--control-h-md);padding:0 var(--space-4);border:1px solid var(--border-default);border-radius:var(--radius-md);background:var(--surface-card);color:var(--text-primary);font:inherit;font-weight:var(--weight-medium);cursor:pointer;transition:background-color var(--dur-fast) var(--ease-enter)}
 .ef-questionnaire__button[data-primary]{border-color:var(--accent-edge);background:var(--accent);color:var(--accent-contrast)}
 .ef-questionnaire__button:disabled{opacity:.45;cursor:not-allowed}
+/* pressed (MD-M1): one step deeper than hover, never on a disabled control */
+.ef-questionnaire__choice:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
+.ef-questionnaire__button:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 
 const RootContext = React.createContext(null);

@@ -23,6 +23,8 @@ const CSS = `
 .ef-confirm__status--approved{color:var(--success-600,var(--text-secondary))}
 .ef-confirm__status--rejected{color:var(--text-muted)}
 @media (pointer:coarse){.ef-confirm__btn{min-height:var(--tap-min)}}
+/* pressed (MD-M1): one step deeper than hover, never on a disabled control */
+.ef-confirm__btn:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 export function Confirmation({ title, description, tone = 'default', status, defaultStatus, onStatusChange, icon, approveLabel = 'Approve', rejectLabel = 'Reject', approvedNote = 'Approved. Continuing.', rejectedNote = 'Rejected. The agent will skip this.', children, style, className, ...rest }) {
   injectEfCss('ef-css-confirm', CSS);

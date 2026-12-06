@@ -27,6 +27,8 @@ const CSS = `
 .ef-exception__ln{display:flex;padding:0 var(--space-3);border-inline-start:2px solid transparent;white-space:pre}
 .ef-exception__ln--active{border-inline-start-color:var(--status-danger-solid);background:var(--status-danger-bg);color:var(--status-danger-text)}
 .ef-exception__no{flex:none;width:34px;color:var(--text-muted);user-select:none}
+/* pressed (MD-M1): one step deeper than hover, never on a disabled control */
+.ef-exception__toggle:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:color-mix(in srgb,currentColor 14%,transparent)}
 `;
 export function Exception({ type = 'Error', message, frames = [], source, defaultOpen = false, style, className, ...rest }) {
   injectEfCss('ef-css-exception', CSS);

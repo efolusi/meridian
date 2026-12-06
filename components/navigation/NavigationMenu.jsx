@@ -26,6 +26,8 @@ const CSS = `
 /* Reduced motion: nothing moves or resizes; the end state is shown at once. */
 @media (prefers-reduced-motion:reduce){.ef-navigation-menu__indicator{transition:none}}
 @media (prefers-reduced-motion:reduce){.ef-navigation-menu__content,.ef-navigation-menu__viewport{--ef-motion-guard:var(--dur-fast);animation-name:ef-reduce-fade}}
+/* pressed (MD-M1): one step deeper than hover, never on a disabled control */
+.ef-navigation-menu__trigger:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 
 const NavigationRootContext = React.createContext(null);

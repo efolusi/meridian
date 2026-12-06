@@ -9,9 +9,11 @@ const CSS = `
 .ef-marker--separator::before,.ef-marker--separator::after{content:"";height:1px;min-width:12px;flex:1;background:var(--border-default)}
 .ef-marker__icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;color:var(--text-muted)}
 .ef-marker__content{min-width:0;overflow-wrap:anywhere}
-.ef-marker:is(a,button){border:0;background:transparent;color:var(--text-link);cursor:pointer;text-decoration:none}
+.ef-marker:is(a,button){border:0;background:transparent;color:var(--text-link);cursor:pointer;text-decoration:none;transition:color var(--dur-fast) var(--ease-enter)}
 @media (hover:hover){.ef-marker:is(a,button):hover{text-decoration:none;color:var(--text-link-hover)}}
 .ef-marker:is(a,button):focus-visible{outline:none;box-shadow:var(--focus-ring)}
+/* pressed (MD-M1): one step deeper than hover, never on a disabled control */
+.ef-marker:is(a,button):active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){color:var(--text-link-hover)}
 `;
 
 function joinClasses(...classes) {

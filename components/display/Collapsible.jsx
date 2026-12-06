@@ -3,10 +3,12 @@ import React from 'react';
 import { injectEfCss, mergeRefs } from '../runtime/runtime.jsx';
 
 const CSS = `
-.ef-collapsible__trigger{display:flex;align-items:center;gap:var(--space-2);width:100%;padding:var(--space-2) 0;border:none;background:none;cursor:pointer;text-align:start;font-family:var(--font-sans);font-size:var(--text-md);font-weight:600;color:var(--text-primary);border-radius:var(--radius-sm)}
+.ef-collapsible__trigger{display:flex;align-items:center;gap:var(--space-2);width:100%;padding:var(--space-2) 0;border:none;background:none;cursor:pointer;text-align:start;font-family:var(--font-sans);font-size:var(--text-md);font-weight:600;color:var(--text-primary);border-radius:var(--radius-sm);transition:background-color var(--dur-fast) var(--ease-enter)}
 .ef-collapsible__trigger:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-collapsible__trigger:disabled{opacity:.45;cursor:not-allowed}
 .ef-collapsible__content[data-state="open"]{opacity:1}
+/* pressed (MD-M1): one step deeper than hover, never on a disabled control */
+.ef-collapsible__trigger:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 
 const CollapsibleStateContext = React.createContext(null);

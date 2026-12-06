@@ -3,7 +3,7 @@ import React from 'react';
 import { injectEfCss, mergeRefs } from '../runtime/runtime.jsx';
 import { useFieldProps } from './Field.jsx';
 const CSS = `
-.ef-switch-field{display:inline-flex;align-items:center;gap:var(--space-3);cursor:pointer;user-select:none}.ef-switch{--ef-switch-shift:15px;position:relative;display:inline-flex;flex:none;width:36px;height:21px;padding:0;border:0;border-radius:var(--radius-full);background:var(--border-control,var(--border-strong));cursor:pointer;transition:background var(--dur-base) var(--ease-enter)}
+.ef-switch-field{display:inline-flex;align-items:center;gap:var(--space-3);cursor:pointer;user-select:none}.ef-switch{--ef-switch-shift:15px;position:relative;display:inline-flex;flex:none;width:36px;height:21px;padding:0;border:0;border-radius:var(--radius-full);background:var(--border-control,var(--border-strong));cursor:pointer;transition:background var(--dur-base) var(--ease-enter),filter var(--dur-fast) var(--ease-enter)}
 .ef-switch--disabled{opacity:.45;cursor:not-allowed}
 .ef-switch-field[data-disabled]{cursor:not-allowed}.ef-switch-field[data-disabled] .ef-switch__label{opacity:.45}
 .ef-switch:dir(rtl){--ef-switch-shift:-15px}.ef-switch[data-state="checked"]{background:var(--accent);box-shadow:inset 0 0 0 1px var(--accent-edge)}.ef-switch[data-state="checked"]:focus-visible{box-shadow:inset 0 0 0 1px var(--accent-edge),var(--focus-ring)}
@@ -17,6 +17,8 @@ const CSS = `
 .ef-switch__label{font-size:var(--text-md);color:var(--text-primary)}
 /* Reduced motion: nothing moves or resizes; the end state is shown at once. */
 @media (prefers-reduced-motion:reduce){.ef-switch__track::after{transition:none}}
+/* pressed (MD-M1): one step deeper than hover, never on a disabled control */
+.ef-switch:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){filter:brightness(.92)}
 `;
 export const Switch = React.forwardRef(function Switch({ label, size = 'md', disabled, checked: checkedProp, defaultChecked, onCheckedChange, onClick, name, value = 'on', required, style, className, ...rest }, ref) {
   injectEfCss('ef-css-switch', CSS);

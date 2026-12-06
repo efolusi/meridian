@@ -16,6 +16,8 @@ const CSS = `
 @media (pointer:coarse){.ef-message-scroller__button{min-width:var(--tap-min);min-height:var(--tap-min)}}
 /* Reduced motion: nothing moves or resizes; the end state is shown at once. */
 @media (prefers-reduced-motion:reduce){.ef-message-scroller__button{transition:opacity var(--dur-fast) var(--ease-enter),background var(--dur-fast) var(--ease-enter)}}
+/* pressed (MD-M1): one step deeper than hover, never on a disabled control */
+.ef-message-scroller__button:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 
 const MessageScrollerContext = React.createContext(null);
