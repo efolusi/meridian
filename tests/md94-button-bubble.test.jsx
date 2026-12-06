@@ -1,7 +1,7 @@
 import React from 'react';
 import { readFileSync } from 'node:fs';
-import { render } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { act, render } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
 import { Button, buttonVariants } from '../components/forms/Button.jsx';
 import { THEMES, ratio } from './helpers/token-table.mjs';
 import { rulesOf } from './helpers/component-css.mjs';
@@ -39,8 +39,12 @@ describe('Button iconBubble (MD94)', () => {
   });
 
   it('draws the spinner inside the bubble and keeps the left icon while loading', () => {
+    vi.useFakeTimers();
     const { container } = render(<Button iconLeft="plus" iconBubble="arrow-right" loading>Saving</Button>);
     const button = container.querySelector('button');
+    expect(button.querySelector('.ef-btn__spin')).toBeNull();
+    act(() => { vi.advanceTimersByTime(300); });
+    vi.useRealTimers();
     expect(button.querySelector('.ef-btn__bubble .ef-btn__spin')).not.toBeNull();
     expect(button.querySelectorAll('.ef-btn__spin')).toHaveLength(1);
     expect(button.getAttribute('aria-busy')).toBe('true');

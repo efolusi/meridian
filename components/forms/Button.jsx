@@ -1,7 +1,7 @@
 'use client';
 import React from 'react';
 import { Icon } from '../icons/Icon.jsx';
-import { injectEfCss, mergeRefs } from '../runtime/runtime.jsx';
+import { holdMs, injectEfCss, mergeRefs, useBusyHold } from '../runtime/runtime.jsx';
 const CSS = `
 .ef-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--gap-label-icon);text-decoration:none;border:1px solid transparent;border-radius:var(--press-radius,var(--radius-sm));font-family:var(--font-sans);font-weight:var(--weight-semibold);cursor:pointer;white-space:nowrap;user-select:none;transition:background var(--dur-fast) var(--ease-enter),border-color var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter),box-shadow var(--dur-fast) var(--ease-enter),transform var(--dur-fast) var(--ease-enter),filter var(--dur-fast) var(--ease-enter)}
 .ef-btn{line-height:var(--leading-normal)}
@@ -19,6 +19,7 @@ const CSS = `
    in light. A loading primary is disabled too, but the spinner is its only busy cue, so it keeps full strength (ink on
    copper 6.37:1, aria-busy is set) and a progress cursor; hover and press leave it alone. */
 .ef-btn--primary:is(:disabled,[aria-disabled="true"],[data-disabled]):not([data-loading]){opacity:1;background:var(--surface-track);border-color:transparent;color:var(--text-muted);--ef-btn-ink:var(--text-muted);--ef-btn-fill:var(--surface-track)}
+.ef-btn[data-loading]:disabled{opacity:1}
 .ef-btn--primary[data-loading]{opacity:1;cursor:progress;pointer-events:auto}
 .ef-btn--primary[data-loading]:is(:hover,:active){background:var(--accent);border-color:var(--accent-edge);transform:none}
 .ef-btn--sm{height:var(--control-h-sm);padding:0 var(--space-3);font-size:var(--text-sm)}
@@ -59,7 +60,8 @@ const CSS = `
 @media (hover:hover){.ef-btn--link:hover{color:var(--text-link-hover);text-decoration:none}}
 .ef-btn--link:active{color:var(--text-link-hover)}
 @keyframes ef-spin{to{transform:rotate(360deg)}}
-.ef-btn__spin{display:inline-flex;animation:ef-spin var(--dur-spin) linear infinite}
+@keyframes ef-spin-in{from{opacity:0}}
+.ef-btn__spin{display:inline-flex;animation:ef-spin var(--dur-spin) linear infinite,ef-spin-in var(--dur-fast) var(--ease-enter)}
 /* The trailing arrow bubble (MD94, iconBubble). The bubble takes the button's label colour (--ef-btn-ink) and the arrow takes
    the button's own fill (--ef-btn-fill), so the bubble reads on the button and the arrow reads on the bubble in light and
    dark (primary: ink on copper 6.37:1 both ways; copper on copper was 1.10:1). A bubble button is always a pill, and the circle
@@ -129,13 +131,27 @@ const swallow = (handler, blocked) => (event) => { if (blocked) { event.preventD
 const defaultRel = ({ target, rel }) => (target === '_blank' && rel === undefined ? { rel: 'noopener' } : null);
 export const Button = React.forwardRef(function Button({ variant = 'default', size = 'default', shape = 'default', iconLeft, iconRight, iconBubble, fullWidth, loading, disabled, asChild = false, href, children, style, className, onClick, onAuxClick, ...rest }, ref) {
   injectButtonCss();
+  // MD-M3: a button that declares `loading` (true or false) follows the wait contract of design-tokens docs/motion.md: busy at once
+  // (clicks ignored, aria-busy), a spinner only after --hold-spinner-delay, kept at least --hold-spinner-min, and a second click within
+  // --guard-click of the first is ignored. A button with no `loading` prop is unchanged: a counter button may be clicked twice at once.
+  const { busy, spinner } = useBusyHold(Boolean(loading));
+  const guarded = typeof loading === 'boolean';
+  const lastClick = React.useRef(0);
+  const gate = (handler) => (event) => {
+    if (guarded) {
+      const now = Date.now();
+      if (now - lastClick.current < holdMs('--guard-click', 300)) { event.preventDefault(); event.stopPropagation(); return; }
+      lastClick.current = now;
+    }
+    handler?.(event);
+  };
   const bubble = Boolean(iconBubble) && bubbleFits(variant === 'default' ? 'primary' : variant, size);
   const classes = buttonVariants({ variant, size, shape, bubble, fullWidth, className });
-  const inner = (label) => renderButtonInner({ size, iconLeft, iconRight, iconBubble, bubble, loading }, label);
+  const inner = (label) => renderButtonInner({ size, iconLeft, iconRight, iconBubble, bubble, loading: spinner }, label);
   if (asChild || href !== undefined) {
-    const blocked = Boolean(disabled || loading);
+    const blocked = Boolean(disabled || busy);
     // Only the keys that are set, so an unset key never overwrites the consumer's own aria-busy, tabIndex or data-loading.
-    const linkState = { ...(loading ? { 'aria-busy': true, 'data-loading': '' } : null), ...(blocked ? { 'aria-disabled': 'true', tabIndex: -1 } : null) };
+    const linkState = { ...(busy ? { 'aria-busy': true, 'data-loading': '' } : null), ...(blocked ? { 'aria-disabled': 'true', tabIndex: -1 } : null) };
     if (asChild) {
       // The consumer's link (a Next.js Link with its locale, a router Link) is the element; Button gives it the classes, the state and the inner markup.
       const child = React.Children.only(children);
@@ -144,15 +160,15 @@ export const Button = React.forwardRef(function Button({ variant = 'default', si
         ref: mergeRefs(ref, child.ref),
         className: joinClass(classes, child.props.className),
         style: style || child.props.style ? { ...style, ...child.props.style } : undefined,
-        onClick: swallow((event) => { child.props.onClick?.(event); onClick?.(event); }, blocked),
+        onClick: swallow(gate((event) => { child.props.onClick?.(event); onClick?.(event); }), blocked),
         onAuxClick: swallow((event) => { child.props.onAuxClick?.(event); onAuxClick?.(event); }, blocked),
         children: inner(child.props.children),
       });
     }
-    return <a {...rest} {...defaultRel(rest)} {...linkState} ref={ref} href={href} className={classes} style={style} onClick={swallow(onClick, blocked)} onAuxClick={swallow(onAuxClick, blocked)}>{inner(children)}</a>;
+    return <a {...rest} {...defaultRel(rest)} {...linkState} ref={ref} href={href} className={classes} style={style} onClick={swallow(gate(onClick), blocked)} onAuxClick={swallow(onAuxClick, blocked)}>{inner(children)}</a>;
   }
   return (
-    <button ref={ref} className={classes} disabled={disabled || loading} aria-busy={loading || undefined} data-loading={loading ? '' : undefined} style={style} onClick={onClick} onAuxClick={onAuxClick} {...rest}>
+    <button ref={ref} className={classes} disabled={disabled || busy} aria-busy={busy || undefined} data-loading={busy ? '' : undefined} style={style} onClick={gate(onClick)} onAuxClick={onAuxClick} {...rest}>
       {inner(children)}
     </button>
   );
