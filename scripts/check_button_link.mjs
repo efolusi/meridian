@@ -237,6 +237,8 @@ try {
       }
 
       // 4. The loading link keeps its look: the spinner runs and the label does not move.
+      // The spinner shows after --hold-spinner-delay (300 ms): wait for it, never race it.
+      await page.waitForSelector('#a-loading .ef-btn__spin', { timeout: 5000 });
       const spin = await page.evaluate(() => { const s = document.querySelector('#a-loading .ef-btn__spin'); return s && getComputedStyle(s).animationName; });
       assert.ok(spin && spin !== 'none', `${where}: the spinner of a loading link turns`);
       ok();

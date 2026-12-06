@@ -63,6 +63,7 @@ const CSS = `
 @keyframes ef-busy-in{from{opacity:0}}
 .ef-btn__spin{display:inline-flex;animation:ef-spin var(--dur-spin) linear infinite}
 .ef-btn__spin [data-slot="icon"]{animation:ef-busy-in var(--dur-fast) var(--ease-enter)}
+@media (prefers-reduced-motion:reduce){.ef-btn__spin [data-slot="icon"]{--ef-motion-guard:var(--dur-fast)}}
 /* The trailing arrow bubble (MD94, iconBubble). The bubble takes the button's label colour (--ef-btn-ink) and the arrow takes
    the button's own fill (--ef-btn-fill), so the bubble reads on the button and the arrow reads on the bubble in light and
    dark (primary: ink on copper 6.37:1 both ways; copper on copper was 1.10:1). A bubble button is always a pill, and the circle

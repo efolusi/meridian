@@ -2,6 +2,7 @@ import React from 'react';
 import { act, fireEvent, render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Button } from '../components/forms/Button.jsx';
+import { readFileSync } from 'node:fs';
 import { holdMs } from '../components/runtime/runtime.jsx';
 
 // MD299 (MD-M3, 2026-12-06 motion and feel audit): a Button that declares `loading` follows the wait contract of
@@ -195,5 +196,24 @@ describe('the holds are the tokens', () => {
     document.documentElement.style.removeProperty('--hold-spinner-delay');
     document.documentElement.style.removeProperty('--hold-spinner-min');
     expect(holdMs('--hold-spinner-min', 500)).toBe(500);
+  });
+});
+
+describe('reduced motion', () => {
+  // The spinner turns on (the guard of tokens/base.css leaves .ef-btn__spin running), and its icon fades in over --dur-fast. The guard
+  // gives every other element .01 ms, so the icon names its own duration under reduce, as an overlay entrance does (found by
+  // scripts/check_reduced_motion.mjs in a headless browser: the fade ran 0.00001 s).
+  const source = readFileSync('components/forms/Button.jsx', 'utf8');
+  const css = /const CSS = `([\s\S]*?)`;/.exec(source)[1].replace(/\s/g, '');
+
+  it('the spinner icon fades in over --dur-fast, opacity only', () => {
+    expect(css).toContain('.ef-btn__spin[data-slot="icon"]{animation:ef-busy-invar(--dur-fast)var(--ease-enter)}');
+    expect(css).toContain('@keyframesef-busy-in{from{opacity:0}}');
+  });
+
+  it('and keeps that fade under reduce: the guard value is --dur-fast for the icon', () => {
+    expect(css).toContain(
+      '@media(prefers-reduced-motion:reduce){.ef-btn__spin[data-slot="icon"]{--ef-motion-guard:var(--dur-fast)}}',
+    );
   });
 });
