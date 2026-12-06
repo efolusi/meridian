@@ -1,0 +1,57 @@
+{
+  "pressed": {
+    "ai/Player.jsx .ef-player__wave": "A scrub area: the position under the pointer is its feedback, not a fill.",
+    "forms/Checkbox.jsx .ef-check__label": "A label around the box: the box (.ef-check__box) takes the press (MD123).",
+    "forms/Field.jsx .ef-field-label": "A label: the control it names takes the press.",
+    "forms/Input.jsx .ef-file-input>.ef-input__el[type=\"file\"]": "The browser draws this control; its button is ::file-selector-button.",
+    "forms/NativeSelect.jsx .ef-native-select select": "The browser draws this control; the open list is the browser's.",
+    "forms/Radio.jsx .ef-radio": "A label around the dot: the dot (.ef-radio__dot) takes the press (MD123).",
+    "forms/Switch.jsx .ef-switch-field": "A label around the switch: the switch takes the press."
+  },
+  "hover": {
+    "ai/Player.jsx .ef-player__wave": "A scrub area: the position under the pointer is its feedback, not a fill.",
+    "forms/Checkbox.jsx .ef-check__label": "A label around the control: the control inside it takes the press and the hover.",
+    "forms/Field.jsx .ef-field-label": "A label around the control: the control inside it takes the press and the hover.",
+    "forms/Radio.jsx .ef-radio": "A label around the control: the control inside it takes the press and the hover.",
+    "forms/Switch.jsx .ef-switch-field": "A label around the control: the control inside it takes the press and the hover.",
+    "forms/Input.jsx .ef-file-input>.ef-input__el[type=\"file\"]": "The browser draws this control, so its states are the browser's.",
+    "forms/NativeSelect.jsx .ef-native-select select": "The browser draws this control, so its states are the browser's.",
+    "forms/Checkbox.jsx .ef-check__box": "No :hover fill is drawn yet: row MD301 draws it and removes this entry.",
+    "forms/Switch.jsx .ef-switch": "No :hover fill is drawn yet: row MD301 draws it and removes this entry.",
+    "forms/IconButton.jsx .ef-iconbtn": "The base class draws no fill: each variant (quiet, outline, solid) draws its own hover.",
+    "navigation/PageControl.jsx .ef-dots__dot": "No :hover fill is drawn yet: row MD301 draws it and removes this entry.",
+    "ai/GeneratedImage.jsx .ef-genimg__retry": "No :hover fill is drawn yet: row MD301 draws it and removes this entry.",
+    "ai/Reasoning.jsx .ef-reasoning__head": "No :hover fill is drawn yet: row MD301 draws it and removes this entry.",
+    "ai/Sandbox.jsx .ef-sandbox__head": "No :hover fill is drawn yet: row MD301 draws it and removes this entry.",
+    "ai/Todo.jsx .ef-todo__head": "No :hover fill is drawn yet: row MD301 draws it and removes this entry.",
+    "ai/ToolCall.jsx .ef-toolcall__head": "No :hover fill is drawn yet: row MD301 draws it and removes this entry.",
+    "code/Diff.jsx .ef-diff__filehead": "No :hover fill is drawn yet: row MD301 draws it and removes this entry.",
+    "display/Collapsible.jsx .ef-collapsible__trigger": "No :hover fill is drawn yet: row MD301 draws it and removes this entry.",
+    "files/Attachment.jsx .ef-attachment__trigger": "No :hover fill is drawn yet: row MD301 draws it and removes this entry.",
+    "ai/Transcript.jsx .ef-transcript__auto": "No :hover fill is drawn yet: row MD301 draws it and removes this entry.",
+    "code/Console.jsx .ef-console__jump": "No :hover fill is drawn yet: row MD301 draws it and removes this entry.",
+    "display/Tag.jsx .ef-tag__body": "No :hover fill is drawn yet: row MD301 draws it and removes this entry.",
+    "feedback/Banner.jsx .ef-banner__action": "No :hover fill is drawn yet: row MD301 draws it and removes this entry.",
+    "forms/Questionnaire.jsx .ef-questionnaire__button": "No :hover fill is drawn yet: row MD301 draws it and removes this entry.",
+    "ai/PromptSteps.jsx .ef-promptsteps__opt": "No :hover fill is drawn yet: row MD301 draws it and removes this entry.",
+    "ai/RichComposer.jsx .ef-richcomposer__item": "No :hover fill is drawn yet: row MD301 draws it and removes this entry.",
+    "dates/TimePicker.jsx .ef-timepicker__opt": "No :hover fill is drawn yet: row MD301 draws it and removes this entry.",
+    "forms/Combobox.jsx .ef-combobox__item": "No :hover fill is drawn yet: row MD301 draws it and removes this entry.",
+    "overlay/Command.jsx .ef-command__item": "No :hover fill is drawn yet: row MD301 draws it and removes this entry."
+  },
+  "plainHover": {
+    "forms/Button.jsx": "The only plain :hover is the neutraliser of a loading primary button (:is(:hover,:active) that keeps the busy look); it draws no hover."
+  },
+  "focusVisible": {
+    "forms/Field.jsx": "Field draws labels and messages, not a control: the control it wraps carries the focus ring."
+  },
+  "disabled": {
+    "display/Card.jsx": "A card that is a link or a button is a container; its disabled look is the caller's.",
+    "forms/Radio.jsx": "Radio has no own disabled rule yet: row MD301 checks the native input's disabled look and adds one if it is missing.",
+    "marketing/SiteHeader.jsx": "The header's controls are links and a menu button that are never disabled.",
+    "marketing/ThemeToggle.jsx": "A theme switch is never disabled."
+  },
+  "loading": {
+    "forms/Questionnaire.jsx": "The hidden submit button of the last item only submits the form; the caller's onSubmit owns the wait and any busy state."
+  }
+}
