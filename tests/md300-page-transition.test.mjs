@@ -30,12 +30,12 @@ describe('the shipped page transition', () => {
 
   it('fades the root over --dur-base on --ease-enter, under no-preference only', () => {
     expect(css).toContain(
-      '@media(prefers-reduced-motion:no-preference){::view-transition-old(root),::view-transition-new(root){animation-duration:var(--dur-base);animation-timing-function:var(--ease-enter)}}',
+      '@media(prefers-reduced-motion:no-preference){::view-transition-group(*),::view-transition-old(root),::view-transition-new(root){animation-duration:var(--dur-base);animation-timing-function:var(--ease-enter)}}',
     );
   });
 
   it('moves nothing: opacity only (no transform, clip or filter on the root snapshots)', () => {
-    const block = /::view-transition-old\(root\),::view-transition-new\(root\)\{([^}]*)\}/.exec(css)[1];
+    const block = /::view-transition-group\(\*\),::view-transition-old\(root\),::view-transition-new\(root\)\{([^}]*)\}/.exec(css)[1];
     expect(block).not.toMatch(/transform|clip-path|filter|translate|scale/);
   });
 
