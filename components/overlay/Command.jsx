@@ -14,7 +14,9 @@ const CSS = `
 .ef-command__item{position:relative;display:flex;width:100%;align-items:center;gap:var(--gap-label-icon);padding:var(--space-2) var(--space-2);border:0;border-radius:var(--radius-sm);outline:0;background:transparent;color:var(--text-primary);font:inherit;font-size:var(--text-sm);text-align:start;cursor:pointer;user-select:none;transition:background-color var(--dur-fast) var(--ease-enter)}.ef-command__item[data-selected="true"]{background:var(--surface-sunken);box-shadow:inset 0 0 0 2px var(--focus-ring-color)}.ef-command__item[data-disabled="true"]{pointer-events:none;opacity:.5}.ef-command__item[hidden]{display:none}
 .ef-command__shortcut{margin-inline-start:auto;color:var(--text-muted);font-size:var(--text-xs);letter-spacing:.08em}
 .ef-command__separator{height:1px;margin-inline:calc(-1 * var(--space-1));background:var(--border-default)}
-.ef-command-dialog{overflow:hidden;padding:0}.ef-command-dialog>.ef-dialog__close{z-index:1}.ef-command-dialog .ef-command__input-wrap{height:48px}.ef-command-dialog .ef-command__item{padding-block:var(--space-3)}
+.ef-command-dialog{overflow:hidden;padding:0}
+/* A palette is opened by a key many times a day: no open motion, only the exit (better-motion). The scrim is the dialog's overlay, which wraps the panel, so the overlay holds still too. */
+.ef-dialog__overlay[data-state="open"]:has(>.ef-command-dialog),.ef-dialog__overlay[data-state="open"]>.ef-command-dialog{animation:none}.ef-command-dialog>.ef-dialog__close{z-index:1}.ef-command-dialog .ef-command__input-wrap{height:48px}.ef-command-dialog .ef-command__item{padding-block:var(--space-3)}
 .ef-command__sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 /* coarse pointers get the 44px touch target, like form controls do through --control-h-* */
 @media (pointer:coarse){.ef-command__item{min-height:var(--tap-min)}}
