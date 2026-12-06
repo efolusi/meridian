@@ -1,16 +1,16 @@
 {
   "totals": {
     "@efolusi/meridian": {
-      "bytes": 397124,
-      "gzip": 91297
+      "bytes": 398065,
+      "gzip": 91683
     },
     "dist/components.css": {
-      "bytes": 285146,
-      "gzip": 41141
+      "bytes": 308080,
+      "gzip": 42698
     },
     "_ds_bundle.js": {
-      "bytes": 994965,
-      "gzip": 185701
+      "bytes": 1021069,
+      "gzip": 190320
     }
   },
   "modules": [
@@ -740,8 +740,8 @@
       "exports": [
         "ConfirmDialog"
       ],
-      "bytes": 58495,
-      "gzip": 11820
+      "bytes": 59429,
+      "gzip": 12187
     },
     {
       "module": "feedback/Dialog.js",
@@ -823,8 +823,8 @@
         "AttachmentTrigger",
         "AttachmentGroup"
       ],
-      "bytes": 49773,
-      "gzip": 8790
+      "bytes": 50703,
+      "gzip": 9209
     },
     {
       "module": "files/FileDrop.js",
@@ -868,8 +868,8 @@
       "exports": [
         "Button"
       ],
-      "bytes": 47657,
-      "gzip": 8409
+      "bytes": 48587,
+      "gzip": 8832
     },
     {
       "module": "forms/ButtonGroup.js",
@@ -1536,8 +1536,8 @@
       "exports": [
         "shared helpers"
       ],
-      "bytes": 2750,
-      "gzip": 1463
+      "bytes": 3502,
+      "gzip": 1736
     }
   ]
 }
