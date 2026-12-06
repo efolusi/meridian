@@ -35,7 +35,10 @@ describe('the shipped page transition', () => {
   });
 
   it('moves nothing: opacity only (no transform, clip or filter on the root snapshots)', () => {
-    const block = /::view-transition-group\(\*\),::view-transition-old\(root\),::view-transition-new\(root\)\{([^}]*)\}/.exec(css)[1];
+    const block =
+      /::view-transition-group\(\*\),::view-transition-old\(root\),::view-transition-new\(root\)\{([^}]*)\}/.exec(
+        css,
+      )[1];
     expect(block).not.toMatch(/transform|clip-path|filter|translate|scale/);
   });
 
