@@ -31,7 +31,7 @@ describe('the scanner itself', () => {
 @media (hover:hover){.x:hover{background:red}}
 .x:active:not(:is(:disabled,[aria-disabled="true"])){background:blue}
 .x:focus-visible{outline:none}
-.x:disabled{opacity:.5}`)
+.x:disabled{opacity:.5}`) + '\nexport const X = ({ disabled }) => <button disabled={disabled} className="x" />;'
 
   it('reports nothing for an element with every state', () => {
     expect(gapsOf('a/X.jsx', full)).toEqual({ pressed: [], hover: [], plainHover: [], focusVisible: [], disabled: [], loading: [] })
@@ -52,9 +52,14 @@ describe('the scanner itself', () => {
     expect(gapsOf('a/X.jsx', text).plainHover).toEqual(['a/X.jsx'])
   })
 
+  it('does not ask a component that cannot be disabled for a disabled rule', () => {
+    const text = full.replace(/\.x:disabled[^\n]*\n/, '').replace(/\nexport const X[^\n]*$/, '\nexport const X = () => <a className="x" />;')
+    expect(gapsOf('a/X.jsx', text).disabled).toEqual([])
+  })
+
   it('fails a component with no focus rule or no disabled rule', () => {
     expect(gapsOf('a/X.jsx', full.replace(/\.x:focus-visible[^\n]*\n/, '')).focusVisible).toEqual(['a/X.jsx'])
-    expect(gapsOf('a/X.jsx', full.replace(/\.x:disabled[^\n]*$/, '')).disabled).toEqual(['a/X.jsx'])
+    expect(gapsOf('a/X.jsx', full.replace(/\.x:disabled[^\n]*\n/, '')).disabled).toEqual(['a/X.jsx'])
   })
 
   it('fails a submit control with no loading prop, and passes one that takes it', () => {

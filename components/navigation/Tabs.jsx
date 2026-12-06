@@ -19,6 +19,8 @@ const CSS = `
 @media (pointer:coarse){.ef-tabs__tab{height:var(--tap-min)}}
 /* Reduced motion: nothing moves or resizes; the end state is shown at once. */
 @media (prefers-reduced-motion:reduce){.ef-tabs__ink{transition:none}}
+/* a disabled tab (TabsTrigger takes disabled): faded, no hover, no press, like Button and Toggle */
+.ef-tabs__tab:disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
 /* pressed (MD-M1): one step deeper than hover, never on a disabled control */
 .ef-tabs__tab:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;

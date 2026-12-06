@@ -24,7 +24,7 @@ export const SCAN = /^(?:components\/.+\.jsx|site\/(?!registry\/).+\.(?:css|html
 
 // CSS (transition-duration: …), a style object (transitionDuration: '…') and an assignment (el.style.transition = '…').
 // `=` must not start `==` or `===`, which compare.
-const PROPERTY = /(?<![\w-])(transition|animation)(-duration|-timing-function|-property|Duration|TimingFunction|Property)?\s*(?::|=(?!=))\s*([^;}\n]*)/g;
+const PROPERTY = /(?<![\w-])(transition|animation)(-duration|-timing-function|-property|Duration|TimingFunction)?\s*(?::|=(?!=))\s*([^;}\n]*)/g;
 const DURATION = /(?<![\w.#-])(\d*\.?\d+)(ms|s)(?![\w-])/g;
 const EASING = /(?<![\w-])(?:cubic-bezier\(|steps\(|ease-in-out|ease-in|ease-out|ease|linear|step-start|step-end)(?![\w-])/g;
 

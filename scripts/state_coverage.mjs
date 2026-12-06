@@ -7,7 +7,7 @@
 //   hover         the element has no `:hover` rule
 //   plainHover    the component writes `:hover` outside `@media (hover:hover)`: a touch screen would keep it after a tap
 //   focusVisible  the component has no `:focus-visible` (or `:focus`) rule at all
-//   disabled      the component has no disabled rule at all (`:disabled`, `[aria-disabled]`, `[data-disabled]`)
+//   disabled      the component's markup takes `disabled` and its CSS has no disabled rule (`:disabled`, `[aria-disabled]`, `[data-disabled]`)
 //   loading       the component renders a `type="submit"` control and takes no `loading` prop
 //
 // A gap that is on purpose goes in scripts/state_coverage_allowlist.json as { "<kind>": { "<key>": "<reason>" } }.
@@ -64,6 +64,23 @@ export function baseOf(selector) {
   return out.replace(/\[(data-state|aria-[\w-]+|data-[\w-]+|disabled)[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();
 }
 
+// The selector with every :not(...) taken out, so a state named only to be excluded (`:active:not(:disabled)`) is not read as a state the element draws.
+export function withoutNot(selector) {
+  let out = '';
+  for (let i = 0; i < selector.length;) {
+    if (selector.startsWith(':not(', i)) {
+      let depth = 0;
+      i += 4;
+      do {
+        if (selector[i] === '(') depth += 1;
+        else if (selector[i] === ')') depth -= 1;
+        i += 1;
+      } while (depth > 0 && i < selector.length);
+    } else { out += selector[i]; i += 1; }
+  }
+  return out;
+}
+
 // The text with every `@media (hover:hover){...}` block removed.
 export function outsideHoverMedia(text) {
   const clean = blank(text);
@@ -113,7 +130,10 @@ export function gapsOf(name, text) {
   if (!pressable) return gaps;
   if (/:hover/.test(outsideHoverMedia(css))) gaps.plainHover.push(name);
   if (!/:focus-visible|:focus-within|:focus\b/.test(css)) gaps.focusVisible.push(name);
-  if (!/:disabled|\[disabled|\[aria-disabled|\[data-disabled/.test(css)) gaps.disabled.push(name);
+  // A control that can be disabled (its markup takes `disabled`) draws it. A link, a header or a chip that never is, is not a gap.
+  const markup = text.replace(/const [A-Z_]*CSS[A-Z_]* = `[\s\S]*?`;/g, '');
+  const canBeDisabled = /(^|[^[:\w-])disabled\b|aria-disabled|data-disabled/.test(markup);
+  if (canBeDisabled && !rules.some((r) => /:disabled|\[disabled|\[aria-disabled|\[data-disabled|--disabled/.test(withoutNot(r.selector)))) gaps.disabled.push(name);
   if (/type=["']submit|type:\s*["']submit/.test(text) && !/\bloading\b/.test(text)) gaps.loading.push(name);
   return gaps;
 }

@@ -16,7 +16,7 @@ const EXIT_OF = { fast: 'fast', base: 'fast', slow: 'base', modal: 'slow' }
 const PAIRS = [
   ['components/overlay/Popover.jsx', 'ef-pop-in', 'ef-popover-out', 'transform', 'glass'],
   ['components/overlay/DropdownMenu.jsx', 'ef-dropdown-menu-in', 'ef-dropdown-menu-out', 'transform', 'glass'],
-  ['components/overlay/ContextMenu.jsx', 'ef-context-menu-in', 'ef-context-menu-out', 'transform', 'glass'],
+  // ContextMenu has no enter (MD298: opened by a right click or a key, many times a day); its exit is tested in tests/md298-menu-entrance.test.mjs.
   ['components/overlay/HoverCard.jsx', 'ef-hovercard-in', 'ef-hovercard-out', 'transform', 'glass'],
   ['components/forms/Select.jsx', 'ef-select-in', 'ef-select-out'],
   ['components/forms/Combobox.jsx', 'ef-combobox-in', 'ef-combobox-out'],
