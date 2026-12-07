@@ -27,9 +27,8 @@ const CSS = `
 .ef-cal__day[data-range-end="true"]{border-start-start-radius:0;border-end-start-radius:0}
 /* Touch: fixed-size targets grow to --tap-min; small glyph buttons keep their look and get a centred --tap-min hit area instead. */
 @media (pointer:coarse){.ef-cal{min-width:0}.ef-cal__month-wrap{width:auto}.ef-cal__grid{grid-template-columns:repeat(7,var(--tap-min))}.ef-cal__day{width:var(--tap-min);height:var(--tap-min)}}
-/* pressed (MD-M1): one step deeper than hover, never on a disabled control */
 .ef-cal__day:not([data-selected="true"]):active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
-.ef-cal__day[data-selected="true"]:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){filter:brightness(.92)}
+.ef-cal__day[data-selected="true"]:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){filter:brightness(var(--ef-press-brightness))}
 `;
 const sameDay = (a, b) => !!a && !!b && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
 const startDay = date => new Date(date.getFullYear(), date.getMonth(), date.getDate());

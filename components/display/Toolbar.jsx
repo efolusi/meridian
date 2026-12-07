@@ -15,9 +15,8 @@ const CSS = `
 @media (pointer:coarse){.ef-toolbar__btn{min-width:var(--tap-min);min-height:var(--tap-min)}}
 /* The accent edge is an inset shadow, which forced colours drop: an outline in a system colour keeps it. */
 @media (forced-colors:active){.ef-toolbar__btn--active{outline:1px solid Highlight}}
-/* pressed (MD-M1): one step deeper than hover, never on a disabled control */
 .ef-toolbar__btn:not(.ef-toolbar__btn--active):active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
-.ef-toolbar__btn.ef-toolbar__btn--active:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){filter:brightness(.92)}
+.ef-toolbar__btn.ef-toolbar__btn--active:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){filter:brightness(var(--ef-press-brightness))}
 `;
 export function Toolbar({ items, value, onChange, label, style, className, ...rest }) {
   injectEfCss('ef-css-toolbar', CSS);

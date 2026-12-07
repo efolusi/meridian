@@ -17,8 +17,7 @@ const CSS = `
 .ef-switch__label{font-size:var(--text-md);color:var(--text-primary)}
 /* Reduced motion: nothing moves or resizes; the end state is shown at once. */
 @media (prefers-reduced-motion:reduce){.ef-switch__track::after{transition:none}}
-/* pressed (MD-M1): one step deeper than hover, never on a disabled control */
-.ef-switch:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){filter:brightness(.92)}
+.ef-switch:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){filter:brightness(var(--ef-press-brightness))}
 `;
 export const Switch = React.forwardRef(function Switch({ label, size = 'md', disabled, checked: checkedProp, defaultChecked, onCheckedChange, onClick, name, value = 'on', required, style, className, ...rest }, ref) {
   injectEfCss('ef-css-switch', CSS);
