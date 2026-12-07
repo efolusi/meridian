@@ -1,5 +1,6 @@
-// A Server Component. It imports modules that carry no 'use client' directive and renders them on the server; a module that
-// used state, effects, context or a browser API would fail this build. The client component (Button) is used as an element only.
+// A Server Component that imports Meridian's components and renders them as elements: the case the framework guide promises
+// ("importing one into a Server Component is not a build error"). Every module here carries 'use client', so Next treats each
+// import as a client reference; the build fails if a module cannot be one.
 import { Divider } from '@efolusi/meridian/display/Divider.js';
 import { Kbd } from '@efolusi/meridian/display/Kbd.js';
 import { Card } from '@efolusi/meridian/display/Card.js';
@@ -26,7 +27,7 @@ export default function Page() {
         <Skeleton />
         <Stat label="Runs" value="12" />
         <Alert>Rendered on the server</Alert>
-        <IconButton aria-label="Add" iconLeft="plus" />
+        <IconButton icon="plus" label="Add" />
         <Button>Client component as an element</Button>
       </Card>
     </main>

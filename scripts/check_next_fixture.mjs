@@ -1,16 +1,16 @@
 #!/usr/bin/env node
 // A real Next.js build of the package, the case the size gate of the entries cannot see: the barrel in a client graph that
-// does not shake, and a Server Component importing modules that carry no 'use client' directive.
+// does not shake, and a Server Component importing the package's components.
 //
 // It packs dist/ (npm pack), copies tests/fixtures/next-consumer to a temporary folder, installs the fixture there (this is
 // the only check that installs `next`, so it needs the network and takes minutes), runs `next build`, and fails when
-//   - the build fails: a module without the directive used state, an effect, context or a browser API on the server, or
+//   - the build fails: importing the package from a Server Component, or from a client page, is not a build error, or
 //   - /client-deep (deep paths) loads more JavaScript than /client (the root barrel), or
 //   - the First Load JS of a route grows past its recorded size (tests/fixtures/next-consumer/budget.json, 2 kB tolerance).
 //
 //   node scripts/build_npm.mjs && node scripts/check_next_fixture.mjs [--update]
 //
-// Not part of `npm run check`: CI runs it in its own job, and it can be run by hand when the package's entries change.
+// Not part of `npm run check`: CI runs it in its own job, and it can be run by hand when the package's imports change.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -50,8 +50,15 @@ try {
   if (pack.status !== 0) throw new Error(`npm pack failed: ${pack.stderr}`);
   fs.copyFileSync(path.join(tmp, pack.stdout.trim().split('\n').pop()), path.join(dir, 'meridian.tgz'));
   console.log('installing the fixture (needs the network)...');
-  const install = run('npm', ['install', '--no-audit', '--no-fund', '--ignore-scripts', '--loglevel=error'], dir);
+  // next and react come from the fixture's lockfile, so a run does not drift with transitive releases; the packed package is added after.
+  const install = run('npm', ['ci', '--no-audit', '--no-fund', '--ignore-scripts', '--loglevel=error'], dir);
   if (install.status !== 0) throw new Error(`install failed:\n${install.stderr.slice(-2000)}`);
+  const add = run(
+    'npm',
+    ['install', '--no-save', '--no-audit', '--no-fund', '--ignore-scripts', '--loglevel=error', './meridian.tgz'],
+    dir,
+  );
+  if (add.status !== 0) throw new Error(`installing the packed package failed:\n${add.stderr.slice(-2000)}`);
   console.log('next build...');
   const build = run(path.join(dir, 'node_modules', '.bin', 'next'), ['build'], dir);
   output = `${build.stdout}\n${build.stderr}`;
