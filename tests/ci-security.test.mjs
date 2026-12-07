@@ -100,7 +100,7 @@ describe('CI runner isolation', () => {
 
   it('runs checks on GitHub-hosted runners for every event', () => {
     const jobs = runsOn(workflows['checks.yml'])
-    expect(Object.keys(jobs).sort()).toEqual(['gates', 'smoke'])
+    expect(Object.keys(jobs).sort()).toEqual(['gates', 'next-fixture', 'smoke'])
     for (const expr of Object.values(jobs)) {
       for (const ctx of ['sameRepo', 'push', 'fork']) {
         expect(evaluate(expr, PR_CONTEXTS[ctx])).toBe('ubuntu-24.04')
@@ -129,7 +129,7 @@ describe('CI runner isolation', () => {
   it('does not leave a checkout token in .git/config for PR code to read', () => {
     const src = workflows['checks.yml']
     const checkouts = src.match(/uses: actions\/checkout@.*\n(?: {8}.*\n)*/g) ?? []
-    expect(checkouts.length).toBe(2)
+    expect(checkouts.length).toBe(3)
     for (const step of checkouts) expect(step).toContain('persist-credentials: false')
   })
 })

@@ -1,0 +1,14 @@
+{
+  "name": "meridian-next-consumer-fixture",
+  "private": true,
+  "version": "0.0.0",
+  "description": "A minimal Next.js App Router app that imports Meridian the way a product does. check_next_fixture.mjs installs next and react from the lockfile, then the packed package; nothing here is published.",
+  "scripts": {
+    "build": "next build"
+  },
+  "dependencies": {
+    "next": "15.5.24",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  }
+}

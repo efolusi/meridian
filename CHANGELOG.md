@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+**Next.js fronts get the setting that removes the heavy chunk, and the package's import cost has gates.**
+
+Nothing in the published package changes: this is a guide, checks and a CI job, so no product has to bump for it. Semver level: PATCH. Tokens vendored at v0.12.0.
+
+- **Next.js: set `optimizePackageImports` for the package.** Next does not shake a barrel with many modules in a client graph. On a copy of a product's sign-in page (34 imports of the root barrel in 31 client files, Meridian 2.9.0) the page loaded 1,584,911 bytes of JavaScript as written and 671,103 with `experimental.optimizePackageImports: ['@efolusi/meridian']`. `guidelines/frameworks.md` has the note.
+- **Checks that keep the cost visible.** `scripts/check_entry_size.mjs` (a gate of `npm run check`) bundles the root with one and with five components, a deep path and the whole root, and fails when one grows past its recorded size or when a small graph loads `recharts`. A Next.js fixture (`scripts/check_next_fixture.mjs`, its own job in `checks.yml`) builds an App Router app on the packed package, with a Server Component and two client pages, from a lockfile.
+
+**What a consumer does.** A Next.js front that imports the root barrel in many client files sets `optimizePackageImports` for the package. Nothing else.
+
 ## v2.12.0 - 2026-12-07
 
 **Meridian 2.12.0 makes the interface answer you: presses, menus, loading buttons and page changes now move.**

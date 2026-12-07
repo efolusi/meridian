@@ -110,6 +110,7 @@ const GATES = [
   ['CLI sub-package builds', 'node', ['scripts/build_pkg_cli.mjs']],
   ['CLI package imports and add/list contract', 'node', ['scripts/check_pkg_cli.mjs']],
   ['Bundle and package size budget', 'node', ['scripts/check_size.mjs']],
+  ['Entry sizes and import graphs', 'node', ['scripts/check_entry_size.mjs']],
   ['Tokens sub-package builds', 'node', ['scripts/build_pkg_tokens.mjs']],
   ['Icons sub-package builds', 'node', ['scripts/build_pkg_icons.mjs']],
   ['Guard sub-package builds', 'node', ['scripts/build_pkg_guard.mjs']],
