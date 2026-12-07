@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
-// MD54 (warm glass, design-tokens docs/glass.md): sheets, drawers and the context menu sit on thick glass. An opacity entrance
+// Warm glass (design-tokens docs/glass.md): sheets, drawers and the context menu sit on thick glass. An opacity entrance
 // shows the text behind them for the length of the animation, so they enter by transform only, and under reduced motion they
 // appear at once (no ef-reduce-fade).
 // Decided 2026-12-07 for three panels: DropdownMenu, Popover and HoverCard fade in, and the fade is bounded: its own animation over

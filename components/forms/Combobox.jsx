@@ -17,7 +17,6 @@ const CSS = `
 /* Touch: fixed-size targets grow to --tap-min; small glyph buttons keep their look and get a centred --tap-min hit area instead. */
 @media (pointer:coarse){.ef-combobox__item{min-height:var(--tap-min)}.ef-combobox__button,.ef-combobox__chip-remove{position:relative}.ef-combobox__button::before,.ef-combobox__chip-remove::before{content:"";position:absolute;inset:calc(50% - var(--tap-min) / 2)}}
 @media (prefers-reduced-motion:reduce){.ef-combobox__content{--ef-motion-guard:var(--dur-fast);animation-name:ef-reduce-fade}}
-/* pressed (MD-M1): one step deeper than hover, never on a disabled control */
 .ef-combobox__button:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 .ef-combobox__item:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 .ef-combobox__chip-remove:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}

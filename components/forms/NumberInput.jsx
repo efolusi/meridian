@@ -33,7 +33,6 @@ const CSS = `
 .ef-number--xl .ef-number__step{width:28px}
 /* Touch: fixed-size targets grow to --tap-min; small glyph buttons keep their look and get a centred --tap-min hit area instead. */
 @media (pointer:coarse){.ef-number__steps{flex-direction:row}.ef-number .ef-number__step{width:var(--tap-min)}.ef-number__step+.ef-number__step{border-top:0;border-inline-start:1px solid var(--border-default)}}
-/* pressed (MD-M1): one step deeper than hover, never on a disabled control */
 .ef-number__step:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 // How many decimal places a number carries, so a commit can round away float

@@ -9,7 +9,7 @@ import {
   splitSelectors,
 } from '../scripts/state_coverage.mjs';
 
-// MD297 (MD-M1, 2026-12-06 motion and feel audit): a pressable element draws its states. Presses answered nothing: 70 of 86
+// a pressable element draws its states. Presses answered nothing: 70 of 86
 // interactive components had no pressed state. scripts/state_coverage.mjs reads every component's CSS; this test fails a
 // pressable element (a rule with cursor:pointer) that has no :active rule, no :hover rule, a component that writes :hover
 // outside @media (hover:hover), a component with no focus or disabled rule, and a submit control with no loading prop.

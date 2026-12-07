@@ -22,7 +22,6 @@ const CSS = `
 .ef-transcript__word{transition:color var(--dur-fast) var(--ease-standard)}
 .ef-transcript__word--played{color:var(--text-primary)}
 .ef-transcript__text--interim{font-style:italic;color:var(--text-muted)}
-/* pressed (MD-M1): one step deeper than hover, never on a disabled control */
 .ef-transcript__auto:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 .ef-transcript__time:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;

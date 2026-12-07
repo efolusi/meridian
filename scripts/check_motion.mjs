@@ -44,7 +44,7 @@ export function findLiterals(text) {
       if (e[0] === 'linear' && /--dur-(?:progress|loop|spin)/.test(value)) continue;
       literals.push(e[0].replace(/\($/, '(…)'));
     }
-    // `all` animates every property that changes, layout ones included: name the properties (MD-M1, better-motion).
+    // `all` animates every property that changes, layout ones included: name the properties (better-motion).
     if (m[1] === 'transition' && /(?:^|[\s,])all(?=[\s,]|$)/.test(value)) literals.push('all');
     if (literals.length) found.push({ line: clean.slice(0, m.index).split('\n').length, property: m[1] + (m[2] ?? ''), value, literals });
   }

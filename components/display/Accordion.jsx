@@ -17,7 +17,6 @@ const CSS = `
 .ef-acc__trigger[data-state="open"] .ef-acc__chev{transform:rotate(180deg)}
 .ef-acc__content{overflow:hidden;font-size:var(--text-md);line-height:var(--leading-relaxed);color:var(--text-secondary)}
 .ef-acc__content-inner{padding:0 var(--space-0-5) var(--space-4);max-width:640px}
-/* pressed (MD-M1): one step deeper than hover, never on a disabled control */
 .ef-acc__trigger:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 

@@ -27,7 +27,6 @@ const CSS = `
 .ef-agentrun__toggle .ef-agentrun__tchev{display:inline-flex;transition:transform var(--dur-base) var(--ease-enter)}
 .ef-agentrun__toggle--open .ef-agentrun__tchev{transform:rotate(180deg)}
 .ef-agentrun__panel{margin-top:var(--space-2);display:flex;flex-direction:column;gap:var(--space-2)}
-/* pressed (MD-M1): one step deeper than hover, never on a disabled control */
 .ef-agentrun__toggle:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 export function AgentRun({ steps = [], style, className, ...rest }) {

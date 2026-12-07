@@ -42,7 +42,6 @@ const CSS = `
 @media (pointer:coarse){.ef-input__reveal::before{content:"";position:absolute;inset:calc(50% - var(--tap-min) / 2)}}
 /* The accent edge is an inset shadow, which forced colours drop: an outline in a system colour keeps it. */
 @media (forced-colors:active){.ef-file-input__button{outline:1px solid ButtonText}}
-/* pressed (MD-M1): one step deeper than hover, never on a disabled control */
 .ef-input__reveal:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 

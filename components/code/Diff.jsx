@@ -29,7 +29,6 @@ const CSS = `
 .ef-diff__filehead:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-diff__filechev{display:inline-flex;color:var(--text-muted);transition:transform var(--dur-fast) var(--ease-enter)}
 .ef-diff__filechev--open{transform:rotate(90deg)}
-/* pressed (MD-M1): one step deeper than hover, never on a disabled control */
 .ef-diff__filehead:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:color-mix(in srgb,currentColor 14%,transparent)}
 `;
 function lcsOps(a, b) {

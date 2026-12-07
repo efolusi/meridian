@@ -58,7 +58,7 @@ describe('Button compatibility contract', () => {
   });
 
   it('keeps disabled and legacy loading buttons inoperable', () => {
-    // MD299: busy at once, the spinner after --hold-spinner-delay (300 ms).
+    // Busy at once, the spinner after --hold-spinner-delay (300 ms).
     vi.useFakeTimers();
     const disabledClick = vi.fn();
     const loadingClick = vi.fn();

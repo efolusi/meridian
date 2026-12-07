@@ -41,7 +41,6 @@ const CSS = `
 @media (hover:hover){.ef-toolcall__btn--accept:hover{background:var(--accent-hover)}}
 .ef-toolcall__btn:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 @media (pointer:coarse){.ef-toolcall__btn{min-height:var(--tap-min)}}
-/* pressed (MD-M1): one step deeper than hover, never on a disabled control */
 .ef-toolcall__head:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 .ef-toolcall__btn:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;

@@ -14,7 +14,6 @@ const CSS = `
 @media (hover:hover){.ef-tag__x:hover{background:var(--sand-200);color:var(--text-primary)}}
 .ef-tag__x:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 @media (pointer:coarse){.ef-tag__x{position:relative}.ef-tag__x::after{content:'';position:absolute;inset:calc((20px - var(--tap-min)) / 2)}}
-/* pressed (MD-M1): one step deeper than hover, never on a disabled control */
 .ef-tag--interactive:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 .ef-tag__body:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 .ef-tag__x:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}

@@ -27,7 +27,6 @@ const CSS = `
 .ef-sandbox__panel{padding:var(--space-3) var(--space-4);font-family:var(--font-mono);font-size:var(--text-sm);line-height:1.7;color:var(--text-secondary);overflow-x:auto}
 .ef-sandbox__panel pre{margin:0;white-space:pre-wrap;word-break:break-word}
 @media (pointer:coarse){.ef-sandbox__tab{min-height:var(--tap-min)}}
-/* pressed (MD-M1): one step deeper than hover, never on a disabled control */
 .ef-sandbox__head:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 .ef-sandbox__tab:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;

@@ -18,7 +18,6 @@ const CSS = `
 .ef-command__sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 /* coarse pointers get the 44px touch target, like form controls do through --control-h-* */
 @media (pointer:coarse){.ef-command__item{min-height:var(--tap-min)}}
-/* pressed (MD-M1): one step deeper than hover, never on a disabled control */
 .ef-command__item:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 

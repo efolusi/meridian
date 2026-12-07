@@ -19,7 +19,6 @@ const CSS = `
 @media (hover:hover){.ef-promptsteps__back:hover{color:var(--text-primary)}}
 .ef-promptsteps__kbd{margin-inline-start:auto;display:inline-flex;align-items:center;gap:var(--space-1)}
 .ef-promptsteps__kbd kbd{padding:1px var(--space-2);border:1px solid var(--border-default);border-radius:var(--radius-sm);background:var(--surface-subtle);font-family:var(--font-sans);font-size:var(--text-2xs);color:var(--text-secondary)}
-/* pressed (MD-M1): one step deeper than hover, never on a disabled control */
 .ef-promptsteps__opt:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 .ef-promptsteps__back:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;

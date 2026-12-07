@@ -13,7 +13,6 @@ const CSS = `
 @media (pointer:coarse){.ef-dots{flex-wrap:wrap;justify-content:center;max-width:100%}.ef-dots__dot{width:var(--tap-min);height:var(--tap-min)}}
 /* Reduced motion: nothing moves or resizes; the end state is shown at once. */
 @media (prefers-reduced-motion:reduce){.ef-dots__dot::before{transition:background var(--dur-fast) var(--ease-enter)}}
-/* pressed (MD-M1): one step deeper than hover, never on a disabled control */
 .ef-dots__dot:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){opacity:.6}
 `;
 export function PageControl({ count, index = 0, onChange, label = 'Page', style, className, ...rest }) {

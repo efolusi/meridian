@@ -16,7 +16,6 @@ const CSS = `
 @media (prefers-reduced-motion:no-preference){.ef-conversation__jump[data-state="closed"]{animation:ef-conversation-out var(--dur-fast) var(--ease-exit) forwards}}
 @media (pointer:coarse){.ef-conversation__jump{min-height:var(--tap-min)}}
 @media (prefers-reduced-motion:reduce){.ef-conversation__jump{--ef-motion-guard:var(--dur-fast);animation-name:ef-reduce-fade}}
-/* pressed (MD-M1): one step deeper than hover, never on a disabled control */
 .ef-conversation__jump:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 export const Conversation = React.forwardRef(function Conversation({ height = 420, autoStick = true, jumpLabel = 'Jump to latest', padding = 4, label = 'Conversation', 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, children, style, className, ...rest }, ref) {

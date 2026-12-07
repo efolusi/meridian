@@ -15,7 +15,6 @@ const CSS = `
 .ef-toggle-group[data-orientation="vertical"]{flex-direction:column;align-items:stretch}
 /* Touch: fixed-size targets grow to --tap-min; small glyph buttons keep their look and get a centred --tap-min hit area instead. */
 @media (pointer:coarse){.ef-toggle,.ef-toggle--sm,.ef-toggle--lg{height:var(--tap-min);min-width:var(--tap-min)}}
-/* pressed (MD-M1): one step deeper than hover, never on a disabled control */
 .ef-toggle:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 

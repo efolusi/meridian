@@ -2,8 +2,8 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
-// MD307: one page-transition number. The docs pages and the starters used to carry their own copy of the rule (the docs pages
-// at --dur-fast, the starters at --dur-base with a reduced-motion `animation: none`), next to the library's (MD300). The pages
+// One page-transition number. The docs pages and the starters used to carry their own copy of the rule (the docs pages
+// at --dur-fast, the starters at --dur-base with a reduced-motion `animation: none`), next to the library's. The pages
 // now carry only the opt-in line, `@view-transition { navigation: auto }`, which has to be in the page itself; the duration and
 // the curve come from the token in tokens/base.css, --dur-base on --ease-enter, for every page.
 const files = execFileSync('git', ['ls-files', 'site', 'starters'], { encoding: 'utf8' })

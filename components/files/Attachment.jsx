@@ -29,7 +29,6 @@ const CSS = `
 @keyframes ef-attachment-shimmer{to{background-position:-200% 0}}
 @keyframes ef-attachment-pulse{0%,100%{opacity:var(--ef-pulse-floor)}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.ef-attachment[data-state="uploading"] .ef-attachment__title,.ef-attachment[data-state="processing"] .ef-attachment__title{background:none;color:var(--text-primary);animation:ef-attachment-pulse var(--dur-loop-slow) var(--ease-standard) infinite}}
-/* pressed (MD-M1): one step deeper than hover, never on a disabled control */
 .ef-attachment__trigger:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 

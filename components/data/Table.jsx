@@ -50,7 +50,6 @@ const CSS = `
 @keyframes ef-table-calm{0%,100%{opacity:1}50%{opacity:.6}}
 @media (prefers-reduced-motion:reduce){.ef-table__skel{background:var(--border-default);animation:ef-table-calm var(--dur-loop-slow) var(--ease-standard) infinite}}
 @media (forced-colors:active){.ef-table__skel{forced-color-adjust:none;background:GrayText}}
-/* pressed (MD-M1): one step deeper than hover, never on a disabled control */
 .ef-table__row--click:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 .ef-table__sort:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;

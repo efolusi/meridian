@@ -22,7 +22,6 @@ const CSS = `
 .ef-richcomposer__itemdesc{margin-inline-start:auto;font-size:var(--text-xs);color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ef-richcomposer__empty{padding:var(--space-2) var(--space-3);font-size:var(--text-sm);color:var(--text-muted)}
 @media (pointer:coarse){.ef-richcomposer__send{min-width:var(--tap-min);min-height:var(--tap-min)}}
-/* pressed (MD-M1): one step deeper than hover, never on a disabled control */
 .ef-richcomposer__send:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--accent-active)}
 .ef-richcomposer__item:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;

@@ -23,7 +23,6 @@ const CSS = `
 @keyframes ef-todo-spin{to{transform:rotate(360deg)}}
 .ef-todo__text{min-width:0;color:var(--text-primary);line-height:1.55;transition:color var(--dur-fast) var(--ease-enter)}
 .ef-todo__item--done .ef-todo__text{color:var(--text-muted);text-decoration:line-through}
-/* pressed (MD-M1): one step deeper than hover, never on a disabled control */
 .ef-todo__head:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 export function Todo({ title = 'Tasks', items = [], defaultOpen = true, style, className, ...rest }) {

@@ -18,7 +18,6 @@ const CSS = `
 @media (prefers-reduced-motion:reduce){.ef-account-card--button{transition:none}}
 .ef-account-card[data-compact]{justify-content:center;padding:calc(var(--space-2) - 1px)}
 .ef-account-card[data-compact] .ef-account-card__text{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-/* pressed (MD-M1): one step deeper than hover, never on a disabled control */
 .ef-account-card--button:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 const initials = (name, email) => {

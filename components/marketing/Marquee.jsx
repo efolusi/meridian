@@ -26,7 +26,6 @@ const CSS = `
 @keyframes ef-marquee{to{transform:translateX(-50%)}}
 [dir="rtl"] .ef-marquee__track{animation-direction:reverse}
 @media (prefers-reduced-motion:reduce){.ef-marquee__track{animation:none}.ef-marquee__pause{display:none}}
-/* pressed (MD-M1): one step deeper than hover, never on a disabled control */
 .ef-marquee__pause:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 

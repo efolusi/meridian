@@ -29,7 +29,6 @@ const CSS = `
 /* Touch: fixed-size targets grow to --tap-min; small glyph buttons keep their look and get a centred --tap-min hit area instead. */
 @media (pointer:coarse){.ef-timepicker__opt{min-height:var(--tap-min)}}
 @media (prefers-reduced-motion:reduce){.ef-timepicker__panel{--ef-motion-guard:var(--dur-fast);animation-name:ef-reduce-fade}}
-/* pressed (MD-M1): one step deeper than hover, never on a disabled control */
 .ef-timepicker__opt:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 const toMin = t => { const p = t.split(':'); return Number(p[0]) * 60 + Number(p[1] || 0); };

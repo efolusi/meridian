@@ -14,7 +14,6 @@ const CSS = `
 .ef-link--quiet:focus-visible{color:var(--text-primary);text-decoration:underline}@media (hover:hover){.ef-link--quiet:hover{color:var(--text-primary);text-decoration:underline}}
 .ef-link--standalone{font-weight:var(--weight-semibold);text-decoration:none}
 @media (hover:hover){.ef-link--standalone:hover{text-decoration:none}}
-/* pressed (MD-M1): one step deeper than hover, never on a disabled control */
 .ef-link:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){color:var(--text-link-hover)}
 `;
 export function Link({ href = '#', external, icon, variant = 'default', standalone, children, style, className, ...rest }) {

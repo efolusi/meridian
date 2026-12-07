@@ -11,7 +11,6 @@ const CSS = `
 .ef-seg__opt:disabled{opacity:.4;cursor:not-allowed}
 @media (pointer:coarse){.ef-seg__opt{height:var(--tap-min)}}
 @media (forced-colors:active){.ef-seg__opt--active{background:Highlight;color:HighlightText;forced-color-adjust:none}}
-/* pressed (MD-M1): one step deeper than hover, never on a disabled control */
 .ef-seg__opt:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 export function SegmentedControl({ options, value, onChange, style, className, ...rest }) {

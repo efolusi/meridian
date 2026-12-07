@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// A pressable component has its states (MD-M1, 2026-12 motion and feel audit: 70 of 86 interactive components had no
+// A pressable component has its states (2026-12 motion and feel audit: 70 of 86 interactive components had no
 // pressed state). Reads every component's CSS and reports, for each element that is pressed (a rule with
 // `cursor: pointer`), the states it does not draw:
 //

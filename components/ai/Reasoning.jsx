@@ -12,7 +12,6 @@ const CSS = `
 .ef-reasoning__chev{margin-inline-start:auto;display:inline-flex;color:var(--text-muted);transition:transform var(--dur-base) var(--ease-enter)}
 .ef-reasoning--open .ef-reasoning__chev{transform:rotate(180deg)}
 .ef-reasoning__body{padding:var(--space-0-5) var(--space-4) var(--space-3);font-size:var(--text-md);line-height:1.65;color:var(--text-secondary);white-space:pre-wrap;border-top:1px dashed var(--border-default);padding-top:var(--space-3);margin:0 0}
-/* pressed (MD-M1): one step deeper than hover, never on a disabled control */
 .ef-reasoning__head:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 export function Reasoning({ streaming, duration, defaultOpen, open, onOpenChange, label, children, style, className, ...rest }) {

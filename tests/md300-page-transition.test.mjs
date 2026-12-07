@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
-// MD300 (MD-M4, 2026-12-06 motion and feel audit): the page transition is shipped by tokens/base.css, so every page that
+// the page transition is shipped by tokens/base.css, so every page that
 // loads the library cross-fades on a page change, on the tokens, with an opt-out. Pages used to cut hard, or carry their own copy.
 const base = readFileSync('tokens/base.css', 'utf8');
 const flat = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s/g, '');

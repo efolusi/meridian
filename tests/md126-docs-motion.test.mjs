@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 // MD126, MD128, MD130: the motion of the docs site (site/).
 //   MD126  a page does not override the library's reduced-motion view transition (base.css keeps a 120 ms cross-fade
 //          of old and new); the side drawer chevron turns only under no-preference.
-//   MD128  (superseded by MD307: one number, --dur-base, in tokens/base.css) the root cross-fade of a page change ran over --dur-fast on --ease-enter, not the UA 250 ms ease, because
+//   The library owns the number now (--dur-base, in tokens/base.css): the the root cross-fade of a page change ran over --dur-fast on --ease-enter, not the UA 250 ms ease, because
 //          a reader changes page many times a day; the Colors copy toast has an entrance.
 //   MD130  the vendored runtime's placeholder shimmer is linear, as every loop is.
 const flat = (s) => s.replace(/\s/g, '')
@@ -26,7 +26,7 @@ describe('view transitions of the docs pages', () => {
         expect(style).not.toMatch(/::view-transition[^{}]*\{[^}]*animation:none/)
       })
 
-      it('carries the opt-in line and no duration or curve of its own: the library owns the number (MD307, --dur-base)', () => {
+      it('carries the opt-in line and no duration or curve of its own: the library owns the number (--dur-base)', () => {
         expect(style).toContain('@view-transition{navigation:auto}')
         expect(style).not.toContain('::view-transition')
       })

@@ -12,7 +12,6 @@ const CSS = `
 .ef-marker:is(a,button){border:0;background:transparent;color:var(--text-link);cursor:pointer;text-decoration:none;transition:color var(--dur-fast) var(--ease-enter)}
 @media (hover:hover){.ef-marker:is(a,button):hover{text-decoration:none;color:var(--text-link-hover)}}
 .ef-marker:is(a,button):focus-visible{outline:none;box-shadow:var(--focus-ring)}
-/* pressed (MD-M1): one step deeper than hover, never on a disabled control */
 .ef-marker:is(a,button):active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){color:var(--text-link-hover)}
 `;
 

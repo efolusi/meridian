@@ -11,7 +11,6 @@ const CSS = `
 .ef-filedrop__title{font-size:var(--text-md);font-weight:var(--weight-semibold);color:var(--text-primary)}
 .ef-filedrop__action{color:var(--text-link);font-weight:var(--weight-semibold)}
 .ef-filedrop__hint{font-size:var(--text-xs);color:var(--text-muted)}
-/* pressed (MD-M1): one step deeper than hover, never on a disabled control */
 .ef-filedrop:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 // The file picker enforces accept and multiple; a drop does not, so apply the
