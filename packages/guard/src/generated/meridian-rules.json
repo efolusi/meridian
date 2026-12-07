@@ -1883,6 +1883,8 @@
     "danger-on-dark",
     "dur-base",
     "dur-fast",
+    "dur-hover",
+    "dur-indicator",
     "dur-loop",
     "dur-loop-slow",
     "dur-modal",
