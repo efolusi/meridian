@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"EfolusiDesignSystem_4ffc3d","components":[{"name":"AgentRun","sourcePath":"components/ai/AgentRun.jsx"},{"name":"BubbleGroup","sourcePath":"components/ai/Bubble.jsx"},{"name":"Bubble","sourcePath":"components/ai/Bubble.jsx"},{"name":"BubbleContent","sourcePath":"components/ai/Bubble.jsx"},{"name":"BubbleReactions","sourcePath":"components/ai/Bubble.jsx"},{"name":"ChatMessage","sourcePath":"components/ai/ChatMessage.jsx"},{"name":"Citation","sourcePath":"components/ai/Citation.jsx"},{"name":"SourceList","sourcePath":"components/ai/Citation.jsx"},{"name":"Confirmation","sourcePath":"components/ai/Confirmation.jsx"},{"name":"Conversation","sourcePath":"components/ai/Conversation.jsx"},{"name":"DocumentCard","sourcePath":"components/ai/DocumentCard.jsx"},{"name":"FeedbackBar","sourcePath":"components/ai/FeedbackBar.jsx"},{"name":"GeneratedImage","sourcePath":"components/ai/GeneratedImage.jsx"},{"name":"Marker","sourcePath":"components/ai/Marker.jsx"},{"name":"MarkerIcon","sourcePath":"components/ai/Marker.jsx"},{"name":"MarkerContent","sourcePath":"components/ai/Marker.jsx"},{"name":"Message","sourcePath":"components/ai/Message.jsx"},{"name":"MessageGroup","sourcePath":"components/ai/Message.jsx"},{"name":"MessageAvatar","sourcePath":"components/ai/Message.jsx"},{"name":"MessageContent","sourcePath":"components/ai/Message.jsx"},{"name":"MessageHeader","sourcePath":"components/ai/Message.jsx"},{"name":"MessageFooter","sourcePath":"components/ai/Message.jsx"},{"name":"MessageScrollerProvider","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"MessageScroller","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"MessageScrollerViewport","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"MessageScrollerContent","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"MessageScrollerItem","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"MessageScrollerButton","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"ModelSelector","sourcePath":"components/ai/ModelSelector.jsx"},{"name":"Player","sourcePath":"components/ai/Player.jsx"},{"name":"PromptComposer","sourcePath":"components/ai/PromptComposer.jsx"},{"name":"PromptSteps","sourcePath":"components/ai/PromptSteps.jsx"},{"name":"Reasoning","sourcePath":"components/ai/Reasoning.jsx"},{"name":"RichComposer","sourcePath":"components/ai/RichComposer.jsx"},{"name":"Sandbox","sourcePath":"components/ai/Sandbox.jsx"},{"name":"SelectionQuote","sourcePath":"components/ai/SelectionQuote.jsx"},{"name":"SourceCard","sourcePath":"components/ai/SourceCard.jsx"},{"name":"Suggestions","sourcePath":"components/ai/Suggestions.jsx"},{"name":"Task","sourcePath":"components/ai/Task.jsx"},{"name":"Todo","sourcePath":"components/ai/Todo.jsx"},{"name":"ToolCall","sourcePath":"components/ai/ToolCall.jsx"},{"name":"Transcript","sourcePath":"components/ai/Transcript.jsx"},{"name":"UsageMeter","sourcePath":"components/ai/UsageMeter.jsx"},{"name":"WebPreview","sourcePath":"components/ai/WebPreview.jsx"},{"name":"CodeBlock","sourcePath":"components/code/CodeBlock.jsx"},{"name":"Console","sourcePath":"components/code/Console.jsx"},{"name":"CopyField","sourcePath":"components/code/CopyField.jsx"},{"name":"Diff","sourcePath":"components/code/Diff.jsx"},{"name":"EnvList","sourcePath":"components/code/EnvList.jsx"},{"name":"Exception","sourcePath":"components/code/Exception.jsx"},{"name":"Terminal","sourcePath":"components/code/Terminal.jsx"},{"name":"BarChart","sourcePath":"components/data/BarChart.jsx"},{"name":"ChartStyle","sourcePath":"components/data/Chart.jsx"},{"name":"ChartContainer","sourcePath":"components/data/Chart.jsx"},{"name":"ChartTooltip","sourcePath":"components/data/Chart.jsx"},{"name":"ChartTooltipContent","sourcePath":"components/data/Chart.jsx"},{"name":"ChartLegend","sourcePath":"components/data/Chart.jsx"},{"name":"ChartLegendContent","sourcePath":"components/data/Chart.jsx"},{"name":"DonutChart","sourcePath":"components/data/DonutChart.jsx"},{"name":"Empty","sourcePath":"components/data/EmptyState.jsx"},{"name":"EmptyHeader","sourcePath":"components/data/EmptyState.jsx"},{"name":"EmptyMedia","sourcePath":"components/data/EmptyState.jsx"},{"name":"EmptyTitle","sourcePath":"components/data/EmptyState.jsx"},{"name":"EmptyDescription","sourcePath":"components/data/EmptyState.jsx"},{"name":"EmptyContent","sourcePath":"components/data/EmptyState.jsx"},{"name":"KeyValueList","sourcePath":"components/data/KeyValueList.jsx"},{"name":"LineChart","sourcePath":"components/data/LineChart.jsx"},{"name":"Skeleton","sourcePath":"components/data/Skeleton.jsx"},{"name":"Sparkline","sourcePath":"components/data/Sparkline.jsx"},{"name":"Stat","sourcePath":"components/data/Stat.jsx"},{"name":"StatusDot","sourcePath":"components/data/StatusDot.jsx"},{"name":"Table","sourcePath":"components/data/Table.jsx"},{"name":"TableHeader","sourcePath":"components/data/Table.jsx"},{"name":"TableBody","sourcePath":"components/data/Table.jsx"},{"name":"TableFooter","sourcePath":"components/data/Table.jsx"},{"name":"TableRow","sourcePath":"components/data/Table.jsx"},{"name":"TableHead","sourcePath":"components/data/Table.jsx"},{"name":"TableCell","sourcePath":"components/data/Table.jsx"},{"name":"TableCaption","sourcePath":"components/data/Table.jsx"},{"name":"CalendarDayButton","sourcePath":"components/dates/Calendar.jsx"},{"name":"Calendar","sourcePath":"components/dates/Calendar.jsx"},{"name":"TimePicker","sourcePath":"components/dates/TimePicker.jsx"},{"name":"Accordion","sourcePath":"components/display/Accordion.jsx"},{"name":"AccordionItem","sourcePath":"components/display/Accordion.jsx"},{"name":"AccordionTrigger","sourcePath":"components/display/Accordion.jsx"},{"name":"AccordionContent","sourcePath":"components/display/Accordion.jsx"},{"name":"AspectRatio","sourcePath":"components/display/AspectRatio.jsx"},{"name":"Avatar","sourcePath":"components/display/Avatar.jsx"},{"name":"AvatarImage","sourcePath":"components/display/Avatar.jsx"},{"name":"AvatarFallback","sourcePath":"components/display/Avatar.jsx"},{"name":"AvatarBadge","sourcePath":"components/display/Avatar.jsx"},{"name":"AvatarGroup","sourcePath":"components/display/Avatar.jsx"},{"name":"AvatarGroupCount","sourcePath":"components/display/Avatar.jsx"},{"name":"Badge","sourcePath":"components/display/Badge.jsx"},{"name":"CardHeader","sourcePath":"components/display/Card.jsx"},{"name":"CardTitle","sourcePath":"components/display/Card.jsx"},{"name":"CardDescription","sourcePath":"components/display/Card.jsx"},{"name":"CardAction","sourcePath":"components/display/Card.jsx"},{"name":"CardContent","sourcePath":"components/display/Card.jsx"},{"name":"CardFooter","sourcePath":"components/display/Card.jsx"},{"name":"Card","sourcePath":"components/display/Card.jsx"},{"name":"Carousel","sourcePath":"components/display/Carousel.jsx"},{"name":"CarouselContent","sourcePath":"components/display/Carousel.jsx"},{"name":"CarouselItem","sourcePath":"components/display/Carousel.jsx"},{"name":"CarouselPrevious","sourcePath":"components/display/Carousel.jsx"},{"name":"CarouselNext","sourcePath":"components/display/Carousel.jsx"},{"name":"Collapsible","sourcePath":"components/display/Collapsible.jsx"},{"name":"CollapsibleTrigger","sourcePath":"components/display/Collapsible.jsx"},{"name":"CollapsibleContent","sourcePath":"components/display/Collapsible.jsx"},{"name":"Decor","sourcePath":"components/display/Decor.jsx"},{"name":"DirectionProvider","sourcePath":"components/display/Direction.jsx"},{"name":"Divider","sourcePath":"components/display/Divider.jsx"},{"name":"ItemGroup","sourcePath":"components/display/Item.jsx"},{"name":"ItemSeparator","sourcePath":"components/display/Item.jsx"},{"name":"Item","sourcePath":"components/display/Item.jsx"},{"name":"ItemMedia","sourcePath":"components/display/Item.jsx"},{"name":"ItemContent","sourcePath":"components/display/Item.jsx"},{"name":"ItemTitle","sourcePath":"components/display/Item.jsx"},{"name":"ItemDescription","sourcePath":"components/display/Item.jsx"},{"name":"ItemActions","sourcePath":"components/display/Item.jsx"},{"name":"ItemHeader","sourcePath":"components/display/Item.jsx"},{"name":"ItemFooter","sourcePath":"components/display/Item.jsx"},{"name":"Kbd","sourcePath":"components/display/Kbd.jsx"},{"name":"KbdGroup","sourcePath":"components/display/Kbd.jsx"},{"name":"Link","sourcePath":"components/display/Link.jsx"},{"name":"ResizablePanelGroup","sourcePath":"components/display/Resizable.jsx"},{"name":"ResizablePanel","sourcePath":"components/display/Resizable.jsx"},{"name":"ResizableHandle","sourcePath":"components/display/Resizable.jsx"},{"name":"ScrollArea","sourcePath":"components/display/ScrollArea.jsx"},{"name":"ScrollBar","sourcePath":"components/display/ScrollArea.jsx"},{"name":"Separator","sourcePath":"components/display/Separator.jsx"},{"name":"Tag","sourcePath":"components/display/Tag.jsx"},{"name":"Timeline","sourcePath":"components/display/Timeline.jsx"},{"name":"Toolbar","sourcePath":"components/display/Toolbar.jsx"},{"name":"TreeList","sourcePath":"components/display/TreeList.jsx"},{"name":"Alert","sourcePath":"components/feedback/Alert.jsx"},{"name":"AlertTitle","sourcePath":"components/feedback/Alert.jsx"},{"name":"AlertDescription","sourcePath":"components/feedback/Alert.jsx"},{"name":"AlertAction","sourcePath":"components/feedback/Alert.jsx"},{"name":"AlertDialog","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogTrigger","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogPortal","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogOverlay","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogContent","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogHeader","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogFooter","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogMedia","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogTitle","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogDescription","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogCancel","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogAction","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"Banner","sourcePath":"components/feedback/Banner.jsx"},{"name":"ConfirmDialog","sourcePath":"components/feedback/ConfirmDialog.jsx"},{"name":"Dialog","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogTrigger","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogPortal","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogOverlay","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogClose","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogContent","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogHeader","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogFooter","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogTitle","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogDescription","sourcePath":"components/feedback/Dialog.jsx"},{"name":"Loader","sourcePath":"components/feedback/Loader.jsx"},{"name":"Progress","sourcePath":"components/feedback/Progress.jsx"},{"name":"Spinner","sourcePath":"components/feedback/Spinner.jsx"},{"name":"Toaster","sourcePath":"components/feedback/Toast.jsx"},{"name":"Tooltip","sourcePath":"components/feedback/Tooltip.jsx"},{"name":"TooltipProvider","sourcePath":"components/feedback/Tooltip.jsx"},{"name":"TooltipTrigger","sourcePath":"components/feedback/Tooltip.jsx"},{"name":"TooltipContent","sourcePath":"components/feedback/Tooltip.jsx"},{"name":"Attachment","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentMedia","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentContent","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentTitle","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentDescription","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentActions","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentAction","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentTrigger","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentGroup","sourcePath":"components/files/Attachment.jsx"},{"name":"FileDrop","sourcePath":"components/files/FileDrop.jsx"},{"name":"FileTile","sourcePath":"components/files/FileTile.jsx"},{"name":"FileTypeIcon","sourcePath":"components/files/FileTypeIcon.jsx"},{"name":"PaymentCard","sourcePath":"components/finance/PaymentCard.jsx"},{"name":"Button","sourcePath":"components/forms/Button.jsx"},{"name":"ButtonGroup","sourcePath":"components/forms/ButtonGroup.jsx"},{"name":"ButtonGroupText","sourcePath":"components/forms/ButtonGroup.jsx"},{"name":"ButtonGroupSeparator","sourcePath":"components/forms/ButtonGroup.jsx"},{"name":"ButtonTile","sourcePath":"components/forms/ButtonTile.jsx"},{"name":"ButtonTileGroup","sourcePath":"components/forms/ButtonTile.jsx"},{"name":"Checkbox","sourcePath":"components/forms/Checkbox.jsx"},{"name":"Combobox","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxValue","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxTrigger","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxClear","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxInput","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxContent","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxList","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxItem","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxGroup","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxLabel","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxCollection","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxEmpty","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxSeparator","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxChips","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxChip","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxChipsInput","sourcePath":"components/forms/Combobox.jsx"},{"name":"Field","sourcePath":"components/forms/Field.jsx"},{"name":"FieldSet","sourcePath":"components/forms/Field.jsx"},{"name":"FieldGroup","sourcePath":"components/forms/Field.jsx"},{"name":"FieldContent","sourcePath":"components/forms/Field.jsx"},{"name":"FieldLabel","sourcePath":"components/forms/Field.jsx"},{"name":"FieldTitle","sourcePath":"components/forms/Field.jsx"},{"name":"FieldDescription","sourcePath":"components/forms/Field.jsx"},{"name":"FieldLegend","sourcePath":"components/forms/Field.jsx"},{"name":"FieldSeparator","sourcePath":"components/forms/Field.jsx"},{"name":"FieldError","sourcePath":"components/forms/Field.jsx"},{"name":"IconButton","sourcePath":"components/forms/IconButton.jsx"},{"name":"Input","sourcePath":"components/forms/Input.jsx"},{"name":"InputGroup","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputGroupAddon","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputGroupButton","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputGroupInput","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputGroupTextarea","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputGroupText","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputOTP","sourcePath":"components/forms/InputOTP.jsx"},{"name":"InputOTPGroup","sourcePath":"components/forms/InputOTP.jsx"},{"name":"InputOTPSlot","sourcePath":"components/forms/InputOTP.jsx"},{"name":"InputOTPSeparator","sourcePath":"components/forms/InputOTP.jsx"},{"name":"Label","sourcePath":"components/forms/Label.jsx"},{"name":"NativeSelect","sourcePath":"components/forms/NativeSelect.jsx"},{"name":"NativeSelectOption","sourcePath":"components/forms/NativeSelect.jsx"},{"name":"NativeSelectOptGroup","sourcePath":"components/forms/NativeSelect.jsx"},{"name":"NumberInput","sourcePath":"components/forms/NumberInput.jsx"},{"name":"Questionnaire","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireProgress","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireItem","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireTitle","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireDescription","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireChoices","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireChoice","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireInput","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireError","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireActions","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnairePrevious","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireSkip","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireNext","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireSubmit","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"RadioGroup","sourcePath":"components/forms/Radio.jsx"},{"name":"RadioGroupItem","sourcePath":"components/forms/Radio.jsx"},{"name":"Radio","sourcePath":"components/forms/Radio.jsx"},{"name":"Select","sourcePath":"components/forms/Select.jsx"},{"name":"SelectTrigger","sourcePath":"components/forms/Select.jsx"},{"name":"SelectValue","sourcePath":"components/forms/Select.jsx"},{"name":"SelectContent","sourcePath":"components/forms/Select.jsx"},{"name":"SelectGroup","sourcePath":"components/forms/Select.jsx"},{"name":"SelectLabel","sourcePath":"components/forms/Select.jsx"},{"name":"SelectSeparator","sourcePath":"components/forms/Select.jsx"},{"name":"SelectItem","sourcePath":"components/forms/Select.jsx"},{"name":"Slider","sourcePath":"components/forms/Slider.jsx"},{"name":"Switch","sourcePath":"components/forms/Switch.jsx"},{"name":"Textarea","sourcePath":"components/forms/Textarea.jsx"},{"name":"Toggle","sourcePath":"components/forms/Toggle.jsx"},{"name":"ToggleGroup","sourcePath":"components/forms/Toggle.jsx"},{"name":"ToggleGroupItem","sourcePath":"components/forms/Toggle.jsx"},{"name":"Icon","sourcePath":"components/icons/Icon.jsx"},{"name":"Counter","sourcePath":"components/marketing/Counter.jsx"},{"name":"FeatureGrid","sourcePath":"components/marketing/FeatureCard.jsx"},{"name":"FeatureCard","sourcePath":"components/marketing/FeatureCard.jsx"},{"name":"Hero","sourcePath":"components/marketing/Hero.jsx"},{"name":"HeroAccent","sourcePath":"components/marketing/Hero.jsx"},{"name":"LanguageSwitch","sourcePath":"components/marketing/LanguageSwitch.jsx"},{"name":"LegalDocument","sourcePath":"components/marketing/LegalDocument.jsx"},{"name":"Marquee","sourcePath":"components/marketing/Marquee.jsx"},{"name":"Reveal","sourcePath":"components/marketing/Reveal.jsx"},{"name":"Section","sourcePath":"components/marketing/Section.jsx"},{"name":"SectionHead","sourcePath":"components/marketing/Section.jsx"},{"name":"SiteFooter","sourcePath":"components/marketing/SiteFooter.jsx"},{"name":"SiteHeader","sourcePath":"components/marketing/SiteHeader.jsx"},{"name":"ThemeToggle","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"AccountCard","sourcePath":"components/navigation/AccountCard.jsx"},{"name":"Breadcrumb","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbList","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbItem","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbLink","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbPage","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbSeparator","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbEllipsis","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"Menubar","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarMenu","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarTrigger","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarContent","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarPortal","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarGroup","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarRadioGroup","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarLabel","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarSeparator","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarShortcut","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarItem","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarCheckboxItem","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarRadioItem","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarSub","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarSubTrigger","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarSubContent","sourcePath":"components/navigation/Menubar.jsx"},{"name":"NavigationMenu","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuList","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuItem","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuTrigger","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuContent","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuLink","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuIndicator","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuViewport","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"PageControl","sourcePath":"components/navigation/PageControl.jsx"},{"name":"Pagination","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationContent","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationItem","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationLink","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationPrevious","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationNext","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationEllipsis","sourcePath":"components/navigation/Pagination.jsx"},{"name":"SegmentedControl","sourcePath":"components/navigation/SegmentedControl.jsx"},{"name":"SideNav","sourcePath":"components/navigation/SideNav.jsx"},{"name":"SidebarProvider","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"Sidebar","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarTrigger","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarRail","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarInset","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarHeader","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarFooter","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarContent","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarGroup","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarGroupContent","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenu","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuItem","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuSub","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuSubItem","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarInput","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarSeparator","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarGroupLabel","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarGroupAction","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuButton","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuAction","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuBadge","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuSubButton","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuSkeleton","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SkipLink","sourcePath":"components/navigation/SkipLink.jsx"},{"name":"Steps","sourcePath":"components/navigation/Steps.jsx"},{"name":"TabBar","sourcePath":"components/navigation/TabBar.jsx"},{"name":"Tabs","sourcePath":"components/navigation/Tabs.jsx"},{"name":"TabsList","sourcePath":"components/navigation/Tabs.jsx"},{"name":"TabsTrigger","sourcePath":"components/navigation/Tabs.jsx"},{"name":"TabsContent","sourcePath":"components/navigation/Tabs.jsx"},{"name":"TopNav","sourcePath":"components/navigation/TopNav.jsx"},{"name":"Command","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandDialog","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandInput","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandList","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandEmpty","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandGroup","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandItem","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandShortcut","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandSeparator","sourcePath":"components/overlay/Command.jsx"},{"name":"ContextMenu","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuTrigger","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuPortal","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuContent","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuGroup","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuLabel","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuSeparator","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuShortcut","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuItem","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuCheckboxItem","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuRadioGroup","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuRadioItem","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuSub","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuSubTrigger","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuSubContent","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"Drawer","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerTrigger","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerPortal","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerClose","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerOverlay","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerContent","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerHeader","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerFooter","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerTitle","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerDescription","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DropdownMenu","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuTrigger","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuPortal","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuContent","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuGroup","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuLabel","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuSeparator","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuShortcut","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuItem","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuCheckboxItem","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuRadioGroup","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuRadioItem","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuSub","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuSubTrigger","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuSubContent","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"HoverCard","sourcePath":"components/overlay/HoverCard.jsx"},{"name":"HoverCardTrigger","sourcePath":"components/overlay/HoverCard.jsx"},{"name":"HoverCardContent","sourcePath":"components/overlay/HoverCard.jsx"},{"name":"Popover","sourcePath":"components/overlay/Popover.jsx"},{"name":"PopoverTrigger","sourcePath":"components/overlay/Popover.jsx"},{"name":"PopoverContent","sourcePath":"components/overlay/Popover.jsx"},{"name":"PopoverHeader","sourcePath":"components/overlay/Popover.jsx"},{"name":"PopoverTitle","sourcePath":"components/overlay/Popover.jsx"},{"name":"PopoverDescription","sourcePath":"components/overlay/Popover.jsx"},{"name":"Portal","sourcePath":"components/overlay/Portal.jsx"},{"name":"Sheet","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetTrigger","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetClose","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetContent","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetHeader","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetFooter","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetTitle","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetDescription","sourcePath":"components/overlay/Sheet.jsx"}],"publicHelpers":[{"name":"markerVariants","sourcePath":"components/ai/Marker.jsx"},{"name":"useMessageScroller","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"useMessageScrollerVisibility","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"useMessageScrollerScrollable","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"useChart","sourcePath":"components/data/Chart.jsx"},{"name":"badgeVariants","sourcePath":"components/display/Badge.jsx"},{"name":"useDirection","sourcePath":"components/display/Direction.jsx"},{"name":"toast","sourcePath":"components/feedback/Toast.jsx"},{"name":"buttonVariants","sourcePath":"components/forms/Button.jsx"},{"name":"buttonGroupVariants","sourcePath":"components/forms/ButtonGroup.jsx"},{"name":"useComboboxAnchor","sourcePath":"components/forms/Combobox.jsx"},{"name":"toggleVariants","sourcePath":"components/forms/Toggle.jsx"},{"name":"parseLegalInline","sourcePath":"components/marketing/LegalDocument.jsx"},{"name":"readThemePreference","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"resolveTheme","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"writeThemeCookie","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"writeThemePreference","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"applyTheme","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"swapTheme","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"themeInitScript","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"navigationMenuTriggerStyle","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"useSidebar","sourcePath":"components/navigation/Sidebar.jsx"}],"sourceHashes":{"components/ai/AgentRun.jsx":"0832d281e7c1","components/ai/Bubble.jsx":"741d8f819696","components/ai/ChatMessage.jsx":"7c90d3857cda","components/ai/Citation.jsx":"054a85d5bfdb","components/ai/Confirmation.jsx":"6535e5175e50","components/ai/Conversation.jsx":"2024382724fa","components/ai/DocumentCard.jsx":"48daf1ccfe9c","components/ai/FeedbackBar.jsx":"40ed57ca1018","components/ai/GeneratedImage.jsx":"865b13af21ed","components/ai/Marker.jsx":"1b182df49fde","components/ai/Message.jsx":"7551262b2699","components/ai/MessageScroller.jsx":"ce7ebe10c948","components/ai/ModelSelector.jsx":"e51ece369680","components/ai/Player.jsx":"f3f439a52aa6","components/ai/PromptComposer.jsx":"5bf743baf810","components/ai/PromptSteps.jsx":"715cb10e1704","components/ai/Reasoning.jsx":"6c6bbb7c8f15","components/ai/RichComposer.jsx":"4fe6cf2a809b","components/ai/Sandbox.jsx":"15563b201675","components/ai/SelectionQuote.jsx":"e93d0a89da66","components/ai/SourceCard.jsx":"6a8021d7bd87","components/ai/Suggestions.jsx":"d5946e3296d8","components/ai/Task.jsx":"973820c75d78","components/ai/Todo.jsx":"9a9029545d8d","components/ai/ToolCall.jsx":"899acdd30fc0","components/ai/Transcript.jsx":"b041e04d7ddc","components/ai/UsageMeter.jsx":"00fdc6404e5d","components/ai/WebPreview.jsx":"18215919e633","components/code/CodeBlock.jsx":"ea37e194ea95","components/code/Console.jsx":"d0d90a82e2ee","components/code/CopyField.jsx":"be664d12431f","components/code/Diff.jsx":"8eb0b8b6a2a1","components/code/EnvList.jsx":"9dce1896dc07","components/code/Exception.jsx":"1d0f25b88e80","components/code/Terminal.jsx":"04af89d33f9e","components/data/BarChart.jsx":"cf4dfe0b8b26","components/data/Chart.jsx":"9e7f92b5440f","components/data/DonutChart.jsx":"cf6247f1087c","components/data/EmptyState.jsx":"619fd2d2abf4","components/data/KeyValueList.jsx":"7709582f927c","components/data/LineChart.jsx":"e8a80205f537","components/data/Skeleton.jsx":"4e6b3bb84387","components/data/Sparkline.jsx":"5f8f035c3536","components/data/Stat.jsx":"92b9c79825e6","components/data/StatusDot.jsx":"c27dfa6b00e6","components/data/Table.jsx":"643ce8b8217b","components/dates/Calendar.jsx":"522ffd7934a1","components/dates/TimePicker.jsx":"d9909e6a30cf","components/display/Accordion.jsx":"183558cb3ac0","components/display/AspectRatio.jsx":"d0db5f008a16","components/display/Avatar.jsx":"37c0008a5a85","components/display/Badge.jsx":"0d8d89a18c6b","components/display/Card.jsx":"931cf81fbe08","components/display/Carousel.jsx":"9509be264e0d","components/display/Collapsible.jsx":"23190a4bbbb8","components/display/Decor.jsx":"807df653c84d","components/display/Direction.jsx":"496b315ce934","components/display/Divider.jsx":"5e45b6ebf9a8","components/display/Item.jsx":"28715447c31a","components/display/Kbd.jsx":"fe5bf3150fc5","components/display/Link.jsx":"dedd1c52b07a","components/display/Resizable.jsx":"835e6b198a23","components/display/ScrollArea.jsx":"2157e7e04c79","components/display/Separator.jsx":"f2a070d3dd77","components/display/Tag.jsx":"331d57912f02","components/display/Timeline.jsx":"ad14fdfb0fb1","components/display/Toolbar.jsx":"a341bac26cb0","components/display/TreeList.jsx":"ce66060b7d51","components/feedback/Alert.jsx":"fb5b6f63d528","components/feedback/AlertDialog.jsx":"0088b6484e9a","components/feedback/Banner.jsx":"ebf227c31f25","components/feedback/ConfirmDialog.jsx":"dd0042f6af61","components/feedback/Dialog.jsx":"e5011fd5e28b","components/feedback/Loader.jsx":"4fc5ac8c3104","components/feedback/Progress.jsx":"7d111a9a19be","components/feedback/Spinner.jsx":"9a01865b321c","components/feedback/Toast.jsx":"b1d377534ae2","components/feedback/Tooltip.jsx":"a98ab6c33a05","components/files/Attachment.jsx":"9d0737e9c226","components/files/FileDrop.jsx":"a3310ff879a8","components/files/FileTile.jsx":"741aaf2f0dd0","components/files/FileTypeIcon.jsx":"2d4ae99e2cca","components/finance/PaymentCard.jsx":"0f6e45d12319","components/forms/Button.jsx":"5abb36a12c0c","components/forms/ButtonGroup.jsx":"07ca6624effb","components/forms/ButtonTile.jsx":"6f5a4d9e930f","components/forms/Checkbox.jsx":"1afc1d97e802","components/forms/Combobox.jsx":"c2803e2774b3","components/forms/Field.jsx":"d319ab2daa7c","components/forms/IconButton.jsx":"cd560e6eadd9","components/forms/Input.jsx":"fd0b64492be2","components/forms/InputGroup.jsx":"6c3867b53c3c","components/forms/InputOTP.jsx":"5841fe4d0f6b","components/forms/Label.jsx":"e578f162c6ca","components/forms/NativeSelect.jsx":"bed59129bf67","components/forms/NumberInput.jsx":"a22ffb1e9dd1","components/forms/Questionnaire.jsx":"f24c40df0760","components/forms/Radio.jsx":"8f8ea67b2fd0","components/forms/Select.jsx":"8712ee3204d7","components/forms/Slider.jsx":"a19e75869c62","components/forms/Switch.jsx":"6278a4ba4d4f","components/forms/Textarea.jsx":"0a2ccff0953b","components/forms/Toggle.jsx":"c96f425770e9","components/icons/Icon.jsx":"31861bb3664b","components/marketing/Counter.jsx":"75351126284e","components/marketing/FeatureCard.jsx":"1c3a15c5c169","components/marketing/Hero.jsx":"92cf415a6724","components/marketing/LanguageSwitch.jsx":"a02c9ca71364","components/marketing/LegalDocument.jsx":"24baadf131aa","components/marketing/Marquee.jsx":"004cf92bb53c","components/marketing/Reveal.jsx":"3a0eed67379d","components/marketing/Section.jsx":"dd1d3eda277d","components/marketing/SiteFooter.jsx":"cf4695a2fa03","components/marketing/SiteHeader.jsx":"5b2c441ce1b7","components/marketing/ThemeToggle.jsx":"ec816e2bccf6","components/navigation/AccountCard.jsx":"3c1c0c90e313","components/navigation/Breadcrumbs.jsx":"607db7ed9c96","components/navigation/Menubar.jsx":"296bbe483b68","components/navigation/NavigationMenu.jsx":"66f470136ab0","components/navigation/PageControl.jsx":"6eeae89fb9d5","components/navigation/Pagination.jsx":"f585b061ff42","components/navigation/SegmentedControl.jsx":"1616dc42e9a5","components/navigation/SideNav.jsx":"5994fe037222","components/navigation/Sidebar.jsx":"48f8a6a31468","components/navigation/SkipLink.jsx":"bccd54bd3d38","components/navigation/Steps.jsx":"d3ba46f61b19","components/navigation/TabBar.jsx":"f58b95a44ceb","components/navigation/Tabs.jsx":"8a0ff39d984d","components/navigation/TopNav.jsx":"ffd9465ae123","components/overlay/Command.jsx":"d4ddd51933d2","components/overlay/ContextMenu.jsx":"0223243a4279","components/overlay/Drawer.jsx":"144a23e8ff6f","components/overlay/DropdownMenu.jsx":"0b501916c3a7","components/overlay/HoverCard.jsx":"63754edbad17","components/overlay/Popover.jsx":"5627f41ed102","components/overlay/Portal.jsx":"0f1fdfed26e4","components/overlay/Sheet.jsx":"4984c7140078","components/runtime/runtime.jsx":"a5b273c97ac6"},"inlinedExternals":[],"unexposedExports":[{"name":"computeDiff","sourcePath":"components/code/Diff.jsx"},{"name":"cssPct","sourcePath":"components/runtime/runtime.jsx"},{"name":"escapeLayerContext","sourcePath":"components/overlay/Portal.jsx"},{"name":"formatTime","sourcePath":"components/ai/Player.jsx"},{"name":"inertProp","sourcePath":"components/marketing/Marquee.jsx"},{"name":"injectButtonCss","sourcePath":"components/forms/Button.jsx"},{"name":"injectEfCss","sourcePath":"components/runtime/runtime.jsx"},{"name":"isElementOfType","sourcePath":"components/runtime/runtime.jsx"},{"name":"mergeRefs","sourcePath":"components/runtime/runtime.jsx"},{"name":"prefersReducedMotion","sourcePath":"components/runtime/runtime.jsx"},{"name":"renderLink","sourcePath":"components/runtime/runtime.jsx"},{"name":"safeHref","sourcePath":"components/runtime/runtime.jsx"},{"name":"styleRef","sourcePath":"components/runtime/runtime.jsx"},{"name":"styleRefUnder","sourcePath":"components/runtime/runtime.jsx"},{"name":"useAnchoredStyle","sourcePath":"components/overlay/Portal.jsx"},{"name":"useEscapeLayer","sourcePath":"components/overlay/Portal.jsx"},{"name":"useFieldProps","sourcePath":"components/forms/Field.jsx"},{"name":"useHydrated","sourcePath":"components/overlay/Portal.jsx"},{"name":"useIsoLayoutEffect","sourcePath":"components/runtime/runtime.jsx"},{"name":"usePresence","sourcePath":"components/runtime/runtime.jsx"},{"name":"useScrollLock","sourcePath":"components/overlay/Portal.jsx"},{"name":"useThemeState","sourcePath":"components/marketing/ThemeToggle.jsx"}]} */
+/* @ds-bundle: {"format":4,"namespace":"EfolusiDesignSystem_4ffc3d","components":[{"name":"AgentRun","sourcePath":"components/ai/AgentRun.jsx"},{"name":"BubbleGroup","sourcePath":"components/ai/Bubble.jsx"},{"name":"Bubble","sourcePath":"components/ai/Bubble.jsx"},{"name":"BubbleContent","sourcePath":"components/ai/Bubble.jsx"},{"name":"BubbleReactions","sourcePath":"components/ai/Bubble.jsx"},{"name":"ChatMessage","sourcePath":"components/ai/ChatMessage.jsx"},{"name":"Citation","sourcePath":"components/ai/Citation.jsx"},{"name":"SourceList","sourcePath":"components/ai/Citation.jsx"},{"name":"Confirmation","sourcePath":"components/ai/Confirmation.jsx"},{"name":"Conversation","sourcePath":"components/ai/Conversation.jsx"},{"name":"DocumentCard","sourcePath":"components/ai/DocumentCard.jsx"},{"name":"FeedbackBar","sourcePath":"components/ai/FeedbackBar.jsx"},{"name":"GeneratedImage","sourcePath":"components/ai/GeneratedImage.jsx"},{"name":"Marker","sourcePath":"components/ai/Marker.jsx"},{"name":"MarkerIcon","sourcePath":"components/ai/Marker.jsx"},{"name":"MarkerContent","sourcePath":"components/ai/Marker.jsx"},{"name":"Message","sourcePath":"components/ai/Message.jsx"},{"name":"MessageGroup","sourcePath":"components/ai/Message.jsx"},{"name":"MessageAvatar","sourcePath":"components/ai/Message.jsx"},{"name":"MessageContent","sourcePath":"components/ai/Message.jsx"},{"name":"MessageHeader","sourcePath":"components/ai/Message.jsx"},{"name":"MessageFooter","sourcePath":"components/ai/Message.jsx"},{"name":"MessageScrollerProvider","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"MessageScroller","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"MessageScrollerViewport","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"MessageScrollerContent","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"MessageScrollerItem","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"MessageScrollerButton","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"ModelSelector","sourcePath":"components/ai/ModelSelector.jsx"},{"name":"Player","sourcePath":"components/ai/Player.jsx"},{"name":"PromptComposer","sourcePath":"components/ai/PromptComposer.jsx"},{"name":"PromptSteps","sourcePath":"components/ai/PromptSteps.jsx"},{"name":"Reasoning","sourcePath":"components/ai/Reasoning.jsx"},{"name":"RichComposer","sourcePath":"components/ai/RichComposer.jsx"},{"name":"Sandbox","sourcePath":"components/ai/Sandbox.jsx"},{"name":"SelectionQuote","sourcePath":"components/ai/SelectionQuote.jsx"},{"name":"SourceCard","sourcePath":"components/ai/SourceCard.jsx"},{"name":"Suggestions","sourcePath":"components/ai/Suggestions.jsx"},{"name":"Task","sourcePath":"components/ai/Task.jsx"},{"name":"Todo","sourcePath":"components/ai/Todo.jsx"},{"name":"ToolCall","sourcePath":"components/ai/ToolCall.jsx"},{"name":"Transcript","sourcePath":"components/ai/Transcript.jsx"},{"name":"UsageMeter","sourcePath":"components/ai/UsageMeter.jsx"},{"name":"WebPreview","sourcePath":"components/ai/WebPreview.jsx"},{"name":"CodeBlock","sourcePath":"components/code/CodeBlock.jsx"},{"name":"Console","sourcePath":"components/code/Console.jsx"},{"name":"CopyField","sourcePath":"components/code/CopyField.jsx"},{"name":"Diff","sourcePath":"components/code/Diff.jsx"},{"name":"EnvList","sourcePath":"components/code/EnvList.jsx"},{"name":"Exception","sourcePath":"components/code/Exception.jsx"},{"name":"Terminal","sourcePath":"components/code/Terminal.jsx"},{"name":"BarChart","sourcePath":"components/data/BarChart.jsx"},{"name":"ChartStyle","sourcePath":"components/data/Chart.jsx"},{"name":"ChartContainer","sourcePath":"components/data/Chart.jsx"},{"name":"ChartTooltip","sourcePath":"components/data/Chart.jsx"},{"name":"ChartTooltipContent","sourcePath":"components/data/Chart.jsx"},{"name":"ChartLegend","sourcePath":"components/data/Chart.jsx"},{"name":"ChartLegendContent","sourcePath":"components/data/Chart.jsx"},{"name":"DonutChart","sourcePath":"components/data/DonutChart.jsx"},{"name":"Empty","sourcePath":"components/data/EmptyState.jsx"},{"name":"EmptyHeader","sourcePath":"components/data/EmptyState.jsx"},{"name":"EmptyMedia","sourcePath":"components/data/EmptyState.jsx"},{"name":"EmptyTitle","sourcePath":"components/data/EmptyState.jsx"},{"name":"EmptyDescription","sourcePath":"components/data/EmptyState.jsx"},{"name":"EmptyContent","sourcePath":"components/data/EmptyState.jsx"},{"name":"KeyValueList","sourcePath":"components/data/KeyValueList.jsx"},{"name":"LineChart","sourcePath":"components/data/LineChart.jsx"},{"name":"Skeleton","sourcePath":"components/data/Skeleton.jsx"},{"name":"Sparkline","sourcePath":"components/data/Sparkline.jsx"},{"name":"Stat","sourcePath":"components/data/Stat.jsx"},{"name":"StatusDot","sourcePath":"components/data/StatusDot.jsx"},{"name":"Table","sourcePath":"components/data/Table.jsx"},{"name":"TableHeader","sourcePath":"components/data/Table.jsx"},{"name":"TableBody","sourcePath":"components/data/Table.jsx"},{"name":"TableFooter","sourcePath":"components/data/Table.jsx"},{"name":"TableRow","sourcePath":"components/data/Table.jsx"},{"name":"TableHead","sourcePath":"components/data/Table.jsx"},{"name":"TableCell","sourcePath":"components/data/Table.jsx"},{"name":"TableCaption","sourcePath":"components/data/Table.jsx"},{"name":"CalendarDayButton","sourcePath":"components/dates/Calendar.jsx"},{"name":"Calendar","sourcePath":"components/dates/Calendar.jsx"},{"name":"TimePicker","sourcePath":"components/dates/TimePicker.jsx"},{"name":"Accordion","sourcePath":"components/display/Accordion.jsx"},{"name":"AccordionItem","sourcePath":"components/display/Accordion.jsx"},{"name":"AccordionTrigger","sourcePath":"components/display/Accordion.jsx"},{"name":"AccordionContent","sourcePath":"components/display/Accordion.jsx"},{"name":"AspectRatio","sourcePath":"components/display/AspectRatio.jsx"},{"name":"Avatar","sourcePath":"components/display/Avatar.jsx"},{"name":"AvatarImage","sourcePath":"components/display/Avatar.jsx"},{"name":"AvatarFallback","sourcePath":"components/display/Avatar.jsx"},{"name":"AvatarBadge","sourcePath":"components/display/Avatar.jsx"},{"name":"AvatarGroup","sourcePath":"components/display/Avatar.jsx"},{"name":"AvatarGroupCount","sourcePath":"components/display/Avatar.jsx"},{"name":"Badge","sourcePath":"components/display/Badge.jsx"},{"name":"CardHeader","sourcePath":"components/display/Card.jsx"},{"name":"CardTitle","sourcePath":"components/display/Card.jsx"},{"name":"CardDescription","sourcePath":"components/display/Card.jsx"},{"name":"CardAction","sourcePath":"components/display/Card.jsx"},{"name":"CardContent","sourcePath":"components/display/Card.jsx"},{"name":"CardFooter","sourcePath":"components/display/Card.jsx"},{"name":"Card","sourcePath":"components/display/Card.jsx"},{"name":"Carousel","sourcePath":"components/display/Carousel.jsx"},{"name":"CarouselContent","sourcePath":"components/display/Carousel.jsx"},{"name":"CarouselItem","sourcePath":"components/display/Carousel.jsx"},{"name":"CarouselPrevious","sourcePath":"components/display/Carousel.jsx"},{"name":"CarouselNext","sourcePath":"components/display/Carousel.jsx"},{"name":"Collapsible","sourcePath":"components/display/Collapsible.jsx"},{"name":"CollapsibleTrigger","sourcePath":"components/display/Collapsible.jsx"},{"name":"CollapsibleContent","sourcePath":"components/display/Collapsible.jsx"},{"name":"Decor","sourcePath":"components/display/Decor.jsx"},{"name":"DirectionProvider","sourcePath":"components/display/Direction.jsx"},{"name":"Divider","sourcePath":"components/display/Divider.jsx"},{"name":"ItemGroup","sourcePath":"components/display/Item.jsx"},{"name":"ItemSeparator","sourcePath":"components/display/Item.jsx"},{"name":"Item","sourcePath":"components/display/Item.jsx"},{"name":"ItemMedia","sourcePath":"components/display/Item.jsx"},{"name":"ItemContent","sourcePath":"components/display/Item.jsx"},{"name":"ItemTitle","sourcePath":"components/display/Item.jsx"},{"name":"ItemDescription","sourcePath":"components/display/Item.jsx"},{"name":"ItemActions","sourcePath":"components/display/Item.jsx"},{"name":"ItemHeader","sourcePath":"components/display/Item.jsx"},{"name":"ItemFooter","sourcePath":"components/display/Item.jsx"},{"name":"Kbd","sourcePath":"components/display/Kbd.jsx"},{"name":"KbdGroup","sourcePath":"components/display/Kbd.jsx"},{"name":"Link","sourcePath":"components/display/Link.jsx"},{"name":"ResizablePanelGroup","sourcePath":"components/display/Resizable.jsx"},{"name":"ResizablePanel","sourcePath":"components/display/Resizable.jsx"},{"name":"ResizableHandle","sourcePath":"components/display/Resizable.jsx"},{"name":"ScrollArea","sourcePath":"components/display/ScrollArea.jsx"},{"name":"ScrollBar","sourcePath":"components/display/ScrollArea.jsx"},{"name":"Separator","sourcePath":"components/display/Separator.jsx"},{"name":"Tag","sourcePath":"components/display/Tag.jsx"},{"name":"Timeline","sourcePath":"components/display/Timeline.jsx"},{"name":"Toolbar","sourcePath":"components/display/Toolbar.jsx"},{"name":"TreeList","sourcePath":"components/display/TreeList.jsx"},{"name":"Alert","sourcePath":"components/feedback/Alert.jsx"},{"name":"AlertTitle","sourcePath":"components/feedback/Alert.jsx"},{"name":"AlertDescription","sourcePath":"components/feedback/Alert.jsx"},{"name":"AlertAction","sourcePath":"components/feedback/Alert.jsx"},{"name":"AlertDialog","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogTrigger","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogPortal","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogOverlay","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogContent","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogHeader","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogFooter","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogMedia","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogTitle","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogDescription","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogCancel","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogAction","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"Banner","sourcePath":"components/feedback/Banner.jsx"},{"name":"ConfirmDialog","sourcePath":"components/feedback/ConfirmDialog.jsx"},{"name":"Dialog","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogTrigger","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogPortal","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogOverlay","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogClose","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogContent","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogHeader","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogFooter","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogTitle","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogDescription","sourcePath":"components/feedback/Dialog.jsx"},{"name":"Loader","sourcePath":"components/feedback/Loader.jsx"},{"name":"Progress","sourcePath":"components/feedback/Progress.jsx"},{"name":"Spinner","sourcePath":"components/feedback/Spinner.jsx"},{"name":"Toaster","sourcePath":"components/feedback/Toast.jsx"},{"name":"Tooltip","sourcePath":"components/feedback/Tooltip.jsx"},{"name":"TooltipProvider","sourcePath":"components/feedback/Tooltip.jsx"},{"name":"TooltipTrigger","sourcePath":"components/feedback/Tooltip.jsx"},{"name":"TooltipContent","sourcePath":"components/feedback/Tooltip.jsx"},{"name":"Attachment","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentMedia","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentContent","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentTitle","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentDescription","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentActions","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentAction","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentTrigger","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentGroup","sourcePath":"components/files/Attachment.jsx"},{"name":"FileDrop","sourcePath":"components/files/FileDrop.jsx"},{"name":"FileTile","sourcePath":"components/files/FileTile.jsx"},{"name":"FileTypeIcon","sourcePath":"components/files/FileTypeIcon.jsx"},{"name":"PaymentCard","sourcePath":"components/finance/PaymentCard.jsx"},{"name":"Button","sourcePath":"components/forms/Button.jsx"},{"name":"ButtonGroup","sourcePath":"components/forms/ButtonGroup.jsx"},{"name":"ButtonGroupText","sourcePath":"components/forms/ButtonGroup.jsx"},{"name":"ButtonGroupSeparator","sourcePath":"components/forms/ButtonGroup.jsx"},{"name":"ButtonTile","sourcePath":"components/forms/ButtonTile.jsx"},{"name":"ButtonTileGroup","sourcePath":"components/forms/ButtonTile.jsx"},{"name":"Checkbox","sourcePath":"components/forms/Checkbox.jsx"},{"name":"Combobox","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxValue","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxTrigger","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxClear","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxInput","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxContent","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxList","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxItem","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxGroup","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxLabel","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxCollection","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxEmpty","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxSeparator","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxChips","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxChip","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxChipsInput","sourcePath":"components/forms/Combobox.jsx"},{"name":"Field","sourcePath":"components/forms/Field.jsx"},{"name":"FieldSet","sourcePath":"components/forms/Field.jsx"},{"name":"FieldGroup","sourcePath":"components/forms/Field.jsx"},{"name":"FieldContent","sourcePath":"components/forms/Field.jsx"},{"name":"FieldLabel","sourcePath":"components/forms/Field.jsx"},{"name":"FieldTitle","sourcePath":"components/forms/Field.jsx"},{"name":"FieldDescription","sourcePath":"components/forms/Field.jsx"},{"name":"FieldLegend","sourcePath":"components/forms/Field.jsx"},{"name":"FieldSeparator","sourcePath":"components/forms/Field.jsx"},{"name":"FieldError","sourcePath":"components/forms/Field.jsx"},{"name":"IconButton","sourcePath":"components/forms/IconButton.jsx"},{"name":"Input","sourcePath":"components/forms/Input.jsx"},{"name":"InputGroup","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputGroupAddon","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputGroupButton","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputGroupInput","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputGroupTextarea","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputGroupText","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputOTP","sourcePath":"components/forms/InputOTP.jsx"},{"name":"InputOTPGroup","sourcePath":"components/forms/InputOTP.jsx"},{"name":"InputOTPSlot","sourcePath":"components/forms/InputOTP.jsx"},{"name":"InputOTPSeparator","sourcePath":"components/forms/InputOTP.jsx"},{"name":"Label","sourcePath":"components/forms/Label.jsx"},{"name":"NativeSelect","sourcePath":"components/forms/NativeSelect.jsx"},{"name":"NativeSelectOption","sourcePath":"components/forms/NativeSelect.jsx"},{"name":"NativeSelectOptGroup","sourcePath":"components/forms/NativeSelect.jsx"},{"name":"NumberInput","sourcePath":"components/forms/NumberInput.jsx"},{"name":"Questionnaire","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireProgress","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireItem","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireTitle","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireDescription","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireChoices","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireChoice","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireInput","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireError","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireActions","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnairePrevious","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireSkip","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireNext","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireSubmit","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"RadioGroup","sourcePath":"components/forms/Radio.jsx"},{"name":"RadioGroupItem","sourcePath":"components/forms/Radio.jsx"},{"name":"Radio","sourcePath":"components/forms/Radio.jsx"},{"name":"Select","sourcePath":"components/forms/Select.jsx"},{"name":"SelectTrigger","sourcePath":"components/forms/Select.jsx"},{"name":"SelectValue","sourcePath":"components/forms/Select.jsx"},{"name":"SelectContent","sourcePath":"components/forms/Select.jsx"},{"name":"SelectGroup","sourcePath":"components/forms/Select.jsx"},{"name":"SelectLabel","sourcePath":"components/forms/Select.jsx"},{"name":"SelectSeparator","sourcePath":"components/forms/Select.jsx"},{"name":"SelectItem","sourcePath":"components/forms/Select.jsx"},{"name":"Slider","sourcePath":"components/forms/Slider.jsx"},{"name":"Switch","sourcePath":"components/forms/Switch.jsx"},{"name":"Textarea","sourcePath":"components/forms/Textarea.jsx"},{"name":"Toggle","sourcePath":"components/forms/Toggle.jsx"},{"name":"ToggleGroup","sourcePath":"components/forms/Toggle.jsx"},{"name":"ToggleGroupItem","sourcePath":"components/forms/Toggle.jsx"},{"name":"Icon","sourcePath":"components/icons/Icon.jsx"},{"name":"Counter","sourcePath":"components/marketing/Counter.jsx"},{"name":"FeatureGrid","sourcePath":"components/marketing/FeatureCard.jsx"},{"name":"FeatureCard","sourcePath":"components/marketing/FeatureCard.jsx"},{"name":"Hero","sourcePath":"components/marketing/Hero.jsx"},{"name":"HeroAccent","sourcePath":"components/marketing/Hero.jsx"},{"name":"LanguageSwitch","sourcePath":"components/marketing/LanguageSwitch.jsx"},{"name":"LegalDocument","sourcePath":"components/marketing/LegalDocument.jsx"},{"name":"Marquee","sourcePath":"components/marketing/Marquee.jsx"},{"name":"Reveal","sourcePath":"components/marketing/Reveal.jsx"},{"name":"Section","sourcePath":"components/marketing/Section.jsx"},{"name":"SectionHead","sourcePath":"components/marketing/Section.jsx"},{"name":"SiteFooter","sourcePath":"components/marketing/SiteFooter.jsx"},{"name":"SiteHeader","sourcePath":"components/marketing/SiteHeader.jsx"},{"name":"ThemeToggle","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"AccountCard","sourcePath":"components/navigation/AccountCard.jsx"},{"name":"Breadcrumb","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbList","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbItem","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbLink","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbPage","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbSeparator","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbEllipsis","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"Menubar","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarMenu","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarTrigger","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarContent","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarPortal","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarGroup","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarRadioGroup","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarLabel","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarSeparator","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarShortcut","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarItem","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarCheckboxItem","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarRadioItem","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarSub","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarSubTrigger","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarSubContent","sourcePath":"components/navigation/Menubar.jsx"},{"name":"NavigationMenu","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuList","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuItem","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuTrigger","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuContent","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuLink","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuIndicator","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuViewport","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"PageControl","sourcePath":"components/navigation/PageControl.jsx"},{"name":"Pagination","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationContent","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationItem","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationLink","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationPrevious","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationNext","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationEllipsis","sourcePath":"components/navigation/Pagination.jsx"},{"name":"SegmentedControl","sourcePath":"components/navigation/SegmentedControl.jsx"},{"name":"SideNav","sourcePath":"components/navigation/SideNav.jsx"},{"name":"SidebarProvider","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"Sidebar","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarTrigger","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarRail","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarInset","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarHeader","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarFooter","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarContent","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarGroup","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarGroupContent","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenu","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuItem","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuSub","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuSubItem","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarInput","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarSeparator","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarGroupLabel","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarGroupAction","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuButton","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuAction","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuBadge","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuSubButton","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuSkeleton","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SkipLink","sourcePath":"components/navigation/SkipLink.jsx"},{"name":"Steps","sourcePath":"components/navigation/Steps.jsx"},{"name":"TabBar","sourcePath":"components/navigation/TabBar.jsx"},{"name":"Tabs","sourcePath":"components/navigation/Tabs.jsx"},{"name":"TabsList","sourcePath":"components/navigation/Tabs.jsx"},{"name":"TabsTrigger","sourcePath":"components/navigation/Tabs.jsx"},{"name":"TabsContent","sourcePath":"components/navigation/Tabs.jsx"},{"name":"TopNav","sourcePath":"components/navigation/TopNav.jsx"},{"name":"Command","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandDialog","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandInput","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandList","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandEmpty","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandGroup","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandItem","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandShortcut","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandSeparator","sourcePath":"components/overlay/Command.jsx"},{"name":"ContextMenu","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuTrigger","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuPortal","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuContent","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuGroup","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuLabel","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuSeparator","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuShortcut","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuItem","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuCheckboxItem","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuRadioGroup","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuRadioItem","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuSub","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuSubTrigger","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuSubContent","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"Drawer","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerTrigger","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerPortal","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerClose","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerOverlay","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerContent","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerHeader","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerFooter","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerTitle","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerDescription","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DropdownMenu","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuTrigger","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuPortal","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuContent","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuGroup","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuLabel","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuSeparator","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuShortcut","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuItem","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuCheckboxItem","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuRadioGroup","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuRadioItem","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuSub","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuSubTrigger","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuSubContent","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"HoverCard","sourcePath":"components/overlay/HoverCard.jsx"},{"name":"HoverCardTrigger","sourcePath":"components/overlay/HoverCard.jsx"},{"name":"HoverCardContent","sourcePath":"components/overlay/HoverCard.jsx"},{"name":"Popover","sourcePath":"components/overlay/Popover.jsx"},{"name":"PopoverTrigger","sourcePath":"components/overlay/Popover.jsx"},{"name":"PopoverContent","sourcePath":"components/overlay/Popover.jsx"},{"name":"PopoverHeader","sourcePath":"components/overlay/Popover.jsx"},{"name":"PopoverTitle","sourcePath":"components/overlay/Popover.jsx"},{"name":"PopoverDescription","sourcePath":"components/overlay/Popover.jsx"},{"name":"Portal","sourcePath":"components/overlay/Portal.jsx"},{"name":"Sheet","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetTrigger","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetClose","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetContent","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetHeader","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetFooter","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetTitle","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetDescription","sourcePath":"components/overlay/Sheet.jsx"}],"publicHelpers":[{"name":"markerVariants","sourcePath":"components/ai/Marker.jsx"},{"name":"useMessageScroller","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"useMessageScrollerVisibility","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"useMessageScrollerScrollable","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"useChart","sourcePath":"components/data/Chart.jsx"},{"name":"badgeVariants","sourcePath":"components/display/Badge.jsx"},{"name":"useDirection","sourcePath":"components/display/Direction.jsx"},{"name":"toast","sourcePath":"components/feedback/Toast.jsx"},{"name":"buttonVariants","sourcePath":"components/forms/Button.jsx"},{"name":"buttonGroupVariants","sourcePath":"components/forms/ButtonGroup.jsx"},{"name":"useComboboxAnchor","sourcePath":"components/forms/Combobox.jsx"},{"name":"toggleVariants","sourcePath":"components/forms/Toggle.jsx"},{"name":"parseLegalInline","sourcePath":"components/marketing/LegalDocument.jsx"},{"name":"readThemePreference","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"resolveTheme","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"writeThemeCookie","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"writeThemePreference","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"applyTheme","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"swapTheme","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"themeInitScript","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"navigationMenuTriggerStyle","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"useSidebar","sourcePath":"components/navigation/Sidebar.jsx"}],"sourceHashes":{"components/ai/AgentRun.jsx":"6f065a543b59","components/ai/Bubble.jsx":"9532259df4c5","components/ai/ChatMessage.jsx":"7c90d3857cda","components/ai/Citation.jsx":"7bb8c178054b","components/ai/Confirmation.jsx":"b90e32af4f80","components/ai/Conversation.jsx":"53499d7fb835","components/ai/DocumentCard.jsx":"ac8211266fa7","components/ai/FeedbackBar.jsx":"ccb48d52aedf","components/ai/GeneratedImage.jsx":"0ebf327a7828","components/ai/Marker.jsx":"3ba9d3210f99","components/ai/Message.jsx":"7551262b2699","components/ai/MessageScroller.jsx":"8c92189cf96e","components/ai/ModelSelector.jsx":"1b60c88bb36c","components/ai/Player.jsx":"2388192ccd48","components/ai/PromptComposer.jsx":"5bf743baf810","components/ai/PromptSteps.jsx":"38ef4451a658","components/ai/Reasoning.jsx":"16a8c4d8d3ef","components/ai/RichComposer.jsx":"5c8e96c3123a","components/ai/Sandbox.jsx":"ab5f1de54b95","components/ai/SelectionQuote.jsx":"7345b51622e4","components/ai/SourceCard.jsx":"0786688cb119","components/ai/Suggestions.jsx":"c1e40348bd47","components/ai/Task.jsx":"973820c75d78","components/ai/Todo.jsx":"d3515ced8dae","components/ai/ToolCall.jsx":"2b8f87475568","components/ai/Transcript.jsx":"4617057c4b14","components/ai/UsageMeter.jsx":"00fdc6404e5d","components/ai/WebPreview.jsx":"089bcdc95c42","components/code/CodeBlock.jsx":"05f675b3c7ce","components/code/Console.jsx":"8274c6ec701f","components/code/CopyField.jsx":"be664d12431f","components/code/Diff.jsx":"5755926d9967","components/code/EnvList.jsx":"45c5ce873d3f","components/code/Exception.jsx":"b2fbc3c424ee","components/code/Terminal.jsx":"04af89d33f9e","components/data/BarChart.jsx":"cf4dfe0b8b26","components/data/Chart.jsx":"9e7f92b5440f","components/data/DonutChart.jsx":"cf6247f1087c","components/data/EmptyState.jsx":"619fd2d2abf4","components/data/KeyValueList.jsx":"7709582f927c","components/data/LineChart.jsx":"e8a80205f537","components/data/Skeleton.jsx":"4e6b3bb84387","components/data/Sparkline.jsx":"5f8f035c3536","components/data/Stat.jsx":"92b9c79825e6","components/data/StatusDot.jsx":"c27dfa6b00e6","components/data/Table.jsx":"8968f22aa51f","components/dates/Calendar.jsx":"008a8e998cce","components/dates/TimePicker.jsx":"fe3600752754","components/display/Accordion.jsx":"bebd791bdefd","components/display/AspectRatio.jsx":"d0db5f008a16","components/display/Avatar.jsx":"37c0008a5a85","components/display/Badge.jsx":"0d8d89a18c6b","components/display/Card.jsx":"931cf81fbe08","components/display/Carousel.jsx":"3fd37be4f8e2","components/display/Collapsible.jsx":"a17980e03445","components/display/Decor.jsx":"807df653c84d","components/display/Direction.jsx":"496b315ce934","components/display/Divider.jsx":"5e45b6ebf9a8","components/display/Item.jsx":"bffcc487f941","components/display/Kbd.jsx":"fe5bf3150fc5","components/display/Link.jsx":"a6c226c9f041","components/display/Resizable.jsx":"835e6b198a23","components/display/ScrollArea.jsx":"2157e7e04c79","components/display/Separator.jsx":"f2a070d3dd77","components/display/Tag.jsx":"f4bb8fa083fa","components/display/Timeline.jsx":"ad14fdfb0fb1","components/display/Toolbar.jsx":"4981f73aea57","components/display/TreeList.jsx":"f00e9b7b449d","components/feedback/Alert.jsx":"fb5b6f63d528","components/feedback/AlertDialog.jsx":"0088b6484e9a","components/feedback/Banner.jsx":"f53f5c314172","components/feedback/ConfirmDialog.jsx":"dd0042f6af61","components/feedback/Dialog.jsx":"e5011fd5e28b","components/feedback/Loader.jsx":"4fc5ac8c3104","components/feedback/Progress.jsx":"7d111a9a19be","components/feedback/Spinner.jsx":"9a01865b321c","components/feedback/Toast.jsx":"9ea7d64dded9","components/feedback/Tooltip.jsx":"a98ab6c33a05","components/files/Attachment.jsx":"99c7c0cb7534","components/files/FileDrop.jsx":"5895b02a8610","components/files/FileTile.jsx":"741aaf2f0dd0","components/files/FileTypeIcon.jsx":"2d4ae99e2cca","components/finance/PaymentCard.jsx":"0f6e45d12319","components/forms/Button.jsx":"0cbffa6d19e6","components/forms/ButtonGroup.jsx":"07ca6624effb","components/forms/ButtonTile.jsx":"aa1ae24500ff","components/forms/Checkbox.jsx":"1afc1d97e802","components/forms/Combobox.jsx":"33a81673f58a","components/forms/Field.jsx":"d319ab2daa7c","components/forms/IconButton.jsx":"c63acd884c4e","components/forms/Input.jsx":"67b8c3e7be3c","components/forms/InputGroup.jsx":"c0bead64583f","components/forms/InputOTP.jsx":"5841fe4d0f6b","components/forms/Label.jsx":"e578f162c6ca","components/forms/NativeSelect.jsx":"bed59129bf67","components/forms/NumberInput.jsx":"68aa0a78a2a5","components/forms/Questionnaire.jsx":"0f2db5d5be72","components/forms/Radio.jsx":"8f8ea67b2fd0","components/forms/Select.jsx":"f3c1c96f1ba8","components/forms/Slider.jsx":"a19e75869c62","components/forms/Switch.jsx":"2a49f58c460c","components/forms/Textarea.jsx":"0a2ccff0953b","components/forms/Toggle.jsx":"91244ef71c83","components/icons/Icon.jsx":"31861bb3664b","components/marketing/Counter.jsx":"75351126284e","components/marketing/FeatureCard.jsx":"1c3a15c5c169","components/marketing/Hero.jsx":"92cf415a6724","components/marketing/LanguageSwitch.jsx":"a02c9ca71364","components/marketing/LegalDocument.jsx":"24baadf131aa","components/marketing/Marquee.jsx":"789bc7d46eb3","components/marketing/Reveal.jsx":"3a0eed67379d","components/marketing/Section.jsx":"dd1d3eda277d","components/marketing/SiteFooter.jsx":"cf4695a2fa03","components/marketing/SiteHeader.jsx":"5b2c441ce1b7","components/marketing/ThemeToggle.jsx":"ec816e2bccf6","components/navigation/AccountCard.jsx":"54151f689e43","components/navigation/Breadcrumbs.jsx":"607db7ed9c96","components/navigation/Menubar.jsx":"8602029575d0","components/navigation/NavigationMenu.jsx":"f241cd67a30d","components/navigation/PageControl.jsx":"d4e5876596f6","components/navigation/Pagination.jsx":"2833ed5de5b3","components/navigation/SegmentedControl.jsx":"9b3b696dae01","components/navigation/SideNav.jsx":"3c4abcc4a60d","components/navigation/Sidebar.jsx":"4ebf3e053a82","components/navigation/SkipLink.jsx":"bccd54bd3d38","components/navigation/Steps.jsx":"d3ba46f61b19","components/navigation/TabBar.jsx":"f58b95a44ceb","components/navigation/Tabs.jsx":"832e3ba4a2ae","components/navigation/TopNav.jsx":"ffd9465ae123","components/overlay/Command.jsx":"fe39703aa897","components/overlay/ContextMenu.jsx":"5d399cd57bb8","components/overlay/Drawer.jsx":"144a23e8ff6f","components/overlay/DropdownMenu.jsx":"5f973bdf4955","components/overlay/HoverCard.jsx":"1cf9a5ec434a","components/overlay/Popover.jsx":"cea7646da99c","components/overlay/Portal.jsx":"0f1fdfed26e4","components/overlay/Sheet.jsx":"4984c7140078","components/runtime/runtime.jsx":"e85534c81967"},"inlinedExternals":[],"unexposedExports":[{"name":"computeDiff","sourcePath":"components/code/Diff.jsx"},{"name":"cssPct","sourcePath":"components/runtime/runtime.jsx"},{"name":"escapeLayerContext","sourcePath":"components/overlay/Portal.jsx"},{"name":"formatTime","sourcePath":"components/ai/Player.jsx"},{"name":"holdMs","sourcePath":"components/runtime/runtime.jsx"},{"name":"inertProp","sourcePath":"components/marketing/Marquee.jsx"},{"name":"injectButtonCss","sourcePath":"components/forms/Button.jsx"},{"name":"injectEfCss","sourcePath":"components/runtime/runtime.jsx"},{"name":"isElementOfType","sourcePath":"components/runtime/runtime.jsx"},{"name":"mergeRefs","sourcePath":"components/runtime/runtime.jsx"},{"name":"prefersReducedMotion","sourcePath":"components/runtime/runtime.jsx"},{"name":"renderLink","sourcePath":"components/runtime/runtime.jsx"},{"name":"safeHref","sourcePath":"components/runtime/runtime.jsx"},{"name":"styleRef","sourcePath":"components/runtime/runtime.jsx"},{"name":"styleRefUnder","sourcePath":"components/runtime/runtime.jsx"},{"name":"useAnchoredStyle","sourcePath":"components/overlay/Portal.jsx"},{"name":"useBusyHold","sourcePath":"components/runtime/runtime.jsx"},{"name":"useEscapeLayer","sourcePath":"components/overlay/Portal.jsx"},{"name":"useFieldProps","sourcePath":"components/forms/Field.jsx"},{"name":"useHydrated","sourcePath":"components/overlay/Portal.jsx"},{"name":"useIsoLayoutEffect","sourcePath":"components/runtime/runtime.jsx"},{"name":"usePresence","sourcePath":"components/runtime/runtime.jsx"},{"name":"useScrollLock","sourcePath":"components/overlay/Portal.jsx"},{"name":"useThemeState","sourcePath":"components/marketing/ThemeToggle.jsx"}]} */
 
 (() => {
 
@@ -417,6 +417,56 @@ function usePresence(open, ref) {
   };
 }
 /**
+ * A behaviour token in milliseconds (`--hold-spinner-delay`, `--hold-spinner-min`, `--guard-click`), read from the
+ * document so the web and the native apps wait the same time. Without CSS (jsdom, the server, a page that loads no
+ * tokens) it is the token's own value, passed as `fallback`. Lowercase: internal.
+ */
+function holdMs(name, fallback) {
+  if (typeof document === 'undefined' || typeof getComputedStyle !== 'function') return fallback;
+  const raw = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const match = /^([\d.]+)(ms|s)$/.exec(raw);
+  return match ? Number(match[1]) * (match[2] === 's' ? 1000 : 1) : fallback;
+}
+/**
+ * The wait gate of a busy control. `busy` is true from the moment `loading` turns on until the spinner has
+ * been shown for at least --hold-spinner-min. The spinner itself shows only after --hold-spinner-delay: a request that
+ * answers faster never flashes one, and once it shows it stays long enough to be read. Timers are cleared on unmount.
+ * Returns { busy, spinner }. Lowercase: internal.
+ */
+function useBusyHold(loading) {
+  const [spinner, setSpinner] = React.useState(false);
+  const shownAt = React.useRef(0);
+  const shown = React.useRef(false);
+  React.useEffect(() => {
+    if (loading) {
+      if (shown.current) return undefined;
+      const id = setTimeout(() => {
+        shown.current = true;
+        shownAt.current = Date.now();
+        setSpinner(true);
+      }, holdMs('--hold-spinner-delay', 300));
+      return () => clearTimeout(id);
+    }
+    if (!shown.current) return undefined;
+    const left = holdMs('--hold-spinner-min', 500) - (Date.now() - shownAt.current);
+    if (left <= 0) {
+      shown.current = false;
+      setSpinner(false);
+      return undefined;
+    }
+    const id = setTimeout(() => {
+      shown.current = false;
+      setSpinner(false);
+    }, left);
+    return () => clearTimeout(id);
+  }, [loading]);
+  // The spinner is the hold: a shown spinner keeps the button busy until it goes, so there is no render between loading ending and the hold starting.
+  return {
+    busy: Boolean(loading) || spinner,
+    spinner
+  };
+}
+/**
  * Point several refs at one node.
  *
  * A component that forwards a ref usually needs the same node itself — to
@@ -440,7 +490,7 @@ function mergeRefs(...refs) {
 function renderLink(linkComponent, props, ...children) {
   return React.createElement(props.href === undefined ? 'a' : linkComponent || 'a', props, ...children);
 }
-Object.assign(__ds_scope, { injectEfCss, cssPct, styleRef, styleRefUnder, useIsoLayoutEffect, isElementOfType, safeHref, prefersReducedMotion, usePresence, mergeRefs, renderLink });
+Object.assign(__ds_scope, { injectEfCss, cssPct, styleRef, styleRefUnder, useIsoLayoutEffect, isElementOfType, safeHref, prefersReducedMotion, usePresence, holdMs, useBusyHold, mergeRefs, renderLink });
 })(); } catch (e) { __ds_ns.__errors.push({ path: "components/runtime/runtime.jsx", error: String((e && e.message) || e) }); }
 
 // components/ai/AgentRun.jsx
@@ -465,12 +515,13 @@ const CSS = `
 .ef-agentrun__step--pending .ef-agentrun__title{color:var(--text-muted);font-weight:500}
 .ef-agentrun__time{margin-inline-start:auto;font-family:var(--font-mono);font-size:var(--text-2xs);color:var(--text-muted);flex:none}
 .ef-agentrun__detail{font-size:var(--text-sm);line-height:1.55;color:var(--text-secondary);margin-top:var(--space-1)}
-.ef-agentrun__toggle{display:inline-flex;align-items:center;gap:var(--gap-label-icon);border:none;background:none;padding:0;cursor:pointer;font-family:var(--font-sans);font-size:var(--text-xs);font-weight:500;color:var(--text-muted);margin-top:var(--space-1)}
+.ef-agentrun__toggle{display:inline-flex;align-items:center;gap:var(--gap-label-icon);border:none;background:none;padding:0;cursor:pointer;font-family:var(--font-sans);font-size:var(--text-xs);font-weight:500;color:var(--text-muted);margin-top:var(--space-1);transition:color var(--dur-fast) var(--ease-enter),background-color var(--dur-fast) var(--ease-enter)}
 @media (hover:hover){.ef-agentrun__toggle:hover{color:var(--text-primary)}}
 .ef-agentrun__toggle:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-agentrun__toggle .ef-agentrun__tchev{display:inline-flex;transition:transform var(--dur-base) var(--ease-enter)}
 .ef-agentrun__toggle--open .ef-agentrun__tchev{transform:rotate(180deg)}
 .ef-agentrun__panel{margin-top:var(--space-2);display:flex;flex-direction:column;gap:var(--space-2)}
+.ef-agentrun__toggle:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 function AgentRun({
   steps = [],
@@ -566,6 +617,7 @@ const CSS = `
 .ef-bubble__reactions[data-side="bottom"]{inset-block-end:0;transform:translateY(75%)}
 .ef-bubble__reactions[data-align="start"]{inset-inline-start:12px}
 .ef-bubble__reactions[data-align="end"]{inset-inline-end:12px}
+.ef-bubble__content:is(button,a):active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){filter:brightness(var(--ef-press-brightness))}
 `;
 function classes(base, className) {
   return base + (className ? ` ${className}` : '');
@@ -645,7 +697,7 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 const CSS = `
 .ef-citation__pop-title,.ef-citation__pop-desc{display:block}
 .ef-citation__pop-nav{display:flex}
-.ef-citation{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;padding:0 var(--space-1);margin:0 1px;vertical-align:super;border-radius:var(--radius-xs);border:1px solid var(--accent-subtle-border);background:var(--accent-subtle);color:var(--accent-subtle-fg);font-family:var(--font-mono);font-size:10px;font-weight:600;text-decoration:none;cursor:pointer;line-height:1}
+.ef-citation{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;padding:0 var(--space-1);margin:0 1px;vertical-align:super;border-radius:var(--radius-xs);border:1px solid var(--accent-subtle-border);background:var(--accent-subtle);color:var(--accent-subtle-fg);font-family:var(--font-mono);font-size:10px;font-weight:600;text-decoration:none;cursor:pointer;line-height:1;transition:border-color var(--dur-fast) var(--ease-enter),background-color var(--dur-fast) var(--ease-enter)}
 @media (hover:hover){.ef-citation:hover{border-color:var(--accent-subtle-fg)}}
 .ef-citation:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-citation__wrap{position:relative;display:inline}
@@ -658,7 +710,7 @@ const CSS = `
 .ef-citation__pop-title{font-size:var(--text-md);font-weight:600;color:var(--text-primary);line-height:1.4;margin-top:var(--space-1)}
 .ef-citation__pop-desc{font-size:var(--text-sm);line-height:1.55;color:var(--text-secondary);margin-top:var(--space-1);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .ef-citation__pop-nav{display:flex;align-items:center;gap:var(--space-1);margin-top:var(--space-2);padding-top:var(--space-2);border-top:1px solid var(--border-default)}
-.ef-citation__pop-btn{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border:1px solid var(--border-default);border-radius:var(--radius-sm);background:none;cursor:pointer;color:var(--text-secondary)}
+.ef-citation__pop-btn{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border:1px solid var(--border-default);border-radius:var(--radius-sm);background:none;cursor:pointer;color:var(--text-secondary);transition:color var(--dur-fast) var(--ease-enter),background-color var(--dur-fast) var(--ease-enter)}
 @media (hover:hover){.ef-citation__pop-btn:hover{color:var(--text-primary);background:var(--surface-subtle)}}
 .ef-citation__pop-count{margin-inline-start:auto;font-family:var(--font-mono);font-size:var(--text-2xs);color:var(--text-muted)}
 .ef-sources{display:flex;flex-direction:column;border:1px solid var(--border-default);border-radius:var(--radius-md);overflow:hidden}
@@ -673,6 +725,8 @@ const CSS = `
 .ef-sources__ext{flex:none;display:inline-flex;color:var(--text-muted)}
 @media (pointer:coarse){.ef-citation__pop-btn{min-width:var(--tap-min);min-height:var(--tap-min)}}
 @media (prefers-reduced-motion:reduce){.ef-citation__pop{--ef-motion-guard:var(--dur-fast);animation-name:ef-reduce-fade}}
+.ef-citation:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
+.ef-citation__pop-btn:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 // Source and preview URLs usually come from model or tool output, so a
 // javascript:, vbscript: or data: URL must never reach an href or iframe src.
@@ -840,6 +894,7 @@ const CSS = `
 .ef-confirm__status--approved{color:var(--success-600,var(--text-secondary))}
 .ef-confirm__status--rejected{color:var(--text-muted)}
 @media (pointer:coarse){.ef-confirm__btn{min-height:var(--tap-min)}}
+.ef-confirm__btn:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 function Confirmation({
   title,
@@ -912,7 +967,7 @@ const CSS = `
 .ef-conversation__viewport{overflow-y:auto;overscroll-behavior:contain;flex:1;min-height:0}
 .ef-conversation__viewport:focus-visible{outline:2px solid var(--focus-ring-color);outline-offset:-2px}
 .ef-conversation__inner{display:flex;flex-direction:column;gap:var(--space-5)}
-.ef-conversation__jump{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;display:inline-flex;align-items:center;gap:var(--space-2);height:30px;padding:0 var(--space-3);border-radius:var(--radius-full);border:1px solid var(--border-strong);background:var(--surface-card);box-shadow:var(--shadow-md);cursor:pointer;font-family:var(--font-sans);font-size:var(--text-sm);font-weight:500;color:var(--text-secondary);z-index:5;animation:ef-conversation-in var(--dur-fast) var(--ease-enter)}
+.ef-conversation__jump{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;display:inline-flex;align-items:center;gap:var(--space-2);height:30px;padding:0 var(--space-3);border-radius:var(--radius-full);border:1px solid var(--border-strong);background:var(--surface-card);box-shadow:var(--shadow-md);cursor:pointer;font-family:var(--font-sans);font-size:var(--text-sm);font-weight:500;color:var(--text-secondary);z-index:5;animation:ef-conversation-in var(--dur-fast) var(--ease-enter);transition:color var(--dur-fast) var(--ease-enter),background-color var(--dur-fast) var(--ease-enter)}
 @media (hover:hover){.ef-conversation__jump:hover{color:var(--text-primary)}}
 .ef-conversation__jump:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 @keyframes ef-conversation-in{from{opacity:0;transform:translateX(-50%) translateY(4px)}}
@@ -921,6 +976,7 @@ const CSS = `
 @media (prefers-reduced-motion:no-preference){.ef-conversation__jump[data-state="closed"]{animation:ef-conversation-out var(--dur-fast) var(--ease-exit) forwards}}
 @media (pointer:coarse){.ef-conversation__jump{min-height:var(--tap-min)}}
 @media (prefers-reduced-motion:reduce){.ef-conversation__jump{--ef-motion-guard:var(--dur-fast);animation-name:ef-reduce-fade}}
+.ef-conversation__jump:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 const Conversation = React.forwardRef(function Conversation({
   height = 420,
@@ -1028,6 +1084,7 @@ const CSS = `
 @media (pointer:coarse){.ef-doccard__btn{min-width:var(--tap-min);min-height:var(--tap-min)}}
 /* Reduced motion: nothing moves or resizes; the end state is shown at once. */
 @media (prefers-reduced-motion:reduce){.ef-doccard__win{transition:none}}
+.ef-doccard__btn:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 function DocumentCard({
   title,
@@ -1124,6 +1181,7 @@ const CSS = `
 .ef-feedback__sep{width:1px;height:14px;background:var(--border-default);margin:0 var(--space-1)}
 .ef-feedback__note{font-size:var(--text-xs);color:var(--text-muted);margin-inline-start:var(--space-2)}
 @media (pointer:coarse){.ef-feedback__btn{min-width:var(--tap-min);min-height:var(--tap-min)}}
+.ef-feedback__btn:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 function FeedbackBar({
   onFeedback,
@@ -1230,9 +1288,11 @@ const CSS = `
 .ef-genimg__act{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:none;cursor:pointer;color:var(--text-on-media);background:var(--media-scrim-soft);border-radius:var(--radius-sm);backdrop-filter:blur(2px);transition:background var(--dur-fast) var(--ease-enter)}
 @media (hover:hover){.ef-genimg__act:hover{background:var(--media-scrim-strong)}}
 .ef-genimg__act:focus-visible{outline:none;box-shadow:var(--focus-ring)}
-.ef-genimg__retry{display:inline-flex;align-items:center;gap:var(--space-2);padding:var(--space-2) var(--space-3);border:1px solid var(--border-strong);border-radius:var(--radius-full);background:var(--surface-card);cursor:pointer;font-family:var(--font-sans);font-size:var(--text-sm);font-weight:var(--weight-semibold);color:var(--text-primary)}
+.ef-genimg__retry{display:inline-flex;align-items:center;gap:var(--space-2);padding:var(--space-2) var(--space-3);border:1px solid var(--border-strong);border-radius:var(--radius-full);background:var(--surface-card);cursor:pointer;font-family:var(--font-sans);font-size:var(--text-sm);font-weight:var(--weight-semibold);color:var(--text-primary);transition:background-color var(--dur-fast) var(--ease-enter)}
 .ef-genimg__err{color:var(--status-danger-text)}
 @media (pointer:coarse){.ef-genimg__act{min-width:var(--tap-min);min-height:var(--tap-min)}}
+.ef-genimg__act:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:color-mix(in srgb,currentColor 14%,transparent)}
+.ef-genimg__retry:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 function GeneratedImage({
   status = 'complete',
@@ -1316,9 +1376,10 @@ const CSS = `
 .ef-marker--separator::before,.ef-marker--separator::after{content:"";height:1px;min-width:12px;flex:1;background:var(--border-default)}
 .ef-marker__icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;color:var(--text-muted)}
 .ef-marker__content{min-width:0;overflow-wrap:anywhere}
-.ef-marker:is(a,button){border:0;background:transparent;color:var(--text-link);cursor:pointer;text-decoration:none}
+.ef-marker:is(a,button){border:0;background:transparent;color:var(--text-link);cursor:pointer;text-decoration:none;transition:color var(--dur-fast) var(--ease-enter)}
 @media (hover:hover){.ef-marker:is(a,button):hover{text-decoration:none;color:var(--text-link-hover)}}
 .ef-marker:is(a,button):focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.ef-marker:is(a,button):active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){color:var(--text-link-hover)}
 `;
 function joinClasses(...classes) {
   return classes.filter(Boolean).join(' ');
@@ -1490,6 +1551,7 @@ const CSS = `
 @media (pointer:coarse){.ef-message-scroller__button{min-width:var(--tap-min);min-height:var(--tap-min)}}
 /* Reduced motion: nothing moves or resizes; the end state is shown at once. */
 @media (prefers-reduced-motion:reduce){.ef-message-scroller__button{transition:opacity var(--dur-fast) var(--ease-enter),background var(--dur-fast) var(--ease-enter)}}
+.ef-message-scroller__button:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 const MessageScrollerContext = React.createContext(null);
 const join = (...values) => values.filter(Boolean).join(' ');
@@ -1797,6 +1859,7 @@ const CSS = `
 @media (pointer:coarse){.ef-player__btn{min-width:var(--tap-min);min-height:var(--tap-min)}}
 /* The accent edge is an inset shadow, which forced colours drop: an outline in a system colour keeps it. */
 @media (forced-colors:active){.ef-player__play{outline:1px solid ButtonText}}
+.ef-player__btn:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 function formatTime(s, hint) {
   const t = Math.max(0, Math.floor(s || 0));
@@ -2004,16 +2067,18 @@ const CSS = `
 .ef-promptsteps:focus{outline:none}
 .ef-promptsteps:focus-visible{box-shadow:var(--focus-ring)}
 .ef-promptsteps__q{padding:var(--space-2) var(--space-3) var(--space-2);font-size:var(--text-md);font-weight:var(--weight-semibold);color:var(--text-primary)}
-.ef-promptsteps__opt{display:flex;align-items:center;gap:var(--space-3);width:100%;padding:var(--space-2) var(--space-3);border:none;background:none;cursor:pointer;text-align:start;border-radius:var(--radius-sm);font-family:var(--font-sans);font-size:var(--text-md);color:var(--text-secondary)}
+.ef-promptsteps__opt{display:flex;align-items:center;gap:var(--space-3);width:100%;padding:var(--space-2) var(--space-3);border:none;background:none;cursor:pointer;text-align:start;border-radius:var(--radius-sm);font-family:var(--font-sans);font-size:var(--text-md);color:var(--text-secondary);transition:background-color var(--dur-fast) var(--ease-enter)}
 .ef-promptsteps__opt--hi{background:var(--surface-sunken);color:var(--text-primary)}
 .ef-promptsteps__num{flex:none;width:14px;font-variant-numeric:tabular-nums;color:var(--text-muted);font-size:var(--text-sm)}
 .ef-promptsteps__other{flex:1;min-width:0;border:none;background:none;outline:none;font-family:var(--font-sans);font-size:var(--text-md);color:var(--text-primary);padding:0}
 .ef-promptsteps__other::placeholder{color:var(--text-muted)}
 .ef-promptsteps__foot{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-2) var(--space-3) var(--space-1);font-size:var(--text-xs);color:var(--text-muted)}
-.ef-promptsteps__back{display:inline-flex;align-items:center;gap:var(--space-1);border:none;background:none;cursor:pointer;padding:var(--space-0-5) var(--space-2);margin-inline-start:calc(-1 * var(--space-2));border-radius:var(--radius-sm);font-family:var(--font-sans);font-size:var(--text-xs);color:var(--text-muted)}
+.ef-promptsteps__back{display:inline-flex;align-items:center;gap:var(--space-1);border:none;background:none;cursor:pointer;padding:var(--space-0-5) var(--space-2);margin-inline-start:calc(-1 * var(--space-2));border-radius:var(--radius-sm);font-family:var(--font-sans);font-size:var(--text-xs);color:var(--text-muted);transition:color var(--dur-fast) var(--ease-enter),background-color var(--dur-fast) var(--ease-enter)}
 @media (hover:hover){.ef-promptsteps__back:hover{color:var(--text-primary)}}
 .ef-promptsteps__kbd{margin-inline-start:auto;display:inline-flex;align-items:center;gap:var(--space-1)}
 .ef-promptsteps__kbd kbd{padding:1px var(--space-2);border:1px solid var(--border-default);border-radius:var(--radius-sm);background:var(--surface-subtle);font-family:var(--font-sans);font-size:var(--text-2xs);color:var(--text-secondary)}
+.ef-promptsteps__opt:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
+.ef-promptsteps__back:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 function PromptSteps({
   steps = [],
@@ -2166,7 +2231,7 @@ try { (() => {
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 const CSS = `
 .ef-reasoning{border:1px solid var(--border-default);border-radius:var(--radius-md);background:var(--surface-subtle);overflow:hidden}
-.ef-reasoning__head{display:flex;align-items:center;gap:var(--space-2);width:100%;padding:var(--space-2) var(--space-3);border:none;background:none;cursor:pointer;text-align:start;font-family:var(--font-sans);font-size:var(--text-sm);font-weight:500;color:var(--text-secondary)}
+.ef-reasoning__head{display:flex;align-items:center;gap:var(--space-2);width:100%;padding:var(--space-2) var(--space-3);border:none;background:none;cursor:pointer;text-align:start;font-family:var(--font-sans);font-size:var(--text-sm);font-weight:500;color:var(--text-secondary);transition:background-color var(--dur-fast) var(--ease-enter)}
 .ef-reasoning__head:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-reasoning__glyph{display:inline-flex;color:var(--text-muted)}
 .ef-reasoning--streaming .ef-reasoning__glyph{animation:ef-reasoning-pulse 1.2s var(--ease-enter) infinite}
@@ -2174,6 +2239,7 @@ const CSS = `
 .ef-reasoning__chev{margin-inline-start:auto;display:inline-flex;color:var(--text-muted);transition:transform var(--dur-base) var(--ease-enter)}
 .ef-reasoning--open .ef-reasoning__chev{transform:rotate(180deg)}
 .ef-reasoning__body{padding:var(--space-0-5) var(--space-4) var(--space-3);font-size:var(--text-md);line-height:1.65;color:var(--text-secondary);white-space:pre-wrap;border-top:1px dashed var(--border-default);padding-top:var(--space-3);margin:0 0}
+.ef-reasoning__head:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 function Reasoning({
   streaming,
@@ -2237,12 +2303,14 @@ const CSS = `
 .ef-richcomposer__send:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-richcomposer__pop{position:absolute;bottom:calc(100% + 6px);inset-inline:0;z-index:40;max-height:260px;overflow-y:auto;padding:var(--space-1);border:1px solid var(--border-default);border-radius:var(--radius-md);background:var(--surface-card);box-shadow:var(--shadow-lg)}
 .ef-richcomposer__group{padding:var(--space-2) var(--space-3) var(--space-1);font-size:var(--text-2xs);font-weight:var(--weight-semibold);letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted)}
-.ef-richcomposer__item{display:flex;align-items:center;gap:var(--space-2);width:100%;padding:var(--space-2) var(--space-3);border:none;background:none;cursor:pointer;text-align:start;border-radius:var(--radius-sm);font-family:var(--font-sans);font-size:var(--text-md);color:var(--text-primary)}
+.ef-richcomposer__item{display:flex;align-items:center;gap:var(--space-2);width:100%;padding:var(--space-2) var(--space-3);border:none;background:none;cursor:pointer;text-align:start;border-radius:var(--radius-sm);font-family:var(--font-sans);font-size:var(--text-md);color:var(--text-primary);transition:background-color var(--dur-fast) var(--ease-enter)}
 .ef-richcomposer__item--hi{background:var(--surface-sunken)}
 .ef-richcomposer__itemicon{display:inline-flex;flex:none;color:var(--text-muted)}
 .ef-richcomposer__itemdesc{margin-inline-start:auto;font-size:var(--text-xs);color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ef-richcomposer__empty{padding:var(--space-2) var(--space-3);font-size:var(--text-sm);color:var(--text-muted)}
 @media (pointer:coarse){.ef-richcomposer__send{min-width:var(--tap-min);min-height:var(--tap-min)}}
+.ef-richcomposer__send:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--accent-active)}
+.ef-richcomposer__item:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 function findTrigger(root) {
   const s = window.getSelection();
@@ -2480,7 +2548,7 @@ const CSS = `
 .ef-sandbox{border:1px solid var(--border-default);border-radius:var(--radius-md);background:var(--surface-card);overflow:hidden;font-family:var(--font-sans);transition:border-color var(--dur-fast) var(--ease-enter),box-shadow var(--dur-fast) var(--ease-enter)}
 .ef-sandbox--busy{border-color:var(--accent-subtle-border);box-shadow:0 0 0 3px var(--accent-subtle)}
 .ef-sandbox--danger{border-color:var(--status-danger-border);box-shadow:0 0 0 3px var(--status-danger-bg)}
-.ef-sandbox__head{display:flex;align-items:center;gap:var(--space-2);width:100%;padding:var(--space-3) var(--space-4);border:none;background:none;cursor:pointer;text-align:start;font-family:inherit}
+.ef-sandbox__head{display:flex;align-items:center;gap:var(--space-2);width:100%;padding:var(--space-3) var(--space-4);border:none;background:none;cursor:pointer;text-align:start;font-family:inherit;transition:background-color var(--dur-fast) var(--ease-enter)}
 .ef-sandbox__head:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-sandbox__chev{display:inline-flex;color:var(--text-muted);transition:transform var(--dur-base) var(--ease-enter)}
 .ef-sandbox--open .ef-sandbox__chev{transform:rotate(90deg)}
@@ -2494,13 +2562,15 @@ const CSS = `
 .ef-sandbox__clip{overflow:hidden;min-height:0}
 .ef-sandbox__inner{border-top:1px solid var(--border-default)}
 .ef-sandbox__tabs{display:flex;gap:var(--space-5);padding:0 var(--space-4);border-bottom:1px solid var(--border-default)}
-.ef-sandbox__tab{display:inline-flex;align-items:center;gap:var(--space-2);height:var(--control-h-md);border:none;background:none;cursor:pointer;font-family:var(--font-sans);font-size:var(--text-sm);font-weight:var(--weight-semibold);color:var(--text-muted);border-bottom:2px solid transparent;margin-bottom:-1px;transition:color var(--dur-fast) var(--ease-enter),border-color var(--dur-fast) var(--ease-enter)}
+.ef-sandbox__tab{display:inline-flex;align-items:center;gap:var(--space-2);height:var(--control-h-md);border:none;background:none;cursor:pointer;font-family:var(--font-sans);font-size:var(--text-sm);font-weight:var(--weight-semibold);color:var(--text-muted);border-bottom:2px solid transparent;margin-bottom:-1px;transition:color var(--dur-fast) var(--ease-enter),border-color var(--dur-fast) var(--ease-enter),background-color var(--dur-fast) var(--ease-enter)}
 @media (hover:hover){.ef-sandbox__tab:hover{color:var(--text-primary)}}
 .ef-sandbox__tab--on{color:var(--text-primary);border-bottom-color:var(--accent-edge)}
 .ef-sandbox__tab:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-sandbox__panel{padding:var(--space-3) var(--space-4);font-family:var(--font-mono);font-size:var(--text-sm);line-height:1.7;color:var(--text-secondary);overflow-x:auto}
 .ef-sandbox__panel pre{margin:0;white-space:pre-wrap;word-break:break-word}
 @media (pointer:coarse){.ef-sandbox__tab{min-height:var(--tap-min)}}
+.ef-sandbox__head:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
+.ef-sandbox__tab:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 const STATES = {
   busy: 'Running',
@@ -2584,6 +2654,7 @@ const CSS = `
 @media (hover:hover){.ef-selq__btn:hover{color:var(--text-primary);background:var(--surface-subtle)}}
 .ef-selq__btn:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-selq__sep{width:1px;height:16px;background:var(--border-default);margin:0 var(--space-1)}
+.ef-selq__btn:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 function SelectionQuote({
   children,
@@ -2703,7 +2774,7 @@ try { (() => {
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 const CSS = `
 .ef-sourcecard{display:flex;flex-direction:column;overflow-wrap:break-word;gap:var(--space-2);padding:var(--space-3);border:1px solid var(--border-default);border-radius:var(--radius-md);background:var(--surface-card);text-decoration:none;color:inherit;transition:border-color var(--dur-fast) var(--ease-enter),background var(--dur-fast) var(--ease-enter)}
-a.ef-sourcecard{cursor:pointer}
+a.ef-sourcecard{cursor:pointer;transition:border-color var(--dur-fast) var(--ease-enter),background-color var(--dur-fast) var(--ease-enter)}
 @media (hover:hover){a.ef-sourcecard:hover{border-color:var(--border-strong);background:var(--surface-subtle)}}
 a.ef-sourcecard:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-sourcecard--plain{border-color:transparent;background:transparent;padding:var(--space-2) var(--space-3)}
@@ -2713,6 +2784,7 @@ a.ef-sourcecard:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-sourcecard__domain img{width:14px;height:14px;border-radius:var(--radius-full)}
 .ef-sourcecard__title{font-size:var(--text-md);font-weight:var(--weight-semibold);color:var(--text-primary);line-height:1.4}
 .ef-sourcecard__desc{font-size:var(--text-sm);color:var(--text-muted);line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+a.ef-sourcecard:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 // Model-supplied URL: only http(s), mailto and relative pass (see Citation.jsx).
 function safeUrl(url) {
@@ -2777,6 +2849,7 @@ const CSS = `
 @media (hover:hover){.ef-suggestion:hover{color:var(--text-primary);border-color:var(--text-muted);background:var(--surface-subtle)}}
 .ef-suggestion:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-suggestion__icon{display:inline-flex;color:var(--text-muted)}
+.ef-suggestion:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 function Suggestions({
   items = [],
@@ -2864,7 +2937,7 @@ try { (() => {
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 const CSS = `
 .ef-todo{border:1px solid var(--border-default);border-radius:var(--radius-md);background:var(--surface-card);font-family:var(--font-sans)}
-.ef-todo__head{display:flex;align-items:center;gap:var(--space-2);width:100%;padding:var(--space-3) var(--space-4);border:none;background:none;cursor:pointer;text-align:start;font-family:inherit}
+.ef-todo__head{display:flex;align-items:center;gap:var(--space-2);width:100%;padding:var(--space-3) var(--space-4);border:none;background:none;cursor:pointer;text-align:start;font-family:inherit;transition:background-color var(--dur-fast) var(--ease-enter)}
 .ef-todo__head:focus-visible{outline:none;box-shadow:var(--focus-ring);border-radius:var(--radius-md)}
 .ef-todo__glyph{display:inline-flex;color:var(--text-muted)}
 .ef-todo__title{flex:1;min-width:0;font-size:var(--text-md);font-weight:var(--weight-semibold);color:var(--text-primary)}
@@ -2883,6 +2956,7 @@ const CSS = `
 @keyframes ef-todo-spin{to{transform:rotate(360deg)}}
 .ef-todo__text{min-width:0;color:var(--text-primary);line-height:1.55;transition:color var(--dur-fast) var(--ease-enter)}
 .ef-todo__item--done .ef-todo__text{color:var(--text-muted);text-decoration:line-through}
+.ef-todo__head:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 function Todo({
   title = 'Tasks',
@@ -2956,7 +3030,7 @@ const CSS = `
 .ef-toolcall--approval{border-color:var(--accent-subtle-border);box-shadow:0 0 0 2px var(--accent-subtle)}
 .ef-toolcall--busy{border-color:var(--accent-subtle-border)}
 .ef-toolcall--danger{border-color:var(--danger-300,var(--danger-600))}
-.ef-toolcall__head{display:flex;align-items:center;gap:var(--space-2);width:100%;padding:var(--space-2) var(--space-3);border:none;background:none;cursor:pointer;text-align:start;font-family:var(--font-mono);font-size:var(--text-sm);color:var(--text-primary)}
+.ef-toolcall__head{display:flex;align-items:center;gap:var(--space-2);width:100%;padding:var(--space-2) var(--space-3);border:none;background:none;cursor:pointer;text-align:start;font-family:var(--font-mono);font-size:var(--text-sm);color:var(--text-primary);transition:background-color var(--dur-fast) var(--ease-enter)}
 .ef-toolcall__head:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-toolcall--pending .ef-toolcall__head{animation:ef-toolcall-pulse 1.4s var(--ease-enter) infinite}
 @keyframes ef-toolcall-pulse{0%,100%{opacity:1}50%{opacity:var(--ef-pulse-floor)}}
@@ -2990,6 +3064,8 @@ const CSS = `
 @media (hover:hover){.ef-toolcall__btn--accept:hover{background:var(--accent-hover)}}
 .ef-toolcall__btn:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 @media (pointer:coarse){.ef-toolcall__btn{min-height:var(--tap-min)}}
+.ef-toolcall__head:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
+.ef-toolcall__btn:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 const STATES = {
   pending: 'Queued',
@@ -3105,13 +3181,13 @@ const CSS = `
 .ef-transcript{display:flex;flex-direction:column;border:1px solid var(--border-default);border-radius:var(--radius-md);background:var(--surface-card);overflow:hidden;font-family:var(--font-sans)}
 .ef-transcript__head{display:flex;align-items:center;gap:var(--space-2);padding:var(--space-3) var(--space-4);border-bottom:1px solid var(--border-default)}
 .ef-transcript__title{flex:1;min-width:0;font-size:var(--text-md);font-weight:var(--weight-semibold);color:var(--text-primary)}
-.ef-transcript__auto{display:inline-flex;align-items:center;gap:var(--space-2);border:1px solid var(--border-default);background:none;cursor:pointer;padding:var(--space-1) var(--space-3);border-radius:var(--radius-full);font-family:var(--font-sans);font-size:var(--text-xs);color:var(--text-muted);transition:color var(--dur-fast) var(--ease-enter),border-color var(--dur-fast) var(--ease-enter)}
+.ef-transcript__auto{display:inline-flex;align-items:center;gap:var(--space-2);border:1px solid var(--border-default);background:none;cursor:pointer;padding:var(--space-1) var(--space-3);border-radius:var(--radius-full);font-family:var(--font-sans);font-size:var(--text-xs);color:var(--text-muted);transition:color var(--dur-fast) var(--ease-enter),border-color var(--dur-fast) var(--ease-enter),background-color var(--dur-fast) var(--ease-enter)}
 .ef-transcript__auto--on{color:var(--text-primary);border-color:var(--border-strong)}
 .ef-transcript__auto:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-transcript__scroll{height:var(--ef-transcript-h,280px);overflow-y:auto;padding:var(--space-1)}
 .ef-transcript__item{display:flex;gap:var(--space-3);padding:var(--space-2) var(--space-3);border-radius:var(--radius-sm);transition:background var(--dur-fast) var(--ease-enter)}
 .ef-transcript__item--active{background:var(--surface-sunken)}
-.ef-transcript__time{flex:none;border:none;background:none;padding:0;cursor:pointer;font-family:var(--font-mono);font-size:var(--text-2xs);color:var(--text-muted);font-variant-numeric:tabular-nums;line-height:1.9;transition:color var(--dur-fast) var(--ease-enter)}
+.ef-transcript__time{flex:none;border:none;background:none;padding:0;cursor:pointer;font-family:var(--font-mono);font-size:var(--text-2xs);color:var(--text-muted);font-variant-numeric:tabular-nums;line-height:1.9;transition:color var(--dur-fast) var(--ease-enter),background-color var(--dur-fast) var(--ease-enter)}
 @media (hover:hover){.ef-transcript__time:hover{color:var(--text-primary)}}
 .ef-transcript__time:focus-visible{outline:none;box-shadow:var(--focus-ring);border-radius:var(--radius-xs)}
 .ef-transcript__item--active .ef-transcript__time{color:var(--text-link)}
@@ -3121,6 +3197,8 @@ const CSS = `
 .ef-transcript__word{transition:color var(--dur-fast) var(--ease-standard)}
 .ef-transcript__word--played{color:var(--text-primary)}
 .ef-transcript__text--interim{font-style:italic;color:var(--text-muted)}
+.ef-transcript__auto:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
+.ef-transcript__time:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 function Transcript({
   title = 'Transcript',
@@ -3317,6 +3395,7 @@ const CSS = `
 @media (pointer:coarse){.ef-webprev__btn{min-width:var(--tap-min);min-height:var(--tap-min)}}
 /* Reduced motion: nothing moves or resizes; the end state is shown at once. */
 @media (prefers-reduced-motion:reduce){.ef-webprev__frame,.ef-webprev__fake{transition:none}}
+.ef-webprev__btn:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 // Model-supplied URL: only http(s), mailto and relative pass (see Citation.jsx).
 function safeUrl(url) {
@@ -3488,7 +3567,7 @@ const CSS = `
 .ef-code{position:relative;background:var(--surface-code);border:1px solid var(--border-code);border-radius:var(--radius-md);overflow:hidden}
 .ef-code__head{display:flex;align-items:center;padding:var(--space-2) var(--space-2) var(--space-2) var(--space-4);border-bottom:1px solid var(--code-divider)}
 .ef-code__lang{font-family:var(--font-mono);font-size:var(--text-2xs);color:var(--code-ink-subtle)}
-.ef-code__copy{margin-inline-start:auto;display:inline-flex;min-height:var(--control-h-xs);align-items:center;gap:var(--space-1);border:none;background:none;cursor:pointer;color:var(--code-ink-muted);font-family:var(--font-sans);font-size:var(--text-xs);font-weight:var(--weight-semibold);padding:var(--space-1) var(--space-2);border-radius:var(--radius-sm);transition:color var(--dur-fast) var(--ease-enter)}
+.ef-code__copy{margin-inline-start:auto;display:inline-flex;min-height:var(--control-h-xs);align-items:center;gap:var(--space-1);border:none;background:none;cursor:pointer;color:var(--code-ink-muted);font-family:var(--font-sans);font-size:var(--text-xs);font-weight:var(--weight-semibold);padding:var(--space-1) var(--space-2);border-radius:var(--radius-sm);transition:color var(--dur-fast) var(--ease-enter),background-color var(--dur-fast) var(--ease-enter)}
 @media (hover:hover){.ef-code__copy:hover{color:var(--code-ink-bright)}}
 .ef-code__copy--done{color:var(--success-on-dark)}
 .ef-code__copy--failed{color:var(--danger-on-dark)}
@@ -3497,11 +3576,13 @@ const CSS = `
 .ef-code pre{margin:0;padding:var(--space-4) var(--space-4);overflow-x:auto;font-family:var(--font-mono);font-size:var(--text-sm);line-height:1.6;color:var(--text-code)}
 .ef-code__win{position:relative;overflow:hidden;transition:height var(--dur-slow) var(--ease-enter)}
 .ef-code__fade{position:absolute;inset-inline:0;bottom:0;height:56px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:var(--space-2);background:linear-gradient(to top,var(--surface-code),transparent)}
-.ef-code__more{display:inline-flex;align-items:center;gap:var(--space-1);border:1px solid var(--code-edge);border-radius:var(--radius-full);background:var(--code-raised);cursor:pointer;padding:var(--space-1) var(--space-3);font-family:var(--font-sans);font-size:var(--text-xs);font-weight:var(--weight-semibold);color:var(--code-ink-strong)}
+.ef-code__more{display:inline-flex;align-items:center;gap:var(--space-1);border:1px solid var(--code-edge);border-radius:var(--radius-full);background:var(--code-raised);cursor:pointer;padding:var(--space-1) var(--space-3);font-family:var(--font-sans);font-size:var(--text-xs);font-weight:var(--weight-semibold);color:var(--code-ink-strong);transition:color var(--dur-fast) var(--ease-enter),border-color var(--dur-fast) var(--ease-enter),background-color var(--dur-fast) var(--ease-enter)}
 @media (hover:hover){.ef-code__more:hover{color:var(--code-ink-bright);border-color:var(--code-edge-hover)}}
 .ef-code__copy:focus-visible,.ef-code__more:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 /* Reduced motion: nothing moves or resizes; the end state is shown at once. */
 @media (prefers-reduced-motion:reduce){.ef-code__win{transition:none}}
+.ef-code__copy:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:color-mix(in srgb,currentColor 14%,transparent)}
+.ef-code__more:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:color-mix(in srgb,currentColor 14%,transparent)}
 `;
 function CodeBlock({
   lang,
@@ -3620,14 +3701,16 @@ const CSS = `
 .ef-console__time{flex:none;color:var(--text-muted);font-variant-numeric:tabular-nums}
 .ef-console__msg{flex:1;min-width:0;white-space:pre-wrap;word-break:break-word}
 .ef-console__src{flex:none;margin-inline-start:auto;color:var(--text-muted);font-size:var(--text-2xs)}
-.ef-console__stackbtn{display:inline-flex;align-items:center;gap:var(--space-1);border:none;background:none;padding:0;cursor:pointer;font:inherit;color:inherit;text-align:start}
+.ef-console__stackbtn{display:inline-flex;align-items:center;gap:var(--space-1);border:none;background:none;padding:0;cursor:pointer;font:inherit;color:inherit;text-align:start;transition:color var(--dur-fast) var(--ease-enter),background-color var(--dur-fast) var(--ease-enter)}
 @media (hover:hover){.ef-console__stackbtn:hover{color:var(--text-primary)}}
 .ef-console__stackbtn:focus-visible,.ef-console__jump:focus-visible{outline:none;box-shadow:var(--focus-ring);border-radius:var(--radius-sm)}
 .ef-console__jump:focus-visible{border-radius:var(--radius-full)}
 .ef-console__stackchev{display:inline-flex;margin-top:var(--space-0-5);color:var(--text-muted);transition:transform var(--dur-fast) var(--ease-enter)}
 .ef-console__stackchev--open{transform:rotate(90deg)}
 .ef-console__stack{margin:var(--space-1) 0 0;padding-inline-start:var(--space-5);white-space:pre-wrap;color:var(--text-muted);font-size:var(--text-xs)}
-.ef-console__jump{position:absolute;inset-inline-end:10px;bottom:10px;display:inline-flex;align-items:center;gap:var(--space-2);padding:var(--space-2) var(--space-3);border:1px solid var(--border-strong);border-radius:var(--radius-full);background:var(--surface-card);box-shadow:var(--shadow-md);cursor:pointer;font-family:var(--font-sans);font-size:var(--text-xs);font-weight:var(--weight-semibold);color:var(--text-primary)}
+.ef-console__jump{position:absolute;inset-inline-end:10px;bottom:10px;display:inline-flex;align-items:center;gap:var(--space-2);padding:var(--space-2) var(--space-3);border:1px solid var(--border-strong);border-radius:var(--radius-full);background:var(--surface-card);box-shadow:var(--shadow-md);cursor:pointer;font-family:var(--font-sans);font-size:var(--text-xs);font-weight:var(--weight-semibold);color:var(--text-primary);transition:background-color var(--dur-fast) var(--ease-enter)}
+.ef-console__stackbtn:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:color-mix(in srgb,currentColor 14%,transparent)}
+.ef-console__jump:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:color-mix(in srgb,currentColor 14%,transparent)}
 `;
 const GLYPH = {
   info: 'info',
@@ -3758,10 +3841,11 @@ const CSS = `
 .ef-diff__skipno{flex:none;width:76px;text-align:center;background:var(--surface-subtle);border-inline-end:1px solid var(--border-default)}
 .ef-diff__file{border-top:1px solid var(--border-default)}
 .ef-diff__file:first-child{border-top:none}
-.ef-diff__filehead{display:flex;align-items:center;gap:var(--space-2);width:100%;padding:var(--space-2) var(--space-3);border:none;background:var(--surface-subtle);cursor:pointer;text-align:start;font-family:var(--font-mono);font-size:var(--text-xs);color:var(--text-primary)}
+.ef-diff__filehead{display:flex;align-items:center;gap:var(--space-2);width:100%;padding:var(--space-2) var(--space-3);border:none;background:var(--surface-subtle);cursor:pointer;text-align:start;font-family:var(--font-mono);font-size:var(--text-xs);color:var(--text-primary);transition:background-color var(--dur-fast) var(--ease-enter)}
 .ef-diff__filehead:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-diff__filechev{display:inline-flex;color:var(--text-muted);transition:transform var(--dur-fast) var(--ease-enter)}
 .ef-diff__filechev--open{transform:rotate(90deg)}
+.ef-diff__filehead:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:color-mix(in srgb,currentColor 14%,transparent)}
 `;
 function lcsOps(a, b) {
   const m = a.length,
@@ -4096,6 +4180,7 @@ const CSS = `
 @media (hover:none),(pointer:coarse){.ef-env__row .ef-env__btn{opacity:1}}
 .ef-env__row .ef-env__btn--done{opacity:1}
 @media (pointer:coarse){.ef-env__btn{min-width:var(--tap-min);min-height:var(--tap-min)}}
+.ef-env__btn:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:color-mix(in srgb,currentColor 14%,transparent)}
 `;
 const MASK = '••••••••';
 function Row({
@@ -4198,6 +4283,7 @@ const CSS = `
 .ef-exception__ln{display:flex;padding:0 var(--space-3);border-inline-start:2px solid transparent;white-space:pre}
 .ef-exception__ln--active{border-inline-start-color:var(--status-danger-solid);background:var(--status-danger-bg);color:var(--status-danger-text)}
 .ef-exception__no{flex:none;width:34px;color:var(--text-muted);user-select:none}
+.ef-exception__toggle:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:color-mix(in srgb,currentColor 14%,transparent)}
 `;
 function Exception({
   type = 'Error',
@@ -5084,7 +5170,7 @@ const CSS = `
 .ef-acc__item{border-bottom:1px solid var(--border-default)}
 .ef-acc__item:first-child{border-top:1px solid var(--border-default)}
 .ef-acc__header{display:flex;margin:0}
-.ef-acc__trigger{display:flex;align-items:center;gap:var(--space-3);width:100%;padding:var(--space-4) var(--space-0-5);border:none;background:none;cursor:pointer;text-align:start;font-family:var(--font-sans);font-size:var(--text-md);font-weight:var(--weight-semibold);color:var(--text-primary)}
+.ef-acc__trigger{display:flex;align-items:center;gap:var(--space-3);width:100%;padding:var(--space-4) var(--space-0-5);border:none;background:none;cursor:pointer;text-align:start;font-family:var(--font-sans);font-size:var(--text-md);font-weight:var(--weight-semibold);color:var(--text-primary);transition:color var(--dur-fast) var(--ease-enter),background-color var(--dur-fast) var(--ease-enter)}
 @media (hover:hover){.ef-acc__trigger:hover{color:var(--text-link)}}
 .ef-acc__trigger:focus-visible{outline:none;box-shadow:var(--focus-ring);border-radius:var(--radius-sm)}
 .ef-acc__trigger:disabled{opacity:.45;cursor:not-allowed}
@@ -5092,6 +5178,7 @@ const CSS = `
 .ef-acc__trigger[data-state="open"] .ef-acc__chev{transform:rotate(180deg)}
 .ef-acc__content{overflow:hidden;font-size:var(--text-md);line-height:var(--leading-relaxed);color:var(--text-secondary)}
 .ef-acc__content-inner{padding:0 var(--space-0-5) var(--space-4);max-width:640px}
+.ef-acc__trigger:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 const AccordionRootContext = React.createContext(null);
 const AccordionItemContext = React.createContext(null);
@@ -5684,7 +5771,7 @@ const CSS = `
 .ef-carousel[data-align="center"] .ef-carousel__item{scroll-snap-align:center}
 .ef-carousel[data-align="end"] .ef-carousel__item{scroll-snap-align:end}
 .ef-carousel__content[data-orientation="vertical"] .ef-carousel__item{min-height:0;padding-inline-start:0;padding-block-start:var(--carousel-gap,var(--space-4))}
-.ef-carousel__nav{position:absolute;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border:1px solid var(--border-strong);border-radius:var(--radius-full);background:var(--surface-card);color:var(--text-secondary);cursor:pointer;box-shadow:var(--shadow-sm);transition:color var(--dur-fast) var(--ease-enter),transform var(--dur-fast) var(--ease-enter);z-index:1}
+.ef-carousel__nav{position:absolute;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border:1px solid var(--border-strong);border-radius:var(--radius-full);background:var(--surface-card);color:var(--text-secondary);cursor:pointer;box-shadow:var(--shadow-sm);transition:color var(--dur-fast) var(--ease-enter),transform var(--dur-fast) var(--ease-enter),background-color var(--dur-fast) var(--ease-enter);z-index:1}
 @media (hover:hover){.ef-carousel__nav:hover:not(:disabled){color:var(--text-primary)}}
 .ef-carousel__nav:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-carousel__nav:disabled{opacity:.35;cursor:default}
@@ -5693,6 +5780,7 @@ const CSS = `
 .ef-carousel[data-orientation="vertical"]>.ef-carousel__nav--previous{inset-inline-start:50%;inset-block-start:-14px;top:auto;transform:translateX(-50%)}
 .ef-carousel[data-orientation="vertical"]>.ef-carousel__nav--next{inset-inline-end:auto;inset-inline-start:50%;inset-block-end:-14px;top:auto;transform:translateX(-50%)}
 @media (pointer:coarse){.ef-carousel__nav{min-width:var(--tap-min);min-height:var(--tap-min)}}
+.ef-carousel__nav:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 const CarouselCtx = React.createContext(null);
 const EMPTY_PLUGINS = [];
@@ -5966,10 +6054,11 @@ Object.assign(__ds_scope, { Carousel, CarouselContent, CarouselItem, CarouselPre
 // components/display/Collapsible.jsx
 try { (() => {
 const CSS = `
-.ef-collapsible__trigger{display:flex;align-items:center;gap:var(--space-2);width:100%;padding:var(--space-2) 0;border:none;background:none;cursor:pointer;text-align:start;font-family:var(--font-sans);font-size:var(--text-md);font-weight:600;color:var(--text-primary);border-radius:var(--radius-sm)}
+.ef-collapsible__trigger{display:flex;align-items:center;gap:var(--space-2);width:100%;padding:var(--space-2) 0;border:none;background:none;cursor:pointer;text-align:start;font-family:var(--font-sans);font-size:var(--text-md);font-weight:600;color:var(--text-primary);border-radius:var(--radius-sm);transition:background-color var(--dur-fast) var(--ease-enter)}
 .ef-collapsible__trigger:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-collapsible__trigger:disabled{opacity:.45;cursor:not-allowed}
 .ef-collapsible__content[data-state="open"]{opacity:1}
+.ef-collapsible__trigger:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 const CollapsibleStateContext = React.createContext(null);
 function useCollapsibleState(part) {
@@ -6246,6 +6335,7 @@ const CSS = `
 .ef-link--quiet:focus-visible{color:var(--text-primary);text-decoration:underline}@media (hover:hover){.ef-link--quiet:hover{color:var(--text-primary);text-decoration:underline}}
 .ef-link--standalone{font-weight:var(--weight-semibold);text-decoration:none}
 @media (hover:hover){.ef-link--standalone:hover{text-decoration:none}}
+.ef-link:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){color:var(--text-link-hover)}
 `;
 function Link({
   href = '#',
@@ -6564,7 +6654,7 @@ const CSS = `
 .ef-item{display:flex;flex-wrap:wrap;align-items:center;width:100%;border:1px solid transparent;border-radius:var(--radius-md);background:transparent;color:var(--text-primary);font-family:var(--font-sans);font-size:var(--text-sm);text-align:start;transition:background var(--dur-fast) var(--ease-enter),border-color var(--dur-fast) var(--ease-enter),box-shadow var(--dur-fast) var(--ease-enter)}
 .ef-item[data-size="default"]{gap:var(--space-4);padding:var(--space-4)}.ef-item[data-size="sm"]{gap:var(--space-3);padding:var(--space-3) var(--space-4)}.ef-item[data-size="xs"]{gap:var(--space-2);padding:var(--space-2) var(--space-3)}
 .ef-item[data-variant="outline"]{border-color:var(--border-default)}.ef-item[data-variant="muted"]{background:var(--surface-sunken)}
-.ef-item:is(a,button){cursor:pointer;text-decoration:none}@media (hover:hover){.ef-item:is(a,button):hover{background:var(--surface-sunken);text-decoration:none}}.ef-item:is(a,button):focus-visible{outline:none;border-color:var(--accent-edge);box-shadow:var(--focus-ring)}
+.ef-item:is(a,button){cursor:pointer;text-decoration:none;transition:background-color var(--dur-fast) var(--ease-enter)}@media (hover:hover){.ef-item:is(a,button):hover{background:var(--surface-sunken);text-decoration:none}}.ef-item:is(a,button):focus-visible{outline:none;border-color:var(--accent-edge);box-shadow:var(--focus-ring)}
 .ef-item__media{display:flex;flex:none;align-items:center;justify-content:center;gap:var(--space-2)}.ef-item:has(.ef-item__description)>.ef-item__media{align-self:flex-start;margin-top:var(--space-0-5)}
 .ef-item__media[data-variant="icon"]{width:32px;height:32px;border:1px solid var(--border-default);border-radius:var(--radius-sm);background:var(--surface-sunken)}
 .ef-item__media[data-variant="image"]{width:40px;height:40px;overflow:hidden;border-radius:var(--radius-sm)}.ef-item__media[data-variant="image"] img{width:100%;height:100%;object-fit:cover}
@@ -6573,6 +6663,7 @@ const CSS = `
 .ef-item__description{display:-webkit-box;overflow:hidden;margin:0;color:var(--text-muted);font-size:var(--text-sm);font-weight:var(--weight-regular);line-height:1.5;text-wrap:balance;-webkit-box-orient:vertical;-webkit-line-clamp:2}.ef-item__description>a{text-decoration:underline;text-underline-offset:4px}@media (hover:hover){.ef-item__description>a:hover{color:var(--text-primary)}}
 .ef-item__actions{display:flex;flex:none;flex-wrap:wrap;align-items:center;max-width:100%;gap:var(--space-2);margin-inline-start:auto}.ef-item__header,.ef-item__footer{display:flex;flex-basis:100%;align-items:center;justify-content:space-between;gap:var(--space-2)}
 .ef-item-separator{margin-block:0}
+.ef-item:is(a,button):active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 function classes(...values) {
   return values.filter(Boolean).join(' ');
@@ -6747,16 +6838,19 @@ try { (() => {
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 const CSS = `
 .ef-tag{display:inline-flex;align-items:center;gap:var(--gap-label-icon);height:26px;padding:0 var(--space-3);border-radius:var(--press-radius,var(--radius-sm));background:transparent;border:1px solid var(--border-strong);color:var(--text-secondary);font-family:var(--font-sans);font-size:var(--text-sm);font-weight:var(--weight-medium);white-space:nowrap;transition:background var(--dur-fast) var(--ease-enter),border-color var(--dur-fast) var(--ease-enter)}
-.ef-tag--interactive{cursor:pointer}
+.ef-tag--interactive{cursor:pointer;transition:background-color var(--dur-fast) var(--ease-enter),border-color var(--dur-fast) var(--ease-enter)}
 @media (hover:hover){.ef-tag--interactive:hover{background:var(--surface-sunken);border-color:var(--sand-400)}}
 .ef-tag--interactive:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-tag:has(.ef-tag__x){padding-block:var(--space-0-5);padding-inline-end:var(--space-0-5)}
-.ef-tag__body{display:inline-flex;align-items:center;gap:var(--space-2);border:none;background:transparent;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;border-radius:var(--press-radius,var(--radius-sm))}
+.ef-tag__body{display:inline-flex;align-items:center;gap:var(--space-2);border:none;background:transparent;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;border-radius:var(--press-radius,var(--radius-sm));transition:background-color var(--dur-fast) var(--ease-enter)}
 .ef-tag__body:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-tag__x{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin:0;border:none;border-radius:var(--press-radius,var(--radius-sm));background:transparent;color:var(--text-muted);cursor:pointer;padding:0;transition:background var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter)}
 @media (hover:hover){.ef-tag__x:hover{background:var(--sand-200);color:var(--text-primary)}}
 .ef-tag__x:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 @media (pointer:coarse){.ef-tag__x{position:relative}.ef-tag__x::after{content:'';position:absolute;inset:calc((20px - var(--tap-min)) / 2)}}
+.ef-tag--interactive:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
+.ef-tag__body:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
+.ef-tag__x:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 function Tag({
   icon,
@@ -6905,6 +6999,7 @@ const CSS = `
 .ef-tree__row--sel .ef-tree__icon{color:inherit}
 .ef-tree__count{margin-inline-start:auto;font-family:var(--font-mono);font-size:var(--text-2xs);color:var(--text-muted)}
 @media (pointer:coarse){.ef-tree__row{min-height:var(--tap-min)}}
+.ef-tree__row:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 function Node({
   node,
@@ -7250,6 +7345,7 @@ const CSS = `
 .ef-filedrop__title{font-size:var(--text-md);font-weight:var(--weight-semibold);color:var(--text-primary)}
 .ef-filedrop__action{color:var(--text-link);font-weight:var(--weight-semibold)}
 .ef-filedrop__hint{font-size:var(--text-xs);color:var(--text-muted)}
+.ef-filedrop:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 // The file picker enforces accept and multiple; a drop does not, so apply the
 // same rules here. Matches the accept syntax: .ext, type/*, type/subtype.
@@ -7573,7 +7669,7 @@ Object.assign(__ds_scope, { PaymentCard });
 try { (() => {
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 const CSS = `
-.ef-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--gap-label-icon);text-decoration:none;border:1px solid transparent;border-radius:var(--press-radius,var(--radius-sm));font-family:var(--font-sans);font-weight:var(--weight-semibold);cursor:pointer;white-space:nowrap;user-select:none;transition:background var(--dur-fast) var(--ease-enter),border-color var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter),box-shadow var(--dur-fast) var(--ease-enter),transform var(--dur-fast) var(--ease-enter)}
+.ef-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--gap-label-icon);text-decoration:none;border:1px solid transparent;border-radius:var(--press-radius,var(--radius-sm));font-family:var(--font-sans);font-weight:var(--weight-semibold);cursor:pointer;white-space:nowrap;user-select:none;transition:background var(--dur-fast) var(--ease-enter),border-color var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter),box-shadow var(--dur-fast) var(--ease-enter),transform var(--dur-fast) var(--ease-enter),filter var(--dur-fast) var(--ease-enter)}
 .ef-btn{line-height:var(--leading-normal)}
 .ef-btn--pill{border-radius:var(--radius-full)}
 .ef-btn--pill.ef-btn--xs{padding-inline:var(--space-3)}
@@ -7589,6 +7685,7 @@ const CSS = `
    in light. A loading primary is disabled too, but the spinner is its only busy cue, so it keeps full strength (ink on
    copper 6.37:1, aria-busy is set) and a progress cursor; hover and press leave it alone. */
 .ef-btn--primary:is(:disabled,[aria-disabled="true"],[data-disabled]):not([data-loading]){opacity:1;background:var(--surface-track);border-color:transparent;color:var(--text-muted);--ef-btn-ink:var(--text-muted);--ef-btn-fill:var(--surface-track)}
+.ef-btn[data-loading]:disabled{opacity:1}
 .ef-btn--primary[data-loading]{opacity:1;cursor:progress;pointer-events:auto}
 .ef-btn--primary[data-loading]:is(:hover,:active){background:var(--accent);border-color:var(--accent-edge);transform:none}
 .ef-btn--sm{height:var(--control-h-sm);padding:0 var(--space-3);font-size:var(--text-sm)}
@@ -7615,16 +7712,26 @@ const CSS = `
 .ef-btn--primary:active{background:var(--accent-active);--ef-btn-fill:var(--accent-active)}
 .ef-btn--secondary{background:transparent;color:var(--text-primary);border-color:var(--border-control);--ef-btn-ink:var(--text-primary);--ef-btn-fill:var(--surface-page)}
 @media (hover:hover){.ef-btn--secondary:hover{background:var(--surface-sunken)}}
+.ef-btn--secondary:active{background:var(--state-pressed)}
 .ef-btn--ghost{background:transparent;color:var(--text-secondary)}
 @media (hover:hover){.ef-btn--ghost:hover{background:var(--surface-sunken);color:var(--text-primary)}}
+.ef-btn--ghost:active{background:var(--state-pressed);color:var(--text-primary)}
 .ef-btn--danger{background:var(--status-danger-solid);color:var(--status-danger-on-solid);--ef-btn-ink:var(--status-danger-on-solid);--ef-btn-fill:var(--status-danger-solid)}
 @media (hover:hover){.ef-btn--danger:hover{background:var(--danger-700);--ef-btn-fill:var(--danger-700)}}
+.ef-btn--danger:active{filter:brightness(var(--ef-press-brightness))}
 .ef-btn--brand{background:var(--surface-brand);color:var(--text-on-brand);--ef-btn-ink:var(--text-on-brand);--ef-btn-fill:var(--surface-brand)}
 @media (hover:hover){.ef-btn--brand:hover{background:var(--surface-brand-hover);--ef-btn-fill:var(--surface-brand-hover)}}
+.ef-btn--brand:active{filter:brightness(var(--ef-press-brightness))}
 .ef-btn--link{height:auto;padding:0;background:transparent;color:var(--text-link);text-underline-offset:4px}
 @media (hover:hover){.ef-btn--link:hover{color:var(--text-link-hover);text-decoration:none}}
+.ef-btn--link:active{color:var(--text-link-hover)}
 @keyframes ef-spin{to{transform:rotate(360deg)}}
+@keyframes ef-busy-in{from{opacity:0}}
 .ef-btn__spin{display:inline-flex;animation:ef-spin var(--dur-spin) linear infinite}
+.ef-btn__spin [data-slot="icon"]{animation:ef-busy-in var(--dur-fast) var(--ease-enter)}
+/* A button with no icon of its own takes the spinner's place from the moment it is busy: this slot is the spinner's size, hidden, until the spinner shows. */
+.ef-btn__slot{display:inline-flex;visibility:hidden}
+@media (prefers-reduced-motion:reduce){.ef-btn__spin [data-slot="icon"]{--ef-motion-guard:var(--dur-fast)}}
 /* The trailing arrow bubble (MD94, iconBubble). The bubble takes the button's label colour (--ef-btn-ink) and the arrow takes
    the button's own fill (--ef-btn-fill), so the bubble reads on the button and the arrow reads on the bubble in light and
    dark (primary: ink on copper 6.37:1 both ways; copper on copper was 1.10:1). A bubble button is always a pill, and the circle
@@ -7684,14 +7791,23 @@ function renderButtonInner({
   iconRight,
   iconBubble,
   bubble,
-  loading
+  loading,
+  waiting
 }, label) {
   const isz = size === 'xs' || size === 'icon-xs' ? 12 : size === 'sm' || size === 'icon-sm' ? 14 : size === 'lg' || size === 'xl' || size === 'icon-lg' ? 18 : 16;
   // A bubble draws its own spinner, so the label does not jump when the button loads; where the bubble does not fit, the glyph is a plain trailing icon.
   const trailing = bubble ? null : iconRight || iconBubble;
   const bubbleIcon = size === 'lg' || size === 'xl' ? 20 : 16;
+  // The spinner takes the place of the leading icon. A button with none holds that place from the moment it is busy, so the label moves once, at the click (as before the 300 ms wait), and not again when the spinner shows.
+  const slot = waiting && !bubble && !iconLeft;
   return /*#__PURE__*/React.createElement(React.Fragment, null, loading && !bubble ? /*#__PURE__*/React.createElement("span", {
     className: "ef-btn__spin",
+    "aria-hidden": "true"
+  }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
+    name: "loader-circle",
+    size: isz
+  })) : slot ? /*#__PURE__*/React.createElement("span", {
+    className: "ef-btn__slot",
     "aria-hidden": "true"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
     name: "loader-circle",
@@ -7755,6 +7871,27 @@ const Button = React.forwardRef(function Button({
   ...rest
 }, ref) {
   injectButtonCss();
+  // A button that declares `loading` (true or false) follows the wait contract of design-tokens docs/motion.md: busy at once
+  // (clicks ignored, aria-busy), a spinner only after --hold-spinner-delay, kept at least --hold-spinner-min, and a second click within
+  // --guard-click of the first is ignored. A button with no `loading` prop is unchanged: a counter button may be clicked twice at once.
+  const {
+    busy,
+    spinner
+  } = __ds_scope.useBusyHold(Boolean(loading));
+  const guarded = typeof loading === 'boolean';
+  const lastClick = React.useRef(0);
+  const gate = handler => event => {
+    if (guarded) {
+      const now = Date.now();
+      if (now - lastClick.current < __ds_scope.holdMs('--guard-click', 300)) {
+        event.preventDefault();
+        event.stopPropagation();
+        return;
+      }
+      lastClick.current = now;
+    }
+    handler?.(event);
+  };
   const bubble = Boolean(iconBubble) && bubbleFits(variant === 'default' ? 'primary' : variant, size);
   const classes = buttonVariants({
     variant,
@@ -7770,13 +7907,14 @@ const Button = React.forwardRef(function Button({
     iconRight,
     iconBubble,
     bubble,
-    loading
+    loading: spinner,
+    waiting: busy && !spinner
   }, label);
   if (asChild || href !== undefined) {
-    const blocked = Boolean(disabled || loading);
+    const blocked = Boolean(disabled || busy);
     // Only the keys that are set, so an unset key never overwrites the consumer's own aria-busy, tabIndex or data-loading.
     const linkState = {
-      ...(loading ? {
+      ...(busy ? {
         'aria-busy': true,
         'data-loading': ''
       } : null),
@@ -7802,10 +7940,10 @@ const Button = React.forwardRef(function Button({
           ...style,
           ...child.props.style
         } : undefined,
-        onClick: swallow(event => {
+        onClick: swallow(gate(event => {
           child.props.onClick?.(event);
           onClick?.(event);
-        }, blocked),
+        }), blocked),
         onAuxClick: swallow(event => {
           child.props.onAuxClick?.(event);
           onAuxClick?.(event);
@@ -7818,18 +7956,18 @@ const Button = React.forwardRef(function Button({
       href: href,
       className: classes,
       style: style,
-      onClick: swallow(onClick, blocked),
+      onClick: swallow(gate(onClick), blocked),
       onAuxClick: swallow(onAuxClick, blocked)
     }), inner(children));
   }
   return /*#__PURE__*/React.createElement("button", _extends({
     ref: ref,
     className: classes,
-    disabled: disabled || loading,
-    "aria-busy": loading || undefined,
-    "data-loading": loading ? '' : undefined,
+    disabled: disabled || busy,
+    "aria-busy": busy || undefined,
+    "data-loading": busy ? '' : undefined,
     style: style,
-    onClick: onClick,
+    onClick: gate(onClick),
     onAuxClick: onAuxClick
   }, rest), inner(children));
 });
@@ -7856,7 +7994,7 @@ const CSS = `
 .ef-attachment__description{overflow:hidden;margin-top:var(--space-0-5);color:var(--text-muted);font-size:var(--text-xs);line-height:1.35;text-overflow:ellipsis;white-space:nowrap}
 .ef-attachment[data-state="error"] .ef-attachment__description{color:var(--status-danger-text)}
 .ef-attachment__actions{position:relative;z-index:3;display:flex;align-items:center;gap:var(--space-1);flex:none}
-.ef-attachment__trigger{position:absolute;z-index:1;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:inherit;background:transparent;cursor:pointer}
+.ef-attachment__trigger{position:absolute;z-index:1;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:inherit;background:transparent;cursor:pointer;transition:background-color var(--dur-fast) var(--ease-enter)}
 .ef-attachment__trigger:focus-visible{outline:none;box-shadow:inset var(--focus-ring)}
 .ef-attachment:has(.ef-attachment__trigger) .ef-attachment__media,.ef-attachment:has(.ef-attachment__trigger) .ef-attachment__content{pointer-events:none}
 .ef-attachment[data-state="uploading"] .ef-attachment__title,.ef-attachment[data-state="processing"] .ef-attachment__title{background:linear-gradient(90deg,var(--text-muted),var(--text-primary),var(--text-muted));background-size:200% 100%;background-clip:text;color:transparent;animation:ef-attachment-shimmer 1.5s linear infinite}
@@ -7865,6 +8003,7 @@ const CSS = `
 @keyframes ef-attachment-shimmer{to{background-position:-200% 0}}
 @keyframes ef-attachment-pulse{0%,100%{opacity:var(--ef-pulse-floor)}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.ef-attachment[data-state="uploading"] .ef-attachment__title,.ef-attachment[data-state="processing"] .ef-attachment__title{background:none;color:var(--text-primary);animation:ef-attachment-pulse var(--dur-loop-slow) var(--ease-standard) infinite}}
+.ef-attachment__trigger:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 const classes = (base, className) => base + (className ? ' ' + className : '');
 const Attachment = React.forwardRef(function Attachment({
@@ -8077,6 +8216,7 @@ const CSS = `
 .ef-tile__desc{font-size:var(--text-sm);color:var(--text-muted);line-height:1.45}
 .ef-tile__check{position:absolute;top:12px;inset-inline-end:12px;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:var(--radius-full);background:var(--accent);box-shadow:inset 0 0 0 1px var(--accent-edge);color:var(--accent-contrast);opacity:0;transform:scale(.6);transition:opacity var(--dur-fast) var(--ease-enter),transform var(--dur-base) var(--ease-enter)}
 .ef-tile--on .ef-tile__check{opacity:1;transform:scale(1)}
+.ef-tile:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 function ButtonTile({
   icon,
@@ -8425,7 +8565,7 @@ const CSS = `
 .ef-table .ef-num{font-family:var(--font-mono);font-size:var(--text-sm)}
 .ef-table [data-align="start"]{text-align:start}.ef-table [data-align="end"]{text-align:end}.ef-table [data-align="center"]{text-align:center}
 .ef-table__skel{width:75%}.ef-table__skel--first{width:55%}
-.ef-table__sort{display:inline-flex;align-items:center;gap:var(--space-1);border:none;background:none;padding:0;margin:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;cursor:pointer}
+.ef-table__sort{display:inline-flex;align-items:center;gap:var(--space-1);border:none;background:none;padding:0;margin:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;cursor:pointer;transition:color var(--dur-fast) var(--ease-enter),background-color var(--dur-fast) var(--ease-enter)}
 @media (hover:hover){.ef-table__sort:hover{color:var(--text-primary)}}
 .ef-table__sort:focus-visible{outline:none;box-shadow:var(--focus-ring);border-radius:var(--radius-sm)}
 .ef-table__sort__i{display:inline-flex;transition:opacity var(--dur-fast) var(--ease-enter)}
@@ -8440,6 +8580,8 @@ const CSS = `
 @keyframes ef-table-calm{0%,100%{opacity:1}50%{opacity:.6}}
 @media (prefers-reduced-motion:reduce){.ef-table__skel{background:var(--border-default);animation:ef-table-calm var(--dur-loop-slow) var(--ease-standard) infinite}}
 @media (forced-colors:active){.ef-table__skel{forced-color-adjust:none;background:GrayText}}
+.ef-table__row--click:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
+.ef-table__sort:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 const compare = (a, b) => {
   if (a == null && b == null) return 0;
@@ -8684,10 +8826,13 @@ const CSS = `
 .ef-iconbtn--md{width:var(--control-h-md);height:var(--control-h-md)}
 .ef-iconbtn--lg{width:var(--control-h-lg);height:var(--control-h-lg)}
 @media (hover:hover){.ef-iconbtn--quiet:hover:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--surface-sunken);color:var(--text-primary)}}
+.ef-iconbtn--quiet:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed);color:var(--text-primary)}
 .ef-iconbtn--outline{border-color:var(--border-strong);background:transparent;color:var(--text-primary)}
 @media (hover:hover){.ef-iconbtn--outline:hover:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--surface-sunken)}}
+.ef-iconbtn--outline:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 .ef-iconbtn--solid{background:var(--accent);border-color:var(--accent-edge);color:var(--accent-contrast)}
 @media (hover:hover){.ef-iconbtn--solid:hover:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--accent-hover)}}
+.ef-iconbtn--solid:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--accent-active)}
 `;
 const IconButton = React.forwardRef(function IconButton({
   icon,
@@ -8996,10 +9141,11 @@ const CSS = `
 .ef-banner__icon{display:inline-flex;flex:none}
 .ef-banner__text{flex:1;min-width:0}
 .ef-banner__text strong{font-weight:var(--weight-semibold)}
-.ef-banner__action{flex:none;max-width:60%;display:inline-flex;min-height:var(--control-h-xs);align-items:center;font-weight:var(--weight-semibold);font-size:var(--text-sm);color:inherit;text-decoration:underline;text-underline-offset:3px;background:none;border:none;cursor:pointer;font-family:var(--font-sans);padding:var(--space-1) 0}
+.ef-banner__action{flex:none;max-width:60%;display:inline-flex;min-height:var(--control-h-xs);align-items:center;font-weight:var(--weight-semibold);font-size:var(--text-sm);color:inherit;text-decoration:underline;text-underline-offset:3px;background:none;border:none;cursor:pointer;font-family:var(--font-sans);padding:var(--space-1) 0;transition:background-color var(--dur-fast) var(--ease-enter)}
 .ef-banner__action:focus-visible{outline:none;box-shadow:var(--focus-ring);border-radius:var(--radius-sm)}
 /* coarse pointers get the 44px touch target, like form controls do through --control-h-* */
 @media (pointer:coarse){.ef-banner__action{min-height:var(--tap-min)}}
+.ef-banner__action:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 function Banner({
   tone = 'neutral',
@@ -9156,7 +9302,7 @@ const CSS = `
 .ef-input--icon .ef-input__el--lg{padding-inline-start:calc(var(--space-3) + var(--icon-lg) + var(--space-2))}
 .ef-input--icon .ef-input__el--xl{padding-inline-start:calc(var(--space-3) + var(--icon-lg) + var(--space-2))}
 .ef-input__icon{position:absolute;inset-inline-start:11px;color:var(--text-muted);display:inline-flex;pointer-events:none}
-.ef-input__reveal{position:absolute;inset-inline-end:var(--space-1);display:inline-flex;align-items:center;justify-content:center;width:var(--control-h-sm);height:var(--control-h-sm);padding:0;border:none;border-radius:calc(var(--field-radius,var(--radius-sm)) - var(--space-1));background:none;color:var(--text-muted);cursor:pointer}
+.ef-input__reveal{position:absolute;inset-inline-end:var(--space-1);display:inline-flex;align-items:center;justify-content:center;width:var(--control-h-sm);height:var(--control-h-sm);padding:0;border:none;border-radius:calc(var(--field-radius,var(--radius-sm)) - var(--space-1));background:none;color:var(--text-muted);cursor:pointer;transition:color var(--dur-fast) var(--ease-enter),background-color var(--dur-fast) var(--ease-enter)}
 @media (hover:hover){.ef-input__reveal:hover{color:var(--text-primary)}}
 .ef-input__reveal:focus-visible{outline:2px solid transparent;box-shadow:var(--focus-ring)}
 .ef-input--reveal .ef-input__el{padding-inline-end:calc(var(--space-1) + var(--control-h-sm) + var(--space-1))}
@@ -9168,6 +9314,7 @@ const CSS = `
 @media (pointer:coarse){.ef-input__reveal::before{content:"";position:absolute;inset:calc(50% - var(--tap-min) / 2)}}
 /* The accent edge is an inset shadow, which forced colours drop: an outline in a system colour keeps it. */
 @media (forced-colors:active){.ef-file-input__button{outline:1px solid ButtonText}}
+.ef-input__reveal:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 function classes(...values) {
   return values.filter(Boolean).join(' ');
@@ -9284,10 +9431,11 @@ input.ef-input-group__control{height:34px;padding:0 var(--space-3)}textarea.ef-i
 .ef-input-group__addon{display:flex;flex:none;align-items:center;gap:var(--gap-label-icon);padding:0 var(--space-3);color:var(--text-muted);font-size:var(--text-sm);white-space:nowrap}
 .ef-input-group__addon[data-align="inline-start"]{order:-1;border-inline-end:1px solid var(--border-default)}.ef-input-group__addon[data-align="inline-end"]{order:2;border-inline-start:1px solid var(--border-default)}
 .ef-input-group__addon[data-align="block-start"],.ef-input-group__addon[data-align="block-end"]{width:100%;min-height:34px}.ef-input-group__addon[data-align="block-start"]{order:-1;border-block-end:1px solid var(--border-default)}.ef-input-group__addon[data-align="block-end"]{order:3;border-block-start:1px solid var(--border-default)}
-.ef-input-group__button{display:inline-flex;height:26px;align-items:center;justify-content:center;gap:var(--gap-label-icon);padding:0 var(--space-2);border:0;border-radius:var(--radius-sm);background:transparent;color:var(--text-secondary);font:inherit;font-size:var(--text-xs);cursor:pointer}@media (hover:hover){.ef-input-group__button:hover{background:var(--surface-sunken);color:var(--text-primary)}}.ef-input-group__button:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.ef-input-group__button{display:inline-flex;height:26px;align-items:center;justify-content:center;gap:var(--gap-label-icon);padding:0 var(--space-2);border:0;border-radius:var(--radius-sm);background:transparent;color:var(--text-secondary);font:inherit;font-size:var(--text-xs);cursor:pointer;transition:background-color var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter)}@media (hover:hover){.ef-input-group__button:hover{background:var(--surface-sunken);color:var(--text-primary)}}.ef-input-group__button:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-input-group__button[data-size^="icon"]{width:26px;padding:0}.ef-input-group__text{display:inline-flex;align-items:center;line-height:1;font-size:var(--text-sm);color:var(--text-muted)}.ef-input-group__text svg{width:var(--icon-md);height:var(--icon-md);stroke-width:2}
 /* Touch: fixed-size targets grow to --tap-min; small glyph buttons keep their look and get a centred --tap-min hit area instead. */
 @media (pointer:coarse){.ef-input-group__button{position:relative}.ef-input-group__button::before{content:"";position:absolute;inset:calc(50% - var(--tap-min) / 2)}}
+.ef-input-group__button:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 function cx(base, className) {
   return base + (className ? ` ${className}` : '');
@@ -9607,7 +9755,7 @@ const CSS = `
 .ef-cal__grid{display:grid;grid-template-columns:repeat(7,36px);gap:var(--space-0-5)}
 .ef-cal__row{display:contents}
 .ef-cal__dow{text-align:center;font-size:var(--text-xs);font-weight:var(--weight-semibold);color:var(--text-muted);padding:var(--space-1) 0}
-.ef-cal__day{position:relative;display:grid;width:36px;height:34px;place-items:center;border:1px solid transparent;border-radius:var(--radius-sm);background:none;color:var(--text-primary);font:inherit;font-size:var(--text-sm);cursor:pointer}
+.ef-cal__day{position:relative;display:grid;width:36px;height:34px;place-items:center;border:1px solid transparent;border-radius:var(--radius-sm);background:none;color:var(--text-primary);font:inherit;font-size:var(--text-sm);cursor:pointer;transition:background-color var(--dur-fast) var(--ease-enter),filter var(--dur-fast) var(--ease-enter)}
 @media (hover:hover){.ef-cal__day:hover:not(:disabled){background:var(--surface-sunken)}}
 .ef-cal__day:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-cal__day:disabled{cursor:not-allowed;opacity:.35}
@@ -9619,6 +9767,8 @@ const CSS = `
 .ef-cal__day[data-range-end="true"]{border-start-start-radius:0;border-end-start-radius:0}
 /* Touch: fixed-size targets grow to --tap-min; small glyph buttons keep their look and get a centred --tap-min hit area instead. */
 @media (pointer:coarse){.ef-cal{min-width:0}.ef-cal__month-wrap{width:auto}.ef-cal__grid{grid-template-columns:repeat(7,var(--tap-min))}.ef-cal__day{width:var(--tap-min);height:var(--tap-min)}}
+.ef-cal__day:not([data-selected="true"]):active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
+.ef-cal__day[data-selected="true"]:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){filter:brightness(var(--ef-press-brightness))}
 `;
 const sameDay = (a, b) => !!a && !!b && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
 const startDay = date => new Date(date.getFullYear(), date.getMonth(), date.getDate());
@@ -9950,6 +10100,7 @@ const CSS = `
 .ef-number--xl .ef-number__step{width:28px}
 /* Touch: fixed-size targets grow to --tap-min; small glyph buttons keep their look and get a centred --tap-min hit area instead. */
 @media (pointer:coarse){.ef-number__steps{flex-direction:row}.ef-number .ef-number__step{width:var(--tap-min)}.ef-number__step+.ef-number__step{border-top:0;border-inline-start:1px solid var(--border-default)}}
+.ef-number__step:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 // How many decimal places a number carries, so a commit can round away float
 // noise: 0.1 + 0.2 must land as 0.3, not 0.30000000000000004.
@@ -10194,9 +10345,11 @@ const CSS = `
 .ef-questionnaire__required{font-size:var(--text-sm);font-weight:var(--weight-regular);color:var(--text-secondary)}
 .ef-questionnaire__error{font-size:var(--text-sm);color:var(--status-danger-text)}
 .ef-questionnaire__actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:var(--space-2)}
-.ef-questionnaire__button{min-height:var(--control-h-md);padding:0 var(--space-4);border:1px solid var(--border-default);border-radius:var(--radius-md);background:var(--surface-card);color:var(--text-primary);font:inherit;font-weight:var(--weight-medium);cursor:pointer}
+.ef-questionnaire__button{min-height:var(--control-h-md);padding:0 var(--space-4);border:1px solid var(--border-default);border-radius:var(--radius-md);background:var(--surface-card);color:var(--text-primary);font:inherit;font-weight:var(--weight-medium);cursor:pointer;transition:background-color var(--dur-fast) var(--ease-enter)}
 .ef-questionnaire__button[data-primary]{border-color:var(--accent-edge);background:var(--accent);color:var(--accent-contrast)}
 .ef-questionnaire__button:disabled{opacity:.45;cursor:not-allowed}
+.ef-questionnaire__choice:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
+.ef-questionnaire__button:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 const RootContext = React.createContext(null);
 const ItemContext = React.createContext(null);
@@ -10870,7 +11023,7 @@ Object.assign(__ds_scope, { Slider });
 try { (() => {
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 const CSS = `
-.ef-switch-field{display:inline-flex;align-items:center;gap:var(--space-3);cursor:pointer;user-select:none}.ef-switch{--ef-switch-shift:15px;position:relative;display:inline-flex;flex:none;width:36px;height:21px;padding:0;border:0;border-radius:var(--radius-full);background:var(--border-control,var(--border-strong));cursor:pointer;transition:background var(--dur-base) var(--ease-enter)}
+.ef-switch-field{display:inline-flex;align-items:center;gap:var(--space-3);cursor:pointer;user-select:none}.ef-switch{--ef-switch-shift:15px;position:relative;display:inline-flex;flex:none;width:36px;height:21px;padding:0;border:0;border-radius:var(--radius-full);background:var(--border-control,var(--border-strong));cursor:pointer;transition:background var(--dur-base) var(--ease-enter),filter var(--dur-fast) var(--ease-enter)}
 .ef-switch--disabled{opacity:.45;cursor:not-allowed}
 .ef-switch-field[data-disabled]{cursor:not-allowed}.ef-switch-field[data-disabled] .ef-switch__label{opacity:.45}
 .ef-switch:dir(rtl){--ef-switch-shift:-15px}.ef-switch[data-state="checked"]{background:var(--accent);box-shadow:inset 0 0 0 1px var(--accent-edge)}.ef-switch[data-state="checked"]:focus-visible{box-shadow:inset 0 0 0 1px var(--accent-edge),var(--focus-ring)}
@@ -10884,6 +11037,7 @@ const CSS = `
 .ef-switch__label{font-size:var(--text-md);color:var(--text-primary)}
 /* Reduced motion: nothing moves or resizes; the end state is shown at once. */
 @media (prefers-reduced-motion:reduce){.ef-switch__track::after{transition:none}}
+.ef-switch:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){filter:brightness(var(--ef-press-brightness))}
 `;
 const Switch = React.forwardRef(function Switch({
   label,
@@ -11040,6 +11194,7 @@ const CSS = `
 .ef-toggle-group[data-orientation="vertical"]{flex-direction:column;align-items:stretch}
 /* Touch: fixed-size targets grow to --tap-min; small glyph buttons keep their look and get a centred --tap-min hit area instead. */
 @media (pointer:coarse){.ef-toggle,.ef-toggle--sm,.ef-toggle--lg{height:var(--tap-min);min-width:var(--tap-min)}}
+.ef-toggle:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 const GroupCtx = React.createContext(null);
 function toggleVariants({
@@ -11691,12 +11846,13 @@ const CSS = `
 .ef-marquee__item:nth-child(4n+2)::after{background:var(--status-success-solid)}
 .ef-marquee__item:nth-child(4n+3)::after{background:var(--status-warning-solid)}
 .ef-marquee__item:nth-child(4n)::after{background:var(--status-danger-solid)}
-.ef-marquee__pause{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--tap-min);height:var(--tap-min);margin-inline:var(--space-2);padding:0;border:0;border-radius:var(--radius-full);background:transparent;color:var(--text-muted);cursor:pointer}
+.ef-marquee__pause{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--tap-min);height:var(--tap-min);margin-inline:var(--space-2);padding:0;border:0;border-radius:var(--radius-full);background:transparent;color:var(--text-muted);cursor:pointer;transition:background-color var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter)}
 @media (hover:hover){.ef-marquee__pause:hover{background:var(--surface-sunken);color:var(--text-primary)}}
 .ef-marquee__pause:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 @keyframes ef-marquee{to{transform:translateX(-50%)}}
 [dir="rtl"] .ef-marquee__track{animation-direction:reverse}
 @media (prefers-reduced-motion:reduce){.ef-marquee__track{animation:none}.ef-marquee__pause{display:none}}
+.ef-marquee__pause:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 
 // The moving copies are decoration: inert keeps any link inside them out of the tab
@@ -12323,6 +12479,7 @@ const CSS = `
 @media (prefers-reduced-motion:reduce){.ef-account-card--button{transition:none}}
 .ef-account-card[data-compact]{justify-content:center;padding:calc(var(--space-2) - 1px)}
 .ef-account-card[data-compact] .ef-account-card__text{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.ef-account-card--button:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 const initials = (name, email) => {
   const words = (name || '').trim().split(/\s+/).filter(Boolean);
@@ -12511,6 +12668,9 @@ const CSS = `
 /* Reduced motion: nothing moves or resizes; the end state is shown at once. */
 @media (prefers-reduced-motion:reduce){.ef-navigation-menu__indicator{transition:none}}
 @media (prefers-reduced-motion:reduce){.ef-navigation-menu__content,.ef-navigation-menu__viewport{--ef-motion-guard:var(--dur-fast);animation-name:ef-reduce-fade}}
+/* a disabled trigger (NavigationMenuTrigger takes disabled): faded, no hover, no press, like Button and Toggle */
+.ef-navigation-menu__trigger:disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
+.ef-navigation-menu__trigger:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 const NavigationRootContext = React.createContext(null);
 const NavigationItemContext = React.createContext(null);
@@ -12820,7 +12980,7 @@ try { (() => {
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 const CSS = `
 .ef-dots{display:inline-flex;align-items:center}
-.ef-dots__dot{position:relative;width:24px;height:24px;padding:0;border:none;background:transparent;cursor:pointer}
+.ef-dots__dot{position:relative;width:24px;height:24px;padding:0;border:none;background:transparent;cursor:pointer;transition:opacity var(--dur-fast) var(--ease-enter)}
 .ef-dots__dot::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:7px;height:7px;border-radius:var(--radius-full);background:var(--border-strong);transition:background var(--dur-fast) var(--ease-enter),width var(--dur-base) var(--ease-enter)}
 @media (hover:hover){.ef-dots__dot:hover::before{background:var(--sand-400)}}
 .ef-dots__dot--on::before{width:20px;background:var(--accent-edge)}
@@ -12830,6 +12990,7 @@ const CSS = `
 @media (pointer:coarse){.ef-dots{flex-wrap:wrap;justify-content:center;max-width:100%}.ef-dots__dot{width:var(--tap-min);height:var(--tap-min)}}
 /* Reduced motion: nothing moves or resizes; the end state is shown at once. */
 @media (prefers-reduced-motion:reduce){.ef-dots__dot::before{transition:background var(--dur-fast) var(--ease-enter)}}
+.ef-dots__dot:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){opacity:.6}
 `;
 function PageControl({
   count,
@@ -12879,6 +13040,7 @@ const CSS = `
 .ef-pagination__ellipsis{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;color:var(--text-muted)}
 /* coarse pointers get the 44px touch target, like form controls do through --control-h-* */
 @media (pointer:coarse){.ef-pagination__link{min-width:var(--tap-min);height:var(--tap-min)}}
+.ef-pagination__link:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 const Pagination = React.forwardRef(function Pagination({
   className,
@@ -12988,6 +13150,7 @@ const CSS = `
 .ef-seg__opt:disabled{opacity:.4;cursor:not-allowed}
 @media (pointer:coarse){.ef-seg__opt{height:var(--tap-min)}}
 @media (forced-colors:active){.ef-seg__opt--active{background:Highlight;color:HighlightText;forced-color-adjust:none}}
+.ef-seg__opt:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 function SegmentedControl({
   options,
@@ -13481,6 +13644,9 @@ const CSS = `
 @media (pointer:coarse){.ef-tabs__tab{height:var(--tap-min)}}
 /* Reduced motion: nothing moves or resizes; the end state is shown at once. */
 @media (prefers-reduced-motion:reduce){.ef-tabs__ink{transition:none}}
+/* a disabled tab (TabsTrigger takes disabled): faded, no hover, no press, like Button and Toggle */
+.ef-tabs__tab:disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
+.ef-tabs__tab:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 const TabsContext = React.createContext(null);
 const Tabs = React.forwardRef(function Tabs({
@@ -13945,7 +14111,7 @@ try { (() => {
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 const CSS = `
 .ef-modelsel{position:relative;display:inline-flex}
-.ef-modelsel__btn{display:inline-flex;align-items:center;gap:var(--gap-label-icon);height:32px;padding:0 var(--space-3);border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--surface-card);cursor:pointer;font-family:var(--font-sans);font-size:var(--text-sm);font-weight:500;color:var(--text-primary);transition:border-color var(--dur-fast) var(--ease-enter)}
+.ef-modelsel__btn{display:inline-flex;align-items:center;gap:var(--gap-label-icon);height:32px;padding:0 var(--space-3);border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--surface-card);cursor:pointer;font-family:var(--font-sans);font-size:var(--text-sm);font-weight:500;color:var(--text-primary);transition:border-color var(--dur-fast) var(--ease-enter),background-color var(--dur-fast) var(--ease-enter)}
 @media (hover:hover){.ef-modelsel__btn:hover{border-color:var(--text-muted)}}
 .ef-modelsel__btn:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-modelsel__provider{font-size:var(--text-xs);color:var(--text-muted);font-weight:400}
@@ -13967,6 +14133,8 @@ const CSS = `
 .ef-modelsel__badge+.ef-modelsel__check{margin-inline-start:var(--space-2)}
 @media (pointer:coarse){.ef-modelsel__btn{min-height:var(--tap-min)}}
 @media (prefers-reduced-motion:reduce){.ef-modelsel__panel{--ef-motion-guard:var(--dur-fast);animation-name:ef-reduce-fade}}
+.ef-modelsel__btn:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
+.ef-modelsel__item:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 function ModelSelector({
   models = [],
@@ -14083,13 +14251,14 @@ const CSS = `
 @keyframes ef-tp-out{to{opacity:0;transform:translateY(-3px)}}
 .ef-timepicker__panel[data-state="closed"]{animation:ef-reduce-fade-out var(--dur-fast) var(--ease-exit) forwards;pointer-events:none}
 @media (prefers-reduced-motion:no-preference){.ef-timepicker__panel[data-state="closed"]{animation:ef-tp-out var(--dur-fast) var(--ease-exit) forwards}}
-.ef-timepicker__opt{display:flex;align-items:center;gap:var(--space-2);width:100%;padding:var(--space-2) var(--space-3);border:none;border-radius:var(--radius-sm);background:none;cursor:pointer;text-align:start;font-family:var(--font-sans);font-size:var(--text-sm);color:var(--text-primary)}
+.ef-timepicker__opt{display:flex;align-items:center;gap:var(--space-2);width:100%;padding:var(--space-2) var(--space-3);border:none;border-radius:var(--radius-sm);background:none;cursor:pointer;text-align:start;font-family:var(--font-sans);font-size:var(--text-sm);color:var(--text-primary);transition:background-color var(--dur-fast) var(--ease-enter)}
 .ef-timepicker__opt--hi{background:var(--surface-sunken);box-shadow:inset 0 0 0 2px var(--focus-ring-color)}
 .ef-timepicker__opt__check{margin-inline-start:auto;color:var(--accent-edge);display:inline-flex}
 .ef-timepicker__empty{padding:var(--space-4) var(--space-3);font-size:var(--text-sm);color:var(--text-muted);text-align:center}
 /* Touch: fixed-size targets grow to --tap-min; small glyph buttons keep their look and get a centred --tap-min hit area instead. */
 @media (pointer:coarse){.ef-timepicker__opt{min-height:var(--tap-min)}}
 @media (prefers-reduced-motion:reduce){.ef-timepicker__panel{--ef-motion-guard:var(--dur-fast);animation-name:ef-reduce-fade}}
+.ef-timepicker__opt:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 const toMin = t => {
   const p = t.split(':');
@@ -14943,7 +15112,7 @@ const CSS = `
 .ef-toast__body{flex:1}
 .ef-toast{display:flex;align-items:flex-start;gap:var(--space-3);width:360px;max-width:100%;padding:var(--space-3) var(--space-4);background:var(--surface-inverse);color:var(--text-inverse);border-radius:var(--radius-md);box-shadow:var(--shadow-lg);animation:ef-toast-in var(--dur-slow) var(--ease-enter)}
 .ef-toast__icon{display:inline-flex;margin-top:1px}.ef-toast--success .ef-toast__icon{color:var(--success-on-dark)}.ef-toast--danger .ef-toast__icon{color:var(--danger-on-dark)}.ef-toast--warning .ef-toast__icon{color:var(--warning-on-dark)}.ef-toast--info .ef-toast__icon{color:var(--peach-200)}
-.ef-toast__title{font-size:var(--text-md);font-weight:var(--weight-semibold);line-height:1.35}.ef-toast__desc{margin-top:var(--space-0-5);color:var(--text-inverse);font-size:var(--text-sm);line-height:1.4;opacity:.75}.ef-toast__action{margin-top:var(--space-2);padding:0;border:0;background:none;color:var(--peach-200);font-family:var(--font-sans);font-size:var(--text-sm);font-weight:var(--weight-semibold);cursor:pointer}@media (hover:hover){.ef-toast__action:hover{color:var(--cream-50);text-decoration:none}}.ef-toast .ef-iconbtn{color:var(--text-inverse-muted)}@media (hover:hover){.ef-toast .ef-iconbtn:hover:not(:disabled){background:color-mix(in srgb,var(--text-inverse) 12%,transparent);color:var(--text-inverse)}}
+.ef-toast__title{font-size:var(--text-md);font-weight:var(--weight-semibold);line-height:1.35}.ef-toast__desc{margin-top:var(--space-0-5);color:var(--text-inverse);font-size:var(--text-sm);line-height:1.4;opacity:.75}.ef-toast__action{margin-top:var(--space-2);padding:0;border:0;background:none;color:var(--peach-200);font-family:var(--font-sans);font-size:var(--text-sm);font-weight:var(--weight-semibold);cursor:pointer;transition:color var(--dur-fast) var(--ease-enter),background-color var(--dur-fast) var(--ease-enter)}@media (hover:hover){.ef-toast__action:hover{color:var(--cream-50);text-decoration:none}}.ef-toast .ef-iconbtn{color:var(--text-inverse-muted)}@media (hover:hover){.ef-toast .ef-iconbtn:hover:not(:disabled){background:color-mix(in srgb,var(--text-inverse) 12%,transparent);color:var(--text-inverse)}}
 .ef-toast-stack{position:fixed;z-index:var(--z-toast);display:flex;width:360px;max-width:calc(100vw - 32px);flex-direction:column;gap:var(--space-3);pointer-events:none}.ef-toast-stack>*{pointer-events:auto}.ef-toast-stack[data-position^=top]{top:24px}.ef-toast-stack[data-position^=bottom]{bottom:24px}.ef-toast-stack[data-position$=left]{inset-inline-start:24px}.ef-toast-stack[data-position$=right]{inset-inline-end:24px}.ef-toast-stack[data-position$=center]{inset-inline-start:50%;transform:translateX(-50%)}
 [data-theme="dark"] .ef-toast--success .ef-toast__icon{color:color-mix(in srgb,var(--success-600) 60%,var(--text-inverse))}[data-theme="dark"] .ef-toast--danger .ef-toast__icon{color:color-mix(in srgb,var(--status-danger-solid) 60%,var(--text-inverse))}[data-theme="dark"] .ef-toast--warning .ef-toast__icon{color:color-mix(in srgb,var(--warning-600) 60%,var(--text-inverse))}[data-theme="dark"] .ef-toast--info .ef-toast__icon{color:var(--brand-600)}[data-theme="dark"] .ef-toast__action{color:var(--brand-700)}
 @media (prefers-color-scheme:dark){:root:not(:where([data-theme="light"])) .ef-toast--success .ef-toast__icon{color:color-mix(in srgb,var(--success-600) 60%,var(--text-inverse))}:root:not(:where([data-theme="light"])) .ef-toast--danger .ef-toast__icon{color:color-mix(in srgb,var(--status-danger-solid) 60%,var(--text-inverse))}:root:not(:where([data-theme="light"])) .ef-toast--warning .ef-toast__icon{color:color-mix(in srgb,var(--warning-600) 60%,var(--text-inverse))}:root:not(:where([data-theme="light"])) .ef-toast--info .ef-toast__icon{color:var(--brand-600)}:root:not(:where([data-theme="light"])) .ef-toast__action{color:var(--brand-700)}}
@@ -14956,6 +15125,7 @@ const CSS = `
 /* coarse pointers get the 44px touch target, like form controls do through --control-h-* */
 @media (pointer:coarse){.ef-toast__action{min-height:var(--tap-min)}}
 @media (prefers-reduced-motion:reduce){.ef-toast{--ef-motion-guard:var(--dur-fast);animation-name:ef-reduce-fade}}
+.ef-toast__action:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:color-mix(in srgb,currentColor 14%,transparent)}
 `;
 const ICONS = {
   success: 'circle-check',
@@ -15533,7 +15703,7 @@ try { (() => {
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 const CSS = `
 .ef-toolbar{display:inline-flex;align-items:center;gap:var(--space-0-5);padding:var(--space-1);background:var(--surface-card);border:1px solid var(--border-strong);border-radius:var(--radius-md)}
-.ef-toolbar__btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);height:var(--control-h-sm);min-width:var(--control-h-sm);padding:0 var(--space-2);border:none;border-radius:var(--radius-xs-plus);background:none;cursor:pointer;color:var(--text-secondary);font-family:var(--font-sans);font-size:var(--text-sm);font-weight:var(--weight-medium);transition:background var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter)}
+.ef-toolbar__btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);height:var(--control-h-sm);min-width:var(--control-h-sm);padding:0 var(--space-2);border:none;border-radius:var(--radius-xs-plus);background:none;cursor:pointer;color:var(--text-secondary);font-family:var(--font-sans);font-size:var(--text-sm);font-weight:var(--weight-medium);transition:background var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter),filter var(--dur-fast) var(--ease-enter)}
 @media (hover:hover){.ef-toolbar__btn:hover:not(:disabled){background:var(--surface-sunken);color:var(--text-primary)}}
 .ef-toolbar__btn--active{background:var(--accent);box-shadow:inset 0 0 0 1px var(--accent-edge);color:var(--accent-contrast)}
 @media (hover:hover){.ef-toolbar__btn--active:hover:not(:disabled){background:var(--accent-hover);color:var(--accent-contrast)}}
@@ -15543,6 +15713,8 @@ const CSS = `
 @media (pointer:coarse){.ef-toolbar__btn{min-width:var(--tap-min);min-height:var(--tap-min)}}
 /* The accent edge is an inset shadow, which forced colours drop: an outline in a system colour keeps it. */
 @media (forced-colors:active){.ef-toolbar__btn--active{outline:1px solid Highlight}}
+.ef-toolbar__btn:not(.ef-toolbar__btn--active):active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
+.ef-toolbar__btn.ef-toolbar__btn--active:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){filter:brightness(var(--ef-press-brightness))}
 `;
 function Toolbar({
   items,
@@ -15594,17 +15766,20 @@ Object.assign(__ds_scope, { Toolbar });
 try { (() => {
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 const CSS = `
-.ef-combobox{position:relative;width:100%}.ef-combobox__input-group{width:100%}.ef-combobox__input{min-width:0}.ef-combobox__actions{gap:var(--space-0-5);padding-inline:var(--space-1);border:0}.ef-combobox__button{display:inline-flex;width:26px;height:26px;align-items:center;justify-content:center;border:0;border-radius:var(--radius-sm);background:transparent;color:var(--text-muted);cursor:pointer}@media (hover:hover){.ef-combobox__button:hover{background:var(--surface-sunken);color:var(--text-primary)}}.ef-combobox__button:focus-visible{outline:none;box-shadow:var(--focus-ring)}.ef-combobox__button:disabled{cursor:not-allowed;opacity:.45}
+.ef-combobox{position:relative;width:100%}.ef-combobox__input-group{width:100%}.ef-combobox__input{min-width:0}.ef-combobox__actions{gap:var(--space-0-5);padding-inline:var(--space-1);border:0}.ef-combobox__button{display:inline-flex;width:26px;height:26px;align-items:center;justify-content:center;border:0;border-radius:var(--radius-sm);background:transparent;color:var(--text-muted);cursor:pointer;transition:background-color var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter)}@media (hover:hover){.ef-combobox__button:hover{background:var(--surface-sunken);color:var(--text-primary)}}.ef-combobox__button:focus-visible{outline:none;box-shadow:var(--focus-ring)}.ef-combobox__button:disabled{cursor:not-allowed;opacity:.45}
 .ef-combobox__content{position:fixed;z-index:var(--z-popover);max-height:min(384px,var(--ef-available-height,384px));overflow:hidden;border:1px solid var(--border-default);border-radius:var(--radius-md);background:var(--surface-card);color:var(--text-primary);box-shadow:var(--shadow-md);animation:ef-combobox-in var(--dur-fast) var(--ease-enter)}@keyframes ef-combobox-in{from{opacity:0;transform:translateY(-3px)}}
 @keyframes ef-combobox-out{to{opacity:0;transform:translateY(-3px)}}
 .ef-combobox__content[data-state="closed"]{animation:ef-reduce-fade-out var(--dur-fast) var(--ease-exit) forwards;pointer-events:none}
 @media (prefers-reduced-motion:no-preference){.ef-combobox__content[data-state="closed"]{animation:ef-combobox-out var(--dur-fast) var(--ease-exit) forwards}}
-.ef-combobox__list{max-height:min(340px,var(--ef-available-height,340px));overflow-y:auto;padding:var(--space-1);scroll-padding-block:4px}.ef-combobox__item{position:relative;display:flex;width:100%;align-items:center;gap:var(--gap-label-icon);padding:calc(var(--space-2) - 1px) calc(var(--space-2) + var(--icon-md) + var(--space-2)) calc(var(--space-2) - 1px) var(--space-2);border:0;border-radius:var(--radius-sm);outline:0;background:transparent;color:var(--text-primary);font:inherit;font-size:var(--text-sm);text-align:start;cursor:pointer;user-select:none}.ef-combobox__item[data-highlighted="true"]{background:var(--surface-sunken);box-shadow:inset 0 0 0 2px var(--focus-ring-color)}.ef-combobox__item[data-disabled="true"]{pointer-events:none;opacity:.5}.ef-combobox__item[hidden]{display:none}.ef-combobox__indicator{position:absolute;inset-inline-end:var(--space-2);display:inline-flex;color:var(--accent-edge)}
+.ef-combobox__list{max-height:min(340px,var(--ef-available-height,340px));overflow-y:auto;padding:var(--space-1);scroll-padding-block:4px}.ef-combobox__item{position:relative;display:flex;width:100%;align-items:center;gap:var(--gap-label-icon);padding:calc(var(--space-2) - 1px) calc(var(--space-2) + var(--icon-md) + var(--space-2)) calc(var(--space-2) - 1px) var(--space-2);border:0;border-radius:var(--radius-sm);outline:0;background:transparent;color:var(--text-primary);font:inherit;font-size:var(--text-sm);text-align:start;cursor:pointer;user-select:none;transition:background-color var(--dur-fast) var(--ease-enter)}.ef-combobox__item[data-highlighted="true"]{background:var(--surface-sunken);box-shadow:inset 0 0 0 2px var(--focus-ring-color)}.ef-combobox__item[data-disabled="true"]{pointer-events:none;opacity:.5}.ef-combobox__item[hidden]{display:none}.ef-combobox__indicator{position:absolute;inset-inline-end:var(--space-2);display:inline-flex;color:var(--accent-edge)}
 .ef-combobox__group{padding:var(--space-1)}.ef-combobox__group:not(:has(.ef-combobox__item:not([hidden]))){display:none}.ef-combobox__label{padding:var(--space-2) var(--space-2);color:var(--text-muted);font-size:var(--text-xs);font-weight:var(--weight-medium)}.ef-combobox__empty{display:flex;justify-content:center;padding:var(--space-3);color:var(--text-muted);font-size:var(--text-sm)}.ef-combobox__separator{height:1px;margin:var(--space-1) calc(-1 * var(--space-1));background:var(--border-default)}
-.ef-combobox__chips{display:flex;min-height:var(--control-h-md);width:100%;flex-wrap:wrap;align-items:center;gap:var(--space-2);padding:var(--space-1) var(--space-2);border:1px solid var(--border-control,var(--border-strong));border-radius:var(--field-radius,var(--radius-sm));background:var(--surface-card)}.ef-combobox__chips:focus-within{border-color:var(--accent-edge);box-shadow:var(--focus-ring)}.ef-combobox__chip{display:inline-flex;height:24px;align-items:center;gap:var(--space-1);padding:0 var(--space-1) 0 var(--space-2);border-radius:var(--radius-sm);background:var(--surface-sunken);font-size:var(--text-xs);font-weight:var(--weight-medium)}.ef-combobox__chip-remove{display:inline-flex;width:20px;height:20px;align-items:center;justify-content:center;border:0;border-radius:var(--radius-sm);background:transparent;color:var(--text-muted);cursor:pointer}@media (hover:hover){.ef-combobox__chip-remove:hover{background:var(--surface-card);color:var(--text-primary)}}.ef-combobox__chips-input{min-width:64px;flex:1;border:0;outline:0;background:transparent;color:var(--text-primary);font:inherit;font-size:var(--text-sm)}
+.ef-combobox__chips{display:flex;min-height:var(--control-h-md);width:100%;flex-wrap:wrap;align-items:center;gap:var(--space-2);padding:var(--space-1) var(--space-2);border:1px solid var(--border-control,var(--border-strong));border-radius:var(--field-radius,var(--radius-sm));background:var(--surface-card)}.ef-combobox__chips:focus-within{border-color:var(--accent-edge);box-shadow:var(--focus-ring)}.ef-combobox__chip{display:inline-flex;height:24px;align-items:center;gap:var(--space-1);padding:0 var(--space-1) 0 var(--space-2);border-radius:var(--radius-sm);background:var(--surface-sunken);font-size:var(--text-xs);font-weight:var(--weight-medium)}.ef-combobox__chip-remove{display:inline-flex;width:20px;height:20px;align-items:center;justify-content:center;border:0;border-radius:var(--radius-sm);background:transparent;color:var(--text-muted);cursor:pointer;transition:background-color var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter)}@media (hover:hover){.ef-combobox__chip-remove:hover{background:var(--surface-card);color:var(--text-primary)}}.ef-combobox__chips-input{min-width:64px;flex:1;border:0;outline:0;background:transparent;color:var(--text-primary);font:inherit;font-size:var(--text-sm)}
 /* Touch: fixed-size targets grow to --tap-min; small glyph buttons keep their look and get a centred --tap-min hit area instead. */
 @media (pointer:coarse){.ef-combobox__item{min-height:var(--tap-min)}.ef-combobox__button,.ef-combobox__chip-remove{position:relative}.ef-combobox__button::before,.ef-combobox__chip-remove::before{content:"";position:absolute;inset:calc(50% - var(--tap-min) / 2)}}
 @media (prefers-reduced-motion:reduce){.ef-combobox__content{--ef-motion-guard:var(--dur-fast);animation-name:ef-reduce-fade}}
+.ef-combobox__button:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
+.ef-combobox__item:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
+.ef-combobox__chip-remove:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 const ComboboxContext = React.createContext(null);
 const join = (...values) => values.filter(Boolean).join(' ');
@@ -16126,7 +16301,7 @@ Object.assign(__ds_scope, { Combobox, ComboboxValue, ComboboxTrigger, ComboboxCl
 try { (() => {
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 const CSS = `
-.ef-select-trigger{display:flex;width:100%;height:var(--control-h-md);align-items:center;justify-content:space-between;gap:var(--gap-label-icon);padding:0 var(--space-3);border:1px solid var(--border-control,var(--border-strong));border-radius:var(--field-radius,var(--radius-sm));background:var(--surface-sunken);color:var(--text-primary);font:inherit;font-size:var(--text-sm);text-align:start;cursor:pointer}
+.ef-select-trigger{display:flex;width:100%;height:var(--control-h-md);align-items:center;justify-content:space-between;gap:var(--gap-label-icon);padding:0 var(--space-3);border:1px solid var(--border-control,var(--border-strong));border-radius:var(--field-radius,var(--radius-sm));background:var(--surface-sunken);color:var(--text-primary);font:inherit;font-size:var(--text-sm);text-align:start;cursor:pointer;transition:border-color var(--dur-fast) var(--ease-enter),background-color var(--dur-fast) var(--ease-enter)}
 @media (hover:hover){.ef-select-trigger:hover:not(:disabled){border-color:var(--border-control-hover)}}
 .ef-select-trigger:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-select-trigger:disabled{cursor:not-allowed;opacity:.5}
@@ -16139,7 +16314,7 @@ const CSS = `
 @media (prefers-reduced-motion:no-preference){.ef-select-content[data-state="closed"]{animation:ef-select-out var(--dur-fast) var(--ease-exit) forwards}}
 .ef-select-group{padding:var(--space-0-5) 0}
 .ef-select-label{padding:var(--space-2) var(--space-2);color:var(--text-muted);font-size:var(--text-xs);font-weight:var(--weight-semibold)}
-.ef-select-item{position:relative;display:flex;width:100%;min-height:32px;align-items:center;padding-block:6px;padding-inline:calc(var(--space-2) + 1px) calc(var(--space-2) + var(--icon-md) + var(--space-2));border:0;border-radius:var(--radius-sm);background:none;color:var(--text-primary);font:inherit;font-size:var(--text-sm);text-align:start;cursor:pointer}
+.ef-select-item{position:relative;display:flex;width:100%;min-height:32px;align-items:center;padding-block:6px;padding-inline:calc(var(--space-2) + 1px) calc(var(--space-2) + var(--icon-md) + var(--space-2));border:0;border-radius:var(--radius-sm);background:none;color:var(--text-primary);font:inherit;font-size:var(--text-sm);text-align:start;cursor:pointer;transition:background-color var(--dur-fast) var(--ease-enter)}
 @media (hover:hover){.ef-select-item:hover{background:var(--surface-sunken)}}
 .ef-select-item:focus-visible,.ef-select-item[data-highlighted]{outline:none;background:var(--surface-sunken);box-shadow:inset 0 0 0 2px var(--focus-ring-color)}
 .ef-select-item:disabled{cursor:not-allowed;opacity:.45}
@@ -16148,6 +16323,8 @@ const CSS = `
 /* Touch: fixed-size targets grow to --tap-min; small glyph buttons keep their look and get a centred --tap-min hit area instead. */
 @media (pointer:coarse){.ef-select-item{min-height:var(--tap-min)}}
 @media (prefers-reduced-motion:reduce){.ef-select-content{--ef-motion-guard:var(--dur-fast);animation-name:ef-reduce-fade}}
+.ef-select-trigger:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
+.ef-select-item:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 const SelectCtx = React.createContext(null);
 const itemText = children => typeof children === 'string' || typeof children === 'number' ? String(children) : '';
@@ -16436,10 +16613,10 @@ const CSS = `
 .ef-sidebar[data-state=collapsed][data-collapsible=icon] .ef-sidebar-input,.ef-sidebar[data-state=collapsed][data-collapsible=icon] .ef-sidebar-menu-action,.ef-sidebar[data-state=collapsed][data-collapsible=icon] .ef-sidebar-menu-badge,.ef-sidebar[data-state=collapsed][data-collapsible=icon] .ef-sidebar-menu-sub{display:none}
 .ef-sidebar-header,.ef-sidebar-footer{display:flex;flex-direction:column;gap:var(--space-2);padding:var(--space-2)}.ef-sidebar-content{display:flex;min-height:0;flex:1;flex-direction:column;gap:var(--space-2);overflow:auto;overscroll-behavior:contain}
 .ef-sidebar-group{position:relative;display:flex;min-width:0;flex-direction:column;padding:var(--space-2)}.ef-sidebar-group-label{display:flex;height:32px;align-items:center;padding-inline:var(--space-2);color:var(--text-muted);font-size:var(--text-xs);font-weight:var(--weight-medium)}
-.ef-sidebar-group-action{position:absolute;inset-block-start:12px;inset-inline-end:12px;display:inline-flex;width:var(--control-h-xs);height:var(--control-h-xs);align-items:center;justify-content:center;border:0;border-radius:var(--radius-sm);background:transparent;color:var(--text-secondary);cursor:pointer}@media (hover:hover){.ef-sidebar-group-action:hover{background:var(--surface-sunken);color:var(--text-primary)}}
+.ef-sidebar-group-action{position:absolute;inset-block-start:12px;inset-inline-end:12px;display:inline-flex;width:var(--control-h-xs);height:var(--control-h-xs);align-items:center;justify-content:center;border:0;border-radius:var(--radius-sm);background:transparent;color:var(--text-secondary);cursor:pointer;transition:background-color var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter)}@media (hover:hover){.ef-sidebar-group-action:hover{background:var(--surface-sunken);color:var(--text-primary)}}
 .ef-sidebar-group-content{width:100%;font-size:var(--text-sm)}.ef-sidebar-menu,.ef-sidebar-menu-sub{display:flex;min-width:0;flex-direction:column;gap:var(--space-0-5);margin:0;padding:0;list-style:none}.ef-sidebar-menu-item,.ef-sidebar-menu-sub-item{position:relative;min-width:0}
-.ef-sidebar-menu-button,.ef-sidebar-menu-sub-button{display:flex;width:100%;min-width:0;align-items:center;gap:var(--gap-label-icon);border:0;border-radius:var(--radius-sm);background:transparent;color:var(--text-secondary);font:inherit;text-align:start;text-decoration:none;cursor:pointer}.ef-sidebar-menu-button{height:32px;padding-inline:var(--space-2)}.ef-sidebar-menu-button[data-size=sm]{height:var(--control-h-sm);font-size:var(--text-xs)}.ef-sidebar-menu-button[data-size=lg]{height:40px}.ef-sidebar-menu-button[data-active=true],.ef-sidebar-menu-sub-button[data-active=true]{background:var(--surface-sunken);color:var(--text-primary);text-decoration:none}@media (hover:hover){.ef-sidebar-menu-button:hover,.ef-sidebar-menu-sub-button:hover{background:var(--surface-sunken);color:var(--text-primary);text-decoration:none}}.ef-sidebar-menu-button:focus-visible,.ef-sidebar-menu-sub-button:focus-visible,.ef-sidebar-group-action:focus-visible,.ef-sidebar-trigger:focus-visible,.ef-sidebar-rail:focus-visible{outline:0;box-shadow:var(--focus-ring)}
-.ef-sidebar-menu-button__icon{display:inline-flex;flex:0 0 auto}.ef-sidebar-menu-action{position:absolute;inset-block-start:4px;inset-inline-end:4px;display:inline-flex;width:var(--control-h-xs);height:var(--control-h-xs);align-items:center;justify-content:center;border:0;border-radius:var(--radius-sm);background:transparent;color:var(--text-muted);cursor:pointer}@media (hover:hover){.ef-sidebar-menu-action:hover{background:var(--surface-raised);color:var(--text-primary)}}
+.ef-sidebar-menu-button,.ef-sidebar-menu-sub-button{display:flex;width:100%;min-width:0;align-items:center;gap:var(--gap-label-icon);border:0;border-radius:var(--radius-sm);background:transparent;color:var(--text-secondary);font:inherit;text-align:start;text-decoration:none;cursor:pointer;transition:background-color var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter);transition:background-color var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter)}.ef-sidebar-menu-button{height:32px;padding-inline:var(--space-2)}.ef-sidebar-menu-button[data-size=sm]{height:var(--control-h-sm);font-size:var(--text-xs)}.ef-sidebar-menu-button[data-size=lg]{height:40px}.ef-sidebar-menu-button[data-active=true],.ef-sidebar-menu-sub-button[data-active=true]{background:var(--surface-sunken);color:var(--text-primary);text-decoration:none}@media (hover:hover){.ef-sidebar-menu-button:hover,.ef-sidebar-menu-sub-button:hover{background:var(--surface-sunken);color:var(--text-primary);text-decoration:none}}.ef-sidebar-menu-button:focus-visible,.ef-sidebar-menu-sub-button:focus-visible,.ef-sidebar-group-action:focus-visible,.ef-sidebar-trigger:focus-visible,.ef-sidebar-rail:focus-visible{outline:0;box-shadow:var(--focus-ring)}
+.ef-sidebar-menu-button__icon{display:inline-flex;flex:0 0 auto}.ef-sidebar-menu-action{position:absolute;inset-block-start:4px;inset-inline-end:4px;display:inline-flex;width:var(--control-h-xs);height:var(--control-h-xs);align-items:center;justify-content:center;border:0;border-radius:var(--radius-sm);background:transparent;color:var(--text-muted);cursor:pointer;transition:background-color var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter),opacity var(--dur-fast) var(--ease-enter)}@media (hover:hover){.ef-sidebar-menu-action:hover{background:var(--surface-raised);color:var(--text-primary)}}
 /* Revealed by a pointer that can hover; shown at rest where nothing hovers, so a touch user can reach the item menu. */
 @media (hover:hover){.ef-sidebar-menu-action[data-show-on-hover=true]{opacity:0}.ef-sidebar-menu-item:hover>.ef-sidebar-menu-action[data-show-on-hover=true],.ef-sidebar-menu-item:focus-within>.ef-sidebar-menu-action[data-show-on-hover=true],.ef-sidebar-menu-action[data-show-on-hover=true]:focus-visible{opacity:1}}
 @media (hover:none),(pointer:coarse){.ef-sidebar-menu-action[data-show-on-hover=true]{opacity:1}}
@@ -16447,7 +16624,7 @@ const CSS = `
 .ef-sidebar-menu-sub{margin-inline-start:var(--space-4);padding:var(--space-1) 0 var(--space-1) var(--space-3);border-inline-start:1px solid var(--border-default)}.ef-sidebar-menu-sub-button{min-height:28px;padding:var(--space-1) var(--space-2);font-size:var(--text-xs)}
 .ef-sidebar-input{width:100%;height:32px;padding-inline:var(--space-3);border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--surface-sunken);color:var(--text-primary);font:inherit;font-size:var(--text-sm)}.ef-sidebar-input:focus-visible{outline:0;box-shadow:var(--focus-ring)}
 .ef-sidebar-separator{height:1px;margin:var(--space-1) var(--space-2);border:0;background:var(--border-default)}.ef-sidebar-skeleton{width:72%;height:32px;border-radius:var(--radius-sm);background:var(--surface-sunken)}.ef-sidebar-skeleton--icon{width:84%}
-.ef-sidebar-inset{position:relative;display:flex;min-width:0;flex:1;flex-direction:column;background:var(--surface-page)}.ef-sidebar-trigger{display:inline-flex;width:32px;height:32px;align-items:center;justify-content:center;border:0;border-radius:var(--radius-sm);background:transparent;color:var(--text-secondary);cursor:pointer}@media (hover:hover){.ef-sidebar-trigger:hover{background:var(--surface-sunken);color:var(--text-primary)}}
+.ef-sidebar-inset{position:relative;display:flex;min-width:0;flex:1;flex-direction:column;background:var(--surface-page)}.ef-sidebar-trigger{display:inline-flex;width:32px;height:32px;align-items:center;justify-content:center;border:0;border-radius:var(--radius-sm);background:transparent;color:var(--text-secondary);cursor:pointer;transition:background-color var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter)}@media (hover:hover){.ef-sidebar-trigger:hover{background:var(--surface-sunken);color:var(--text-primary)}}
 .ef-sidebar-rail{position:absolute;inset-block:0;inset-inline-end:-6px;z-index:40;width:12px;border:0;background:transparent;cursor:ew-resize}@media (hover:hover){.ef-sidebar-rail:hover:after{content:"";position:absolute;inset-block:0;inset-inline-start:5px;width:2px;background:var(--border-strong)}}
 .ef-sidebar[data-side=right] .ef-sidebar-rail{inset-inline-end:auto;inset-inline-start:-6px}
 .ef-sidebar-mobile-backdrop{position:fixed;inset:0;z-index:49;padding:0;border:0;background:var(--overlay-backdrop)}.ef-sidebar-mobile{position:fixed;inset-block:0;z-index:50;display:flex;width:min(var(--sidebar-width),calc(100vw - 48px));flex-direction:column;background:var(--surface-card);box-shadow:var(--shadow-lg)}.ef-sidebar-mobile[data-side=left]{inset-inline-start:0}.ef-sidebar-mobile[data-side=right]{inset-inline-end:0}
@@ -16456,6 +16633,11 @@ const CSS = `
 @media(prefers-reduced-motion:reduce){.ef-sidebar,.ef-sidebar__panel{transition:none}}
 /* coarse pointers get the 44px touch target, like form controls do through --control-h-* */
 @media (pointer:coarse){.ef-sidebar-menu-button,.ef-sidebar-menu-button[data-size=sm],.ef-sidebar-menu-button[data-size=lg]{height:var(--tap-min)}.ef-sidebar-menu-sub-button{min-height:var(--tap-min)}.ef-sidebar-input{height:var(--tap-min)}.ef-sidebar-trigger{width:var(--tap-min);height:var(--tap-min)}.ef-sidebar-group-action,.ef-sidebar-menu-action{width:var(--tap-min);height:var(--tap-min);inset-block-start:0;inset-inline-end:0}}
+.ef-sidebar-group-action:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
+.ef-sidebar-menu-button:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
+.ef-sidebar-menu-sub-button:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
+.ef-sidebar-menu-action:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
+.ef-sidebar-trigger:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 const SidebarContext = React.createContext(null);
 // Cmd/Ctrl+B is "bold" in every text field and rich-text editor; the sidebar
@@ -16840,13 +17022,14 @@ const CSS = `
 .ef-command__list{max-height:300px;overflow-x:hidden;overflow-y:auto;scroll-padding-block:4px;padding:var(--space-1)}
 .ef-command__empty{padding:var(--space-6);text-align:center;color:var(--text-muted);font-size:var(--text-sm)}
 .ef-command__group{overflow:hidden;padding:var(--space-1)}.ef-command__group[hidden],.ef-command__group:not(:has(.ef-command__item:not([hidden]))){display:none}.ef-command__heading{padding:var(--space-2) var(--space-2);color:var(--text-muted);font-size:var(--text-xs);font-weight:var(--weight-medium)}
-.ef-command__item{position:relative;display:flex;width:100%;align-items:center;gap:var(--gap-label-icon);padding:var(--space-2) var(--space-2);border:0;border-radius:var(--radius-sm);outline:0;background:transparent;color:var(--text-primary);font:inherit;font-size:var(--text-sm);text-align:start;cursor:pointer;user-select:none}.ef-command__item[data-selected="true"]{background:var(--surface-sunken);box-shadow:inset 0 0 0 2px var(--focus-ring-color)}.ef-command__item[data-disabled="true"]{pointer-events:none;opacity:.5}.ef-command__item[hidden]{display:none}
+.ef-command__item{position:relative;display:flex;width:100%;align-items:center;gap:var(--gap-label-icon);padding:var(--space-2) var(--space-2);border:0;border-radius:var(--radius-sm);outline:0;background:transparent;color:var(--text-primary);font:inherit;font-size:var(--text-sm);text-align:start;cursor:pointer;user-select:none;transition:background-color var(--dur-fast) var(--ease-enter)}.ef-command__item[data-selected="true"]{background:var(--surface-sunken);box-shadow:inset 0 0 0 2px var(--focus-ring-color)}.ef-command__item[data-disabled="true"]{pointer-events:none;opacity:.5}.ef-command__item[hidden]{display:none}
 .ef-command__shortcut{margin-inline-start:auto;color:var(--text-muted);font-size:var(--text-xs);letter-spacing:.08em}
 .ef-command__separator{height:1px;margin-inline:calc(-1 * var(--space-1));background:var(--border-default)}
 .ef-command-dialog{overflow:hidden;padding:0}.ef-command-dialog>.ef-dialog__close{z-index:1}.ef-command-dialog .ef-command__input-wrap{height:48px}.ef-command-dialog .ef-command__item{padding-block:var(--space-3)}
 .ef-command__sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 /* coarse pointers get the 44px touch target, like form controls do through --control-h-* */
 @media (pointer:coarse){.ef-command__item{min-height:var(--tap-min)}}
+.ef-command__item:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 const CommandContext = React.createContext(null);
 const textOf = node => React.Children.toArray(node).map(child => typeof child === 'string' || typeof child === 'number' ? String(child) : React.isValidElement(child) ? textOf(child.props.children) : '').join(' ');
@@ -17115,7 +17298,7 @@ const CSS = `
 @keyframes ef-context-menu-out{to{transform:scale(var(--motion-enter-scale-sm))}}
 .ef-context-menu__content[data-state="closed"]{pointer-events:none}
 @media (prefers-reduced-motion:no-preference){.ef-context-menu__content[data-state="closed"]{animation:ef-context-menu-out var(--dur-fast) var(--ease-exit) forwards}}
-.ef-context-menu__item{position:relative;display:flex;align-items:center;gap:var(--gap-label-icon);width:100%;min-height:32px;padding:var(--space-2) var(--space-2);border:0;border-radius:var(--radius-sm);outline:0;background:transparent;color:var(--text-primary);font:inherit;font-size:var(--text-sm);line-height:1.35;text-align:start;white-space:nowrap;cursor:pointer;user-select:none}
+.ef-context-menu__item{position:relative;display:flex;align-items:center;gap:var(--gap-label-icon);width:100%;min-height:32px;padding:var(--space-2) var(--space-2);border:0;border-radius:var(--radius-sm);outline:0;background:transparent;color:var(--text-primary);font:inherit;font-size:var(--text-sm);line-height:1.35;text-align:start;white-space:nowrap;cursor:pointer;user-select:none;transition:background-color var(--dur-fast) var(--ease-enter)}
 .ef-context-menu__item:focus,.ef-context-menu__item[data-highlighted=true],.ef-context-menu__item[data-state=open]{background:var(--surface-sunken)}@media (hover:hover){.ef-context-menu__item:hover{background:var(--surface-sunken)}}
 /* the tint alone is ~1.1:1 against the panel; keyboard focus needs a 3:1 ring */
 .ef-context-menu__item:focus-visible{box-shadow:inset 0 0 0 2px var(--focus-ring-color)}
@@ -17136,6 +17319,7 @@ const CSS = `
 /* coarse pointers get the 44px touch target, like form controls do through --control-h-* */
 @media (pointer:coarse){.ef-context-menu__item{min-height:var(--tap-min)}}
 @media (prefers-reduced-motion:reduce){.ef-context-menu__content{animation:none}}
+.ef-context-menu__item:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 const RootCtx = React.createContext(null);
 const SubCtx = React.createContext(null);
@@ -17862,16 +18046,18 @@ Object.assign(__ds_scope, { Drawer, DrawerTrigger, DrawerPortal, DrawerClose, Dr
 try { (() => {
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 const CSS = `
-.ef-dropdown-menu__content{position:fixed;min-width:128px;max-height:calc(100vh - 16px);overflow:auto;background:color-mix(in srgb,var(--material-tint) calc(var(--material-thick) * 100%),transparent);-webkit-backdrop-filter:blur(var(--material-blur-thick)) saturate(var(--material-saturate));backdrop-filter:blur(var(--material-blur-thick)) saturate(var(--material-saturate));color:var(--text-primary);border:1px solid var(--border-strong);border-radius:var(--radius-md);box-shadow:var(--shadow-md);padding:var(--space-1);z-index:var(--z-popover);animation:ef-dropdown-menu-in var(--dur-fast) var(--ease-enter)}
-@keyframes ef-dropdown-menu-in{from{transform:scale(var(--motion-enter-scale-sm))}}
-@keyframes ef-dropdown-menu-out{to{transform:scale(var(--motion-enter-scale-sm))}}
-.ef-dropdown-menu__content[data-state="closed"]{pointer-events:none}
+.ef-dropdown-menu__content{position:fixed;min-width:128px;max-height:calc(100vh - 16px);overflow:auto;background:color-mix(in srgb,var(--material-tint) calc(var(--material-thick) * 100%),transparent);-webkit-backdrop-filter:blur(var(--material-blur-thick)) saturate(var(--material-saturate));backdrop-filter:blur(var(--material-blur-thick)) saturate(var(--material-saturate));color:var(--text-primary);border:1px solid var(--border-strong);border-radius:var(--radius-md);box-shadow:var(--shadow-md);padding:var(--space-1);z-index:var(--z-popover);animation:ef-dropdown-menu-in var(--dur-base) var(--ease-enter),ef-dropdown-menu-fade var(--dur-fast) var(--ease-enter)}
+@keyframes ef-dropdown-menu-in{from{transform:translate(var(--ef-enter-x,0px),var(--ef-enter-y,0px)) scale(var(--motion-enter-scale-sm))}}
+@keyframes ef-dropdown-menu-fade{from{opacity:0}}
+@keyframes ef-dropdown-menu-out{to{opacity:0;transform:translate(var(--ef-enter-x,0px),var(--ef-enter-y,0px)) scale(var(--motion-enter-scale-sm))}}
+.ef-dropdown-menu__content[data-state="closed"]{animation:ef-reduce-fade-out var(--dur-fast) var(--ease-exit) forwards;pointer-events:none}
 @media (prefers-reduced-motion:no-preference){.ef-dropdown-menu__content[data-state="closed"]{animation:ef-dropdown-menu-out var(--dur-fast) var(--ease-exit) forwards}}
 .ef-dropdown-menu__content[data-side=bottom]{transform-origin:top}
 .ef-dropdown-menu__content[data-side=top]{transform-origin:bottom}
 .ef-dropdown-menu__content[data-side=left]{transform-origin:right}
 .ef-dropdown-menu__content[data-side=right]{transform-origin:left}
-.ef-dropdown-menu__item{position:relative;display:flex;align-items:center;gap:var(--gap-label-icon);width:100%;min-height:32px;padding:var(--space-2) var(--space-2);border:0;border-radius:var(--radius-sm);outline:0;background:transparent;color:var(--text-primary);font:inherit;font-size:var(--text-sm);line-height:1.35;text-align:start;white-space:nowrap;cursor:pointer;user-select:none}
+.ef-dropdown-menu__content[data-side=bottom]{--ef-enter-y:calc(-1 * var(--shift-sm))}.ef-dropdown-menu__content[data-side=top]{--ef-enter-y:var(--shift-sm)}.ef-dropdown-menu__content[data-side=left]{--ef-enter-x:var(--shift-sm)}.ef-dropdown-menu__content[data-side=right]{--ef-enter-x:calc(-1 * var(--shift-sm))}
+.ef-dropdown-menu__item{position:relative;display:flex;align-items:center;gap:var(--gap-label-icon);width:100%;min-height:32px;padding:var(--space-2) var(--space-2);border:0;border-radius:var(--radius-sm);outline:0;background:transparent;color:var(--text-primary);font:inherit;font-size:var(--text-sm);line-height:1.35;text-align:start;white-space:nowrap;cursor:pointer;user-select:none;transition:background-color var(--dur-fast) var(--ease-enter)}
 .ef-dropdown-menu__item:focus,.ef-dropdown-menu__item[data-highlighted=true],.ef-dropdown-menu__item[data-state=open]{background:var(--surface-sunken)}@media (hover:hover){.ef-dropdown-menu__item:hover{background:var(--surface-sunken)}}
 /* the tint alone is ~1.1:1 against the panel; keyboard focus needs a 3:1 ring */
 .ef-dropdown-menu__item:focus-visible{box-shadow:inset 0 0 0 2px var(--focus-ring-color)}
@@ -17891,7 +18077,8 @@ const CSS = `
 [dir=rtl] .ef-dropdown-menu__chevron{transform:scaleX(-1)}
 /* coarse pointers get the 44px touch target, like form controls do through --control-h-* */
 @media (pointer:coarse){.ef-dropdown-menu__item{min-height:var(--tap-min)}}
-@media (prefers-reduced-motion:reduce){.ef-dropdown-menu__content{animation:none}}
+@media (prefers-reduced-motion:reduce){.ef-dropdown-menu__content{--ef-motion-guard:var(--dur-fast);animation-name:ef-reduce-fade}}
+.ef-dropdown-menu__item:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 const RootCtx = React.createContext(null);
 const SubCtx = React.createContext(null);
@@ -18427,11 +18614,12 @@ try { (() => {
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 const CSS = `
 .ef-menubar{display:flex;width:max-content;height:36px;align-items:center;gap:var(--space-0-5);padding:var(--space-1);border:1px solid var(--border-default);border-radius:var(--radius-md);background:var(--surface-card);box-shadow:var(--shadow-xs)}
-.ef-menubar__trigger{display:flex;height:var(--control-h-sm);align-items:center;padding:0 var(--space-2);border:0;border-radius:var(--radius-sm);outline:0;background:transparent;color:var(--text-primary);font:inherit;font-size:var(--text-sm);font-weight:var(--weight-medium);cursor:pointer;user-select:none}
+.ef-menubar__trigger{display:flex;height:var(--control-h-sm);align-items:center;padding:0 var(--space-2);border:0;border-radius:var(--radius-sm);outline:0;background:transparent;color:var(--text-primary);font:inherit;font-size:var(--text-sm);font-weight:var(--weight-medium);cursor:pointer;user-select:none;transition:background-color var(--dur-fast) var(--ease-enter)}
 .ef-menubar__trigger:focus,.ef-menubar__trigger[data-state=open]{background:var(--surface-sunken)}@media (hover:hover){.ef-menubar__trigger:hover{background:var(--surface-sunken)}}
 .ef-menubar__trigger:focus-visible{box-shadow:var(--focus-ring)}
 /* coarse pointers get the 44px touch target, like form controls do through --control-h-* */
 @media (pointer:coarse){.ef-menubar{height:auto}.ef-menubar__trigger{height:var(--tap-min)}}
+.ef-menubar__trigger:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 const MenubarRootContext = React.createContext(null);
 const MenubarMenuContext = React.createContext(null);
@@ -18696,6 +18884,8 @@ const CSS = `
 @media (prefers-reduced-motion:reduce){.ef-sidenav[data-ready],.ef-sidenav__toggle{transition:none}}
 @media (pointer:coarse){.ef-sidenav__choice .ef-sidenav__option{min-height:var(--tap-min)}}
 @media (prefers-reduced-motion:reduce){.ef-sidenav__choice .ef-sidenav__option{transition:none}}
+.ef-sidenav__toggle:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
+.ef-sidenav__item:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 const LABELS = {
   en: {
@@ -19116,12 +19306,13 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 const CSS = `
 /* Zero specificity: a trigger with its own focus style, such as Button, keeps it. */
 :where([data-slot="hover-card-trigger"]):focus-visible{outline:2px solid transparent;box-shadow:var(--focus-ring);border-radius:var(--radius-sm)}
-.ef-hovercard__panel{position:fixed;width:256px;background:color-mix(in srgb,var(--material-tint) calc(var(--material-thick) * 100%),transparent);-webkit-backdrop-filter:blur(var(--material-blur-thick)) saturate(var(--material-saturate));backdrop-filter:blur(var(--material-blur-thick)) saturate(var(--material-saturate));color:var(--text-primary);border:1px solid var(--border-strong);border-radius:var(--radius-md);box-shadow:var(--shadow-md);padding:var(--space-4);z-index:var(--z-popover);animation:ef-hovercard-in var(--dur-base) var(--ease-enter)}
+.ef-hovercard__panel{position:fixed;width:256px;background:color-mix(in srgb,var(--material-tint) calc(var(--material-thick) * 100%),transparent);-webkit-backdrop-filter:blur(var(--material-blur-thick)) saturate(var(--material-saturate));backdrop-filter:blur(var(--material-blur-thick)) saturate(var(--material-saturate));color:var(--text-primary);border:1px solid var(--border-strong);border-radius:var(--radius-md);box-shadow:var(--shadow-md);padding:var(--space-4);z-index:var(--z-popover);animation:ef-hovercard-in var(--dur-base) var(--ease-enter),ef-hovercard-fade var(--dur-fast) var(--ease-enter)}
 @keyframes ef-hovercard-in{from{transform:translateY(2px)}}
-@keyframes ef-hovercard-out{to{transform:translateY(2px)}}
-.ef-hovercard__panel[data-state="closed"]{pointer-events:none}
+@keyframes ef-hovercard-fade{from{opacity:0}}
+@keyframes ef-hovercard-out{to{opacity:0;transform:translateY(2px)}}
+.ef-hovercard__panel[data-state="closed"]{animation:ef-reduce-fade-out var(--dur-fast) var(--ease-exit) forwards;pointer-events:none}
 @media (prefers-reduced-motion:no-preference){.ef-hovercard__panel[data-state="closed"]{animation:ef-hovercard-out var(--dur-fast) var(--ease-exit) forwards}}
-@media (prefers-reduced-motion:reduce){.ef-hovercard__panel{animation:none}}
+@media (prefers-reduced-motion:reduce){.ef-hovercard__panel{--ef-motion-guard:var(--dur-fast);animation-name:ef-reduce-fade}}
 `;
 const HoverCardCtx = React.createContext(null);
 function compose(theirs, ours) {
@@ -19284,15 +19475,17 @@ const CSS = `
 /* Zero specificity: a trigger with its own focus style, such as Button, keeps it. */
 :where([data-slot="popover-trigger"]):focus-visible{outline:2px solid transparent;box-shadow:var(--focus-ring);border-radius:var(--radius-sm)}
 .ef-popover{position:relative;display:inline-flex}
-.ef-popover__panel{position:fixed;width:280px;background:color-mix(in srgb,var(--material-tint) calc(var(--material-thick) * 100%),transparent);-webkit-backdrop-filter:blur(var(--material-blur-thick)) saturate(var(--material-saturate));backdrop-filter:blur(var(--material-blur-thick)) saturate(var(--material-saturate));border:1px solid var(--border-strong);border-radius:var(--radius-md);box-shadow:var(--shadow-md);padding:var(--space-4);z-index:var(--z-popover);animation:ef-pop-in var(--dur-fast) var(--ease-enter)}
+.ef-popover__panel{position:fixed;width:280px;background:color-mix(in srgb,var(--material-tint) calc(var(--material-thick) * 100%),transparent);-webkit-backdrop-filter:blur(var(--material-blur-thick)) saturate(var(--material-saturate));backdrop-filter:blur(var(--material-blur-thick)) saturate(var(--material-saturate));border:1px solid var(--border-strong);border-radius:var(--radius-md);box-shadow:var(--shadow-md);padding:var(--space-4);z-index:var(--z-popover);animation:ef-pop-in var(--dur-base) var(--ease-enter),ef-pop-fade var(--dur-fast) var(--ease-enter)}
 .ef-popover__header{display:grid;gap:var(--space-1);margin-bottom:var(--space-3)}
 .ef-popover__title{margin:0;color:var(--text-primary);font-size:var(--text-md);font-weight:var(--weight-semibold);line-height:1.35}
 .ef-popover__description{margin:0;color:var(--text-muted);font-size:var(--text-sm);line-height:1.45}
-@keyframes ef-pop-in{from{transform:translateY(-3px)}}
-@keyframes ef-popover-out{to{transform:translateY(-3px)}}
-.ef-popover__panel[data-state="closed"]{pointer-events:none}
+@keyframes ef-pop-in{from{transform:translate(var(--ef-enter-x,0px),var(--ef-enter-y,0px))}}
+@keyframes ef-pop-fade{from{opacity:0}}
+@keyframes ef-popover-out{to{opacity:0;transform:translate(var(--ef-enter-x,0px),var(--ef-enter-y,0px))}}
+.ef-popover__panel[data-side=bottom]{--ef-enter-y:calc(-1 * var(--shift-sm))}.ef-popover__panel[data-side=top]{--ef-enter-y:var(--shift-sm)}.ef-popover__panel[data-side=left]{--ef-enter-x:var(--shift-sm)}.ef-popover__panel[data-side=right]{--ef-enter-x:calc(-1 * var(--shift-sm))}
+.ef-popover__panel[data-state="closed"]{animation:ef-reduce-fade-out var(--dur-fast) var(--ease-exit) forwards;pointer-events:none}
 @media (prefers-reduced-motion:no-preference){.ef-popover__panel[data-state="closed"]{animation:ef-popover-out var(--dur-fast) var(--ease-exit) forwards}}
-@media (prefers-reduced-motion:reduce){.ef-popover__panel{animation:none}}
+@media (prefers-reduced-motion:reduce){.ef-popover__panel{--ef-motion-guard:var(--dur-fast);animation-name:ef-reduce-fade}}
 `;
 const PopoverCtx = React.createContext(null);
 const TABBABLE = 'a[href],button,input,select,textarea,[tabindex]';

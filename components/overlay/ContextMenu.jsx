@@ -11,7 +11,7 @@ const CSS = `
 @keyframes ef-context-menu-out{to{transform:scale(var(--motion-enter-scale-sm))}}
 .ef-context-menu__content[data-state="closed"]{pointer-events:none}
 @media (prefers-reduced-motion:no-preference){.ef-context-menu__content[data-state="closed"]{animation:ef-context-menu-out var(--dur-fast) var(--ease-exit) forwards}}
-.ef-context-menu__item{position:relative;display:flex;align-items:center;gap:var(--gap-label-icon);width:100%;min-height:32px;padding:var(--space-2) var(--space-2);border:0;border-radius:var(--radius-sm);outline:0;background:transparent;color:var(--text-primary);font:inherit;font-size:var(--text-sm);line-height:1.35;text-align:start;white-space:nowrap;cursor:pointer;user-select:none}
+.ef-context-menu__item{position:relative;display:flex;align-items:center;gap:var(--gap-label-icon);width:100%;min-height:32px;padding:var(--space-2) var(--space-2);border:0;border-radius:var(--radius-sm);outline:0;background:transparent;color:var(--text-primary);font:inherit;font-size:var(--text-sm);line-height:1.35;text-align:start;white-space:nowrap;cursor:pointer;user-select:none;transition:background-color var(--dur-fast) var(--ease-enter)}
 .ef-context-menu__item:focus,.ef-context-menu__item[data-highlighted=true],.ef-context-menu__item[data-state=open]{background:var(--surface-sunken)}@media (hover:hover){.ef-context-menu__item:hover{background:var(--surface-sunken)}}
 /* the tint alone is ~1.1:1 against the panel; keyboard focus needs a 3:1 ring */
 .ef-context-menu__item:focus-visible{box-shadow:inset 0 0 0 2px var(--focus-ring-color)}
@@ -32,6 +32,7 @@ const CSS = `
 /* coarse pointers get the 44px touch target, like form controls do through --control-h-* */
 @media (pointer:coarse){.ef-context-menu__item{min-height:var(--tap-min)}}
 @media (prefers-reduced-motion:reduce){.ef-context-menu__content{animation:none}}
+.ef-context-menu__item:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 
 const RootCtx = React.createContext(null);

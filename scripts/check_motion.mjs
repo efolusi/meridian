@@ -2,7 +2,7 @@
 // Motion comes from the tokens. Fails on a literal duration (ms or s), a literal cubic-bezier or a named
 // easing (ease, ease-in, ease-out, ease-in-out, linear) in transition, animation and their duration and
 // timing-function longhands, in CSS and in the camelCase style props and style assignments of JS, in the
-// files Meridian ships. The tokens are --dur-fast, --dur-base, --dur-slow, --dur-progress (with linear),
+// files Meridian ships, and `transition: all` (name the properties). The tokens are --dur-fast, --dur-base, --dur-slow, --dur-progress (with linear),
 // --dur-loop and --dur-loop-slow (a looping animation; linear for a sweep), --dur-modal (a modal, a drawer or a
 // panel arriving) and the --ease-* curves
 // (design-tokens docs/motion.md). The model is Glamor's scripts/check-motion.sh.
@@ -24,7 +24,7 @@ export const SCAN = /^(?:components\/.+\.jsx|site\/(?!registry\/).+\.(?:css|html
 
 // CSS (transition-duration: …), a style object (transitionDuration: '…') and an assignment (el.style.transition = '…').
 // `=` must not start `==` or `===`, which compare.
-const PROPERTY = /(?<![\w-])(transition|animation)(-duration|-timing-function|Duration|TimingFunction)?\s*(?::|=(?!=))\s*([^;}\n]*)/g;
+const PROPERTY = /(?<![\w-])(transition|animation)(-duration|-timing-function|-property|Duration|TimingFunction)?\s*(?::|=(?!=))\s*([^;}\n]*)/g;
 const DURATION = /(?<![\w.#-])(\d*\.?\d+)(ms|s)(?![\w-])/g;
 const EASING = /(?<![\w-])(?:cubic-bezier\(|steps\(|ease-in-out|ease-in|ease-out|ease|linear|step-start|step-end)(?![\w-])/g;
 
@@ -44,6 +44,8 @@ export function findLiterals(text) {
       if (e[0] === 'linear' && /--dur-(?:progress|loop|spin)/.test(value)) continue;
       literals.push(e[0].replace(/\($/, '(…)'));
     }
+    // `all` animates every property that changes, layout ones included: name the properties (better-motion).
+    if (m[1] === 'transition' && /(?:^|[\s,])all(?=[\s,]|$)/.test(value)) literals.push('all');
     if (literals.length) found.push({ line: clean.slice(0, m.index).split('\n').length, property: m[1] + (m[2] ?? ''), value, literals });
   }
   return found;

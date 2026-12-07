@@ -12,10 +12,13 @@ const CSS = `
 .ef-iconbtn--md{width:var(--control-h-md);height:var(--control-h-md)}
 .ef-iconbtn--lg{width:var(--control-h-lg);height:var(--control-h-lg)}
 @media (hover:hover){.ef-iconbtn--quiet:hover:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--surface-sunken);color:var(--text-primary)}}
+.ef-iconbtn--quiet:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed);color:var(--text-primary)}
 .ef-iconbtn--outline{border-color:var(--border-strong);background:transparent;color:var(--text-primary)}
 @media (hover:hover){.ef-iconbtn--outline:hover:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--surface-sunken)}}
+.ef-iconbtn--outline:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 .ef-iconbtn--solid{background:var(--accent);border-color:var(--accent-edge);color:var(--accent-contrast)}
 @media (hover:hover){.ef-iconbtn--solid:hover:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--accent-hover)}}
+.ef-iconbtn--solid:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--accent-active)}
 `;
 export const IconButton = React.forwardRef(function IconButton({ icon, label, variant = 'quiet', size = 'md', disabled, style, className, ...rest }, ref) {
   injectEfCss('ef-css-iconbtn', CSS);

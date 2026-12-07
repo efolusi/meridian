@@ -8,6 +8,7 @@ const CSS = `
 @media (hover:hover){.ef-suggestion:hover{color:var(--text-primary);border-color:var(--text-muted);background:var(--surface-subtle)}}
 .ef-suggestion:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-suggestion__icon{display:inline-flex;color:var(--text-muted)}
+.ef-suggestion:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 export function Suggestions({ items = [], onSelect, style, className, ...rest }) {
   injectEfCss('ef-css-suggestions', CSS);

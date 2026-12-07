@@ -31,6 +31,16 @@ describe('findLiterals', () => {
     expect(bad('.a{animation:ef-x var(--ef-loader-dur,1.4s) var(--ease-standard) infinite}')).toBe(1);
   });
 
+  it('fails transition: all and transition-property: all, and passes named properties', () => {
+    expect(bad('.a{transition:all var(--dur-fast) var(--ease-enter)}')).toBe(1);
+    expect(bad('.a{transition:color var(--dur-fast) var(--ease-enter),all var(--dur-base) var(--ease-enter)}')).toBe(1);
+    expect(bad('.a{transition-property:all}')).toBe(1);
+    expect(bad("const s = { transition: 'all var(--dur-fast) var(--ease-enter)' };")).toBe(1);
+    expect(bad('.a{transition:background-color var(--dur-fast) var(--ease-enter),transform var(--dur-fast) var(--ease-enter)}')).toBe(0);
+    expect(bad('.a{transition-property:transform,opacity}')).toBe(0);
+    expect(bad('.a{animation:all-spin var(--dur-spin) linear infinite}')).toBe(0);
+  });
+
   it('passes the tokens, none, zero, and linear next to the progress token', () => {
     expect(bad('.a{transition:opacity var(--dur-fast) var(--ease-enter),transform var(--dur-base) var(--ease-emphasised)}')).toBe(0);
     expect(bad('.a{transition:width var(--dur-progress) linear}')).toBe(0);

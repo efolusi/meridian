@@ -1,5 +1,5 @@
 import React from 'react';
-import { fireEvent, render } from '@testing-library/react';
+import { act, fireEvent, render } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { Button, buttonVariants } from '../components/forms/Button.jsx';
 
@@ -92,11 +92,15 @@ describe('Button as a link (MD146)', () => {
     expect(aux).not.toHaveBeenCalled();
   });
 
-  it('a loading link sets aria-busy and data-loading and draws the spinner; a disabled one is not busy', () => {
+  it('a loading link sets aria-busy and data-loading and draws the spinner after the hold delay; a disabled one is not busy', () => {
+    vi.useFakeTimers();
     const loading = render(<Button href="/x" loading>Saving</Button>).container.querySelector('a');
     expect(loading.getAttribute('aria-busy')).toBe('true');
     expect(loading.hasAttribute('data-loading')).toBe(true);
+    expect(loading.querySelectorAll('.ef-btn__spin')).toHaveLength(0);
+    act(() => { vi.advanceTimersByTime(300); });
     expect(loading.querySelectorAll('.ef-btn__spin')).toHaveLength(1);
+    vi.useRealTimers();
     const disabled = render(<Button href="/x" disabled>Go</Button>).container.querySelector('a');
     expect(disabled.hasAttribute('aria-busy')).toBe(false);
     expect(disabled.hasAttribute('data-loading')).toBe(false);

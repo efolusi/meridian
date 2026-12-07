@@ -67,6 +67,8 @@ const CSS = `
 @media (prefers-reduced-motion:reduce){.ef-sidenav[data-ready],.ef-sidenav__toggle{transition:none}}
 @media (pointer:coarse){.ef-sidenav__choice .ef-sidenav__option{min-height:var(--tap-min)}}
 @media (prefers-reduced-motion:reduce){.ef-sidenav__choice .ef-sidenav__option{transition:none}}
+.ef-sidenav__toggle:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
+.ef-sidenav__item:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 const LABELS = {
   en: { home: 'to the home page', theme: 'Theme', light: 'Light', dark: 'Dark', signOut: 'Sign out', newTab: 'opens in a new tab', collapse: 'Collapse sidebar', expand: 'Expand sidebar' },

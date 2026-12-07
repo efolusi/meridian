@@ -22,6 +22,7 @@ const CSS = `
 @media (hover:none),(pointer:coarse){.ef-env__row .ef-env__btn{opacity:1}}
 .ef-env__row .ef-env__btn--done{opacity:1}
 @media (pointer:coarse){.ef-env__btn{min-width:var(--tap-min);min-height:var(--tap-min)}}
+.ef-env__btn:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:color-mix(in srgb,currentColor 14%,transparent)}
 `;
 const MASK = '••••••••';
 function Row({ v, visible }) {

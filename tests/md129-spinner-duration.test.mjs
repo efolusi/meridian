@@ -4,7 +4,7 @@ import { componentFiles, rulesOf } from './helpers/component-css.mjs'
 
 // MD129: one spinner, one duration. .ef-spinner and .ef-btn__spin wrote a literal .7s, the glyph spinners of
 // AgentRun, Sandbox, Todo and ToolCall .9s and 1s. Every rotating spinner reads --dur-spin (800 ms, defined once in
-// tokens/base.css, owner decision 2026-11-28: 1.4 s was too slow for a loading indicator) and turns on a linear curve:
+// the vendored tokens/effects.css: 1.4 s was too slow for a loading indicator) and turns on a linear curve:
 // a loop has no ease. --dur-loop (1400 ms) stays for the Skeleton pulse, not for a spinner.
 const turning = []
 for (const file of componentFiles()) {
@@ -32,12 +32,12 @@ describe('every rotating spinner', () => {
     expect(of('.ef-spinner')).toBe(of('.ef-btn__spin'))
   })
 
-  it('--dur-spin is 800ms and defined once, in tokens/base.css, not in the vendored effects.css', () => {
+  it('--dur-spin is 800ms and defined once, in the vendored tokens/effects.css, not in tokens/base.css or a component', () => {
     const defs = []
     for (const file of ['tokens/base.css', 'tokens/effects.css', ...componentFiles()]) {
       for (const m of readFileSync(file, 'utf8').matchAll(/--dur-spin\s*:\s*([^;}]+)/g)) defs.push({ file, value: m[1].trim() })
     }
-    expect(defs).toEqual([{ file: 'tokens/base.css', value: '800ms' }])
+    expect(defs).toEqual([{ file: 'tokens/effects.css', value: '800ms' }])
   })
 
   it('the reduced-motion guard (MD122, MD127) leaves the spinners running', () => {

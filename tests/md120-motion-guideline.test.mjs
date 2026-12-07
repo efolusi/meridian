@@ -17,7 +17,7 @@ const section = (title) => {
 describe('guidelines/motion.md', () => {
   it('has the sections of the rule, in order', () => {
     const titles = [...page.matchAll(/^## (.+)$/gm)].map((m) => m[1])
-    expect(titles).toEqual(['When to animate', 'Duration', 'Easing', 'Enter scale and travel', 'Exits', 'Press', 'Reduced motion', 'Theme switch'])
+    expect(titles).toEqual(['When to animate', 'Duration', 'Easing', 'Enter scale and travel', 'Exits', 'Press', 'Loading', 'Page transition', 'Reduced motion', 'Theme switch'])
   })
 
   it('names every duration token with its value', () => {

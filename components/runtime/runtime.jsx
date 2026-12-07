@@ -202,6 +202,42 @@ export function usePresence(open, ref) {
   return { present: open || mounted, state: open ? 'open' : 'closed' };
 }
 /**
+ * A behaviour token in milliseconds (`--hold-spinner-delay`, `--hold-spinner-min`, `--guard-click`), read from the
+ * document so the web and the native apps wait the same time. Without CSS (jsdom, the server, a page that loads no
+ * tokens) it is the token's own value, passed as `fallback`. Lowercase: internal.
+ */
+export function holdMs(name, fallback) {
+  if (typeof document === 'undefined' || typeof getComputedStyle !== 'function') return fallback;
+  const raw = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const match = /^([\d.]+)(ms|s)$/.exec(raw);
+  return match ? Number(match[1]) * (match[2] === 's' ? 1000 : 1) : fallback;
+}
+/**
+ * The wait gate of a busy control. `busy` is true from the moment `loading` turns on until the spinner has
+ * been shown for at least --hold-spinner-min. The spinner itself shows only after --hold-spinner-delay: a request that
+ * answers faster never flashes one, and once it shows it stays long enough to be read. Timers are cleared on unmount.
+ * Returns { busy, spinner }. Lowercase: internal.
+ */
+export function useBusyHold(loading) {
+  const [spinner, setSpinner] = React.useState(false);
+  const shownAt = React.useRef(0);
+  const shown = React.useRef(false);
+  React.useEffect(() => {
+    if (loading) {
+      if (shown.current) return undefined;
+      const id = setTimeout(() => { shown.current = true; shownAt.current = Date.now(); setSpinner(true); }, holdMs('--hold-spinner-delay', 300));
+      return () => clearTimeout(id);
+    }
+    if (!shown.current) return undefined;
+    const left = holdMs('--hold-spinner-min', 500) - (Date.now() - shownAt.current);
+    if (left <= 0) { shown.current = false; setSpinner(false); return undefined; }
+    const id = setTimeout(() => { shown.current = false; setSpinner(false); }, left);
+    return () => clearTimeout(id);
+  }, [loading]);
+  // The spinner is the hold: a shown spinner keeps the button busy until it goes, so there is no render between loading ending and the hold starting.
+  return { busy: Boolean(loading) || spinner, spinner };
+}
+/**
  * Point several refs at one node.
  *
  * A component that forwards a ref usually needs the same node itself — to

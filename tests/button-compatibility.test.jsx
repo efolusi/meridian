@@ -1,5 +1,5 @@
 import React from 'react';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { Button, buttonVariants } from '../components/forms/Button.jsx';
 
@@ -58,6 +58,8 @@ describe('Button compatibility contract', () => {
   });
 
   it('keeps disabled and legacy loading buttons inoperable', () => {
+    // Busy at once, the spinner after --hold-spinner-delay (300 ms).
+    vi.useFakeTimers();
     const disabledClick = vi.fn();
     const loadingClick = vi.fn();
     render(
@@ -74,7 +76,10 @@ describe('Button compatibility contract', () => {
     expect(loading.disabled).toBe(true);
     expect(loading.getAttribute('aria-busy')).toBe('true');
     expect(loading.getAttribute('data-loading')).toBe('');
+    expect(loading.querySelector('.ef-btn__spin')).toBeNull();
+    act(() => { vi.advanceTimersByTime(300); });
     expect(loading.querySelector('.ef-btn__spin').getAttribute('aria-hidden')).toBe('true');
+    vi.useRealTimers();
     expect(disabledClick).not.toHaveBeenCalled();
     expect(loadingClick).not.toHaveBeenCalled();
   });

@@ -2,7 +2,7 @@
 
 The entire design system in one file, generated from llms.txt, components/*/, and tokens/*.css by scripts/build_llms.py. Do not edit by hand. The short map of the repository is /llms.txt.
 
-> Meridian is a general-purpose open-source design system by Efolusi: 137 accessible React components, 305 design tokens (light, dark, compact), blocks, charts, and full example apps, served browser-native with zero build step. Apache-2.0 licensed.
+> Meridian is a general-purpose open-source design system by Efolusi: 137 accessible React components, 308 design tokens (light, dark, compact), blocks, charts, and full example apps, served browser-native with zero build step. Apache-2.0 licensed.
 
 Live docs: https://meridian.efolusi.com · Source: https://github.com/efolusi/meridian · License: Apache-2.0
 
@@ -5569,14 +5569,14 @@ export declare const SheetDescription: React.ForwardRefExoticComponent<DialogSlo
 
 ## Design tokens
 
-314 custom property names by file (names only; resolve current values from /styles.css, which imports these files, or /tokens.json):
+317 custom property names by file (names only; resolve current values from /styles.css, which imports these files, or /tokens.json):
 
 ### /tokens/base.css
 
 --accent-word
---dur-spin
 --ef-glass-alpha
 --ef-motion-guard
+--ef-press-brightness
 --ef-pulse-floor
 --field-radius
 --gap-label-icon
@@ -5754,11 +5754,14 @@ export declare const SheetDescription: React.ForwardRefExoticComponent<DialogSlo
 
 --dur-base
 --dur-fast
+--dur-hover
+--dur-indicator
 --dur-loop
 --dur-loop-slow
 --dur-modal
 --dur-progress
 --dur-slow
+--dur-spin
 --ease-emphasised
 --ease-enter
 --ease-exit

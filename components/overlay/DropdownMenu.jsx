@@ -6,16 +6,18 @@ import { Portal, useAnchoredStyle, useHydrated } from './Portal.jsx';
 import { useDirection } from '../display/Direction.jsx';
 
 const CSS = `
-.ef-dropdown-menu__content{position:fixed;min-width:128px;max-height:calc(100vh - 16px);overflow:auto;background:color-mix(in srgb,var(--material-tint) calc(var(--material-thick) * 100%),transparent);-webkit-backdrop-filter:blur(var(--material-blur-thick)) saturate(var(--material-saturate));backdrop-filter:blur(var(--material-blur-thick)) saturate(var(--material-saturate));color:var(--text-primary);border:1px solid var(--border-strong);border-radius:var(--radius-md);box-shadow:var(--shadow-md);padding:var(--space-1);z-index:var(--z-popover);animation:ef-dropdown-menu-in var(--dur-fast) var(--ease-enter)}
-@keyframes ef-dropdown-menu-in{from{transform:scale(var(--motion-enter-scale-sm))}}
-@keyframes ef-dropdown-menu-out{to{transform:scale(var(--motion-enter-scale-sm))}}
-.ef-dropdown-menu__content[data-state="closed"]{pointer-events:none}
+.ef-dropdown-menu__content{position:fixed;min-width:128px;max-height:calc(100vh - 16px);overflow:auto;background:color-mix(in srgb,var(--material-tint) calc(var(--material-thick) * 100%),transparent);-webkit-backdrop-filter:blur(var(--material-blur-thick)) saturate(var(--material-saturate));backdrop-filter:blur(var(--material-blur-thick)) saturate(var(--material-saturate));color:var(--text-primary);border:1px solid var(--border-strong);border-radius:var(--radius-md);box-shadow:var(--shadow-md);padding:var(--space-1);z-index:var(--z-popover);animation:ef-dropdown-menu-in var(--dur-base) var(--ease-enter),ef-dropdown-menu-fade var(--dur-fast) var(--ease-enter)}
+@keyframes ef-dropdown-menu-in{from{transform:translate(var(--ef-enter-x,0px),var(--ef-enter-y,0px)) scale(var(--motion-enter-scale-sm))}}
+@keyframes ef-dropdown-menu-fade{from{opacity:0}}
+@keyframes ef-dropdown-menu-out{to{opacity:0;transform:translate(var(--ef-enter-x,0px),var(--ef-enter-y,0px)) scale(var(--motion-enter-scale-sm))}}
+.ef-dropdown-menu__content[data-state="closed"]{animation:ef-reduce-fade-out var(--dur-fast) var(--ease-exit) forwards;pointer-events:none}
 @media (prefers-reduced-motion:no-preference){.ef-dropdown-menu__content[data-state="closed"]{animation:ef-dropdown-menu-out var(--dur-fast) var(--ease-exit) forwards}}
 .ef-dropdown-menu__content[data-side=bottom]{transform-origin:top}
 .ef-dropdown-menu__content[data-side=top]{transform-origin:bottom}
 .ef-dropdown-menu__content[data-side=left]{transform-origin:right}
 .ef-dropdown-menu__content[data-side=right]{transform-origin:left}
-.ef-dropdown-menu__item{position:relative;display:flex;align-items:center;gap:var(--gap-label-icon);width:100%;min-height:32px;padding:var(--space-2) var(--space-2);border:0;border-radius:var(--radius-sm);outline:0;background:transparent;color:var(--text-primary);font:inherit;font-size:var(--text-sm);line-height:1.35;text-align:start;white-space:nowrap;cursor:pointer;user-select:none}
+.ef-dropdown-menu__content[data-side=bottom]{--ef-enter-y:calc(-1 * var(--shift-sm))}.ef-dropdown-menu__content[data-side=top]{--ef-enter-y:var(--shift-sm)}.ef-dropdown-menu__content[data-side=left]{--ef-enter-x:var(--shift-sm)}.ef-dropdown-menu__content[data-side=right]{--ef-enter-x:calc(-1 * var(--shift-sm))}
+.ef-dropdown-menu__item{position:relative;display:flex;align-items:center;gap:var(--gap-label-icon);width:100%;min-height:32px;padding:var(--space-2) var(--space-2);border:0;border-radius:var(--radius-sm);outline:0;background:transparent;color:var(--text-primary);font:inherit;font-size:var(--text-sm);line-height:1.35;text-align:start;white-space:nowrap;cursor:pointer;user-select:none;transition:background-color var(--dur-fast) var(--ease-enter)}
 .ef-dropdown-menu__item:focus,.ef-dropdown-menu__item[data-highlighted=true],.ef-dropdown-menu__item[data-state=open]{background:var(--surface-sunken)}@media (hover:hover){.ef-dropdown-menu__item:hover{background:var(--surface-sunken)}}
 /* the tint alone is ~1.1:1 against the panel; keyboard focus needs a 3:1 ring */
 .ef-dropdown-menu__item:focus-visible{box-shadow:inset 0 0 0 2px var(--focus-ring-color)}
@@ -35,7 +37,8 @@ const CSS = `
 [dir=rtl] .ef-dropdown-menu__chevron{transform:scaleX(-1)}
 /* coarse pointers get the 44px touch target, like form controls do through --control-h-* */
 @media (pointer:coarse){.ef-dropdown-menu__item{min-height:var(--tap-min)}}
-@media (prefers-reduced-motion:reduce){.ef-dropdown-menu__content{animation:none}}
+@media (prefers-reduced-motion:reduce){.ef-dropdown-menu__content{--ef-motion-guard:var(--dur-fast);animation-name:ef-reduce-fade}}
+.ef-dropdown-menu__item:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 
 const RootCtx = React.createContext(null);

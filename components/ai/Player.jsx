@@ -24,6 +24,7 @@ const CSS = `
 @media (pointer:coarse){.ef-player__btn{min-width:var(--tap-min);min-height:var(--tap-min)}}
 /* The accent edge is an inset shadow, which forced colours drop: an outline in a system colour keeps it. */
 @media (forced-colors:active){.ef-player__play{outline:1px solid ButtonText}}
+.ef-player__btn:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 export function formatTime(s, hint) {
   const t = Math.max(0, Math.floor(s || 0));

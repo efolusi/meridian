@@ -26,6 +26,9 @@ const CSS = `
 /* Reduced motion: nothing moves or resizes; the end state is shown at once. */
 @media (prefers-reduced-motion:reduce){.ef-navigation-menu__indicator{transition:none}}
 @media (prefers-reduced-motion:reduce){.ef-navigation-menu__content,.ef-navigation-menu__viewport{--ef-motion-guard:var(--dur-fast);animation-name:ef-reduce-fade}}
+/* a disabled trigger (NavigationMenuTrigger takes disabled): faded, no hover, no press, like Button and Toggle */
+.ef-navigation-menu__trigger:disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
+.ef-navigation-menu__trigger:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 
 const NavigationRootContext = React.createContext(null);

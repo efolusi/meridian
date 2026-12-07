@@ -1,9 +1,9 @@
 'use client';
 import React from 'react';
 import { Icon } from '../icons/Icon.jsx';
-import { injectEfCss, mergeRefs } from '../runtime/runtime.jsx';
+import { holdMs, injectEfCss, mergeRefs, useBusyHold } from '../runtime/runtime.jsx';
 const CSS = `
-.ef-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--gap-label-icon);text-decoration:none;border:1px solid transparent;border-radius:var(--press-radius,var(--radius-sm));font-family:var(--font-sans);font-weight:var(--weight-semibold);cursor:pointer;white-space:nowrap;user-select:none;transition:background var(--dur-fast) var(--ease-enter),border-color var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter),box-shadow var(--dur-fast) var(--ease-enter),transform var(--dur-fast) var(--ease-enter)}
+.ef-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--gap-label-icon);text-decoration:none;border:1px solid transparent;border-radius:var(--press-radius,var(--radius-sm));font-family:var(--font-sans);font-weight:var(--weight-semibold);cursor:pointer;white-space:nowrap;user-select:none;transition:background var(--dur-fast) var(--ease-enter),border-color var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter),box-shadow var(--dur-fast) var(--ease-enter),transform var(--dur-fast) var(--ease-enter),filter var(--dur-fast) var(--ease-enter)}
 .ef-btn{line-height:var(--leading-normal)}
 .ef-btn--pill{border-radius:var(--radius-full)}
 .ef-btn--pill.ef-btn--xs{padding-inline:var(--space-3)}
@@ -19,6 +19,7 @@ const CSS = `
    in light. A loading primary is disabled too, but the spinner is its only busy cue, so it keeps full strength (ink on
    copper 6.37:1, aria-busy is set) and a progress cursor; hover and press leave it alone. */
 .ef-btn--primary:is(:disabled,[aria-disabled="true"],[data-disabled]):not([data-loading]){opacity:1;background:var(--surface-track);border-color:transparent;color:var(--text-muted);--ef-btn-ink:var(--text-muted);--ef-btn-fill:var(--surface-track)}
+.ef-btn[data-loading]:disabled{opacity:1}
 .ef-btn--primary[data-loading]{opacity:1;cursor:progress;pointer-events:auto}
 .ef-btn--primary[data-loading]:is(:hover,:active){background:var(--accent);border-color:var(--accent-edge);transform:none}
 .ef-btn--sm{height:var(--control-h-sm);padding:0 var(--space-3);font-size:var(--text-sm)}
@@ -45,16 +46,26 @@ const CSS = `
 .ef-btn--primary:active{background:var(--accent-active);--ef-btn-fill:var(--accent-active)}
 .ef-btn--secondary{background:transparent;color:var(--text-primary);border-color:var(--border-control);--ef-btn-ink:var(--text-primary);--ef-btn-fill:var(--surface-page)}
 @media (hover:hover){.ef-btn--secondary:hover{background:var(--surface-sunken)}}
+.ef-btn--secondary:active{background:var(--state-pressed)}
 .ef-btn--ghost{background:transparent;color:var(--text-secondary)}
 @media (hover:hover){.ef-btn--ghost:hover{background:var(--surface-sunken);color:var(--text-primary)}}
+.ef-btn--ghost:active{background:var(--state-pressed);color:var(--text-primary)}
 .ef-btn--danger{background:var(--status-danger-solid);color:var(--status-danger-on-solid);--ef-btn-ink:var(--status-danger-on-solid);--ef-btn-fill:var(--status-danger-solid)}
 @media (hover:hover){.ef-btn--danger:hover{background:var(--danger-700);--ef-btn-fill:var(--danger-700)}}
+.ef-btn--danger:active{filter:brightness(var(--ef-press-brightness))}
 .ef-btn--brand{background:var(--surface-brand);color:var(--text-on-brand);--ef-btn-ink:var(--text-on-brand);--ef-btn-fill:var(--surface-brand)}
 @media (hover:hover){.ef-btn--brand:hover{background:var(--surface-brand-hover);--ef-btn-fill:var(--surface-brand-hover)}}
+.ef-btn--brand:active{filter:brightness(var(--ef-press-brightness))}
 .ef-btn--link{height:auto;padding:0;background:transparent;color:var(--text-link);text-underline-offset:4px}
 @media (hover:hover){.ef-btn--link:hover{color:var(--text-link-hover);text-decoration:none}}
+.ef-btn--link:active{color:var(--text-link-hover)}
 @keyframes ef-spin{to{transform:rotate(360deg)}}
+@keyframes ef-busy-in{from{opacity:0}}
 .ef-btn__spin{display:inline-flex;animation:ef-spin var(--dur-spin) linear infinite}
+.ef-btn__spin [data-slot="icon"]{animation:ef-busy-in var(--dur-fast) var(--ease-enter)}
+/* A button with no icon of its own takes the spinner's place from the moment it is busy: this slot is the spinner's size, hidden, until the spinner shows. */
+.ef-btn__slot{display:inline-flex;visibility:hidden}
+@media (prefers-reduced-motion:reduce){.ef-btn__spin [data-slot="icon"]{--ef-motion-guard:var(--dur-fast)}}
 /* The trailing arrow bubble (MD94, iconBubble). The bubble takes the button's label colour (--ef-btn-ink) and the arrow takes
    the button's own fill (--ef-btn-fill), so the bubble reads on the button and the arrow reads on the bubble in light and
    dark (primary: ink on copper 6.37:1 both ways; copper on copper was 1.10:1). A bubble button is always a pill, and the circle
@@ -101,14 +112,16 @@ export function buttonVariants({ variant = 'default', size = 'default', shape = 
 // The inner markup of a Button: the leading icon or spinner, the label, the trailing icon, the arrow bubble. ONE function draws it for the
 // <button>, the <a> (href) and the consumer's own link (asChild), so a link can never drift from the button in the bubble, its data-turn
 // turn, the spinner or the icon size.
-function renderButtonInner({ size, iconLeft, iconRight, iconBubble, bubble, loading }, label) {
+function renderButtonInner({ size, iconLeft, iconRight, iconBubble, bubble, loading, waiting }, label) {
   const isz = size === 'xs' || size === 'icon-xs' ? 12 : size === 'sm' || size === 'icon-sm' ? 14 : size === 'lg' || size === 'xl' || size === 'icon-lg' ? 18 : 16;
   // A bubble draws its own spinner, so the label does not jump when the button loads; where the bubble does not fit, the glyph is a plain trailing icon.
   const trailing = bubble ? null : iconRight || iconBubble;
   const bubbleIcon = size === 'lg' || size === 'xl' ? 20 : 16;
+  // The spinner takes the place of the leading icon. A button with none holds that place from the moment it is busy, so the label moves once, at the click (as before the 300 ms wait), and not again when the spinner shows.
+  const slot = waiting && !bubble && !iconLeft;
   return (
     <>
-      {loading && !bubble ? <span className="ef-btn__spin" aria-hidden="true"><Icon name="loader-circle" size={isz} /></span> : iconLeft ? <Icon name={iconLeft} size={isz} /> : null}
+      {loading && !bubble ? <span className="ef-btn__spin" aria-hidden="true"><Icon name="loader-circle" size={isz} /></span> : slot ? <span className="ef-btn__slot" aria-hidden="true"><Icon name="loader-circle" size={isz} /></span> : iconLeft ? <Icon name={iconLeft} size={isz} /> : null}
       {label}
       {trailing ? <Icon name={trailing} size={isz} /> : null}
       {bubble ? <span className="ef-btn__bubble" data-turn={iconBubble === 'arrow-up-right' ? '' : undefined} aria-hidden="true">{loading ? <span className="ef-btn__spin"><Icon name="loader-circle" size={bubbleIcon} /></span> : <Icon name={iconBubble} size={bubbleIcon} />}</span> : null}
@@ -124,13 +137,27 @@ const swallow = (handler, blocked) => (event) => { if (blocked) { event.preventD
 const defaultRel = ({ target, rel }) => (target === '_blank' && rel === undefined ? { rel: 'noopener' } : null);
 export const Button = React.forwardRef(function Button({ variant = 'default', size = 'default', shape = 'default', iconLeft, iconRight, iconBubble, fullWidth, loading, disabled, asChild = false, href, children, style, className, onClick, onAuxClick, ...rest }, ref) {
   injectButtonCss();
+  // A button that declares `loading` (true or false) follows the wait contract of design-tokens docs/motion.md: busy at once
+  // (clicks ignored, aria-busy), a spinner only after --hold-spinner-delay, kept at least --hold-spinner-min, and a second click within
+  // --guard-click of the first is ignored. A button with no `loading` prop is unchanged: a counter button may be clicked twice at once.
+  const { busy, spinner } = useBusyHold(Boolean(loading));
+  const guarded = typeof loading === 'boolean';
+  const lastClick = React.useRef(0);
+  const gate = (handler) => (event) => {
+    if (guarded) {
+      const now = Date.now();
+      if (now - lastClick.current < holdMs('--guard-click', 300)) { event.preventDefault(); event.stopPropagation(); return; }
+      lastClick.current = now;
+    }
+    handler?.(event);
+  };
   const bubble = Boolean(iconBubble) && bubbleFits(variant === 'default' ? 'primary' : variant, size);
   const classes = buttonVariants({ variant, size, shape, bubble, fullWidth, className });
-  const inner = (label) => renderButtonInner({ size, iconLeft, iconRight, iconBubble, bubble, loading }, label);
+  const inner = (label) => renderButtonInner({ size, iconLeft, iconRight, iconBubble, bubble, loading: spinner, waiting: busy && !spinner }, label);
   if (asChild || href !== undefined) {
-    const blocked = Boolean(disabled || loading);
+    const blocked = Boolean(disabled || busy);
     // Only the keys that are set, so an unset key never overwrites the consumer's own aria-busy, tabIndex or data-loading.
-    const linkState = { ...(loading ? { 'aria-busy': true, 'data-loading': '' } : null), ...(blocked ? { 'aria-disabled': 'true', tabIndex: -1 } : null) };
+    const linkState = { ...(busy ? { 'aria-busy': true, 'data-loading': '' } : null), ...(blocked ? { 'aria-disabled': 'true', tabIndex: -1 } : null) };
     if (asChild) {
       // The consumer's link (a Next.js Link with its locale, a router Link) is the element; Button gives it the classes, the state and the inner markup.
       const child = React.Children.only(children);
@@ -139,15 +166,15 @@ export const Button = React.forwardRef(function Button({ variant = 'default', si
         ref: mergeRefs(ref, child.ref),
         className: joinClass(classes, child.props.className),
         style: style || child.props.style ? { ...style, ...child.props.style } : undefined,
-        onClick: swallow((event) => { child.props.onClick?.(event); onClick?.(event); }, blocked),
+        onClick: swallow(gate((event) => { child.props.onClick?.(event); onClick?.(event); }), blocked),
         onAuxClick: swallow((event) => { child.props.onAuxClick?.(event); onAuxClick?.(event); }, blocked),
         children: inner(child.props.children),
       });
     }
-    return <a {...rest} {...defaultRel(rest)} {...linkState} ref={ref} href={href} className={classes} style={style} onClick={swallow(onClick, blocked)} onAuxClick={swallow(onAuxClick, blocked)}>{inner(children)}</a>;
+    return <a {...rest} {...defaultRel(rest)} {...linkState} ref={ref} href={href} className={classes} style={style} onClick={swallow(gate(onClick), blocked)} onAuxClick={swallow(onAuxClick, blocked)}>{inner(children)}</a>;
   }
   return (
-    <button ref={ref} className={classes} disabled={disabled || loading} aria-busy={loading || undefined} data-loading={loading ? '' : undefined} style={style} onClick={onClick} onAuxClick={onAuxClick} {...rest}>
+    <button ref={ref} className={classes} disabled={disabled || busy} aria-busy={busy || undefined} data-loading={busy ? '' : undefined} style={style} onClick={gate(onClick)} onAuxClick={onAuxClick} {...rest}>
       {inner(children)}
     </button>
   );

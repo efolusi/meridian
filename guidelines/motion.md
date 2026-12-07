@@ -63,6 +63,8 @@ A popup scales from the side that faces its trigger, never from the centre, wher
 
 Travel only as far as shows where the thing came from.
 
+A menu or popover on glass moves and fades in, from the side that faces its trigger: `DropdownMenu` and `Popover` move over `--dur-base`, each travelling `--shift-sm` (4 px) away from the trigger, and `DropdownMenu` also scaling from `--motion-enter-scale-sm`. `HoverCard` keeps its own move, 2 px up from below over `--dur-base`. The opacity is its own animation over `--dur-fast` on `--ease-enter`: the panel is opaque after 120 ms, so text does not read through it for the whole move. A sheet or drawer never fades (it is large, and text would read through it). `ContextMenu` keeps its short scale-in without opacity.
+
 ## Exits
 
 An exit is one step shorter than its enter, on `--ease-exit`:
@@ -81,13 +83,23 @@ Every overlay that animates in animates out: `Popover`, `HoverCard`, `Tooltip`, 
 | Kind | Exit |
 |---|---|
 | A panel on a solid surface (`Select`, `Combobox`, `TimePicker`, `ModelSelector`, `Citation`, `Tooltip`, `Toast`, `Dialog`, `AlertDialog`) and the jump button | Opacity to 0 and back to the value the enter started from (scale, shift). The scrim of a dialog lets go over `--dur-fast`, so the panel inside stays visible for its own exit. |
-| A panel on thick glass (`Popover`, `HoverCard`, `DropdownMenu`, `ContextMenu`) | The enter's transform backwards, no opacity: glass never fades (design-tokens docs/glass.md). |
-| A sheet or drawer on glass | Slides fully out the way it came, no opacity. |
-| Under reduced motion | A solid panel fades out over `--dur-fast`. A glass panel goes at once. |
+| A menu or popover on thick glass (`Popover`, `HoverCard`, `DropdownMenu`) | Opacity to 0 and the enter's transform backwards, over `--dur-fast`. `ContextMenu` scales in place, no opacity. |
+| A sheet or drawer on glass | Slides fully out the way it came, no opacity: a sheet stays opaque while it moves (design-tokens docs/glass.md). |
+| Under reduced motion | A solid panel, a menu and a popover fade in and out over `--dur-fast`. A sheet, a drawer or the context menu goes at once. |
 
 ## Press
 
 A control that scales down while pressed (press 0.98, fast 120: the house values) reads `--motion-press` (0.98) over `transform var(--dur-fast) var(--ease-enter)`: `Button`, `IconButton`, the `Input` file button, `Checkbox`, `Radio`, the composer send button. `tests/md123-press.test.mjs` fails any other scale-down on `:active`. A disabled control never presses. `--motion-lift` (1.012) is the hover lift of a card, not a press. A hover fill is written inside `@media (hover: hover)`, so a touch screen never keeps it.
+
+Every pressable component answers a press, not only the ones that scale. The pressed state is the hover look one step deeper, written next to the component's other states: a fill (`--state-pressed`) on a row, an item, a tab or a chip; the link colour step (`--text-link-hover`) on a link; the accent step (`--accent-active`) on an accent fill; a `filter: brightness(.92)` where the selected state is a solid fill whose text a grey fill would hide (a selected calendar day, an active toolbar button). It is a state of `:active` on a control that is not disabled, it shows on touch (it is not inside `(hover:hover)`), and it takes the colour change over `--dur-fast` on `--ease-enter`. `tests/md-state-coverage.test.mjs` fails a control with `cursor: pointer` that has no pressed rule, with an allowlist (`scripts/state_coverage_allowlist.json`) that only shrinks.
+
+## Loading
+
+A `Button` that declares `loading` (true or false) follows the wait contract of design-tokens `docs/motion.md`, the same on web and native: it is busy at once (clicks ignored, `aria-busy`, no `disabled` look: it keeps full strength), the spinner shows only after `--hold-spinner-delay` (300 ms), so a request that answers sooner never flashes one, and once shown it stays at least `--hold-spinner-min` (500 ms). A second click within `--guard-click` (300 ms) of the first is ignored. The spinner fades in over `--dur-fast` and turns over `--dur-spin`; under reduced motion it keeps turning (a frozen spinner reads as a hung page). A button with no `loading` prop is unchanged. `tests/md-m3-loading-button.test.jsx` runs the contract with fake timers.
+
+## Page transition
+
+A page change inside one origin cross-fades the old page into the new one. `tokens/base.css` turns it on (`@view-transition { navigation: auto }`) for every page that loads the library, and sets the root fade to `--dur-base` on `--ease-enter`, opacity only, in place of the browser's 250 ms `ease`. A page opts out with `data-page-transition="off"` on `<html>`: the groups and snapshots do not animate and the swap is instant. A single-page app calls `document.startViewTransition` itself and gets the same timing from the same rule. One number for every page, the docs site and the starters included: `--dur-base`. A page carries only its opt-in line, `@view-transition { navigation: auto }` (it has to be in the page itself), and writes no `::view-transition` rule of its own. A page writes no reduce rule: under reduce `tokens/base.css` runs the fade over `--dur-fast` and stops the groups, and `animation: none` there turns the fade into a hard cut. Move the page header and the side navigation out of the fade with `view-transition-name` (as the docs site does) when they must hold still. The transition does not hide a slow server: a page that answers after a second still shows the old page for that second, so cut the wait first.
 
 ## Reduced motion
 
@@ -102,8 +114,6 @@ Under `prefers-reduced-motion: reduce` the tokens swap themselves, so a componen
 | The press scale | Stays. | Not touched. |
 
 A product does not write its own reduce rule for any of this, and does not set `--ef-motion-guard` on a loop.
-
-A page change (`@view-transition`, `document.startViewTransition`) cross-fades the old and the new snapshot. Under reduce `tokens/base.css` already runs that fade over `--dur-fast` and stops the groups, so a page writes no `::view-transition` reduce rule: `animation: none` there turns the fade into a hard cut. Under no-preference a page that people change many times a day sets `::view-transition-old(root), ::view-transition-new(root)` to `animation-duration: var(--dur-fast)` on `--ease-enter`, as the docs site does, instead of the browser's 250 ms `ease`.
 
 ## Theme switch
 
