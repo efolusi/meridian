@@ -21,10 +21,6 @@
    strictest); --text-secondary .82, --text-primary .61, the GeneratedImage status on its media backdrop .62, and the
    Reasoning glyph (a mark, 3:1) .71. One value for all, above the strictest. */
 :root{--ef-pulse-floor:.92}
-/* One turn of every rotating spinner (Spinner, the Button spinner, the glyph spinners of AgentRun, Sandbox, Todo and
-   ToolCall), always with linear (MD129; owner decision 2026-11-28: 1.4 s was too slow for a loading indicator). It waits
-   for a design-tokens row DT --dur-spin and then moves there: effects.css is vendored, so it is defined here until then. */
-:root{--dur-spin:800ms}
 /* A solid fill that is already the state colour (a selected day, an active toolbar button, a danger or brand button, a switch) gets
    no deeper fill when pressed: the whole element darkens by this factor instead. 8 percent keeps text on these fills above 4.5:1. */
 :root{--ef-press-brightness:.92}
