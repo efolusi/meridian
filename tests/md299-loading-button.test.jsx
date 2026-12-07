@@ -213,13 +213,8 @@ describe('reduced motion', () => {
 
   it('and keeps that fade under reduce: the guard value is --dur-fast for the icon', () => {
     expect(css).toContain(
-      '@media(prefers-reduced-motion:reduce){.ef-btn__spin[data-slot="icon"],.ef-btn__text--busy{--ef-motion-guard:var(--dur-fast)}}',
+      '@media(prefers-reduced-motion:reduce){.ef-btn__spin[data-slot="icon"]{--ef-motion-guard:var(--dur-fast)}}',
     );
-  });
-
-  it('the label that gives way to the spinner fades over --dur-fast, opacity only, and keeps that under reduce too', () => {
-    expect(css).toContain('.ef-btn__text--busy{animation:ef-busy-hidevar(--dur-fast)var(--ease-exit)forwards}');
-    expect(css).toContain('@keyframesef-busy-hide{to{opacity:0}}');
   });
 });
 
@@ -241,45 +236,68 @@ describe('the button stays busy through the hold, in every render', () => {
   });
 });
 
-describe('the spinner is drawn where it moves nothing', () => {
-  it('a button with no icon of its own shows the spinner over its label, in the same cell: the label stays in the tree and keeps its name', () => {
+describe('the spinner takes its place when the button turns busy, and the label stays visible', () => {
+  it('a button with no icon of its own holds the spinner place at once and the spinner shows in that same place after 300 ms; the label is never wrapped or hidden', () => {
     const { container, getByRole } = render(<Button loading>Save changes</Button>);
+    const button = container.querySelector('button');
+    const slot = button.querySelector('.ef-btn__slot');
+    expect(slot).not.toBeNull();
+    expect(slot.getAttribute('aria-hidden')).toBe('true');
+    expect(button.querySelector('.ef-btn__spin')).toBeNull();
+    const at = [...button.childNodes].indexOf(slot);
+    expect(at).toBe(0);
     tick(300);
-    const stack = container.querySelector('.ef-btn__stack');
-    expect(stack).not.toBeNull();
-    expect(stack.querySelector('.ef-btn__text--busy').textContent).toBe('Save changes');
-    expect(stack.querySelector('.ef-btn__over .ef-btn__spin').getAttribute('aria-hidden')).toBe('true');
+    expect(button.querySelector('.ef-btn__slot')).toBeNull();
+    const spinner = button.querySelector('.ef-btn__spin');
+    expect(spinner.getAttribute('aria-hidden')).toBe('true');
+    expect([...button.childNodes].indexOf(spinner)).toBe(at);
+    expect(button.querySelector('.ef-btn__stack')).toBeNull();
+    expect(button.lastChild.textContent).toBe('Save changes');
     expect(getByRole('button', { name: 'Save changes' })).toBeTruthy();
   });
 
-  it('a button with a leading icon swaps the icon for the spinner in place, with no stack', () => {
+  it('a button with a leading icon keeps its icon during the wait and swaps it for the spinner in place, with no slot', () => {
     const { container } = render(
       <Button loading iconLeft="download">
         Save
       </Button>,
     );
+    expect(container.querySelector('.ef-btn__slot')).toBeNull();
+    expect(container.querySelector('.ef-btn__spin')).toBeNull();
     tick(300);
-    expect(container.querySelector('.ef-btn__stack')).toBeNull();
+    expect(container.querySelector('.ef-btn__slot')).toBeNull();
     expect(container.querySelector('.ef-btn__spin')).not.toBeNull();
   });
 
-  it('a bubble button keeps its own spinner in the bubble and no stack', () => {
+  it('a bubble button keeps its own spinner in the bubble and no slot', () => {
     const { container } = render(
       <Button loading size="lg" iconBubble="arrow-right">
         Book
       </Button>,
     );
+    expect(container.querySelector('.ef-btn__slot')).toBeNull();
     tick(300);
-    expect(container.querySelector('.ef-btn__stack')).toBeNull();
+    expect(container.querySelector('.ef-btn__slot')).toBeNull();
     expect(container.querySelector('.ef-btn__bubble .ef-btn__spin')).not.toBeNull();
   });
 
-  it('draws no stack before the spinner shows, nor after it has gone', () => {
-    const { container, rerender } = render(<Button loading>Save</Button>);
-    expect(container.querySelector('.ef-btn__stack')).toBeNull();
+  it('holds no slot for a button that is not busy, nor after the spinner has gone', () => {
+    const { container, rerender } = render(<Button loading={false}>Save</Button>);
+    expect(container.querySelector('.ef-btn__slot')).toBeNull();
+    rerender(<Button loading>Save</Button>);
+    expect(container.querySelector('.ef-btn__slot')).not.toBeNull();
     tick(300);
     rerender(<Button loading={false}>Save</Button>);
     tick(1000);
-    expect(container.querySelector('.ef-btn__stack')).toBeNull();
+    expect(container.querySelector('.ef-btn__slot')).toBeNull();
+    expect(container.querySelector('.ef-btn__spin')).toBeNull();
+  });
+
+  it('a request that answers within 300 ms never shows the spinner: the slot goes with the busy state', () => {
+    const { container, rerender } = render(<Button loading>Save</Button>);
+    tick(200);
+    rerender(<Button loading={false}>Save</Button>);
+    expect(container.querySelector('.ef-btn__slot')).toBeNull();
+    expect(container.querySelector('.ef-btn__spin')).toBeNull();
   });
 });

@@ -63,13 +63,9 @@ const CSS = `
 @keyframes ef-busy-in{from{opacity:0}}
 .ef-btn__spin{display:inline-flex;animation:ef-spin var(--dur-spin) linear infinite}
 .ef-btn__spin [data-slot="icon"]{animation:ef-busy-in var(--dur-fast) var(--ease-enter)}
-/* A button with no icon of its own shows its spinner on top of its label, in the same grid cell, so the width and the neighbours never move. */
-@keyframes ef-busy-hide{to{opacity:0}}
-.ef-btn__stack{display:inline-grid;place-items:center}
-.ef-btn__stack>*{grid-area:1/1}
-.ef-btn__text--busy{animation:ef-busy-hide var(--dur-fast) var(--ease-exit) forwards}
-.ef-btn__over{display:inline-flex}
-@media (prefers-reduced-motion:reduce){.ef-btn__spin [data-slot="icon"],.ef-btn__text--busy{--ef-motion-guard:var(--dur-fast)}}
+/* A button with no icon of its own takes the spinner's place from the moment it is busy: this slot is the spinner's size, hidden, until the spinner shows. */
+.ef-btn__slot{display:inline-flex;visibility:hidden}
+@media (prefers-reduced-motion:reduce){.ef-btn__spin [data-slot="icon"]{--ef-motion-guard:var(--dur-fast)}}
 /* The trailing arrow bubble (MD94, iconBubble). The bubble takes the button's label colour (--ef-btn-ink) and the arrow takes
    the button's own fill (--ef-btn-fill), so the bubble reads on the button and the arrow reads on the bubble in light and
    dark (primary: ink on copper 6.37:1 both ways; copper on copper was 1.10:1). A bubble button is always a pill, and the circle
@@ -116,22 +112,17 @@ export function buttonVariants({ variant = 'default', size = 'default', shape = 
 // The inner markup of a Button: the leading icon or spinner, the label, the trailing icon, the arrow bubble. ONE function draws it for the
 // <button>, the <a> (href) and the consumer's own link (asChild), so a link can never drift from the button in the bubble, its data-turn
 // turn, the spinner or the icon size.
-function renderButtonInner({ size, iconLeft, iconRight, iconBubble, bubble, loading }, label) {
+function renderButtonInner({ size, iconLeft, iconRight, iconBubble, bubble, loading, waiting }, label) {
   const isz = size === 'xs' || size === 'icon-xs' ? 12 : size === 'sm' || size === 'icon-sm' ? 14 : size === 'lg' || size === 'xl' || size === 'icon-lg' ? 18 : 16;
   // A bubble draws its own spinner, so the label does not jump when the button loads; where the bubble does not fit, the glyph is a plain trailing icon.
   const trailing = bubble ? null : iconRight || iconBubble;
   const bubbleIcon = size === 'lg' || size === 'xl' ? 20 : 16;
-  // The spinner takes the place of the leading icon; a button with none shows it over the label, so nothing is added to the row.
-  const overlay = loading && !bubble && !iconLeft;
+  // The spinner takes the place of the leading icon. A button with none holds that place from the moment it is busy, so the label moves once, at the click (as before the 300 ms wait), and not again when the spinner shows.
+  const slot = waiting && !bubble && !iconLeft;
   return (
     <>
-      {iconLeft ? loading && !bubble ? <span className="ef-btn__spin" aria-hidden="true"><Icon name="loader-circle" size={isz} /></span> : <Icon name={iconLeft} size={isz} /> : null}
-      {overlay ? (
-        <span className="ef-btn__stack">
-          <span className="ef-btn__text--busy">{label}</span>
-          <span className="ef-btn__over"><span className="ef-btn__spin" aria-hidden="true"><Icon name="loader-circle" size={isz} /></span></span>
-        </span>
-      ) : label}
+      {loading && !bubble ? <span className="ef-btn__spin" aria-hidden="true"><Icon name="loader-circle" size={isz} /></span> : slot ? <span className="ef-btn__slot" aria-hidden="true"><Icon name="loader-circle" size={isz} /></span> : iconLeft ? <Icon name={iconLeft} size={isz} /> : null}
+      {label}
       {trailing ? <Icon name={trailing} size={isz} /> : null}
       {bubble ? <span className="ef-btn__bubble" data-turn={iconBubble === 'arrow-up-right' ? '' : undefined} aria-hidden="true">{loading ? <span className="ef-btn__spin"><Icon name="loader-circle" size={bubbleIcon} /></span> : <Icon name={iconBubble} size={bubbleIcon} />}</span> : null}
     </>
@@ -162,7 +153,7 @@ export const Button = React.forwardRef(function Button({ variant = 'default', si
   };
   const bubble = Boolean(iconBubble) && bubbleFits(variant === 'default' ? 'primary' : variant, size);
   const classes = buttonVariants({ variant, size, shape, bubble, fullWidth, className });
-  const inner = (label) => renderButtonInner({ size, iconLeft, iconRight, iconBubble, bubble, loading: spinner }, label);
+  const inner = (label) => renderButtonInner({ size, iconLeft, iconRight, iconBubble, bubble, loading: spinner, waiting: busy && !spinner }, label);
   if (asChild || href !== undefined) {
     const blocked = Boolean(disabled || busy);
     // Only the keys that are set, so an unset key never overwrites the consumer's own aria-busy, tabIndex or data-loading.

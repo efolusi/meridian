@@ -312,7 +312,7 @@ class Component extends DCLogic {
         list([
           ['Every pressable component answers a press.', 'A row, an item, a tab, a chip or a menu entry takes a fill one step deeper than hover; a link takes the link colour step; where the selected state is already a solid fill the element darkens by 8 percent. Never on a disabled control. The press scale stays 0.98. Tabs and NavigationMenu triggers draw a disabled look.'],
           ['Menus and popovers arrive.', 'DropdownMenu and Popover move 4 px away from the trigger over 200 ms and fade in over 120 ms; HoverCard keeps its 200 ms move and fades in over 120 ms. Under reduced motion they cross-fade. Sheet, Drawer, ContextMenu and Command are unchanged.'],
-          ['A loading Button waits like a native one.', 'A Button that declares loading is busy at once, shows its spinner after 300 ms, keeps it at least 500 ms, and ignores a second click within 300 ms; non-primary variants no longer dim. A button with no icon draws the spinner over its label, so nothing moves.'],
+          ['A loading Button waits like a native one.', 'A Button that declares loading is busy at once, shows its spinner after 300 ms, keeps it at least 500 ms, and ignores a second click within 300 ms; non-primary variants no longer dim. The label stays visible and the spinner shows beside it.'],
           ['A page change fades.', 'Every page that loads tokens/base.css cross-fades a same-origin page change over 200 ms. Opt out with data-page-transition="off" on the html element.'],
         ]),
         h2('v2110', '2.11.0 (December 2026)', '2.11.0 (December 2026)'),
