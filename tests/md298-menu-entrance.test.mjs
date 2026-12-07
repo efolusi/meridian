@@ -1,10 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
-// Menus and popovers arrive instead of popping: they move and fade in. The move runs over --dur-base (HoverCard: --dur-fast, it
-// opens on hover like a Tooltip) and travels --shift-sm away from the trigger; the opacity is its own animation over --dur-fast
-// on --ease-enter, so the panel is opaque after about 120 ms and text does not read through it for the whole move. Exit over
-// --dur-fast; under reduced motion they cross-fade over --dur-fast. The context menu and the command palette keep the motion they had.
+// Menus and popovers arrive instead of popping: they move and fade in. The move runs over --dur-base and travels --shift-sm away
+// from the trigger (the hover card keeps the 2 px move from below it has on main, also over --dur-base); the opacity is its own
+// animation over --dur-fast on --ease-enter, so the panel is opaque after about 120 ms and text does not read through it for the
+// whole move. Exit over --dur-fast; under reduced motion they cross-fade over --dur-fast. The context menu and the command
+// palette keep the motion they had.
 const read = (name) => readFileSync(`components/overlay/${name}.jsx`, 'utf8');
 const flat = (s) => s.replace(/\s/g, '');
 const keyframe = (src, name) => new RegExp(`@keyframes ${name}\\{([^@]*?\\}\\})`).exec(src)?.[1] ?? '';
@@ -34,13 +35,15 @@ const PANELS = [
     panel: '.ef-hovercard__panel',
     enter: 'ef-hovercard-in',
     exit: 'ef-hovercard-out',
-    duration: '--dur-fast',
+    duration: '--dur-base',
     scales: false,
+    // The hover card keeps the move it has on main: 2 px up from below, whatever the side; only the fade is new.
+    fixedTravel: 'transform:translateY(2px)',
   },
 ];
 
 describe('a menu or popover arrives over its token, 4 px from the trigger side, and fades in over the short duration', () => {
-  for (const { file, panel, enter, exit, fade, duration, scales } of PANELS) {
+  for (const { file, panel, enter, exit, fade, duration, scales, fixedTravel } of PANELS) {
     const src = read(file);
     const text = flat(src);
 
@@ -51,6 +54,10 @@ describe('a menu or popover arrives over its token, 4 px from the trigger side, 
     it(`${file}: the enter and the exit travel by --shift-sm through the side variables, with no literal px; the enter keyframe moves only`, () => {
       for (const name of [enter, exit]) {
         const body = flat(keyframe(src, name));
+        if (fixedTravel) {
+          expect(body, name).toContain(fixedTravel);
+          continue;
+        }
         expect(body, name).toContain('translate(var(--ef-enter-x,0px),var(--ef-enter-y,0px))');
         expect(body, name).not.toMatch(/\d+px(?!\))/);
         if (scales) expect(body, name).toContain('scale(var(--motion-enter-scale-sm))');
@@ -68,6 +75,10 @@ describe('a menu or popover arrives over its token, 4 px from the trigger side, 
     });
 
     it(`${file}: moves away from the trigger on every side`, () => {
+      if (fixedTravel) {
+        expect(text).not.toContain(`${panel}[data-side=`);
+        return;
+      }
       const p = panel.replace('.', '\\.');
       expect(text).toMatch(
         new RegExp(`${p}\\[data-side=bottom\\]\\{--ef-enter-y:calc\\(-1\\*var\\(--shift-sm\\)\\)\\}`),

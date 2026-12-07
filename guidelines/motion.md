@@ -63,7 +63,7 @@ A popup scales from the side that faces its trigger, never from the centre, wher
 
 Travel only as far as shows where the thing came from.
 
-A menu or popover on glass moves and fades in, from the side that faces its trigger: `DropdownMenu` and `Popover` move over `--dur-base`, `HoverCard` over `--dur-fast` (it opens on hover, like a `Tooltip`), each travelling `--shift-sm` (4 px) away from the trigger, and `DropdownMenu` also scaling from `--motion-enter-scale-sm`. The opacity is its own animation over `--dur-fast` on `--ease-enter`: the panel is opaque after 120 ms, so text does not read through it for the whole move. A sheet or drawer never fades (it is large, and text would read through it). `ContextMenu` keeps its short scale-in without opacity.
+A menu or popover on glass moves and fades in, from the side that faces its trigger: `DropdownMenu` and `Popover` move over `--dur-base`, each travelling `--shift-sm` (4 px) away from the trigger, and `DropdownMenu` also scaling from `--motion-enter-scale-sm`. `HoverCard` keeps its own move, 2 px up from below over `--dur-base`. The opacity is its own animation over `--dur-fast` on `--ease-enter`: the panel is opaque after 120 ms, so text does not read through it for the whole move. A sheet or drawer never fades (it is large, and text would read through it). `ContextMenu` keeps its short scale-in without opacity.
 
 ## Exits
 
