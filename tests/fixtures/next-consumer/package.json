@@ -1,0 +1,13 @@
+{
+  "name": "meridian-next-consumer-fixture",
+  "private": true,
+  "version": "0.0.0",
+  "description": "A minimal Next.js App Router app that imports Meridian the way a product does. Built by run.mjs from a packed tarball; nothing here is published.",
+  "scripts": { "build": "next build" },
+  "dependencies": {
+    "@efolusi/meridian": "file:./meridian.tgz",
+    "next": "15.5.24",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  }
+}
