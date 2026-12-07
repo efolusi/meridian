@@ -7,7 +7,7 @@ import { componentFiles, componentKeyframes, keyframesOf } from './helpers/compo
 // for no-preference only. Three kinds:
 //   fade   goes to opacity 0 and back to the value the enter started from (scale, shift); under reduce the closed
 //          state is the 120 ms opacity fade, ef-reduce-fade-out, never movement.
-//   glass  (no menu or popover is this kind since 2026-12-07; the context menu exits in its own test) a panel on thick glass (MD54) never animates opacity: its
+//   glass  a panel on thick glass that never animates opacity (the context menu; the menus and popovers that fade are the fade kind): its
 //          exit is the enter's transform backwards, and under reduce it goes at once (the component's animation:none).
 //   slide  a glass sheet or drawer slides fully out, the one exit where the destination carries meaning.
 const EXIT_OF = { fast: 'fast', base: 'fast', slow: 'base', modal: 'slow' }
@@ -16,7 +16,7 @@ const EXIT_OF = { fast: 'fast', base: 'fast', slow: 'base', modal: 'slow' }
 const PAIRS = [
   ['components/overlay/Popover.jsx', 'ef-pop-in', 'ef-popover-out'],
   ['components/overlay/DropdownMenu.jsx', 'ef-dropdown-menu-in', 'ef-dropdown-menu-out'],
-  // ContextMenu has no enter (MD298: opened by a right click or a key, many times a day); its exit is tested in tests/md298-menu-entrance.test.mjs.
+  ['components/overlay/ContextMenu.jsx', 'ef-context-menu-in', 'ef-context-menu-out', 'transform', 'glass'],
   ['components/overlay/HoverCard.jsx', 'ef-hovercard-in', 'ef-hovercard-out'],
   ['components/forms/Select.jsx', 'ef-select-in', 'ef-select-out'],
   ['components/forms/Combobox.jsx', 'ef-combobox-in', 'ef-combobox-out'],

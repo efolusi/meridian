@@ -1,12 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
-// MD298 (MD-M2, 2026-12-06 motion and feel audit): menus and popovers arrive instead of popping, and the menus a person
-// opens many times a day do not animate on the way in. Decided 2026-12-07: menus and popovers fade as they move (this replaces
-// the transform-only rule for them; Sheet and Drawer keep it). The move runs over --dur-base (HoverCard: --dur-fast, it opens on
-// hover like a Tooltip) and travels --shift-sm away from the trigger; the opacity is its own animation over --dur-fast on
-// --ease-enter, so the panel is opaque after about 120 ms and text does not read through it for the whole move. Exit over
-// --dur-fast; under reduced motion they cross-fade over --dur-fast.
+// Menus and popovers arrive instead of popping: they move and fade in. The move runs over --dur-base (HoverCard: --dur-fast, it
+// opens on hover like a Tooltip) and travels --shift-sm away from the trigger; the opacity is its own animation over --dur-fast
+// on --ease-enter, so the panel is opaque after about 120 ms and text does not read through it for the whole move. Exit over
+// --dur-fast; under reduced motion they cross-fade over --dur-fast. The context menu and the command palette keep the motion they had.
 const read = (name) => readFileSync(`components/overlay/${name}.jsx`, 'utf8');
 const flat = (s) => s.replace(/\s/g, '');
 const keyframe = (src, name) => new RegExp(`@keyframes ${name}\\{([^@]*?\\}\\})`).exec(src)?.[1] ?? '';
@@ -94,21 +92,16 @@ describe('a menu or popover arrives over its token, 4 px from the trigger side, 
   }
 });
 
-describe('the menus that are opened many times a day do not animate in', () => {
-  it('ContextMenu has no enter keyframes and no enter animation, and keeps its exit', () => {
+describe('the context menu and the command palette keep the motion they had', () => {
+  it('ContextMenu scales in over --dur-fast and out over --dur-fast, with no opacity', () => {
     const src = read('ContextMenu');
-    expect(src).not.toMatch(/animation:ef-context-menu-in/);
-    expect(src).not.toMatch(/@keyframes ef-context-menu-in/);
+    expect(flat(src)).toContain('animation:ef-context-menu-invar(--dur-fast)var(--ease-enter)');
+    expect(flat(keyframe(src, 'ef-context-menu-in'))).toContain('transform:scale(var(--motion-enter-scale-sm))');
     expect(flat(src)).toContain('animation:ef-context-menu-outvar(--dur-fast)var(--ease-exit)forwards');
     expect(flat(keyframe(src, 'ef-context-menu-out'))).not.toContain('opacity');
   });
 
-  it('the Command palette holds its dialog still on the way in, scrim included, and keeps the exit', () => {
-    const text = flat(read('Command'));
-    expect(text).toContain(
-      '.ef-dialog__overlay[data-state="open"]:has(>.ef-command-dialog),.ef-dialog__overlay[data-state="open"]>.ef-command-dialog{animation:none}',
-    );
-    // only the open state is switched off: the closed rule of the Dialog is not touched here
-    expect(text).not.toMatch(/data-state="closed"\][^{]*\{animation:none/);
+  it('the Command palette does not switch off the enter of its dialog', () => {
+    expect(flat(read('Command'))).not.toMatch(/ef-command-dialog\)?\{animation:none/);
   });
 });
