@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased: v2.12.0
+## Unreleased
 
-Semver level: MINOR (no prop is removed or renamed; the library feels different in four places). The release commit renames this heading to `v2.12.0` with its date and bumps the version. Needs design-tokens v0.12.0: re-vendor it first (`node scripts/sync_tokens.mjs v0.12.0`) and delete the library's own `--dur-spin` from `tokens/base.css`.
+Semver level: MINOR (no prop is removed or renamed; the library feels different in four places). The release commit renames this heading to `v2.12.0` with its date and bumps the version. Tokens vendored at v0.11.0; the release re-vendors design-tokens v0.12.0 first (`node scripts/sync_tokens.mjs v0.12.0`) and deletes the library's own `--dur-spin` from `tokens/base.css`.
 
 Meridian 2.12.0 answers "the app feels stiff": every pressable control answers a press, menus and popovers arrive instead of popping, a loading `Button` waits like a native one, and a page change fades. **VISIBLE CHANGES for every consumer, listed here item by item.**
 
