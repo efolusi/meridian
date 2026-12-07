@@ -22,7 +22,6 @@
     "check:format": "node scripts/check_format.mjs",
     "check:fix": "node scripts/check_all.mjs --fix",
     "check:lint": "node scripts/check_lint.mjs",
-    "report:client-boundary": "node scripts/report_client_boundary.mjs",
     "check:npm": "node scripts/build_npm.mjs --check",
     "check:types": "node scripts/check_types.mjs",
     "test": "vitest run",
