@@ -5,7 +5,7 @@ import { Button } from '../components/forms/Button.jsx';
 import { readFileSync } from 'node:fs';
 import { holdMs } from '../components/runtime/runtime.jsx';
 
-// MD299 (MD-M3, 2026-12-06 motion and feel audit): a Button that declares `loading` follows the wait contract of
+// A Button that declares `loading` follows the wait contract of
 // design-tokens docs/motion.md. Busy at once (clicks ignored, aria-busy); the spinner only after --hold-spinner-delay
 // (300 ms); once shown, at least --hold-spinner-min (500 ms); a second click within --guard-click (300 ms) of the
 // first is ignored. The values are the tokens' own: jsdom has no CSS, so holdMs falls back to them.
@@ -215,5 +215,66 @@ describe('reduced motion', () => {
     expect(css).toContain(
       '@media(prefers-reduced-motion:reduce){.ef-btn__spin[data-slot="icon"]{--ef-motion-guard:var(--dur-fast)}}',
     );
+  });
+});
+
+describe('the button stays busy through the hold, in every render', () => {
+  it('its disabled and aria-busy attributes do not change in the commits that end loading: no frame with an enabled button', () => {
+    const { container, rerender } = render(<Button loading>Save</Button>);
+    const button = container.querySelector('button');
+    tick(300);
+    tick(100);
+    const seen = new MutationObserver(() => {});
+    seen.observe(button, { attributes: true, attributeFilter: ['disabled', 'aria-busy', 'data-loading'] });
+    rerender(<Button loading={false}>Save</Button>);
+    // jsdom runs the whole commit, effects included, before this line; an attribute that went off and on again is in the records
+    expect(seen.takeRecords()).toEqual([]);
+    expect(button.disabled).toBe(true);
+    tick(1000);
+    expect(button.disabled).toBe(false);
+    seen.disconnect();
+  });
+});
+
+describe('the spinner is drawn where it moves nothing', () => {
+  it('a button with no icon of its own shows the spinner over its label, in the same cell: the label stays in the tree and keeps its name', () => {
+    const { container, getByRole } = render(<Button loading>Save changes</Button>);
+    tick(300);
+    const stack = container.querySelector('.ef-btn__stack');
+    expect(stack).not.toBeNull();
+    expect(stack.querySelector('.ef-btn__text--busy').textContent).toBe('Save changes');
+    expect(stack.querySelector('.ef-btn__over .ef-btn__spin').getAttribute('aria-hidden')).toBe('true');
+    expect(getByRole('button', { name: 'Save changes' })).toBeTruthy();
+  });
+
+  it('a button with a leading icon swaps the icon for the spinner in place, with no stack', () => {
+    const { container } = render(
+      <Button loading iconLeft="download">
+        Save
+      </Button>,
+    );
+    tick(300);
+    expect(container.querySelector('.ef-btn__stack')).toBeNull();
+    expect(container.querySelector('.ef-btn__spin')).not.toBeNull();
+  });
+
+  it('a bubble button keeps its own spinner in the bubble and no stack', () => {
+    const { container } = render(
+      <Button loading size="lg" iconBubble="arrow-right">
+        Book
+      </Button>,
+    );
+    tick(300);
+    expect(container.querySelector('.ef-btn__stack')).toBeNull();
+    expect(container.querySelector('.ef-btn__bubble .ef-btn__spin')).not.toBeNull();
+  });
+
+  it('draws no stack before the spinner shows, nor after it has gone', () => {
+    const { container, rerender } = render(<Button loading>Save</Button>);
+    expect(container.querySelector('.ef-btn__stack')).toBeNull();
+    tick(300);
+    rerender(<Button loading={false}>Save</Button>);
+    tick(1000);
+    expect(container.querySelector('.ef-btn__stack')).toBeNull();
   });
 });

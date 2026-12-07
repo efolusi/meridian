@@ -52,10 +52,10 @@ const CSS = `
 .ef-btn--ghost:active{background:var(--state-pressed);color:var(--text-primary)}
 .ef-btn--danger{background:var(--status-danger-solid);color:var(--status-danger-on-solid);--ef-btn-ink:var(--status-danger-on-solid);--ef-btn-fill:var(--status-danger-solid)}
 @media (hover:hover){.ef-btn--danger:hover{background:var(--danger-700);--ef-btn-fill:var(--danger-700)}}
-.ef-btn--danger:active{filter:brightness(.92)}
+.ef-btn--danger:active{filter:brightness(var(--ef-press-brightness))}
 .ef-btn--brand{background:var(--surface-brand);color:var(--text-on-brand);--ef-btn-ink:var(--text-on-brand);--ef-btn-fill:var(--surface-brand)}
 @media (hover:hover){.ef-btn--brand:hover{background:var(--surface-brand-hover);--ef-btn-fill:var(--surface-brand-hover)}}
-.ef-btn--brand:active{filter:brightness(.92)}
+.ef-btn--brand:active{filter:brightness(var(--ef-press-brightness))}
 .ef-btn--link{height:auto;padding:0;background:transparent;color:var(--text-link);text-underline-offset:4px}
 @media (hover:hover){.ef-btn--link:hover{color:var(--text-link-hover);text-decoration:none}}
 .ef-btn--link:active{color:var(--text-link-hover)}
@@ -63,6 +63,12 @@ const CSS = `
 @keyframes ef-busy-in{from{opacity:0}}
 .ef-btn__spin{display:inline-flex;animation:ef-spin var(--dur-spin) linear infinite}
 .ef-btn__spin [data-slot="icon"]{animation:ef-busy-in var(--dur-fast) var(--ease-enter)}
+/* A button with no icon of its own shows its spinner on top of its label, in the same grid cell, so the width and the neighbours never move. */
+@keyframes ef-busy-hide{to{opacity:0}}
+.ef-btn__stack{display:inline-grid;place-items:center}
+.ef-btn__stack>*{grid-area:1/1}
+.ef-btn__text--busy{animation:ef-busy-hide var(--dur-fast) var(--ease-exit) forwards}
+.ef-btn__over{display:inline-flex}
 @media (prefers-reduced-motion:reduce){.ef-btn__spin [data-slot="icon"]{--ef-motion-guard:var(--dur-fast)}}
 /* The trailing arrow bubble (MD94, iconBubble). The bubble takes the button's label colour (--ef-btn-ink) and the arrow takes
    the button's own fill (--ef-btn-fill), so the bubble reads on the button and the arrow reads on the bubble in light and
@@ -115,10 +121,17 @@ function renderButtonInner({ size, iconLeft, iconRight, iconBubble, bubble, load
   // A bubble draws its own spinner, so the label does not jump when the button loads; where the bubble does not fit, the glyph is a plain trailing icon.
   const trailing = bubble ? null : iconRight || iconBubble;
   const bubbleIcon = size === 'lg' || size === 'xl' ? 20 : 16;
+  // The spinner takes the place of the leading icon; a button with none shows it over the label, so nothing is added to the row.
+  const overlay = loading && !bubble && !iconLeft;
   return (
     <>
-      {loading && !bubble ? <span className="ef-btn__spin" aria-hidden="true"><Icon name="loader-circle" size={isz} /></span> : iconLeft ? <Icon name={iconLeft} size={isz} /> : null}
-      {label}
+      {iconLeft ? loading && !bubble ? <span className="ef-btn__spin" aria-hidden="true"><Icon name="loader-circle" size={isz} /></span> : <Icon name={iconLeft} size={isz} /> : null}
+      {overlay ? (
+        <span className="ef-btn__stack">
+          <span className="ef-btn__text--busy">{label}</span>
+          <span className="ef-btn__over"><span className="ef-btn__spin" aria-hidden="true"><Icon name="loader-circle" size={isz} /></span></span>
+        </span>
+      ) : label}
       {trailing ? <Icon name={trailing} size={isz} /> : null}
       {bubble ? <span className="ef-btn__bubble" data-turn={iconBubble === 'arrow-up-right' ? '' : undefined} aria-hidden="true">{loading ? <span className="ef-btn__spin"><Icon name="loader-circle" size={bubbleIcon} /></span> : <Icon name={iconBubble} size={bubbleIcon} />}</span> : null}
     </>
@@ -133,7 +146,7 @@ const swallow = (handler, blocked) => (event) => { if (blocked) { event.preventD
 const defaultRel = ({ target, rel }) => (target === '_blank' && rel === undefined ? { rel: 'noopener' } : null);
 export const Button = React.forwardRef(function Button({ variant = 'default', size = 'default', shape = 'default', iconLeft, iconRight, iconBubble, fullWidth, loading, disabled, asChild = false, href, children, style, className, onClick, onAuxClick, ...rest }, ref) {
   injectButtonCss();
-  // MD-M3: a button that declares `loading` (true or false) follows the wait contract of design-tokens docs/motion.md: busy at once
+  // A button that declares `loading` (true or false) follows the wait contract of design-tokens docs/motion.md: busy at once
   // (clicks ignored, aria-busy), a spinner only after --hold-spinner-delay, kept at least --hold-spinner-min, and a second click within
   // --guard-click of the first is ignored. A button with no `loading` prop is unchanged: a counter button may be clicked twice at once.
   const { busy, spinner } = useBusyHold(Boolean(loading));
