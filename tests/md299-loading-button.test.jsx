@@ -213,8 +213,13 @@ describe('reduced motion', () => {
 
   it('and keeps that fade under reduce: the guard value is --dur-fast for the icon', () => {
     expect(css).toContain(
-      '@media(prefers-reduced-motion:reduce){.ef-btn__spin[data-slot="icon"]{--ef-motion-guard:var(--dur-fast)}}',
+      '@media(prefers-reduced-motion:reduce){.ef-btn__spin[data-slot="icon"],.ef-btn__text--busy{--ef-motion-guard:var(--dur-fast)}}',
     );
+  });
+
+  it('the label that gives way to the spinner fades over --dur-fast, opacity only, and keeps that under reduce too', () => {
+    expect(css).toContain('.ef-btn__text--busy{animation:ef-busy-hidevar(--dur-fast)var(--ease-exit)forwards}');
+    expect(css).toContain('@keyframesef-busy-hide{to{opacity:0}}');
   });
 });
 
