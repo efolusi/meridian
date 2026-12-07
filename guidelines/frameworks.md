@@ -57,6 +57,28 @@ Every component module already carries the `"use client"` directive, so importin
 
 `SiteHeader` and `SiteFooter` draw plain `<a>` elements, which load a page on each click. Pass Next's link as `linkComponent` (`import Link from 'next/link'`, then `<SiteHeader linkComponent={Link} … />`) to keep client navigation for the brand and the navigation links.
 
+### Next.js: set `optimizePackageImports` for the package
+
+Next.js does not shake a barrel with many modules in a client graph. Without help, importing a few names from `@efolusi/meridian` in a client component brings the whole package into the page, charts and all. Tell Next to import per component:
+
+```js
+// next.config.mjs
+export default {
+  experimental: { optimizePackageImports: ['@efolusi/meridian'] },
+};
+```
+
+Measured on a copy of a product's sign-in page (Next 15.5, React 18.3, Meridian 2.9.0, 34 imports of the root barrel in 31 client files; a local production build, the JavaScript its HTML names):
+
+| Build | JavaScript on the page (raw) | Gzip | Largest chunk |
+|---|---|---|---|
+| Root imports, as written | 1,584,911 bytes | 441,103 bytes | 849,362 bytes (the whole barrel, `recharts` included) |
+| The same, with `optimizePackageImports` | 671,103 bytes | 206,473 bytes | 174,107 bytes |
+
+That is 914 KB less on the page for one line of configuration, and it needs no change in the code or in Meridian. Importing per component (`@efolusi/meridian/forms/Button.js`) avoids the barrel in the same way (not measured on this page); a front that sets the option does not need to.
+
+A small page that imports a handful of names is shaken by Next without the option (a minimal App Router fixture builds to 115 kB either way), so the cost shows with many imports across many client files. Measure your own page: a client chunk of several hundred kilobytes that names `recharts` or components the page does not use is the sign.
+
 ## Vite (or any React bundler)
 
 ```bash
