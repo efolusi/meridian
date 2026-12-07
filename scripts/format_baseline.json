@@ -474,7 +474,6 @@
     "tests/overlay-content-id.test.jsx",
     "tests/overlay-cssom.test.jsx",
     "tests/overlay-escape-layers.test.jsx",
-    "tests/overlay-no-opacity-entrance.test.mjs",
     "tests/overlay-open-on-load.test.jsx",
     "tests/overlay-rtl-anchoring.test.jsx",
     "tests/overlay-scroll-lock.test.jsx",

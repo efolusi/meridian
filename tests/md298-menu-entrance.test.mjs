@@ -2,11 +2,11 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 // MD298 (MD-M2, 2026-12-06 motion and feel audit): menus and popovers arrive instead of popping, and the menus a person
-// opens many times a day do not animate on the way in. The owner chose, 2026-12-07 after trying the three builds in his browser,
-// that menus and popovers fade as they move (it replaces MD54's transform-only rule for them; Sheet and Drawer keep it). The move
-// runs over --dur-base (HoverCard: --dur-fast, it opens on hover like a Tooltip) and travels --shift-sm away from the trigger;
-// the opacity is its own animation over --dur-fast on --ease-enter, so the panel is opaque after about 120 ms and text does not
-// read through it for the whole move. Exit over --dur-fast; under reduced motion they cross-fade over --dur-fast.
+// opens many times a day do not animate on the way in. Decided 2026-12-07: menus and popovers fade as they move (this replaces
+// the transform-only rule for them; Sheet and Drawer keep it). The move runs over --dur-base (HoverCard: --dur-fast, it opens on
+// hover like a Tooltip) and travels --shift-sm away from the trigger; the opacity is its own animation over --dur-fast on
+// --ease-enter, so the panel is opaque after about 120 ms and text does not read through it for the whole move. Exit over
+// --dur-fast; under reduced motion they cross-fade over --dur-fast.
 const read = (name) => readFileSync(`components/overlay/${name}.jsx`, 'utf8');
 const flat = (s) => s.replace(/\s/g, '');
 const keyframe = (src, name) => new RegExp(`@keyframes ${name}\\{([^@]*?\\}\\})`).exec(src)?.[1] ?? '';
@@ -63,7 +63,9 @@ describe('a menu or popover arrives over its token, 4 px from the trigger side, 
 
     it(`${file}: the opacity is its own keyframe, 0 to the rest, over --dur-fast on --ease-enter, never longer than the move`, () => {
       expect(flat(keyframe(src, fade))).toBe('from{opacity:0}}');
-      expect(text).toContain(`animation:${enter}var(${duration})var(--ease-enter),${fade}var(--dur-fast)var(--ease-enter)}`);
+      expect(text).toContain(
+        `animation:${enter}var(${duration})var(--ease-enter),${fade}var(--dur-fast)var(--ease-enter)}`,
+      );
       expect(['--dur-fast', '--dur-base']).toContain(duration);
     });
 
@@ -84,7 +86,9 @@ describe('a menu or popover arrives over its token, 4 px from the trigger side, 
     });
 
     it(`${file}: under reduced motion it cross-fades over --dur-fast, in and out`, () => {
-      expect(text).toContain(`@media(prefers-reduced-motion:reduce){${panel}{--ef-motion-guard:var(--dur-fast);animation-name:ef-reduce-fade}}`);
+      expect(text).toContain(
+        `@media(prefers-reduced-motion:reduce){${panel}{--ef-motion-guard:var(--dur-fast);animation-name:ef-reduce-fade}}`,
+      );
       expect(text).toContain(`${panel}[data-state="closed"]{animation:ef-reduce-fade-out`);
     });
   }
