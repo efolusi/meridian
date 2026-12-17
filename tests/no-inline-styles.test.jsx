@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { act } from 'react';
+import { afterEach, describe, expect, it } from 'vitest';
 import { renderToString } from 'react-dom/server';
 import { PaymentCard } from '../components/finance/PaymentCard.jsx';
 import { DonutChart } from '../components/data/DonutChart.jsx';
@@ -52,6 +53,11 @@ import { SelectionQuote } from '../components/ai/SelectionQuote.jsx';
 // closes when it is empty, and it is empty now. A new file with a style attribute fails the
 // first test below.
 const REMAINING = {};
+
+// Every hydrated root is unmounted after its test. An Icon whose file is still loading would otherwise
+// set its state after the test environment is gone, which fails the whole run now and then.
+const roots = [];
+afterEach(() => { act(() => { roots.splice(0).forEach((root) => root.unmount()); }); });
 
 describe('no style attributes in server-rendered HTML', () => {
   const cases = {
@@ -130,14 +136,13 @@ describe('BarChart sizes its bars through the CSSOM', () => {
 
   it('server HTML has no style attribute, and hydration reports no mismatch', async () => {
     const { hydrateRoot } = await import('react-dom/client');
-    const { act } = await import('react');
     const html = renderToString(<BarChart data={data} />);
     expect(html).not.toMatch(/\sstyle="/);
     const host = document.createElement('div');
     host.innerHTML = html;
     document.body.appendChild(host);
     const errors = [];
-    await act(async () => { hydrateRoot(host, <BarChart data={data} />, { onRecoverableError: (e) => errors.push(e) }); });
+    await act(async () => { roots.push(hydrateRoot(host, <BarChart data={data} />, { onRecoverableError: (e) => errors.push(e) })); });
     expect(errors).toEqual([]);
     host.remove();
   });
@@ -160,13 +165,12 @@ describe('Player sizes its bars through the CSSOM', () => {
 
   async function hydrate(element) {
     const { hydrateRoot } = await import('react-dom/client');
-    const { act } = await import('react');
     const host = document.createElement('div');
     host.innerHTML = renderToString(element);
     expect(host.innerHTML).not.toMatch(/\sstyle="/);
     document.body.appendChild(host);
     const errors = [];
-    await act(async () => { hydrateRoot(host, element, { onRecoverableError: (e) => errors.push(e) }); });
+    await act(async () => { roots.push(hydrateRoot(host, element, { onRecoverableError: (e) => errors.push(e) })); });
     return { host, errors };
   }
 
@@ -355,7 +359,6 @@ describe('batch 6 sets the last runtime values through the CSSOM', () => {
 
   it('Resizable hydrates without a mismatch and writes a short percentage', async () => {
     const { hydrateRoot } = await import('react-dom/client');
-    const { act } = await import('react');
     const tree = <ResizablePanelGroup><ResizablePanel defaultSize={100 / 3}><div>left</div></ResizablePanel><ResizableHandle /><ResizablePanel><div>right</div></ResizablePanel></ResizablePanelGroup>;
     const html = renderToString(tree);
     expect(html).not.toMatch(/\sstyle="/);
@@ -363,7 +366,7 @@ describe('batch 6 sets the last runtime values through the CSSOM', () => {
     host.innerHTML = html;
     document.body.appendChild(host);
     const errors = [];
-    await act(async () => { hydrateRoot(host, tree, { onRecoverableError: (e) => errors.push(e) }); });
+    await act(async () => { roots.push(hydrateRoot(host, tree, { onRecoverableError: (e) => errors.push(e) })); });
     expect(errors).toEqual([]);
     expect(host.querySelector('[data-slot="resizable-panel"]').style.flexBasis).toBe('33.333%');
     host.remove();
