@@ -2,7 +2,7 @@
 
 The entire design system in one file, generated from llms.txt, components/*/, and tokens/*.css by scripts/build_llms.py. Do not edit by hand. The short map of the repository is /llms.txt.
 
-> Meridian is a general-purpose open-source design system by Efolusi: 137 accessible React components, 308 design tokens (light, dark, compact), blocks, charts, and full example apps, served browser-native with zero build step. Apache-2.0 licensed.
+> Meridian is a general-purpose open-source design system by Efolusi: 137 accessible React components, 341 design tokens (light, dark, compact), blocks, charts, and full example apps, served browser-native with zero build step. Apache-2.0 licensed.
 
 Live docs: https://meridian.efolusi.com · Source: https://github.com/efolusi/meridian · License: Apache-2.0
 
@@ -5569,7 +5569,7 @@ export declare const SheetDescription: React.ForwardRefExoticComponent<DialogSlo
 
 ## Design tokens
 
-317 custom property names by file (names only; resolve current values from /styles.css, which imports these files, or /tokens.json):
+350 custom property names by file (names only; resolve current values from /styles.css, which imports these files, or /tokens.json):
 
 ### /tokens/base.css
 
@@ -5616,6 +5616,15 @@ export declare const SheetDescription: React.ForwardRefExoticComponent<DialogSlo
 --brand-900
 --brand-950
 --caramel-500
+--category-1
+--category-2
+--category-3
+--category-4
+--category-5
+--category-6
+--category-7
+--category-8
+--category-9
 --chart-1
 --chart-2
 --chart-3
@@ -5725,6 +5734,27 @@ export declare const SheetDescription: React.ForwardRefExoticComponent<DialogSlo
 --surface-subtle
 --surface-sunken
 --surface-track
+--terminal-bg
+--terminal-black
+--terminal-blue
+--terminal-bright-black
+--terminal-bright-blue
+--terminal-bright-cyan
+--terminal-bright-green
+--terminal-bright-magenta
+--terminal-bright-red
+--terminal-bright-white
+--terminal-bright-yellow
+--terminal-cursor
+--terminal-cyan
+--terminal-dim
+--terminal-fg
+--terminal-green
+--terminal-magenta
+--terminal-red
+--terminal-selection
+--terminal-white
+--terminal-yellow
 --text-code
 --text-disabled
 --text-inverse
@@ -5854,12 +5884,15 @@ export declare const SheetDescription: React.ForwardRefExoticComponent<DialogSlo
 --radius-full
 --radius-lg
 --radius-md
+--radius-md-minus
 --radius-sm
+--radius-sm-minus
 --radius-xl
 --radius-xs
 --radius-xs-plus
 --sidebar-width
 --sidebar-width-icon
+--sidebar-width-rail
 --space-0
 --space-0-5
 --space-1
