@@ -1,5 +1,24 @@
 # Changelog
 
+## v2.14.0 - 2026-12-19
+
+**Meridian 2.14.0 brings the parts of a product landing page: a thread on a warm band as the hero, and cards in four tones.**
+
+Two new components (`Thread` with `ThreadMessage`, and `PostCard`), new props on `Hero`, `FeatureCard`, `Section` and `ToolCall`, and new token names. Nothing is removed or renamed, and a component used without the new props draws as before. Semver level: MINOR. Tokens vendored at v0.15.0.
+
+- **Tokens vendored at v0.15.0 (additions only).** The marketing card tones `--tone-cocoa-*`, `--tone-copper-*`, `--tone-sand-*` and `--tone-olive-*` (each with `fill`, `on-fill`, `muted`, `edge`, `disc`, `on-disc` and `outline`), the strong band `--tone-band-strong-*` (`fill`, `on-fill`, `muted`, `edge`, `action`, `on-action`) and three palette steps, `--cocoa-800`, `--olive-800` and `--olive-700`. No existing token changed value or name.
+- **`Thread` and `ThreadMessage`: a conversation for a marketing page.** The work a person and an agent do together, shown as a picture of the product, for example a person asks, the agent drafts, a protected step waits for the person's yes, and the result comes back. Each `ThreadMessage` (`from="person"` or `"agent"`, an optional `author` label and its icon) holds the AI components that already exist (`Bubble`, `Confirmation`, `ToolCall`) or a `PostCard`. The messages deal in once on load, 400 ms apart; under reduced motion nothing moves and every message is at rest. The thread is one named group with the messages as a list. It holds no words of its own.
+- **`PostCard`: a post or a file a product made.** A head (an icon on a disc, a `label`, a `meta` note), the `text`, a `media` picture named by its `mediaAlt` with an ALT chip, and a `footer` line. `variant="file"` shows `fileName` in the head when there is no `label`, and the text in a block that keeps its line breaks. A card `tone` (`cocoa`, `copper`, `sand`, `olive`) paints it from the new tokens.
+- **`FeatureCard` takes the card tones `cocoa`, `copper`, `sand` and `olive`.** The same colours in light and dark, so a row of cards shows four colours in both themes; the icon sits on a round disc in the card's own tone; the 1px edge is the tone's own outline token. `peach`, `band` and `amber` are unchanged.
+- **`Section tone="band-strong"`: the warm band of a product hero.** Copper in light, cocoa in dark. A primary `Button` on it takes the band's own fill (ink in light, where a copper button is 1.47:1 against the band; the copper accent in dark), and a secondary one the band's edge, so both keep 3:1 against the band. `tone="band"` is unchanged.
+- **`Hero` takes a `visual` and `actionsWidth`.** A picture of the product, such as a `Thread`, beside the title from 1024 px and under the text below that; on a phone the order is the title, the picture, then the actions, with the `sub` moved below the actions. `actionsWidth="full"` makes the stacked actions as wide as the column on a phone. A hero without them renders exactly as before.
+- **`PostCard` takes `facts` and `size="compact"`.** `facts` are short terms under a hairline at the end (what a destination needs); the footer line sits above them. A compact card has less padding, its text clamped to two lines, the picture as a thumbnail in one row with its ALT chip and the footer line, and a file card shows its file name instead of its text.
+- **`ToolCall` takes a `summary`.** One line under the name in the head, such as the arguments as typed; long text wraps under the name, so the status stays on the first line. Without it the head draws as before; the name now sits in its own element.
+
+**What a consumer does.** Bump all five packages to 2.14.0 (they move in lockstep). A page that uses none of the new parts changes nothing. A product page that lifts its hero and cards from them wraps the hero in `Section tone="band-strong"`, gives `Hero` a `Thread` of its own story as `visual` (with `align="start"` and `actionsWidth="full"`), shows its cards as `FeatureCard` or `PostCard` with one card tone each, and then deletes its own hero, band and tone CSS.
+
+**Rollback.** Pin the five packages back to 2.13.0. The production site deploys from the tag, so rolling it back is running the production deploy workflow on the tag `v2.13.0`.
+
 ## v2.13.0 - 2026-12-19
 
 **Meridian 2.13.0 adds new token names, documents the Next.js setting that removes the heavy chunk, and gates what one import costs.**

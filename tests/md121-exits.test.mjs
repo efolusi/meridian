@@ -40,6 +40,7 @@ const NO_EXIT = {
   'ef-navigation-menu-in': 'the panel stays mounted and hidden; moving between two panels is a transition, not an exit',
   'ef-navigation-menu-viewport': 'the viewport stays mounted and hidden, as the panel does',
   'ef-busy-in': 'the fade-in of the Button spinner; the spinner is a status mark inside the button, removed with it, not an overlay that leaves',
+  'ef-thread-deal': 'the messages of a Thread deal in once on first load; the thread is a picture on a page and nothing in it leaves',
 }
 
 const text = (file) => readFileSync(file, 'utf8')

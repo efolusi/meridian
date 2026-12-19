@@ -1,6 +1,8 @@
 export interface ToolCallProps {
   /** Tool name, mono */
   name: string;
+  /** One line under the name in the head, such as the arguments as typed. Long text wraps under the name, so the status stays on the first line. */
+  summary?: string;
   /** @default 'busy' */
   status?: 'pending' | 'approval' | 'busy' | 'success' | 'danger';
   /** Input args: an object renders a key/value grid, a string renders raw */

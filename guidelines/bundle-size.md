@@ -13,9 +13,9 @@ CSS is not counted per component: `styles.css` ships every component style in on
 
 | File | Size | Gzip |
 | --- | ---: | ---: |
-| `@efolusi/meridian` | 388.9 kB | 89.6 kB |
-| `dist/components.css` | 296.4 kB | 41.5 kB |
-| `_ds_bundle.js` | 993.2 kB | 185.7 kB |
+| `@efolusi/meridian` | 392.9 kB | 90.5 kB |
+| `dist/components.css` | 306.4 kB | 43.1 kB |
+| `_ds_bundle.js` | 1010.4 kB | 189.1 kB |
 
 The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the zero-build CDN bundle, which also carries each component's CSS. The root import is minified; the CSS and the CDN bundle are measured as shipped.
 
@@ -47,7 +47,7 @@ The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the
 | `ai/Suggestions.js` | Suggestions | 44.2 kB | 7.3 kB |
 | `ai/Task.js` | Task | 44.6 kB | 7.4 kB |
 | `ai/Todo.js` | Todo | 45.2 kB | 7.5 kB |
-| `ai/ToolCall.js` | ToolCall | 46.8 kB | 8.0 kB |
+| `ai/ToolCall.js` | ToolCall | 47.0 kB | 8.0 kB |
 | `ai/Transcript.js` | Transcript | 2.6 kB | 1.1 kB |
 | `ai/UsageMeter.js` | UsageMeter | 2.1 kB | 1.0 kB |
 | `ai/WebPreview.js` | WebPreview | 47.4 kB | 8.4 kB |
@@ -129,15 +129,17 @@ The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the
 | `icons/Icon.js` | Icon | 43.6 kB | 7.0 kB |
 | `marketing/Counter.js` | Counter | 1.9 kB | 0.9 kB |
 | `marketing/FeatureCard.js` | FeatureGrid, FeatureCard | 44.8 kB | 7.5 kB |
-| `marketing/Hero.js` | Hero, HeroAccent | 1.3 kB | 0.6 kB |
+| `marketing/Hero.js` | Hero, HeroAccent | 1.6 kB | 0.7 kB |
 | `marketing/LanguageSwitch.js` | LanguageSwitch | 1.4 kB | 0.7 kB |
 | `marketing/LegalDocument.js` | LegalDocument | 2.5 kB | 1.0 kB |
 | `marketing/Marquee.js` | Marquee | 45.1 kB | 7.7 kB |
+| `marketing/PostCard.js` | PostCard | 45.8 kB | 7.8 kB |
 | `marketing/Reveal.js` | Reveal | 1.4 kB | 0.8 kB |
 | `marketing/Section.js` | Section, SectionHead | 1.2 kB | 0.5 kB |
 | `marketing/SiteFooter.js` | SiteFooter | 3.4 kB | 1.3 kB |
 | `marketing/SiteHeader.js` | SiteHeader | 53.6 kB | 11.0 kB |
 | `marketing/ThemeToggle.js` | ThemeToggle | 47.0 kB | 8.6 kB |
+| `marketing/Thread.js` | Thread, ThreadMessage | 44.8 kB | 7.5 kB |
 | `navigation/AccountCard.js` | AccountCard | 45.8 kB | 8.0 kB |
 | `navigation/Breadcrumbs.js` | Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis | 46.0 kB | 7.7 kB |
 | `navigation/Menubar.js` | Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarPortal, MenubarGroup, MenubarRadioGroup, MenubarLabel, MenubarSeparator, MenubarShortcut, MenubarItem, MenubarCheckboxItem, MenubarRadioItem, MenubarSub, MenubarSubTrigger, MenubarSubContent | 60.4 kB | 12.5 kB |

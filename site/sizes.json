@@ -1,16 +1,16 @@
 {
   "totals": {
     "@efolusi/meridian": {
-      "bytes": 398213,
-      "gzip": 91702
+      "bytes": 402291,
+      "gzip": 92682
     },
     "dist/components.css": {
-      "bytes": 303533,
-      "gzip": 42457
+      "bytes": 313746,
+      "gzip": 44084
     },
     "_ds_bundle.js": {
-      "bytes": 1017075,
-      "gzip": 190207
+      "bytes": 1034690,
+      "gzip": 193604
     }
   },
   "modules": [
@@ -252,8 +252,8 @@
       "exports": [
         "ToolCall"
       ],
-      "bytes": 47974,
-      "gzip": 8148
+      "bytes": 48137,
+      "gzip": 8175
     },
     {
       "module": "ai/Transcript.js",
@@ -1128,8 +1128,8 @@
         "FeatureGrid",
         "FeatureCard"
       ],
-      "bytes": 45826,
-      "gzip": 7631
+      "bytes": 45862,
+      "gzip": 7653
     },
     {
       "module": "marketing/Hero.js",
@@ -1138,8 +1138,8 @@
         "Hero",
         "HeroAccent"
       ],
-      "bytes": 1356,
-      "gzip": 648
+      "bytes": 1608,
+      "gzip": 716
     },
     {
       "module": "marketing/LanguageSwitch.js",
@@ -1169,6 +1169,15 @@
       "gzip": 7835
     },
     {
+      "module": "marketing/PostCard.js",
+      "group": "marketing",
+      "exports": [
+        "PostCard"
+      ],
+      "bytes": 46883,
+      "gzip": 7945
+    },
+    {
       "module": "marketing/Reveal.js",
       "group": "marketing",
       "exports": [
@@ -1184,8 +1193,8 @@
         "Section",
         "SectionHead"
       ],
-      "bytes": 1187,
-      "gzip": 542
+      "bytes": 1201,
+      "gzip": 551
     },
     {
       "module": "marketing/SiteFooter.js",
@@ -1213,6 +1222,16 @@
       ],
       "bytes": 48140,
       "gzip": 8839
+    },
+    {
+      "module": "marketing/Thread.js",
+      "group": "marketing",
+      "exports": [
+        "Thread",
+        "ThreadMessage"
+      ],
+      "bytes": 45878,
+      "gzip": 7699
     },
     {
       "module": "navigation/AccountCard.js",

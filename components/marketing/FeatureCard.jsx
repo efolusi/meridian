@@ -3,13 +3,24 @@ import React from 'react';
 import { injectEfCss } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
 
-// Every card keeps a hairline: some tone fills sit near the page colour in one theme.
+// Every card keeps a 1px edge: some tone fills sit near the page colour in one theme. The older tones draw
+// --border-default; the card tones draw their own outline token, measured against the page in design-tokens.
+const CARD_TONES = ['cocoa', 'copper', 'sand', 'olive'];
+const TONES = ['peach', 'band', 'amber', ...CARD_TONES];
 const CSS = `
 .ef-feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:var(--space-6)}
 .ef-feature-card{position:relative;display:flex;flex-direction:column;gap:var(--space-3);min-height:100%;padding:var(--space-8);overflow:hidden;border:1px solid var(--border-default);border-radius:var(--radius-xl);background:var(--surface-card);color:var(--text-primary);text-decoration:none;transition:transform var(--dur-base) var(--ease-enter),box-shadow var(--dur-base) var(--ease-enter)}
 .ef-feature-card[data-tone="peach"]{background:var(--tone-peach-fill);color:var(--tone-peach-on-fill)}
 .ef-feature-card[data-tone="band"]{background:var(--tone-band-fill);color:var(--tone-band-on-fill)}
 .ef-feature-card[data-tone="amber"]{background:var(--tone-amber-fill);color:var(--tone-amber-on-fill)}
+.ef-feature-card[data-tone="cocoa"]{background:var(--tone-cocoa-fill);color:var(--tone-cocoa-on-fill);border-color:var(--tone-cocoa-outline)}
+.ef-feature-card[data-tone="cocoa"] .ef-feature-card__icon{border-radius:var(--radius-full);background:var(--tone-cocoa-disc);color:var(--tone-cocoa-on-disc)}
+.ef-feature-card[data-tone="copper"]{background:var(--tone-copper-fill);color:var(--tone-copper-on-fill);border-color:var(--tone-copper-outline)}
+.ef-feature-card[data-tone="copper"] .ef-feature-card__icon{border-radius:var(--radius-full);background:var(--tone-copper-disc);color:var(--tone-copper-on-disc)}
+.ef-feature-card[data-tone="sand"]{background:var(--tone-sand-fill);color:var(--tone-sand-on-fill);border-color:var(--tone-sand-outline)}
+.ef-feature-card[data-tone="sand"] .ef-feature-card__icon{border-radius:var(--radius-full);background:var(--tone-sand-disc);color:var(--tone-sand-on-disc)}
+.ef-feature-card[data-tone="olive"]{background:var(--tone-olive-fill);color:var(--tone-olive-on-fill);border-color:var(--tone-olive-outline)}
+.ef-feature-card[data-tone="olive"] .ef-feature-card__icon{border-radius:var(--radius-full);background:var(--tone-olive-disc);color:var(--tone-olive-on-disc)}
 @media (hover:hover){a.ef-feature-card:hover{transform:translateY(calc(-1 * var(--space-1)));box-shadow:var(--shadow-lg);color:inherit}}
 @media (hover:hover){a.ef-feature-card[data-tone]:hover{color:inherit}}
 a.ef-feature-card:focus-visible{outline:none;box-shadow:var(--focus-ring)}
@@ -39,7 +50,7 @@ export const FeatureCard = React.forwardRef(function FeatureCard(
       ref={ref}
       href={href}
       data-slot="feature-card"
-      data-tone={['peach', 'band', 'amber'].includes(tone) ? tone : undefined}
+      data-tone={TONES.includes(tone) ? tone : undefined}
       className={`ef-feature-card${className ? ` ${className}` : ''}`}
     >
       {icon ? <span className="ef-feature-card__icon" aria-hidden="true"><Icon name={icon} size={20} /></span> : null}

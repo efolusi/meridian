@@ -13,17 +13,21 @@ describe('FeatureCard hairline', () => {
     expect(base.body).toContain('border:1px solid var(--border-default)');
   });
 
-  it('never removes or recolours the edge for a tone, hover or focus', () => {
-    for (const tone of ['peach', 'band', 'amber']) {
+  it('never removes the edge, and recolours it only to a card tone\'s own outline token', () => {
+    for (const tone of ['peach', 'band', 'amber', 'cocoa', 'copper', 'sand', 'olive']) {
       expect(css, tone).toContain(`.ef-feature-card[data-tone="${tone}"]`);
     }
     const touching = rules.filter((r) => r.sel.includes('.ef-feature-card') && r.sel !== '.ef-feature-card' && /(^|;)\s*border(-color|-width|-style)?\s*:/.test(r.body));
-    expect(touching.map((r) => r.sel)).toEqual([]);
+    expect(touching.map((r) => r.sel)).toEqual(['cocoa', 'copper', 'sand', 'olive'].map((t) => `.ef-feature-card[data-tone="${t}"]`));
+    for (const r of touching) {
+      const tone = r.sel.match(/data-tone="(\w+)"/)[1];
+      expect(r.body.match(/border[^;]*/g)).toEqual([`border-color:var(--tone-${tone}-outline)`]);
+    }
   });
 
-  it('MD56: the dark brand tone is band; cocoa is gone, with no alias', () => {
-    expect(src).not.toMatch(/cocoa/);
-    expect(src).toMatch(/\['peach', 'band', 'amber'\]\.includes\(tone\)/);
-    expect(readFileSync('components/marketing/FeatureCard.d.ts', 'utf8')).toMatch(/tone\?: 'default' \| 'peach' \| 'band' \| 'amber';/);
+  it('the card tones come from their tokens, never from an alias of another tone', () => {
+    expect(src).toMatch(/const CARD_TONES = \['cocoa', 'copper', 'sand', 'olive'\];/);
+    expect(src).not.toMatch(/tone === 'cocoa' \? 'band'/);
+    expect(readFileSync('components/marketing/FeatureCard.d.ts', 'utf8')).toMatch(/tone\?: 'default' \| 'peach' \| 'band' \| 'amber' \| 'cocoa' \| 'copper' \| 'sand' \| 'olive';/);
   });
 });

@@ -2,7 +2,7 @@
 
 The entire design system in one file, generated from llms.txt, components/*/, and tokens/*.css by scripts/build_llms.py. Do not edit by hand. The short map of the repository is /llms.txt.
 
-> Meridian is a general-purpose open-source design system by Efolusi: 137 accessible React components, 341 design tokens (light, dark, compact), blocks, charts, and full example apps, served browser-native with zero build step. Apache-2.0 licensed.
+> Meridian is a general-purpose open-source design system by Efolusi: 139 accessible React components, 378 design tokens (light, dark, compact), blocks, charts, and full example apps, served browser-native with zero build step. Apache-2.0 licensed.
 
 Live docs: https://meridian.efolusi.com · Source: https://github.com/efolusi/meridian · License: Apache-2.0
 
@@ -34,7 +34,7 @@ Dark mode: set data-theme="dark" on any subtree. Compact density: data-density="
 
 ## Components
 
-137 components across 13 groups: ai, code, data, dates, display, feedback, files, finance, forms, icons, marketing, navigation, overlay. Each entry lists the component's public exports, its usage guidance (.prompt.md), and its typed props interface (.d.ts).
+139 components across 13 groups: ai, code, data, dates, display, feedback, files, finance, forms, icons, marketing, navigation, overlay. Each entry lists the component's public exports, its usage guidance (.prompt.md), and its typed props interface (.d.ts).
 
 ### ai
 
@@ -947,6 +947,8 @@ A tool invocation receipt: mono tool name, live status (running/success/error), 
 
 `<ToolCall name="search_flights" status="success" args={{ from: 'LIS', before: '15:00' }} result="3 nonstops found" />`
 
+A `summary` puts one line under the name in the head, such as the arguments as typed: `<ToolCall name="post schedule" summary='launch --to mastodon --yes' status="success" />`. Long text wraps under the name, so the status stays on the first line. Without it the head is as before.
+
 Errors open by default and show the error prop. Stack several inside a message or an AgentRun step. Use Terminal for raw logs instead.
 
 The approve and reject buttons move to a second row when they do not fit, and a long label wraps inside its button; the button height is a minimum, so a short label does not change.
@@ -955,6 +957,8 @@ The approve and reject buttons move to a second row when they do not fit, and a 
 export interface ToolCallProps {
   /** Tool name, mono */
   name: string;
+  /** One line under the name in the head, such as the arguments as typed. Long text wraps under the name, so the status stays on the first line. */
+  summary?: string;
   /** @default 'busy' */
   status?: 'pending' | 'approval' | 'busy' | 'success' | 'danger';
   /** Input args: an object renders a key/value grid, a string renders raw */
@@ -4029,6 +4033,17 @@ Group: marketing · Source: /components/marketing/FeatureCard.jsx · Exports: Fe
 
 Use `FeatureGrid` with three `FeatureCard`s to say what a product is about at a glance. Give a card an `href` and the whole card is the link; `cta` adds the link label with an arrow. The `tone` fills (`peach`, `band`, `amber`) are the same for every product, from the `--tone-*` tokens; use each once per grid. Every card keeps a 1px hairline, so it reads as a shape on the page in every theme.
 
+On a product's marketing page, use the card tones `cocoa`, `copper`, `sand` and `olive`: the same colours in light and dark, so a row of cards shows as many colours in both themes. The icon sits on a round disc in the card's own tone. Give each card in a row its own tone; `cocoa` and `olive` are both dark, so a row with both gives them different icons and titles.
+
+```jsx
+<FeatureGrid>
+  <FeatureCard tone="cocoa" icon="send" title="Publish where you post" body="One post to every network at once." />
+  <FeatureCard tone="copper" icon="calendar" title="Post on a schedule" body="A time you pick, or the next free slot." />
+  <FeatureCard tone="sand" icon="badge-check" title="Know what went out" body="A live link for each post." />
+  <FeatureCard tone="olive" icon="bot" title="Work with your AI agent" body="One command teaches your agent." />
+</FeatureGrid>
+```
+
 ```jsx
 <FeatureGrid>
   <FeatureCard tone="peach" icon="package" title="Products" body="Seven tools, one account." cta="See the portfolio" href="#products" />
@@ -4052,8 +4067,8 @@ export interface FeatureCardProps extends Omit<React.HTMLAttributes<HTMLElement>
   body?: React.ReactNode;
   /** Link label at the bottom, with an arrow. */
   cta?: React.ReactNode;
-  /** Brand-wide fill from the `--tone-*` tokens. Every tone keeps a 1px hairline. @default 'default' */
-  tone?: 'default' | 'peach' | 'band' | 'amber';
+  /** Brand-wide fill from the `--tone-*` tokens. Every tone keeps a 1px edge. `cocoa`, `copper`, `sand` and `olive` are the card tones of a marketing page: the same colours in light and dark, the icon on a round disc in the card's own tone. @default 'default' */
+  tone?: 'default' | 'peach' | 'band' | 'amber' | 'cocoa' | 'copper' | 'sand' | 'olive';
   /** Heading element for the title. @default 'h3' */
   as?: 'h2' | 'h3' | 'h4';
 }
@@ -4082,6 +4097,17 @@ Wrap one word of the title in `HeroAccent` for the hand-drawn underline. It draw
 
 A long label on a button in `actions` (for example "Saya sudah membaca dan menyetujui") wraps inside its button on a narrow screen and does not leave it; a short label does not change.
 
+Give `visual` a picture of the product, such as a `Thread` of the product's own story, for a hero with the picture beside the title. From 1024px the picture sits beside the text; on a phone it comes right after the title, the actions follow, and the `sub` moves below the actions, so the first screen shows the title, the picture and the action. Use it with `align="start"` and, for a product page, with `actionsWidth="full"` so the stacked actions fill the column on a phone.
+
+```jsx
+<Section tone="band-strong">
+  <Hero align="start" title="Post from your own computer." sub="Today the command line drafts and schedules."
+    visual={<Thread label="The agent asks first">…</Thread>}
+    actionsWidth="full"
+    actions={<><Button shape="pill" size="lg">Install</Button><Button shape="pill" size="lg" variant="secondary">Read the source</Button></>} />
+</Section>
+```
+
 ```ts
 export interface HeroProps extends Omit<React.HTMLAttributes<HTMLElement>, 'title'> {
   /** The page title. Wrap one word in `HeroAccent` to underline it. */
@@ -4090,6 +4116,10 @@ export interface HeroProps extends Omit<React.HTMLAttributes<HTMLElement>, 'titl
   sub?: React.ReactNode;
   /** Calls to action, usually `Button shape="pill"`. At 640px and below they stack in one column as wide as the widest button (every set of actions, short pairs included; a child that is not a button is stretched to that width). */
   actions?: React.ReactNode;
+  /** A picture of the product beside the title, such as a `Thread`. From 1024px it sits beside the text; between a phone and 1024px under it; on a phone between the title and the actions, with the `sub` moved below the actions. Use it with `align="start"`. Without it the hero is as before. */
+  visual?: React.ReactNode;
+  /** `full` makes the stacked actions as wide as the column on a phone (640px and below), each on its own line. @default 'content' */
+  actionsWidth?: 'content' | 'full';
   /** A short proof line under the actions, such as a status dot and a fact. */
   proof?: React.ReactNode;
   /** @default 'center' */
@@ -4232,6 +4262,65 @@ export interface MarqueeProps extends React.HTMLAttributes<HTMLDivElement> {
 export declare const Marquee: React.ForwardRefExoticComponent<MarqueeProps & React.RefAttributes<HTMLDivElement>>;
 ```
 
+#### PostCard
+
+Group: marketing · Source: /components/marketing/PostCard.jsx · Exports: PostCard
+
+# PostCard
+
+Use `PostCard` to show a thing the product made: a post with its text and picture, or the file a tool wrote. It is the picture of the result on a marketing page, inside a `Thread` or in a row of cards, one per place it lands. Give it a card `tone` (`cocoa`, `copper`, `sand`, `olive`) when several sit side by side, one tone per place; leave it plain inside a thread.
+
+`media` is drawn only with `mediaAlt`, which names it for a screen reader; the ALT chip shows that the post carries alt text. A `file` card shows the text in a block that keeps its line breaks, and its `fileName` in the head when it has no `label`.
+
+```jsx
+<PostCard tone="cocoa" icon="message-square" label="Mastodon" meta="@you"
+  text="Version 0.2 is out." media={<img src="/post.png" alt="" width="640" height="280" />} mediaAlt="The megaphone mark on sand" />
+<PostCard variant="file" tone="olive" icon="folder" fileName="20261219T114828Z_launch.md" text={'---\npost: launch\n---\nVersion 0.2 is out.'} footer="One Markdown file" />
+```
+
+`facts` adds short terms under a hairline at the end, such as what each destination needs. `size="compact"` is the small card for a grid of destinations beside a draft: the text is clamped to two lines, the picture becomes a thumbnail in one row with its ALT chip and the footer line, and a `file` card shows its file name instead of its text.
+
+```jsx
+<PostCard size="compact" tone="cocoa" icon="message-square" label="Mastodon" text="Version 0.2 is out."
+  media={<img src="/thumb.png" alt="" width="32" height="24" />} mediaAlt="The megaphone mark" footer="Image with alt text" />
+<PostCard tone="copper" icon="send" label="Telegram" meta="Channel" text="Version 0.2 is out." footer="Image listed as a file path"
+  facts={[{ label: 'Needs', value: 'A bot token' }, { label: 'Images', value: 'Listed as file paths' }]} />
+```
+
+It is not a link and holds no controls of its own. For a document the agent wrote, use `DocumentCard`; for a link to a source, `SourceCard`.
+
+```ts
+export interface PostCardProps extends React.HTMLAttributes<HTMLElement> {
+  /** `post` shows text and media; `file` shows the text in a block that keeps its line breaks. @default 'post' */
+  variant?: 'post' | 'file';
+  /** A card tone from the `--tone-*` tokens. Left out, the card is plain. */
+  tone?: 'cocoa' | 'copper' | 'sand' | 'olive';
+  /** Lucide icon on a round disc at the start of the head, in the card's tone. */
+  icon?: string;
+  /** The name in the head, such as where the post lands. A `file` card without a label shows its `fileName` here. */
+  label?: React.ReactNode;
+  /** A short note at the end of the head, such as a handle or a badge. */
+  meta?: React.ReactNode;
+  /** The post text, or the file's text for a `file` card. */
+  text?: React.ReactNode;
+  /** The picture: an `img` or any art. Drawn only with `mediaAlt`. */
+  media?: React.ReactNode;
+  /** The picture's alt text: the media is named by it, and an ALT chip shows that the post carries it. */
+  mediaAlt?: string;
+  /** Shows the ALT chip on the media. @default true */
+  altChip?: boolean;
+  /** The file's name, for a `file` card: shown in the head when there is no `label`. */
+  fileName?: string;
+  /** A line at the bottom, such as how the network takes the image. */
+  footer?: React.ReactNode;
+  /** Short terms under a hairline at the end of the card, such as what a destination needs: `[{ label: 'Needs', value: 'A bot token' }]`. */
+  facts?: { label: React.ReactNode; value: React.ReactNode }[];
+  /** `compact` is for a small card in a grid: less padding, the text clamped to two lines, the picture as a thumbnail in one row with its ALT chip and the footer line, and a `file` card showing its `fileName` instead of its text. @default 'default' */
+  size?: 'default' | 'compact';
+}
+export declare const PostCard: React.ForwardRefExoticComponent<PostCardProps & React.RefAttributes<HTMLElement>>;
+```
+
 #### Reveal
 
 Group: marketing · Source: /components/marketing/Reveal.jsx · Exports: Reveal
@@ -4264,7 +4353,7 @@ Group: marketing · Source: /components/marketing/Section.jsx · Exports: Sectio
 
 # Section
 
-Use `Section` for each full-width block of a marketing page. It sets the page rhythm from `--section-y` (link `landing.css` so it steps down on small screens) and centres its content at `--container-max`. `tone="band"` puts the block on the brand ground for one statement per page; `ruled` draws a hairline between two plain sections.
+Use `Section` for each full-width block of a marketing page. It sets the page rhythm from `--section-y` (link `landing.css` so it steps down on small screens) and centres its content at `--container-max`. `tone="band"` puts the block on the brand ground for one statement per page; `ruled` draws a hairline between two plain sections. `tone="band-strong"` is the warm band of a product's marketing hero: copper in light, cocoa in dark. On it a primary `Button` takes the band's own fill (ink in light, where a copper button would have no edge) and a secondary one the band's edge, so both keep 3:1 against the band.
 
 Open each section with `SectionHead`: an optional `eyebrow`, the `title`, and a short `lede`. Use `align="center"` for a centred page, and `as` to keep the heading order right. Pass both languages from your own dictionary; the component holds no copy.
 
@@ -4279,8 +4368,8 @@ Open each section with `SectionHead`: an optional `eyebrow`, the `title`, and a 
 
 ```ts
 export interface SectionProps extends React.HTMLAttributes<HTMLElement> {
-  /** `band` paints the section on the brand ground with light text. @default 'default' */
-  tone?: 'default' | 'band';
+  /** `band` paints the section on the brand ground. `band-strong` paints it on a band that stays warm in light and dark, for a marketing hero; a primary `Button` inside takes the band's own fill so it keeps its edge, and a secondary one the band's edge. @default 'default' */
+  tone?: 'default' | 'band' | 'band-strong';
   /** Draws a hairline above the section. @default false */
   ruled?: boolean;
 }
@@ -4491,6 +4580,62 @@ export declare function applyTheme(preference: ThemePreference | null, doc?: Doc
 export declare function swapTheme<T>(swap: () => T, doc?: Document): T;
 /** The script to inline in <head> so the first paint has the stored, inherited or device theme. It stores nothing. */
 export declare function themeInitScript(): string;
+```
+
+#### Thread
+
+Group: marketing · Source: /components/marketing/Thread.jsx · Exports: Thread, ThreadMessage
+
+# Thread
+
+Use `Thread` on a marketing page to show the work a person and an agent do together: the person asks, the agent drafts, a protected step waits for the person's yes, and the result comes back. It is a picture of the product, not a chat: nothing in it is typed or sent. Fill each `ThreadMessage` with the AI components that already exist (`Bubble`, `Confirmation`, `ToolCall`) and `PostCard` for the thing that was made. Every word comes from the product's own story, in each language it ships.
+
+Put it on `Section tone="band-strong"` beside the hero text. The messages deal in once on load; under reduced motion they are at rest. Show only what the product does today in the thread, or mark the rest in words.
+
+```jsx
+<Thread label="The agent asks first">
+  <ThreadMessage from="person" author="You">
+    <Bubble align="end"><BubbleContent>Post the release note tonight at 19:00.</BubbleContent></Bubble>
+  </ThreadMessage>
+  <ThreadMessage from="agent" author="Your agent">
+    <Bubble variant="secondary"><BubbleContent>Here is the draft. It needs your yes.</BubbleContent></Bubble>
+    <PostCard label={<code>launch</code>} meta="Example post" text="Version 0.2 is out." />
+  </ThreadMessage>
+  <ThreadMessage>
+    <Confirmation title="Schedule launch at 19:00?" defaultStatus="approved" approvedNote="Approved by you" />
+  </ThreadMessage>
+  <ThreadMessage>
+    <ToolCall name="post schedule" summary='launch --at "19:00" --yes' status="success" icon="terminal" />
+  </ThreadMessage>
+</Thread>
+```
+
+Do not use it for a real conversation: that is `Conversation` with `ChatMessage`.
+
+```ts
+export interface ThreadProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** The name a screen reader reads for the whole conversation. */
+  label: string;
+  /** Deals the messages in one by one, once on load. Under reduced motion nothing moves and every message is at rest. @default true */
+  animate?: boolean;
+  /** `ThreadMessage` elements, in reading order. */
+  children?: React.ReactNode;
+}
+export declare const Thread: React.ForwardRefExoticComponent<ThreadProps & React.RefAttributes<HTMLDivElement>>;
+
+export interface ThreadMessageProps extends React.LiHTMLAttributes<HTMLLIElement> {
+  /** Who speaks. A person's messages sit at the end of the line; an agent's at the start. @default 'agent' */
+  from?: 'person' | 'agent';
+  /** The label above the message, such as "You" or "Your agent". Left out, no label is drawn. */
+  author?: React.ReactNode;
+  /** Lucide icon in the label's disc. @default 'user' for a person, 'bot' for an agent */
+  icon?: string;
+  /** The message: a `Bubble`, a `Confirmation`, a `ToolCall`, a `PostCard`, or several. */
+  children?: React.ReactNode;
+}
+export declare const ThreadMessage: React.ForwardRefExoticComponent<
+  ThreadMessageProps & React.RefAttributes<HTMLLIElement>
+>;
 ```
 
 ### navigation
@@ -5569,7 +5714,7 @@ export declare const SheetDescription: React.ForwardRefExoticComponent<DialogSlo
 
 ## Design tokens
 
-350 custom property names by file (names only; resolve current values from /styles.css, which imports these files, or /tokens.json):
+387 custom property names by file (names only; resolve current values from /styles.css, which imports these files, or /tokens.json):
 
 ### /tokens/base.css
 
@@ -5631,6 +5776,7 @@ export declare const SheetDescription: React.ForwardRefExoticComponent<DialogSlo
 --chart-4
 --chart-5
 --cocoa-700
+--cocoa-800
 --cocoa-900
 --cocoa-950
 --code-divider
@@ -5673,6 +5819,8 @@ export declare const SheetDescription: React.ForwardRefExoticComponent<DialogSlo
 --media-scrim
 --media-scrim-soft
 --media-scrim-strong
+--olive-700
+--olive-800
 --overlay-scrim
 --peach-200
 --sand-100
@@ -5772,8 +5920,42 @@ export declare const SheetDescription: React.ForwardRefExoticComponent<DialogSlo
 --tone-amber-on-fill
 --tone-band-fill
 --tone-band-on-fill
+--tone-band-strong-action
+--tone-band-strong-edge
+--tone-band-strong-fill
+--tone-band-strong-muted
+--tone-band-strong-on-action
+--tone-band-strong-on-fill
+--tone-cocoa-disc
+--tone-cocoa-edge
+--tone-cocoa-fill
+--tone-cocoa-muted
+--tone-cocoa-on-disc
+--tone-cocoa-on-fill
+--tone-cocoa-outline
+--tone-copper-disc
+--tone-copper-edge
+--tone-copper-fill
+--tone-copper-muted
+--tone-copper-on-disc
+--tone-copper-on-fill
+--tone-copper-outline
+--tone-olive-disc
+--tone-olive-edge
+--tone-olive-fill
+--tone-olive-muted
+--tone-olive-on-disc
+--tone-olive-on-fill
+--tone-olive-outline
 --tone-peach-fill
 --tone-peach-on-fill
+--tone-sand-disc
+--tone-sand-edge
+--tone-sand-fill
+--tone-sand-muted
+--tone-sand-on-disc
+--tone-sand-on-fill
+--tone-sand-outline
 --warning-100
 --warning-300
 --warning-600

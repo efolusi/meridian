@@ -1,6 +1,6 @@
 export interface SectionProps extends React.HTMLAttributes<HTMLElement> {
-  /** `band` paints the section on the brand ground with light text. @default 'default' */
-  tone?: 'default' | 'band';
+  /** `band` paints the section on the brand ground. `band-strong` paints it on a band that stays warm in light and dark, for a marketing hero; a primary `Button` inside takes the band's own fill so it keeps its edge, and a secondary one the band's edge. @default 'default' */
+  tone?: 'default' | 'band' | 'band-strong';
   /** Draws a hairline above the section. @default false */
   ruled?: boolean;
 }

@@ -105,6 +105,17 @@ export function ToolCallDemo() {
   );
 }
 
+// @demo ToolCall Arguments under the name
+export function ToolCallSummary() {
+  const { ToolCall } = window.EfolusiDesignSystem_4ffc3d;
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 10, width: '100%', maxWidth: 420 }}>
+      <ToolCall name="post schedule" summary='launch --to mastodon,bluesky --at "2026-12-19 19:00" --yes' status="success" icon="terminal" />
+      <ToolCall name="search_flights" status="success" />
+    </div>
+  );
+}
+
 // @demo ToolCall Approval gate
 export function ToolCallApproval() {
   const { ToolCall } = window.EfolusiDesignSystem_4ffc3d;
