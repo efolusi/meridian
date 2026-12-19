@@ -1,16 +1,18 @@
 # Changelog
 
-## Unreleased
+## v2.13.0 - 2026-12-19
 
-**Next.js fronts get the setting that removes the heavy chunk, and the package's import cost has gates.**
+**Meridian 2.13.0 adds new token names, documents the Next.js setting that removes the heavy chunk, and gates what one import costs.**
 
-The guide, the checks and the CI job change nothing a product draws. The tokens are re-vendored at v0.13.0 and add names to the published package, so the next release is MINOR. Semver level: MINOR. Tokens vendored at v0.13.0.
+The tokens are re-vendored at design-tokens v0.13.0 and add names to the published packages. The guide, the checks and the CI job change nothing a product draws. Semver level: MINOR. Tokens vendored at v0.13.0.
 
 - **Next.js: set `optimizePackageImports` for the package.** Next does not shake a barrel with many modules in a client graph. On a copy of a product's sign-in page (34 imports of the root barrel in 31 client files, Meridian 2.9.0) the page loaded 1,584,911 bytes of JavaScript as written and 671,103 with `experimental.optimizePackageImports: ['@efolusi/meridian']`. `guidelines/frameworks.md` has the note.
-- **Checks that keep the cost visible.** `scripts/check_entry_size.mjs` (a gate of `npm run check`) bundles the root with one and with five components, a deep path and the whole root, and fails when one grows past its recorded size or when a small graph loads `recharts`. A Next.js fixture (`scripts/check_next_fixture.mjs`, its own job in `checks.yml`) builds an App Router app on the packed package, with a Server Component and two client pages, from a lockfile.
-- **Tokens vendored at v0.13.0 (additions only).** `--category-1` to `--category-9` (nine colours for telling kinds of thing apart, light and dark), the terminal colours `--terminal-bg`, `-fg`, `-dim`, `-cursor`, `-selection` and the sixteen ANSI colours (`--terminal-black` to `--terminal-bright-white`, light and dark), `--radius-sm-minus` (8 px), `--radius-md-minus` (12 px) and `--sidebar-width-rail` (72 px). They reach `tokens/*.css`, `tokens.json`, the Tailwind preset and `@efolusi/meridian-tokens`. No existing token changed value or name, and no component reads a new one yet, so nothing looks different. The `dist/` size budget grew with the new names.
+- **Checks that keep the cost visible.** `scripts/check_entry_size.mjs` (a gate of `npm run check`) bundles the root with one and with five components, a deep path and the whole root, and fails when one grows past its recorded size, when a small graph loads `recharts`, or when a one-component import loads the modules of another family. A Next.js fixture (`scripts/check_next_fixture.mjs`, its own job in `checks.yml`) builds an App Router app on the packed package, with a Server Component and two client pages, from a lockfile.
+- **Tokens vendored at v0.13.0 (additions only).** `--category-1` to `--category-9` (nine colours for telling kinds of thing apart, light and dark), the terminal colours `--terminal-bg`, `-fg`, `-dim`, `-cursor`, `-selection` and the sixteen ANSI colours (`--terminal-black` to `--terminal-bright-white`, light and dark), `--radius-sm-minus` (8 px), `--radius-md-minus` (12 px) and `--sidebar-width-rail` (72 px). They reach `tokens/*.css`, `tokens.json` and `@efolusi/meridian-tokens`; the colours and the two radii also reach the Tailwind preset, which has no sidebar widths. No existing token changed value or name, and no component reads a new one yet, so nothing looks different. The `dist/` size budget grew with the new names.
 
-**What a consumer does.** A Next.js front that imports the root barrel in many client files sets `optimizePackageImports` for the package. Nothing else for the tokens: a front that wants a new name reads it after it bumps; one that does not, changes nothing.
+**What a consumer does.** Bump all five packages to 2.13.0 (they move in lockstep). A Next.js front that imports the root barrel in many client files sets `optimizePackageImports` for the package. Nothing else for the tokens: a front that wants a new name reads it after it bumps; one that does not, changes nothing.
+
+**Rollback.** Pin the five packages back to 2.12.0. The production site deploys from the tag, so rolling it back is running the production deploy workflow on the tag `v2.12.0`.
 
 ## v2.12.0 - 2026-12-07
 
