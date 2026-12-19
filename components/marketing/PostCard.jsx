@@ -108,13 +108,14 @@ export const PostCard = React.forwardRef(function PostCard(
       ) : null}
       {children}
       {hasMedia && compact ? (
-        <p className="ef-postcard__row">
-          <span className="ef-postcard__media" role="img" aria-label={mediaAlt}>
+        // A div, not a p: the media is any art, often a block, and a block inside a p is invalid HTML.
+        <div className="ef-postcard__row">
+          <div className="ef-postcard__media" role="img" aria-label={mediaAlt}>
             {media}
-          </span>
+          </div>
           {chip}
           {footer ? <span>{footer}</span> : null}
-        </p>
+        </div>
       ) : footer ? (
         <p className="ef-postcard__foot">{footer}</p>
       ) : null}

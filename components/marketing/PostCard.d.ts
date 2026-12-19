@@ -9,7 +9,7 @@ export interface PostCardProps extends React.HTMLAttributes<HTMLElement> {
   label?: React.ReactNode;
   /** A short note at the end of the head, such as a handle or a badge. */
   meta?: React.ReactNode;
-  /** The post text, or the file's text for a `file` card. */
+  /** The post text, or the file's text for a `file` card. Inline content: a post's text sits in a `p`. */
   text?: React.ReactNode;
   /** The picture: an `img` or any art. Drawn only with `mediaAlt`. */
   media?: React.ReactNode;
@@ -19,7 +19,7 @@ export interface PostCardProps extends React.HTMLAttributes<HTMLElement> {
   altChip?: boolean;
   /** The file's name, for a `file` card: shown in the head when there is no `label`. */
   fileName?: string;
-  /** A line at the bottom, such as how the network takes the image. */
+  /** A line at the bottom, such as how the network takes the image. Inline content: it sits in a `p` or a `span`. */
   footer?: React.ReactNode;
   /** Short terms under a hairline at the end of the card, such as what a destination needs: `[{ label: 'Needs', value: 'A bot token' }]`. */
   facts?: { label: React.ReactNode; value: React.ReactNode }[];

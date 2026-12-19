@@ -1,16 +1,16 @@
 {
   "totals": {
     "@efolusi/meridian": {
-      "bytes": 402291,
-      "gzip": 92682
+      "bytes": 402292,
+      "gzip": 92683
     },
     "dist/components.css": {
       "bytes": 313746,
       "gzip": 44084
     },
     "_ds_bundle.js": {
-      "bytes": 1034690,
-      "gzip": 193604
+      "bytes": 1034794,
+      "gzip": 193650
     }
   },
   "modules": [
@@ -1174,8 +1174,8 @@
       "exports": [
         "PostCard"
       ],
-      "bytes": 46883,
-      "gzip": 7945
+      "bytes": 46884,
+      "gzip": 7940
     },
     {
       "module": "marketing/Reveal.js",
