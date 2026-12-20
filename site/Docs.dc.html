@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Docs · Meridian</title>
-<meta name="description" content="Install Meridian, learn the token system, theming, and density, and build with 137 accessible components.">
+<meta name="description" content="Install Meridian, learn the token system, theming, and density, and build with 139 accessible components.">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="canonical" href="https://meridian.efolusi.com/site/Docs.dc.html">
 <meta name="robots" content="index,follow">
@@ -15,12 +15,12 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Meridian">
 <meta property="og:title" content="Docs · Meridian">
-<meta property="og:description" content="Install Meridian, learn the token system, theming, and density, and build with 137 accessible components.">
+<meta property="og:description" content="Install Meridian, learn the token system, theming, and density, and build with 139 accessible components.">
 <meta property="og:url" content="https://meridian.efolusi.com/site/Docs.dc.html">
 <meta property="og:image" content="https://meridian.efolusi.com/assets/meridian-social.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Docs · Meridian">
-<meta name="twitter:description" content="Install Meridian, learn the token system, theming, and density, and build with 137 accessible components.">
+<meta name="twitter:description" content="Install Meridian, learn the token system, theming, and density, and build with 139 accessible components.">
 <meta name="twitter:image" content="https://meridian.efolusi.com/assets/meridian-social.png">
 <script src="./support.js"></script>
 </head>
@@ -159,14 +159,14 @@ class Component extends DCLogic {
     const bundleSnippet = '<link rel="stylesheet" href="meridian/styles.css">\n<' + SC + ' src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></' + SC + '>\n<' + SC + ' src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></' + SC + '>\n<' + SC + ' src="meridian/_ds_bundle.js"></' + SC + '>';
     const hostedSnippet = '<link rel="stylesheet" href="https://meridian.efolusi.com/styles.css">\n<' + SC + ' src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></' + SC + '>\n<' + SC + ' src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></' + SC + '>\n<' + SC + ' src="https://meridian.efolusi.com/_ds_bundle.js"></' + SC + '>';
     this._sections = [
-      { group: 'Get started', id: 'introduction', title: 'Introduction', lede: 'Meridian is a general-purpose open-source design system by Efolusi. 137 accessible components, 341 tokens, and full example apps, with no build step.', blocks: [
+      { group: 'Get started', id: 'introduction', title: 'Introduction', lede: 'Meridian is a general-purpose open-source design system by Efolusi. 139 accessible components, 378 tokens, and full example apps, with no build step.', blocks: [
         p('This is not just a component library. It is the complete working system: the tokens, the components, the blocks, and the example apps that use them, in one repository you can read end to end.',
           'Ini bukan sekadar pustaka komponen. Ini sistem kerja lengkap: token, komponen, blok, dan aplikasi contoh yang memakainya, dalam satu repositori yang bisa Anda baca dari ujung ke ujung.'),
         h2('principles', 'Principles', 'Prinsip'),
         list([
           ['Open code.', 'Every component is plain source in the repo. Vendor it, edit it, own it. No wrapper layers, no style overrides against a black box.', 'Kode terbuka.', 'Setiap komponen adalah source biasa di repo. Vendor, sunting, miliki. Tanpa lapisan pembungkus, tanpa override gaya terhadap kotak hitam.'],
           ['One namespace.', 'Every component hangs off a single global with one predictable prop grammar. Learn one component, you have learned them all.', 'Satu namespace.', 'Setiap komponen bergantung pada satu global dengan tata bahasa props yang dapat ditebak. Pelajari satu komponen, Anda menguasai semuanya.'],
-          ['Tokens first.', 'Components never hardcode color or spacing. 341 unique tokens in three layers mean dark mode and compact density come free.', 'Token dulu.', 'Komponen tak pernah menuliskan warna atau spasi secara kaku. 341 token unik dalam tiga lapis membuat mode gelap dan densitas ringkas datang gratis.'],
+          ['Tokens first.', 'Components never hardcode color or spacing. 378 unique tokens in three layers mean dark mode and compact density come free.', 'Token dulu.', 'Komponen tak pernah menuliskan warna atau spasi secara kaku. 378 token unik dalam tiga lapis membuat mode gelap dan densitas ringkas datang gratis.'],
           ['Zero build.', 'One stylesheet, one bundle. It runs in any stack (or no stack) straight from a static file server.', 'Tanpa build.', 'Satu stylesheet, satu bundle. Berjalan di stack apa pun (atau tanpa stack) langsung dari server berkas statis.'],
           ['AI-ready.', 'Each component ships a .prompt.md usage guide, the repo ships SKILL.md and llms.txt, and the registry is machine-readable.', 'Siap untuk AI.', 'Tiap komponen menyertakan panduan .prompt.md, repo menyertakan SKILL.md dan llms.txt, dan registry-nya dapat dibaca mesin.'],
         ]),
@@ -293,7 +293,7 @@ class Component extends DCLogic {
           ['_ds_manifest.json:', 'machine-readable registry of components, tokens, and cards.', '_ds_manifest.json:', 'registry dapat dibaca mesin berisi komponen, token, dan kartu.'],
         ]),
         h2('why', 'Why it works', 'Mengapa berhasil'),
-        p('One namespace and one prop grammar mean a model that has seen three Meridian components can work across all 137. Semantic tokens mean generated screens inherit dark mode and density for free. And because components are flat source files, a model can read the implementation instead of guessing.', 'Satu namespace dan satu tata bahasa props berarti model yang telah melihat tiga komponen Meridian bisa bekerja dengan seluruh 137 komponen. Token semantik berarti layar hasil generate mewarisi mode gelap dan densitas secara gratis. Dan karena komponen adalah berkas source datar, model bisa membaca implementasinya alih-alih menebak.'),
+        p('One namespace and one prop grammar mean a model that has seen three Meridian components can work across all 139. Semantic tokens mean generated screens inherit dark mode and density for free. And because components are flat source files, a model can read the implementation instead of guessing.', 'Satu namespace dan satu tata bahasa props berarti model yang telah melihat tiga komponen Meridian bisa bekerja dengan seluruh 139 komponen. Token semantik berarti layar hasil generate mewarisi mode gelap dan densitas secara gratis. Dan karena komponen adalah berkas source datar, model bisa membaca implementasinya alih-alih menebak.'),
         code('javascript', 'agent-output.js', "const { Card, CardContent, CardHeader, CardTitle, Stat, BarChart } = window.EfolusiDesignSystem_4ffc3d;\n// a model that knows the grammar composes correctly:\n<Card><CardHeader><CardTitle>Runs this week</CardTitle></CardHeader><CardContent>\n  <Stat label=\"Total\" value=\"1,284\" delta=\"+12.4%\" direction=\"up\" />\n  <BarChart data={[42, 58, 51, 74, 66, 30, 89]} />\n</CardContent></Card>"),
       ] },
       { group: 'Guides', id: 'contributing', title: 'Contributing', lede: 'Meridian is Apache-2.0 licensed and open to contributions. The bar: it must feel settled.', blocks: [
@@ -308,6 +308,13 @@ class Component extends DCLogic {
         p('Open an issue describing the gap, agree on the API in the thread, then submit the three files plus a specimen entry. Versioning and release policy live in guidelines/governance.md; the full contribution guide is CONTRIBUTING.md at the repo root.', 'Buka issue yang menjelaskan celahnya, sepakati API di thread, lalu kirim ketiga berkas plus entri spesimen. Kebijakan versioning dan rilis ada di guidelines/governance.md; panduan kontribusi lengkap ada di CONTRIBUTING.md di root repo.'),
       ] },
       { group: 'Reference', id: 'changelog', title: 'Changelog', lede: 'Notable changes, newest first. Full history in CHANGELOG.md.', blocks: [
+        h2('v2140', '2.14.0 (December 2026)', '2.14.0 (December 2026)'),
+        list([
+          ['Thread, ThreadMessage and PostCard for marketing pages.', 'A product page shows the work a person and an agent do together as a thread of the existing AI components, and the post or file it made as a PostCard. The messages deal in once on load and rest under reduced motion.', 'Thread, ThreadMessage, dan PostCard untuk halaman pemasaran.', 'Halaman produk menampilkan kerja orang dan agen sebagai percakapan dari komponen AI yang sudah ada, dan unggahan atau berkas yang dibuatnya sebagai PostCard. Pesan masuk satu per satu sekali saat dimuat dan diam saat gerak dikurangi.'],
+          ['Hero takes a picture beside the title.', 'A visual, such as a Thread, sits beside the title from 1024 px; on a phone it comes after the title with the actions under it and the sub below them. actionsWidth="full" makes the stacked actions fill the column. PostCard takes facts and a compact size.', 'Hero menerima gambar di samping judul.', 'Sebuah visual, misalnya Thread, berada di samping judul mulai 1024 px; di ponsel visual muncul setelah judul, tombol di bawahnya, lalu sub di bawah tombol. actionsWidth="full" membuat tombol bertumpuk selebar kolom. PostCard menerima facts dan ukuran ringkas.'],
+          ['Card tones and a strong band.', 'FeatureCard and PostCard take cocoa, copper, sand and olive, the same in light and dark. Section takes band-strong, a hero band that stays warm in light, with buttons that keep their edge on it. ToolCall takes a summary line under its name.', 'Tone kartu dan pita kuat.', 'FeatureCard dan PostCard menerima cocoa, copper, sand, dan olive, sama di tema terang dan gelap. Section menerima band-strong, pita hero yang tetap hangat di tema terang, dengan tombol yang tepinya tetap terlihat. ToolCall menerima baris summary di bawah namanya.'],
+          ['Tokens vendored at design-tokens v0.15.0, names added only.', 'The card tones cocoa, copper, sand and olive and the strong band as --tone-* tokens, and three palette steps: cocoa-800, olive-800 and olive-700. No existing token changed.', 'Token di-vendor dari design-tokens v0.15.0, hanya penambahan nama.', 'Tone kartu cocoa, copper, sand, dan olive serta pita kuat sebagai token --tone-*, dan tiga langkah palet: cocoa-800, olive-800, dan olive-700. Tak ada token lama yang berubah.'],
+        ]),
         h2('v2130', '2.13.0 (December 2026)', '2.13.0 (December 2026)'),
         list([
           ['Next.js: set optimizePackageImports for the package.', 'On a product sign-in page that imports the root barrel in many client files, the page loaded 1,584,911 bytes of JavaScript as written and 671,103 with the option. The note is in guidelines/frameworks.md.'],
@@ -335,7 +342,7 @@ class Component extends DCLogic {
         h2('v2100', '2.10.0 (December 2026)', '2.10.0 (December 2026)'),
         list([
           ['The MCP server and the CLI find a component by its docs name (MD269).', 'get_component and meridian add take the name the docs list (Radio, Toaster, FeatureCard), the registry name (radio-group) or the name of an exported part, in any case. The eight docs names that failed now work and no name stops working. The registry names stay the install contract.'],
-          ['list_components and meridian list print the docs name, and the count is the docs count (MD269).', 'The shared runtime helper no longer counts as a component: 137 components in 13 categories, not 138 in 14. It is still installed as a dependency.'],
+          ['list_components and meridian list print the docs name, and the count is the docs count (MD269).', 'The shared runtime helper no longer counts as a component: 139 components in 13 categories, not 138 in 14. It is still installed as a dependency.'],
           ['The Tailwind preset carries every colour token (MD271).', 'tailwind.preset.js now holds the copper, info, status, tone, field, state and avatar colours (46 tokens) beside the families it had, read from tokens/colors.css by scripts/build_tokens.py: bg-copper-400, bg-status-success-bg and text-status-danger-text exist and follow light and dark. No key is renamed or removed.'],
           ['Badge has eleven typed variants (MD272).', 'accent and warning were styled but missing from the type; they are typed, shown in the prompt and named in the Indonesian description. Nothing is removed and nothing looks different.'],
           ['The docs props and the lint rules are read from the .d.ts files (MD272).', 'Dialog shows its root props, Icon lists its props, Progress is an 8px bar, and the prop rules of the lint file no longer reject valid variants, sizes or props. A test fails when a list disagrees with the type. Nothing looks different.'],
@@ -771,7 +778,7 @@ class Component extends DCLogic {
     const GROUP_ID = { 'Get started': 'Mulai', 'Guides': 'Panduan', 'Reference': 'Referensi' };
     const TITLE_ID = { introduction: 'Pendahuluan', installation: 'Instalasi', 'bundle-size': 'Ukuran bundle', theming: 'Penataan tema', 'dark-mode': 'Mode gelap & densitas', typography: 'Tipografi', monorepo: 'Repositori', ai: 'AI & skills', contributing: 'Berkontribusi', changelog: 'Catatan perubahan' };
     const LEDE_ID = {
-      introduction: 'Meridian adalah design system open-source serba-guna oleh Efolusi. 137 komponen aksesibel, 341 token, dan aplikasi contoh lengkap, tanpa langkah build.',
+      introduction: 'Meridian adalah design system open-source serba-guna oleh Efolusi. 139 komponen aksesibel, 378 token, dan aplikasi contoh lengkap, tanpa langkah build.',
       installation: 'Muat satu stylesheet dan satu bundle. Itu saja seluruh instalasinya.',
       'bundle-size': 'Seberapa besar tambahan tiap komponen pada aplikasi yang memasang Meridian dari npm.',
       theming: 'Tiga lapis token: ramp mentah, peran semantik, gaya komponen. Anda menata lapisan tengah.',

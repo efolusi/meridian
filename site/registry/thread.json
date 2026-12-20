@@ -1,0 +1,38 @@
+{
+  "name": "thread",
+  "type": "registry:ui",
+  "title": "Thread + ThreadMessage",
+  "description": "Use `Thread` on a marketing page to show the work a person and an agent do together: the person asks, the agent drafts, a protected step waits for the person's yes, and the result comes back. It is a picture of the product, not a chat: nothing in it is typed or sent. Fill each `ThreadMessage` with t",
+  "dependencies": [
+    "react"
+  ],
+  "registryDependencies": [
+    "https://meridian.efolusi.com/site/registry/meridian-base.json",
+    "https://meridian.efolusi.com/site/registry/icon.json",
+    "https://meridian.efolusi.com/site/registry/meridian-runtime.json"
+  ],
+  "files": [
+    {
+      "path": "components/marketing/Thread.jsx",
+      "type": "registry:ui",
+      "content": "'use client';\nimport React from 'react';\nimport { injectEfCss } from '../runtime/runtime.jsx';\nimport { Icon } from '../icons/Icon.jsx';\n\n// A conversation shown on a marketing page: a person asks, an agent answers. Messages hold\n// Bubble, Confirmation, ToolCall or PostCard. The entrance deals the messages in one by one,\n// once on load; under reduced motion nothing moves and the messages fade in together over 120 ms.\nconst CSS = `\n.ef-thread{min-width:0;padding:var(--space-5);border-radius:var(--radius-xl);background:var(--surface-page);color:var(--text-primary);box-shadow:var(--shadow-xl)}\n.ef-thread__list{display:grid;gap:var(--space-3);margin:0;padding:0;list-style:none}\n.ef-thread__msg{display:grid;gap:var(--space-2);justify-items:start;min-width:0}\n.ef-thread__msg[data-from=\"person\"]{justify-items:end}\n.ef-thread__msg>*{max-width:100%}\n.ef-thread__msg>:is(.ef-confirm,.ef-toolcall,.ef-postcard){width:100%}\n.ef-thread__msg>.ef-bubble{align-self:auto}\n.ef-thread__who{display:inline-flex;align-items:center;gap:var(--space-2);margin:0;font-size:var(--text-sm);font-weight:var(--weight-semibold);color:var(--text-secondary)}\n.ef-thread__disc{display:inline-grid;place-items:center;flex:none;width:var(--space-6);height:var(--space-6);border-radius:var(--radius-full);background:var(--surface-sunken);color:var(--text-primary)}\n@media (max-width:639px){.ef-thread{padding:var(--space-3)}.ef-thread__list{gap:var(--space-2)}}\n@keyframes ef-thread-deal{from{opacity:0;transform:translateY(var(--shift-lg))}}\n.ef-thread[data-animate] .ef-thread__msg{animation:ef-thread-deal var(--dur-modal) var(--ease-enter) both;animation-delay:calc(var(--dur-slow) + var(--ef-thread-i,0) * var(--dur-modal))}\n@media (prefers-reduced-motion:reduce){.ef-thread[data-animate] .ef-thread__msg{--ef-motion-guard:var(--dur-fast);animation-name:ef-reduce-fade}}\n`;\n\nconst cx = (base, className) => base + (className ? ` ${className}` : '');\n\nexport const Thread = React.forwardRef(function Thread({ label, animate = true, className, children, ...rest }, ref) {\n  injectEfCss('ef-css-thread', CSS);\n  let i = 0;\n  const items = React.Children.map(children, (child) => {\n    if (!React.isValidElement(child)) return child;\n    const index = i++;\n    return React.cloneElement(child, { style: { ...child.props.style, '--ef-thread-i': index } });\n  });\n  return (\n    <div\n      {...rest}\n      ref={ref}\n      role=\"group\"\n      aria-label={label}\n      data-slot=\"thread\"\n      data-animate={animate ? '' : undefined}\n      className={cx('ef-thread', className)}\n    >\n      <ol className=\"ef-thread__list\">{items}</ol>\n    </div>\n  );\n});\n\nexport const ThreadMessage = React.forwardRef(function ThreadMessage(\n  { from = 'agent', author, icon, className, children, ...rest },\n  ref,\n) {\n  injectEfCss('ef-css-thread', CSS);\n  const who = from === 'person' ? 'person' : 'agent';\n  return (\n    <li {...rest} ref={ref} data-slot=\"thread-message\" data-from={who} className={cx('ef-thread__msg', className)}>\n      {author ? (\n        <p className=\"ef-thread__who\">\n          <span className=\"ef-thread__disc\" aria-hidden=\"true\">\n            <Icon name={icon || (who === 'person' ? 'user' : 'bot')} size={12} />\n          </span>\n          {author}\n        </p>\n      ) : null}\n      {children}\n    </li>\n  );\n});\n"
+    },
+    {
+      "path": "components/marketing/Thread.d.ts",
+      "type": "registry:component",
+      "content": "export interface ThreadProps extends React.HTMLAttributes<HTMLDivElement> {\n  /** The name a screen reader reads for the whole conversation. */\n  label: string;\n  /** Deals the messages in one by one, once on load. Under reduced motion nothing moves: the messages fade in together over 120 ms. @default true */\n  animate?: boolean;\n  /** `ThreadMessage` elements, in reading order. */\n  children?: React.ReactNode;\n}\nexport declare const Thread: React.ForwardRefExoticComponent<ThreadProps & React.RefAttributes<HTMLDivElement>>;\n\nexport interface ThreadMessageProps extends React.LiHTMLAttributes<HTMLLIElement> {\n  /** Who speaks. A person's messages sit at the end of the line; an agent's at the start. @default 'agent' */\n  from?: 'person' | 'agent';\n  /** The label above the message, such as \"You\" or \"Your agent\". Left out, no label is drawn. */\n  author?: React.ReactNode;\n  /** Lucide icon in the label's disc. @default 'user' for a person, 'bot' for an agent */\n  icon?: string;\n  /** The message: a `Bubble`, a `Confirmation`, a `ToolCall`, a `PostCard`, or several. */\n  children?: React.ReactNode;\n}\nexport declare const ThreadMessage: React.ForwardRefExoticComponent<\n  ThreadMessageProps & React.RefAttributes<HTMLLIElement>\n>;\n"
+    },
+    {
+      "path": "components/marketing/Thread.prompt.md",
+      "type": "registry:component",
+      "content": "# Thread\n\nUse `Thread` on a marketing page to show the work a person and an agent do together: the person asks, the agent drafts, a protected step waits for the person's yes, and the result comes back. It is a picture of the product, not a chat: nothing in it is typed or sent. Fill each `ThreadMessage` with the AI components that already exist (`Bubble`, `Confirmation`, `ToolCall`) and `PostCard` for the thing that was made. Every word comes from the product's own story, in each language it ships.\n\nPut it on `Section tone=\"band-strong\"` beside the hero text. The messages deal in once on load; under reduced motion they fade in together and do not move. Show only what the product does today in the thread, or mark the rest in words.\n\n```jsx\n<Thread label=\"The agent asks first\">\n  <ThreadMessage from=\"person\" author=\"You\">\n    <Bubble align=\"end\"><BubbleContent>Post the release note tonight at 19:00.</BubbleContent></Bubble>\n  </ThreadMessage>\n  <ThreadMessage from=\"agent\" author=\"Your agent\">\n    <Bubble variant=\"secondary\"><BubbleContent>Here is the draft. It needs your yes.</BubbleContent></Bubble>\n    <PostCard label={<code>launch</code>} meta=\"Example post\" text=\"Version 0.2 is out.\" />\n  </ThreadMessage>\n  <ThreadMessage>\n    <Confirmation title=\"Schedule launch at 19:00?\" defaultStatus=\"approved\" approvedNote=\"Approved by you\" />\n  </ThreadMessage>\n  <ThreadMessage>\n    <ToolCall name=\"post schedule\" summary='launch --at \"19:00\" --yes' status=\"success\" icon=\"terminal\" />\n  </ThreadMessage>\n</Thread>\n```\n\nDo not use it for a real conversation: that is `Conversation` with `ChatMessage`.\n"
+    }
+  ],
+  "categories": [
+    "marketing"
+  ],
+  "meta": {
+    "docsName": "Thread"
+  },
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json"
+}

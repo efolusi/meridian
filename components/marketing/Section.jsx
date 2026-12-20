@@ -7,6 +7,16 @@ const CSS = `
 .ef-section{padding-block:var(--section-y,var(--space-24));color:var(--text-primary)}
 .ef-section[data-ruled]{border-top:1px solid var(--border-default)}
 .ef-section[data-tone="band"]{background:var(--surface-brand);color:var(--text-on-brand)}
+.ef-section[data-tone="band-strong"]{background:var(--tone-band-strong-fill);color:var(--tone-band-strong-on-fill)}
+.ef-section[data-tone="band-strong"] .ef-btn--primary{background:var(--tone-band-strong-action);border-color:var(--tone-band-strong-action);color:var(--tone-band-strong-on-action);--ef-btn-ink:var(--tone-band-strong-on-action);--ef-btn-fill:var(--tone-band-strong-action)}
+@media (hover:hover){.ef-section[data-tone="band-strong"] .ef-btn--primary:hover{background:color-mix(in oklch,var(--tone-band-strong-action) 88%,var(--tone-band-strong-on-action))}}
+.ef-section[data-tone="band-strong"] .ef-btn--primary:active{background:color-mix(in oklch,var(--tone-band-strong-action) 80%,var(--tone-band-strong-on-action))}
+.ef-section[data-tone="band-strong"] .ef-btn--primary:is(:disabled,[aria-disabled="true"],[data-disabled]):not([data-loading]){opacity:.45}
+.ef-section[data-tone="band-strong"] .ef-btn--secondary{border-color:var(--tone-band-strong-edge);color:var(--tone-band-strong-on-fill);--ef-btn-ink:var(--tone-band-strong-on-fill);--ef-btn-fill:var(--tone-band-strong-fill)}
+@media (hover:hover){.ef-section[data-tone="band-strong"] .ef-btn--secondary:hover{background:color-mix(in oklch,var(--tone-band-strong-on-fill) 8%,transparent)}}
+.ef-section[data-tone="band-strong"] .ef-btn--ghost{color:var(--tone-band-strong-on-fill)}
+.ef-section[data-tone="band-strong"] .ef-hero{color:inherit}
+.ef-section[data-tone="band-strong"] .ef-hero__sub{color:var(--tone-band-strong-muted)}
 .ef-section__inner{width:100%;max-width:var(--container-max);margin-inline:auto;padding-inline:var(--space-6)}
 .ef-section-head{display:flex;flex-direction:column;gap:var(--space-3);overflow-wrap:break-word;max-width:var(--container-text)}
 .ef-section-head[data-align="center"]{margin-inline:auto;text-align:center;align-items:center}
@@ -14,6 +24,7 @@ const CSS = `
 .ef-section-head__title{margin:0;font-family:var(--font-display);font-size:clamp(var(--text-3xl),3.4vw,var(--text-4xl));font-weight:var(--weight-semibold);line-height:var(--leading-tight);letter-spacing:var(--tracking-tight);text-wrap:balance}
 .ef-section-head__lede{margin:0;font-size:var(--text-lg);line-height:var(--leading-relaxed);color:var(--text-secondary);text-wrap:pretty}
 .ef-section[data-tone="band"] .ef-section-head__eyebrow,.ef-section[data-tone="band"] .ef-section-head__lede{color:var(--text-on-brand-muted)}
+.ef-section[data-tone="band-strong"] .ef-section-head__eyebrow,.ef-section[data-tone="band-strong"] .ef-section-head__lede{color:var(--tone-band-strong-muted)}
 `;
 
 export const Section = React.forwardRef(function Section(
@@ -26,7 +37,7 @@ export const Section = React.forwardRef(function Section(
       {...rest}
       ref={ref}
       data-slot="section"
-      data-tone={tone === 'band' ? 'band' : 'default'}
+      data-tone={tone === 'band' || tone === 'band-strong' ? tone : 'default'}
       data-ruled={ruled ? '' : undefined}
       className={`ef-section${className ? ` ${className}` : ''}`}
     >

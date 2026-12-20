@@ -3834,6 +3834,40 @@
       }
     },
     {
+      "name": "postcard",
+      "type": "registry:ui",
+      "title": "PostCard",
+      "description": "Use `PostCard` to show a thing the product made: a post with its text and picture, or the file a tool wrote. It is the picture of the result on a marketing page, inside a `Thread` or in a row of cards, one per place it lands. Give it a card `tone` (`cocoa`, `copper`, `sand`, `olive`) when several si",
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "https://meridian.efolusi.com/site/registry/meridian-base.json",
+        "https://meridian.efolusi.com/site/registry/icon.json",
+        "https://meridian.efolusi.com/site/registry/meridian-runtime.json"
+      ],
+      "files": [
+        {
+          "path": "components/marketing/PostCard.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/marketing/PostCard.d.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/marketing/PostCard.prompt.md",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ],
+      "meta": {
+        "docsName": "PostCard"
+      }
+    },
+    {
       "name": "reveal",
       "type": "registry:ui",
       "title": "Reveal",
@@ -4002,6 +4036,40 @@
       ],
       "meta": {
         "docsName": "ThemeToggle"
+      }
+    },
+    {
+      "name": "thread",
+      "type": "registry:ui",
+      "title": "Thread + ThreadMessage",
+      "description": "Use `Thread` on a marketing page to show the work a person and an agent do together: the person asks, the agent drafts, a protected step waits for the person's yes, and the result comes back. It is a picture of the product, not a chat: nothing in it is typed or sent. Fill each `ThreadMessage` with t",
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "https://meridian.efolusi.com/site/registry/meridian-base.json",
+        "https://meridian.efolusi.com/site/registry/icon.json",
+        "https://meridian.efolusi.com/site/registry/meridian-runtime.json"
+      ],
+      "files": [
+        {
+          "path": "components/marketing/Thread.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/marketing/Thread.d.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/marketing/Thread.prompt.md",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ],
+      "meta": {
+        "docsName": "Thread"
       }
     },
     {

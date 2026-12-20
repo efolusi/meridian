@@ -30,6 +30,70 @@ export function SectionBand() {
   );
 }
 
+// @demo Section Strong band for a hero
+export function SectionBandStrong() {
+  const { Section, SectionHead, Button } = window.EfolusiDesignSystem_4ffc3d;
+  return (
+    <Section tone="band-strong" style={{ paddingBlock: 'var(--space-12)' }}>
+      <SectionHead title="Your agent drafts, you say yes." lede="Warm in light and in dark. The buttons keep their edge on it." />
+      <div style={{ display: 'flex', gap: 'var(--space-3)', flexWrap: 'wrap', marginTop: 'var(--space-6)' }}>
+        <Button shape="pill" size="lg" iconBubble="arrow-down-right">Install</Button>
+        <Button shape="pill" size="lg" variant="secondary" iconLeft="github">Read the source</Button>
+      </div>
+    </Section>
+  );
+}
+
+// @demo Thread The agent asks first
+export function ThreadDemo() {
+  const { Thread, ThreadMessage, Bubble, BubbleContent, Confirmation, ToolCall, PostCard } = window.EfolusiDesignSystem_4ffc3d;
+  return (
+    <div style={{ width: '100%', maxWidth: 560 }}>
+      <Thread label="An agent asks first">
+        <ThreadMessage from="person" author="You">
+          <Bubble align="end"><BubbleContent>Post the release note to both networks tonight at 19:00.</BubbleContent></Bubble>
+        </ThreadMessage>
+        <ThreadMessage author="Your agent">
+          <Bubble variant="secondary"><BubbleContent>Here is the draft. One network is protected, so it needs your yes.</BubbleContent></Bubble>
+          <PostCard label={<code>launch</code>} meta="Example post" text="Version 0.2 is out. Schedule posts from your terminal." />
+        </ThreadMessage>
+        <ThreadMessage>
+          <Confirmation title="Schedule launch at 19:00?" description="Protected destination" defaultStatus="approved" approvedNote="Approved by you" />
+        </ThreadMessage>
+        <ThreadMessage>
+          <ToolCall name="post schedule" summary='launch --to mastodon,bluesky --at "2026-12-19 19:00" --yes' status="success" icon="terminal" result="Scheduled for 19:00." />
+        </ThreadMessage>
+      </Thread>
+    </div>
+  );
+}
+
+// @demo PostCard Compact cards and facts
+export function PostCardCompact() {
+  const { PostCard } = window.EfolusiDesignSystem_4ffc3d;
+  const thumb = <div style={{ aspectRatio: '4 / 3' }} />;
+  return (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 12rem), 1fr))', gap: 'var(--space-3)', width: '100%' }}>
+      <PostCard size="compact" tone="cocoa" icon="message-square" label="Mastodon" text="Version 0.2 is out. Schedule posts from your terminal." media={thumb} mediaAlt="The product mark" footer="Image with alt text" />
+      <PostCard size="compact" tone="copper" icon="send" label="Telegram" text="Version 0.2 is out. Schedule posts from your terminal." footer="Image listed as a file path" />
+      <PostCard size="compact" variant="file" tone="olive" icon="folder" label="Folder" fileName="20261219T114828Z_launch.md" footer="One Markdown file" />
+      <PostCard tone="sand" icon="at-sign" label="Bluesky" meta="@you" text="Version 0.2 is out." footer="Image with alt text" facts={[{ label: 'Needs', value: 'An app password' }, { label: 'Images', value: 'Up to 4, with alt text' }]} />
+    </div>
+  );
+}
+
+// @demo PostCard A post and a file
+export function PostCardDemo() {
+  const { PostCard } = window.EfolusiDesignSystem_4ffc3d;
+  return (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 15rem), 1fr))', gap: 'var(--space-3)', width: '100%' }}>
+      <PostCard tone="cocoa" icon="message-square" label="Mastodon" meta="@you" text="Version 0.2 is out." media={<div style={{ aspectRatio: '16 / 7' }} />} mediaAlt="The product mark on sand" />
+      <PostCard tone="sand" icon="at-sign" label="Bluesky" meta="@you" text="Version 0.2 is out." media={<div style={{ aspectRatio: '16 / 7' }} />} mediaAlt="The product mark on sand" altChip={false} />
+      <PostCard variant="file" tone="olive" icon="folder" fileName="20261219T114828Z_launch.md" text={'---\npost: launch\n---\nVersion 0.2 is out.'} footer="One Markdown file" />
+    </div>
+  );
+}
+
 // @demo Button Pill shape
 export function ButtonPill() {
   const { Button } = window.EfolusiDesignSystem_4ffc3d;
@@ -57,6 +121,27 @@ export function HeroDemo() {
   );
 }
 
+// @demo Hero A picture beside the title
+export function HeroVisual() {
+  const { Hero, Button, Thread, ThreadMessage, Bubble, BubbleContent, Confirmation } = window.EfolusiDesignSystem_4ffc3d;
+  return (
+    <Hero
+      align="start"
+      style={{ paddingBlock: 'var(--space-12)' }}
+      title="Post from your own computer."
+      sub="Today the command line drafts and schedules. Your agent asks before it posts."
+      actionsWidth="full"
+      actions={<><Button shape="pill" size="lg" iconBubble="arrow-down-right">Install</Button><Button shape="pill" size="lg" variant="secondary" iconLeft="github">Read the source</Button></>}
+      visual={
+        <Thread label="The agent asks first" animate={false}>
+          <ThreadMessage from="person" author="You"><Bubble align="end"><BubbleContent>Post the note tonight at 19:00.</BubbleContent></Bubble></ThreadMessage>
+          <ThreadMessage><Confirmation title="Schedule the note at 19:00?" defaultStatus="approved" approvedNote="Approved by you" /></ThreadMessage>
+        </Thread>
+      }
+    />
+  );
+}
+
 // @demo FeatureCard Three tones in a grid
 export function FeatureCardDemo() {
   const { FeatureGrid, FeatureCard } = window.EfolusiDesignSystem_4ffc3d;
@@ -65,6 +150,19 @@ export function FeatureCardDemo() {
       <FeatureCard tone="peach" icon="package" title="Products" body="Seven tools, one account, all running on your machine." cta="See the portfolio" href="#products" />
       <FeatureCard tone="band" icon="coins" title="Token" body="Buyback and burn, visible on chain." cta="Read more" href="#token" />
       <FeatureCard tone="amber" icon="sparkles" title="Standard" body="Open source, self-hosted, private and secure." cta="About us" href="#about" />
+    </FeatureGrid>
+  );
+}
+
+// @demo FeatureCard Card tones for a product page
+export function FeatureCardTones() {
+  const { FeatureGrid, FeatureCard } = window.EfolusiDesignSystem_4ffc3d;
+  return (
+    <FeatureGrid>
+      <FeatureCard tone="cocoa" icon="send" title="Publish where you post" body="One post to every network at once." />
+      <FeatureCard tone="copper" icon="calendar" title="Post on a schedule" body="A time you pick, or the next free slot." />
+      <FeatureCard tone="sand" icon="badge-check" title="Know what went out" body="A live link for each post." />
+      <FeatureCard tone="olive" icon="bot" title="Work with your AI agent" body="One command teaches your agent." />
     </FeatureGrid>
   );
 }

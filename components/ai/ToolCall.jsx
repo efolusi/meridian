@@ -13,6 +13,9 @@ const CSS = `
 @keyframes ef-toolcall-pulse{0%,100%{opacity:1}50%{opacity:var(--ef-pulse-floor)}}
 .ef-toolcall__icon{display:inline-flex;color:var(--text-muted)}
 .ef-toolcall__verb{color:var(--text-muted);font-family:var(--font-sans);font-size:var(--text-sm)}
+.ef-toolcall__label{display:flex;flex-direction:column;min-width:0}
+.ef-toolcall__head:has(.ef-toolcall__summary){align-items:flex-start}
+.ef-toolcall__summary{color:var(--text-muted);font-size:var(--text-xs);line-height:var(--leading-normal);overflow-wrap:anywhere}
 .ef-toolcall__state{margin-inline-start:auto;display:inline-flex;align-items:center;gap:var(--space-2);font-family:var(--font-sans);font-size:var(--text-xs);font-weight:500;flex:none}
 .ef-toolcall__state--pending{color:var(--text-muted)}
 .ef-toolcall__state--approval{color:var(--accent-subtle-fg)}
@@ -45,7 +48,7 @@ const CSS = `
 .ef-toolcall__btn:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 const STATES = { pending: 'Queued', approval: 'Needs approval', busy: 'Running', success: 'Done', danger: 'Failed' };
-export function ToolCall({ name, status = 'busy', args, result, error, icon = 'wrench', defaultOpen, streaming, onApprove, onReject, approveLabel = 'Approve', rejectLabel = 'Reject', children, style, className, ...rest }) {
+export function ToolCall({ name, summary, status = 'busy', args, result, error, icon = 'wrench', defaultOpen, streaming, onApprove, onReject, approveLabel = 'Approve', rejectLabel = 'Reject', children, style, className, ...rest }) {
   injectEfCss('ef-css-toolcall', CSS);
   const [open, setOpen] = React.useState(defaultOpen !== undefined ? !!defaultOpen : (status === 'danger' || status === 'approval'));
   const body = children || result;
@@ -57,7 +60,7 @@ export function ToolCall({ name, status = 'busy', args, result, error, icon = 'w
       <button type="button" className="ef-toolcall__head" aria-expanded={open} onClick={() => setOpen(!open)}>
         <span className="ef-toolcall__icon"><Icon name={icon} size={16} /></span>
         <span className="ef-toolcall__verb">tool</span>
-        {name}
+        <span className="ef-toolcall__label">{name}{summary ? <span className="ef-toolcall__summary">{summary}</span> : null}</span>
         <span className={`ef-toolcall__state ef-toolcall__state--${status}`}>
           {status === 'busy' ? <span className="ef-toolcall__spin"><Icon name="loader-circle" size={12} /></span>
             : status === 'approval' ? <Icon name="shield-check" size={12} />

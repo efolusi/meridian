@@ -5,6 +5,10 @@ export interface HeroProps extends Omit<React.HTMLAttributes<HTMLElement>, 'titl
   sub?: React.ReactNode;
   /** Calls to action, usually `Button shape="pill"`. At 640px and below they stack in one column as wide as the widest button (every set of actions, short pairs included; a child that is not a button is stretched to that width). */
   actions?: React.ReactNode;
+  /** A picture of the product beside the title, such as a `Thread`. From 1024px it sits beside the text; between a phone and 1024px under it; on a phone between the title and the actions, with the `sub` moved below the actions. Use it with `align="start"`. Without it the hero is as before. */
+  visual?: React.ReactNode;
+  /** `full` makes the stacked actions as wide as the column on a phone (640px and below), each on its own line. @default 'content' */
+  actionsWidth?: 'content' | 'full';
   /** A short proof line under the actions, such as a status dot and a fact. */
   proof?: React.ReactNode;
   /** @default 'center' */

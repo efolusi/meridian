@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "2.13.0",
+  "version": "2.14.0",
   "components": [
     {
       "name": "Accordion",
@@ -1187,6 +1187,10 @@
       "sourcePath": "components/overlay/Portal.jsx"
     },
     {
+      "name": "PostCard",
+      "sourcePath": "components/marketing/PostCard.jsx"
+    },
+    {
       "name": "Progress",
       "sourcePath": "components/feedback/Progress.jsx"
     },
@@ -1611,6 +1615,14 @@
       "sourcePath": "components/marketing/ThemeToggle.jsx"
     },
     {
+      "name": "Thread",
+      "sourcePath": "components/marketing/Thread.jsx"
+    },
+    {
+      "name": "ThreadMessage",
+      "sourcePath": "components/marketing/Thread.jsx"
+    },
+    {
       "name": "Timeline",
       "sourcePath": "components/display/Timeline.jsx"
     },
@@ -1858,6 +1870,7 @@
     "chart-4",
     "chart-5",
     "cocoa-700",
+    "cocoa-800",
     "cocoa-900",
     "cocoa-950",
     "code-divider",
@@ -1965,6 +1978,8 @@
     "motion-enter-scale-sm",
     "motion-lift",
     "motion-press",
+    "olive-700",
+    "olive-800",
     "opacity-attention",
     "opacity-attention-edge",
     "opacity-banner",
@@ -2132,8 +2147,42 @@
     "tone-amber-on-fill",
     "tone-band-fill",
     "tone-band-on-fill",
+    "tone-band-strong-action",
+    "tone-band-strong-edge",
+    "tone-band-strong-fill",
+    "tone-band-strong-muted",
+    "tone-band-strong-on-action",
+    "tone-band-strong-on-fill",
+    "tone-cocoa-disc",
+    "tone-cocoa-edge",
+    "tone-cocoa-fill",
+    "tone-cocoa-muted",
+    "tone-cocoa-on-disc",
+    "tone-cocoa-on-fill",
+    "tone-cocoa-outline",
+    "tone-copper-disc",
+    "tone-copper-edge",
+    "tone-copper-fill",
+    "tone-copper-muted",
+    "tone-copper-on-disc",
+    "tone-copper-on-fill",
+    "tone-copper-outline",
+    "tone-olive-disc",
+    "tone-olive-edge",
+    "tone-olive-fill",
+    "tone-olive-muted",
+    "tone-olive-on-disc",
+    "tone-olive-on-fill",
+    "tone-olive-outline",
     "tone-peach-fill",
     "tone-peach-on-fill",
+    "tone-sand-disc",
+    "tone-sand-edge",
+    "tone-sand-fill",
+    "tone-sand-muted",
+    "tone-sand-on-disc",
+    "tone-sand-on-fill",
+    "tone-sand-outline",
     "tracking-display",
     "tracking-tight",
     "tracking-wide",

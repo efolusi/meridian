@@ -125,7 +125,7 @@
   "WebPreview": "Pratinjau browser responsif dengan address bar draft, muat ulang, lebar desktop, tablet, dan mobile, serta konsol yang dapat dilipat.",
   "Section": "Blok halaman pemasaran selebar layar, dengan ritme dari --section-y; tone band memakai latar brand, SectionHead memberi eyebrow, judul, dan lede.",
   "Hero": "Bagian pembuka halaman pemasaran: judul, sub, tombol aksi, dan baris bukti; HeroAccent memberi garis bawah gambar tangan pada satu kata.",
-  "FeatureCard": "Kartu fitur pemasaran dalam FeatureGrid: ikon, judul, isi, dan tautan; tone peach, band, atau amber dengan garis tepi tipis di setiap tema.",
+  "FeatureCard": "Kartu fitur pemasaran dalam FeatureGrid: ikon, judul, isi, dan tautan; tone peach, band, atau amber, dan tone kartu cocoa, copper, sand, atau olive untuk halaman produk, dengan garis tepi tipis di setiap tema.",
   "Marquee": "Pita label yang bergerak pelan di bawah hero; berhenti saat hover, fokus keyboard, atau tombol jeda, dan diam dengan gerak dikurangi.",
   "Counter": "Angka statistik yang menghitung naik saat masuk layar; nilai akhir selalu ada di markup, jadi terbaca tanpa JavaScript, dengan gerak dikurangi, dan oleh pembaca layar.",
   "Reveal": "Memudarkan dan mengangkat konten saat masuk layar, dengan jeda bertingkat; tetap terlihat tanpa JavaScript dan dengan gerak dikurangi.",
@@ -133,5 +133,7 @@
   "LanguageSwitch": "Pengalih bahasa: satu kode pendek per bahasa, tiap kode tautan ke halaman yang sama dalam bahasa itu dengan hreflang dan lang; bahasa yang sedang dipakai ditandai aria-current dan bukan tautan.",
   "SiteHeader": "Header situs pemasaran: tautan lewati ke konten, merek, tautan utama, slot bahasa, tema, dan aksi, serta menu ponsel yang menimpa halaman (tap pada tirai, Escape, tombol tutup, atau memilih tautan menutupnya).",
   "SiteFooter": "Footer situs pemasaran: merek dan tagline, tautan sosial, kolom tautan, dan baris bawah berisi hak cipta dengan tahun yang dihitung saat render, tautan hukum, dan pengalih bahasa; tautan luar memberi tahu bahwa tautan dibuka di tab baru.",
-  "LegalDocument": "Isi halaman syarat atau privasi dari string kamus: [label](href) dan **tebal** saja, tanpa HTML, dengan id bagian yang stabil."
+  "LegalDocument": "Isi halaman syarat atau privasi dari string kamus: [label](href) dan **tebal** saja, tanpa HTML, dengan id bagian yang stabil.",
+  "Thread": "Percakapan di halaman pemasaran: orang meminta, agen menyusun draf, langkah yang dilindungi menunggu persetujuan, lalu hasilnya. Pesan masuk satu per satu sekali saat dimuat dan diam saat gerak dikurangi.",
+  "PostCard": "Kartu untuk hal yang dibuat produk: unggahan dengan teks dan gambar berlabel ALT, atau berkas yang ditulis alat. Bisa diberi tone kartu cocoa, copper, sand, atau olive."
 }

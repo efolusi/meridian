@@ -76,6 +76,8 @@ const NEEDS_NO_EDGE = {
   '.ef-drawer__handle': 'the drag handle of a drawer, which is --surface-card',
   '.ef-sidenav__segment': 'the track of a choice row inside the account menu panel; its lifted pill carries its own edge, and the panel is not an elevated card',
   '.ef-banner--neutral': 'a full-width bar with its own bottom edge',
+  '.ef-postcard__media': 'an image frame; the fill shows only behind or around the picture',
+  '.ef-thread__disc': 'a small disc behind the icon of an author label; the icon and the label are the mark',
 }
 
 describe('every resting --surface-sunken fill is placed (MD135)', () => {

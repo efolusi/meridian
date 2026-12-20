@@ -2,6 +2,17 @@
 
 Use `FeatureGrid` with three `FeatureCard`s to say what a product is about at a glance. Give a card an `href` and the whole card is the link; `cta` adds the link label with an arrow. The `tone` fills (`peach`, `band`, `amber`) are the same for every product, from the `--tone-*` tokens; use each once per grid. Every card keeps a 1px hairline, so it reads as a shape on the page in every theme.
 
+On a product's marketing page, use the card tones `cocoa`, `copper`, `sand` and `olive`: the same colours in light and dark, so a row of cards shows as many colours in both themes. The icon sits on a round disc in the card's own tone. Give each card in a row its own tone; `cocoa` and `olive` are both dark, so a row with both gives them different icons and titles.
+
+```jsx
+<FeatureGrid>
+  <FeatureCard tone="cocoa" icon="send" title="Publish where you post" body="One post to every network at once." />
+  <FeatureCard tone="copper" icon="calendar" title="Post on a schedule" body="A time you pick, or the next free slot." />
+  <FeatureCard tone="sand" icon="badge-check" title="Know what went out" body="A live link for each post." />
+  <FeatureCard tone="olive" icon="bot" title="Work with your AI agent" body="One command teaches your agent." />
+</FeatureGrid>
+```
+
 ```jsx
 <FeatureGrid>
   <FeatureCard tone="peach" icon="package" title="Products" body="Seven tools, one account." cta="See the portfolio" href="#products" />

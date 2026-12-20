@@ -1,0 +1,47 @@
+<!-- @dsCard group="Components" viewport="700x1700" name="Marketing · Parts" subtitle="Hero with a visual, Thread, PostCard (post, file, compact, facts), FeatureCard card tones, Section strong band, ToolCall summary" -->
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+</head><body style="background:var(--surface-page)">
+<div id="root"></div>
+<script type="text/babel">
+const { Hero, Section, SectionHead, Button, Thread, ThreadMessage, Bubble, BubbleContent, Confirmation, ToolCall, PostCard, FeatureGrid, FeatureCard } = window.EfolusiDesignSystem_4ffc3d;
+function Demo() {
+  return (
+    <div>
+      <Section tone="band-strong" style={{ paddingBlock: 'var(--space-8)' }}>
+        <Hero align="start" style={{ padding: 0 }} title="Your agent drafts, you say yes." sub="The strong band: warm in light and in dark." actionsWidth="full"
+          actions={<><Button shape="pill" size="lg" iconBubble="arrow-down-right">Install</Button><Button shape="pill" size="lg" variant="secondary" iconLeft="github">Read the source</Button></>}
+          visual={<Thread label="An agent asks first" animate={false}>
+          <ThreadMessage from="person" author="You"><Bubble align="end"><BubbleContent>Post the release note tonight at 19:00.</BubbleContent></Bubble></ThreadMessage>
+          <ThreadMessage author="Your agent">
+            <Bubble variant="secondary"><BubbleContent>Here is the draft. It needs your yes.</BubbleContent></Bubble>
+            <PostCard label={<code>launch</code>} meta="Example post" text="Version 0.2 is out." />
+          </ThreadMessage>
+          <ThreadMessage><Confirmation title="Schedule launch at 19:00?" defaultStatus="approved" approvedNote="Approved by you" /></ThreadMessage>
+          <ThreadMessage><ToolCall name="post schedule" summary='launch --to mastodon,bluesky --at "2026-12-19 19:00" --yes' status="success" icon="terminal" /></ThreadMessage>
+        </Thread>} />
+      </Section>
+      <div style={{ padding: 'var(--space-5)', display: 'grid', gap: 'var(--space-5)' }}>
+        <FeatureGrid>
+          <FeatureCard tone="cocoa" icon="send" title="Publish" body="One post to every network." />
+          <FeatureCard tone="copper" icon="calendar" title="Schedule" body="A time you pick." />
+          <FeatureCard tone="sand" icon="badge-check" title="Check" body="A live link for each post." />
+          <FeatureCard tone="olive" icon="bot" title="Agents" body="One command teaches yours." />
+        </FeatureGrid>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 'var(--space-3)' }}>
+          <PostCard tone="cocoa" icon="message-square" label="Mastodon" meta="@you" text="Version 0.2 is out." media={<div style={{ aspectRatio: '16 / 7' }} />} mediaAlt="The product mark on sand" />
+          <PostCard variant="file" tone="olive" icon="folder" fileName="20261219T114828Z_launch.md" text={'---\npost: launch\n---'} footer="One Markdown file" />
+          <PostCard size="compact" tone="copper" icon="send" label="Telegram" text="Version 0.2 is out. Schedule posts from your terminal." footer="Image listed as a file path" />
+          <PostCard size="compact" tone="sand" icon="at-sign" label="Bluesky" text="Version 0.2 is out." media={<div style={{ height: '100%' }} />} mediaAlt="The product mark" footer="Image with alt text" />
+          <PostCard tone="copper" icon="send" label="Telegram" meta="Channel" text="Version 0.2 is out." facts={[{ label: 'Needs', value: 'A bot token' }]} />
+        </div>
+      </div>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo />);
+</script>
+</body></html>
