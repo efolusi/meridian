@@ -11,6 +11,7 @@ const CSS = `
 .ef-section[data-tone="band-strong"] .ef-btn--primary{background:var(--tone-band-strong-action);border-color:var(--tone-band-strong-action);color:var(--tone-band-strong-on-action);--ef-btn-ink:var(--tone-band-strong-on-action);--ef-btn-fill:var(--tone-band-strong-action)}
 @media (hover:hover){.ef-section[data-tone="band-strong"] .ef-btn--primary:hover{background:color-mix(in oklch,var(--tone-band-strong-action) 88%,var(--tone-band-strong-on-action))}}
 .ef-section[data-tone="band-strong"] .ef-btn--primary:active{background:color-mix(in oklch,var(--tone-band-strong-action) 80%,var(--tone-band-strong-on-action))}
+.ef-section[data-tone="band-strong"] .ef-btn--primary:is(:disabled,[aria-disabled="true"],[data-disabled]):not([data-loading]){opacity:.45}
 .ef-section[data-tone="band-strong"] .ef-btn--secondary{border-color:var(--tone-band-strong-edge);color:var(--tone-band-strong-on-fill);--ef-btn-ink:var(--tone-band-strong-on-fill);--ef-btn-fill:var(--tone-band-strong-fill)}
 @media (hover:hover){.ef-section[data-tone="band-strong"] .ef-btn--secondary:hover{background:color-mix(in oklch,var(--tone-band-strong-on-fill) 8%,transparent)}}
 .ef-section[data-tone="band-strong"] .ef-btn--ghost{color:var(--tone-band-strong-on-fill)}

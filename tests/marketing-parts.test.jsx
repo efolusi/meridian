@@ -171,6 +171,13 @@ describe('Section on the strong band', () => {
     expect(screen.getByTestId('s').getAttribute('data-tone')).toBe('band');
   });
 
+  it('dims a disabled primary button on the band, and leaves a loading one alone', () => {
+    const css = cssOf('components/marketing/Section.jsx');
+    expect(css).toContain(
+      '.ef-section[data-tone="band-strong"] .ef-btn--primary:is(:disabled,[aria-disabled="true"],[data-disabled]):not([data-loading]){opacity:.45}',
+    );
+  });
+
   it('gives a primary button its own fill on the band and a secondary button the band edge', () => {
     const css = cssOf('components/marketing/Section.jsx');
     expect(css).toContain(
