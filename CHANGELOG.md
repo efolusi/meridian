@@ -1,6 +1,6 @@
 # Changelog
 
-## v2.14.0 - 2026-12-19
+## v2.14.0 - 2026-12-20
 
 **Meridian 2.14.0 brings the parts of a product landing page: a thread on a warm band as the hero, and cards in four tones.**
 
