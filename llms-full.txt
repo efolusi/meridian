@@ -4590,7 +4590,7 @@ Group: marketing · Source: /components/marketing/Thread.jsx · Exports: Thread,
 
 Use `Thread` on a marketing page to show the work a person and an agent do together: the person asks, the agent drafts, a protected step waits for the person's yes, and the result comes back. It is a picture of the product, not a chat: nothing in it is typed or sent. Fill each `ThreadMessage` with the AI components that already exist (`Bubble`, `Confirmation`, `ToolCall`) and `PostCard` for the thing that was made. Every word comes from the product's own story, in each language it ships.
 
-Put it on `Section tone="band-strong"` beside the hero text. The messages deal in once on load; under reduced motion they are at rest. Show only what the product does today in the thread, or mark the rest in words.
+Put it on `Section tone="band-strong"` beside the hero text. The messages deal in once on load; under reduced motion they fade in together and do not move. Show only what the product does today in the thread, or mark the rest in words.
 
 ```jsx
 <Thread label="The agent asks first">
@@ -4616,7 +4616,7 @@ Do not use it for a real conversation: that is `Conversation` with `ChatMessage`
 export interface ThreadProps extends React.HTMLAttributes<HTMLDivElement> {
   /** The name a screen reader reads for the whole conversation. */
   label: string;
-  /** Deals the messages in one by one, once on load. Under reduced motion nothing moves and every message is at rest. @default true */
+  /** Deals the messages in one by one, once on load. Under reduced motion nothing moves: the messages fade in together over 120 ms. @default true */
   animate?: boolean;
   /** `ThreadMessage` elements, in reading order. */
   children?: React.ReactNode;

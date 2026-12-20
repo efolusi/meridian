@@ -14,8 +14,8 @@ CSS is not counted per component: `styles.css` ships every component style in on
 | File | Size | Gzip |
 | --- | ---: | ---: |
 | `@efolusi/meridian` | 392.9 kB | 90.5 kB |
-| `dist/components.css` | 306.4 kB | 43.1 kB |
-| `_ds_bundle.js` | 1010.5 kB | 189.1 kB |
+| `dist/components.css` | 306.5 kB | 43.0 kB |
+| `_ds_bundle.js` | 1010.7 kB | 189.1 kB |
 
 The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the zero-build CDN bundle, which also carries each component's CSS. The root import is minified; the CSS and the CDN bundle are measured as shipped.
 

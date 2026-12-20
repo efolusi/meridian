@@ -1,7 +1,7 @@
 export interface ThreadProps extends React.HTMLAttributes<HTMLDivElement> {
   /** The name a screen reader reads for the whole conversation. */
   label: string;
-  /** Deals the messages in one by one, once on load. Under reduced motion nothing moves and every message is at rest. @default true */
+  /** Deals the messages in one by one, once on load. Under reduced motion nothing moves: the messages fade in together over 120 ms. @default true */
   animate?: boolean;
   /** `ThreadMessage` elements, in reading order. */
   children?: React.ReactNode;

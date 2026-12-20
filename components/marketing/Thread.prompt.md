@@ -2,7 +2,7 @@
 
 Use `Thread` on a marketing page to show the work a person and an agent do together: the person asks, the agent drafts, a protected step waits for the person's yes, and the result comes back. It is a picture of the product, not a chat: nothing in it is typed or sent. Fill each `ThreadMessage` with the AI components that already exist (`Bubble`, `Confirmation`, `ToolCall`) and `PostCard` for the thing that was made. Every word comes from the product's own story, in each language it ships.
 
-Put it on `Section tone="band-strong"` beside the hero text. The messages deal in once on load; under reduced motion they are at rest. Show only what the product does today in the thread, or mark the rest in words.
+Put it on `Section tone="band-strong"` beside the hero text. The messages deal in once on load; under reduced motion they fade in together and do not move. Show only what the product does today in the thread, or mark the rest in words.
 
 ```jsx
 <Thread label="The agent asks first">

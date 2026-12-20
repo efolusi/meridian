@@ -5,7 +5,7 @@ import { Icon } from '../icons/Icon.jsx';
 
 // A conversation shown on a marketing page: a person asks, an agent answers. Messages hold
 // Bubble, Confirmation, ToolCall or PostCard. The entrance deals the messages in one by one,
-// once on load; under reduced motion it does not run and every message is at rest.
+// once on load; under reduced motion nothing moves and the messages fade in together over 120 ms.
 const CSS = `
 .ef-thread{min-width:0;padding:var(--space-5);border-radius:var(--radius-xl);background:var(--surface-page);color:var(--text-primary);box-shadow:var(--shadow-xl)}
 .ef-thread__list{display:grid;gap:var(--space-3);margin:0;padding:0;list-style:none}
@@ -18,7 +18,8 @@ const CSS = `
 .ef-thread__disc{display:inline-grid;place-items:center;flex:none;width:var(--space-6);height:var(--space-6);border-radius:var(--radius-full);background:var(--surface-sunken);color:var(--text-primary)}
 @media (max-width:639px){.ef-thread{padding:var(--space-3)}.ef-thread__list{gap:var(--space-2)}}
 @keyframes ef-thread-deal{from{opacity:0;transform:translateY(var(--shift-lg))}}
-@media (prefers-reduced-motion:no-preference){.ef-thread[data-animate] .ef-thread__msg{animation:ef-thread-deal var(--dur-modal) var(--ease-enter) both;animation-delay:calc(var(--dur-slow) + var(--ef-thread-i,0) * var(--dur-modal))}}
+.ef-thread[data-animate] .ef-thread__msg{animation:ef-thread-deal var(--dur-modal) var(--ease-enter) both;animation-delay:calc(var(--dur-slow) + var(--ef-thread-i,0) * var(--dur-modal))}
+@media (prefers-reduced-motion:reduce){.ef-thread[data-animate] .ef-thread__msg{--ef-motion-guard:var(--dur-fast);animation-name:ef-reduce-fade}}
 `;
 
 const cx = (base, className) => base + (className ? ` ${className}` : '');

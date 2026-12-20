@@ -64,11 +64,13 @@ describe('Thread', () => {
     expect(li.querySelector('.ef-thread__who')).toBeNull();
   });
 
-  it('moves only under no-preference, so reduced motion shows every message at rest', () => {
+  it('under reduced motion the entrance is the shared opacity fade, so no message moves', () => {
     const css = cssOf('components/marketing/Thread.jsx');
-    const moving = css.slice(css.indexOf('@media (prefers-reduced-motion:no-preference)'));
-    expect(css.indexOf('animation:')).toBeGreaterThan(css.indexOf('@media (prefers-reduced-motion:no-preference)'));
-    expect(moving).toContain('animation:');
+    const calm = css.slice(css.indexOf('@media (prefers-reduced-motion:reduce)'));
+    expect(css).toContain('animation:ef-thread-deal');
+    expect(calm).toContain(
+      '.ef-thread[data-animate] .ef-thread__msg{--ef-motion-guard:var(--dur-fast);animation-name:ef-reduce-fade}',
+    );
     // Hidden only inside the keyframe's from-step: no rule hides a message at rest.
     expect(css.replace(/@keyframes[^{]*\{[^{}]*\{[^}]*\}\}/g, '')).not.toMatch(/opacity:0[;}]/);
   });
