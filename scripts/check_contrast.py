@@ -145,6 +145,7 @@ PAIRS = [
     ("--code-ink-bright", ["--surface-code"], 4.5, "copy and Show all buttons on hover"),
     ("--cream-50", ["--surface-code"], 4.5, "Terminal command lines and caret"),
     ("--caramel-500", ["--surface-code"], 4.5, "Terminal prompt sign"),
+    ("--copper-400", ["--surface-code"], 3.0, "focus outline of a scrolling code region (CodeBlock, Terminal)"),
     # Terminal timestamps moved to --code-ink-subtle (5.97:1); --code-ink-faint paints no text.
     ("--success-on-dark", ["--surface-code"], 4.5, "Terminal ok lines"),
     ("--danger-on-dark", ["--surface-code"], 4.5, "Terminal error lines"),

@@ -8,7 +8,7 @@ const CSS = `
 .ef-term__host{font-family:var(--font-mono);font-size:var(--text-2xs);color:var(--code-ink-subtle)}
 .ef-term__dot{width:7px;height:7px;border-radius:var(--radius-full);background:var(--success-on-dark)}
 .ef-term__body{padding:var(--space-3) var(--space-4);font-family:var(--font-mono);font-size:var(--text-sm);line-height:1.7;overflow-x:auto}
-.ef-term__body:focus-visible{outline:2px solid var(--focus-ring-color);outline-offset:-2px}
+.ef-term__body:focus-visible{outline:2px solid var(--copper-400);outline-offset:-2px}
 .ef-term__line{white-space:pre-wrap;color:var(--code-ink)}
 .ef-term__line--cmd{color:var(--cream-50)}
 .ef-term__line--cmd::before{content:'$ ';color:var(--caramel-500)}
