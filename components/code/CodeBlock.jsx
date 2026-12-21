@@ -14,6 +14,7 @@ const CSS = `
 .ef-code__sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 @media (pointer:coarse){.ef-code__copy{min-height:var(--tap-min);min-width:var(--tap-min);justify-content:center}}
 .ef-code pre{margin:0;padding:var(--space-4) var(--space-4);overflow-x:auto;font-family:var(--font-mono);font-size:var(--text-sm);line-height:1.6;color:var(--text-code)}
+.ef-code pre:focus-visible{outline:2px solid var(--focus-ring-color);outline-offset:-2px}
 .ef-code__win{position:relative;overflow:hidden;transition:height var(--dur-slow) var(--ease-enter)}
 .ef-code__fade{position:absolute;inset-inline:0;bottom:0;height:56px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:var(--space-2);background:linear-gradient(to top,var(--surface-code),transparent)}
 .ef-code__more{display:inline-flex;align-items:center;gap:var(--space-1);border:1px solid var(--code-edge);border-radius:var(--radius-full);background:var(--code-raised);cursor:pointer;padding:var(--space-1) var(--space-3);font-family:var(--font-sans);font-size:var(--text-xs);font-weight:var(--weight-semibold);color:var(--code-ink-strong);transition:color var(--dur-fast) var(--ease-enter),border-color var(--dur-fast) var(--ease-enter),background-color var(--dur-fast) var(--ease-enter)}
@@ -30,7 +31,13 @@ export function CodeBlock({ lang, title, children, maxHeight, clip, clipHeight =
   const [copied, setCopied] = React.useState('idle');
   const timer = React.useRef(null);
   const live = React.useRef(true);
-  React.useEffect(() => { live.current = true; return () => { live.current = false; clearTimeout(timer.current); }; }, []);
+  React.useEffect(() => {
+    live.current = true;
+    return () => {
+      live.current = false;
+      clearTimeout(timer.current);
+    };
+  }, []);
   const [open, setOpen] = React.useState(false);
   const [full, setFull] = React.useState(null);
   const ref = React.useRef(null);
@@ -46,37 +53,75 @@ export function CodeBlock({ lang, title, children, maxHeight, clip, clipHeight =
   }, [clip]);
   const copy = () => {
     const text = ref.current ? ref.current.textContent : '';
-    const write = typeof navigator !== 'undefined' && navigator.clipboard
-      ? navigator.clipboard.writeText(text) : Promise.reject(new Error('no clipboard'));
-    const settle = result => {
+    const write =
+      typeof navigator !== 'undefined' && navigator.clipboard
+        ? navigator.clipboard.writeText(text)
+        : Promise.reject(new Error('no clipboard'));
+    const settle = (result) => {
       if (!live.current) return;
       setCopied(result);
       clearTimeout(timer.current);
       timer.current = setTimeout(() => setCopied('idle'), 1600);
     };
-    write.then(() => settle('done'), () => settle('failed'));
+    write.then(
+      () => settle('done'),
+      () => settle('failed'),
+    );
   };
+  // The pre scrolls sideways on a long line: it takes focus so a keyboard can scroll it (WCAG 2.1.1).
+  const name = (typeof title === 'string' && title) || lang || 'Code';
   return (
     <div {...rest} className={`ef-code${className ? ' ' + className : ''}`} style={style}>
       <div className="ef-code__head">
         <span className="ef-code__lang">{title || lang}</span>
-        <button type="button" className={`ef-code__copy${copied !== 'idle' ? ' ef-code__copy--' + copied : ''}`} onClick={copy}>
-          <Icon name={copied === 'done' ? 'check' : copied === 'failed' ? 'circle-alert' : 'copy'} size={12} />{copied === 'done' ? 'Copied' : copied === 'failed' ? 'Copy failed' : 'Copy'}
+        <button
+          type="button"
+          className={`ef-code__copy${copied !== 'idle' ? ' ef-code__copy--' + copied : ''}`}
+          onClick={copy}
+        >
+          <Icon name={copied === 'done' ? 'check' : copied === 'failed' ? 'circle-alert' : 'copy'} size={12} />
+          {copied === 'done' ? 'Copied' : copied === 'failed' ? 'Copy failed' : 'Copy'}
         </button>
-        <span className="ef-code__sr" role="status">{copied === 'done' ? 'Copied to clipboard' : copied === 'failed' ? 'Copy failed' : ''}</span>
+        <span className="ef-code__sr" role="status">
+          {copied === 'done' ? 'Copied to clipboard' : copied === 'failed' ? 'Copy failed' : ''}
+        </span>
       </div>
       {clip ? (
-        <div className="ef-code__win" ref={styleRef({ height: full === null ? (open ? undefined : clipHeight) : (open ? full : Math.min(full, clipHeight)) })}>
-          <pre ref={ref}>{children}</pre>
+        <div
+          className="ef-code__win"
+          ref={styleRef({
+            height: full === null ? (open ? undefined : clipHeight) : open ? full : Math.min(full, clipHeight),
+          })}
+        >
+          <pre ref={ref} tabIndex={0} role="group" aria-label={name}>
+            {children}
+          </pre>
           {full !== null && full > clipHeight && !open ? (
-            <div className="ef-code__fade"><button type="button" className="ef-code__more" onClick={() => setOpen(true)}><Icon name="chevron-down" size={12} />Show all</button></div>
+            <div className="ef-code__fade">
+              <button type="button" className="ef-code__more" onClick={() => setOpen(true)}>
+                <Icon name="chevron-down" size={12} />
+                Show all
+              </button>
+            </div>
           ) : null}
           {open && full !== null && full > clipHeight ? (
-            <div className="ef-code__less"><button type="button" className="ef-code__more" onClick={() => setOpen(false)}><Icon name="chevron-up" size={12} />Collapse</button></div>
+            <div className="ef-code__less">
+              <button type="button" className="ef-code__more" onClick={() => setOpen(false)}>
+                <Icon name="chevron-up" size={12} />
+                Collapse
+              </button>
+            </div>
           ) : null}
         </div>
       ) : (
-        <pre ref={mergeRefs(ref, styleRef({ 'max-height': maxHeight, 'overflow-y': maxHeight ? 'auto' : undefined }))}>{children}</pre>
+        <pre
+          ref={mergeRefs(ref, styleRef({ 'max-height': maxHeight, 'overflow-y': maxHeight ? 'auto' : undefined }))}
+          tabIndex={0}
+          role="group"
+          aria-label={name}
+        >
+          {children}
+        </pre>
       )}
     </div>
   );

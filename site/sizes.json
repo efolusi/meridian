@@ -1,16 +1,16 @@
 {
   "totals": {
     "@efolusi/meridian": {
-      "bytes": 405928,
-      "gzip": 93279
+      "bytes": 406086,
+      "gzip": 93319
     },
     "dist/components.css": {
-      "bytes": 317009,
-      "gzip": 44505
+      "bytes": 317191,
+      "gzip": 44516
     },
     "_ds_bundle.js": {
-      "bytes": 1039839,
-      "gzip": 194554
+      "bytes": 1040368,
+      "gzip": 194662
     }
   },
   "modules": [
@@ -288,8 +288,8 @@
       "exports": [
         "CodeBlock"
       ],
-      "bytes": 50330,
-      "gzip": 8715
+      "bytes": 50450,
+      "gzip": 8760
     },
     {
       "module": "code/Console.js",
@@ -342,8 +342,8 @@
       "exports": [
         "Terminal"
       ],
-      "bytes": 1320,
-      "gzip": 618
+      "bytes": 1358,
+      "gzip": 639
     },
     {
       "module": "data/BarChart.js",
