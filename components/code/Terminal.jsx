@@ -3,7 +3,7 @@ import React from 'react';
 import { injectEfCss, styleRef } from '../runtime/runtime.jsx';
 const CSS = `
 .ef-term__body{overflow-y:auto}
-.ef-term{background:var(--surface-code);border:1px solid var(--border-code);border-radius:var(--radius-md);overflow:hidden}
+.ef-term{background:var(--surface-code);color:var(--code-ink);border:1px solid var(--border-code);border-radius:var(--radius-md);overflow:hidden}
 .ef-term__head{display:flex;align-items:center;gap:var(--space-2);padding:var(--space-2) var(--space-4);border-bottom:1px solid var(--code-divider)}
 .ef-term__host{font-family:var(--font-mono);font-size:var(--text-2xs);color:var(--code-ink-subtle)}
 .ef-term__dot{width:7px;height:7px;border-radius:var(--radius-full);background:var(--success-on-dark)}

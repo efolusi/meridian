@@ -220,6 +220,9 @@ describe('CodeBlock and Terminal inside a toned card', () => {
     expect(codeCss).toMatch(/\.ef-code\{[^}]*background:var\(--surface-code\)/);
     expect(termCss).toMatch(/\.ef-term\{[^}]*background:var\(--surface-code\)/);
     expect(codeCss + termCss).not.toMatch(/(?:^|[;{])color:(inherit|currentColor)/);
+    // The roots set their own ink too, so nothing inside inherits the ink of the card around them.
+    expect(codeCss).toMatch(/\.ef-code\{[^}]*color:var\(--text-code\)/);
+    expect(termCss).toMatch(/\.ef-term\{[^}]*color:var\(--code-ink\)/);
   });
 
   it('the contrast gate measures every ink they draw on the code surface, in light and dark, whatever card holds them', () => {
