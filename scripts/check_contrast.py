@@ -142,6 +142,9 @@ PAIRS = [
     ("--code-ink-strong", ["--surface-code"], 4.5, "control labels on code"),
     ("--code-ink-muted", ["--surface-code"], 4.5, "resting copy button"),
     ("--code-ink-subtle", ["--surface-code"], 4.5, "language and host labels, Terminal timestamps"),
+    ("--code-ink-bright", ["--surface-code"], 4.5, "copy and Show all buttons on hover"),
+    ("--cream-50", ["--surface-code"], 4.5, "Terminal command lines and caret"),
+    ("--caramel-500", ["--surface-code"], 4.5, "Terminal prompt sign"),
     # Terminal timestamps moved to --code-ink-subtle (5.97:1); --code-ink-faint paints no text.
     ("--success-on-dark", ["--surface-code"], 4.5, "Terminal ok lines"),
     ("--danger-on-dark", ["--surface-code"], 4.5, "Terminal error lines"),

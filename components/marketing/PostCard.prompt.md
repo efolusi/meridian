@@ -2,7 +2,7 @@
 
 Use `PostCard` to show a thing the product made: a post with its text and picture, or the file a tool wrote. It is the picture of the result on a marketing page, inside a `Thread` or in a row of cards, one per place it lands. Give it a card `tone` (`cocoa`, `copper`, `sand`, `olive`) when several sit side by side, one tone per place; leave it plain inside a thread.
 
-`media` is drawn only with `mediaAlt`, which names it for a screen reader; the ALT chip shows that the post carries alt text. A `file` card shows the text in a block that keeps its line breaks, and its `fileName` in the head when it has no `label`.
+`media` is drawn only with `mediaAlt`, which names it for a screen reader; the ALT chip shows that the post carries alt text. A `file` card shows the text in a block that keeps its line breaks, and its `fileName` in the head when it has no `label`. A `CodeBlock` or a `Terminal` passed as a child keeps its own dark surface and inks in every tone.
 
 ```jsx
 <PostCard tone="cocoa" icon="message-square" label="Mastodon" meta="@you"

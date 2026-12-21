@@ -1,9 +1,15 @@
 import React from 'react';
 import { readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { Section } from '../components/marketing/Section.jsx';
 import { Stage } from '../components/marketing/Stage.jsx';
+import { FeatureCard } from '../components/marketing/FeatureCard.jsx';
+import { PostCard } from '../components/marketing/PostCard.jsx';
+import { CodeBlock } from '../components/code/CodeBlock.jsx';
+import { Terminal } from '../components/code/Terminal.jsx';
+import { rulesOf } from './helpers/component-css.mjs';
 import { THEMES, ratio, resolve } from './helpers/token-table.mjs';
 import { contrast } from '../scripts/contrast.mjs';
 
@@ -165,5 +171,63 @@ describe('Stage: the ground behind a drawing', () => {
 describe('a Badge in a FeatureCard', () => {
   it('keeps its own width instead of stretching across the card', () => {
     expect(cssOf('components/marketing/FeatureCard.jsx')).toContain('.ef-feature-card>.ef-badge{align-self:flex-start}');
+  });
+});
+
+describe('CodeBlock and Terminal inside a toned card', () => {
+  const CARD_TONES = [undefined, 'cocoa', 'copper', 'sand', 'olive'];
+  const FEATURE_TONES = [...CARD_TONES, 'peach', 'band', 'amber'];
+  const lines = [{ type: 'cmd', text: 'tool host exec web1 -- uptime' }, { type: 'success', text: 'ok' }];
+  const code = () => (
+    <>
+      <CodeBlock lang="sh">tool host exec web1 -- uptime</CodeBlock>
+      <Terminal host="web1" lines={lines} />
+    </>
+  );
+
+  it.each([
+    ...FEATURE_TONES.map((tone) => ['FeatureCard', tone, <FeatureCard tone={tone} icon="terminal" title="Install">{code()}</FeatureCard>]),
+    ...CARD_TONES.map((tone) => ['PostCard', tone, <PostCard tone={tone} icon="terminal" label="web1" text="The answer">{code()}</PostCard>]),
+  ])('%s tone=%s: valid markup, the copy button and the log keep their roles', (_name, _tone, card) => {
+    const { container } = render(card);
+    for (const outer of ['p', 'span', 'button', 'a', 'h3']) {
+      expect(container.querySelector(`${outer} :is(div,pre,p)`), `block inside ${outer}`).toBeNull();
+    }
+    expect(screen.getByRole('button', { name: 'Copy' })).toBeTruthy();
+    expect(screen.getByRole('log')).toBeTruthy();
+    expect(container.querySelector('a button, button button')).toBeNull();
+  });
+
+  it('no card or band rule reaches into a code surface', () => {
+    for (const file of ['components/marketing/FeatureCard.jsx', 'components/marketing/PostCard.jsx', 'components/marketing/Section.jsx', 'components/marketing/Stage.jsx']) {
+      for (const { selector } of rulesOf(cssOf(file))) {
+        expect(selector, `${file}: ${selector}`).not.toMatch(/\.ef-code|\.ef-term|(^|[\s>+~,])(pre|code)\b/);
+        // A descendant selector ends on one of the card's own parts, the band's buttons, cards and badges, or a part of
+        // the post card's own lists and picture, never on a bare element that a nested CodeBlock would also match.
+        const flat = selector.replace(/\([^()]*\)/g, '()');
+        const last = flat.split(',').map((s) => s.trim().split(/[\s>+~]+/).pop());
+        for (const part of last) expect(part, `${file}: ${selector}`).toMatch(/^(\.ef-|a\.ef-|:is\(\)|dt$|dd$|img$|svg$|:not\(\))/);
+      }
+    }
+  });
+
+  // Every colour a code surface draws text with, read from its CSS, and the gate's verdict on the code surface.
+  const inks = (css) => [...css.matchAll(/(?:^|[;{])color:var\((--[\w-]+)\)/g)].map((m) => m[1]);
+  const codeCss = cssOf('components/code/CodeBlock.jsx');
+  const termCss = cssOf('components/code/Terminal.jsx');
+
+  it('the code surfaces paint their own ground and draw text only with their own inks', () => {
+    expect(codeCss).toMatch(/\.ef-code\{[^}]*background:var\(--surface-code\)/);
+    expect(termCss).toMatch(/\.ef-term\{[^}]*background:var\(--surface-code\)/);
+    expect(codeCss + termCss).not.toMatch(/(?:^|[;{])color:(inherit|currentColor)/);
+  });
+
+  it('the contrast gate measures every ink they draw on the code surface, in light and dark, whatever card holds them', () => {
+    const report = spawnSync('python3', ['scripts/check_contrast.py'], { encoding: 'utf8' }).stdout;
+    for (const ink of new Set([...inks(codeCss), ...inks(termCss)])) {
+      for (const theme of ['light', 'dark']) {
+        expect(report, `${theme} ${ink}`).toMatch(new RegExp(`ok\\s+${theme}\\s+${ink}\\s+on --surface-code`));
+      }
+    }
   });
 });

@@ -4,6 +4,8 @@ Use `FeatureGrid` with three `FeatureCard`s to say what a product is about at a 
 
 On a product's marketing page, use the card tones `cocoa`, `copper`, `sand` and `olive`: the same colours in light and dark, so a row of cards shows as many colours in both themes. The icon sits on a round disc in the card's own tone. Give each card in a row its own tone; `cocoa` and `olive` are both dark, so a row with both gives them different icons and titles.
 
+A `CodeBlock` or a `Terminal` inside a card of any tone keeps its own dark surface and inks, in light and dark. Such a card takes no `href`: a link around the copy button is not valid. A `Badge` in a card keeps its own width.
+
 ```jsx
 <FeatureGrid>
   <FeatureCard tone="cocoa" icon="send" title="Publish where you post" body="One post to every network at once." />
