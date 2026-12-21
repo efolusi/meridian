@@ -31,3 +31,17 @@ describe('tokens of the stage, the dark band and the drawings', () => {
     expect(JSON.parse(readFileSync('tokens/design-tokens.lock.json', 'utf8')).ref).toBe('v0.16.0');
   });
 });
+
+describe('icons a product page needs', () => {
+  const NEW = ['fingerprint', 'layers', 'mouse-pointer', 'signal', 'wifi', 'battery', 'key-round'];
+
+  it.each(NEW)('%s is a Lucide glyph: 24 by 24, stroke 2 in currentColor, round caps', (name) => {
+    const svg = readFileSync(`assets/icons/${name}.svg`, 'utf8');
+    expect(svg).toMatch(/^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">/);
+    expect(svg).not.toMatch(/class=|<!--/);
+  });
+
+  it('the Lucide licence still ships beside them', () => {
+    expect(readFileSync('assets/icons/LICENSE-Lucide.txt', 'utf8')).toContain('ISC License');
+  });
+});
