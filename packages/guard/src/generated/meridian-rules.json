@@ -1523,6 +1523,10 @@
       "sourcePath": "components/feedback/Spinner.jsx"
     },
     {
+      "name": "Stage",
+      "sourcePath": "components/marketing/Stage.jsx"
+    },
+    {
       "name": "Stat",
       "sourcePath": "components/data/Stat.jsx"
     },

@@ -3,6 +3,9 @@ import React from 'react';
 import { injectEfCss } from '../runtime/runtime.jsx';
 
 // --section-y comes from landing.css, which steps it down on smaller screens.
+// band and band-strong paint the whole section. band-dark is the panel of apps or plans further down a page:
+// a raised card inside the container (design-tokens docs/tones.md), so the section keeps the page ground.
+const TONES = ['band', 'band-strong', 'band-dark'];
 const CSS = `
 .ef-section{padding-block:var(--section-y,var(--space-24));color:var(--text-primary)}
 .ef-section[data-ruled]{border-top:1px solid var(--border-default)}
@@ -17,6 +20,18 @@ const CSS = `
 .ef-section[data-tone="band-strong"] .ef-btn--ghost{color:var(--tone-band-strong-on-fill)}
 .ef-section[data-tone="band-strong"] .ef-hero{color:inherit}
 .ef-section[data-tone="band-strong"] .ef-hero__sub{color:var(--tone-band-strong-muted)}
+.ef-section[data-tone="band-dark"] .ef-section__panel{position:relative;padding:var(--space-16);border-radius:var(--radius-xl);background:var(--tone-band-dark-fill);color:var(--tone-band-dark-on-fill);box-shadow:var(--shadow-lg)}
+@media (max-width:639px){.ef-section[data-tone="band-dark"] .ef-section__panel{padding:var(--space-6)}}
+.ef-section[data-tone="band-dark"] .ef-btn--primary{background:var(--tone-band-dark-action);border-color:var(--tone-band-dark-action);color:var(--tone-band-dark-on-action);--ef-btn-ink:var(--tone-band-dark-on-action);--ef-btn-fill:var(--tone-band-dark-action)}
+@media (hover:hover){.ef-section[data-tone="band-dark"] .ef-btn--primary:hover{background:color-mix(in oklch,var(--tone-band-dark-action) 88%,var(--tone-band-dark-on-action))}}
+.ef-section[data-tone="band-dark"] .ef-btn--primary:active{background:color-mix(in oklch,var(--tone-band-dark-action) 80%,var(--tone-band-dark-on-action))}
+.ef-section[data-tone="band-dark"] .ef-btn--primary:is(:disabled,[aria-disabled="true"],[data-disabled]):not([data-loading]){opacity:.45}
+.ef-section[data-tone="band-dark"] .ef-btn--secondary{border-color:var(--tone-band-dark-edge);color:var(--tone-band-dark-on-fill);--ef-btn-ink:var(--tone-band-dark-on-fill);--ef-btn-fill:var(--tone-band-dark-fill)}
+@media (hover:hover){.ef-section[data-tone="band-dark"] .ef-btn--secondary:hover{background:color-mix(in oklch,var(--tone-band-dark-on-fill) 8%,transparent)}}
+.ef-section[data-tone="band-dark"] .ef-btn--ghost{color:var(--tone-band-dark-on-fill)}
+.ef-section[data-tone="band-dark"] .ef-feature-card:not([data-tone]){background:color-mix(in oklch,var(--tone-band-dark-on-fill) 6%,transparent);border-color:color-mix(in oklch,var(--tone-band-dark-on-fill) 16%,transparent);color:var(--tone-band-dark-on-fill)}
+.ef-section[data-tone="band-dark"] .ef-feature-card:not([data-tone]) .ef-feature-card__icon{border-radius:var(--radius-full);background:color-mix(in oklch,var(--tone-band-dark-muted) 18%,transparent);color:var(--tone-band-dark-muted)}
+.ef-section[data-tone="band-dark"] .ef-badge--outline{border-color:var(--tone-band-dark-edge);color:var(--tone-band-dark-on-fill)}
 .ef-section__inner{width:100%;max-width:var(--container-max);margin-inline:auto;padding-inline:var(--space-6)}
 .ef-section-head{display:flex;flex-direction:column;gap:var(--space-3);overflow-wrap:break-word;max-width:var(--container-text)}
 .ef-section-head[data-align="center"]{margin-inline:auto;text-align:center;align-items:center}
@@ -25,6 +40,7 @@ const CSS = `
 .ef-section-head__lede{margin:0;font-size:var(--text-lg);line-height:var(--leading-relaxed);color:var(--text-secondary);text-wrap:pretty}
 .ef-section[data-tone="band"] .ef-section-head__eyebrow,.ef-section[data-tone="band"] .ef-section-head__lede{color:var(--text-on-brand-muted)}
 .ef-section[data-tone="band-strong"] .ef-section-head__eyebrow,.ef-section[data-tone="band-strong"] .ef-section-head__lede{color:var(--tone-band-strong-muted)}
+.ef-section[data-tone="band-dark"] :is(.ef-section-head__eyebrow,.ef-section-head__lede){color:var(--tone-band-dark-muted)}
 `;
 
 export const Section = React.forwardRef(function Section(
@@ -37,11 +53,13 @@ export const Section = React.forwardRef(function Section(
       {...rest}
       ref={ref}
       data-slot="section"
-      data-tone={tone === 'band' || tone === 'band-strong' ? tone : 'default'}
+      data-tone={TONES.includes(tone) ? tone : 'default'}
       data-ruled={ruled ? '' : undefined}
       className={`ef-section${className ? ` ${className}` : ''}`}
     >
-      <div className="ef-section__inner">{children}</div>
+      <div className="ef-section__inner">
+        {tone === 'band-dark' ? <div className="ef-section__panel">{children}</div> : children}
+      </div>
     </section>
   );
 });
