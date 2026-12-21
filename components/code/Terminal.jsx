@@ -18,7 +18,7 @@ const CSS = `
 .ef-term__line--question{color:var(--code-ink-bright);font-weight:var(--weight-semibold)}
 .ef-term__time{color:var(--code-ink-subtle);margin-inline-end:var(--space-3)}
 @keyframes ef-term-caret{0%,100%{opacity:1}50%{opacity:0}}
-.ef-term__caret{display:inline-block;width:.54em;height:1em;background:var(--cream-50);vertical-align:-.15em;animation:ef-term-caret 1s steps(1) infinite}
+.ef-term__caret{display:inline-block;width:.54em;height:1em;background:var(--cream-50);vertical-align:-.15em;animation:ef-term-caret 1s steps(1) 5}
 .ef-term__line--question .ef-term__caret{margin-inline-start:.5ch}
 .ef-term--quiet{background:var(--surface-sunken);color:var(--text-secondary);border-color:var(--border-default)}
 .ef-term--quiet .ef-term__body:focus-visible{outline:2px solid var(--focus-ring-color)}

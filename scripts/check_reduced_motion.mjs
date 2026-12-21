@@ -80,6 +80,7 @@ const entrances = [...new Set([...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(
 const GLASS_OVERLAY = 'the overlay sits on thick glass and never animates opacity, so the text behind it never reads through (MD54, design-tokens docs/glass.md)';
 const ENTRANCE_SNAP = new Map([
   ['.ef-hero-accent path', 'the stroke is drawn in full, with no draw-in'],
+  ['.ef-term__caret', 'the caret blinks five times and rests visible; under reduce it rests from the start (WCAG 2.2.2, proved below)'],
   ['.ef-sheet[data-side=right]', GLASS_OVERLAY],
   ['.ef-sheet[data-side=left]', GLASS_OVERLAY],
   ['.ef-sheet[data-side=top]', GLASS_OVERLAY],
@@ -230,6 +231,28 @@ try {
   const full = await run('no-preference');
   assert.equal(full.computed, '0.2s', `no preference: --dur-base computes ${full.computed}, expected 200 ms`);
   assert.equal(full.loop.count, 'infinite', 'no preference: the loop runs');
+
+  // WCAG 2.2.2: a blink that starts on its own stops within five seconds. The Terminal caret blinks once a second,
+  // five times, then rests visible; under reduce it runs once for 0.01 ms and rests visible from the start.
+  const caretOf = async (reducedMotion) => {
+    const page = await browser.newPage({ reducedMotion });
+    await page.route('**/*', (route) => route.abort());
+    await page.setContent(`<!doctype html><html><head><style>${css}</style></head><body><div class="ef-term"><div class="ef-term__body"><span class="ef-term__caret"></span></div></div></body></html>`);
+    const result = await page.evaluate(() => {
+      const el = document.querySelector('.ef-term__caret');
+      const s = getComputedStyle(el);
+      const animation = el.getAnimations()[0];
+      const end = animation ? animation.effect.getComputedTiming().endTime : 0;
+      if (animation && Number.isFinite(end)) animation.finish();
+      return { count: s.animationIterationCount, duration: Number.parseFloat(s.animationDuration), end, rest: getComputedStyle(el).opacity };
+    });
+    await page.close();
+    return result;
+  };
+  const caretFull = await caretOf('no-preference');
+  assert.deepEqual(caretFull, { count: '5', duration: 1, end: 5000, rest: '1' }, `the Terminal caret ('.ef-term__caret') must blink five times over 5 s and rest visible: ${JSON.stringify(caretFull)}`);
+  const caretCalm = await caretOf('reduce');
+  assert.ok(caretCalm.count === '1' && caretCalm.end <= 1 && caretCalm.rest === '1', `under reduce the Terminal caret must not blink and must rest visible: ${JSON.stringify(caretCalm)}`);
 
   const skipped = probes.filter((p) => !p.built).map((p) => p.selector);
   console.log(`Reduced motion: the token fade runs ${Math.round(calm.elapsed)} ms (0.12s); ${calm.components.filter((c) => c.keeps).length} loading loop(s) keep running and ${calm.components.filter((c) => !c.keeps && !c.missing).length} other loop selector(s) stop${skipped.length ? `; ${skipped.length} with a pseudo-class not exercised: ${skipped.join(' | ')}` : ''}; ${travelVerifiable.length} positional transition selector(s) are instant or reviewed; ${entranceVerifiable.length} entrance animation(s) are a 120 ms opacity fade${unbuilt.length ? `, ${unbuilt.length} not exercised (${unbuilt.join(' | ')})` : ''}.`);

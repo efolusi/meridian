@@ -24,7 +24,6 @@ const LOADING = [
 // Infinite animations that are not loading, and why they stop under reduce.
 const NOT_LOADING = {
   '.ef-otp__caret': 'a blinking caret: the caret stays, it stops blinking',
-  '.ef-term__caret': 'a blinking caret',
   '.ef-msg__caret': 'a blinking caret',
   '.ef-marquee__track': 'content scrolling by: travel',
   '.ef-player__bar--loading': 'a bar that scales: no scale under reduce',
