@@ -5,12 +5,12 @@
       "gzip": 93319
     },
     "dist/components.css": {
-      "bytes": 317179,
-      "gzip": 44525
+      "bytes": 317189,
+      "gzip": 44521
     },
     "_ds_bundle.js": {
-      "bytes": 1040356,
-      "gzip": 194680
+      "bytes": 1040366,
+      "gzip": 194673
     }
   },
   "modules": [

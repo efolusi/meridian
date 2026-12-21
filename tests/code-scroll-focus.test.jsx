@@ -17,7 +17,7 @@ describe('scrolling code regions take focus', () => {
     expect(pre.getAttribute('tabindex')).toBe('0');
     expect(pre.getAttribute('role')).toBe('group');
     expect(pre.getAttribute('aria-label')).toBe('Install');
-    expect(document.head.innerHTML).toContain('.ef-code pre:focus-visible{outline:2px solid var(--copper-400)');
+    expect(document.head.innerHTML).toContain('.ef-code pre:focus-visible{outline:2px solid var(--code-ink-strong)');
   });
 
   afterEach(() => vi.unstubAllGlobals());
@@ -48,7 +48,7 @@ describe('scrolling code regions take focus', () => {
     expect(body.getAttribute('tabindex')).toBe('0');
     expect(body.getAttribute('role')).toBe('log');
     expect(body.getAttribute('aria-label')).toBe('build-01');
-    expect(document.head.innerHTML).toContain('.ef-term__body:focus-visible{outline:2px solid var(--copper-400)');
+    expect(document.head.innerHTML).toContain('.ef-term__body:focus-visible{outline:2px solid var(--code-ink-strong)');
   });
 
   it('Terminal: without a host the body is named "Terminal"', () => {
