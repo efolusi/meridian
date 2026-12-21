@@ -1,5 +1,22 @@
 # Changelog
 
+## v2.15.0 - 2026-12-22
+
+**Meridian 2.15.0 brings the rest of a product landing page: a stage behind the hero drawing, and a dark band for the apps or plans further down.**
+
+One new component (`Stage`), a new `Section` tone, seven icons and new token names. Nothing is removed or renamed, and a page that uses none of the new parts draws as before. Semver level: MINOR. Tokens vendored at v0.16.0.
+
+- **Tokens vendored at v0.16.0 (additions only).** The stage ground `--surface-stage`, the dark band `--tone-band-dark-*` (`fill`, `on-fill`, `muted`, `edge`, `action`, `on-action`), the illustration colours `--illustration-*` (`ink`, `face-top`, `face-left`, `face-right`, `accent-top`, `accent-left`, `accent-right`) and the palette step `--cocoa-925`. No existing token changed value or name.
+- **`Stage`: the ground behind a large drawing.** `--surface-stage` with rounded corners, and the positioning box for the parts a page lays over the drawing. The drawing passed as `art` takes the one drop shadow of a drawing and is hidden from screen readers, so the text beside it or a part over it says what it shows. Draw it with the `--illustration-*` tokens and it changes theme with the page. A card on the stage is a plain `Card`.
+- **`Section tone="band-dark"`: the dark panel further down a product page.** A raised panel inside the container, cocoa in light and a deeper cocoa in dark, with `shadow.lg` drawing its edge on the dark page. A primary `Button` takes the band's cream fill and a secondary one its copper edge, as on `band-strong`. A plain `FeatureCard` on it is a lighter tile of the band with its icon on a copper disc, and an outline `Badge` (such as "Coming soon") takes the band's edge. Never put a `cocoa` card on it.
+- **Seven icons.** `fingerprint`, `key-round`, `layers`, `mouse-pointer`, `signal`, `wifi` and `battery`, from Lucide; the set is 125 SVGs.
+- **Code in toned cards.** A `CodeBlock` or a `Terminal` inside a `FeatureCard` or a `PostCard` of any tone keeps its own dark surface and inks, in light and dark. Their roots now set their own ink as well, so nothing inside takes the card's ink. The contrast gate now also measures the copy button's hover ink, the Terminal command line and the prompt sign on the code surface.
+- **A `Badge` in a `FeatureCard` keeps its own width** instead of stretching across the card.
+
+**What a consumer does.** Bump all five packages to 2.15.0 (they move in lockstep). A page that uses none of the new parts changes nothing. A product page puts its hero drawing in a `Stage` under the `Hero`, draws it with the `--illustration-*` tokens, lays its own parts over it, and shows its apps or plans in `Section tone="band-dark"` with plain `FeatureCard`s; then it deletes its own stage, band and tile CSS.
+
+**Rollback.** Pin the five packages back to 2.14.0. The production site deploys from the tag, so rolling it back is running the production deploy workflow on the tag `v2.14.0`.
+
 ## v2.14.0 - 2026-12-20
 
 **Meridian 2.14.0 brings the parts of a product landing page: a thread on a warm band as the hero, and cards in four tones.**
