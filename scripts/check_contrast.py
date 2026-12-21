@@ -209,6 +209,17 @@ BADGE_PAIRS = [
     ("--accent-subtle-fg", ["--accent-subtle"], 4.5, "Badge brand (dark) and Badge accent"),
 ]
 
+# Terminal variant="quiet" is a command line on the page: the sunken page ground and the page inks, so it follows the
+# theme. Measured in all four modes, like BADGE_PAIRS; the label starts "Terminal quiet" (tests/terminal-quiet-display.test.jsx).
+TERMINAL_QUIET_PAIRS = [
+    ("--text-primary", ["--surface-sunken"], 4.5, "Terminal quiet command lines and caret"),
+    ("--text-secondary", ["--surface-sunken"], 4.5, "Terminal quiet output"),
+    ("--text-muted", ["--surface-sunken"], 4.5, "Terminal quiet prompt sign, info lines and timestamps"),
+    ("--status-success-text", ["--surface-sunken"], 4.5, "Terminal quiet ok lines"),
+    ("--status-danger-text", ["--surface-sunken"], 4.5, "Terminal quiet error lines"),
+    ("--focus-ring-color", ["--surface-sunken"], 3.0, "Terminal quiet focus outline"),
+]
+
 # Light chart slots 3 (green) and 5 (pink) sit near 2.7:1. Darkening them would
 # break the palette's lightness band and colour-blind separation, so these marks
 # never carry identity alone: DonutChart always renders a text legend with values
@@ -258,10 +269,10 @@ failures, unresolved, stale, tolerated, checked = [], [], [], [], 0
 increased_light = {**light, **increased("light")}
 increased_dark = {**dark, **increased("dark")}
 for theme, table, fallback, pairs in (
-    ("light", light, None, PAIRS + EDGE_PAIRS + BADGE_PAIRS),
-    ("dark", dark, light, PAIRS + EDGE_PAIRS + BADGE_PAIRS),
-    ("increased", increased_light, None, EDGE_PAIRS + BADGE_PAIRS),
-    ("increased-dark", increased_dark, light, EDGE_PAIRS + BADGE_PAIRS),
+    ("light", light, None, PAIRS + EDGE_PAIRS + BADGE_PAIRS + TERMINAL_QUIET_PAIRS),
+    ("dark", dark, light, PAIRS + EDGE_PAIRS + BADGE_PAIRS + TERMINAL_QUIET_PAIRS),
+    ("increased", increased_light, None, EDGE_PAIRS + BADGE_PAIRS + TERMINAL_QUIET_PAIRS),
+    ("increased-dark", increased_dark, light, EDGE_PAIRS + BADGE_PAIRS + TERMINAL_QUIET_PAIRS),
 ):
     for fg_tok, bg_toks, minimum, label in pairs:
         fg_raw = resolve(fg_tok, table, fallback)

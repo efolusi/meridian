@@ -13,9 +13,9 @@ CSS is not counted per component: `styles.css` ships every component style in on
 
 | File | Size | Gzip |
 | --- | ---: | ---: |
-| `@efolusi/meridian` | 396.6 kB | 91.1 kB |
-| `dist/components.css` | 309.8 kB | 43.5 kB |
-| `_ds_bundle.js` | 1016.0 kB | 190.1 kB |
+| `@efolusi/meridian` | 396.7 kB | 91.2 kB |
+| `dist/components.css` | 310.7 kB | 43.6 kB |
+| `_ds_bundle.js` | 1017.1 kB | 190.3 kB |
 
 The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the zero-build CDN bundle, which also carries each component's CSS. The root import is minified; the CSS and the CDN bundle are measured as shipped.
 
@@ -57,7 +57,7 @@ The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the
 | `code/Diff.js` | Diff | 51.5 kB | 9.4 kB |
 | `code/EnvList.js` | EnvList | 48.2 kB | 8.1 kB |
 | `code/Exception.js` | Exception | 48.5 kB | 8.1 kB |
-| `code/Terminal.js` | Terminal | 1.3 kB | 0.6 kB |
+| `code/Terminal.js` | Terminal | 1.5 kB | 0.7 kB |
 | `data/BarChart.js` | BarChart | 2.0 kB | 0.9 kB |
 | `data/Chart.js` | ChartStyle, ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent | 4.3 kB | 1.7 kB |
 | `data/DonutChart.js` | DonutChart | 3.0 kB | 1.2 kB |

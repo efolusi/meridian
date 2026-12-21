@@ -1,16 +1,16 @@
 {
   "totals": {
     "@efolusi/meridian": {
-      "bytes": 406086,
-      "gzip": 93319
+      "bytes": 406213,
+      "gzip": 93364
     },
     "dist/components.css": {
-      "bytes": 317189,
-      "gzip": 44521
+      "bytes": 318184,
+      "gzip": 44638
     },
     "_ds_bundle.js": {
-      "bytes": 1040366,
-      "gzip": 194673
+      "bytes": 1041559,
+      "gzip": 194906
     }
   },
   "modules": [
@@ -342,8 +342,8 @@
       "exports": [
         "Terminal"
       ],
-      "bytes": 1358,
-      "gzip": 639
+      "bytes": 1485,
+      "gzip": 708
     },
     {
       "module": "data/BarChart.js",
