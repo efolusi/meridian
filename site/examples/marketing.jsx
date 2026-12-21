@@ -44,6 +44,32 @@ export function SectionBandStrong() {
   );
 }
 
+// @demo Section Dark band for apps and plans
+export function SectionBandDark() {
+  const { Section, SectionHead, Button, FeatureGrid, FeatureCard, Badge } = window.EfolusiDesignSystem_4ffc3d;
+  const apps = [
+    ['laptop', 'On your Mac', 'Your inventory and terminal tabs, on your own device.'],
+    ['smartphone', 'Approve from your phone', 'The command shows on your phone, and you allow it once.'],
+    ['users', 'Teams', 'Shared targets and approvals with the people you work with.'],
+  ];
+  return (
+    <Section tone="band-dark" style={{ paddingBlock: 'var(--space-12)' }}>
+      <SectionHead title="The same rules on every screen" lede="The command line is ready today. The apps build on it." />
+      <div style={{ display: 'flex', gap: 'var(--space-3)', flexWrap: 'wrap', margin: 'var(--space-6) 0 var(--space-8)' }}>
+        <Button size="lg" iconLeft="github">Watch releases</Button>
+        <Button size="lg" variant="secondary">Read the plan</Button>
+      </div>
+      <FeatureGrid>
+        {apps.map(([icon, title, body]) => (
+          <FeatureCard key={title} icon={icon} title={title} body={body}>
+            <Badge variant="outline">Coming soon</Badge>
+          </FeatureCard>
+        ))}
+      </FeatureGrid>
+    </Section>
+  );
+}
+
 // @demo Thread The agent asks first
 export function ThreadDemo() {
   const { Thread, ThreadMessage, Bubble, BubbleContent, Confirmation, ToolCall, PostCard } = window.EfolusiDesignSystem_4ffc3d;
@@ -142,6 +168,45 @@ export function HeroVisual() {
   );
 }
 
+// @demo Stage A drawing behind the hero
+export function StageDemo() {
+  const { Stage, Card, CardContent, Icon } = window.EfolusiDesignSystem_4ffc3d;
+  // One isometric block: the faces come from the illustration tokens, every line is the ink.
+  const IsoBlock = ({ x, y, w, d, h, accent }) => {
+    const at = (u, v, z) => `${x + (u - v) * 0.866},${y + (u + v) * 0.5 - z}`;
+    const face = accent ? 'accent' : 'face';
+    const line = { stroke: 'var(--illustration-ink)', strokeWidth: 1.5, strokeLinejoin: 'round' };
+    return (
+      <g>
+        <polygon points={[at(0, d, 0), at(w, d, 0), at(w, d, h), at(0, d, h)].join(' ')} fill={`var(--illustration-${face}-left)`} {...line} />
+        <polygon points={[at(w, 0, 0), at(w, d, 0), at(w, d, h), at(w, 0, h)].join(' ')} fill={`var(--illustration-${face}-right)`} {...line} />
+        <polygon points={[at(0, 0, h), at(w, 0, h), at(w, d, h), at(0, d, h)].join(' ')} fill={`var(--illustration-${face}-top)`} {...line} />
+      </g>
+    );
+  };
+  const art = (
+    <svg viewBox="0 0 800 360" width="800" height="360">
+      <IsoBlock x={430} y={50} w={250} d={250} h={16} />
+      <IsoBlock x={330} y={140} w={60} d={60} h={64} />
+      <IsoBlock x={450} y={120} w={66} d={48} h={104} accent />
+      <IsoBlock x={550} y={180} w={58} d={58} h={46} />
+      <IsoBlock x={440} y={232} w={48} d={48} h={36} />
+    </svg>
+  );
+  return (
+    <Stage art={art} style={{ width: '100%', paddingBlock: 'var(--space-6)' }}>
+      <div style={{ position: 'absolute', insetInlineStart: 'var(--space-4)', insetBlockStart: 'var(--space-4)', maxWidth: 240 }}>
+        <Card>
+          <CardContent style={{ display: 'flex', gap: 'var(--space-2)', alignItems: 'center', fontSize: 'var(--text-sm)' }}>
+            <Icon name="shield-check" size={16} />
+            web1 is protected
+          </CardContent>
+        </Card>
+      </div>
+    </Stage>
+  );
+}
+
 // @demo FeatureCard Three tones in a grid
 export function FeatureCardDemo() {
   const { FeatureGrid, FeatureCard } = window.EfolusiDesignSystem_4ffc3d;
@@ -163,6 +228,21 @@ export function FeatureCardTones() {
       <FeatureCard tone="copper" icon="calendar" title="Post on a schedule" body="A time you pick, or the next free slot." />
       <FeatureCard tone="sand" icon="badge-check" title="Know what went out" body="A live link for each post." />
       <FeatureCard tone="olive" icon="bot" title="Work with your AI agent" body="One command teaches your agent." />
+    </FeatureGrid>
+  );
+}
+
+// @demo FeatureCard Code inside a toned card
+export function FeatureCardCode() {
+  const { FeatureGrid, FeatureCard, PostCard, CodeBlock, Terminal } = window.EfolusiDesignSystem_4ffc3d;
+  return (
+    <FeatureGrid>
+      <FeatureCard tone="cocoa" icon="terminal" title="Install it in one line" body="The code block keeps its own surface on the card.">
+        <CodeBlock lang="sh">curl -fsSL https://example.com/install.sh | sh</CodeBlock>
+      </FeatureCard>
+      <PostCard tone="sand" icon="key-round" label="web1" meta="protected">
+        <Terminal host="web1" lines={[{ type: 'cmd', text: 'tool host exec web1 -- uptime' }, 'up 12 days', { type: 'success', text: 'ok' }]} />
+      </PostCard>
     </FeatureGrid>
   );
 }

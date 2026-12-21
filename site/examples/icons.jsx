@@ -14,7 +14,10 @@ export function IconDemo() {
         <Icon name="rocket" size={32} />
         <Icon name="rocket" size={32} strokeWidth={1} />
       </div>
-<span style={{ fontSize: 13, color: 'var(--text-muted)' }}>108 Lucide icons, 1.5px stroke by default.</span>
+      <div style={{ display: 'flex', gap: 16, color: 'var(--text-secondary)' }}>
+        {['fingerprint', 'key-round', 'layers', 'mouse-pointer', 'signal', 'wifi', 'battery'].map(n => <Icon key={n} name={n} size={20} />)}
+      </div>
+<span style={{ fontSize: 13, color: 'var(--text-muted)' }}>120 Lucide icons, 1.5px stroke by default.</span>
     </div>
   );
 }

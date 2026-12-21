@@ -123,7 +123,7 @@
   "TreeList": "Pohon yang bisa dilipat untuk hierarki berkas/navigasi. Baris menerima ikon + hitungan mono; cabang di-toggle saat diklik.",
   "UsageMeter": "Meter anggaran: angka terpakai/batas, bar isian yang jadi warning melewati warnAt dan danger melewati batas.",
   "WebPreview": "Pratinjau browser responsif dengan address bar draft, muat ulang, lebar desktop, tablet, dan mobile, serta konsol yang dapat dilipat.",
-  "Section": "Blok halaman pemasaran selebar layar, dengan ritme dari --section-y; tone band memakai latar brand, SectionHead memberi eyebrow, judul, dan lede.",
+  "Section": "Blok halaman pemasaran selebar layar, dengan ritme dari --section-y; tone band memakai latar brand, band-strong menjadi pita hangat hero, dan band-dark menaruh isi di panel gelap untuk aplikasi atau paket. SectionHead memberi eyebrow, judul, dan lede.",
   "Hero": "Bagian pembuka halaman pemasaran: judul, sub, tombol aksi, dan baris bukti; HeroAccent memberi garis bawah gambar tangan pada satu kata.",
   "FeatureCard": "Kartu fitur pemasaran dalam FeatureGrid: ikon, judul, isi, dan tautan; tone peach, band, atau amber, dan tone kartu cocoa, copper, sand, atau olive untuk halaman produk, dengan garis tepi tipis di setiap tema.",
   "Marquee": "Pita label yang bergerak pelan di bawah hero; berhenti saat hover, fokus keyboard, atau tombol jeda, dan diam dengan gerak dikurangi.",
@@ -134,6 +134,7 @@
   "SiteHeader": "Header situs pemasaran: tautan lewati ke konten, merek, tautan utama, slot bahasa, tema, dan aksi, serta menu ponsel yang menimpa halaman (tap pada tirai, Escape, tombol tutup, atau memilih tautan menutupnya).",
   "SiteFooter": "Footer situs pemasaran: merek dan tagline, tautan sosial, kolom tautan, dan baris bawah berisi hak cipta dengan tahun yang dihitung saat render, tautan hukum, dan pengalih bahasa; tautan luar memberi tahu bahwa tautan dibuka di tab baru.",
   "LegalDocument": "Isi halaman syarat atau privasi dari string kamus: [label](href) dan **tebal** saja, tanpa HTML, dengan id bagian yang stabil.",
+  "Stage": "Latar di belakang gambar besar di halaman pemasaran, dengan warna --surface-stage. Gambar mendapat satu bayangan dan disembunyikan dari pembaca layar; bagian yang diletakkan di atasnya diatur oleh halaman.",
   "Thread": "Percakapan di halaman pemasaran: orang meminta, agen menyusun draf, langkah yang dilindungi menunggu persetujuan, lalu hasilnya. Pesan masuk satu per satu sekali saat dimuat dan diam saat gerak dikurangi.",
   "PostCard": "Kartu untuk hal yang dibuat produk: unggahan dengan teks dan gambar berlabel ALT, atau berkas yang ditulis alat. Bisa diberi tone kartu cocoa, copper, sand, atau olive."
 }
