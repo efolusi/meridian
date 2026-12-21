@@ -142,7 +142,7 @@ PAIRS = [
     ("--code-ink-strong", ["--surface-code"], 4.5, "control labels on code, and the focus outline of a scrolling code region"),
     ("--code-ink-muted", ["--surface-code"], 4.5, "resting copy button"),
     ("--code-ink-subtle", ["--surface-code"], 4.5, "language and host labels, Terminal timestamps"),
-    ("--code-ink-bright", ["--surface-code"], 4.5, "copy and Show all buttons on hover"),
+    ("--code-ink-bright", ["--surface-code"], 4.5, "copy and Show all buttons on hover, Terminal question lines"),
     ("--cream-50", ["--surface-code"], 4.5, "Terminal command lines and caret"),
     ("--caramel-500", ["--surface-code"], 4.5, "Terminal prompt sign"),
     # Terminal timestamps moved to --code-ink-subtle (5.97:1); --code-ink-faint paints no text.
@@ -212,7 +212,7 @@ BADGE_PAIRS = [
 # Terminal variant="quiet" is a command line on the page: the sunken page ground and the page inks, so it follows the
 # theme. Measured in all four modes, like BADGE_PAIRS; the label starts "Terminal quiet" (tests/terminal-quiet-display.test.jsx).
 TERMINAL_QUIET_PAIRS = [
-    ("--text-primary", ["--surface-sunken"], 4.5, "Terminal quiet command lines and caret"),
+    ("--text-primary", ["--surface-sunken"], 4.5, "Terminal quiet command lines, question lines and caret"),
     ("--text-secondary", ["--surface-sunken"], 4.5, "Terminal quiet output"),
     ("--text-muted", ["--surface-sunken"], 4.5, "Terminal quiet prompt sign, info lines and timestamps"),
     ("--status-success-text", ["--surface-sunken"], 4.5, "Terminal quiet ok lines"),

@@ -1,7 +1,10 @@
 export interface TerminalLine {
   text: string;
-  /** cmd gets a $ prompt; success/danger/info are tinted */
-  type?: 'cmd' | 'out' | 'success' | 'danger' | 'info';
+  /**
+   * cmd gets a $ prompt; success/danger/info are tinted; question is a prompt waiting for an answer,
+   * such as `Continue? [y/N]`, and on a live terminal the caret waits after it when it is the last line
+   */
+  type?: 'cmd' | 'out' | 'success' | 'danger' | 'info' | 'question';
   /** Muted timestamp prefix */
   time?: string;
 }
