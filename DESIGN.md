@@ -1,6 +1,6 @@
 # Meridian design decisions
 
-The one page an agent or a designer reads before touching Meridian, or a product built on it. It names the decisions in the order of the design-references checklist. Values live in the tokens (`tokens.json` and `tokens/*.css`, vendored from [efolusi/design-tokens](https://github.com/efolusi/design-tokens) at design-tokens v0.15.0); this file repeats some of them. `tests/design-md.test.mjs` reads every token name in code that is followed by a number and a unit (in a sentence, or in the first two cells of a table row) against `tokens/*.css`, and recomputes every contrast ratio, which carries the date it was computed. A number that does not sit next to its token name is held by review.
+The one page an agent or a designer reads before touching Meridian, or a product built on it. It names the decisions in the order of the design-references checklist. Values live in the tokens (`tokens.json` and `tokens/*.css`, vendored from [efolusi/design-tokens](https://github.com/efolusi/design-tokens) at design-tokens v0.16.0); this file repeats some of them. `tests/design-md.test.mjs` reads every token name in code that is followed by a number and a unit (in a sentence, or in the first two cells of a table row) against `tokens/*.css`, and recomputes every contrast ratio, which carries the date it was computed. A number that does not sit next to its token name is held by review.
 
 Every statement here is true of the code today, or it sits under Known gaps. A statement that a check holds names the check; a statement with no check is held by review only. Where `guidelines/brand.md` and the code disagree, this file says what the code does and names the row. "Today" always means the code. The test fails when a token named here does not exist, when a token value or a ratio written here no longer matches the tokens, when a path named here is missing, or when a ratio has no date.
 
@@ -54,6 +54,8 @@ Hierarchy comes from surface steps and hairlines, not from shadows. Ratios are a
 | `--surface-brand` | `Section tone="band"` and the `brand` Button. brand.md says cocoa `#482818`; the tokens say a light peach in light and a deep brown in dark (MD184, open). | 1.16 | 1.21 |
 | `--surface-inverse` | An inverse panel, full bleed, with `--text-inverse` | 16.74 | 16.76 |
 | `--surface-code` | Code blocks | 18.22 | 1.07 |
+| `--surface-stage` | The ground behind a large drawing (`Stage`); the drawing takes only `--illustration-*` | 1.16 | 1.08 |
+| `--tone-band-dark-fill` | The raised panel of `Section tone="band-dark"`, dark in both themes; `shadow.lg` draws its edge on the dark page | 14.05 | 1.05 |
 | `--surface-track` | The empty track of a progress bar or a switch, and the flat disabled primary Button | 1.24 | 1.40 |
 
 A card in a list keeps `--surface-card`. At most two background colours in one view.
@@ -167,7 +169,7 @@ brand.md says 22px for all overlays; popovers, menus, hover cards and toasts tak
 
 ## Components and states
 
-139 components and one shared runtime file under `components/`, in 13 groups (ai, code, data, dates, display, feedback, files, finance, forms, icons, marketing, navigation, overlay). Each component ships `.jsx`, `.d.ts`, `.prompt.md` and a specimen in its group card.
+140 components and one shared runtime file under `components/`, in 13 groups (ai, code, data, dates, display, feedback, files, finance, forms, icons, marketing, navigation, overlay). Each component ships `.jsx`, `.d.ts`, `.prompt.md` and a specimen in its group card.
 
 **Variant axes:** `variant` (visual style), `size` (scale), `tone` (semantic colour). The values a component takes are the unions in its own `.d.ts`; this file holds no per-component list of them (`tests/props-one-source.test.mjs` fails a `size` or `tone` list written here). Component data keeps its own name: Toast `type`, Terminal line `type`, FileTile `kind`. Never `color` for a visual axis. A numeric `size` means pixels. Button variants: `default`, `primary`, `secondary`, `ghost`, `link`, `danger`, `brand`, `band`. One primary action per view; never two ink buttons side by side.
 

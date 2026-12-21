@@ -2,7 +2,7 @@
 
 The entire design system in one file, generated from llms.txt, components/*/, and tokens/*.css by scripts/build_llms.py. Do not edit by hand. The short map of the repository is /llms.txt.
 
-> Meridian is a general-purpose open-source design system by Efolusi: 139 accessible React components, 378 design tokens (light, dark, compact), blocks, charts, and full example apps, served browser-native with zero build step. Apache-2.0 licensed.
+> Meridian is a general-purpose open-source design system by Efolusi: 140 accessible React components, 393 design tokens (light, dark, compact), blocks, charts, and full example apps, served browser-native with zero build step. Apache-2.0 licensed.
 
 Live docs: https://meridian.efolusi.com · Source: https://github.com/efolusi/meridian · License: Apache-2.0
 
@@ -34,7 +34,7 @@ Dark mode: set data-theme="dark" on any subtree. Compact density: data-density="
 
 ## Components
 
-139 components across 13 groups: ai, code, data, dates, display, feedback, files, finance, forms, icons, marketing, navigation, overlay. Each entry lists the component's public exports, its usage guidance (.prompt.md), and its typed props interface (.d.ts).
+140 components across 13 groups: ai, code, data, dates, display, feedback, files, finance, forms, icons, marketing, navigation, overlay. Each entry lists the component's public exports, its usage guidance (.prompt.md), and its typed props interface (.d.ts).
 
 ### ai
 
@@ -4035,6 +4035,8 @@ Use `FeatureGrid` with three `FeatureCard`s to say what a product is about at a 
 
 On a product's marketing page, use the card tones `cocoa`, `copper`, `sand` and `olive`: the same colours in light and dark, so a row of cards shows as many colours in both themes. The icon sits on a round disc in the card's own tone. Give each card in a row its own tone; `cocoa` and `olive` are both dark, so a row with both gives them different icons and titles.
 
+A `CodeBlock` or a `Terminal` inside a card of any tone keeps its own dark surface and inks, in light and dark. Such a card takes no `href`: a link around the copy button is not valid. A `Badge` in a card keeps its own width.
+
 ```jsx
 <FeatureGrid>
   <FeatureCard tone="cocoa" icon="send" title="Publish where you post" body="One post to every network at once." />
@@ -4270,7 +4272,7 @@ Group: marketing · Source: /components/marketing/PostCard.jsx · Exports: PostC
 
 Use `PostCard` to show a thing the product made: a post with its text and picture, or the file a tool wrote. It is the picture of the result on a marketing page, inside a `Thread` or in a row of cards, one per place it lands. Give it a card `tone` (`cocoa`, `copper`, `sand`, `olive`) when several sit side by side, one tone per place; leave it plain inside a thread.
 
-`media` is drawn only with `mediaAlt`, which names it for a screen reader; the ALT chip shows that the post carries alt text. A `file` card shows the text in a block that keeps its line breaks, and its `fileName` in the head when it has no `label`.
+`media` is drawn only with `mediaAlt`, which names it for a screen reader; the ALT chip shows that the post carries alt text. A `file` card shows the text in a block that keeps its line breaks, and its `fileName` in the head when it has no `label`. A `CodeBlock` or a `Terminal` passed as a child keeps its own dark surface and inks in every tone.
 
 ```jsx
 <PostCard tone="cocoa" icon="message-square" label="Mastodon" meta="@you"
@@ -4355,6 +4357,8 @@ Group: marketing · Source: /components/marketing/Section.jsx · Exports: Sectio
 
 Use `Section` for each full-width block of a marketing page. It sets the page rhythm from `--section-y` (link `landing.css` so it steps down on small screens) and centres its content at `--container-max`. `tone="band"` puts the block on the brand ground for one statement per page; `ruled` draws a hairline between two plain sections. `tone="band-strong"` is the warm band of a product's marketing hero: copper in light, cocoa in dark. On it a primary `Button` takes the band's own fill (ink in light, where a copper button would have no edge) and a secondary one the band's edge, so both keep 3:1 against the band.
 
+`tone="band-dark"` is the dark panel further down a product page, for the apps or plans that build on the product: a raised card inside the container, cocoa in light and a deeper cocoa in dark. A primary `Button` takes the band's cream fill and a secondary one the copper edge. Inside it, give the cards no tone: a plain `FeatureCard` is drawn as a lighter tile of the band with its icon on a copper disc, and an outline `Badge` (such as "Coming soon") takes the band's edge. Never put a `cocoa` card on it or beside it: in light it is the cocoa fill.
+
 Open each section with `SectionHead`: an optional `eyebrow`, the `title`, and a short `lede`. Use `align="center"` for a centred page, and `as` to keep the heading order right. Pass both languages from your own dictionary; the component holds no copy.
 
 ```jsx
@@ -4364,12 +4368,20 @@ Open each section with `SectionHead`: an optional `eyebrow`, the `title`, and a 
 <Section tone="band">
   <SectionHead title="Built in Indonesia, used everywhere." />
 </Section>
+<Section tone="band-dark">
+  <SectionHead title="The same rules on every screen you use" lede="The command line is free today. The apps build on it." />
+  <FeatureGrid>
+    <FeatureCard icon="laptop" title="For Mac, iPhone and iPad" body="Your inventory on your own devices.">
+      <Badge variant="outline">Coming soon</Badge>
+    </FeatureCard>
+  </FeatureGrid>
+</Section>
 ```
 
 ```ts
 export interface SectionProps extends React.HTMLAttributes<HTMLElement> {
-  /** `band` paints the section on the brand ground. `band-strong` paints it on a band that stays warm in light and dark, for a marketing hero; a primary `Button` inside takes the band's own fill so it keeps its edge, and a secondary one the band's edge. @default 'default' */
-  tone?: 'default' | 'band' | 'band-strong';
+  /** `band` paints the section on the brand ground. `band-strong` paints it on a band that stays warm in light and dark, for a marketing hero; a primary `Button` inside takes the band's own fill so it keeps its edge, and a secondary one the band's edge. `band-dark` puts the content in a raised panel that is dark in light and dark, for the apps or plans further down a page; buttons take the band's action and edge, and a plain `FeatureCard` and an outline `Badge` are drawn for the band. @default 'default' */
+  tone?: 'default' | 'band' | 'band-strong' | 'band-dark';
   /** Draws a hairline above the section. @default false */
   ruled?: boolean;
 }
@@ -4529,6 +4541,34 @@ export interface SiteHeaderProps extends React.HTMLAttributes<HTMLElement> {
 }
 /** A sticky marketing header with a skip link, primary links, language, theme and actions slots, and a phone menu that lies over the page (a tap on the scrim, Escape, the close button or choosing a link closes it). */
 export declare const SiteHeader: React.ForwardRefExoticComponent<SiteHeaderProps & React.RefAttributes<HTMLElement>>;
+```
+
+#### Stage
+
+Group: marketing · Source: /components/marketing/Stage.jsx · Exports: Stage
+
+# Stage
+
+Use `Stage` for the ground behind a large drawing at the top of a product page, usually right under the `Hero` in the same `Section`. It paints `--surface-stage`, rounds its corners and is the positioning box for what you lay over the drawing: a `Card`, a chip, a dialog of the product. Where each part sits is the page's choice (`position:absolute` from your own stylesheet, or normal flow on a phone).
+
+Pass the drawing as `art`. Draw it with the `--illustration-*` tokens only (one ink for every line, three faces for a plain object, three for the accent object), so it changes theme with the page; `Stage` gives it the one drop shadow a drawing has. The drawing is hidden from screen readers, so never let it carry meaning alone: a label, a chip or the text beside it says what it shows. A card on the stage is a plain `Card` (`--surface-card`), not a tone card: in light the stage is the fill of the sand and peach tones.
+
+```jsx
+<Section>
+  <Hero align="center" title="Your agent runs the command. You give the yes." actions={actions} />
+  <Stage art={<WorldDrawing />} style={{ minHeight: 560 }}>
+    <Card className="stage-dialog">…</Card>
+  </Stage>
+</Section>
+```
+
+```ts
+export interface StageProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** The drawing: an inline `svg` or an `img`, drawn with the `--illustration-*` tokens. It takes the one drop shadow of a drawing and is hidden from assistive tech, so the text beside it or a part laid over it says what it shows. */
+  art?: React.ReactNode;
+}
+/** The ground behind a large drawing on a marketing page (`--surface-stage`), and the box the parts laid over it are positioned in. */
+export declare const Stage: React.ForwardRefExoticComponent<StageProps & React.RefAttributes<HTMLDivElement>>;
 ```
 
 #### ThemeToggle
@@ -5714,7 +5754,7 @@ export declare const SheetDescription: React.ForwardRefExoticComponent<DialogSlo
 
 ## Design tokens
 
-387 custom property names by file (names only; resolve current values from /styles.css, which imports these files, or /tokens.json):
+402 custom property names by file (names only; resolve current values from /styles.css, which imports these files, or /tokens.json):
 
 ### /tokens/base.css
 
@@ -5778,6 +5818,7 @@ export declare const SheetDescription: React.ForwardRefExoticComponent<DialogSlo
 --cocoa-700
 --cocoa-800
 --cocoa-900
+--cocoa-925
 --cocoa-950
 --code-divider
 --code-edge
@@ -5809,6 +5850,13 @@ export declare const SheetDescription: React.ForwardRefExoticComponent<DialogSlo
 --focus-ring-color
 --focus-ring-danger
 --focus-ring-offset
+--illustration-accent-left
+--illustration-accent-right
+--illustration-accent-top
+--illustration-face-left
+--illustration-face-right
+--illustration-face-top
+--illustration-ink
 --info-100
 --info-300
 --info-600
@@ -5879,6 +5927,7 @@ export declare const SheetDescription: React.ForwardRefExoticComponent<DialogSlo
 --surface-inverse-hover
 --surface-page
 --surface-panel
+--surface-stage
 --surface-subtle
 --surface-sunken
 --surface-track
@@ -5918,6 +5967,12 @@ export declare const SheetDescription: React.ForwardRefExoticComponent<DialogSlo
 --text-secondary
 --tone-amber-fill
 --tone-amber-on-fill
+--tone-band-dark-action
+--tone-band-dark-edge
+--tone-band-dark-fill
+--tone-band-dark-muted
+--tone-band-dark-on-action
+--tone-band-dark-on-fill
 --tone-band-fill
 --tone-band-on-fill
 --tone-band-strong-action
