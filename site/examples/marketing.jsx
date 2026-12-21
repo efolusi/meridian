@@ -169,21 +169,22 @@ export function HeroVisual() {
 }
 
 // @demo Stage A drawing behind the hero
+// One isometric block of the drawing: the faces come from the illustration tokens, every line is the ink.
+function IsoBlock({ x, y, w, d, h, accent }) {
+  const at = (u, v, z) => `${x + (u - v) * 0.866},${y + (u + v) * 0.5 - z}`;
+  const face = accent ? 'accent' : 'face';
+  const line = { stroke: 'var(--illustration-ink)', strokeWidth: 1.5, strokeLinejoin: 'round' };
+  return (
+    <g>
+      <polygon points={[at(0, d, 0), at(w, d, 0), at(w, d, h), at(0, d, h)].join(' ')} fill={`var(--illustration-${face}-left)`} {...line} />
+      <polygon points={[at(w, 0, 0), at(w, d, 0), at(w, d, h), at(w, 0, h)].join(' ')} fill={`var(--illustration-${face}-right)`} {...line} />
+      <polygon points={[at(0, 0, h), at(w, 0, h), at(w, d, h), at(0, d, h)].join(' ')} fill={`var(--illustration-${face}-top)`} {...line} />
+    </g>
+  );
+}
+
 export function StageDemo() {
   const { Stage, Card, CardContent, Icon } = window.EfolusiDesignSystem_4ffc3d;
-  // One isometric block: the faces come from the illustration tokens, every line is the ink.
-  const IsoBlock = ({ x, y, w, d, h, accent }) => {
-    const at = (u, v, z) => `${x + (u - v) * 0.866},${y + (u + v) * 0.5 - z}`;
-    const face = accent ? 'accent' : 'face';
-    const line = { stroke: 'var(--illustration-ink)', strokeWidth: 1.5, strokeLinejoin: 'round' };
-    return (
-      <g>
-        <polygon points={[at(0, d, 0), at(w, d, 0), at(w, d, h), at(0, d, h)].join(' ')} fill={`var(--illustration-${face}-left)`} {...line} />
-        <polygon points={[at(w, 0, 0), at(w, d, 0), at(w, d, h), at(w, 0, h)].join(' ')} fill={`var(--illustration-${face}-right)`} {...line} />
-        <polygon points={[at(0, 0, h), at(w, 0, h), at(w, d, h), at(0, d, h)].join(' ')} fill={`var(--illustration-${face}-top)`} {...line} />
-      </g>
-    );
-  };
   const art = (
     <svg viewBox="0 0 800 360" width="800" height="360">
       <IsoBlock x={430} y={50} w={250} d={250} h={16} />

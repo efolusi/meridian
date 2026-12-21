@@ -22,7 +22,9 @@ describe('tokens of the stage, the dark band and the drawings', () => {
   const SLOTS = [
     '--surface-stage',
     ...['fill', 'on-fill', 'muted', 'edge', 'action', 'on-action'].map((s) => `--tone-band-dark-${s}`),
-    ...['ink', 'face-top', 'face-left', 'face-right', 'accent-top', 'accent-left', 'accent-right'].map((s) => `--illustration-${s}`),
+    ...['ink', 'face-top', 'face-left', 'face-right', 'accent-top', 'accent-left', 'accent-right'].map(
+      (s) => `--illustration-${s}`,
+    ),
     '--cocoa-925',
   ];
 
@@ -31,7 +33,14 @@ describe('tokens of the stage, the dark band and the drawings', () => {
   });
 
   it('the stage, the dark band fill and the plain faces change in dark; the accent faces do not', () => {
-    for (const name of ['--surface-stage', '--tone-band-dark-fill', '--illustration-ink', '--illustration-face-top', '--illustration-face-left', '--illustration-face-right']) {
+    for (const name of [
+      '--surface-stage',
+      '--tone-band-dark-fill',
+      '--illustration-ink',
+      '--illustration-face-top',
+      '--illustration-face-left',
+      '--illustration-face-right',
+    ]) {
       expect(darkBlock, name).toMatch(new RegExp(`${name}:`));
     }
     for (const name of ['--illustration-accent-top', '--illustration-accent-left', '--illustration-accent-right']) {
@@ -49,7 +58,9 @@ describe('icons a product page needs', () => {
 
   it.each(NEW)('%s is a Lucide glyph: 24 by 24, stroke 2 in currentColor, round caps', (name) => {
     const svg = readFileSync(`assets/icons/${name}.svg`, 'utf8');
-    expect(svg).toMatch(/^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">/);
+    expect(svg).toMatch(
+      /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">/,
+    );
     expect(svg).not.toMatch(/class=|<!--/);
   });
 
@@ -105,7 +116,9 @@ describe('Section tone="band-dark": the dark panel further down a product page',
     expect(css).toMatch(
       /\.ef-section\[data-tone="band-dark"\] \.ef-btn--primary\{[^}]*background:var\(--tone-band-dark-action\)[^}]*border-color:var\(--tone-band-dark-action\)[^}]*color:var\(--tone-band-dark-on-action\)/,
     );
-    expect(css).toMatch(/\.ef-section\[data-tone="band-dark"\] \.ef-btn--secondary\{[^}]*border-color:var\(--tone-band-dark-edge\)[^}]*color:var\(--tone-band-dark-on-fill\)/);
+    expect(css).toMatch(
+      /\.ef-section\[data-tone="band-dark"\] \.ef-btn--secondary\{[^}]*border-color:var\(--tone-band-dark-edge\)[^}]*color:var\(--tone-band-dark-on-fill\)/,
+    );
     expect(css).toContain(
       '.ef-section[data-tone="band-dark"] .ef-btn--primary:is(:disabled,[aria-disabled="true"],[data-disabled]):not([data-loading]){opacity:.45}',
     );
@@ -113,17 +126,29 @@ describe('Section tone="band-dark": the dark panel further down a product page',
 
   it('a plain FeatureCard and an outline Badge on the band read in light and dark', () => {
     const css = cssOf('components/marketing/Section.jsx');
-    expect(css).toMatch(/\.ef-section\[data-tone="band-dark"\] \.ef-feature-card:not\(\[data-tone\]\)\{[^}]*background:color-mix\(in oklch,var\(--tone-band-dark-on-fill\) 6%,transparent\)/);
-    expect(css).toMatch(/\.ef-section\[data-tone="band-dark"\] \.ef-badge--outline\{[^}]*border-color:var\(--tone-band-dark-edge\)[^}]*color:var\(--tone-band-dark-on-fill\)/);
+    expect(css).toMatch(
+      /\.ef-section\[data-tone="band-dark"\] \.ef-feature-card:not\(\[data-tone\]\)\{[^}]*background:color-mix\(in oklch,var\(--tone-band-dark-on-fill\) 6%,transparent\)/,
+    );
+    expect(css).toMatch(
+      /\.ef-section\[data-tone="band-dark"\] \.ef-badge--outline\{[^}]*border-color:var\(--tone-band-dark-edge\)[^}]*color:var\(--tone-band-dark-on-fill\)/,
+    );
     for (const [theme, t] of THEMES) {
       const band = resolve(t, '--tone-band-dark-fill');
       const card = over(resolve(t, '--tone-band-dark-on-fill'), 0.06, band);
       expect(contrast(resolve(t, '--tone-band-dark-on-fill'), card), `${theme} card text`).toBeGreaterThanOrEqual(4.5);
       const disc = over(resolve(t, '--tone-band-dark-muted'), 0.18, card);
       expect(contrast(resolve(t, '--tone-band-dark-muted'), disc), `${theme} card icon`).toBeGreaterThanOrEqual(3);
-      expect(ratio(t, '--tone-band-dark-edge', '--tone-band-dark-fill'), `${theme} badge edge`).toBeGreaterThanOrEqual(3);
-      expect(contrast(resolve(t, '--tone-band-dark-edge'), card), `${theme} badge edge on a card`).toBeGreaterThanOrEqual(3);
-      expect(contrast(resolve(t, '--tone-band-dark-on-fill'), card), `${theme} badge text on a card`).toBeGreaterThanOrEqual(4.5);
+      expect(ratio(t, '--tone-band-dark-edge', '--tone-band-dark-fill'), `${theme} badge edge`).toBeGreaterThanOrEqual(
+        3,
+      );
+      expect(
+        contrast(resolve(t, '--tone-band-dark-edge'), card),
+        `${theme} badge edge on a card`,
+      ).toBeGreaterThanOrEqual(3);
+      expect(
+        contrast(resolve(t, '--tone-band-dark-on-fill'), card),
+        `${theme} badge text on a card`,
+      ).toBeGreaterThanOrEqual(4.5);
     }
   });
 });
@@ -145,14 +170,20 @@ describe('Stage: the ground behind a drawing', () => {
 
   it('draws no art wrapper without art, and forwards refs and classes', () => {
     const ref = React.createRef();
-    render(<Stage ref={ref} className="hero-stage">x</Stage>);
+    render(
+      <Stage ref={ref} className="hero-stage">
+        x
+      </Stage>,
+    );
     expect(ref.current.className).toBe('ef-stage hero-stage');
     expect(ref.current.querySelector('.ef-stage__art')).toBeNull();
   });
 
   it('paints surface.stage and gives the drawing the one drop shadow of docs/illustration.md', () => {
     const css = cssOf('components/marketing/Stage.jsx');
-    expect(css).toMatch(/\.ef-stage\{[^}]*position:relative[^}]*border-radius:var\(--radius-xl\)[^}]*background:var\(--surface-stage\)/);
+    expect(css).toMatch(
+      /\.ef-stage\{[^}]*position:relative[^}]*border-radius:var\(--radius-xl\)[^}]*background:var\(--surface-stage\)/,
+    );
     expect(css).toContain(
       '.ef-stage__art{filter:drop-shadow(0 18px 28px color-mix(in srgb,var(--illustration-accent-right) 16%,transparent))}',
     );
@@ -170,14 +201,19 @@ describe('Stage: the ground behind a drawing', () => {
 
 describe('a Badge in a FeatureCard', () => {
   it('keeps its own width instead of stretching across the card', () => {
-    expect(cssOf('components/marketing/FeatureCard.jsx')).toContain('.ef-feature-card>.ef-badge{align-self:flex-start}');
+    expect(cssOf('components/marketing/FeatureCard.jsx')).toContain(
+      '.ef-feature-card>.ef-badge{align-self:flex-start}',
+    );
   });
 });
 
 describe('CodeBlock and Terminal inside a toned card', () => {
   const CARD_TONES = [undefined, 'cocoa', 'copper', 'sand', 'olive'];
   const FEATURE_TONES = [...CARD_TONES, 'peach', 'band', 'amber'];
-  const lines = [{ type: 'cmd', text: 'tool host exec web1 -- uptime' }, { type: 'success', text: 'ok' }];
+  const lines = [
+    { type: 'cmd', text: 'tool host exec web1 -- uptime' },
+    { type: 'success', text: 'ok' },
+  ];
   const code = () => (
     <>
       <CodeBlock lang="sh">tool host exec web1 -- uptime</CodeBlock>
@@ -186,8 +222,20 @@ describe('CodeBlock and Terminal inside a toned card', () => {
   );
 
   it.each([
-    ...FEATURE_TONES.map((tone) => ['FeatureCard', tone, <FeatureCard tone={tone} icon="terminal" title="Install">{code()}</FeatureCard>]),
-    ...CARD_TONES.map((tone) => ['PostCard', tone, <PostCard tone={tone} icon="terminal" label="web1" text="The answer">{code()}</PostCard>]),
+    ...FEATURE_TONES.map((tone) => [
+      'FeatureCard',
+      tone,
+      <FeatureCard tone={tone} icon="terminal" title="Install">
+        {code()}
+      </FeatureCard>,
+    ]),
+    ...CARD_TONES.map((tone) => [
+      'PostCard',
+      tone,
+      <PostCard tone={tone} icon="terminal" label="web1" text="The answer">
+        {code()}
+      </PostCard>,
+    ]),
   ])('%s tone=%s: valid markup, the copy button and the log keep their roles', (_name, _tone, card) => {
     const { container } = render(card);
     for (const outer of ['p', 'span', 'button', 'a', 'h3']) {
@@ -199,14 +247,25 @@ describe('CodeBlock and Terminal inside a toned card', () => {
   });
 
   it('no card or band rule reaches into a code surface', () => {
-    for (const file of ['components/marketing/FeatureCard.jsx', 'components/marketing/PostCard.jsx', 'components/marketing/Section.jsx', 'components/marketing/Stage.jsx']) {
+    for (const file of [
+      'components/marketing/FeatureCard.jsx',
+      'components/marketing/PostCard.jsx',
+      'components/marketing/Section.jsx',
+      'components/marketing/Stage.jsx',
+    ]) {
       for (const { selector } of rulesOf(cssOf(file))) {
         expect(selector, `${file}: ${selector}`).not.toMatch(/\.ef-code|\.ef-term|(^|[\s>+~,])(pre|code)\b/);
         // A descendant selector ends on one of the card's own parts, the band's buttons, cards and badges, or a part of
         // the post card's own lists and picture, never on a bare element that a nested CodeBlock would also match.
         const flat = selector.replace(/\([^()]*\)/g, '()');
-        const last = flat.split(',').map((s) => s.trim().split(/[\s>+~]+/).pop());
-        for (const part of last) expect(part, `${file}: ${selector}`).toMatch(/^(\.ef-|a\.ef-|:is\(\)|dt$|dd$|img$|svg$|:not\(\))/);
+        const last = flat.split(',').map((s) =>
+          s
+            .trim()
+            .split(/[\s>+~]+/)
+            .pop(),
+        );
+        for (const part of last)
+          expect(part, `${file}: ${selector}`).toMatch(/^(\.ef-|a\.ef-|:is\(\)|dt$|dd$|img$|svg$|:not\(\))/);
       }
     }
   });
