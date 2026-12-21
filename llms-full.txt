@@ -2,7 +2,7 @@
 
 The entire design system in one file, generated from llms.txt, components/*/, and tokens/*.css by scripts/build_llms.py. Do not edit by hand. The short map of the repository is /llms.txt.
 
-> Meridian is a general-purpose open-source design system by Efolusi: 139 accessible React components, 378 design tokens (light, dark, compact), blocks, charts, and full example apps, served browser-native with zero build step. Apache-2.0 licensed.
+> Meridian is a general-purpose open-source design system by Efolusi: 139 accessible React components, 393 design tokens (light, dark, compact), blocks, charts, and full example apps, served browser-native with zero build step. Apache-2.0 licensed.
 
 Live docs: https://meridian.efolusi.com · Source: https://github.com/efolusi/meridian · License: Apache-2.0
 
@@ -5714,7 +5714,7 @@ export declare const SheetDescription: React.ForwardRefExoticComponent<DialogSlo
 
 ## Design tokens
 
-387 custom property names by file (names only; resolve current values from /styles.css, which imports these files, or /tokens.json):
+402 custom property names by file (names only; resolve current values from /styles.css, which imports these files, or /tokens.json):
 
 ### /tokens/base.css
 
@@ -5778,6 +5778,7 @@ export declare const SheetDescription: React.ForwardRefExoticComponent<DialogSlo
 --cocoa-700
 --cocoa-800
 --cocoa-900
+--cocoa-925
 --cocoa-950
 --code-divider
 --code-edge
@@ -5809,6 +5810,13 @@ export declare const SheetDescription: React.ForwardRefExoticComponent<DialogSlo
 --focus-ring-color
 --focus-ring-danger
 --focus-ring-offset
+--illustration-accent-left
+--illustration-accent-right
+--illustration-accent-top
+--illustration-face-left
+--illustration-face-right
+--illustration-face-top
+--illustration-ink
 --info-100
 --info-300
 --info-600
@@ -5879,6 +5887,7 @@ export declare const SheetDescription: React.ForwardRefExoticComponent<DialogSlo
 --surface-inverse-hover
 --surface-page
 --surface-panel
+--surface-stage
 --surface-subtle
 --surface-sunken
 --surface-track
@@ -5918,6 +5927,12 @@ export declare const SheetDescription: React.ForwardRefExoticComponent<DialogSlo
 --text-secondary
 --tone-amber-fill
 --tone-amber-on-fill
+--tone-band-dark-action
+--tone-band-dark-edge
+--tone-band-dark-fill
+--tone-band-dark-muted
+--tone-band-dark-on-action
+--tone-band-dark-on-fill
 --tone-band-fill
 --tone-band-on-fill
 --tone-band-strong-action
