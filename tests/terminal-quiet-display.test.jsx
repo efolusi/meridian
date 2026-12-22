@@ -20,8 +20,18 @@ const LINES = [
   { type: 'danger', text: 'failed' },
   { type: 'info', text: 'a note', time: '10:00:00' },
 ];
-const body = (selector) => quiet.filter((r) => r.selector.split(',').map((s) => s.trim()).includes(selector)).map((r) => r.body).join(';');
-const inkOf = (selector, property = 'color') => body(selector).match(new RegExp(`(?:^|;)${property}:var\\((--[\\w-]+)\\)`))?.[1];
+const body = (selector) =>
+  quiet
+    .filter((r) =>
+      r.selector
+        .split(',')
+        .map((s) => s.trim())
+        .includes(selector),
+    )
+    .map((r) => r.body)
+    .join(';');
+const inkOf = (selector, property = 'color') =>
+  body(selector).match(new RegExp(`(?:^|;)${property}:var\\((--[\\w-]+)\\)`))?.[1];
 
 describe('Terminal variant="quiet"', () => {
   it('draws no window head, also with a host, and the host still names the log', () => {
@@ -77,16 +87,24 @@ describe('Terminal variant="quiet"', () => {
 
   it('the contrast gate measures every quiet ink on --surface-sunken in light, dark and both increased tables', () => {
     const report = spawnSync('python3', ['scripts/check_contrast.py'], { encoding: 'utf8' }).stdout;
-    const inks = new Set(quiet.flatMap((r) => [...r.body.matchAll(/(?:^|;)(?:color|background):var\((--[\w-]+)\)/g)].map((m) => m[1])));
+    const inks = new Set(
+      quiet.flatMap((r) => [...r.body.matchAll(/(?:^|;)(?:color|background):var\((--[\w-]+)\)/g)].map((m) => m[1])),
+    );
     inks.delete('--surface-sunken');
     expect(inks.size).toBeGreaterThanOrEqual(5);
     for (const ink of inks) {
       for (const theme of ['light', 'dark', 'increased', 'increased-dark']) {
-        expect(report, `${theme} ${ink}`).toMatch(new RegExp(`ok\\s+${theme}\\s+${ink}\\s+on --surface-sunken\\s+[\\d.]+:1\\s+\\(min 4\\.5, Terminal quiet`));
+        expect(report, `${theme} ${ink}`).toMatch(
+          new RegExp(`ok\\s+${theme}\\s+${ink}\\s+on --surface-sunken\\s+[\\d.]+:1\\s+\\(min 4\\.5, Terminal quiet`),
+        );
       }
     }
     for (const theme of ['light', 'dark', 'increased', 'increased-dark']) {
-      expect(report, `${theme} focus`).toMatch(new RegExp(`ok\\s+${theme}\\s+--focus-ring-color\\s+on --surface-sunken\\s+[\\d.]+:1\\s+\\(min 3\\.0, Terminal quiet`));
+      expect(report, `${theme} focus`).toMatch(
+        new RegExp(
+          `ok\\s+${theme}\\s+--focus-ring-color\\s+on --surface-sunken\\s+[\\d.]+:1\\s+\\(min 3\\.0, Terminal quiet`,
+        ),
+      );
     }
   });
 });
@@ -95,14 +113,18 @@ describe('Terminal size="display"', () => {
   it('marks the root; the default size draws as before', () => {
     const { container } = render(<Terminal size="display" lines={LINES} />);
     expect(container.querySelector('.ef-term').classList.contains('ef-term--display')).toBe(true);
-    expect(render(<Terminal size="huge" lines={LINES} />).container.querySelector('.ef-term').className).toBe('ef-term');
+    expect(render(<Terminal size="huge" lines={LINES} />).container.querySelector('.ef-term').className).toBe(
+      'ef-term',
+    );
   });
 
   it('takes its text size and padding from the scale, a step larger from 768 px', () => {
     const display = rules.filter((r) => r.selector.includes('.ef-term--display'));
     expect(display.length).toBeGreaterThan(0);
     for (const r of display) expect(r.body, r.selector).not.toMatch(/font-size:\d|padding:[^;]*\d+px/);
-    expect(css).toMatch(/@media \(min-width:768px\)\{\.ef-term--display \.ef-term__body\{[^}]*font-size:var\(--text-md\)/);
+    expect(css).toMatch(
+      /@media \(min-width:768px\)\{\.ef-term--display \.ef-term__body\{[^}]*font-size:var\(--text-md\)/,
+    );
     expect(css).toMatch(/\.ef-term--display \.ef-term__body\{[^}]*padding:var\(--space-6\)/);
   });
 

@@ -15,7 +15,12 @@ const cssOf = (file) => {
 };
 const bodyOf = (file, selector) =>
   rulesOf(cssOf(file))
-    .filter((r) => r.selector.split(/,(?![^(]*\))/).map((s) => s.trim()).includes(selector))
+    .filter((r) =>
+      r.selector
+        .split(/,(?![^(]*\))/)
+        .map((s) => s.trim())
+        .includes(selector),
+    )
     .map((r) => r.body)
     .join(';');
 const SURFACES = ['--surface-page', '--surface-card', '--surface-elevated', '--surface-sunken', '--surface-subtle'];
@@ -46,30 +51,47 @@ describe('Badge variant="soon"', () => {
   it('takes the edge and ink of each toned card and band that can hold it', () => {
     const tones = { cocoa: 'cocoa', copper: 'copper', sand: 'sand', olive: 'olive' };
     for (const tone of Object.keys(tones)) {
-      for (const [file, root] of [['components/marketing/FeatureCard.jsx', '.ef-feature-card'], ['components/marketing/PostCard.jsx', '.ef-postcard']]) {
+      for (const [file, root] of [
+        ['components/marketing/FeatureCard.jsx', '.ef-feature-card'],
+        ['components/marketing/PostCard.jsx', '.ef-postcard'],
+      ]) {
         const body = bodyOf(file, `${root}[data-tone="${tone}"] .ef-badge--soon`);
         expect(body, `${file} ${tone}`).toContain(`border-color:var(--tone-${tone}-edge)`);
         expect(body, `${file} ${tone}`).toContain(`color:var(--tone-${tone}-on-fill)`);
       }
     }
     for (const tone of ['peach', 'band', 'amber']) {
-      expect(bodyOf('components/marketing/FeatureCard.jsx', `.ef-feature-card[data-tone="${tone}"] .ef-badge--soon`), tone).toContain(`color:var(--tone-${tone}-on-fill)`);
+      expect(
+        bodyOf('components/marketing/FeatureCard.jsx', `.ef-feature-card[data-tone="${tone}"] .ef-badge--soon`),
+        tone,
+      ).toContain(`color:var(--tone-${tone}-on-fill)`);
     }
-    expect(bodyOf('components/marketing/Section.jsx', '.ef-section[data-tone="band-dark"] .ef-badge--soon')).toContain('color:var(--tone-band-dark-on-fill)');
-    expect(bodyOf('components/marketing/Section.jsx', '.ef-section[data-tone="band-strong"] .ef-badge--soon')).toContain('color:var(--tone-band-strong-on-fill)');
-    expect(bodyOf('components/marketing/Section.jsx', '.ef-section[data-tone="band"] .ef-badge--soon')).toContain('color:var(--text-on-brand)');
+    expect(bodyOf('components/marketing/Section.jsx', '.ef-section[data-tone="band-dark"] .ef-badge--soon')).toContain(
+      'color:var(--tone-band-dark-on-fill)',
+    );
+    expect(
+      bodyOf('components/marketing/Section.jsx', '.ef-section[data-tone="band-strong"] .ef-badge--soon'),
+    ).toContain('color:var(--tone-band-strong-on-fill)');
+    expect(bodyOf('components/marketing/Section.jsx', '.ef-section[data-tone="band"] .ef-badge--soon')).toContain(
+      'color:var(--text-on-brand)',
+    );
   });
 
   it('the contrast gate measures its words on every surface, card tone and band, in all four modes', () => {
     const report = spawnSync('python3', ['scripts/check_contrast.py'], { encoding: 'utf8' }).stdout;
     const pairs = [
       ...SURFACES.map((s) => ['--text-primary', s]),
-      ...['cocoa', 'copper', 'sand', 'olive', 'peach', 'band', 'amber', 'band-strong', 'band-dark'].map((t) => [`--tone-${t}-on-fill`, `--tone-${t}-fill`]),
+      ...['cocoa', 'copper', 'sand', 'olive', 'peach', 'band', 'amber', 'band-strong', 'band-dark'].map((t) => [
+        `--tone-${t}-on-fill`,
+        `--tone-${t}-fill`,
+      ]),
       ['--text-on-brand', '--surface-brand'],
     ];
     for (const mode of MODES) {
       for (const [fg, bg] of pairs) {
-        expect(report, `${mode} ${fg} on ${bg}`).toMatch(new RegExp(`ok\\s+${mode}\\s+${fg}\\s+on ${bg}\\s+[\\d.]+:1\\s+\\(min 4\\.5, Badge soon`));
+        expect(report, `${mode} ${fg} on ${bg}`).toMatch(
+          new RegExp(`ok\\s+${mode}\\s+${fg}\\s+on ${bg}\\s+[\\d.]+:1\\s+\\(min 4\\.5, Badge soon`),
+        );
       }
     }
   });
@@ -77,12 +99,16 @@ describe('Badge variant="soon"', () => {
 
 describe('FeatureCard badge', () => {
   it('puts the badge in a row with the icon, at the end, above the title', () => {
-    const { container } = render(<FeatureCard icon="laptop" title="Apps" body="On your own devices." badge={<Badge variant="soon" />} />);
+    const { container } = render(
+      <FeatureCard icon="laptop" title="Apps" body="On your own devices." badge={<Badge variant="soon" />} />,
+    );
     const head = container.querySelector('.ef-feature-card__head');
     expect(head).not.toBeNull();
     expect([...head.children].map((c) => c.className)).toEqual(['ef-feature-card__icon', 'ef-badge ef-badge--soon']);
     expect(head.nextElementSibling.className).toBe('ef-feature-card__title');
-    expect(bodyOf('components/marketing/FeatureCard.jsx', '.ef-feature-card__head')).toMatch(/display:flex.*justify-content:space-between/);
+    expect(bodyOf('components/marketing/FeatureCard.jsx', '.ef-feature-card__head')).toMatch(
+      /display:flex.*justify-content:space-between/,
+    );
   });
 
   it('without an icon the badge still sits above the title', () => {

@@ -34,7 +34,17 @@ const CSS = `
 .ef-term--display .ef-term__body{padding:var(--space-4);line-height:var(--leading-relaxed)}
 @media (min-width:768px){.ef-term--display .ef-term__body{padding:var(--space-6);font-size:var(--text-md)}.ef-term--display .ef-term__head{padding:var(--space-3) var(--space-6)}}
 `;
-export function Terminal({ host, lines = [], live, variant = 'default', size = 'default', maxHeight = 260, style, className, ...rest }) {
+export function Terminal({
+  host,
+  lines = [],
+  live,
+  variant = 'default',
+  size = 'default',
+  maxHeight = 260,
+  style,
+  className,
+  ...rest
+}) {
   injectEfCss('ef-css-term', CSS);
   const quiet = variant === 'quiet';
   const items = lines.map((l) => (typeof l === 'string' ? { text: l } : l));

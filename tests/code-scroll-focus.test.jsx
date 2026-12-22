@@ -59,7 +59,10 @@ describe('scrolling code regions take focus', () => {
 });
 
 describe('Exception: the source pre scrolls sideways, so it takes focus while it is shown', () => {
-  const source = { title: 'webhooks.ts', lines: [{ no: 88, text: 'const wait = policy.retries * base * jitterFactorForThisVeryLongLine;', active: true }] };
+  const source = {
+    title: 'webhooks.ts',
+    lines: [{ no: 88, text: 'const wait = policy.retries * base * jitterFactorForThisVeryLongLine;', active: true }],
+  };
 
   it('open: the pre is in the tab order, named by the file, and draws the focus ring colour as an inset outline', () => {
     const { container } = render(<Exception type="TypeError" message="boom" defaultOpen source={source} />);
@@ -67,7 +70,9 @@ describe('Exception: the source pre scrolls sideways, so it takes focus while it
     expect(pre.getAttribute('tabindex')).toBe('0');
     expect(pre.getAttribute('role')).toBe('group');
     expect(pre.getAttribute('aria-label')).toBe('webhooks.ts');
-    expect(document.head.innerHTML).toContain('.ef-exception__code:focus-visible{outline:2px solid var(--focus-ring-color);outline-offset:-2px}');
+    expect(document.head.innerHTML).toContain(
+      '.ef-exception__code:focus-visible{outline:2px solid var(--focus-ring-color);outline-offset:-2px}',
+    );
   });
 
   it('closed: the clipped pre leaves the tab order, and comes back when the trace opens', async () => {
