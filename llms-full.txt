@@ -1287,7 +1287,7 @@ Group: code · Source: /components/code/Exception.jsx · Exports: Exception
 
 # Exception
 
-Runtime-error card: mono type chip + message, collapsible stack frames (active frame flagged, internal frames dimmed) and an optional source excerpt with the failing line highlighted.
+Runtime-error card: mono type chip + message, collapsible stack frames (active frame flagged, internal frames dimmed) and an optional source excerpt with the failing line highlighted. The excerpt scrolls sideways, so while the trace is open it takes focus (named by `source.title`, or "Source") and draws an inset outline in the focus ring colour.
 
 ```jsx
 <Exception type="TypeError" message="Cannot read properties of undefined (reading 'id')" frames={[
@@ -1328,7 +1328,7 @@ export declare function Exception(props: ExceptionProps): React.JSX.Element;
 
 Group: code · Source: /components/code/Terminal.jsx · Exports: Terminal
 
-Line-oriented console output: $ prompts, tinted ok/err/info lines, optional live caret.
+Line-oriented console output: $ prompts, tinted ok/err/info lines, a question that waits for an answer, optional live caret.
 
 ```jsx
 <Terminal host="deploy@efolusi-prod" live lines={[
@@ -1337,6 +1337,24 @@ Line-oriented console output: $ prompts, tinted ok/err/info lines, optional live
   { type: 'success', text: '✓ Connected · 14 resources found', time: '09:41:04' },
 ]} />
 ```
+
+A line of `type: 'question'` is a prompt waiting for an answer, such as `Continue? [y/N]`: no `$` sign, the brightest ink, semibold. When it is the last line of a `live` terminal, the caret waits on that line, after the question. The caret blinks once a second, five times, and then rests visible (WCAG 2.2.2); under reduced motion it does not blink.
+
+```jsx
+<Terminal host="web1" live lines={[
+  { type: 'cmd', text: 'tool host exec web1 -- systemctl restart nginx' },
+  { type: 'question', text: 'web1 is protected: about to restart nginx. Continue? [y/N]' },
+]} />
+```
+
+`variant="quiet"` is a command line on the page itself, such as the install line under a hero: no window head (a `host` still names the log for screen readers), the sunken page ground and the page inks, so it follows the theme. `size="display"` is the larger body of a terminal that is the picture of a section: more padding, and 14 px text from 768 px. The two combine. A long line scrolls inside the body, which takes focus, so a keyboard can read it.
+
+```jsx
+<Terminal variant="quiet" lines={[{ type: 'cmd', text: 'curl -fsSL https://example.com/install.sh | sh' }]} />
+<Terminal size="display" host="Session" maxHeight={420} lines={lines} />
+```
+
+Every ink of both variants is in the contrast gate (`scripts/check_contrast.py`): on the code surface in light and dark, and for `quiet` on the sunken surface in light, dark and both increased-contrast tables.
 
 ```ts
 export interface TerminalLine {
@@ -4054,6 +4072,12 @@ Use `FeatureGrid` with three `FeatureCard`s to say what a product is about at a 
 On a product's marketing page, use the card tones `cocoa`, `copper`, `sand` and `olive`: the same colours in light and dark, so a row of cards shows as many colours in both themes. The icon sits on a round disc in the card's own tone. Give each card in a row its own tone; `cocoa` and `olive` are both dark, so a row with both gives them different icons and titles.
 
 A `CodeBlock` or a `Terminal` inside a card of any tone keeps its own dark surface and inks, in light and dark. Such a card takes no `href`: a link around the copy button is not valid. A `Badge` in a card keeps its own width.
+
+A card for a part that is not built yet keeps its place and says so: pass `badge={<Badge variant="soon" />}`. The mark sits in a row with the icon, at the end, above the title, and takes the edge and ink of the card tone, or of the `Section` band that holds a plain card. Without `badge` the card draws as before.
+
+```jsx
+<FeatureCard icon="smartphone" title="Approve from your phone" body="Your phone shows the command; you allow it once." badge={<Badge variant="soon" />} />
+```
 
 ```jsx
 <FeatureGrid>

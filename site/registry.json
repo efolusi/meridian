@@ -1219,7 +1219,7 @@
       "name": "exception",
       "type": "registry:ui",
       "title": "Exception",
-      "description": "Runtime-error card: mono type chip + message, collapsible stack frames (active frame flagged, internal frames dimmed) and an optional source excerpt with the failing line highlighted.",
+      "description": "Runtime-error card: mono type chip + message, collapsible stack frames (active frame flagged, internal frames dimmed) and an optional source excerpt with the failing line highlighted. The excerpt scrolls sideways, so while the trace is open it takes focus (named by `source.title`, or \"Source\") and d",
       "dependencies": [
         "react"
       ],
@@ -1253,7 +1253,7 @@
       "name": "terminal",
       "type": "registry:ui",
       "title": "Terminal",
-      "description": "Line-oriented console output: $ prompts, tinted ok/err/info lines, optional live caret.",
+      "description": "Line-oriented console output: $ prompts, tinted ok/err/info lines, a question that waits for an answer, optional live caret.",
       "dependencies": [
         "react"
       ],
