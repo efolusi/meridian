@@ -3,6 +3,8 @@
 // every focusable element; a component keeps its own rule. This walks a page of plain elements (a link, a button, an
 // input, a select, a textarea, a summary, a tabindex region) and Meridian parts (Button at an app and a page size, a
 // link Badge, an Accordion trigger, a linked FeatureCard), some on a cocoa card and on the dark band, by the keyboard.
+// A second page holds the controls that draw their ring on something else (an inner field on its group, the free
+// text row of PromptSteps) and a Dialog whose panel takes the focus when it holds no control; the ring is read there.
 // It reads each focused element and checks:
 //   - no browser ring: the outline is never `auto`;
 //   - outside forced colours: a 2px gap and a 2px ring as a box-shadow, the ring 3:1 against the gap, and the ring or
@@ -113,6 +115,77 @@ function render() {
     ),
   );
 }
+
+function renderWrapped() {
+  const ns = window.EfolusiDesignSystem_4ffc3d;
+  const h = React.createElement;
+  const row = (...k) =>
+    h(
+      'div',
+      {
+        style: {
+          display: 'flex',
+          flexWrap: 'wrap',
+          gap: 24,
+          alignItems: 'flex-start',
+          marginBottom: 24,
+          maxWidth: 640,
+        },
+      },
+      ...k,
+    );
+  ReactDOM.createRoot(document.getElementById('host')).render(
+    h(
+      'div',
+      null,
+      row(
+        h(
+          'div',
+          { style: { width: 280 } },
+          h(
+            ns.InputGroup,
+            null,
+            h(ns.InputGroupInput, { 'aria-label': 'Search', placeholder: 'Search' }),
+            h(ns.InputGroupAddon, { align: 'inline-end' }, h(ns.InputGroupText, null, '12 results')),
+          ),
+        ),
+        h('div', { style: { width: 200 } }, h(ns.NumberInput, { label: 'Seats', min: 1, max: 50, defaultValue: 4 })),
+      ),
+      row(
+        h(
+          'div',
+          { style: { width: 420 } },
+          h(ns.PromptSteps, {
+            steps: [{ name: 'tone', question: 'What tone?', options: ['Formal', 'Direct'], other: true }],
+          }),
+        ),
+      ),
+      row(
+        h(
+          ns.Dialog,
+          null,
+          h(ns.DialogTrigger, { asChild: true }, h(ns.Button, { id: 'dialog-open' }, 'Open the note')),
+          h(
+            ns.DialogContent,
+            { showCloseButton: false },
+            h(
+              ns.DialogHeader,
+              null,
+              h(ns.DialogTitle, null, 'A note'),
+              h(ns.DialogDescription, null, 'Nothing to press here.'),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+// [name, the focused element, the element that must draw the ring, 'ring' (gap and band) or 'inset' (a 2px inner band)]
+const WRAPPED = [
+  ['InputGroup field', '.ef-input-group__control', '.ef-input-group', 'ring'],
+  ['NumberInput field', '.ef-number__el', '.ef-number', 'ring'],
+  ['PromptSteps free text', '.ef-promptsteps__other', '.ef-promptsteps__opt--other', 'inset'],
+];
 
 // Reads the focused element: its outline, its box-shadow parts and the colour of the ground behind it.
 function readFocused() {
@@ -285,6 +358,66 @@ try {
       f.ringOnGap = Number(ringOnGap.toFixed(2));
       f.onGround = Number(onGround.toFixed(2));
     }
+    // The second page: fields whose ring is on their group or row, and a Dialog panel that takes the focus.
+    await page.goto(`${ORIGIN}/`);
+    await page.evaluate(() => {
+      document.getElementById('plain').remove();
+    });
+    await page.evaluate(renderWrapped);
+    await page.waitForFunction(() => document.querySelector('.ef-promptsteps__other'));
+    const ringOf = (sel) =>
+      page.evaluate((s) => {
+        const el = document.activeElement.closest(s) || document.querySelector(s);
+        const cs = getComputedStyle(el);
+        return {
+          shadows: cs.boxShadow === 'none' ? [] : cs.boxShadow.split(/,(?![^(]*\))/).map((x) => x.trim()),
+          outlineStyle: getComputedStyle(document.activeElement).outlineStyle,
+          outlineWidth: getComputedStyle(document.activeElement).outlineWidth,
+          outlineColor: getComputedStyle(document.activeElement).outlineColor,
+        };
+      }, sel);
+    const checkRing = (name, r, kind) => {
+      checked += 1;
+      if (r.outlineStyle === 'auto') failures.push(`${mode.name}: ${name} draws the browser ring`);
+      if (mode.forced) {
+        if (r.outlineStyle !== 'solid' || rgba(r.outlineColor).a === 0)
+          failures.push(`${mode.name}: ${name} has no visible outline in forced colours`);
+        return;
+      }
+      const ok =
+        kind === 'inset'
+          ? r.shadows.some((x) => /^inset\b|\binset$/.test(x) && /0px 0px 0px 2px/.test(x))
+          : r.shadows.some((x) => part(x).spread === 4) && r.shadows.some((x) => part(x).spread === 2);
+      if (!ok)
+        failures.push(
+          `${mode.name}: ${name} shows no ${kind === 'inset' ? 'inset ring' : 'ring'} (${r.shadows.join(' | ') || 'no box-shadow'})`,
+        );
+    };
+    for (const [name, focusSel, ringSel, kind] of WRAPPED) {
+      let found = false;
+      for (let i = 0; i < 30 && !found; i += 1) {
+        await page.keyboard.press('Tab');
+        found = await page.evaluate((s) => document.activeElement.matches(s), focusSel);
+      }
+      if (!found) {
+        failures.push(`${mode.name}: ${name} was not reached by Tab`);
+        continue;
+      }
+      await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))));
+      checkRing(name, await ringOf(ringSel), kind);
+    }
+    let atTrigger = false;
+    for (let i = 0; i < 30 && !atTrigger; i += 1) {
+      await page.keyboard.press('Tab');
+      atTrigger = await page.evaluate(() => document.activeElement.id === 'dialog-open');
+    }
+    if (!atTrigger) failures.push(`${mode.name}: the Dialog trigger was not reached by Tab`);
+    else {
+      await page.keyboard.press('Enter');
+      await page.waitForFunction(() => document.activeElement?.classList.contains('ef-dialog__content'));
+      await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))));
+      checkRing('Dialog panel with no control', await ringOf('.ef-dialog__content'), 'ring');
+    }
     await ctx.close();
   }
 } finally {
@@ -296,5 +429,5 @@ if (failures.length) {
   assert.fail(`focus ring: ${failures.length} of ${checked} focus stops failed`);
 }
 console.log(
-  `focus ring: ${checked} focus stops passed in a real browser (${EXPECTED.length} elements; light, dark, more contrast light and dark, forced colours)`,
+  `focus ring: ${checked} focus stops passed in a real browser (${EXPECTED.length} elements, ${WRAPPED.length} fields with the ring on their group or row, a Dialog panel; light, dark, more contrast light and dark, forced colours)`,
 );
