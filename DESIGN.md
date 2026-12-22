@@ -179,7 +179,7 @@ brand.md says 22px for all overlays; popovers, menus, hover cards and toasts tak
 |---|---|
 | Rest | Role tokens only |
 | Hover | A fill step (`--surface-sunken`) or a border step (`--border-hover`), only inside `@media (hover: hover)`, so a tap never leaves a fill. brand.md says cards darken their border (MD181, open). |
-| Focus | `:focus-visible` and `--focus-ring`, never removed. `tokens/base.css` draws it on every focusable element under a transparent 2px outline, with a fallback (`scripts/check_focus_ring.mjs`); forced colors draws a 2px `Highlight` outline (`tests/md78-forced-colors-focus.test.mjs`) |
+| Focus | `:focus-visible` and `--focus-ring`, never removed. `tokens/base.css` draws it on every focusable element with a 2px outline in the band colour over the band, so an element's own box-shadow cannot hide it, with a fallback (`scripts/check_focus_ring.mjs`); forced colors draws a 2px `Highlight` outline (`tests/md78-forced-colors-focus.test.mjs`) |
 | Active | `transform: scale(var(--motion-press))`, with `--motion-press` 0.98; the page sizes of `Button` read `--motion-press-page` 0.96. Today six component files read it: `Button`, `IconButton`, `Checkbox`, `Radio`, `Input` and `PromptComposer`; other controls have no press scale. |
 | Disabled | Dimmed and not clickable. Most controls dim to .45, some to .5, .4, .55 or .35. The primary Button is flat and neutral (`--surface-track` fill, `--text-muted` label), and a loading primary keeps full strength. `--opacity-disabled` (0.3) is in the tokens and no component reads it (MD168, open). |
 | Loading | `Button loading`: the spinner replaces the icon, the label stays, the button disables |

@@ -1,6 +1,6 @@
 # Card
 
-CardTitle is a heading (`h2` by default; pass `as="h3"` for the level the page needs), so a page of cards has a heading outline. Compose Card from header, title, description, action, content, and footer parts. Use `size="sm"` for compact surfaces or set `--card-spacing` on the root when a layout needs a deliberate custom inset. On a product page use `size="page"`: 32px padding (24px below 768px), 16px between its parts, 22px corners and the small shadow; with `interactive` (or as the body of a link) it lifts 2px on hover with the medium shadow and the strong edge, and under reduced motion it only changes the edge and the shadow.
+CardTitle is a heading (`h2` by default; pass `as="h3"` for the level the page needs), so a page of cards has a heading outline. Compose Card from header, title, description, action, content, and footer parts. Use `size="sm"` for compact surfaces or set `--card-spacing` on the root when a layout needs a deliberate custom inset. On a product page use `size="page"`: 32px padding (24px below 768px), 16px between its parts, 22px corners and the small shadow, and a header with an 18px display title and the description 8px under it in 14px secondary words; with `interactive` (or as the body of a link) it lifts 2px on hover with the medium shadow and the strong edge, and under reduced motion it only changes the edge and the shadow.
 
 ```jsx
 <Card>
