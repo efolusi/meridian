@@ -377,15 +377,18 @@ describe('a filled page badge takes no room for an edge', () => {
   // badge with a 1px transparent edge. Forced colours drop the ground, and the edge is what keeps the pill's shape there:
   // at page size the edge of a filled badge is a 1px transparent outline drawn inside the box instead of a border.
   const FILLED = ['secondary', 'ghost', 'accent', 'success', 'warning', 'danger', 'brand'];
-  const sel = `.ef-badge[data-size="page"]:is(${FILLED.map((v) => `.ef-badge--${v}`).join(',')})`;
   it('has no border width, and an inset transparent outline in its place', () => {
-    const body = bodyOf(BADGE, sel);
-    for (const decl of ['border-width:0', 'outline:1px solid transparent', 'outline-offset:-1px']) {
-      expect(has(body, decl), decl).toBe(true);
+    for (const v of FILLED) {
+      const body = bodyOf(BADGE, `.ef-badge--${v}[data-size="page"]`);
+      for (const decl of ['border-width:0', 'outline:1px solid transparent', 'outline-offset:-1px']) {
+        expect(has(body, decl), `${v} ${decl}`).toBe(true);
+      }
     }
   });
   it('a page badge with a visible edge keeps its border', () => {
-    for (const v of ['default', 'outline', 'soon', 'soon-accent', 'sample', 'solid']) expect(sel).not.toContain(`--${v},`);
+    for (const v of ['default', 'outline', 'soon', 'soon-accent', 'sample', 'solid']) {
+      expect(bodyOf(BADGE, `.ef-badge--${v}[data-size="page"]`), v).toBe('');
+    }
     expect(bodyOf(BADGE, '.ef-badge')).toContain('border:1px solid transparent');
   });
 });
