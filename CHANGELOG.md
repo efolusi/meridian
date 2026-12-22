@@ -1,5 +1,25 @@
 # Changelog
 
+## v2.17.0 - 2026-12-23
+
+**Meridian 2.17.0 brings the badge, button and card of the approved product pages, and gives FeatureCard and Stage the look those pages agree on.**
+
+New sizes on `Badge`, `Button` and `Card`, two `Badge` variants, and a new look for `FeatureCard` and `Stage`. Nothing is removed or renamed. `Badge`, `Button` and `Card` used without the new sizes draw as before: the app screens keep their look. Semver level: MINOR. Tokens unchanged, vendored at v0.16.0.
+
+- **`Badge size="page"`: the badge of a product page.** 24 px tall, semibold 12 px words on one line. It sets `data-size="page"` on the root; markup made with `badgeVariants` writes that attribute itself.
+- **`Badge variant="soon-accent"`: the filled Coming soon mark.** The accent tint (`--accent-subtle`), its edge (`--accent-subtle-border`) and its ink, semibold. Like `soon` it says "Coming soon", or "Segera hadir" with `lang="id"`, when it has no children. It keeps its ground and ink on a toned card or band. `soon` stays the outline.
+- **`Badge variant="sample"`: an example, not real data.** A dashed outline in `--text-muted`, no ground. Its words are in the contrast gate on every surface, in all four modes.
+- **`Button size="page"` and `size="page-sm"`: the two buttons of a product page.** 48 px and 40 px tall (`page-sm` is 44 px on a touch screen), 12 px and 10 px corners, an 18 px and a 16 px icon, line height 1. A primary has no edge (it takes `--accent-edge` when more contrast is asked for) and keeps the hover ground while pressed. A secondary sits on `--surface-card` with `--border-strong`; hover and press turn only the edge to `--text-muted` (`--border-control` when more contrast is asked for).
+- **`Card size="page"`: the card of a product page.** 32 px padding (24 px below 768 px), 16 px between its parts, 22 px corners and `--shadow-sm`. With `interactive` it lifts 2 px on hover with `--shadow-md` and `--border-strong`; under reduced motion only the edge and the shadow change.
+- **`FeatureCard` takes the approved card (a change of look).** 22 px corners instead of 28 px, `--shadow-sm` at rest, 24 px padding below 768 px, 16 px between its parts instead of 12 px, the icon on a 48 px disc in the accent tint instead of a 44 px card-coloured square, the title without its 8 px top margin and with `--tracking-tight`, and the body at line height 1.5 in `--text-secondary` on a plain card. A linked card lifts 2 px with `--shadow-md` instead of 4 px with `--shadow-lg`, and a plain one takes `--border-strong`. Toned cards keep their own colours and discs.
+- **`Stage` is a flat ground (a change of look).** The lighter middle (a radial wash of `--surface-page`) is gone: none of the approved pages draws one.
+- **Values that wait for design-tokens.** The approved pages pad a badge 10 px and set its icon 6 px from the words, round the feature disc 14 px with a 22 px glyph, raise the primary button with a shadow, and press to 0.96. No token holds these yet (`--motion-press` is 0.98), so the badge keeps 8 px and 4 px, the disc 16 px and 20 px, the button no shadow and the 0.98 press. They follow in a later release once design-tokens has them.
+- **Checks that keep it.** Unit tests pin every new value and state; the contrast gate measures the `soon-accent` and `sample` words in light, dark and both increased-contrast tables.
+
+**What a consumer does.** Bump all five packages to 2.17.0 (they move in lockstep). An app screen changes nothing. A product page passes `size="page"` to its badges and cards and `size="page"` or `size="page-sm"` to its buttons, uses `variant="soon-accent"` for the filled Coming soon mark (or `soon` for the outline), and deletes its own badge, button and card CSS except the four values that wait for design-tokens. A page that uses `FeatureCard` gets the new card; a page that uses `Stage` loses the lighter middle; check both against the page's approved pictures.
+
+**Rollback.** Pin the five packages back to 2.16.0. The production site deploys from the tag, so rolling it back is running the production deploy workflow on the tag `v2.16.0`.
+
 ## v2.16.0 - 2026-12-22
 
 **Meridian 2.16.0 brings the command lines of a product page: an install line on the page, a larger terminal, a question that waits for an answer, and a "Coming soon" mark.**

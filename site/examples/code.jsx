@@ -72,7 +72,7 @@ export function TerminalQuietDemo() {
       <Terminal variant="quiet" host="Install" lines={[{ text: 'curl -fsSL https://example.com/install.sh | sh', type: 'cmd' }]} />
       <Terminal variant="quiet" host="Check the install" lines={[
         { text: 'meridian version', type: 'cmd' },
-        { text: 'meridian 2.16.0', type: 'success' },
+        { text: 'meridian 2.17.0', type: 'success' },
       ]} />
     </div>
   );
