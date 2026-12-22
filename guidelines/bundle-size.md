@@ -13,9 +13,9 @@ CSS is not counted per component: `styles.css` ships every component style in on
 
 | File | Size | Gzip |
 | --- | ---: | ---: |
-| `@efolusi/meridian` | 396.6 kB | 91.1 kB |
-| `dist/components.css` | 309.8 kB | 43.5 kB |
-| `_ds_bundle.js` | 1016.0 kB | 190.1 kB |
+| `@efolusi/meridian` | 397.2 kB | 91.3 kB |
+| `dist/components.css` | 312.8 kB | 43.8 kB |
+| `_ds_bundle.js` | 1020.2 kB | 191.0 kB |
 
 The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the zero-build CDN bundle, which also carries each component's CSS. The root import is minified; the CSS and the CDN bundle are measured as shipped.
 
@@ -56,8 +56,8 @@ The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the
 | `code/CopyField.js` | CopyField | 48.7 kB | 8.3 kB |
 | `code/Diff.js` | Diff | 51.5 kB | 9.4 kB |
 | `code/EnvList.js` | EnvList | 48.2 kB | 8.1 kB |
-| `code/Exception.js` | Exception | 48.5 kB | 8.1 kB |
-| `code/Terminal.js` | Terminal | 1.3 kB | 0.6 kB |
+| `code/Exception.js` | Exception | 48.6 kB | 8.1 kB |
+| `code/Terminal.js` | Terminal | 1.5 kB | 0.7 kB |
 | `data/BarChart.js` | BarChart | 2.0 kB | 0.9 kB |
 | `data/Chart.js` | ChartStyle, ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent | 4.3 kB | 1.7 kB |
 | `data/DonutChart.js` | DonutChart | 3.0 kB | 1.2 kB |
@@ -74,7 +74,7 @@ The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the
 | `display/Accordion.js` | Accordion, AccordionItem, AccordionTrigger, AccordionContent | 51.8 kB | 9.2 kB |
 | `display/AspectRatio.js` | AspectRatio | 0.9 kB | 0.5 kB |
 | `display/Avatar.js` | Avatar, AvatarImage, AvatarFallback, AvatarBadge, AvatarGroup, AvatarGroupCount | 1.8 kB | 0.6 kB |
-| `display/Badge.js` | Badge | 0.9 kB | 0.5 kB |
+| `display/Badge.js` | Badge | 1.1 kB | 0.6 kB |
 | `display/Card.js` | CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardFooter, Card | 1.9 kB | 0.6 kB |
 | `display/Carousel.js` | Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext | 52.3 kB | 9.8 kB |
 | `display/Collapsible.js` | Collapsible, CollapsibleTrigger, CollapsibleContent | 2.8 kB | 1.0 kB |
@@ -128,7 +128,7 @@ The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the
 | `forms/Toggle.js` | Toggle, ToggleGroup, ToggleGroupItem | 3.3 kB | 1.6 kB |
 | `icons/Icon.js` | Icon | 46.5 kB | 7.5 kB |
 | `marketing/Counter.js` | Counter | 1.9 kB | 0.9 kB |
-| `marketing/FeatureCard.js` | FeatureGrid, FeatureCard | 47.7 kB | 8.0 kB |
+| `marketing/FeatureCard.js` | FeatureGrid, FeatureCard | 47.8 kB | 8.0 kB |
 | `marketing/Hero.js` | Hero, HeroAccent | 1.6 kB | 0.7 kB |
 | `marketing/LanguageSwitch.js` | LanguageSwitch | 1.4 kB | 0.7 kB |
 | `marketing/LegalDocument.js` | LegalDocument | 2.5 kB | 1.0 kB |
@@ -148,7 +148,7 @@ The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the
 | `navigation/PageControl.js` | PageControl | 0.7 kB | 0.4 kB |
 | `navigation/Pagination.js` | Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis | 48.8 kB | 8.1 kB |
 | `navigation/SegmentedControl.js` | SegmentedControl | 47.2 kB | 7.9 kB |
-| `navigation/SideNav.js` | SideNav | 73.7 kB | 16.1 kB |
+| `navigation/SideNav.js` | SideNav | 73.9 kB | 16.2 kB |
 | `navigation/Sidebar.js` | SidebarProvider, Sidebar, SidebarTrigger, SidebarRail, SidebarInset, SidebarHeader, SidebarFooter, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarMenu, SidebarMenuItem, SidebarMenuSub, SidebarMenuSubItem, SidebarInput, SidebarSeparator, SidebarGroupLabel, SidebarGroupAction, SidebarMenuButton, SidebarMenuAction, SidebarMenuBadge, SidebarMenuSubButton, SidebarMenuSkeleton | 55.5 kB | 10.5 kB |
 | `navigation/SkipLink.js` | SkipLink | 0.7 kB | 0.5 kB |
 | `navigation/Steps.js` | Steps | 47.6 kB | 7.9 kB |

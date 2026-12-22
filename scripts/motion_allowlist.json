@@ -25,7 +25,7 @@
   },
   "components/code/Terminal.jsx": {
     "count": 1,
-    "reason": "A looping animation: its period is not a transition duration, and the motion scale has no loop token."
+    "reason": "The caret blinks once a second, five times, then rests (WCAG 2.2.2): a blink period, not a transition duration, and the motion scale has no token for it."
   },
   "components/data/StatusDot.jsx": {
     "count": 1,

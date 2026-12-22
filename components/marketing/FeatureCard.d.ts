@@ -12,6 +12,8 @@ export interface FeatureCardProps extends Omit<React.HTMLAttributes<HTMLElement>
   body?: React.ReactNode;
   /** Link label at the bottom, with an arrow. */
   cta?: React.ReactNode;
+  /** A mark in a row with the icon, at the end, above the title, such as `<Badge variant="soon" />`. Without it the card draws as before. */
+  badge?: React.ReactNode;
   /** Brand-wide fill from the `--tone-*` tokens. Every tone keeps a 1px edge. `cocoa`, `copper`, `sand` and `olive` are the card tones of a marketing page: the same colours in light and dark, the icon on a round disc in the card's own tone. @default 'default' */
   tone?: 'default' | 'peach' | 'band' | 'amber' | 'cocoa' | 'copper' | 'sand' | 'olive';
   /** Heading element for the title. @default 'h3' */

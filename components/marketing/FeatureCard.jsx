@@ -30,6 +30,14 @@ a.ef-feature-card:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-feature-card__title{margin:var(--space-2) 0 0;font-family:var(--font-display);font-size:var(--text-2xl);font-weight:var(--weight-semibold);line-height:var(--leading-snug)}
 .ef-feature-card__body{margin:0;font-size:var(--text-md);line-height:var(--leading-relaxed)}
 .ef-feature-card>.ef-badge{align-self:flex-start}
+.ef-feature-card__head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3)}
+.ef-feature-card[data-tone="cocoa"] .ef-badge--soon{border-color:var(--tone-cocoa-edge);color:var(--tone-cocoa-on-fill)}
+.ef-feature-card[data-tone="copper"] .ef-badge--soon{border-color:var(--tone-copper-edge);color:var(--tone-copper-on-fill)}
+.ef-feature-card[data-tone="sand"] .ef-badge--soon{border-color:var(--tone-sand-edge);color:var(--tone-sand-on-fill)}
+.ef-feature-card[data-tone="olive"] .ef-badge--soon{border-color:var(--tone-olive-edge);color:var(--tone-olive-on-fill)}
+.ef-feature-card[data-tone="peach"] .ef-badge--soon{color:var(--tone-peach-on-fill)}
+.ef-feature-card[data-tone="band"] .ef-badge--soon{color:var(--tone-band-on-fill)}
+.ef-feature-card[data-tone="amber"] .ef-badge--soon{color:var(--tone-amber-on-fill)}
 .ef-feature-card__cta{display:inline-flex;align-items:center;gap:var(--space-1);margin-top:auto;padding-top:var(--space-3);font-weight:var(--weight-semibold)}
 @media (prefers-reduced-motion:reduce){.ef-feature-card{transition:none}@media (hover:hover){a.ef-feature-card:hover{transform:none}}}
 `;
@@ -40,11 +48,12 @@ export const FeatureGrid = React.forwardRef(function FeatureGrid({ className, ..
 });
 
 export const FeatureCard = React.forwardRef(function FeatureCard(
-  { href, icon, title, body, cta, tone = 'default', as: Heading = 'h3', className, children, ...rest },
+  { href, icon, title, body, cta, badge, tone = 'default', as: Heading = 'h3', className, children, ...rest },
   ref,
 ) {
   injectEfCss('ef-css-feature', CSS);
   const Root = href ? 'a' : 'div';
+  const iconNode = icon ? <span className="ef-feature-card__icon" aria-hidden="true"><Icon name={icon} size={20} /></span> : null;
   return (
     <Root
       {...rest}
@@ -54,7 +63,14 @@ export const FeatureCard = React.forwardRef(function FeatureCard(
       data-tone={TONES.includes(tone) ? tone : undefined}
       className={`ef-feature-card${className ? ` ${className}` : ''}`}
     >
-      {icon ? <span className="ef-feature-card__icon" aria-hidden="true"><Icon name={icon} size={20} /></span> : null}
+      {badge ? (
+        <div className="ef-feature-card__head">
+          {iconNode}
+          {badge}
+        </div>
+      ) : (
+        iconNode
+      )}
       <Heading className="ef-feature-card__title">{title}</Heading>
       {body ? <p className="ef-feature-card__body">{body}</p> : null}
       {children}

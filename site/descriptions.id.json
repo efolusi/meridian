@@ -108,7 +108,7 @@
   "Tabs": "Tab terkendali atau tak terkendali dengan bagian list, trigger, dan content serta orientasi horizontal atau vertikal.",
   "Tag": "Chip untuk filter dan label; bisa dihapus via onRemove, bisa diklik via onClick.",
   "Task": "Daftar aksi agen terhubung-rel. Baris ikon disambung penghubung setipis rambut; rel baris terakhir disembunyikan. streaming mendenyutkan baris terbaru.",
-  "Terminal": "Output konsol berorientasi-baris: prompt $, baris ok/err/info bernuansa, caret langsung opsional.",
+  "Terminal": "Output konsol berorientasi-baris: prompt $, baris ok/err/info bernuansa, pertanyaan yang menunggu jawaban, caret langsung opsional.",
   "Textarea": "Input multibaris dengan pembungkus field yang sama seperti Input (label/hint/error).",
   "TimePicker": "Input + listbox slot waktu setiap `stepMinutes` antara `minTime`/`maxTime`. Mengetik menyaring daftar; Enter memilih slot tersorot; waktu valid yang diketik ('9:5' jadi '09:05') di-commit saat blur meski di luar grid. Nilai selalu 'HH:MM' 24 jam; `format24={false}` hanya mengubah label ke 12 jam AM/PM.",
   "Timeline": "Urutan peristiwa vertikal untuk status, riwayat, dan progres proses.",

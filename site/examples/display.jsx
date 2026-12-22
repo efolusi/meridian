@@ -86,6 +86,7 @@ export function BadgeDemo() {
         <Badge variant="ghost">Ghost</Badge>
         <Badge variant="solid">Solid</Badge>
         <Badge variant="brand">Brand</Badge>
+        <Badge variant="soon" />
       </div>
       <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
         <Badge variant="success"><Icon name="circle" size={8} strokeWidth={4} data-icon="inline-start" />Live</Badge>

@@ -78,6 +78,7 @@ const NEEDS_NO_EDGE = {
   '.ef-banner--neutral': 'a full-width bar with its own bottom edge',
   '.ef-postcard__media': 'an image frame; the fill shows only behind or around the picture',
   '.ef-thread__disc': 'a small disc behind the icon of an author label; the icon and the label are the mark',
+  '.ef-term--quiet': 'own 1px --border-default edge (the Terminal root border)',
 }
 
 describe('every resting --surface-sunken fill is placed (MD135)', () => {

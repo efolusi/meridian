@@ -142,7 +142,7 @@ PAIRS = [
     ("--code-ink-strong", ["--surface-code"], 4.5, "control labels on code, and the focus outline of a scrolling code region"),
     ("--code-ink-muted", ["--surface-code"], 4.5, "resting copy button"),
     ("--code-ink-subtle", ["--surface-code"], 4.5, "language and host labels, Terminal timestamps"),
-    ("--code-ink-bright", ["--surface-code"], 4.5, "copy and Show all buttons on hover"),
+    ("--code-ink-bright", ["--surface-code"], 4.5, "copy and Show all buttons on hover, Terminal question lines"),
     ("--cream-50", ["--surface-code"], 4.5, "Terminal command lines and caret"),
     ("--caramel-500", ["--surface-code"], 4.5, "Terminal prompt sign"),
     # Terminal timestamps moved to --code-ink-subtle (5.97:1); --code-ink-faint paints no text.
@@ -207,6 +207,24 @@ BADGE_PAIRS = [
     ("--status-success-text", ["--status-success-bg"], 4.5, "Badge success"),
     ("--cocoa-700", ["--cream-50"], 4.5, "Badge brand (light)"),
     ("--accent-subtle-fg", ["--accent-subtle"], 4.5, "Badge brand (dark) and Badge accent"),
+    # Badge soon is an outline: its words are the ink of whatever holds it, measured on each of those grounds.
+    ("--text-primary", SURFACES, 4.5, "Badge soon"),
+    *[(f"--tone-{t}-on-fill", [f"--tone-{t}-fill"], 4.5, f"Badge soon on a {t} card")
+      for t in ("cocoa", "copper", "sand", "olive", "peach", "band", "amber")],
+    ("--tone-band-strong-on-fill", ["--tone-band-strong-fill"], 4.5, "Badge soon on the strong band"),
+    ("--tone-band-dark-on-fill", ["--tone-band-dark-fill"], 4.5, "Badge soon on the dark band"),
+    ("--text-on-brand", ["--surface-brand"], 4.5, "Badge soon on the band"),
+]
+
+# Terminal variant="quiet" is a command line on the page: the sunken page ground and the page inks, so it follows the
+# theme. Measured in all four modes, like BADGE_PAIRS; the label starts "Terminal quiet" (tests/terminal-quiet-display.test.jsx).
+TERMINAL_QUIET_PAIRS = [
+    ("--text-primary", ["--surface-sunken"], 4.5, "Terminal quiet command lines, question lines and caret"),
+    ("--text-secondary", ["--surface-sunken"], 4.5, "Terminal quiet output"),
+    ("--text-muted", ["--surface-sunken"], 4.5, "Terminal quiet prompt sign, info lines and timestamps"),
+    ("--status-success-text", ["--surface-sunken"], 4.5, "Terminal quiet ok lines"),
+    ("--status-danger-text", ["--surface-sunken"], 4.5, "Terminal quiet error lines"),
+    ("--focus-ring-color", ["--surface-sunken"], 3.0, "Terminal quiet focus outline"),
 ]
 
 # Light chart slots 3 (green) and 5 (pink) sit near 2.7:1. Darkening them would
@@ -258,10 +276,10 @@ failures, unresolved, stale, tolerated, checked = [], [], [], [], 0
 increased_light = {**light, **increased("light")}
 increased_dark = {**dark, **increased("dark")}
 for theme, table, fallback, pairs in (
-    ("light", light, None, PAIRS + EDGE_PAIRS + BADGE_PAIRS),
-    ("dark", dark, light, PAIRS + EDGE_PAIRS + BADGE_PAIRS),
-    ("increased", increased_light, None, EDGE_PAIRS + BADGE_PAIRS),
-    ("increased-dark", increased_dark, light, EDGE_PAIRS + BADGE_PAIRS),
+    ("light", light, None, PAIRS + EDGE_PAIRS + BADGE_PAIRS + TERMINAL_QUIET_PAIRS),
+    ("dark", dark, light, PAIRS + EDGE_PAIRS + BADGE_PAIRS + TERMINAL_QUIET_PAIRS),
+    ("increased", increased_light, None, EDGE_PAIRS + BADGE_PAIRS + TERMINAL_QUIET_PAIRS),
+    ("increased-dark", increased_dark, light, EDGE_PAIRS + BADGE_PAIRS + TERMINAL_QUIET_PAIRS),
 ):
     for fg_tok, bg_toks, minimum, label in pairs:
         fg_raw = resolve(fg_tok, table, fallback)

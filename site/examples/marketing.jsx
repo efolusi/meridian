@@ -61,9 +61,7 @@ export function SectionBandDark() {
       </div>
       <FeatureGrid>
         {apps.map(([icon, title, body]) => (
-          <FeatureCard key={title} icon={icon} title={title} body={body}>
-            <Badge variant="outline">Coming soon</Badge>
-          </FeatureCard>
+          <FeatureCard key={title} icon={icon} title={title} body={body} badge={<Badge variant="soon" />} />
         ))}
       </FeatureGrid>
     </Section>

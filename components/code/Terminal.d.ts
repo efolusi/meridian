@@ -1,7 +1,10 @@
 export interface TerminalLine {
   text: string;
-  /** cmd gets a $ prompt; success/danger/info are tinted */
-  type?: 'cmd' | 'out' | 'success' | 'danger' | 'info';
+  /**
+   * cmd gets a $ prompt; success/danger/info are tinted; question is a prompt waiting for an answer,
+   * such as `Continue? [y/N]`, and on a live terminal the caret waits after it when it is the last line
+   */
+  type?: 'cmd' | 'out' | 'success' | 'danger' | 'info' | 'question';
   /** Muted timestamp prefix */
   time?: string;
 }
@@ -12,6 +15,14 @@ export interface TerminalProps extends React.HTMLAttributes<HTMLDivElement> {
   lines?: Array<string | TerminalLine>;
   /** Blinking caret after the last line */
   live?: boolean;
+  /**
+   * `quiet` is a command line on the page itself, such as the install line under a hero: no window head
+   * (a `host` still names the log), the sunken page ground and the page inks, so it follows the theme.
+   * @default 'default'
+   */
+  variant?: 'default' | 'quiet';
+  /** `display` is the larger body of a terminal that is the picture of a section: 14 px text from 768 px. @default 'default' */
+  size?: 'default' | 'display';
   /** @default 260 */
   maxHeight?: number;
   style?: React.CSSProperties;

@@ -11,6 +11,7 @@ Compact status or category label.
 <Badge variant="brand">Efolusi</Badge>
 <Badge variant="accent">New</Badge>
 <Badge variant="warning">Degraded</Badge>
+<Badge variant="soon" />
 <Badge asChild variant="link"><a href="/updates">Updates</a></Badge>
 ```
 
@@ -22,7 +23,11 @@ Live) takes `variant="success"`; a label that belongs to the brand takes
 `variant="brand"`. A status that needs attention (Degraded) takes
 `variant="warning"`, the amber status tint; a soft copper label (New) takes
 `variant="accent"`. They hold 4.5:1 for their text in light, dark and both
-increased-contrast tables. Do not write `ef-badge--success`, `ef-badge--brand`,
+increased-contrast tables. A part of a product that is not built yet keeps its
+place with `variant="soon"`: it says "Coming soon" when it has no children and
+"Segera hadir" with `lang="id"`; a page writes neither itself, and on a toned `FeatureCard`,
+`PostCard` or `Section` band it takes the edge and ink of that tone. Beside a card
+title, pass it as the `badge` of a `FeatureCard`. Do not write `ef-badge--success`, `ef-badge--brand`,
 `ef-badge--accent` or `ef-badge--warning` on a default Badge by hand.
 
 `badgeVariants` returns the root class names for semantic custom elements.

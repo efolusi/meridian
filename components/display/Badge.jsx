@@ -18,6 +18,7 @@ const CSS = `
 .ef-badge--danger{background:var(--status-danger-bg);border-color:transparent;color:var(--status-danger-text)}
 .ef-badge--brand{background:var(--cream-50);border-color:transparent;color:var(--cocoa-700)}
 .ef-badge--solid{background:var(--accent);border-color:var(--accent-edge);color:var(--accent-contrast)}
+.ef-badge--soon{background:transparent;border-color:var(--border-strong);color:var(--text-primary);font-weight:var(--weight-semibold)}
 @media (hover:hover){.ef-badge--default:hover{border-color:var(--border-hover)}}
 @media (hover:hover){.ef-badge--solid:hover{background:var(--accent-hover);border-color:var(--accent-edge)}}
 @media (hover:hover){.ef-badge--secondary:hover,.ef-badge--outline:hover,.ef-badge--ghost:hover{background:var(--surface-sunken)}}
@@ -32,6 +33,16 @@ const CSS = `
 
 export function badgeVariants({ variant = 'default', className = '' } = {}) {
   return `ef-badge ef-badge--${variant}${className ? ' ' + className : ''}`;
+}
+
+// One form per language on every product page; another language falls back to the English words, marked as English.
+const SOON = { en: 'Coming soon', id: 'Segera hadir' };
+function soonWords(lang) {
+  const code = String(lang || 'en')
+    .split('-')[0]
+    .toLowerCase();
+  if (SOON[code]) return SOON[code];
+  return lang ? <span lang="en">{SOON.en}</span> : SOON.en;
 }
 
 export const Badge = React.forwardRef(function Badge(
@@ -54,7 +65,7 @@ export const Badge = React.forwardRef(function Badge(
 
   return (
     <span {...props} ref={ref} data-slot="badge" className={classes}>
-      {children}
+      {children ?? (variant === 'soon' ? soonWords(props.lang) : null)}
     </span>
   );
 });

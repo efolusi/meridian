@@ -50,6 +50,34 @@ export function TerminalDemo() {
   );
 }
 
+// @demo Terminal A question that waits for an answer
+export function TerminalQuestionDemo() {
+  const { Terminal } = window.EfolusiDesignSystem_4ffc3d;
+  return (
+    <div style={{ width: '100%', maxWidth: 640 }}>
+      <Terminal size="display" host="web1" live lines={[
+        { text: 'meridian host exec web1 -- systemctl restart nginx', type: 'cmd' },
+        { text: 'web1 is protected: about to restart nginx, which can change it.', type: 'info' },
+        { text: 'Continue? [y/N]', type: 'question' },
+      ]} />
+    </div>
+  );
+}
+
+// @demo Terminal Install line on the page
+export function TerminalQuietDemo() {
+  const { Terminal } = window.EfolusiDesignSystem_4ffc3d;
+  return (
+    <div style={{ width: '100%', maxWidth: 560, display: 'grid', gap: 12 }}>
+      <Terminal variant="quiet" host="Install" lines={[{ text: 'curl -fsSL https://example.com/install.sh | sh', type: 'cmd' }]} />
+      <Terminal variant="quiet" host="Check the install" lines={[
+        { text: 'meridian version', type: 'cmd' },
+        { text: 'meridian 2.16.0', type: 'success' },
+      ]} />
+    </div>
+  );
+}
+
 // @demo Console Levels and stacks
 export function ConsoleDemo() {
   const { Console } = window.EfolusiDesignSystem_4ffc3d;

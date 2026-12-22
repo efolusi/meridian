@@ -271,7 +271,11 @@ describe('CodeBlock and Terminal inside a toned card', () => {
   });
 
   // Every colour a code surface draws text with, read from its CSS, and the gate's verdict on the code surface.
-  const inks = (css) => [...css.matchAll(/(?:^|[;{])color:var\((--[\w-]+)\)/g)].map((m) => m[1]);
+  // A quiet Terminal sits on the page ground instead; tests/terminal-quiet-display.test.jsx measures its inks there.
+  const inks = (css) =>
+    rulesOf(css)
+      .filter((r) => !r.selector.includes('.ef-term--quiet'))
+      .flatMap((r) => [...`;${r.body}`.matchAll(/;color:var\((--[\w-]+)\)/g)].map((m) => m[1]));
   const codeCss = cssOf('components/code/CodeBlock.jsx');
   const termCss = cssOf('components/code/Terminal.jsx');
 

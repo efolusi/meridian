@@ -17,7 +17,9 @@ describe('FeatureCard hairline', () => {
     for (const tone of ['peach', 'band', 'amber', 'cocoa', 'copper', 'sand', 'olive']) {
       expect(css, tone).toContain(`.ef-feature-card[data-tone="${tone}"]`);
     }
-    const touching = rules.filter((r) => r.sel.includes('.ef-feature-card') && r.sel !== '.ef-feature-card' && /(^|;)\s*border(-color|-width|-style)?\s*:/.test(r.body));
+    // A rule on a part inside the card (a Badge it holds) draws that part's edge, not the card's.
+    const onCard = (sel) => sel.split(/[\s>+~]+/).pop().includes('.ef-feature-card');
+    const touching = rules.filter((r) => r.sel.includes('.ef-feature-card') && r.sel !== '.ef-feature-card' && onCard(r.sel) && /(^|;)\s*border(-color|-width|-style)?\s*:/.test(r.body));
     expect(touching.map((r) => r.sel)).toEqual(['cocoa', 'copper', 'sand', 'olive'].map((t) => `.ef-feature-card[data-tone="${t}"]`));
     for (const r of touching) {
       const tone = r.sel.match(/data-tone="(\w+)"/)[1];
