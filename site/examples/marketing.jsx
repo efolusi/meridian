@@ -206,6 +206,18 @@ export function StageDemo() {
   );
 }
 
+// @demo FeatureCard On a product page
+export function FeatureCardPage() {
+  const { FeatureGrid, FeatureCard, Badge } = window.EfolusiDesignSystem_4ffc3d;
+  return (
+    <FeatureGrid>
+      <FeatureCard icon="terminal" title="One command line" body="Servers, databases and secrets behind one safe command." cta="Read the docs" href="#feature-page" />
+      <FeatureCard icon="shield-check" title="A yes before it runs" body="Every protected step waits for your approval." />
+      <FeatureCard icon="smartphone" title="Approve from your phone" body="Your phone shows the command; you allow it once." badge={<Badge variant="soon-accent" size="page" />} />
+    </FeatureGrid>
+  );
+}
+
 // @demo FeatureCard Three tones in a grid
 export function FeatureCardDemo() {
   const { FeatureGrid, FeatureCard } = window.EfolusiDesignSystem_4ffc3d;

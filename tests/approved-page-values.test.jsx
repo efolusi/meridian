@@ -29,7 +29,11 @@ const bodyOf = (file, selector) =>
     )
     .map((r) => r.body)
     .join(';');
-const has = (body, decl) => body.split(';').map((d) => d.trim()).includes(decl);
+const has = (body, decl) =>
+  body
+    .split(';')
+    .map((d) => d.trim())
+    .includes(decl);
 const BADGE = 'components/display/Badge.jsx';
 const BUTTON = 'components/forms/Button.jsx';
 const CARD = 'components/display/Card.jsx';
@@ -41,7 +45,11 @@ describe('Badge size="page"', () => {
     expect(badgeVariants({ variant: 'success' })).toBe('ef-badge ef-badge--success');
     render(<Badge size="page">Free</Badge>);
     expect(screen.getByText('Free').getAttribute('data-size')).toBe('page');
-    render(<Badge asChild size="page" variant="link"><a href="/notes">Notes</a></Badge>);
+    render(
+      <Badge asChild size="page" variant="link">
+        <a href="/notes">Notes</a>
+      </Badge>,
+    );
     expect(screen.getByText('Notes').getAttribute('data-size')).toBe('page');
     render(<Badge>App</Badge>);
     expect(screen.getByText('App').hasAttribute('data-size')).toBe(false);
@@ -82,7 +90,10 @@ describe('Badge variant="soon-accent"', () => {
 
   it('keeps its own ground and ink on a toned card or band: no tone rule repaints it', () => {
     for (const file of [FEATURE, 'components/marketing/PostCard.jsx', 'components/marketing/Section.jsx']) {
-      expect(rulesOf(cssOf(file)).filter((r) => r.selector.includes('soon-accent')), file).toEqual([]);
+      expect(
+        rulesOf(cssOf(file)).filter((r) => r.selector.includes('soon-accent')),
+        file,
+      ).toEqual([]);
     }
   });
 });
@@ -112,22 +123,42 @@ describe('Button size="page" and "page-sm"', () => {
 
   it('page: 48px tall, 24px sides, 12px corners, 16px words', () => {
     const body = bodyOf(BUTTON, '.ef-btn--page');
-    for (const decl of ['height:var(--space-12)', 'padding:0 var(--space-6)', 'border-radius:var(--radius-md-minus)', 'font-size:var(--text-lg)']) {
+    for (const decl of [
+      'height:var(--space-12)',
+      'padding:0 var(--space-6)',
+      'border-radius:var(--radius-md-minus)',
+      'font-size:var(--text-lg)',
+      'line-height:1',
+    ]) {
       expect(has(body, decl), decl).toBe(true);
     }
   });
 
   it('page-sm: 40px tall (44px on touch, through the control token), 16px sides, 10px corners, 14px words', () => {
     const body = bodyOf(BUTTON, '.ef-btn--page-sm');
-    for (const decl of ['height:var(--control-h-md-plus)', 'padding:0 var(--space-4)', 'border-radius:var(--radius-sm)', 'font-size:var(--text-md)']) {
+    for (const decl of [
+      'height:var(--control-h-md-plus)',
+      'padding:0 var(--space-4)',
+      'border-radius:var(--radius-sm)',
+      'font-size:var(--text-md)',
+      'line-height:1',
+    ]) {
       expect(has(body, decl), decl).toBe(true);
     }
   });
 
   it('draws an 18px icon at page and a 16px icon at page-sm', () => {
-    const { container, rerender } = render(<Button size="page" iconLeft="mail">Contact us</Button>);
+    const { container, rerender } = render(
+      <Button size="page" iconLeft="mail">
+        Contact us
+      </Button>,
+    );
     expect(container.querySelector('[data-slot="icon"]').getAttribute('data-size')).toBe('18');
-    rerender(<Button size="page-sm" iconLeft="mail">Contact us</Button>);
+    rerender(
+      <Button size="page-sm" iconLeft="mail">
+        Contact us
+      </Button>,
+    );
     expect(container.querySelector('[data-slot="icon"]').getAttribute('data-size')).toBe('16');
   });
 
@@ -135,7 +166,15 @@ describe('Button size="page" and "page-sm"', () => {
     const sel = '.ef-btn--primary:is(.ef-btn--page,.ef-btn--page-sm)';
     expect(has(bodyOf(BUTTON, sel), 'border-color:transparent')).toBe(true);
     const css = cssOf(BUTTON);
-    expect(css).toMatch(/@media \(prefers-contrast:more\)\{\.ef-btn--primary:is\(\.ef-btn--page,\.ef-btn--page-sm\)\{border-color:var\(--accent-edge\)\}\}/);
+    expect(css).toMatch(
+      /@media \(prefers-contrast:more\)\{\.ef-btn--primary:is\(\.ef-btn--page,\.ef-btn--page-sm\)\{border-color:var\(--accent-edge\)\}\}/,
+    );
+  });
+
+  it('primary at page sizes keeps the hover ground while pressed, as two of the three pages do', () => {
+    expect(cssOf(BUTTON)).toContain(
+      '.ef-btn--primary:is(.ef-btn--page,.ef-btn--page-sm):not([data-loading]):active{background:var(--accent-hover)}',
+    );
   });
 
   it('secondary at page sizes sits on the card ground with the strong edge; hover and press turn only the edge', () => {
@@ -144,48 +183,90 @@ describe('Button size="page" and "page-sm"', () => {
     expect(has(rest, 'background:var(--surface-card)')).toBe(true);
     expect(has(rest, 'border-color:var(--border-strong)')).toBe(true);
     const css = cssOf(BUTTON);
-    expect(css).toContain(`@media (hover:hover){${sel}:hover{background:var(--surface-card);border-color:var(--text-muted)}}`);
+    expect(css).toContain(
+      `@media (hover:hover){${sel}:hover{background:var(--surface-card);border-color:var(--text-muted)}}`,
+    );
     expect(css).toContain(`${sel}:active{background:var(--surface-card);border-color:var(--text-muted)}`);
     expect(css).toContain(`@media (prefers-contrast:more){${sel}{border-color:var(--border-control)}}`);
   });
 
-  it('a page button in a wrapping container keeps its height as the minimum', () => {
-    expect(has(bodyOf(BUTTON, '[data-wrap-buttons] .ef-btn--page:not(.ef-btn--link)'), 'min-height:var(--space-12)')).toBe(true);
-    expect(has(bodyOf(BUTTON, '[data-wrap-buttons] .ef-btn--page-sm:not(.ef-btn--link)'), 'min-height:var(--control-h-md-plus)')).toBe(true);
+  it('a page button in a wrapping container keeps its height as the minimum, and a wrapped label gets room between its lines', () => {
+    expect(
+      has(bodyOf(BUTTON, '[data-wrap-buttons] .ef-btn--page:not(.ef-btn--link)'), 'line-height:var(--leading-snug)'),
+    ).toBe(true);
+    expect(
+      has(bodyOf(BUTTON, '[data-wrap-buttons] .ef-btn--page:not(.ef-btn--link)'), 'min-height:var(--space-12)'),
+    ).toBe(true);
+    expect(
+      has(
+        bodyOf(BUTTON, '[data-wrap-buttons] .ef-btn--page-sm:not(.ef-btn--link)'),
+        'min-height:var(--control-h-md-plus)',
+      ),
+    ).toBe(true);
   });
 });
 
 describe('Card size="page"', () => {
   it('sets data-size="page" and leaves the default card as it was', () => {
-    render(<Card data-testid="c" size="page"><CardContent>Body</CardContent></Card>);
+    render(
+      <Card data-testid="c" size="page">
+        <CardContent>Body</CardContent>
+      </Card>,
+    );
     expect(screen.getByTestId('c').getAttribute('data-size')).toBe('page');
     expect(has(bodyOf(CARD, '.ef-card'), 'border-radius:var(--radius-md)')).toBe(true);
   });
 
   it('is the product page card: 32px padding (24px below 768px), 16px between parts, 22px corners, the small shadow', () => {
     const body = bodyOf(CARD, '.ef-card--composed[data-size="page"]');
-    for (const decl of ['--card-spacing:var(--space-8)', 'gap:var(--space-4)', 'border-radius:var(--radius-lg)', 'box-shadow:var(--shadow-sm)']) {
+    for (const decl of [
+      '--card-spacing:var(--space-8)',
+      'gap:var(--space-4)',
+      'border-radius:var(--radius-lg)',
+      'box-shadow:var(--shadow-sm)',
+    ]) {
       expect(has(body, decl), decl).toBe(true);
     }
-    expect(cssOf(CARD)).toContain('@media (max-width:767px){.ef-card--composed[data-size="page"]{--card-spacing:var(--space-6)}}');
+    expect(cssOf(CARD)).toContain(
+      '@media (max-width:767px){.ef-card--composed[data-size="page"]{--card-spacing:var(--space-6)}}',
+    );
   });
 
   it('a linked page card lifts 2px with the medium shadow and the strong edge; under reduced motion it does not move', () => {
     const css = cssOf(CARD);
-    expect(css).toContain('@media (hover:hover){.ef-card--interactive[data-size="page"]:hover{transform:translateY(calc(-1 * var(--space-0-5)));box-shadow:var(--shadow-md);border-color:var(--border-strong)}}');
-    expect(css).toMatch(/@media \(prefers-reduced-motion:reduce\)\{\.ef-card--interactive\[data-size="page"\]\{transition:box-shadow [^}]*\}@media \(hover:hover\)\{\.ef-card--interactive\[data-size="page"\]:hover\{transform:none\}\}\}/);
+    expect(css).toContain(
+      '@media (hover:hover){.ef-card--interactive[data-size="page"]:hover{transform:translateY(calc(-1 * var(--space-0-5)));box-shadow:var(--shadow-md);border-color:var(--border-strong)}}',
+    );
+    expect(css).toMatch(
+      /@media \(prefers-reduced-motion:reduce\)\{\.ef-card--interactive\[data-size="page"\]\{transition:box-shadow [^}]*\}@media \(hover:hover\)\{\.ef-card--interactive\[data-size="page"\]:hover\{transform:none\}\}\}/,
+    );
   });
 
   it('rounds its picture and footer corners with its own radius', () => {
-    expect(has(bodyOf(CARD, '.ef-card--composed[data-size="page"]>img:first-child'), 'border-start-start-radius:var(--radius-lg)')).toBe(true);
-    expect(has(bodyOf(CARD, '.ef-card--composed[data-size="page"]>.ef-card__footer'), 'border-end-start-radius:var(--radius-lg)')).toBe(true);
+    expect(
+      has(
+        bodyOf(CARD, '.ef-card--composed[data-size="page"]>img:first-child'),
+        'border-start-start-radius:var(--radius-lg)',
+      ),
+    ).toBe(true);
+    expect(
+      has(
+        bodyOf(CARD, '.ef-card--composed[data-size="page"]>.ef-card__footer'),
+        'border-end-start-radius:var(--radius-lg)',
+      ),
+    ).toBe(true);
   });
 });
 
 describe('FeatureCard takes the approved card', () => {
   it('22px corners, the small shadow at rest, 32px padding (24px below 768px), 16px between parts', () => {
     const body = bodyOf(FEATURE, '.ef-feature-card');
-    for (const decl of ['border-radius:var(--radius-lg)', 'box-shadow:var(--shadow-sm)', 'padding:var(--space-8)', 'gap:var(--space-4)']) {
+    for (const decl of [
+      'border-radius:var(--radius-lg)',
+      'box-shadow:var(--shadow-sm)',
+      'padding:var(--space-8)',
+      'gap:var(--space-4)',
+    ]) {
       expect(has(body, decl), decl).toBe(true);
     }
     expect(cssOf(FEATURE)).toContain('@media (max-width:767px){.ef-feature-card{padding:var(--space-6)}}');
@@ -193,13 +274,22 @@ describe('FeatureCard takes the approved card', () => {
 
   it('a linked card lifts 2px with the medium shadow; a plain one also takes the strong edge', () => {
     const css = cssOf(FEATURE);
-    expect(css).toContain('@media (hover:hover){a.ef-feature-card:hover{transform:translateY(calc(-1 * var(--space-0-5)));box-shadow:var(--shadow-md);color:inherit}}');
-    expect(css).toContain('@media (hover:hover){a.ef-feature-card:not([data-tone]):hover{border-color:var(--border-strong)}}');
+    expect(css).toContain(
+      '@media (hover:hover){a.ef-feature-card:hover{transform:translateY(calc(-1 * var(--space-0-5)));box-shadow:var(--shadow-md);color:inherit}}',
+    );
+    expect(css).toContain(
+      '@media (hover:hover){a.ef-feature-card:not([data-tone]):hover{border-color:var(--border-strong)}}',
+    );
   });
 
   it('the icon is a 48px disc in the accent tint; the glyph stays 20px (22px is not on the icon scale)', () => {
     const body = bodyOf(FEATURE, '.ef-feature-card__icon');
-    for (const decl of ['width:var(--space-12)', 'height:var(--space-12)', 'background:var(--accent-subtle)', 'color:var(--accent-subtle-fg)']) {
+    for (const decl of [
+      'width:var(--space-12)',
+      'height:var(--space-12)',
+      'background:var(--accent-subtle)',
+      'color:var(--accent-subtle-fg)',
+    ]) {
       expect(has(body, decl), decl).toBe(true);
     }
     const { container } = render(<FeatureCard icon="laptop" title="Apps" />);
@@ -211,7 +301,16 @@ describe('FeatureCard takes the approved card', () => {
     expect(has(title, 'margin:0')).toBe(true);
     expect(has(title, 'letter-spacing:var(--tracking-tight)')).toBe(true);
     expect(has(bodyOf(FEATURE, '.ef-feature-card__body'), 'line-height:var(--leading-normal)')).toBe(true);
-    expect(has(bodyOf(FEATURE, '.ef-feature-card:not([data-tone]) .ef-feature-card__body'), 'color:var(--text-secondary)')).toBe(true);
+    expect(
+      has(bodyOf(FEATURE, '.ef-feature-card:not([data-tone]) .ef-feature-card__body'), 'color:var(--text-secondary)'),
+    ).toBe(true);
+  });
+  it('on the dark band a plain card is a band tile: its body takes the tile ink, not the secondary ink', () => {
+    const body = bodyOf(
+      'components/marketing/Section.jsx',
+      '.ef-section[data-tone="band-dark"] .ef-feature-card:not([data-tone]) .ef-feature-card__body',
+    );
+    expect(has(body, 'color:inherit')).toBe(true);
   });
 });
 
@@ -227,8 +326,14 @@ describe('the contrast gate', () => {
   it('measures the soon-accent and sample words in all four modes', () => {
     const report = spawnSync('python3', ['scripts/check_contrast.py'], { encoding: 'utf8' }).stdout;
     for (const mode of ['light', 'dark', 'increased', 'increased-dark']) {
-      expect(report, mode).toMatch(new RegExp(`ok\\s+${mode}\\s+--accent-subtle-fg\\s+on --accent-subtle\\s+[\\d.]+:1\\s+\\(min 4\\.5, Badge soon-accent`));
-      expect(report, mode).toMatch(new RegExp(`ok\\s+${mode}\\s+--text-muted\\s+on --surface-page\\s+[\\d.]+:1\\s+\\(min 4\\.5, Badge sample`));
+      expect(report, mode).toMatch(
+        new RegExp(
+          `ok\\s+${mode}\\s+--accent-subtle-fg\\s+on --accent-subtle\\s+[\\d.]+:1\\s+\\(min 4\\.5, Badge soon-accent`,
+        ),
+      );
+      expect(report, mode).toMatch(
+        new RegExp(`ok\\s+${mode}\\s+--text-muted\\s+on --surface-page\\s+[\\d.]+:1\\s+\\(min 4\\.5, Badge sample`),
+      );
     }
   });
 });

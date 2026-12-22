@@ -97,6 +97,46 @@ export function BadgeDemo() {
   );
 }
 
+// @demo Badge On a product page
+export function BadgePageDemo() {
+  const { Badge, Icon } = window.EfolusiDesignSystem_4ffc3d;
+  return (
+    <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
+      <Badge variant="soon" size="page" />
+      <Badge variant="soon-accent" size="page" />
+      <Badge variant="soon-accent" size="page" lang="id" />
+      <Badge variant="success" size="page"><Icon name="check" size={12} data-icon="inline-start" />Free</Badge>
+      <Badge variant="secondary" size="page">v1.0.0</Badge>
+      <Badge variant="sample" size="page">Sample output</Badge>
+    </div>
+  );
+}
+
+// @demo Card On a product page
+export function CardPageDemo() {
+  const { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Badge, Icon } = window.EfolusiDesignSystem_4ffc3d;
+  return (
+    <div style={{ display: 'grid', gap: 24, gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,16rem),1fr))', width: '100%' }}>
+      <a href="#card-page" style={{ display: 'block', color: 'inherit', textDecoration: 'none', borderRadius: 'var(--radius-lg)' }}>
+        <Card size="page" interactive>
+          <CardHeader>
+            <CardTitle as="h3">Komando</CardTitle>
+            <CardDescription>Servers, databases, clusters, VPNs and secrets behind one safe command line.</CardDescription>
+          </CardHeader>
+          <CardContent style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>Visit the site<Icon name="arrow-up-right" size={16} /></CardContent>
+        </Card>
+      </a>
+      <Card size="page">
+        <CardHeader>
+          <CardTitle as="h3">Kidstream</CardTitle>
+          <CardDescription>Videos for children from a list their parents approved.</CardDescription>
+        </CardHeader>
+        <CardFooter><Badge variant="soon-accent" size="page" /></CardFooter>
+      </Card>
+    </div>
+  );
+}
+
 // @demo Card Header, body, footer
 export function CardDemo() {
   const { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Badge, Button, Icon } = window.EfolusiDesignSystem_4ffc3d;

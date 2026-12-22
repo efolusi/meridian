@@ -26,6 +26,23 @@ export function ButtonSizes() {
   );
 }
 
+// @demo Button On a product page
+export function ButtonPage() {
+  const { Button } = window.EfolusiDesignSystem_4ffc3d;
+  return (
+    <div style={{ display: 'grid', gap: 16 }}>
+      <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', alignItems: 'center' }}>
+        <Button size="page" iconLeft="mail">Contact us</Button>
+        <Button size="page" variant="secondary" iconLeft="log-in">Sign in</Button>
+      </div>
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+        <Button size="page-sm" iconLeft="mail">Contact us</Button>
+        <Button size="page-sm" variant="secondary" iconLeft="log-in">Sign in</Button>
+      </div>
+    </div>
+  );
+}
+
 // @demo Button Arrow bubble
 export function ButtonBubble() {
   const { Button } = window.EfolusiDesignSystem_4ffc3d;

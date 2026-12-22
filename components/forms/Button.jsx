@@ -31,11 +31,12 @@ const CSS = `
 /* The two buttons of the approved product pages: 48px and 40px, 12px and 10px corners. page-sm reads the
    40px control height, so it is 44px on a touch screen. A primary has no edge there (the accent edge returns when more
    contrast is asked for); a secondary sits on the card ground with the strong edge, and hover and press turn only that
-   edge to the muted ink. The pages also raise the primary with a shadow and press to 0.96: neither has a token yet. */
-.ef-btn--page{height:var(--space-12);padding:0 var(--space-6);border-radius:var(--radius-md-minus);font-size:var(--text-lg)}
-.ef-btn--page-sm{height:var(--control-h-md-plus);padding:0 var(--space-4);border-radius:var(--radius-sm);font-size:var(--text-md)}
+   edge to the muted ink. A pressed primary keeps the hover ground. The pages also raise the primary with a shadow and press to 0.96: neither has a token yet. */
+.ef-btn--page{height:var(--space-12);padding:0 var(--space-6);border-radius:var(--radius-md-minus);font-size:var(--text-lg);line-height:1}
+.ef-btn--page-sm{height:var(--control-h-md-plus);padding:0 var(--space-4);border-radius:var(--radius-sm);font-size:var(--text-md);line-height:1}
 .ef-btn--primary:is(.ef-btn--page,.ef-btn--page-sm){border-color:transparent}
 @media (prefers-contrast:more){.ef-btn--primary:is(.ef-btn--page,.ef-btn--page-sm){border-color:var(--accent-edge)}}
+.ef-btn--primary:is(.ef-btn--page,.ef-btn--page-sm):not([data-loading]):active{background:var(--accent-hover)}
 .ef-btn--secondary:is(.ef-btn--page,.ef-btn--page-sm){background:var(--surface-card);border-color:var(--border-strong)}
 @media (hover:hover){.ef-btn--secondary:is(.ef-btn--page,.ef-btn--page-sm):hover{background:var(--surface-card);border-color:var(--text-muted)}}
 .ef-btn--secondary:is(.ef-btn--page,.ef-btn--page-sm):active{background:var(--surface-card);border-color:var(--text-muted)}
@@ -50,8 +51,8 @@ const CSS = `
 [data-wrap-buttons] .ef-btn--md:not(.ef-btn--link){height:auto;min-height:var(--control-h-md);padding-block:var(--space-0-5);text-align:center}
 [data-wrap-buttons] .ef-btn--lg:not(.ef-btn--link){height:auto;min-height:var(--control-h-lg);padding-block:var(--space-0-5);text-align:center}
 [data-wrap-buttons] .ef-btn--xl:not(.ef-btn--link){height:auto;min-height:var(--control-h-xl);padding-block:var(--space-0-5);text-align:center}
-[data-wrap-buttons] .ef-btn--page:not(.ef-btn--link){height:auto;min-height:var(--space-12);padding-block:var(--space-0-5);text-align:center}
-[data-wrap-buttons] .ef-btn--page-sm:not(.ef-btn--link){height:auto;min-height:var(--control-h-md-plus);padding-block:var(--space-0-5);text-align:center}
+[data-wrap-buttons] .ef-btn--page:not(.ef-btn--link){height:auto;min-height:var(--space-12);padding-block:var(--space-0-5);line-height:var(--leading-snug);text-align:center}
+[data-wrap-buttons] .ef-btn--page-sm:not(.ef-btn--link){height:auto;min-height:var(--control-h-md-plus);padding-block:var(--space-0-5);line-height:var(--leading-snug);text-align:center}
 .ef-btn--icon,.ef-btn--icon-md{width:var(--control-h-md);height:var(--control-h-md);padding:0}
 .ef-btn--icon-xs{width:var(--control-h-xs);height:var(--control-h-xs);padding:0}
 .ef-btn--icon-sm{width:var(--control-h-sm);height:var(--control-h-sm);padding:0}

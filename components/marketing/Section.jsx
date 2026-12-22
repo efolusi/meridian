@@ -31,6 +31,7 @@ const CSS = `
 .ef-section[data-tone="band-dark"] .ef-btn--ghost{color:var(--tone-band-dark-on-fill)}
 .ef-section[data-tone="band-dark"] .ef-feature-card:not([data-tone]){background:color-mix(in oklch,var(--tone-band-dark-on-fill) 6%,transparent);border-color:color-mix(in oklch,var(--tone-band-dark-on-fill) 16%,transparent);color:var(--tone-band-dark-on-fill)}
 .ef-section[data-tone="band-dark"] .ef-feature-card:not([data-tone]) .ef-feature-card__icon{border-radius:var(--radius-full);background:color-mix(in oklch,var(--tone-band-dark-muted) 18%,transparent);color:var(--tone-band-dark-muted)}
+.ef-section[data-tone="band-dark"] .ef-feature-card:not([data-tone]) .ef-feature-card__body{color:inherit}
 .ef-section[data-tone="band-dark"] .ef-badge--outline{border-color:var(--tone-band-dark-edge);color:var(--tone-band-dark-on-fill)}
 .ef-section[data-tone="band-dark"] .ef-badge--soon{border-color:var(--tone-band-dark-edge);color:var(--tone-band-dark-on-fill)}
 .ef-section[data-tone="band-strong"] .ef-badge--soon{border-color:var(--tone-band-strong-edge);color:var(--tone-band-strong-on-fill)}
