@@ -24,6 +24,10 @@ const CSS = `
 .ef-card--composed[data-size="page"]>img:first-child{border-start-start-radius:var(--radius-lg);border-start-end-radius:var(--radius-lg)}
 .ef-card--composed[data-size="page"]>img:last-child{border-end-start-radius:var(--radius-lg);border-end-end-radius:var(--radius-lg)}
 .ef-card--composed[data-size="page"]>.ef-card__footer{border-end-start-radius:var(--radius-lg);border-end-end-radius:var(--radius-lg)}
+/* The header of a page card: an 18px display title with the description 8px under it, in 14px secondary words. */
+.ef-card--composed[data-size="page"] .ef-card__header{gap:var(--space-2)}
+.ef-card--composed[data-size="page"] .ef-card__title:not(.ef-card__title--display){font-family:var(--font-display);font-size:var(--text-xl);line-height:var(--leading-snug);letter-spacing:var(--tracking-tight)}
+.ef-card--composed[data-size="page"] .ef-card__description{font-size:var(--text-md);line-height:var(--leading-normal);color:var(--text-secondary)}
 .ef-card--interactive[data-size="page"]{transition:transform var(--dur-base) var(--ease-enter),box-shadow var(--dur-base) var(--ease-enter),border-color var(--dur-base) var(--ease-enter)}
 @media (hover:hover){.ef-card--interactive[data-size="page"]:hover{transform:translateY(calc(-1 * var(--space-0-5)));box-shadow:var(--shadow-md);border-color:var(--border-strong)}}
 .ef-card--interactive[data-size="page"]:focus-visible{box-shadow:var(--focus-ring)}

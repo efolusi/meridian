@@ -392,3 +392,32 @@ describe('a filled page badge takes no room for an edge', () => {
     expect(bodyOf(BADGE, '.ef-badge')).toContain('border:1px solid transparent');
   });
 });
+
+describe('the text inside a page card', () => {
+  // All three approved pages set a card's text 8px under its title; the parts above it keep 16px.
+  it('a FeatureCard body sits 8px under its title, the other parts 16px apart', () => {
+    expect(
+      has(bodyOf(FEATURE, '.ef-feature-card__title+.ef-feature-card__body'), 'margin-top:calc(var(--space-2) - var(--space-4))'),
+    ).toBe(true);
+    expect(has(bodyOf(FEATURE, '.ef-feature-card'), 'gap:var(--space-4)')).toBe(true);
+  });
+
+  it('a page Card header sets its description 8px under an 18px display title, in 14px secondary words', () => {
+    expect(has(bodyOf(CARD, '.ef-card--composed[data-size="page"] .ef-card__header'), 'gap:var(--space-2)')).toBe(true);
+    const title = bodyOf(CARD, '.ef-card--composed[data-size="page"] .ef-card__title:not(.ef-card__title--display)');
+    for (const decl of [
+      'font-family:var(--font-display)',
+      'font-size:var(--text-xl)',
+      'line-height:var(--leading-snug)',
+      'letter-spacing:var(--tracking-tight)',
+    ]) {
+      expect(has(title, decl), decl).toBe(true);
+    }
+    const text = bodyOf(CARD, '.ef-card--composed[data-size="page"] .ef-card__description');
+    for (const decl of ['font-size:var(--text-md)', 'line-height:var(--leading-normal)', 'color:var(--text-secondary)']) {
+      expect(has(text, decl), decl).toBe(true);
+    }
+    // An app card keeps its 4px header and its own title and description.
+    expect(has(bodyOf(CARD, '.ef-card__header'), 'gap:var(--space-1)')).toBe(true);
+  });
+});

@@ -33,6 +33,8 @@ a.ef-feature-card:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-feature-card[data-tone="band"] .ef-feature-card__icon{background:var(--tone-band-on-fill);color:var(--tone-band-fill)}
 .ef-feature-card__title{margin:0;font-family:var(--font-display);font-size:var(--text-2xl);font-weight:var(--weight-semibold);line-height:var(--leading-snug);letter-spacing:var(--tracking-tight)}
 .ef-feature-card__body{margin:0;font-size:var(--text-md);line-height:var(--leading-normal)}
+/* The body sits 8px under the title, as on every approved card; the other parts keep the 16px gap. */
+.ef-feature-card__title+.ef-feature-card__body{margin-top:calc(var(--space-2) - var(--space-4))}
 .ef-feature-card:not([data-tone]) .ef-feature-card__body{color:var(--text-secondary)}
 .ef-feature-card>.ef-badge{align-self:flex-start}
 .ef-feature-card__head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3)}
