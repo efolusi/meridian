@@ -31,12 +31,14 @@ const CSS = `
 /* The two buttons of the approved product pages: 48px and 40px, 12px and 10px corners. page-sm reads the
    40px control height, so it is 44px on a touch screen. A primary has no edge there (the accent edge returns when more
    contrast is asked for); a secondary sits on the card ground with the strong edge, and hover and press turn only that
-   edge to the muted ink. A pressed primary keeps the hover ground. The pages also raise the primary with a shadow and press to 0.96: neither has a token yet. */
+   edge to the muted ink. A pressed primary keeps the hover ground. A pressed page button scales to --motion-press-page (0.96);
+   the app sizes keep --motion-press. A primary draws no shadow in any state: the focus ring is its only box-shadow. */
 .ef-btn--page{height:var(--space-12);padding:0 var(--space-6);border-radius:var(--radius-md-minus);font-size:var(--text-lg);line-height:1}
 .ef-btn--page-sm{height:var(--control-h-md-plus);padding:0 var(--space-4);border-radius:var(--radius-sm);font-size:var(--text-md);line-height:1}
 .ef-btn--primary:is(.ef-btn--page,.ef-btn--page-sm){border-color:transparent}
 @media (prefers-contrast:more){.ef-btn--primary:is(.ef-btn--page,.ef-btn--page-sm){border-color:var(--accent-edge)}}
 .ef-btn--primary:is(.ef-btn--page,.ef-btn--page-sm):not([data-loading]):active{background:var(--accent-hover)}
+.ef-btn:is(.ef-btn--page,.ef-btn--page-sm):not([data-loading]):active{transform:scale(var(--motion-press-page))}
 .ef-btn--secondary:is(.ef-btn--page,.ef-btn--page-sm){background:var(--surface-card);border-color:var(--border-strong)}
 @media (hover:hover){.ef-btn--secondary:is(.ef-btn--page,.ef-btn--page-sm):hover{background:var(--surface-card);border-color:var(--text-muted)}}
 .ef-btn--secondary:is(.ef-btn--page,.ef-btn--page-sm):active{background:var(--surface-card);border-color:var(--text-muted)}

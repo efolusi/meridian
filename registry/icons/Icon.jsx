@@ -19,7 +19,7 @@ function warnMissing(name) {
   console.warn('[meridian] <Icon name="' + name + '"> is not a Meridian glyph, so nothing will render. Check the name against the icon gallery, or add ' + name + '.svg to assets/icons/.');
 }
 
-const ICON_SCALE = [8, 12, 16, 20, 24, 32];
+const ICON_SCALE = [8, 12, 16, 20, 22, 24, 32];
 // Sizes on the scale come from tokens/base.css; any other size is set through the CSSOM, never a style attribute.
 const useIsoLayoutEffect = typeof window === 'undefined' ? React.useEffect : React.useLayoutEffect;
 function useOffScaleSize(ref, size) {

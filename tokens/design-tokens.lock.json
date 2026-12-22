@@ -1,12 +1,12 @@
 {
   "repo": "https://github.com/efolusi/design-tokens",
-  "ref": "v0.16.0",
-  "commit": "81f2a9baab264074cd4c2dacc7dc12b6494622dd",
+  "ref": "v0.17.0",
+  "commit": "a7fa69b9f1094f668980fec66807ce794df8e972",
   "files": {
-    "tokens.json": "90df7a741485d98dde95bed2cb57630e06a5f35e159ceefc37356dfa8f147079",
+    "tokens.json": "dcf8bbf3d758d86679c5b3b480a261eecd6a25686d78357728868deb1bffa283",
     "tokens/colors.css": "91adb2f26b1fe9a80aa380ec6b97679eab9b67f1afc382f785fd28a66474cec3",
     "tokens/typography.css": "b396c2d3584addd3925eceb4fa4df1e8f0ccf82945e8d384e45db16af7983644",
-    "tokens/spacing.css": "69232d5719410ef1c79a73e16dfd55393104dc386a693129753cfad8da69ef84",
-    "tokens/effects.css": "a68b28bac684b866f82b979c5864133f2373e552e14028e75cac07a05d43b604"
+    "tokens/spacing.css": "9e0467c09bfbae7f68c44c6b177c53460ae6523a72a0ed42f9f4c9539d261cd5",
+    "tokens/effects.css": "b2a514961ae74ed8873973b8ed11e20495b88eb84020c180a1b7cb88e3ad8b0a"
   }
 }

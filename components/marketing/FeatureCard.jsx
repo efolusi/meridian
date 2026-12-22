@@ -4,8 +4,7 @@ import { injectEfCss } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
 
 // The card of the approved product pages: 22px corners, the small shadow, 32px padding (24px on a phone), a 48px icon disc
-// in the accent tint. The pages round that disc 14px and draw a 22px glyph; neither is on its scale (radius, icon), so the
-// disc keeps 16px corners and a 20px glyph until design-tokens has those steps.
+// in the accent tint with 14px corners (--radius-disc) and a 22px glyph (--icon-disc).
 // Every card keeps a 1px edge: some tone fills sit near the page colour in one theme. The older tones draw
 // --border-default; the card tones draw their own outline token, measured against the page in design-tokens.
 const CARD_TONES = ['cocoa', 'copper', 'sand', 'olive'];
@@ -29,7 +28,7 @@ const CSS = `
 @media (hover:hover){a.ef-feature-card:not([data-tone]):hover{border-color:var(--border-strong)}}
 @media (hover:hover){a.ef-feature-card[data-tone]:hover{color:inherit}}
 a.ef-feature-card:focus-visible{outline:none;box-shadow:var(--focus-ring)}
-.ef-feature-card__icon{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--space-12);height:var(--space-12);border-radius:var(--radius-md);background:var(--accent-subtle);color:var(--accent-subtle-fg)}
+.ef-feature-card__icon{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--space-12);height:var(--space-12);border-radius:var(--radius-disc);background:var(--accent-subtle);color:var(--accent-subtle-fg)}
 .ef-feature-card[data-tone="peach"] .ef-feature-card__icon,.ef-feature-card[data-tone="amber"] .ef-feature-card__icon{background:var(--surface-card);color:var(--text-primary)}
 .ef-feature-card[data-tone="band"] .ef-feature-card__icon{background:var(--tone-band-on-fill);color:var(--tone-band-fill)}
 .ef-feature-card__title{margin:0;font-family:var(--font-display);font-size:var(--text-2xl);font-weight:var(--weight-semibold);line-height:var(--leading-snug);letter-spacing:var(--tracking-tight)}
@@ -59,7 +58,7 @@ export const FeatureCard = React.forwardRef(function FeatureCard(
 ) {
   injectEfCss('ef-css-feature', CSS);
   const Root = href ? 'a' : 'div';
-  const iconNode = icon ? <span className="ef-feature-card__icon" aria-hidden="true"><Icon name={icon} size={20} /></span> : null;
+  const iconNode = icon ? <span className="ef-feature-card__icon" aria-hidden="true"><Icon name={icon} size={22} /></span> : null;
   return (
     <Root
       {...rest}

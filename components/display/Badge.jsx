@@ -21,9 +21,8 @@ const CSS = `
 .ef-badge--soon{background:transparent;border-color:var(--border-strong);color:var(--text-primary);font-weight:var(--weight-semibold)}
 .ef-badge--soon-accent{background:var(--accent-subtle);border-color:var(--accent-subtle-border);color:var(--accent-subtle-fg);font-weight:var(--weight-semibold)}
 .ef-badge--sample{background:transparent;border-style:dashed;border-color:var(--text-muted);color:var(--text-muted)}
-/* The badge of a product page: 24px, semibold. The approved pages pad it 10px and set an icon 6px from the words; the
-   space scale has no 10px or 6px step, so it keeps the 8px padding and 4px gap until design-tokens adds them. */
-.ef-badge[data-size="page"]{height:var(--space-6);font-size:var(--text-xs);font-weight:var(--weight-semibold);line-height:1}
+/* The badge of a product page: 24px, semibold, padded 10px, an icon 6px from the words (design-tokens v0.17.0). */
+.ef-badge[data-size="page"]{height:var(--space-6);padding:0 var(--space-2-5);gap:var(--space-1-5);font-size:var(--text-xs);font-weight:var(--weight-semibold);line-height:1}
 .ef-badge--link[data-size="page"]{height:auto}
 @media (hover:hover){.ef-badge--default:hover{border-color:var(--border-hover)}}
 @media (hover:hover){.ef-badge--solid:hover{background:var(--accent-hover);border-color:var(--accent-edge)}}

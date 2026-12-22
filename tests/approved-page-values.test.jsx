@@ -282,18 +282,25 @@ describe('FeatureCard takes the approved card', () => {
     );
   });
 
-  it('the icon is a 48px disc in the accent tint; the glyph stays 20px (22px is not on the icon scale)', () => {
+  it('the icon is a 48px disc in the accent tint, 14px corners (--radius-disc) and a 22px glyph (--icon-disc)', () => {
     const body = bodyOf(FEATURE, '.ef-feature-card__icon');
     for (const decl of [
       'width:var(--space-12)',
       'height:var(--space-12)',
+      'border-radius:var(--radius-disc)',
       'background:var(--accent-subtle)',
       'color:var(--accent-subtle-fg)',
     ]) {
       expect(has(body, decl), decl).toBe(true);
     }
     const { container } = render(<FeatureCard icon="laptop" title="Apps" />);
-    expect(container.querySelector('.ef-feature-card__icon [data-slot="icon"]').getAttribute('data-size')).toBe('20');
+    const glyph = container.querySelector('.ef-feature-card__icon [data-slot="icon"]');
+    expect(glyph.getAttribute('data-size')).toBe('22');
+    // 22 is on the icon scale now, so its box comes from tokens/base.css and not from a style the CSSOM sets.
+    expect(glyph.getAttribute('style')).toBe(null);
+    expect(readFileSync('tokens/base.css', 'utf8')).toContain(
+      '[data-slot="icon"][data-size="22"]{width:var(--icon-disc);height:var(--icon-disc)}',
+    );
   });
 
   it('the title has the display tracking and no extra top margin; the body is 14px at 1.5 in the secondary ink', () => {
@@ -335,5 +342,32 @@ describe('the contrast gate', () => {
         new RegExp(`ok\\s+${mode}\\s+--text-muted\\s+on --surface-page\\s+[\\d.]+:1\\s+\\(min 4\\.5, Badge sample`),
       );
     }
+  });
+});
+
+describe('design-tokens v0.17.0: the page values that had no token', () => {
+  it('a page badge pads 10px (--space-2-5) and sets an icon 6px (--space-1-5) from its words; an app badge keeps 8px and 4px', () => {
+    const body = bodyOf(BADGE, '.ef-badge[data-size="page"]');
+    expect(has(body, 'padding:0 var(--space-2-5)')).toBe(true);
+    expect(has(body, 'gap:var(--space-1-5)')).toBe(true);
+    const base = bodyOf(BADGE, '.ef-badge');
+    expect(has(base, 'padding:0 var(--space-2)')).toBe(true);
+    expect(has(base, 'gap:var(--gap-label-icon-sm)')).toBe(true);
+  });
+
+  it('a pressed page button scales to --motion-press-page (0.96); a loading one does not move; app sizes keep --motion-press', () => {
+    const css = cssOf(BUTTON);
+    expect(css).toContain(
+      '.ef-btn:is(.ef-btn--page,.ef-btn--page-sm):not([data-loading]):active{transform:scale(var(--motion-press-page))}',
+    );
+    expect(has(bodyOf(BUTTON, '.ef-btn:active'), 'transform:scale(var(--motion-press))')).toBe(true);
+  });
+
+  it('the vendored tokens carry the five values', () => {
+    const spacing = readFileSync('tokens/spacing.css', 'utf8');
+    for (const decl of ['--space-1-5: 6px;', '--space-2-5: 10px;', '--radius-disc: 14px;', '--icon-disc: 22px;']) {
+      expect(spacing, decl).toContain(decl);
+    }
+    expect(readFileSync('tokens/effects.css', 'utf8')).toContain('--motion-press-page: 0.96;');
   });
 });
