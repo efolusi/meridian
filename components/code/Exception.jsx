@@ -24,6 +24,7 @@ const CSS = `
 .ef-exception__src{margin:0 var(--space-4) var(--space-3);border:1px solid var(--border-default);border-radius:var(--radius-sm);background:var(--surface-subtle);overflow:hidden}
 .ef-exception__srchead{display:flex;align-items:center;gap:var(--space-2);padding:var(--space-2) var(--space-3);border-bottom:1px solid var(--border-default);font-family:var(--font-mono);font-size:var(--text-2xs);color:var(--text-muted)}
 .ef-exception__code{margin:0;padding:var(--space-2) 0;font-family:var(--font-mono);font-size:var(--text-xs);line-height:1.7;color:var(--text-secondary);overflow-x:auto}
+.ef-exception__code:focus-visible{outline:2px solid var(--focus-ring-color);outline-offset:-2px}
 .ef-exception__ln{display:flex;padding:0 var(--space-3);border-inline-start:2px solid transparent;white-space:pre}
 .ef-exception__ln--active{border-inline-start-color:var(--status-danger-solid);background:var(--status-danger-bg);color:var(--status-danger-text)}
 .ef-exception__no{flex:none;width:34px;color:var(--text-muted);user-select:none}
@@ -58,7 +59,8 @@ export function Exception({ type = 'Error', message, frames = [], source, defaul
         {source ? (
           <div className="ef-exception__src">
             <div className="ef-exception__srchead"><Icon name="file-text" size={12} />{source.title}</div>
-            <pre className="ef-exception__code">
+            {/* It scrolls sideways, so a keyboard reaches it; while the trace is closed it is clipped and out of the tab order. */}
+            <pre className="ef-exception__code" tabIndex={open ? 0 : -1} role="group" aria-label={source.title || 'Source'}>
               {(source.lines || []).map((l, i) => (
                 <span key={i} className={`ef-exception__ln${l.active ? ' ef-exception__ln--active' : ''}`}>
                   <span className="ef-exception__no">{l.no}</span>{l.text}{'\n'}

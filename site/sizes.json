@@ -1,16 +1,16 @@
 {
   "totals": {
     "@efolusi/meridian": {
-      "bytes": 406438,
-      "gzip": 93450
+      "bytes": 406498,
+      "gzip": 93469
     },
     "dist/components.css": {
-      "bytes": 320223,
-      "gzip": 44823
+      "bytes": 320320,
+      "gzip": 44831
     },
     "_ds_bundle.js": {
-      "bytes": 1044086,
-      "gzip": 195303
+      "bytes": 1044275,
+      "gzip": 195334
     }
   },
   "modules": [
@@ -333,8 +333,8 @@
       "exports": [
         "Exception"
       ],
-      "bytes": 49671,
-      "gzip": 8275
+      "bytes": 49731,
+      "gzip": 8308
     },
     {
       "module": "code/Terminal.js",
