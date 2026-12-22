@@ -35,6 +35,16 @@ describe('Badge variant="soon"', () => {
     expect(screen.getByText('Segera hadir').className).toBe('ef-badge ef-badge--soon');
   });
 
+  it('says "Segera hadir" when the badge is in Indonesian, and keeps lang on the element', () => {
+    render(<Badge variant="soon" lang="id" />);
+    const mark = screen.getByText('Segera hadir');
+    expect(mark.getAttribute('lang')).toBe('id');
+    render(<Badge variant="soon" lang="id-ID" />);
+    expect(screen.getAllByText('Segera hadir')).toHaveLength(2);
+    render(<Badge variant="soon" lang="fr" />);
+    expect(screen.getAllByText('Coming soon').length).toBeGreaterThan(0);
+  });
+
   it('other variants still draw nothing of their own words', () => {
     const { container } = render(<Badge variant="outline" />);
     expect(container.textContent).toBe('');

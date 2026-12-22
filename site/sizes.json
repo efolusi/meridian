@@ -1,16 +1,16 @@
 {
   "totals": {
     "@efolusi/meridian": {
-      "bytes": 406498,
-      "gzip": 93469
+      "bytes": 406621,
+      "gzip": 93522
     },
     "dist/components.css": {
       "bytes": 320320,
       "gzip": 44831
     },
     "_ds_bundle.js": {
-      "bytes": 1044275,
-      "gzip": 195334
+      "bytes": 1044533,
+      "gzip": 195481
     }
   },
   "modules": [
@@ -521,8 +521,8 @@
       "exports": [
         "Badge"
       ],
-      "bytes": 976,
-      "gzip": 553
+      "bytes": 1088,
+      "gzip": 621
     },
     {
       "module": "display/Card.js",
@@ -1345,8 +1345,8 @@
       "exports": [
         "SideNav"
       ],
-      "bytes": 75471,
-      "gzip": 16514
+      "bytes": 75592,
+      "gzip": 16578
     },
     {
       "module": "navigation/Sidebar.js",

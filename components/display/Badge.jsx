@@ -35,6 +35,18 @@ export function badgeVariants({ variant = 'default', className = '' } = {}) {
   return `ef-badge ef-badge--${variant}${className ? ' ' + className : ''}`;
 }
 
+// One form per language on every product page; other languages fall back to English.
+const SOON = { en: 'Coming soon', id: 'Segera hadir' };
+function soonWords(lang) {
+  return (
+    SOON[
+      String(lang || 'en')
+        .slice(0, 2)
+        .toLowerCase()
+    ] ?? SOON.en
+  );
+}
+
 export const Badge = React.forwardRef(function Badge(
   { variant = 'default', asChild = false, children, className, ...props },
   ref,
@@ -55,7 +67,7 @@ export const Badge = React.forwardRef(function Badge(
 
   return (
     <span {...props} ref={ref} data-slot="badge" className={classes}>
-      {children ?? (variant === 'soon' ? 'Coming soon' : null)}
+      {children ?? (variant === 'soon' ? soonWords(props.lang) : null)}
     </span>
   );
 });
