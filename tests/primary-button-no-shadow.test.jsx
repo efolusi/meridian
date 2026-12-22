@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { componentRules } from './helpers/component-css.mjs';
 
 // A primary Button draws no shadow in any state (rest, hover, focus, pressed, disabled, loading), at the page sizes and
-// at the app sizes. The approved pages raised it with a shadow; the owner asked for it to go, and design-tokens has no
+// at the app sizes. The approved pages raised it with a shadow, dropped after the approval; design-tokens has no
 // raised-action token. The focus ring is the one box-shadow a primary may draw.
 const OTHER_VARIANTS = /\.ef-btn--(secondary|ghost|danger|brand|link|band)(?![\w-])/;
 const BUTTON_CLASS = /\.ef-btn(?![\w-])|\.ef-btn--[\w-]+/;
