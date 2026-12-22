@@ -35,16 +35,14 @@ export function badgeVariants({ variant = 'default', className = '' } = {}) {
   return `ef-badge ef-badge--${variant}${className ? ' ' + className : ''}`;
 }
 
-// One form per language on every product page; other languages fall back to English.
+// One form per language on every product page; another language falls back to the English words, marked as English.
 const SOON = { en: 'Coming soon', id: 'Segera hadir' };
 function soonWords(lang) {
-  return (
-    SOON[
-      String(lang || 'en')
-        .slice(0, 2)
-        .toLowerCase()
-    ] ?? SOON.en
-  );
+  const code = String(lang || 'en')
+    .split('-')[0]
+    .toLowerCase();
+  if (SOON[code]) return SOON[code];
+  return lang ? <span lang="en">{SOON.en}</span> : SOON.en;
 }
 
 export const Badge = React.forwardRef(function Badge(

@@ -41,8 +41,10 @@ describe('Badge variant="soon"', () => {
     expect(mark.getAttribute('lang')).toBe('id');
     render(<Badge variant="soon" lang="id-ID" />);
     expect(screen.getAllByText('Segera hadir')).toHaveLength(2);
-    render(<Badge variant="soon" lang="fr" />);
-    expect(screen.getAllByText('Coming soon').length).toBeGreaterThan(0);
+    const { container } = render(<Badge variant="soon" lang="fr" />);
+    expect(container.querySelector('[lang="fr"] [lang="en"]').textContent).toBe('Coming soon');
+    render(<Badge variant="soon" lang="ido" />);
+    expect(screen.getAllByText('Segera hadir')).toHaveLength(2);
   });
 
   it('other variants still draw nothing of their own words', () => {

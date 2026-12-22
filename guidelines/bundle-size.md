@@ -13,9 +13,9 @@ CSS is not counted per component: `styles.css` ships every component style in on
 
 | File | Size | Gzip |
 | --- | ---: | ---: |
-| `@efolusi/meridian` | 397.1 kB | 91.3 kB |
+| `@efolusi/meridian` | 397.2 kB | 91.3 kB |
 | `dist/components.css` | 312.8 kB | 43.8 kB |
-| `_ds_bundle.js` | 1020.1 kB | 190.9 kB |
+| `_ds_bundle.js` | 1020.2 kB | 191.0 kB |
 
 The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the zero-build CDN bundle, which also carries each component's CSS. The root import is minified; the CSS and the CDN bundle are measured as shipped.
 
@@ -148,7 +148,7 @@ The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the
 | `navigation/PageControl.js` | PageControl | 0.7 kB | 0.4 kB |
 | `navigation/Pagination.js` | Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis | 48.8 kB | 8.1 kB |
 | `navigation/SegmentedControl.js` | SegmentedControl | 47.2 kB | 7.9 kB |
-| `navigation/SideNav.js` | SideNav | 73.8 kB | 16.2 kB |
+| `navigation/SideNav.js` | SideNav | 73.9 kB | 16.2 kB |
 | `navigation/Sidebar.js` | SidebarProvider, Sidebar, SidebarTrigger, SidebarRail, SidebarInset, SidebarHeader, SidebarFooter, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarMenu, SidebarMenuItem, SidebarMenuSub, SidebarMenuSubItem, SidebarInput, SidebarSeparator, SidebarGroupLabel, SidebarGroupAction, SidebarMenuButton, SidebarMenuAction, SidebarMenuBadge, SidebarMenuSubButton, SidebarMenuSkeleton | 55.5 kB | 10.5 kB |
 | `navigation/SkipLink.js` | SkipLink | 0.7 kB | 0.5 kB |
 | `navigation/Steps.js` | Steps | 47.6 kB | 7.9 kB |
