@@ -33,8 +33,10 @@ place with `variant="soon"`: it says "Coming soon" when it has no children and
 edge and its ink; it keeps that ground and ink on any card or band. Beside a card title, pass either one as the `badge` of a `FeatureCard`. A result that
 is an example, not real data, takes `variant="sample"`: a dashed outline in the muted ink.
 
-On a product page, pass `size="page"` to every badge: 24px tall with semibold words, the badge of the approved
-product pages. It sets `data-size="page"` on the root; write that attribute yourself on markup made with
+On a product page, pass `size="page"` to every badge: 24px tall with semibold words, 10px at the sides
+(`--space-2-5`) and an icon 6px from the words (`--space-1-5`), the badge of the approved product pages. A filled
+one (`success`, `accent`, `secondary` and the other variants with no visible edge) takes no room for an edge, as the
+pages draw it; its forced-colours edge is an inset outline. It sets `data-size="page"` on the root; write that attribute yourself on markup made with
 `badgeVariants`. Without it a badge is the 20px app badge, as before. Do not write `ef-badge--success`, `ef-badge--brand`,
 `ef-badge--accent` or `ef-badge--warning` on a default Badge by hand.
 
