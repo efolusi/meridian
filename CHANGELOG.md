@@ -1,5 +1,24 @@
 # Changelog
 
+## v2.16.0 - 2026-12-22
+
+**Meridian 2.16.0 brings the command lines of a product page: an install line on the page, a larger terminal, a question that waits for an answer, and a "Coming soon" mark.**
+
+New props and values on `Terminal`, `Badge` and `FeatureCard`, and two accessibility fixes. Nothing is removed or renamed, and a component used without the new props draws as before, except the live caret of `Terminal`, which now stops blinking after five seconds. Semver level: MINOR. Tokens unchanged, vendored at v0.16.0.
+
+- **`Terminal variant="quiet"`: a command line on the page itself**, such as the install line under a hero. No window head (a `host` still names the log for screen readers), the sunken page ground, the default edge and the page inks, so it follows the theme. Every quiet ink and its focus outline are measured on `--surface-sunken` in light, dark and both increased-contrast tables.
+- **`Terminal size="display"`: the larger body of a terminal that is the picture of a section.** More padding, and 14 px text from 768 px. The caret is sized in em, so it follows the text. It combines with `quiet`.
+- **`Terminal` line type `question`: a prompt waiting for an answer**, such as `Continue? [y/N]`. No `$` sign; the brightest code ink, semibold (the primary page ink when quiet). When it is the last line of a `live` terminal, the caret waits on that line, after the question. The caret is hidden from screen readers.
+- **The `Terminal` caret stops blinking after five seconds (WCAG 2.2.2).** It blinked forever; it now blinks once a second, five times, and rests visible. Under reduced motion it rests from the start.
+- **`Badge variant="soon"`: the mark of a part that is not built yet.** It says "Coming soon" when it has no children; other words, such as a translation, go in as children. An outline: no ground, the strong edge and the primary ink, semibold. On a toned `FeatureCard` or `PostCard` and on the `Section` bands it takes the edge and ink of that tone. Its words are in the contrast gate on every surface, card tone and band, in all four modes.
+- **`FeatureCard` takes a `badge`.** It sits in a row with the icon, at the end, above the title. A card without one draws the markup it drew before.
+- **`Exception`: the source excerpt takes focus.** It scrolls sideways and a keyboard could not reach it (WCAG 2.1.1). While the trace is open it is in the tab order, named by its file (or "Source"), with an inset outline in the focus ring colour; while the trace is closed it is clipped and out of the tab order.
+- **Checks that keep it.** The reduced-motion check proves in Chromium that the caret blinks five times over 5 s and rests visible, and that it does not blink under reduce. Unit tests pin each new part.
+
+**What a consumer does.** Bump all five packages to 2.16.0 (they move in lockstep). A page that uses none of the new parts changes nothing; a terminal with a live caret stops blinking after five seconds. A product page that drew its own install line, hero terminal, `[y/N]` prompt or "Coming soon" pill uses `Terminal variant="quiet"`, `size="display"`, the `question` line and `Badge variant="soon"` (in a `FeatureCard`, as its `badge`), then deletes its own CSS for them. A card that held `<Badge variant="outline">Coming soon</Badge>` as a child can pass `badge={<Badge variant="soon" />}` instead; the mark then sits in the row with the icon.
+
+**Rollback.** Pin the five packages back to 2.15.0. The production site deploys from the tag, so rolling it back is running the production deploy workflow on the tag `v2.15.0`.
+
 ## v2.15.0 - 2026-12-22
 
 **Meridian 2.15.0 brings the rest of a product landing page: a stage behind the hero drawing, and a dark band for the apps or plans further down.**
