@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
-// The brand focus ring in Meridian's base layer (MD342). A page that writes its own button, link, field or summary and
+// The brand focus ring in Meridian's base layer. A page that writes its own button, link, field or summary and
 // has no :focus-visible rule of its own got the browser ring; a page that copied `outline:none` plus the ring lost it in
 // forced colours. One rule in tokens/base.css draws it for every focusable element: a transparent 2px outline, which
 // forced colours paint in a system colour, under the --focus-ring box-shadow, with a fallback when the token is missing.

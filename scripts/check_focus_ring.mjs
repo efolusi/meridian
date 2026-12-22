@@ -1,5 +1,5 @@
 // Real Chromium: the brand focus ring on every focusable element, in light, dark, more contrast (light and dark) and
-// forced colours (MD342). tokens/base.css draws `outline:2px solid transparent` under `box-shadow:var(--focus-ring)` on
+// forced colours. tokens/base.css draws `outline:2px solid transparent` under `box-shadow:var(--focus-ring)` on
 // every focusable element; a component keeps its own rule. This walks a page of plain elements (a link, a button, an
 // input, a select, a textarea, a summary, a tabindex region) and Meridian parts (Button at an app and a page size, a
 // link Badge, an Accordion trigger, a linked FeatureCard), some on a cocoa card and on the dark band, by the keyboard.

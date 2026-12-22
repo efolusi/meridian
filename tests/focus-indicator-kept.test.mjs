@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { componentRules } from './helpers/component-css.mjs';
 
-// No component removes the focus indicator (MD342). A rule that turns the outline off (`outline:none` or `outline:0`)
+// No component removes the focus indicator. A rule that turns the outline off (`outline:none` or `outline:0`)
 // either draws the ring in the same rule, or names here the rule in the same file that draws it for that element: the
 // group around an inner field (`:focus-within`), the highlighted row of a list, the thumb of a slider, the dot of a
 // page control. Every other element keeps the base ring of tokens/base.css. A new `outline:none` fails until it is
