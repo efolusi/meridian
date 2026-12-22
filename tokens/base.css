@@ -53,7 +53,14 @@ p{margin:0}
    unlayered on purpose: the :where(a) default above is unlayered too and would beat a layered component rule. */
 :where(p, dd, blockquote, figcaption, li, td, caption, label, .ef-alert__description) a:where(:not([class]):not(:is(nav, [role=navigation], [role=menu], [role=menubar], [role=tablist], [role=toolbar]) *)){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
 :where(p, dd, blockquote, figcaption, li, td, caption, label, .ef-alert__description) a:where(:not([class]):not(:is(nav, [role=navigation], [role=menu], [role=menubar], [role=tablist], [role=toolbar]) *)):hover{text-decoration-thickness:2px}
-:where(a:focus-visible){outline:none;box-shadow:var(--focus-ring);border-radius:var(--radius-sm)}
+/* The brand focus ring on every focusable element (MD342), so a page that writes its own link, button, field or summary
+   gets the ring without a :focus-visible rule of its own, never the browser ring. The 2px outline is transparent: it
+   draws nothing beside the ring, and forced colours, which drop every box-shadow, paint it in a system colour. The
+   fallback is the light ring of the tokens, for a page that loads this file without the colour tokens. tabindex="-1"
+   is left out: a region that takes focus from a script (a main, a dialog) is not a control. Zero specificity: every
+   component's own focus rule wins. The browser check is scripts/check_focus_ring.mjs. */
+:where(a,area[href],button,input:not([type="hidden"]),select,textarea,summary,[tabindex]:not([tabindex="-1"]),[contenteditable]:not([contenteditable="false"])):focus-visible{outline:2px solid transparent;outline-offset:2px;box-shadow:var(--focus-ring,0 0 0 2px #FFFFFF,0 0 0 4px #7A4E2B)}
+:where(a:focus-visible){border-radius:var(--radius-sm)}
 code,pre,kbd{font-family:var(--font-mono)}
 ::selection{background:var(--brand-100);color:var(--cocoa-900)}
 *,*::before,*::after{box-sizing:border-box}

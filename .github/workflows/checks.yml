@@ -95,6 +95,8 @@ jobs:
         run: '"$RUNNER_TEMP/pw-node" scripts/check_reduced_motion.mjs'
       - name: Menus take focus, answer the keyboard and keep text clear of the mark
         run: '"$RUNNER_TEMP/pw-node" scripts/check_menu_focus.mjs'
+      - name: Every focusable element draws the brand ring, never the browser ring, in light, dark, more contrast and forced colours
+        run: '"$RUNNER_TEMP/pw-node" scripts/check_focus_ring.mjs'
       - name: The SideNav account menu is as wide as its card and its rows, stays on screen, and its choice rows have no ground
         run: '"$RUNNER_TEMP/pw-node" scripts/check_sidenav_menu.mjs'
       - name: A long Alert action label wraps inside the card, and a short one keeps the Button's size
