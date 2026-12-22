@@ -19,6 +19,12 @@ const CSS = `
 .ef-badge--brand{background:var(--cream-50);border-color:transparent;color:var(--cocoa-700)}
 .ef-badge--solid{background:var(--accent);border-color:var(--accent-edge);color:var(--accent-contrast)}
 .ef-badge--soon{background:transparent;border-color:var(--border-strong);color:var(--text-primary);font-weight:var(--weight-semibold)}
+.ef-badge--soon-accent{background:var(--accent-subtle);border-color:var(--accent-subtle-border);color:var(--accent-subtle-fg);font-weight:var(--weight-semibold)}
+.ef-badge--sample{background:transparent;border-style:dashed;border-color:var(--text-muted);color:var(--text-muted)}
+/* The badge of a product page: 24px, semibold. The approved pages pad it 10px and set an icon 6px from the words; the
+   space scale has no 10px or 6px step, so it keeps the 8px padding and 4px gap until design-tokens adds them. */
+.ef-badge[data-size="page"]{height:var(--space-6);font-size:var(--text-xs);font-weight:var(--weight-semibold);line-height:1}
+.ef-badge--link[data-size="page"]{height:auto}
 @media (hover:hover){.ef-badge--default:hover{border-color:var(--border-hover)}}
 @media (hover:hover){.ef-badge--solid:hover{background:var(--accent-hover);border-color:var(--accent-edge)}}
 @media (hover:hover){.ef-badge--secondary:hover,.ef-badge--outline:hover,.ef-badge--ghost:hover{background:var(--surface-sunken)}}
@@ -34,6 +40,7 @@ const CSS = `
 export function badgeVariants({ variant = 'default', className = '' } = {}) {
   return `ef-badge ef-badge--${variant}${className ? ' ' + className : ''}`;
 }
+const SAYS_SOON = ['soon', 'soon-accent'];
 
 // One form per language on every product page; another language falls back to the English words, marked as English.
 const SOON = { en: 'Coming soon', id: 'Segera hadir' };
@@ -46,17 +53,19 @@ function soonWords(lang) {
 }
 
 export const Badge = React.forwardRef(function Badge(
-  { variant = 'default', asChild = false, children, className, ...props },
+  { variant = 'default', size = 'default', asChild = false, children, className, ...props },
   ref,
 ) {
   injectEfCss('ef-css-badge', CSS);
   const classes = badgeVariants({ variant, className });
+  const sized = size === 'page' ? { 'data-size': 'page' } : null;
 
   if (asChild) {
     const child = React.Children.only(children);
     return React.cloneElement(child, {
       ...props,
       ...child.props,
+      ...sized,
       ref: mergeRefs(ref, child.ref),
       'data-slot': 'badge',
       className: `${classes}${child.props.className ? ' ' + child.props.className : ''}`,
@@ -64,8 +73,8 @@ export const Badge = React.forwardRef(function Badge(
   }
 
   return (
-    <span {...props} ref={ref} data-slot="badge" className={classes}>
-      {children ?? (variant === 'soon' ? soonWords(props.lang) : null)}
+    <span {...props} {...sized} ref={ref} data-slot="badge" className={classes}>
+      {children ?? (SAYS_SOON.includes(variant) ? soonWords(props.lang) : null)}
     </span>
   );
 });

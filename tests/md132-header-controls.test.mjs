@@ -155,6 +155,7 @@ describe('no button relies on a product reset for its border or background', () 
 // they are shown at rest where nothing hovers (tests/hover-reveal-touch.test.mjs).
 const hoverAllowed = {
   'components/forms/Button.jsx .ef-btn--primary[data-loading]:is(:hover,:active)': 'resets the primary fill while loading, for hover and for press; it undoes a fill, it adds none',
+  'components/forms/Button.jsx .ef-btn--primary[data-loading]:is(.ef-btn--page,.ef-btn--page-sm):is(:hover,:active)': 'keeps the page primary without an edge while loading, for hover and for press; it undoes the edge the reset above sets, it adds none',
 }
 
 const withoutHoverQueries = outsideHover

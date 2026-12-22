@@ -1,12 +1,12 @@
 # FeatureCard
 
-Use `FeatureGrid` with three `FeatureCard`s to say what a product is about at a glance. Give a card an `href` and the whole card is the link; `cta` adds the link label with an arrow. The `tone` fills (`peach`, `band`, `amber`) are the same for every product, from the `--tone-*` tokens; use each once per grid. Every card keeps a 1px hairline, so it reads as a shape on the page in every theme.
+Use `FeatureGrid` with three `FeatureCard`s to say what a product is about at a glance. Give a card an `href` and the whole card is the link; `cta` adds the link label with an arrow. The `tone` fills (`peach`, `band`, `amber`) are the same for every product, from the `--tone-*` tokens; use each once per grid. Every card keeps a 1px hairline, so it reads as a shape on the page in every theme. A card is the card of the approved product pages: 22px corners, the small shadow, 32px padding (24px below 768px), 16px between its parts, and the icon on a 48px disc in the accent tint. A linked card lifts 2px on hover with the medium shadow, and a plain one also takes the strong edge; under reduced motion it does not move.
 
 On a product's marketing page, use the card tones `cocoa`, `copper`, `sand` and `olive`: the same colours in light and dark, so a row of cards shows as many colours in both themes. The icon sits on a round disc in the card's own tone. Give each card in a row its own tone; `cocoa` and `olive` are both dark, so a row with both gives them different icons and titles.
 
 A `CodeBlock` or a `Terminal` inside a card of any tone keeps its own dark surface and inks, in light and dark. Such a card takes no `href`: a link around the copy button is not valid. A `Badge` in a card keeps its own width.
 
-A card for a part that is not built yet keeps its place and says so: pass `badge={<Badge variant="soon" />}`. The mark sits in a row with the icon, at the end, above the title, and takes the edge and ink of the card tone, or of the `Section` band that holds a plain card. Without `badge` the card draws as before.
+A card for a part that is not built yet keeps its place and says so: pass `badge={<Badge variant="soon" size="page" />}` (or `variant="soon-accent"` for the filled mark). The mark sits in a row with the icon, at the end, above the title, and takes the edge and ink of the card tone, or of the `Section` band that holds a plain card. Without `badge` the card draws as before.
 
 ```jsx
 <FeatureCard icon="smartphone" title="Approve from your phone" body="Your phone shows the command; you allow it once." badge={<Badge variant="soon" />} />

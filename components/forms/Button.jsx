@@ -22,11 +22,24 @@ const CSS = `
 .ef-btn[data-loading]:disabled{opacity:1}
 .ef-btn--primary[data-loading]{opacity:1;cursor:progress;pointer-events:auto}
 .ef-btn--primary[data-loading]:is(:hover,:active){background:var(--accent);border-color:var(--accent-edge);transform:none}
+.ef-btn--primary[data-loading]:is(.ef-btn--page,.ef-btn--page-sm):is(:hover,:active){border-color:transparent}
 .ef-btn--sm{height:var(--control-h-sm);padding:0 var(--space-3);font-size:var(--text-sm)}
 .ef-btn--md{height:var(--control-h-md);padding:0 var(--space-4);font-size:var(--text-md)}
 .ef-btn--lg{height:var(--control-h-lg);padding:0 var(--space-5);font-size:var(--text-lg)}
 .ef-btn--xl{height:var(--control-h-xl);padding:0 var(--space-6);font-size:var(--text-lg)}
 .ef-btn--xs{height:var(--control-h-xs);padding:0 9px;font-size:var(--text-xs);gap:var(--gap-label-icon-sm)}
+/* The two buttons of the approved product pages: 48px and 40px, 12px and 10px corners. page-sm reads the
+   40px control height, so it is 44px on a touch screen. A primary has no edge there (the accent edge returns when more
+   contrast is asked for); a secondary sits on the card ground with the strong edge, and hover and press turn only that
+   edge to the muted ink. The pages also raise the primary with a shadow and press to 0.96: neither has a token yet. */
+.ef-btn--page{height:var(--space-12);padding:0 var(--space-6);border-radius:var(--radius-md-minus);font-size:var(--text-lg)}
+.ef-btn--page-sm{height:var(--control-h-md-plus);padding:0 var(--space-4);border-radius:var(--radius-sm);font-size:var(--text-md)}
+.ef-btn--primary:is(.ef-btn--page,.ef-btn--page-sm){border-color:transparent}
+@media (prefers-contrast:more){.ef-btn--primary:is(.ef-btn--page,.ef-btn--page-sm){border-color:var(--accent-edge)}}
+.ef-btn--secondary:is(.ef-btn--page,.ef-btn--page-sm){background:var(--surface-card);border-color:var(--border-strong)}
+@media (hover:hover){.ef-btn--secondary:is(.ef-btn--page,.ef-btn--page-sm):hover{background:var(--surface-card);border-color:var(--text-muted)}}
+.ef-btn--secondary:is(.ef-btn--page,.ef-btn--page-sm):active{background:var(--surface-card);border-color:var(--text-muted)}
+@media (prefers-contrast:more){.ef-btn--secondary:is(.ef-btn--page,.ef-btn--page-sm){border-color:var(--border-control)}}
 /* A container that sets data-wrap-buttons lets a long label wrap inside its Button instead of leaving the container (MD218, MD220, MD221,
    MD224). The Button is nowrap with a fixed height, so a label wider than the row stuck out of it. Inside the container it may wrap,
    with its size's height as the minimum, so a short label looks as it always did. The sm padding is 1px: at compact density sm is 24px
@@ -37,6 +50,8 @@ const CSS = `
 [data-wrap-buttons] .ef-btn--md:not(.ef-btn--link){height:auto;min-height:var(--control-h-md);padding-block:var(--space-0-5);text-align:center}
 [data-wrap-buttons] .ef-btn--lg:not(.ef-btn--link){height:auto;min-height:var(--control-h-lg);padding-block:var(--space-0-5);text-align:center}
 [data-wrap-buttons] .ef-btn--xl:not(.ef-btn--link){height:auto;min-height:var(--control-h-xl);padding-block:var(--space-0-5);text-align:center}
+[data-wrap-buttons] .ef-btn--page:not(.ef-btn--link){height:auto;min-height:var(--space-12);padding-block:var(--space-0-5);text-align:center}
+[data-wrap-buttons] .ef-btn--page-sm:not(.ef-btn--link){height:auto;min-height:var(--control-h-md-plus);padding-block:var(--space-0-5);text-align:center}
 .ef-btn--icon,.ef-btn--icon-md{width:var(--control-h-md);height:var(--control-h-md);padding:0}
 .ef-btn--icon-xs{width:var(--control-h-xs);height:var(--control-h-xs);padding:0}
 .ef-btn--icon-sm{width:var(--control-h-sm);height:var(--control-h-sm);padding:0}
@@ -113,7 +128,7 @@ export function buttonVariants({ variant = 'default', size = 'default', shape = 
 // <button>, the <a> (href) and the consumer's own link (asChild), so a link can never drift from the button in the bubble, its data-turn
 // turn, the spinner or the icon size.
 function renderButtonInner({ size, iconLeft, iconRight, iconBubble, bubble, loading, waiting }, label) {
-  const isz = size === 'xs' || size === 'icon-xs' ? 12 : size === 'sm' || size === 'icon-sm' ? 14 : size === 'lg' || size === 'xl' || size === 'icon-lg' ? 18 : 16;
+  const isz = size === 'xs' || size === 'icon-xs' ? 12 : size === 'sm' || size === 'icon-sm' ? 14 : size === 'lg' || size === 'xl' || size === 'icon-lg' || size === 'page' ? 18 : 16;
   // A bubble draws its own spinner, so the label does not jump when the button loads; where the bubble does not fit, the glyph is a plain trailing icon.
   const trailing = bubble ? null : iconRight || iconBubble;
   const bubbleIcon = size === 'lg' || size === 'xl' ? 20 : 16;

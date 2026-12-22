@@ -117,6 +117,7 @@ const KEEPS_ITS_SHADOW = {
   'components/overlay/DropdownMenu.jsx': 'menu',
   'components/overlay/HoverCard.jsx': 'popover',
   'components/overlay/Popover.jsx': 'popover',
+  'components/marketing/FeatureCard.jsx': 'the card of the approved product pages: --shadow-sm at rest and --shadow-md on hover, the values those pages draw (in dark the elevated pair has a stronger ring than they show)',
 }
 const RAISED_CARDS = ['components/display/Card.jsx', 'components/navigation/Sidebar.jsx']
 

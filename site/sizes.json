@@ -1,16 +1,16 @@
 {
   "totals": {
     "@efolusi/meridian": {
-      "bytes": 406689,
-      "gzip": 93536
+      "bytes": 406800,
+      "gzip": 93604
     },
     "dist/components.css": {
-      "bytes": 320320,
-      "gzip": 44831
+      "bytes": 324718,
+      "gzip": 45699
     },
     "_ds_bundle.js": {
-      "bytes": 1044691,
-      "gzip": 195535
+      "bytes": 1049711,
+      "gzip": 196624
     }
   },
   "modules": [
@@ -521,8 +521,8 @@
       "exports": [
         "Badge"
       ],
-      "bytes": 1160,
-      "gzip": 642
+      "bytes": 1251,
+      "gzip": 691
     },
     {
       "module": "display/Card.js",
@@ -740,8 +740,8 @@
       "exports": [
         "ConfirmDialog"
       ],
-      "bytes": 62573,
-      "gzip": 12716
+      "bytes": 62585,
+      "gzip": 12720
     },
     {
       "module": "feedback/Dialog.js",
@@ -823,8 +823,8 @@
         "AttachmentTrigger",
         "AttachmentGroup"
       ],
-      "bytes": 53847,
-      "gzip": 9726
+      "bytes": 53859,
+      "gzip": 9730
     },
     {
       "module": "files/FileDrop.js",
@@ -868,8 +868,8 @@
       "exports": [
         "Button"
       ],
-      "bytes": 51731,
-      "gzip": 9348
+      "bytes": 51743,
+      "gzip": 9352
     },
     {
       "module": "forms/ButtonGroup.js",
@@ -1345,8 +1345,8 @@
       "exports": [
         "SideNav"
       ],
-      "bytes": 75664,
-      "gzip": 16594
+      "bytes": 75757,
+      "gzip": 16639
     },
     {
       "module": "navigation/Sidebar.js",

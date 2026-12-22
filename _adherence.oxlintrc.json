@@ -81,8 +81,8 @@
         "message": "<Button> variant must be one of 'default' | 'ghost' | 'secondary' | 'link' | 'primary' | 'danger' | 'brand' | 'band'."
       },
       {
-        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:default|xs|sm|lg|icon|icon-xs|icon-sm|icon-lg|md|xl)$/]",
-        "message": "<Button> size must be one of 'default' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg' | 'md' | 'xl'."
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:default|xs|sm|lg|icon|icon-xs|icon-sm|icon-lg|md|xl|page|page-sm)$/]",
+        "message": "<Button> size must be one of 'default' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg' | 'md' | 'xl' | 'page' | 'page-sm'."
       },
       {
         "selector": "JSXOpeningElement[name.name='ButtonTile'] > JSXAttribute > JSXIdentifier[name!=/^(?:icon|title|description|selected|disabled|onClick|style|className|key|ref|children)$/]",

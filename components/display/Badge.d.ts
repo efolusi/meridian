@@ -4,13 +4,16 @@
  * `success` is the green status tint (Verified, Live). `brand` is the warm cream tint, the dark accent tint in dark.
  * `accent` is the soft copper tint (`--accent-subtle`). `warning` is the amber status tint (Degraded, Needs attention).
  * `soon` marks a part that is not built yet; it says "Coming soon" when it has no children ("Segera hadir" with `lang="id"`), and takes the ink of the
- * toned card or band that holds it.
+ * toned card or band that holds it. `soon-accent` is the same mark filled: the accent tint (`--accent-subtle`), its edge and its ink.
+ * `sample` marks an example, not real data: a dashed outline in the muted ink.
  */
-export type BadgeVariant = 'default' | 'secondary' | 'danger' | 'outline' | 'ghost' | 'link' | 'solid' | 'success' | 'brand' | 'accent' | 'warning' | 'soon';
+export type BadgeVariant = 'default' | 'secondary' | 'danger' | 'outline' | 'ghost' | 'link' | 'solid' | 'success' | 'brand' | 'accent' | 'warning' | 'soon' | 'soon-accent' | 'sample';
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   /** @default 'default' */
   variant?: BadgeVariant;
+  /** `page` is the badge of a product page: 24px tall, semibold words; it sets `data-size="page"` on the root (write that attribute yourself on markup made with `badgeVariants`). `default` is the 20px app badge. @default 'default' */
+  size?: 'default' | 'page';
   /** Render the single child as the badge root. */
   asChild?: boolean;
 }
