@@ -1,7 +1,8 @@
 import type * as React from 'react';
 
 export interface CardProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
-  size?: 'default' | 'sm';
+  /** `page` is the card of a product page: 32px padding (24px below 768px), 16px between its parts, 22px corners and the small shadow; with `interactive` it lifts 2px on hover. `default` and `sm` are the app cards. @default 'default' */
+  size?: 'default' | 'sm' | 'page';
   elevated?: boolean;
   interactive?: boolean;
 }

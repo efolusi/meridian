@@ -12,6 +12,9 @@ Compact status or category label.
 <Badge variant="accent">New</Badge>
 <Badge variant="warning">Degraded</Badge>
 <Badge variant="soon" />
+<Badge variant="soon-accent" size="page" />
+<Badge variant="sample" size="page">Sample output</Badge>
+<Badge variant="success" size="page">Free</Badge>
 <Badge asChild variant="link"><a href="/updates">Updates</a></Badge>
 ```
 
@@ -26,8 +29,15 @@ Live) takes `variant="success"`; a label that belongs to the brand takes
 increased-contrast tables. A part of a product that is not built yet keeps its
 place with `variant="soon"`: it says "Coming soon" when it has no children and
 "Segera hadir" with `lang="id"`; a page writes neither itself, and on a toned `FeatureCard`,
-`PostCard` or `Section` band it takes the edge and ink of that tone. Beside a card
-title, pass it as the `badge` of a `FeatureCard`. Do not write `ef-badge--success`, `ef-badge--brand`,
+`PostCard` or `Section` band it takes the edge and ink of that tone. `soon-accent` is the same mark filled: the accent tint (`--accent-subtle`), its
+edge and its ink; it keeps that ground and ink on any card or band. Beside a card title, pass either one as the `badge` of a `FeatureCard`. A result that
+is an example, not real data, takes `variant="sample"`: a dashed outline in the muted ink.
+
+On a product page, pass `size="page"` to every badge: 24px tall with semibold words, 10px at the sides
+(`--space-2-5`) and an icon 6px from the words (`--space-1-5`), the badge of the approved product pages. A filled
+one (`success`, `accent`, `secondary` and the other variants with no visible edge) takes no room for an edge, as the
+pages draw it; its forced-colours edge is an inset outline. It sets `data-size="page"` on the root; write that attribute yourself on markup made with
+`badgeVariants`. Without it a badge is the 20px app badge, as before. Do not write `ef-badge--success`, `ef-badge--brand`,
 `ef-badge--accent` or `ef-badge--warning` on a default Badge by hand.
 
 `badgeVariants` returns the root class names for semantic custom elements.

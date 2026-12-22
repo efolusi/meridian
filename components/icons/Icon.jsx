@@ -25,7 +25,7 @@ function warnNotSvg(name) {
   console.warn('[meridian] ' + base() + 'assets/icons/' + name + '.svg answered with something that is not an SVG, often an app\'s index.html, so <Icon name="' + name + '"> renders nothing. Serve assets/icons/ beside _ds_bundle.js, or in a bundled app use the registry or npm Icon, which inlines every glyph.');
 }
 
-const ICON_SCALE = [8, 12, 16, 20, 24, 32];
+const ICON_SCALE = [8, 12, 16, 20, 22, 24, 32];
 // Sizes on the scale come from tokens/base.css; any other size is set through the CSSOM, never a style attribute.
 const useIsoLayoutEffect = typeof window === 'undefined' ? React.useEffect : React.useLayoutEffect;
 function useOffScaleSize(ref, size) {

@@ -262,7 +262,9 @@ module.exports = { theme: { extend: {
     "20": "var(--space-20)",
     "24": "var(--space-24)",
     "32": "var(--space-32)",
-    "0-5": "var(--space-0-5)"
+    "0-5": "var(--space-0-5)",
+    "1-5": "var(--space-1-5)",
+    "2-5": "var(--space-2-5)"
   },
   "borderRadius": {
     "xs": "var(--radius-xs)",
@@ -270,6 +272,7 @@ module.exports = { theme: { extend: {
     "sm-minus": "var(--radius-sm-minus)",
     "sm": "var(--radius-sm)",
     "md-minus": "var(--radius-md-minus)",
+    "disc": "var(--radius-disc)",
     "md": "var(--radius-md)",
     "lg": "var(--radius-lg)",
     "xl": "var(--radius-xl)",

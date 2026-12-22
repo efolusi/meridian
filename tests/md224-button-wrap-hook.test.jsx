@@ -43,7 +43,8 @@ describe('the wrap rules live in Button, once', () => {
 
   it('only tokens are used: no raw length or colour in the rules', () => {
     const added = button.filter((l) => l.startsWith(`${HOOK} `));
-    expect(added.length).toBe(6);
+    // Six app sizes and the two product page sizes (page, page-sm).
+    expect(added.length).toBe(8);
     // The one literal is the 1px sm padding (see the next test); every other length is a token.
     for (const l of added) expect(l.replace('padding-block:1px', '')).not.toMatch(/\d+px|#[0-9a-f]{3,8}\b|rgb\(/i);
   });

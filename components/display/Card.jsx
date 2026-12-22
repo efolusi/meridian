@@ -16,6 +16,23 @@ const CSS = `
 .ef-card--composed:has(>img:first-child){padding-block-start:0}
 .ef-card--composed>img:first-child{border-start-start-radius:var(--radius-md);border-start-end-radius:var(--radius-md)}
 .ef-card--composed>img:last-child{border-end-start-radius:var(--radius-md);border-end-end-radius:var(--radius-md)}
+/* The card of the approved product pages: 32px padding, 24px on a phone, 16px between its parts, 22px
+   corners and the small shadow. A linked one lifts 2px with the medium shadow and the strong edge; it stays in place under
+   reduced motion and keeps the edge and shadow change. */
+.ef-card--composed[data-size="page"]{--card-spacing:var(--space-8);gap:var(--space-4);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm)}
+@media (max-width:767px){.ef-card--composed[data-size="page"]{--card-spacing:var(--space-6)}}
+.ef-card--composed[data-size="page"]>img:first-child{border-start-start-radius:var(--radius-lg);border-start-end-radius:var(--radius-lg)}
+.ef-card--composed[data-size="page"]>img:last-child{border-end-start-radius:var(--radius-lg);border-end-end-radius:var(--radius-lg)}
+.ef-card--composed[data-size="page"]>.ef-card__footer{border-end-start-radius:var(--radius-lg);border-end-end-radius:var(--radius-lg)}
+/* The header of a page card: an 18px display title with the description 8px under it, in 14px secondary words. */
+.ef-card--composed[data-size="page"] .ef-card__header{gap:var(--space-2)}
+.ef-card--composed[data-size="page"] .ef-card__title:not(.ef-card__title--display){font-family:var(--font-display);font-size:var(--text-xl);line-height:var(--leading-snug);letter-spacing:var(--tracking-tight)}
+.ef-card--composed[data-size="page"] .ef-card__description{font-size:var(--text-md);line-height:var(--leading-normal);color:var(--text-secondary)}
+.ef-card--interactive[data-size="page"]{transition:transform var(--dur-base) var(--ease-enter),box-shadow var(--dur-base) var(--ease-enter),border-color var(--dur-base) var(--ease-enter)}
+@media (hover:hover){.ef-card--interactive[data-size="page"]:hover{transform:translateY(calc(-1 * var(--space-0-5)));box-shadow:var(--shadow-md);border-color:var(--border-strong)}}
+.ef-card--interactive[data-size="page"]:focus-visible{box-shadow:var(--focus-ring)}
+.ef-card--interactive[data-size="page"]:active{background:var(--surface-card)}
+@media (prefers-reduced-motion:reduce){.ef-card--interactive[data-size="page"]{transition:box-shadow var(--dur-base) var(--ease-enter),border-color var(--dur-base) var(--ease-enter)}@media (hover:hover){.ef-card--interactive[data-size="page"]:hover{transform:none}}}
 .ef-card__header{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:min-content;align-items:start;gap:var(--space-1);padding-inline:var(--card-spacing,var(--space-5))}
 .ef-card__header:has(.ef-card__action){grid-template-columns:minmax(0,1fr) fit-content(60%)}
 .ef-card__title{margin:0;font-family:var(--font-sans);font-size:var(--text-lg);font-weight:var(--weight-semibold);line-height:var(--leading-tight);letter-spacing:0;color:var(--text-primary)}

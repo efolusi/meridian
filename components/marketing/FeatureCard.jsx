@@ -3,13 +3,16 @@ import React from 'react';
 import { injectEfCss } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
 
+// The card of the approved product pages: 22px corners, the small shadow, 32px padding (24px on a phone), a 48px icon disc
+// in the accent tint with 14px corners (--radius-disc) and a 22px glyph (--icon-disc).
 // Every card keeps a 1px edge: some tone fills sit near the page colour in one theme. The older tones draw
 // --border-default; the card tones draw their own outline token, measured against the page in design-tokens.
 const CARD_TONES = ['cocoa', 'copper', 'sand', 'olive'];
 const TONES = ['peach', 'band', 'amber', ...CARD_TONES];
 const CSS = `
 .ef-feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:var(--space-6)}
-.ef-feature-card{position:relative;display:flex;flex-direction:column;gap:var(--space-3);min-height:100%;padding:var(--space-8);overflow:hidden;border:1px solid var(--border-default);border-radius:var(--radius-xl);background:var(--surface-card);color:var(--text-primary);text-decoration:none;transition:transform var(--dur-base) var(--ease-enter),box-shadow var(--dur-base) var(--ease-enter)}
+.ef-feature-card{position:relative;display:flex;flex-direction:column;gap:var(--space-4);min-height:100%;padding:var(--space-8);overflow:hidden;border:1px solid var(--border-default);border-radius:var(--radius-lg);background:var(--surface-card);box-shadow:var(--shadow-sm);color:var(--text-primary);text-decoration:none;transition:transform var(--dur-base) var(--ease-enter),box-shadow var(--dur-base) var(--ease-enter),border-color var(--dur-base) var(--ease-enter)}
+@media (max-width:767px){.ef-feature-card{padding:var(--space-6)}}
 .ef-feature-card[data-tone="peach"]{background:var(--tone-peach-fill);color:var(--tone-peach-on-fill)}
 .ef-feature-card[data-tone="band"]{background:var(--tone-band-fill);color:var(--tone-band-on-fill)}
 .ef-feature-card[data-tone="amber"]{background:var(--tone-amber-fill);color:var(--tone-amber-on-fill)}
@@ -21,14 +24,18 @@ const CSS = `
 .ef-feature-card[data-tone="sand"] .ef-feature-card__icon{border-radius:var(--radius-full);background:var(--tone-sand-disc);color:var(--tone-sand-on-disc)}
 .ef-feature-card[data-tone="olive"]{background:var(--tone-olive-fill);color:var(--tone-olive-on-fill);border-color:var(--tone-olive-outline)}
 .ef-feature-card[data-tone="olive"] .ef-feature-card__icon{border-radius:var(--radius-full);background:var(--tone-olive-disc);color:var(--tone-olive-on-disc)}
-@media (hover:hover){a.ef-feature-card:hover{transform:translateY(calc(-1 * var(--space-1)));box-shadow:var(--shadow-lg);color:inherit}}
+@media (hover:hover){a.ef-feature-card:hover{transform:translateY(calc(-1 * var(--space-0-5)));box-shadow:var(--shadow-md);color:inherit}}
+@media (hover:hover){a.ef-feature-card:not([data-tone]):hover{border-color:var(--border-strong)}}
 @media (hover:hover){a.ef-feature-card[data-tone]:hover{color:inherit}}
 a.ef-feature-card:focus-visible{outline:none;box-shadow:var(--focus-ring)}
-.ef-feature-card__icon{display:inline-flex;align-items:center;justify-content:center;width:var(--control-h-lg);height:var(--control-h-lg);border-radius:var(--radius-md);background:var(--surface-card);color:var(--accent-subtle-fg)}
+.ef-feature-card__icon{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--space-12);height:var(--space-12);border-radius:var(--radius-disc);background:var(--accent-subtle);color:var(--accent-subtle-fg)}
 .ef-feature-card[data-tone="peach"] .ef-feature-card__icon,.ef-feature-card[data-tone="amber"] .ef-feature-card__icon{background:var(--surface-card);color:var(--text-primary)}
 .ef-feature-card[data-tone="band"] .ef-feature-card__icon{background:var(--tone-band-on-fill);color:var(--tone-band-fill)}
-.ef-feature-card__title{margin:var(--space-2) 0 0;font-family:var(--font-display);font-size:var(--text-2xl);font-weight:var(--weight-semibold);line-height:var(--leading-snug)}
-.ef-feature-card__body{margin:0;font-size:var(--text-md);line-height:var(--leading-relaxed)}
+.ef-feature-card__title{margin:0;font-family:var(--font-display);font-size:var(--text-2xl);font-weight:var(--weight-semibold);line-height:var(--leading-snug);letter-spacing:var(--tracking-tight)}
+.ef-feature-card__body{margin:0;font-size:var(--text-md);line-height:var(--leading-normal)}
+/* The body sits 8px under the title, as on every approved card; the other parts keep the 16px gap. */
+.ef-feature-card__title+.ef-feature-card__body{margin-top:calc(var(--space-2) - var(--space-4))}
+.ef-feature-card:not([data-tone]) .ef-feature-card__body{color:var(--text-secondary)}
 .ef-feature-card>.ef-badge{align-self:flex-start}
 .ef-feature-card__head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3)}
 .ef-feature-card[data-tone="cocoa"] .ef-badge--soon{border-color:var(--tone-cocoa-edge);color:var(--tone-cocoa-on-fill)}
@@ -53,7 +60,7 @@ export const FeatureCard = React.forwardRef(function FeatureCard(
 ) {
   injectEfCss('ef-css-feature', CSS);
   const Root = href ? 'a' : 'div';
-  const iconNode = icon ? <span className="ef-feature-card__icon" aria-hidden="true"><Icon name={icon} size={20} /></span> : null;
+  const iconNode = icon ? <span className="ef-feature-card__icon" aria-hidden="true"><Icon name={icon} size={22} /></span> : null;
   return (
     <Root
       {...rest}

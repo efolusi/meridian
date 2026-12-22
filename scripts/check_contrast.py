@@ -206,9 +206,11 @@ EDGE_PAIRS = [
 BADGE_PAIRS = [
     ("--status-success-text", ["--status-success-bg"], 4.5, "Badge success"),
     ("--cocoa-700", ["--cream-50"], 4.5, "Badge brand (light)"),
-    ("--accent-subtle-fg", ["--accent-subtle"], 4.5, "Badge brand (dark) and Badge accent"),
+    ("--accent-subtle-fg", ["--accent-subtle"], 4.5, "Badge soon-accent, Badge accent and Badge brand (dark)"),
     # Badge soon is an outline: its words are the ink of whatever holds it, measured on each of those grounds.
     ("--text-primary", SURFACES, 4.5, "Badge soon"),
+    # Badge sample is an outline in the muted ink, with no ground of its own.
+    ("--text-muted", SURFACES, 4.5, "Badge sample"),
     *[(f"--tone-{t}-on-fill", [f"--tone-{t}-fill"], 4.5, f"Badge soon on a {t} card")
       for t in ("cocoa", "copper", "sand", "olive", "peach", "band", "amber")],
     ("--tone-band-strong-on-fill", ["--tone-band-strong-fill"], 4.5, "Badge soon on the strong band"),

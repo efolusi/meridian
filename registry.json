@@ -4008,7 +4008,7 @@
       "name": "stage",
       "type": "registry:ui",
       "title": "Stage",
-      "description": "Use `Stage` for the ground behind a large drawing at the top of a product page, usually right under the `Hero` in the same `Section`. It paints `--surface-stage`, rounds its corners and is the positioning box for what you lay over the drawing: a `Card`, a chip, a dialog of the product. Where each pa",
+      "description": "Use `Stage` for the ground behind a large drawing at the top of a product page, usually right under the `Hero` in the same `Section`. It paints `--surface-stage` flat, with no edge, no shadow of its own and no lighter middle, rounds its corners (28px, 22px on a phone) and is the positioning box for ",
       "dependencies": [
         "react"
       ],

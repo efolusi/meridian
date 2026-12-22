@@ -2,8 +2,8 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   /** @default 'default' */
   /** `band` is for a button that sits on a Section `tone="band"` (the cream band in light, the dark band in dark): a cream fill with dark ink, the same in both themes. @default 'default' */
   variant?: 'default' | 'ghost' | 'secondary' | 'link' | 'primary' | 'danger' | 'brand' | 'band';
-  /** @default 'default' */
-  size?: 'default' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg' | 'md' | 'xl';
+  /** `page` and `page-sm` are the two buttons of a product page: 48px and 40px tall (44px on a touch screen), 12px and 10px corners, an 18px and a 16px icon. At these sizes a primary has no edge and a secondary sits on the card ground with the strong edge. The other sizes are the app controls. @default 'default' */
+  size?: 'default' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg' | 'md' | 'xl' | 'page' | 'page-sm';
   /** `pill` rounds the ends fully and widens the side padding, for marketing pages. Icon sizes become circles. @default 'default' */
   shape?: 'default' | 'pill';
   /** Lucide icon name rendered before the label */
