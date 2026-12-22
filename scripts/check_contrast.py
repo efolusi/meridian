@@ -207,6 +207,13 @@ BADGE_PAIRS = [
     ("--status-success-text", ["--status-success-bg"], 4.5, "Badge success"),
     ("--cocoa-700", ["--cream-50"], 4.5, "Badge brand (light)"),
     ("--accent-subtle-fg", ["--accent-subtle"], 4.5, "Badge brand (dark) and Badge accent"),
+    # Badge soon is an outline: its words are the ink of whatever holds it, measured on each of those grounds.
+    ("--text-primary", SURFACES, 4.5, "Badge soon"),
+    *[(f"--tone-{t}-on-fill", [f"--tone-{t}-fill"], 4.5, f"Badge soon on a {t} card")
+      for t in ("cocoa", "copper", "sand", "olive", "peach", "band", "amber")],
+    ("--tone-band-strong-on-fill", ["--tone-band-strong-fill"], 4.5, "Badge soon on the strong band"),
+    ("--tone-band-dark-on-fill", ["--tone-band-dark-fill"], 4.5, "Badge soon on the dark band"),
+    ("--text-on-brand", ["--surface-brand"], 4.5, "Badge soon on the band"),
 ]
 
 # Terminal variant="quiet" is a command line on the page: the sunken page ground and the page inks, so it follows the

@@ -13,9 +13,9 @@ CSS is not counted per component: `styles.css` ships every component style in on
 
 | File | Size | Gzip |
 | --- | ---: | ---: |
-| `@efolusi/meridian` | 396.8 kB | 91.2 kB |
-| `dist/components.css` | 310.9 kB | 43.6 kB |
-| `_ds_bundle.js` | 1017.6 kB | 190.5 kB |
+| `@efolusi/meridian` | 396.9 kB | 91.3 kB |
+| `dist/components.css` | 312.7 kB | 43.8 kB |
+| `_ds_bundle.js` | 1019.6 kB | 190.7 kB |
 
 The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the zero-build CDN bundle, which also carries each component's CSS. The root import is minified; the CSS and the CDN bundle are measured as shipped.
 
@@ -74,7 +74,7 @@ The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the
 | `display/Accordion.js` | Accordion, AccordionItem, AccordionTrigger, AccordionContent | 51.8 kB | 9.2 kB |
 | `display/AspectRatio.js` | AspectRatio | 0.9 kB | 0.5 kB |
 | `display/Avatar.js` | Avatar, AvatarImage, AvatarFallback, AvatarBadge, AvatarGroup, AvatarGroupCount | 1.8 kB | 0.6 kB |
-| `display/Badge.js` | Badge | 0.9 kB | 0.5 kB |
+| `display/Badge.js` | Badge | 1.0 kB | 0.5 kB |
 | `display/Card.js` | CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardFooter, Card | 1.9 kB | 0.6 kB |
 | `display/Carousel.js` | Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext | 52.3 kB | 9.8 kB |
 | `display/Collapsible.js` | Collapsible, CollapsibleTrigger, CollapsibleContent | 2.8 kB | 1.0 kB |
@@ -128,7 +128,7 @@ The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the
 | `forms/Toggle.js` | Toggle, ToggleGroup, ToggleGroupItem | 3.3 kB | 1.6 kB |
 | `icons/Icon.js` | Icon | 46.5 kB | 7.5 kB |
 | `marketing/Counter.js` | Counter | 1.9 kB | 0.9 kB |
-| `marketing/FeatureCard.js` | FeatureGrid, FeatureCard | 47.7 kB | 8.0 kB |
+| `marketing/FeatureCard.js` | FeatureGrid, FeatureCard | 47.8 kB | 8.0 kB |
 | `marketing/Hero.js` | Hero, HeroAccent | 1.6 kB | 0.7 kB |
 | `marketing/LanguageSwitch.js` | LanguageSwitch | 1.4 kB | 0.7 kB |
 | `marketing/LegalDocument.js` | LegalDocument | 2.5 kB | 1.0 kB |

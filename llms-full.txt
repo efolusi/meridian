@@ -2018,6 +2018,7 @@ Compact status or category label.
 <Badge variant="brand">Efolusi</Badge>
 <Badge variant="accent">New</Badge>
 <Badge variant="warning">Degraded</Badge>
+<Badge variant="soon" />
 <Badge asChild variant="link"><a href="/updates">Updates</a></Badge>
 ```
 
@@ -2029,7 +2030,11 @@ Live) takes `variant="success"`; a label that belongs to the brand takes
 `variant="brand"`. A status that needs attention (Degraded) takes
 `variant="warning"`, the amber status tint; a soft copper label (New) takes
 `variant="accent"`. They hold 4.5:1 for their text in light, dark and both
-increased-contrast tables. Do not write `ef-badge--success`, `ef-badge--brand`,
+increased-contrast tables. A part of a product that is not built yet keeps its
+place with `variant="soon"`: it says "Coming soon" when it has no children (pass
+other words, such as "Segera hadir", as children), and on a toned `FeatureCard`,
+`PostCard` or `Section` band it takes the edge and ink of that tone. Beside a card
+title, pass it as the `badge` of a `FeatureCard`. Do not write `ef-badge--success`, `ef-badge--brand`,
 `ef-badge--accent` or `ef-badge--warning` on a default Badge by hand.
 
 `badgeVariants` returns the root class names for semantic custom elements.
@@ -2043,8 +2048,10 @@ Compose icons as children with `data-icon="inline-start"` or
  * `solid` is the filled accent badge, the same fill as the primary button.
  * `success` is the green status tint (Verified, Live). `brand` is the warm cream tint, the dark accent tint in dark.
  * `accent` is the soft copper tint (`--accent-subtle`). `warning` is the amber status tint (Degraded, Needs attention).
+ * `soon` marks a part that is not built yet; it says "Coming soon" when it has no children, and takes the ink of the
+ * toned card or band that holds it.
  */
-export type BadgeVariant = 'default' | 'secondary' | 'danger' | 'outline' | 'ghost' | 'link' | 'solid' | 'success' | 'brand' | 'accent' | 'warning';
+export type BadgeVariant = 'default' | 'secondary' | 'danger' | 'outline' | 'ghost' | 'link' | 'solid' | 'success' | 'brand' | 'accent' | 'warning' | 'soon';
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   /** @default 'default' */
@@ -4080,6 +4087,8 @@ export interface FeatureCardProps extends Omit<React.HTMLAttributes<HTMLElement>
   body?: React.ReactNode;
   /** Link label at the bottom, with an arrow. */
   cta?: React.ReactNode;
+  /** A mark in a row with the icon, at the end, above the title, such as `<Badge variant="soon" />`. Without it the card draws as before. */
+  badge?: React.ReactNode;
   /** Brand-wide fill from the `--tone-*` tokens. Every tone keeps a 1px edge. `cocoa`, `copper`, `sand` and `olive` are the card tones of a marketing page: the same colours in light and dark, the icon on a round disc in the card's own tone. @default 'default' */
   tone?: 'default' | 'peach' | 'band' | 'amber' | 'cocoa' | 'copper' | 'sand' | 'olive';
   /** Heading element for the title. @default 'h3' */

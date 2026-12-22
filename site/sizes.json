@@ -1,16 +1,16 @@
 {
   "totals": {
     "@efolusi/meridian": {
-      "bytes": 406314,
-      "gzip": 93392
+      "bytes": 406438,
+      "gzip": 93450
     },
     "dist/components.css": {
-      "bytes": 318402,
-      "gzip": 44673
+      "bytes": 320223,
+      "gzip": 44823
     },
     "_ds_bundle.js": {
-      "bytes": 1042067,
-      "gzip": 195046
+      "bytes": 1044086,
+      "gzip": 195303
     }
   },
   "modules": [
@@ -521,8 +521,8 @@
       "exports": [
         "Badge"
       ],
-      "bytes": 943,
-      "gzip": 532
+      "bytes": 976,
+      "gzip": 553
     },
     {
       "module": "display/Card.js",
@@ -1128,8 +1128,8 @@
         "FeatureGrid",
         "FeatureCard"
       ],
-      "bytes": 48858,
-      "gzip": 8142
+      "bytes": 48949,
+      "gzip": 8175
     },
     {
       "module": "marketing/Hero.js",
@@ -1345,8 +1345,8 @@
       "exports": [
         "SideNav"
       ],
-      "bytes": 75438,
-      "gzip": 16496
+      "bytes": 75471,
+      "gzip": 16514
     },
     {
       "module": "navigation/Sidebar.js",
