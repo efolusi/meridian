@@ -7,7 +7,11 @@ import { componentRules } from './helpers/component-css.mjs';
 const OTHER_VARIANTS = /\.ef-btn--(secondary|ghost|danger|brand|link|band)(?![\w-])/;
 const BUTTON_CLASS = /\.ef-btn(?![\w-])|\.ef-btn--[\w-]+/;
 // The subject of a selector: its last compound, after the last combinator outside brackets and parentheses.
-const subjectOf = (part) => part.trim().split(/\s*[\s>+~]\s*(?![^([]*[)\]])/).pop();
+const subjectOf = (part) =>
+  part
+    .trim()
+    .split(/\s*[\s>+~]\s*(?![^([]*[)\]])/)
+    .pop();
 // A rule reaches a primary when the subject of one of its selectors is a button (its base, size or state classes) and
 // names no other variant.
 const reachesPrimary = (selector) =>
@@ -34,7 +38,9 @@ describe('a primary Button draws no shadow', () => {
 
   it('every box-shadow a primary can reach is the focus ring, on :focus-visible only', () => {
     const extra = rules
-      .filter((r) => !(r.selector.includes(':focus-visible') && shadowOf(r.body).every((v) => v === 'var(--focus-ring)')))
+      .filter(
+        (r) => !(r.selector.includes(':focus-visible') && shadowOf(r.body).every((v) => v === 'var(--focus-ring)')),
+      )
       .map((r) => `${r.file}: ${r.selector} {box-shadow:${shadowOf(r.body).join(', ')}}`);
     expect(extra).toEqual([]);
   });

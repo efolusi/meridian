@@ -2,7 +2,7 @@
 
 The entire design system in one file, generated from llms.txt, components/*/, and tokens/*.css by scripts/build_llms.py. Do not edit by hand. The short map of the repository is /llms.txt.
 
-> Meridian is a general-purpose open-source design system by Efolusi: 140 accessible React components, 393 design tokens (light, dark, compact), blocks, charts, and full example apps, served browser-native with zero build step. Apache-2.0 licensed.
+> Meridian is a general-purpose open-source design system by Efolusi: 140 accessible React components, 398 design tokens (light, dark, compact), blocks, charts, and full example apps, served browser-native with zero build step. Apache-2.0 licensed.
 
 Live docs: https://meridian.efolusi.com · Source: https://github.com/efolusi/meridian · License: Apache-2.0
 
@@ -2058,8 +2058,10 @@ place with `variant="soon"`: it says "Coming soon" when it has no children and
 edge and its ink; it keeps that ground and ink on any card or band. Beside a card title, pass either one as the `badge` of a `FeatureCard`. A result that
 is an example, not real data, takes `variant="sample"`: a dashed outline in the muted ink.
 
-On a product page, pass `size="page"` to every badge: 24px tall with semibold words, the badge of the approved
-product pages. It sets `data-size="page"` on the root; write that attribute yourself on markup made with
+On a product page, pass `size="page"` to every badge: 24px tall with semibold words, 10px at the sides
+(`--space-2-5`) and an icon 6px from the words (`--space-1-5`), the badge of the approved product pages. A filled
+one (`success`, `accent`, `secondary` and the other variants with no visible edge) takes no room for an edge, as the
+pages draw it; its forced-colours edge is an inset outline. It sets `data-size="page"` on the root; write that attribute yourself on markup made with
 `badgeVariants`. Without it a badge is the 20px app badge, as before. Do not write `ef-badge--success`, `ef-badge--brand`,
 `ef-badge--accent` or `ef-badge--warning` on a default Badge by hand.
 
@@ -3226,7 +3228,7 @@ The action button: primary for the one main action per view, secondary/ghost for
 <Button variant="ghost">Cancel</Button>
 ```
 
-Variants: `default` and `primary` (the accent fill, copper, with its edge and `--accent-contrast` text), `secondary` (transparent, edged with `--border-control`, the form-control edge: 3:1 against every surface in light and dark, WCAG 1.4.11), `ghost`, `link`, `danger`, `brand` (cocoa, for marketing/brand moments only), `band` (for a button on a `Section tone="band"`, see below). Sizes `xs` (24px), `sm|md|lg` (28/36/44px), and `xl` (52px) for the hero call to action on a marketing page. `page` (48px) and `page-sm` (40px, 44px on a touch screen) are the two buttons of a product page: 12px and 10px corners, an 18px and a 16px icon, a primary with no edge and a secondary on the card ground with the strong edge, whose hover and press turn only that edge to the muted ink. `icon` (the `md` height), `icon-xs`, `icon-sm` and `icon-lg` make a square icon-only button of the same heights; `default` is the `md` height. `loading` swaps in a spinner; labels are verbs in sentence case ("Save changes", never "Submit").
+Variants: `default` and `primary` (the accent fill, copper, with its edge and `--accent-contrast` text), `secondary` (transparent, edged with `--border-control`, the form-control edge: 3:1 against every surface in light and dark, WCAG 1.4.11), `ghost`, `link`, `danger`, `brand` (cocoa, for marketing/brand moments only), `band` (for a button on a `Section tone="band"`, see below). Sizes `xs` (24px), `sm|md|lg` (28/36/44px), and `xl` (52px) for the hero call to action on a marketing page. `page` (48px) and `page-sm` (40px, 44px on a touch screen) are the two buttons of a product page: 12px and 10px corners, an 18px and a 16px icon, a primary with no edge and a secondary on the card ground with the strong edge, whose hover and press turn only that edge to the muted ink. Pressed, they scale to `--motion-press-page` (0.96); the app sizes press to `--motion-press` (0.98). A primary draws no shadow at any size or in any state: the focus ring is its only box-shadow. `icon` (the `md` height), `icon-xs`, `icon-sm` and `icon-lg` make a square icon-only button of the same heights; `default` is the `md` height. `loading` swaps in a spinner; labels are verbs in sentence case ("Save changes", never "Submit").
 
 To make every pressable thing on the page a pill, set `data-shape="pill"` once on `<html>` or `<body>` instead of passing `shape` to each Button: the corners change for Button, IconButton, Tag and Badge, and for the text fields, with no change to padding. Without the attribute nothing changes. See `guidelines/theming.md`, section Shape.
 
@@ -4025,7 +4027,7 @@ Renders one of the 117 glyphs shipped in `assets/icons/` (114 curated Lucide ico
 <Icon name="trash-2" size={16} title="Delete" />
 ```
 
-Sizes: 16 inline/buttons, 20 nav/lists, 24 feature spots. Keep strokeWidth 1.5 (brand default). Available names = filenames in `assets/icons/` (arrow-right, check, x, plus, search, settings, user, users, bell, house, menu, chevron-*, calendar, clock, mail, lock, eye, eye-off, upload, download, trash-2, pencil, copy, external-link, ellipsis, log-out, credit-card, layout-dashboard, folder, file-text, star, circle-alert, triangle-alert, circle-check, info, sparkles, zap, globe, book-open, code, terminal, shield, shield-check, log-in, laptop, monitor, sun, moon, refresh-cw, chart-column, chart-line, trending-up, inbox, sliders-horizontal, loader-circle, panel-left, funnel, link, activity, wallet, database, rocket, life-buoy, message-square, send, badge-check, …).
+Sizes: 16 inline/buttons, 20 nav/lists, 22 the glyph on a feature disc (`--icon-disc`), 24 feature spots. The scale is 8, 12, 16, 20, 22, 24 and 32 (`--icon-xs` to `--icon-2xl`). Keep strokeWidth 1.5 (brand default). Available names = filenames in `assets/icons/` (arrow-right, check, x, plus, search, settings, user, users, bell, house, menu, chevron-*, calendar, clock, mail, lock, eye, eye-off, upload, download, trash-2, pencil, copy, external-link, ellipsis, log-out, credit-card, layout-dashboard, folder, file-text, star, circle-alert, triangle-alert, circle-check, info, sparkles, zap, globe, book-open, code, terminal, shield, shield-check, log-in, laptop, monitor, sun, moon, refresh-cw, chart-column, chart-line, trending-up, inbox, sliders-horizontal, loader-circle, panel-left, funnel, link, activity, wallet, database, rocket, life-buoy, message-square, send, badge-check, …).
 
 ```ts
 export interface IconProps {
@@ -4079,7 +4081,7 @@ Group: marketing · Source: /components/marketing/FeatureCard.jsx · Exports: Fe
 
 # FeatureCard
 
-Use `FeatureGrid` with three `FeatureCard`s to say what a product is about at a glance. Give a card an `href` and the whole card is the link; `cta` adds the link label with an arrow. The `tone` fills (`peach`, `band`, `amber`) are the same for every product, from the `--tone-*` tokens; use each once per grid. Every card keeps a 1px hairline, so it reads as a shape on the page in every theme. A card is the card of the approved product pages: 22px corners, the small shadow, 32px padding (24px below 768px), 16px between its parts, and the icon on a 48px disc in the accent tint. A linked card lifts 2px on hover with the medium shadow, and a plain one also takes the strong edge; under reduced motion it does not move.
+Use `FeatureGrid` with three `FeatureCard`s to say what a product is about at a glance. Give a card an `href` and the whole card is the link; `cta` adds the link label with an arrow. The `tone` fills (`peach`, `band`, `amber`) are the same for every product, from the `--tone-*` tokens; use each once per grid. Every card keeps a 1px hairline, so it reads as a shape on the page in every theme. A card is the card of the approved product pages: 22px corners, the small shadow, 32px padding (24px below 768px), 16px between its parts, and the icon on a 48px disc in the accent tint with 14px corners (`--radius-disc`) and a 22px glyph (`--icon-disc`). A linked card lifts 2px on hover with the medium shadow, and a plain one also takes the strong edge; under reduced motion it does not move.
 
 On a product's marketing page, use the card tones `cocoa`, `copper`, `sand` and `olive`: the same colours in light and dark, so a row of cards shows as many colours in both themes. The icon sits on a round disc in the card's own tone. Give each card in a row its own tone; `cocoa` and `olive` are both dark, so a row with both gives them different icons and titles.
 
@@ -5810,7 +5812,7 @@ export declare const SheetDescription: React.ForwardRefExoticComponent<DialogSlo
 
 ## Design tokens
 
-402 custom property names by file (names only; resolve current values from /styles.css, which imports these files, or /tokens.json):
+407 custom property names by file (names only; resolve current values from /styles.css, which imports these files, or /tokens.json):
 
 ### /tokens/base.css
 
@@ -6111,6 +6113,7 @@ export declare const SheetDescription: React.ForwardRefExoticComponent<DialogSlo
 --motion-enter-scale-sm
 --motion-lift
 --motion-press
+--motion-press-page
 --opacity-attention
 --opacity-attention-edge
 --opacity-banner
@@ -6169,11 +6172,13 @@ export declare const SheetDescription: React.ForwardRefExoticComponent<DialogSlo
 --control-h-xl
 --control-h-xs
 --icon-2xl
+--icon-disc
 --icon-lg
 --icon-md
 --icon-sm
 --icon-xl
 --icon-xs
+--radius-disc
 --radius-full
 --radius-lg
 --radius-md
@@ -6189,10 +6194,12 @@ export declare const SheetDescription: React.ForwardRefExoticComponent<DialogSlo
 --space-0
 --space-0-5
 --space-1
+--space-1-5
 --space-10
 --space-12
 --space-16
 --space-2
+--space-2-5
 --space-20
 --space-24
 --space-3

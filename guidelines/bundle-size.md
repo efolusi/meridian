@@ -14,8 +14,8 @@ CSS is not counted per component: `styles.css` ships every component style in on
 | File | Size | Gzip |
 | --- | ---: | ---: |
 | `@efolusi/meridian` | 397.3 kB | 91.4 kB |
-| `dist/components.css` | 317.5 kB | 44.7 kB |
-| `_ds_bundle.js` | 1025.5 kB | 192.1 kB |
+| `dist/components.css` | 318.0 kB | 44.8 kB |
+| `_ds_bundle.js` | 1025.9 kB | 192.2 kB |
 
 The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the zero-build CDN bundle, which also carries each component's CSS. The root import is minified; the CSS and the CDN bundle are measured as shipped.
 
@@ -102,7 +102,7 @@ The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the
 | `feedback/Toast.js` | Toaster | 53.9 kB | 10.5 kB |
 | `feedback/Tooltip.js` | Tooltip, TooltipProvider, TooltipTrigger, TooltipContent | 6.1 kB | 2.5 kB |
 | `files/Attachment.js` | Attachment, AttachmentMedia, AttachmentContent, AttachmentTitle, AttachmentDescription, AttachmentActions, AttachmentAction, AttachmentTrigger, AttachmentGroup | 52.6 kB | 9.5 kB |
-| `files/FileDrop.js` | FileDrop | 48.3 kB | 8.3 kB |
+| `files/FileDrop.js` | FileDrop | 48.3 kB | 8.4 kB |
 | `files/FileTile.js` | FileTile | 50.1 kB | 8.8 kB |
 | `files/FileTypeIcon.js` | FileTypeIcon | 48.8 kB | 8.2 kB |
 | `finance/PaymentCard.js` | PaymentCard | 1.7 kB | 0.5 kB |
@@ -148,7 +148,7 @@ The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the
 | `navigation/PageControl.js` | PageControl | 0.7 kB | 0.4 kB |
 | `navigation/Pagination.js` | Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis | 48.8 kB | 8.1 kB |
 | `navigation/SegmentedControl.js` | SegmentedControl | 47.2 kB | 7.9 kB |
-| `navigation/SideNav.js` | SideNav | 74.0 kB | 16.2 kB |
+| `navigation/SideNav.js` | SideNav | 74.0 kB | 16.3 kB |
 | `navigation/Sidebar.js` | SidebarProvider, Sidebar, SidebarTrigger, SidebarRail, SidebarInset, SidebarHeader, SidebarFooter, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarMenu, SidebarMenuItem, SidebarMenuSub, SidebarMenuSubItem, SidebarInput, SidebarSeparator, SidebarGroupLabel, SidebarGroupAction, SidebarMenuButton, SidebarMenuAction, SidebarMenuBadge, SidebarMenuSubButton, SidebarMenuSkeleton | 55.5 kB | 10.5 kB |
 | `navigation/SkipLink.js` | SkipLink | 0.7 kB | 0.5 kB |
 | `navigation/Steps.js` | Steps | 47.6 kB | 7.9 kB |

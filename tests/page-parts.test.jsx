@@ -49,7 +49,10 @@ describe('tokens of the stage, the dark band and the drawings', () => {
   });
 
   it('the lock names v0.16.0 or newer', () => {
-    const [major, minor] = JSON.parse(readFileSync('tokens/design-tokens.lock.json', 'utf8')).ref.replace(/^v/, '').split('.').map(Number);
+    const [major, minor] = JSON.parse(readFileSync('tokens/design-tokens.lock.json', 'utf8'))
+      .ref.replace(/^v/, '')
+      .split('.')
+      .map(Number);
     expect(major > 0 || minor >= 16).toBe(true);
   });
 });
