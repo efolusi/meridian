@@ -53,10 +53,10 @@ p{margin:0}
    unlayered on purpose: the :where(a) default above is unlayered too and would beat a layered component rule. */
 :where(p, dd, blockquote, figcaption, li, td, caption, label, .ef-alert__description) a:where(:not([class]):not(:is(nav, [role=navigation], [role=menu], [role=menubar], [role=tablist], [role=toolbar]) *)){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
 :where(p, dd, blockquote, figcaption, li, td, caption, label, .ef-alert__description) a:where(:not([class]):not(:is(nav, [role=navigation], [role=menu], [role=menubar], [role=tablist], [role=toolbar]) *)):hover{text-decoration-thickness:2px}
-/* The brand ring on every focusable element, so a page needs no :focus-visible rule of its own. Forced colours
-   drop the box-shadow and paint the transparent outline. tabindex="-1" (focus from a script) is no control.
-   Checked by scripts/check_focus_ring.mjs. */
-:where(a,area[href],button,input:not([type="hidden"]),select,textarea,summary,[tabindex]:not([tabindex="-1"]),[contenteditable]:not([contenteditable="false"])):focus-visible{outline:2px solid transparent;outline-offset:2px;box-shadow:var(--focus-ring,0 0 0 2px #FFFFFF,0 0 0 4px #7A4E2B)}
+/* The brand ring on every focusable element, so a page needs no :focus-visible rule of its own. The outline is the band
+   colour over the band of the shadow ring, so it still draws a ring when the element's own box-shadow replaces this one,
+   and forced colours paint it. tabindex="-1" (focus from a script) is no control. Checked by scripts/check_focus_ring.mjs. */
+:where(a,area[href],button,input:not([type="hidden"]),select,textarea,summary,[tabindex]:not([tabindex="-1"]),[contenteditable]:not([contenteditable="false"])):focus-visible{outline:2px solid var(--focus-ring-color,#7A4E2B);outline-offset:2px;box-shadow:var(--focus-ring,0 0 0 2px #FFFFFF,0 0 0 4px #7A4E2B)}
 :where(a:focus-visible){border-radius:var(--radius-sm)}
 code,pre,kbd{font-family:var(--font-mono)}
 ::selection{background:var(--brand-100);color:var(--cocoa-900)}

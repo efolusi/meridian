@@ -3,8 +3,10 @@ import { describe, expect, it } from 'vitest';
 
 // The brand focus ring in Meridian's base layer. A page that writes its own button, link, field or summary and
 // has no :focus-visible rule of its own got the browser ring; a page that copied `outline:none` plus the ring lost it in
-// forced colours. One rule in tokens/base.css draws it for every focusable element: a transparent 2px outline, which
-// forced colours paint in a system colour, under the --focus-ring box-shadow, with a fallback when the token is missing.
+// forced colours. One rule in tokens/base.css draws it for every focusable element: the --focus-ring box-shadow (a gap
+// in the card colour, then the band), and a 2px outline in the band colour at a 2px offset, exactly over the band. The
+// outline keeps a ring when the element's own box-shadow (inline, a class, site CSS) replaces the base one, and forced
+// colours paint it in a system colour. Both carry a fallback for a page without the colour tokens.
 // The browser half (light, dark, more contrast, forced colours) is scripts/check_focus_ring.mjs.
 const base = readFileSync('tokens/base.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 const FOCUSABLE = [
@@ -18,10 +20,10 @@ const FOCUSABLE = [
   '[tabindex]:not([tabindex="-1"])',
   '[contenteditable]:not([contenteditable="false"])',
 ];
-const RULE = `:where(${FOCUSABLE.join(',')}):focus-visible{outline:2px solid transparent;outline-offset:2px;box-shadow:var(--focus-ring,0 0 0 2px #FFFFFF,0 0 0 4px #7A4E2B)}`;
+const RULE = `:where(${FOCUSABLE.join(',')}):focus-visible{outline:2px solid var(--focus-ring-color,#7A4E2B);outline-offset:2px;box-shadow:var(--focus-ring,0 0 0 2px #FFFFFF,0 0 0 4px #7A4E2B)}`;
 
 describe('the base focus ring', () => {
-  it('draws a transparent outline under the brand ring on every focusable element, with a fallback ring', () => {
+  it('draws the brand ring and a band-coloured outline over it on every focusable element, with fallbacks', () => {
     expect(base).toContain(RULE);
   });
 

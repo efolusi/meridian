@@ -1,7 +1,8 @@
 // Real Chromium: the brand focus ring on every focusable element, in light, dark, more contrast (light and dark) and
 // forced colours. tokens/base.css draws `outline:2px solid transparent` under `box-shadow:var(--focus-ring)` on
 // every focusable element; a component keeps its own rule. This walks a page of plain elements (a link, a button, an
-// input, a select, a textarea, a summary, a tabindex region) and Meridian parts (Button at an app and a page size, a
+// input, a select, a textarea, a summary, a tabindex region, and three buttons with their own box-shadow: inline
+// `box-shadow:none`, an inline shadow, and site CSS like the docs tabs) and Meridian parts (Button at an app and a page size, a
 // link Badge, an Accordion trigger, a linked FeatureCard), some on a cocoa card and on the dark band, by the keyboard.
 // A second page holds the controls that draw their ring on something else (an inner field on its group, the free
 // text row of PromptSteps) and a Dialog whose panel takes the focus when it holds no control; the ring is read there.
@@ -31,6 +32,7 @@ const types = {
 const page0 = (
   theme,
 ) => `<!doctype html><html data-theme="${theme}" lang="en"><head><meta charset="utf-8"><title>focus ring</title>
+<style>.site-tab{border:0;background:none;padding:6px 10px;box-shadow:inset 0 -2px 0 var(--brand-700)}</style>
 <link rel="stylesheet" href="/styles.css">
 <script src="/node_modules/react/umd/react.production.min.js"></script>
 <script src="/node_modules/react-dom/umd/react-dom.production.min.js"></script>
@@ -44,6 +46,9 @@ const page0 = (
 <textarea data-name="plain textarea" aria-label="Note" rows="1">Note</textarea>
 <details><summary data-name="plain summary">A plain summary</summary><span>More</span></details>
 <span tabindex="0" data-name="tabindex region">A focusable region</span>
+<button type="button" style="box-shadow:none" data-name="button with box-shadow none">No shadow</button>
+<button type="button" style="box-shadow:0 1px 2px rgba(0,0,0,.25)" data-name="button with its own shadow">Own shadow</button>
+<button type="button" class="site-tab" data-name="tab with a site shadow">Code</button>
 <span tabindex="-1" data-name="script focus">Script focus only</span>
 </p>
 <div id="host"></div>
@@ -248,6 +253,9 @@ const EXPECTED = [
   'plain textarea',
   'plain summary',
   'tabindex region',
+  'button with box-shadow none',
+  'button with its own shadow',
+  'tab with a site shadow',
   'Button md',
   'Button page',
   'Button page-sm secondary',
@@ -340,9 +348,14 @@ try {
       const ring = parts.find((p) => p.spread === 4);
       const gap = parts.find((p) => p.spread === 2);
       if (!ring || !gap) {
-        failures.push(
-          `${mode.name}: ${f.name} has no 2px gap and 2px ring (${f.shadows.join(' | ') || 'no box-shadow'})`,
-        );
+        // The element's own box-shadow replaced the base ring: the band-coloured outline is the ring then.
+        const outlined = f.outlineStyle === 'solid' && f.outlineWidth === '2px' && rgba(f.outlineColor).a > 0;
+        const outlineOnGround = outlined ? ratio(f.outlineColor, f.ground) : 0;
+        if (!outlined || outlineOnGround < 3)
+          failures.push(
+            `${mode.name}: ${f.name} has no 2px gap and 2px ring and no ring outline (${f.shadows.join(' | ') || 'no box-shadow'}; outline ${f.outlineStyle} ${f.outlineWidth} ${f.outlineColor})`,
+          );
+        f.onGround = Number(outlineOnGround.toFixed(2));
         continue;
       }
       const ringOnGap = ratio(ring.color, gap.color);
