@@ -24,6 +24,8 @@ const CSS = `
 /* The badge of a product page: 24px, semibold, padded 10px, an icon 6px from the words (design-tokens v0.17.0). */
 .ef-badge[data-size="page"]{height:var(--space-6);padding:0 var(--space-2-5);gap:var(--space-1-5);font-size:var(--text-xs);font-weight:var(--weight-semibold);line-height:1}
 .ef-badge--link[data-size="page"]{height:auto}
+/* A filled page badge takes no room for an edge, as the pages draw it: its forced-colours edge is an inset outline. */
+.ef-badge[data-size="page"]:is(.ef-badge--secondary,.ef-badge--ghost,.ef-badge--accent,.ef-badge--success,.ef-badge--warning,.ef-badge--danger,.ef-badge--brand){border-width:0;outline:1px solid transparent;outline-offset:-1px}
 @media (hover:hover){.ef-badge--default:hover{border-color:var(--border-hover)}}
 @media (hover:hover){.ef-badge--solid:hover{background:var(--accent-hover);border-color:var(--accent-edge)}}
 @media (hover:hover){.ef-badge--secondary:hover,.ef-badge--outline:hover,.ef-badge--ghost:hover{background:var(--surface-sunken)}}

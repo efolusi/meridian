@@ -371,3 +371,21 @@ describe('design-tokens v0.17.0: the page values that had no token', () => {
     expect(readFileSync('tokens/effects.css', 'utf8')).toContain('--motion-press-page: 0.96;');
   });
 });
+
+describe('a filled page badge takes no room for an edge', () => {
+  // efolusi.com and komando draw a filled badge (ready, version, accent) with no border, so it is 2px narrower than a
+  // badge with a 1px transparent edge. Forced colours drop the ground, and the edge is what keeps the pill's shape there:
+  // at page size the edge of a filled badge is a 1px transparent outline drawn inside the box instead of a border.
+  const FILLED = ['secondary', 'ghost', 'accent', 'success', 'warning', 'danger', 'brand'];
+  const sel = `.ef-badge[data-size="page"]:is(${FILLED.map((v) => `.ef-badge--${v}`).join(',')})`;
+  it('has no border width, and an inset transparent outline in its place', () => {
+    const body = bodyOf(BADGE, sel);
+    for (const decl of ['border-width:0', 'outline:1px solid transparent', 'outline-offset:-1px']) {
+      expect(has(body, decl), decl).toBe(true);
+    }
+  });
+  it('a page badge with a visible edge keeps its border', () => {
+    for (const v of ['default', 'outline', 'soon', 'soon-accent', 'sample', 'solid']) expect(sel).not.toContain(`--${v},`);
+    expect(bodyOf(BADGE, '.ef-badge')).toContain('border:1px solid transparent');
+  });
+});
