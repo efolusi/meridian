@@ -6,7 +6,7 @@ import { useDirection } from '../display/Direction.jsx';
 const CSS = `
 .ef-promptsteps__opt--other{cursor:text}.ef-promptsteps__text{flex:1}
 .ef-promptsteps{border:1px solid var(--border-default);border-radius:var(--radius-md);background:var(--surface-card);padding:var(--space-1);font-family:var(--font-sans)}
-.ef-promptsteps:focus-visible{outline:2px solid transparent;box-shadow:var(--focus-ring)}
+.ef-promptsteps:focus-visible{outline:2px solid var(--focus-ring-color);outline-offset:2px;box-shadow:var(--focus-ring)}
 .ef-promptsteps__q{padding:var(--space-2) var(--space-3) var(--space-2);font-size:var(--text-md);font-weight:var(--weight-semibold);color:var(--text-primary)}
 .ef-promptsteps__opt{display:flex;align-items:center;gap:var(--space-3);width:100%;padding:var(--space-2) var(--space-3);border:none;background:none;cursor:pointer;text-align:start;border-radius:var(--radius-sm);font-family:var(--font-sans);font-size:var(--text-md);color:var(--text-secondary);transition:background-color var(--dur-fast) var(--ease-enter)}
 .ef-promptsteps__opt--hi{background:var(--surface-sunken);color:var(--text-primary)}

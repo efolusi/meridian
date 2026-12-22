@@ -65,13 +65,20 @@ describe('no component removes the focus indicator', () => {
     expect(bare).toEqual([]);
   });
 
+  it('a fixed rule carries the band outline, so a box-shadow of the page cannot take its ring away', () => {
+    const r = rules.find(
+      (x) => x.file === 'components/ai/PromptSteps.jsx' && x.selector === '.ef-promptsteps:focus-visible',
+    );
+    expect(r?.body).toContain('outline:2px solid var(--focus-ring-color);outline-offset:2px');
+  });
+
   it('a dialog panel that takes focus draws the ring over its own elevation', () => {
     for (const [file, sel] of [
       ['components/feedback/Dialog.jsx', '.ef-dialog__content:focus-visible'],
       ['components/feedback/AlertDialog.jsx', '.ef-alertdialog__content:focus-visible'],
     ]) {
       const r = rules.find((x) => x.file === file && x.selector === sel);
-      expect(r?.body, sel).toContain('outline:2px solid transparent');
+      expect(r?.body, sel).toContain('outline:2px solid var(--focus-ring-color);outline-offset:2px');
       expect(r?.body, sel).toContain('box-shadow:var(--focus-ring),var(--shadow-xl)');
     }
   });
