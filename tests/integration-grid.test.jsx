@@ -131,6 +131,9 @@ describe('IntegrationGrid filter', () => {
     const box = screen.getByRole('searchbox');
     await act(async () => fireEvent.change(box, { target: { value: 'KÉYS' } }));
     expect(visibleNames(container)).toEqual(['Redis']);
+    const headings = () =>
+      [...container.querySelectorAll('.ef-integrations__group:not([hidden]) h3')].map((h) => h.textContent);
+    expect(headings()).toEqual(['Caches']);
     await act(async () => fireEvent.change(box, { target: { value: 'queue' } }));
     expect(visibleNames(container)).toEqual(['NATS JetStream', 'Kafka']);
     await act(async () => fireEvent.change(box, { target: { value: '  ' } }));
@@ -150,16 +153,21 @@ describe('IntegrationGrid filter', () => {
   });
 
   it('shows the count and announces it politely, once typing settles', async () => {
-    const { container } = setup();
-    const live = container.querySelector('[role="status"]');
-    expect(live.getAttribute('aria-live')).toBe('polite');
-    expect(container.querySelector('.ef-integrations__count').textContent).toBe('Showing 5 of 5');
     vi.useFakeTimers();
     try {
+      const { container } = setup();
+      const live = container.querySelector('[role="status"]');
+      expect(live.getAttribute('aria-live')).toBe('polite');
+      expect(container.querySelector('.ef-integrations__count').textContent).toBe('Showing 5 of 5');
+      // Nothing is announced on load: a screen reader hears the count only after the visitor filters.
+      await act(async () => vi.advanceTimersByTime(2000));
+      expect(live.textContent).toBe('');
       await act(async () => fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'redis' } }));
+      await act(async () => vi.advanceTimersByTime(100));
+      expect(live.textContent).toBe('');
       expect(container.querySelector('.ef-integrations__count').textContent).toBe('Showing 1 of 5');
       expect(live.textContent).toBe('');
-      await act(async () => vi.advanceTimersByTime(600));
+      await act(async () => vi.advanceTimersByTime(500));
       expect(live.textContent).toBe('Showing 1 of 5');
     } finally {
       vi.useRealTimers();
@@ -172,6 +180,7 @@ describe('IntegrationGrid filter', () => {
     await act(async () => fireEvent.change(box, { target: { value: 'zzz' } }));
     expect(visibleNames(container)).toEqual([]);
     expect(screen.getByText(/Nothing matches/).textContent).toContain('zzz');
+    expect(screen.getByRole('button', { name: 'Show all' }).getAttribute('type')).toBe('button');
     await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Show all' })));
     expect(box.value).toBe('');
     expect(visibleNames(container)).toHaveLength(5);

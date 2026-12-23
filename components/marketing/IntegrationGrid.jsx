@@ -24,7 +24,7 @@ const CSS = `
 .ef-integrations__chips{min-width:0;margin:0;padding:0;border:0}
 .ef-integrations__legend{margin-block-end:var(--space-2);padding:0;font-size:var(--text-sm);font-weight:var(--weight-semibold);color:var(--text-primary)}
 .ef-integrations__row{display:flex;flex-wrap:wrap;gap:var(--space-2)}
-.ef-integrations__chip{position:relative;display:inline-flex;align-items:center;gap:var(--space-1-5);min-height:var(--control-h-md-plus);padding-inline:var(--space-3);border:1px solid var(--border-strong);border-radius:var(--radius-full);background:var(--surface-card);color:var(--text-primary);font-size:var(--text-sm);font-weight:var(--weight-medium);white-space:nowrap;cursor:pointer;transition:background-color var(--dur-fast) var(--ease-enter),border-color var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter)}
+.ef-integrations__chip{position:relative;display:inline-flex;align-items:center;gap:var(--space-1-5);min-height:var(--control-h-md-plus);padding-inline:var(--space-3);border:1px solid var(--border-strong);border-radius:var(--radius-full);background:var(--surface-card);color:var(--text-primary);max-width:100%;font-size:var(--text-sm);font-weight:var(--weight-medium);text-align:start;overflow-wrap:anywhere;cursor:pointer;transition:background-color var(--dur-fast) var(--ease-enter),border-color var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter)}
 @media (pointer:coarse){.ef-integrations__chip{min-height:var(--tap-min)}}
 /* The radio lies over its whole label, unseen: a click anywhere on the button reaches it, and the label draws its states. */
 .ef-integrations__chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:inherit}
@@ -157,7 +157,7 @@ const ItemList = React.memo(function ItemList({ items, sections, indexed, shown,
   const tiles = (indexes) =>
     indexes.map((i) => (
       <Tile
-        key={items[i].id ?? `${items[i].group ?? ''}\u0000${items[i].name}`}
+        key={items[i].id ?? `${items[i].group ?? ''}\u0000${items[i].name}\u0000${i}`}
         item={items[i]}
         hidden={!shown[i]}
         lang={lang}
@@ -382,7 +382,7 @@ export const IntegrationGrid = React.forwardRef(function IntegrationGrid(
         <div className="ef-integrations__empty">
           <Icon name={searchGlyph} size={24} />
           <p>{view.textCount === 0 ? fill(text.none, { query: deferredQuery.trim() }) : text.noneInGroup}</p>
-          <Button variant="secondary" onClick={reset}>
+          <Button type="button" variant="secondary" onClick={reset}>
             {text.reset}
           </Button>
         </div>
