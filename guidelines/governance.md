@@ -28,4 +28,4 @@ Meridian keeps no legacy code: no aliases for renamed props or tokens, no deprec
 1. Rename or remove in one change, and update every caller in the same change: components, showcases, starters, blocks, the docs site, tests, skills, and the product apps that use Meridian.
 2. Mark it **Breaking** in `CHANGELOG.md` with the old and new name.
 3. Add a section with before and after code to [migration.md](migration.md).
-4. Open the product apps' pull requests together with it. The release waits until they are ready, and they land with it.
+4. Every product app pins Meridian to an exact version, so a release breaks none of them. Open each app's pull request right after the publish (an app cannot install an unpublished version in its own CI), one at a time, each with its own read and walk, and name them in the consumer notice.
