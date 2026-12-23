@@ -1,4 +1,4 @@
-<!-- @dsCard group="Components" viewport="700x1700" name="Marketing · Parts" subtitle="Hero with a visual, Thread, PostCard (post, file, compact, facts), FeatureCard card tones, Section strong band, ToolCall summary" -->
+<!-- @dsCard group="Components" viewport="700x2300" name="Marketing · Parts" subtitle="Hero with a visual, Thread, PostCard (post, file, compact, facts), FeatureCard card tones, Section strong band, ToolCall summary, IntegrationGrid with groups, a link and Coming soon" -->
 <!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../styles.css">
 <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
@@ -7,7 +7,7 @@
 </head><body style="background:var(--surface-page)">
 <div id="root"></div>
 <script type="text/babel">
-const { Hero, Section, SectionHead, Button, Thread, ThreadMessage, Bubble, BubbleContent, Confirmation, ToolCall, PostCard, FeatureGrid, FeatureCard } = window.EfolusiDesignSystem_4ffc3d;
+const { Hero, Section, SectionHead, Button, Thread, ThreadMessage, Bubble, BubbleContent, Confirmation, ToolCall, PostCard, FeatureGrid, FeatureCard, IntegrationGrid } = window.EfolusiDesignSystem_4ffc3d;
 function Demo() {
   return (
     <div>
@@ -38,6 +38,14 @@ function Demo() {
           <PostCard size="compact" tone="sand" icon="at-sign" label="Bluesky" text="Version 0.2 is out." media={<div style={{ height: '100%' }} />} mediaAlt="The product mark" footer="Image with alt text" />
           <PostCard tone="copper" icon="send" label="Telegram" meta="Channel" text="Version 0.2 is out." facts={[{ label: 'Needs', value: 'A bot token' }]} />
         </div>
+        <IntegrationGrid label="Integrations" groups={[{ id: 'post', label: 'Networks' }, { id: 'store', label: 'Storage' }]} items={[
+          { name: 'Mastodon', note: 'Post and schedule', group: 'post', mark: 'message-square', href: '#integrations' },
+          { name: 'Bluesky', note: 'Post and schedule', group: 'post', mark: 'at-sign' },
+          { name: 'Telegram', note: 'Post to a channel', group: 'post', mark: 'send' },
+          { name: 'LinkedIn', note: 'Post as a page', group: 'post', mark: 'linkedin', state: 'soon' },
+          { name: 'Local folder', note: 'One Markdown file per post', group: 'store', mark: 'folder' },
+          { name: 'S3-compatible storage', note: 'Images beside the post', group: 'store', mark: 'hard-drive', state: 'soon' },
+        ]} id="integrations" />
       </div>
     </div>
   );
