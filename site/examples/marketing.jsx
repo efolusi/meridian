@@ -258,6 +258,58 @@ export function FeatureCardCode() {
   );
 }
 
+// @demo IntegrationGrid Every integration with its state
+// The scope of a command-line tool for servers: five groups, four parts not built yet.
+const INTEGRATION_GROUPS = [
+  { id: 'db', label: 'Databases' },
+  { id: 'cache', label: 'Caches' },
+  { id: 'queue', label: 'Message queues' },
+  { id: 'store', label: 'Object storage' },
+  { id: 'cluster', label: 'Clusters' },
+];
+const INTEGRATIONS = [
+  { name: 'PostgreSQL', note: 'Query, back up and restore', group: 'db', mark: 'database', href: '#integration-grid' },
+  { name: 'MySQL', note: 'Query, back up and restore', group: 'db', mark: 'database' },
+  { name: 'MariaDB', note: 'Query and back up', group: 'db', mark: 'database' },
+  { name: 'SQLite', note: 'Read a file on the server', group: 'db', mark: 'file', state: 'soon' },
+  { name: 'Redis', note: 'Read keys and streams', group: 'cache', mark: 'layers' },
+  { name: 'Valkey', note: 'Read keys and streams', group: 'cache', mark: 'layers' },
+  { name: 'Memcached', note: 'Read and flush keys', group: 'cache', mark: 'layers', state: 'soon' },
+  { name: 'Kafka', note: 'Peek at a topic', group: 'queue', mark: 'send' },
+  { name: 'RabbitMQ', note: 'Peek at a queue', group: 'queue', mark: 'send' },
+  { name: 'NATS JetStream', note: 'Peek at a stream', group: 'queue', mark: 'send' },
+  { name: 'Amazon SQS', note: 'Peek at a queue', group: 'queue', mark: 'cloud', state: 'soon' },
+  { name: 'S3-compatible storage', note: 'List, read and copy objects', group: 'store', mark: 'hard-drive' },
+  { name: 'Google Cloud Storage', note: 'List and read objects', group: 'store', mark: 'cloud', state: 'soon' },
+  { name: 'Kubernetes', note: 'Deploy, scale and read logs', group: 'cluster', mark: 'network' },
+  { name: 'Docker Swarm', note: 'Deploy and read logs', group: 'cluster', mark: 'network' },
+];
+
+export function IntegrationGridDemo() {
+  const { IntegrationGrid } = window.EfolusiDesignSystem_4ffc3d;
+  return <IntegrationGrid label="Integrations" groups={INTEGRATION_GROUPS} items={INTEGRATIONS} id="integration-grid" />;
+}
+
+// @demo IntegrationGrid In Indonesian
+export function IntegrationGridIndonesian() {
+  const { IntegrationGrid } = window.EfolusiDesignSystem_4ffc3d;
+  const groups = [
+    { id: 'db', label: 'Basis data' },
+    { id: 'cache', label: 'Cache' },
+    { id: 'queue', label: 'Antrean pesan' },
+  ];
+  const items = [
+    { name: 'PostgreSQL', note: 'Kueri, cadangkan dan pulihkan', group: 'db', mark: 'database' },
+    { name: 'MySQL', note: 'Kueri, cadangkan dan pulihkan', group: 'db', mark: 'database' },
+    { name: 'SQLite', note: 'Baca berkas di server', group: 'db', mark: 'file', state: 'soon' },
+    { name: 'Redis', note: 'Baca kunci dan aliran', group: 'cache', mark: 'layers' },
+    { name: 'Memcached', note: 'Baca dan kosongkan kunci', group: 'cache', mark: 'layers', state: 'soon' },
+    { name: 'Kafka', note: 'Intip sebuah topik', group: 'queue', mark: 'send' },
+    { name: 'Amazon SQS', note: 'Intip sebuah antrean', group: 'queue', mark: 'cloud', state: 'soon' },
+  ];
+  return <IntegrationGrid label="Integrasi" lang="id" groups={groups} items={items} />;
+}
+
 // @demo FeatureMatrix Plans compared by group
 export function FeatureMatrixDemo() {
   const { FeatureMatrix } = window.EfolusiDesignSystem_4ffc3d;

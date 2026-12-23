@@ -55,6 +55,7 @@
   "Input": "Input teks; tampil polos, atau sebagai field lengkap saat label/hint/error diisi.",
   "InputGroup": "Baris kontrol berbingkai yang composable dengan bagian input, textarea, addon, teks, dan tombol eksplisit.",
   "InputOTP": "Input kode sekali pakai dengan satu input semantik, slot visual yang dapat disusun, dukungan tempel, pola, dan status lengkap.",
+  "IntegrationGrid": "Semua alat atau integrasi sebuah produk, masing-masing dengan tanda, nama, dan statusnya (tersedia atau Segera hadir), dikelompokkan dan dapat disaring menurut kelompok dan teks; tanpa JavaScript seluruh daftar tetap tampil.",
   "Item": "Baris konten komposisional untuk media, judul, deskripsi, dan aksi; mendukung grup, pemisah, header, footer, varian, serta kepadatan.",
   "Kbd": "Keycap untuk petunjuk pintasan: mono 11px, garis tipis dengan dasar 2px.",
   "KeyValueList": "Baris label/nilai dengan pemisah setipis rambut untuk detail sumber daya, record DNS, dan info transaksi.",

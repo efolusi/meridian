@@ -867,6 +867,10 @@
       "sourcePath": "components/forms/InputOTP.jsx"
     },
     {
+      "name": "IntegrationGrid",
+      "sourcePath": "components/marketing/IntegrationGrid.jsx"
+    },
+    {
       "name": "Item",
       "sourcePath": "components/display/Item.jsx"
     },
