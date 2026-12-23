@@ -9,12 +9,12 @@ import { checkGlyph, searchGlyph } from '../runtime/glyphs.jsx';
 
 // The full scope of a product: every tool or integration it works with, each with its mark, its name and its state.
 // The server renders every item, so a page without JavaScript is the whole list; the filter bar needs a script, so it is
-// hidden where scripting is off. Filtering sets `hidden` on items that are already in the page: nothing mounts or
-// unmounts while typing, and the filtered render is deferred (useDeferredValue), so React yields to the keyboard.
-// Each group and each item skips its own style, layout and paint while it is off screen (content-visibility:auto), so
-// showing thousands of items again works only on the ones in view. An item's placeholder height is near a tile with a
-// note; a group's comes from its rows (--ef-integrations-rows, set from its item count and the column count), and each
-// is replaced by the real size once drawn.
+// hidden where scripting is off. React renders the items once and never again while filtering: a filter sets `hidden`
+// on the items already in the page, only on those whose state changes, at most CHUNK of them per frame, so the work of
+// one frame does not grow with the list. The group choice sets `hidden` on whole sections, one attribute per group.
+// Each group and each item skips its own style, layout and paint while it is off screen (content-visibility:auto). A
+// group's placeholder height is its rows (--ef-integrations-rows, from its item count and the column count) times the
+// height of a row measured on a group already drawn (--ef-integrations-row), and is replaced by the real size once drawn.
 // A Coming soon item says so in words (Badge variant="soon") and takes a dashed edge; it is never faded.
 const CSS = `
 .ef-integrations{display:flex;flex-direction:column;gap:var(--space-6);color:var(--text-primary)}
@@ -24,7 +24,7 @@ const CSS = `
 .ef-integrations__chips{min-width:0;margin:0;padding:0;border:0}
 .ef-integrations__legend{margin-block-end:var(--space-2);padding:0;font-size:var(--text-sm);font-weight:var(--weight-semibold);color:var(--text-primary)}
 .ef-integrations__row{display:flex;flex-wrap:wrap;gap:var(--space-2)}
-.ef-integrations__chip{position:relative;display:inline-flex;align-items:center;gap:var(--space-1-5);min-height:var(--control-h-md-plus);padding-inline:var(--space-3);border:1px solid var(--border-strong);border-radius:var(--radius-full);background:var(--surface-card);color:var(--text-primary);max-width:100%;font-size:var(--text-sm);font-weight:var(--weight-medium);text-align:start;overflow-wrap:anywhere;cursor:pointer;transition:background-color var(--dur-fast) var(--ease-enter),border-color var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter)}
+.ef-integrations__chip{position:relative;display:inline-flex;align-items:center;gap:var(--space-1-5);min-height:var(--control-h-md-plus);padding:var(--space-1-5) var(--space-3);border:1px solid var(--border-strong);border-radius:var(--radius-lg);background:var(--surface-card);color:var(--text-primary);max-width:100%;font-size:var(--text-sm);font-weight:var(--weight-medium);text-align:start;overflow-wrap:anywhere;cursor:pointer;transition:background-color var(--dur-fast) var(--ease-enter),border-color var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter)}
 @media (pointer:coarse){.ef-integrations__chip{min-height:var(--tap-min)}}
 /* The radio lies over its whole label, unseen: a click anywhere on the button reaches it, and the label draws its states. */
 .ef-integrations__chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:inherit}
@@ -40,8 +40,8 @@ const CSS = `
 .ef-integrations__chip:has(input:focus-visible){outline:2px solid transparent;box-shadow:var(--focus-ring)}
 .ef-integrations__count{margin:0;font-size:var(--text-sm);color:var(--text-secondary);font-variant-numeric:tabular-nums}
 .ef-integrations__sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.ef-integrations__group{display:flex;flex-direction:column;gap:var(--space-3);content-visibility:auto;contain-intrinsic-block-size:auto calc(var(--ef-integrations-rows,6) * 5.5rem + 3rem)}
-.ef-integrations__heading{margin:0;font-family:var(--font-display);font-size:var(--text-lg);font-weight:var(--weight-semibold);line-height:var(--leading-snug);letter-spacing:var(--tracking-tight)}
+.ef-integrations__group{display:flex;flex-direction:column;gap:var(--space-3);content-visibility:auto;contain-intrinsic-block-size:auto calc(var(--ef-integrations-rows,6) * var(--ef-integrations-row,5.5rem) + 3rem)}
+.ef-integrations__heading{margin:0;font-family:var(--font-display);font-size:var(--text-lg);font-weight:var(--weight-semibold);line-height:var(--leading-snug);letter-spacing:var(--tracking-tight);overflow-wrap:anywhere}
 .ef-integrations__list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:var(--space-3);margin:0;padding:0;list-style:none}
 .ef-integrations__item{display:flex;min-width:0;content-visibility:auto;contain-intrinsic-block-size:auto 4.75rem}
 .ef-integrations__item[hidden],.ef-integrations__group[hidden]{display:none}
@@ -92,6 +92,12 @@ const ALL = Symbol('all');
 // How long the count waits after the last keystroke before it is announced, so a screen reader hears one number.
 const ANNOUNCE_MS = 500;
 
+// How many items the filter shows or hides in one frame: small enough that a slow phone stays under 50 ms a task.
+const CHUNK = 200;
+const nextFrame = (fn) =>
+  typeof requestAnimationFrame === 'function' ? requestAnimationFrame(fn) : setTimeout(fn, 16);
+const cancelFrame = (id) => (typeof cancelAnimationFrame === 'function' ? cancelAnimationFrame(id) : clearTimeout(id));
+
 const fill = (text, values) => text.replace(/\{(\w+)\}/g, (_, k) => values[k] ?? '');
 /** Lower case without accents, so "kéys" finds "Keys" and "Résumé" finds "resume". */
 function foldText(text) {
@@ -126,40 +132,33 @@ function Mark({ mark }) {
   );
 }
 
-// A filter changes only `hidden` on the item; its body is memoised apart, so React updates one attribute per item and
-// never re-renders the mark, the words or the badge.
-const Tile = React.memo(function Tile({ item, hidden, lang }) {
+// `data-i` is the item's place in `items`: the filter finds the item's element by it. React never sets `hidden`.
+const Tile = React.memo(function Tile({ item, at, lang }) {
+  const soon = item.state === 'soon';
+  const Root = item.href ? 'a' : 'div';
   return (
-    <li className="ef-integrations__item" hidden={hidden || undefined}>
-      <TileBody item={item} lang={lang} />
+    <li className="ef-integrations__item" data-i={at}>
+      <Root className="ef-integrations__tile" href={item.href} data-state={soon ? 'soon' : 'available'}>
+        <Mark mark={item.mark} />
+        <span className="ef-integrations__text">
+          <span className="ef-integrations__name">{item.name}</span>
+          {item.note ? <span className="ef-integrations__note">{item.note}</span> : null}
+          {soon ? <Badge variant="soon" lang={lang} /> : null}
+        </span>
+      </Root>
     </li>
   );
 });
 
-const TileBody = React.memo(function TileBody({ item, lang }) {
-  const soon = item.state === 'soon';
-  const Root = item.href ? 'a' : 'div';
-  return (
-    <Root className="ef-integrations__tile" href={item.href} data-state={soon ? 'soon' : 'available'}>
-      <Mark mark={item.mark} />
-      <span className="ef-integrations__text">
-        <span className="ef-integrations__name">{item.name}</span>
-        {item.note ? <span className="ef-integrations__note">{item.note}</span> : null}
-        {soon ? <Badge variant="soon" lang={lang} /> : null}
-      </span>
-    </Root>
-  );
-});
-
-// The list is its own memoised part: a keystroke re-renders the grid at once (the field and the buttons), while the list
-// keeps the same props until the deferred filter result changes, so React skips its thousands of items in that render.
-const ItemList = React.memo(function ItemList({ items, sections, indexed, shown, group, lang, uid, label, Heading }) {
+// The list is its own memoised part with no filter among its props: typing re-renders the field, the buttons and the
+// count, never the items.
+const ItemList = React.memo(function ItemList({ items, sections, indexed, lang, uid, label, Heading }) {
   const tiles = (indexes) =>
     indexes.map((i) => (
       <Tile
         key={items[i].id ?? `${items[i].group ?? ''}\u0000${items[i].name}\u0000${i}`}
         item={items[i]}
-        hidden={!shown[i]}
+        at={i}
         lang={lang}
       />
     ));
@@ -172,9 +171,8 @@ const ItemList = React.memo(function ItemList({ items, sections, indexed, shown,
   }
   return sections.map((g, n) => {
     const indexes = indexed.get(g.id);
-    const hidden = (group !== ALL && group !== g.id) || !indexes.some((i) => shown[i]);
     return (
-      <section className="ef-integrations__group" key={g.id} hidden={hidden || undefined} data-count={indexes.length}>
+      <section className="ef-integrations__group" key={g.id} data-count={indexes.length}>
         <Heading className="ef-integrations__heading" id={`${uid}h${n}`}>
           {g.label}
         </Heading>
@@ -223,8 +221,7 @@ export const IntegrationGrid = React.forwardRef(function IntegrationGrid(
     [items, labelOf],
   );
 
-  // One pass over the items per filter: which match the text (an item's own `hidden`), and how many in each group. The
-  // group choice hides whole sections, so picking a group writes to a few sections, never to thousands of items.
+  // One pass over the items per filter: which match the text, and how many in each group.
   const view = React.useMemo(() => {
     const needle = foldText(deferredQuery).trim();
     const inText = folded.map((f) => !needle || f.includes(needle));
@@ -263,13 +260,53 @@ export const IntegrationGrid = React.forwardRef(function IntegrationGrid(
       root.querySelectorAll('.ef-integrations__group').forEach((section) => {
         section.style.setProperty('--ef-integrations-rows', String(Math.ceil(Number(section.dataset.count) / cols)));
       });
+      // The height of one row: the tallest item of the first row of the first group on screen, once drawn, plus the gap.
+      cancelFrame(measure);
+      measure = nextFrame(() => {
+        const section = [...root.querySelectorAll('.ef-integrations__group')].find(
+          (s) => !s.hidden && s.getBoundingClientRect().top < window.innerHeight,
+        );
+        const row = section ? [...section.querySelectorAll('.ef-integrations__item:not([hidden])')].slice(0, cols) : [];
+        const tallest = Math.max(0, ...row.map((li) => li.offsetHeight));
+        if (tallest > 0) root.style.setProperty('--ef-integrations-row', `${tallest + 12}px`);
+      });
     };
+    let measure = 0;
     place();
     if (typeof ResizeObserver === 'undefined') return undefined;
     const observer = new ResizeObserver(place);
     observer.observe(root);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      cancelFrame(measure);
+    };
   }, [items, sections]);
+
+  // The filter, applied to the elements already in the page. Groups first (one attribute each, from the tally), then the
+  // items whose state changes, in page order so the top of the list is right first, at most CHUNK per frame.
+  React.useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return undefined;
+    root.querySelectorAll('.ef-integrations__group').forEach((section, n) => {
+      const g = sections[n];
+      const hide = (deferredGroup !== ALL && deferredGroup !== g.id) || view.tally.get(g.id) === 0;
+      if (section.hidden !== hide) section.hidden = hide;
+    });
+    const todo = [];
+    for (const li of root.querySelectorAll('.ef-integrations__item')) {
+      const hide = !view.shown[Number(li.dataset.i)];
+      if (li.hidden !== hide) todo.push(li);
+    }
+    let at = 0;
+    let frame = 0;
+    const step = () => {
+      const end = Math.min(todo.length, at + CHUNK);
+      for (; at < end; at += 1) todo[at].hidden = !todo[at].hidden;
+      if (at < todo.length) frame = nextFrame(step);
+    };
+    step();
+    return () => cancelFrame(frame);
+  }, [view, deferredGroup, sections]);
 
   // Words typed before the script took over are kept: the field may hold them when hydration ends.
   React.useEffect(() => {
@@ -371,8 +408,6 @@ export const IntegrationGrid = React.forwardRef(function IntegrationGrid(
         items={items}
         sections={grouped ? sections : null}
         indexed={indexed}
-        shown={view.shown}
-        group={deferredGroup}
         lang={lang}
         uid={uid}
         label={label}

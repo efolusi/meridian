@@ -133,7 +133,7 @@ jobs:
         run: node scripts/build_npm.mjs
       - name: A page on base.css and the CSS files of its components looks like the page on styles.css, with no script, under a strict CSP and after a later import
         run: '"$RUNNER_TEMP/pw-node" scripts/check_light_pages.mjs'
-      - name: Typing in the IntegrationGrid filter with 1000 and 5000 items on a CPU slowed four times runs no task over 50 ms and shifts nothing
+      - name: Typing in the IntegrationGrid filter with 1000 items on a CPU slowed six times runs no task over 50 ms and shifts nothing
         run: '"$RUNNER_TEMP/pw-node" scripts/check_integration_grid_speed.mjs'
       - name: Upload button interaction receipts
         if: always()

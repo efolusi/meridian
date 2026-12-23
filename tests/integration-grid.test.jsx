@@ -247,6 +247,29 @@ describe('IntegrationGrid filter', () => {
     expect(screen.getByText('Showing 5 of 5')).toBeTruthy();
   });
 
+  it('a filter that changes many items shows the top of the list right first and the rest over the next frames', async () => {
+    vi.useFakeTimers();
+    try {
+      const many = Array.from({ length: 600 }, (_, i) => ({
+        id: `t${i}`,
+        name: i % 3 === 0 ? `alpha ${i}` : `beta ${i}`,
+      }));
+      const { container } = render(<IntegrationGrid label="Tools" items={many} />);
+      const hiddenCount = () => container.querySelectorAll('.ef-integrations__item[hidden]').length;
+      await act(async () => fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'alpha' } }));
+      // 400 items change (every one not a multiple of three); one frame takes at most 200, the first ones in the page.
+      expect(hiddenCount()).toBe(200);
+      expect(container.querySelector('[data-i="1"]').hidden).toBe(true);
+      expect(container.querySelector('[data-i="599"]').hidden).toBe(false);
+      await act(async () => vi.advanceTimersByTime(100));
+      expect(hiddenCount()).toBe(400);
+      expect(container.querySelector('[data-i="597"]').hidden).toBe(false);
+      expect(container.querySelector('[data-i="599"]').hidden).toBe(true);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('filter={false} draws the full list with no controls', () => {
     setup({ filter: false });
     expect(screen.queryByRole('searchbox')).toBeNull();

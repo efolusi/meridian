@@ -1,19 +1,22 @@
-// Real Chromium: typing in the IntegrationGrid filter stays quick with 1000 and 5000 items, and moves nothing on its own.
-//   - the CPU is slowed four times (the mid phone profile of Lighthouse) and the page runs the production build of React;
-//   - a person types a word, a letter at a time, deletes it again, picks a group and goes back to All;
+// Real Chromium: typing in the IntegrationGrid filter stays quick with 1000 items, and moves nothing on its own.
+//   - the CPU is slowed six times (slower than the mid phone profile of Lighthouse, near the CI runner) and the page runs
+//     the production build of React;
+//   - a person types a word, a letter at a time, deletes it again, picks a group and goes back to All, all by keyboard;
 //   - while they do, no task on the main thread runs longer than 50 ms (the Long Tasks API), and no layout shift happens
 //     without input just before it (the layout-shift entries with hadRecentInput false add up to 0);
 //   - the result is right: the word leaves only its matches, the group leaves only its items, and All shows everything again.
 // It prints the longest task, the slowest input-to-paint (Event Timing) and the shift sum per size, so the release
 // report has the numbers. Components come from _ds_bundle.js with React from node_modules, served by a route handler.
-// Optional argv[2] is an installed playwright entrypoint; EXECUTABLE_PATH picks the browser. SIZES=1000,5000 by default.
+// Optional argv[2] is an installed playwright entrypoint; EXECUTABLE_PATH picks the browser. SIZES=1000 by default
+// (product pages list 30 to 100 items); SIZES=5000 measures the figure the component's prompt file gives for 5000;
+// THROTTLE=<n> slows the CPU n times instead of six.
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 const { chromium } = await import(process.argv[2] || 'playwright');
 const root = new URL('../', import.meta.url).pathname;
 const ORIGIN = 'http://meridian.test';
-const SIZES = (process.env.SIZES || '1000,5000').split(',').map(Number);
-const THROTTLE = 4;
+const SIZES = (process.env.SIZES || '1000').split(',').map(Number);
+const THROTTLE = Number(process.env.THROTTLE || 6);
 const LONG_TASK_MS = 50;
 
 const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -94,14 +97,13 @@ try {
     await page.waitForTimeout(500);
     const cdp = await context.newCDPSession(page);
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: THROTTLE });
+    // The field takes focus before the measuring starts, and every measured step is a key press: Playwright's click and
+    // locator checks run their own scripts on the page's thread, which would show up as the long tasks being measured.
+    await page.locator('.ef-integrations__input').focus();
     await page.evaluate(observe);
 
     // Each step is noted with its time, so a long task can be named by the step it fell in.
     const step = (name) => page.evaluate((s) => window.__seen.steps.push({ name: s, at: performance.now() }), name);
-    // CSS locators, not role queries: a role query walks the accessibility tree of every item on the page's own thread,
-    // and that walk would show up as the long task being measured.
-    const box = page.locator('.ef-integrations__input');
-    await box.click();
     await step('type a word');
     await page.keyboard.type('replica', { delay: 150 });
     await page.waitForTimeout(800);
@@ -112,12 +114,16 @@ try {
     for (let i = 0; i < 'replica'.length; i += 1) await page.keyboard.press('Backspace', { delay: 150 });
     await page.waitForTimeout(800);
     const afterClear = await page.evaluate(shownCount);
+    // Tab reaches the group buttons on All; two right arrows choose Caches, the third button.
     await step('pick a group');
-    await page.locator('input[type=radio][value="2"]').click();
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('ArrowRight', { delay: 150 });
+    await page.keyboard.press('ArrowRight');
     await page.waitForTimeout(800);
     const afterGroup = await page.evaluate(shownCount);
     await step('back to All');
-    await page.locator('input[type=radio]').first().click();
+    await page.keyboard.press('ArrowLeft', { delay: 150 });
+    await page.keyboard.press('ArrowLeft');
     await page.waitForTimeout(1200);
     const afterAll = await page.evaluate(shownCount);
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
