@@ -23,6 +23,59 @@ Meridian keeps no legacy code. A rename or removal lands in one release, with no
 
 Guard reads imports, so it does not see components used as CDN globals (`window.Drawer`) or props passed through a spread (`<Drawer {...props}>`). Search for those by hand; the development warning still catches them at runtime.
 
+## v2.18.0
+
+### An icon name draws only under IconNames (npm package)
+
+Every component carried the whole icon map, so a page with three icons shipped all 125. Components now pass their own glyphs, and the npm `Icon` draws a name only under `IconNames`. There is no fallback to the map: a name with no `IconNames` above it throws while rendering on the server and in development, with the glyph to import in the message, and a production browser draws nothing. The CDN bundle and the copy-in registry keep drawing names.
+
+**Before.** `<Icon name="check" />`, `<Button iconLeft="refresh-cw">`, a list of names (`const ICONS: string[] = ['laptop', 'server']`), or markup read from `@efolusi/meridian/icons/_svg.js`.
+
+**After.** Either keep the names and add `IconNames` once in each root that renders a document (the root layout, `global-error`, `global-not-found`), which brings every glyph:
+
+```tsx
+// before
+<body>{children}</body>
+// after
+import { IconNames } from '@efolusi/meridian/icons/IconNames.js';
+<body><IconNames>{children}</IconNames></body>
+```
+
+Or import each icon as a glyph, which brings only those:
+
+```tsx
+// before
+import { Icon, Button } from '@efolusi/meridian';
+const ICONS: string[] = ['laptop', 'server'];
+<Icon name="check" size={16} />
+<Button iconLeft="refresh-cw">Retry</Button>
+// after
+import { Icon } from '@efolusi/meridian/icons/Icon.js';
+import type { IconGlyph } from '@efolusi/meridian/icons/Icon.js';
+import { Button } from '@efolusi/meridian/forms/Button.js';
+import { checkGlyph } from '@efolusi/meridian/icons/check.js';
+import { refreshCwGlyph } from '@efolusi/meridian/icons/refresh-cw.js';
+import { laptopGlyph } from '@efolusi/meridian/icons/laptop.js';
+import { serverGlyph } from '@efolusi/meridian/icons/server.js';
+const ICONS: IconGlyph[] = [laptopGlyph, serverGlyph];
+<Icon name={checkGlyph} size={16} />
+<Button iconLeft={refreshCwGlyph}>Retry</Button>
+```
+
+The export is the name in camel case with `Glyph` after it (`trash-2` is `trash2Glyph`). Markup read from `_svg.js` is the glyph's `svg` (`checkGlyph.svg`). A name typed `string` no longer type-checks where an icon goes: type it `IconName`, or pass glyphs.
+
+**Mechanical fix.** No Guard rule. Run `next build` (or `next dev`): every page that still passes a name without `IconNames` fails its prerender with the import to add.
+
+### Badge variant="sample" is removed
+
+**Before.** `<Badge variant="sample" size="page">Sample output</Badge>`.
+
+**After.** No sample mark. Remove the badge; a page that keeps `variant="sample"` gets the default badge.
+
+### A page can take base.css and the stylesheet of each component (not breaking)
+
+`styles.css` is unchanged. A page that wants only its own CSS imports `@efolusi/meridian/base.css` and `@efolusi/meridian/<group>/<Name>.css` beside each component, in any order: [frameworks.md](frameworks.md#ship-only-what-a-page-uses).
+
 ## v2.5.0
 
 ### The ember ramp is gone and the accent is copper
