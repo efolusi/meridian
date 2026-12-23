@@ -16,7 +16,14 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // The published packages and where their manifest is once built.
-const PACKAGES = ['dist', 'packages/tokens/dist', 'packages/icons/dist', 'packages/guard/dist', 'packages/cli/dist', 'mcp'];
+const PACKAGES = [
+  'dist',
+  'packages/tokens/dist',
+  'packages/icons/dist',
+  'packages/guard/dist',
+  'packages/cli/dist',
+  'mcp',
+];
 
 /** The high and critical advisories in a fresh resolution of `dependencies`: [{ name, severity, ids }]. */
 export function auditDependencies(dependencies) {
@@ -28,11 +35,20 @@ export function auditDependencies(dependencies) {
       JSON.stringify({ name: 'meridian-audit-probe', private: true, dependencies }, null, 2),
     );
     const npm = (args) => spawnSync('npm', args, { cwd: dir, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
-    const lock = npm(['install', '--package-lock-only', '--ignore-scripts', '--no-audit', '--no-fund', '--loglevel=error']);
-    if (lock.status !== 0) throw new Error(`resolving ${JSON.stringify(dependencies)} failed:\n${lock.stderr.slice(-1500)}`);
+    const lock = npm([
+      'install',
+      '--package-lock-only',
+      '--ignore-scripts',
+      '--no-audit',
+      '--no-fund',
+      '--loglevel=error',
+    ]);
+    if (lock.status !== 0)
+      throw new Error(`resolving ${JSON.stringify(dependencies)} failed:\n${lock.stderr.slice(-1500)}`);
     const audit = npm(['audit', '--omit=dev', '--json']);
     const report = JSON.parse(audit.stdout || '{}');
-    if (!report.vulnerabilities) throw new Error(`npm audit gave no report:\n${(audit.stderr || audit.stdout).slice(-1500)}`);
+    if (!report.vulnerabilities)
+      throw new Error(`npm audit gave no report:\n${(audit.stderr || audit.stdout).slice(-1500)}`);
     return Object.entries(report.vulnerabilities)
       .filter(([, v]) => v.severity === 'high' || v.severity === 'critical')
       .map(([name, v]) => ({
@@ -56,8 +72,11 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     }
     const pkg = JSON.parse(fs.readFileSync(manifest, 'utf8'));
     const found = auditDependencies(pkg.dependencies || {});
-    lines.push(`${pkg.name}: ${Object.keys(pkg.dependencies || {}).length} dependencies, ${found.length} high or critical`);
-    for (const f of found) problems.push(`${pkg.name}: ${f.name} (${f.severity}, ${f.ids.join(', ') || 'through a dependency'})`);
+    lines.push(
+      `${pkg.name}: ${Object.keys(pkg.dependencies || {}).length} dependencies, ${found.length} high or critical`,
+    );
+    for (const f of found)
+      problems.push(`${pkg.name}: ${f.name} (${f.severity}, ${f.ids.join(', ') || 'through a dependency'})`);
   }
   console.log(lines.join('\n'));
   if (problems.length) {

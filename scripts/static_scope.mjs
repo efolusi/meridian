@@ -11,6 +11,7 @@ const CODE = /\.(?:js|jsx|mjs|cjs|ts)$/;
 // Written by a script in check_all.mjs (GENERATED_PATHS) or by the bundler.
 const GENERATED = [
   /^_ds_bundle\.js$/,
+  /^components\/runtime\/glyphs\.jsx$/,
   /^registry\//,
   /^site\/registry(?:\/|\.js$)/,
   /^tailwind\.preset\.js$/,
