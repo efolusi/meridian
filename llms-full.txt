@@ -2,7 +2,7 @@
 
 The entire design system in one file, generated from llms.txt, components/*/, and tokens/*.css by scripts/build_llms.py. Do not edit by hand. The short map of the repository is /llms.txt.
 
-> Meridian is a general-purpose open-source design system by Efolusi: 140 accessible React components, 398 design tokens (light, dark, compact), blocks, charts, and full example apps, served browser-native with zero build step. Apache-2.0 licensed.
+> Meridian is a general-purpose open-source design system by Efolusi: 141 accessible React components, 398 design tokens (light, dark, compact), blocks, charts, and full example apps, served browser-native with zero build step. Apache-2.0 licensed.
 
 Live docs: https://meridian.efolusi.com · Source: https://github.com/efolusi/meridian · License: Apache-2.0
 
@@ -34,7 +34,7 @@ Dark mode: set data-theme="dark" on any subtree. Compact density: data-density="
 
 ## Components
 
-140 components across 13 groups: ai, code, data, dates, display, feedback, files, finance, forms, icons, marketing, navigation, overlay. Each entry lists the component's public exports, its usage guidance (.prompt.md), and its typed props interface (.d.ts).
+141 components across 13 groups: ai, code, data, dates, display, feedback, files, finance, forms, icons, marketing, navigation, overlay. Each entry lists the component's public exports, its usage guidance (.prompt.md), and its typed props interface (.d.ts).
 
 ### ai
 
@@ -4366,6 +4366,102 @@ export declare const Hero: React.ForwardRefExoticComponent<HeroProps & React.Ref
 export interface HeroAccentProps extends React.HTMLAttributes<HTMLSpanElement> {}
 /** A hand-drawn underline that draws itself once; static with reduced motion. */
 export declare function HeroAccent(props: HeroAccentProps): React.ReactElement;
+```
+
+#### IntegrationGrid
+
+Group: marketing · Source: /components/marketing/IntegrationGrid.jsx · Exports: IntegrationGrid
+
+# IntegrationGrid
+
+Use `IntegrationGrid` to show the full scope of a product: every tool, service or integration it works with, built or not, each with its mark, its name, an optional one-line note and its state. An item that is not built yet keeps its place with `state: 'soon'`: it says "Coming soon" in words (in the grid's `lang`) and takes a dashed edge, and is never faded or hidden. For three to six headline features use `FeatureGrid` instead.
+
+Items sit under a heading per group (`groups` sets the order and the names; `as` sets the heading level). Above them a filter narrows the list: a search field that matches the name, the note and the group, ignoring case and accents, and a row of group buttons (native radio buttons in a fieldset) with the count of each. The number shown is visible and is announced politely once typing settles. When nothing matches, the grid says so with the words typed and offers one button that shows everything again and puts focus back in the field.
+
+The server renders every item. Without JavaScript the filter is hidden (`@media (scripting:none)`) and the whole list shows, so no control is dead. Filtering only sets `hidden` on items already in the page, the filtered render is deferred, and an item off screen skips its layout, so typing stays quick with thousands of items (`scripts/check_integration_grid_speed.mjs` measures 1000 and 5000 on a throttled CPU).
+
+A mark is a glyph or an icon name, drawn on a tinted square and hidden from screen readers, or an image `{ src, alt }`, drawn at 28 by 28 and loaded lazily. Use the product's own logo files only where you have the right to; pass `alt: ''` when the name beside the logo says the same. Give an item `href` to make the whole tile a link to its docs page.
+
+```jsx
+<IntegrationGrid
+  label="Integrations"
+  groups={[{ id: 'db', label: 'Databases' }, { id: 'queue', label: 'Message queues' }]}
+  items={[
+    { name: 'PostgreSQL', note: 'Query, back up and restore', group: 'db', mark: databaseGlyph, href: '/docs/postgres' },
+    { name: 'Kafka', note: 'Peek at topics', group: 'queue', mark: 'server', state: 'soon' },
+  ]}
+/>
+```
+
+```jsx
+<IntegrationGrid label="Integrasi" lang="id" items={items} groups={groups} />
+```
+
+Pass `filter={false}` for a short list that needs no filter, and `labels` to change any of the built-in words (`shown` takes `{shown}` and `{total}`, `none` takes `{query}`).
+
+```ts
+import type { IconSource } from '../icons/Icon.jsx';
+
+/** A logo or picture as the mark. `alt` is required: pass `''` when the name beside it says everything the picture says. */
+export interface IntegrationImageMark {
+  src: string;
+  alt: string;
+}
+
+export interface IntegrationItem {
+  /** Stable key. Defaults to the group and the name. */
+  id?: string;
+  /** The tool or integration, as people know it. Searched by the filter. */
+  name: string;
+  /** One line on what it does with the product. Searched by the filter. */
+  note?: string;
+  /** The `id` of its group. Items without one share a group named "Other". */
+  group?: string;
+  /** A glyph or icon name drawn on a tinted square, or an image with its alt text. */
+  mark?: IconSource | IntegrationImageMark;
+  /** `soon` shows "Coming soon" in words (in the grid's `lang`) and a dashed edge; the item keeps its place. @default 'available' */
+  state?: 'available' | 'soon';
+  /** Makes the whole item one link, such as its docs page. */
+  href?: string;
+}
+
+export interface IntegrationGroup {
+  id: string;
+  /** The heading and the filter label of the group. @default id */
+  label?: string;
+}
+
+export type IntegrationGridLabel =
+  | 'search'
+  | 'groups'
+  | 'all'
+  | 'shown'
+  | 'none'
+  | 'noneInGroup'
+  | 'reset'
+  | 'empty'
+  | 'other';
+
+export interface IntegrationGridProps extends React.HTMLAttributes<HTMLDivElement> {
+  items: IntegrationItem[];
+  /** The order and names of the groups. Groups that items use and this list leaves out follow, in order of first use. */
+  groups?: IntegrationGroup[];
+  /** Accessible name of the filter (a search landmark), and of the list when there are no groups. */
+  label: string;
+  /** Draws the filter: a search field, the group buttons when there are two groups or more, and the count. Without JavaScript the filter is hidden and every item shows. @default true */
+  filter?: boolean;
+  /** Language of the built-in words and the number format. `en` and `id` have words; another language uses the English words. @default 'en' */
+  lang?: string;
+  /** Override the built-in words. `shown` takes `{shown}` and `{total}`, `none` takes `{query}`. */
+  labels?: Partial<Record<IntegrationGridLabel, string>>;
+  /** Heading element of each group. @default 'h3' */
+  as?: 'h2' | 'h3' | 'h4';
+}
+
+/** Every tool or integration of a product, each with its mark, its name and its state, filterable by group and by text. */
+export declare const IntegrationGrid: React.ForwardRefExoticComponent<
+  IntegrationGridProps & React.RefAttributes<HTMLDivElement>
+>;
 ```
 
 #### LanguageSwitch
