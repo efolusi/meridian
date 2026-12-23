@@ -1,6 +1,11 @@
 {
-  "root: Button": 51675,
-  "root: five components": 59381,
-  "deep path: forms/Button.js": 51675,
-  "root: everything": 930738
+  "root: Button": 6848,
+  "root: five components": 16841,
+  "deep path: forms/Button.js": 6856,
+  "page: SkipLink (js)": 702,
+  "page: Button and three icons (js)": 7955,
+  "root: everything": 913719,
+  "page: SkipLink (css)": 54189,
+  "page: Button and three icons (css)": 65942,
+  "page: everything (css)": 379976
 }
