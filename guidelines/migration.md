@@ -254,7 +254,4 @@ toast.add({ title: 'Deploy failed', type: 'danger' });
 
 ## Breaking something (contributors)
 
-1. Rename or remove it in one change, and update every caller there: showcases, starters, blocks, the docs site, tests, skills and the product apps. Add no alias and no warning.
-2. Add a `### Component \`prop\`` section under the release above, with the reason and the before and after code. Say whether `meridian-guard --fix` can apply it.
-3. Mark it **Breaking** in `CHANGELOG.md`.
-4. Open the product apps' pull requests together with it. The release waits until they are ready, and they land with it.
+Follow [governance.md, Breaking changes](governance.md#breaking-changes). The section for the release goes here: a `### Component \`prop\`` heading under the release, with the reason and the before and after code, and whether `meridian-guard --fix` can apply it.
