@@ -3738,6 +3738,43 @@
       }
     },
     {
+      "name": "integrationgrid",
+      "type": "registry:ui",
+      "title": "IntegrationGrid",
+      "description": "Use `IntegrationGrid` to show the full scope of a product: every tool, service or integration it works with, built or not, each with its mark, its name, an optional one-line note and its state. An item that is not built yet keeps its place with `state: 'soon'`: it says \"Coming soon\" in words (in the",
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "https://meridian.efolusi.com/site/registry/meridian-base.json",
+        "https://meridian.efolusi.com/site/registry/badge.json",
+        "https://meridian.efolusi.com/site/registry/button.json",
+        "https://meridian.efolusi.com/site/registry/icon.json",
+        "https://meridian.efolusi.com/site/registry/input.json",
+        "https://meridian.efolusi.com/site/registry/meridian-runtime.json"
+      ],
+      "files": [
+        {
+          "path": "components/marketing/IntegrationGrid.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/marketing/IntegrationGrid.d.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/marketing/IntegrationGrid.prompt.md",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ],
+      "meta": {
+        "docsName": "IntegrationGrid"
+      }
+    },
+    {
       "name": "languageswitch",
       "type": "registry:ui",
       "title": "LanguageSwitch",
