@@ -121,7 +121,7 @@ import { checkGlyph } from '@efolusi/meridian/icons/check.js';
 
 To pass icon names (`iconLeft="check"`), put `<IconNames>` from `@efolusi/meridian/icons/IconNames.js` around the app once. A site with its own base that uses no component imports `@efolusi/meridian/tokens.css`. The details and the measured sizes are in [frameworks.md](guidelines/frameworks.md#ship-only-what-a-page-uses).
 
-`react` and `react-dom` are peer dependencies (>=18). The package is the same source as the CDN bundle, compiled to ES modules, and it carries its own fonts, so the stylesheet works with no extra asset setup. Types are included and compile against `@types/react` 18 and 19.
+`react` and `react-dom` are peer dependencies (>=18). The package depends on `recharts`, and on `es-toolkit` 1.53.1 or later (raised for a published advisory, GHSA-mc5p-3gj7-h877), which `recharts` uses. The package is the same source as the CDN bundle, compiled to ES modules, and it carries its own fonts, so the stylesheet works with no extra asset setup. Types are included and compile against `@types/react` 18 and 19.
 
 ## Design language
 

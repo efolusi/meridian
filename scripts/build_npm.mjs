@@ -273,7 +273,11 @@ files.set('package.json', JSON.stringify({
     './*': { types: './*.d.ts', default: './*.js' },
   },
   peerDependencies: { react: '>=18', 'react-dom': '>=18' },
-  dependencies: { recharts: '^3.8.0' },
+  // es-toolkit comes in through recharts, which still accepts a release under the fix of a published advisory
+  // (GHSA-mc5p-3gj7-h877). A direct floor makes a site's install resolve the fixed release for recharts too; an
+  // `overrides` entry here would do nothing, as npm and pnpm read overrides only from the site's own manifest.
+  // scripts/check_audit.mjs audits what each published package installs.
+  dependencies: { recharts: '^3.8.0', 'es-toolkit': '^1.53.1' },
   keywords: ['design-system', 'react', 'components', 'accessible', 'design-tokens', 'meridian'],
 }, null, 2) + '\n');
 

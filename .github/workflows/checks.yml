@@ -202,3 +202,26 @@ jobs:
         run: node scripts/build_npm.mjs
       - name: A Next.js app builds on the packed package
         run: node scripts/check_next_fixture.mjs
+
+  # What a site installs with each published package: resolved fresh and audited (needs the network).
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: '26.13.1'
+      - name: Install build dependency
+        run: npm ci --no-audit --no-fund
+      - name: Build the published packages
+        run: |
+          node scripts/build_npm.mjs
+          node scripts/build_pkg_tokens.mjs
+          node scripts/build_pkg_icons.mjs
+          node scripts/build_pkg_guard.mjs
+          node scripts/build_pkg_cli.mjs
+      - name: No high or critical advisory in what the published packages install
+        run: node scripts/check_audit.mjs
