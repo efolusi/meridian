@@ -1,6 +1,7 @@
+import type { IconSource } from '../icons/Icon.jsx';
 export interface TaskItem {
-  /** Lucide icon name; omit for a dot */
-  icon?: string;
+  /** Icon: a glyph or a Lucide name; omit for a dot */
+  icon?: IconSource;
   label: React.ReactNode;
   /** Muted inline detail after the label */
   detail?: React.ReactNode;

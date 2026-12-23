@@ -6,6 +6,8 @@
 // the only check that installs `next`, so it needs the network and takes minutes), runs `next build`, and fails when
 //   - the build fails: importing the package from a Server Component, or from a client page, is not a build error, or
 //   - /client-deep (deep paths) loads more JavaScript than /client (the root barrel), or
+//   - /light (base.css, the CSS files of SkipLink and Button, two glyphs passed from a Server Component) does not draw
+//     its two icons in the server HTML, or its stylesheets lack the rules of its components or carry another's, or
 //   - the First Load JS of a route grows past its recorded size (tests/fixtures/next-consumer/budget.json, 2 kB tolerance).
 //
 //   node scripts/build_npm.mjs && node scripts/check_next_fixture.mjs [--update]
@@ -40,6 +42,7 @@ const run = (cmd, args, cwd, extra = {}) => {
 };
 
 let output = '';
+let light = null;
 try {
   fs.cpSync(FIXTURE, path.join(tmp, 'app-copy'), {
     recursive: true,
@@ -68,6 +71,12 @@ try {
       "next build failed: a module without the 'use client' directive may use client-only React, or the entries do not resolve",
     );
   }
+  // The prerendered /light page and the stylesheets it links.
+  const html = fs.readFileSync(path.join(dir, '.next', 'server', 'app', 'light.html'), 'utf8');
+  const css = [...html.matchAll(/<link rel="stylesheet" href="\/_next\/([^"]+\.css)"/g)]
+    .map(([, href]) => fs.readFileSync(path.join(dir, '.next', href), 'utf8'))
+    .join('\n');
+  light = { html, css };
 } catch (e) {
   fs.rmSync(tmp, { recursive: true, force: true });
   console.error(String(e.message || e));
@@ -88,12 +97,22 @@ console.log(
     .join('\n'),
 );
 const problems = [];
-for (const r of ['/client', '/client-deep', '/server'])
+for (const r of ['/client', '/client-deep', '/server', '/light'])
   if (routes[r] == null) problems.push(`the build output has no line for ${r}`);
 if (!problems.length && routes['/client-deep'] > routes['/client'])
   problems.push(
     `/client-deep (${routes['/client-deep']} B) loads more than /client (${routes['/client']} B): deep paths must not cost more than the barrel`,
   );
+if (light) {
+  const button = /<button[^>]*class="ef-btn[^"]*"[^>]*>([\s\S]*?)<\/button>/.exec(light.html);
+  if (!button || (button[1].match(/<svg/g) || []).length !== 2)
+    problems.push('/light: the server HTML of the Button does not draw its two glyphs');
+  for (const rule of ['.ef-skip{', '.ef-btn{', '@layer meridian', '--surface-page'])
+    if (!light.css.includes(rule)) problems.push(`/light: its stylesheets lack ${rule}`);
+  for (const other of ['.ef-dialog', '.ef-card{', '.ef-badge{'])
+    if (light.css.includes(other))
+      problems.push(`/light: its stylesheets carry ${other}, the CSS of a component it does not use`);
+}
 if (process.argv.includes('--update')) {
   fs.writeFileSync(BUDGET, JSON.stringify(routes, null, 2) + '\n');
   console.log('First Load JS recorded in tests/fixtures/next-consumer/budget.json');

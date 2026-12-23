@@ -15,8 +15,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { PUBLIC_HELPERS as PUBLIC_HELPER_NAMES } from './public_helpers.mjs';
+import { componentCssFiles } from './component_css.mjs';
+import { glyphFiles, iconNames, quotedIconNames, registrations } from './icon_glyphs.mjs';
 
 const require = createRequire(import.meta.url);
 const Babel = require('@babel/standalone');
@@ -27,6 +29,7 @@ const PUBLIC_HELPERS = new Set(PUBLIC_HELPER_NAMES);
 
 const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
 const version = JSON.parse(fs.readFileSync(path.join(ROOT, '_ds_manifest.json'), 'utf8')).version;
+const ICON_NAMES = iconNames(ROOT);
 
 function sources() {
   const out = [];
@@ -42,11 +45,15 @@ function sources() {
 
 /**
  * Compile one .jsx to ESM: rewrite relative .jsx imports to .js, and strip the
- * runtime CSS layer. The npm package ships all component CSS statically in
- * components.css (imported by styles.css), so the injected copies would be the
- * same 124 kB of rules a second time — as uncacheable JS strings that also run
- * injection work on every component's first render. The CDN bundle keeps
- * injection; only this build strips it.
+ * runtime CSS layer. The npm package ships all component CSS statically, in
+ * components.css (imported by styles.css) and in one file per component, so the
+ * injected copies would be the same rules a second time, as uncacheable JS
+ * strings that also run injection work on every component's first render. The
+ * CDN bundle keeps injection; only this build strips it.
+ *
+ * A module that draws icons by name also registers the glyphs of the names it
+ * quotes (scripts/icon_glyphs.mjs), so those names draw without the whole icon
+ * map, which only <IconNames> brings.
  */
 function compile(rel) {
   const src = fs.readFileSync(path.join(ROOT, rel), 'utf8');
@@ -85,7 +92,10 @@ function compile(rel) {
   if (!code.startsWith("'use client';") && !code.startsWith('"use client";')) {
     throw new Error(`${rel} lost its 'use client' directive; add it as the first line of the source`);
   }
-  return code;
+  const glyphs = rel.startsWith('components/icons/') ? '' : registrations(quotedIconNames(src, ICON_NAMES));
+  if (!glyphs) return code;
+  const directive = code.indexOf('\n') + 1;
+  return code.slice(0, directive) + glyphs + '\n' + code.slice(directive);
 }
 
 const files = new Map(); // dist-relative path -> contents
@@ -101,22 +111,26 @@ for (const { group, name } of sources()) {
 // Icons.
 // The CDN build fetches each SVG at runtime, deriving a base URL from the
 // <script src=".._ds_bundle.js"> tag on the page. That tag only exists on the
-// zero-build site: in an npm consumer the lookup returns '', the request goes
-// out page-relative, and it 404s — assuming the file were even in the tarball,
-// which it was not. Most components render an Icon, so this affected the entire
-// icon in the package silently blank.
+// zero-build site, and the URL would depend on the app's base path, so the
+// package inlines the SVGs: icons render in SSR output and need no request.
 //
-// Copying the SVGs in and keeping the fetch would not fix it: the URL still
-// depends on the app's deployment base path. Inline them instead. Resolution
-// disappears, icons render in SSR output instead of one effect late, and there
-// is no request per icon per route. All 109 files are ~38 kB raw, ~5 kB gzipped,
-// and none of it is tree-shakeable either way since `name` is a runtime string.
+// Inlined as one map, every page carried every glyph (about 38 kB raw, 6.8 kB
+// gzip), since `name` is a run-time string no bundler can shake. So each icon is
+// also a module of its own, `icons/<name>.js` exporting `<name>Glyph`, and every
+// icon prop takes a glyph: a page that passes glyphs brings those and no others.
+// The npm Icon (scripts/npm/Icon.js) finds a name under <IconNames>, which brings
+// the whole map, or among the glyphs the package's components register for the
+// names they draw themselves (see compile above).
 const ICON_DIR = path.join(ROOT, 'assets', 'icons');
-// registry/icons/ holds the inline Icon and its generated glyph map, shared with
-// the copy-in registry so the two cannot drift. build_registry.py regenerates
-// _svg.js; `npm run check` fails when it is stale.
+// registry/icons/_svg.js is the generated glyph map of the copy-in registry
+// (build_registry.py regenerates it; `npm run check` fails when it is stale). The
+// glyph modules take their markup from it, so a glyph and a name draw the same.
+const { SVGS } = await import(pathToFileURL(path.join(ROOT, 'registry', 'icons', '_svg.js')).href);
 files.set('icons/_svg.js', fs.readFileSync(path.join(ROOT, 'registry', 'icons', '_svg.js'), 'utf8'));
-files.set('icons/Icon.js', fs.readFileSync(path.join(ROOT, 'registry', 'icons', 'Icon.jsx'), 'utf8'));
+files.set('icons/Icon.js', fs.readFileSync(path.join(ROOT, 'scripts', 'npm', 'Icon.js'), 'utf8'));
+files.set('icons/IconNames.js', fs.readFileSync(path.join(ROOT, 'scripts', 'npm', 'IconNames.js'), 'utf8'));
+files.set('icons/IconNames.d.ts', fs.readFileSync(path.join(ROOT, 'scripts', 'npm', 'IconNames.d.ts'), 'utf8'));
+for (const [rel, text] of glyphFiles(SVGS)) files.set(rel, text);
 // The icons are Lucide-derived, so their licence has to travel with them.
 files.set('assets/icons/LICENSE-Lucide.txt', fs.readFileSync(path.join(ICON_DIR, 'LICENSE-Lucide.txt'), 'utf8'));
 
@@ -162,13 +176,22 @@ for (const { group, name } of sources()) {
 // rule must win a tie without doubling its selectors. The two paths must not
 // disagree, or a component behaves differently on the CDN and on npm.
 files.set('components.css', `@layer meridian{\n${cssBlocks.join('')}}\n`);
+// The same rules as one file per component, beside its module: a page that
+// imports base.css and the CSS of the components it uses ships only those
+// (scripts/component_css.mjs).
+for (const [rel, text] of componentCssFiles(ROOT)) files.set(rel, text);
 
-// The token layer. Without it every component renders unstyled. The npm
-// styles.css additionally pulls in the static component CSS, so the documented
-// single import keeps working now that the modules no longer inject.
-files.set('styles.css',
-  fs.readFileSync(path.join(ROOT, 'styles.css'), 'utf8') +
-  '@import "./components.css";\n');
+// The stylesheets. The root styles.css is the token layer, the fonts and the
+// base layer (the focus ring included); without it every component renders
+// unstyled. Three entries are built from it:
+//   styles.css  everything: the root file plus components.css, one line for a page that wants it all;
+//   base.css    the root file alone, for a page that imports the CSS of each component it uses;
+//   tokens.css  the tokens and fonts without the base layer, for a site with its own base and no component.
+const rootStyles = fs.readFileSync(path.join(ROOT, 'styles.css'), 'utf8');
+files.set('styles.css', rootStyles + '@import "./components.css";\n');
+files.set('base.css', rootStyles);
+if (!rootStyles.includes('@import "./tokens/base.css";\n')) throw new Error('styles.css no longer imports ./tokens/base.css; update tokens.css in build_npm.mjs');
+files.set('tokens.css', rootStyles.replace('@import "./tokens/base.css";\n', ''));
 for (const f of fs.readdirSync(path.join(ROOT, 'tokens')).sort()) {
   if (f.endsWith('.css')) files.set(`tokens/${f}`, fs.readFileSync(path.join(ROOT, 'tokens', f), 'utf8'));
 }
@@ -229,11 +252,10 @@ files.set('package.json', JSON.stringify({
   types: './index.d.ts',
   exports: {
     '.': { types: './index.d.ts', default: './index.js' },
-    './styles.css': './styles.css',
-    // Explicit, because the './*' pattern would rewrite it to components.css.js.
-    './components.css': './components.css',
-    './landing.css': './landing.css',
-    './not-found.css': './not-found.css',
+    // Every stylesheet (styles.css, base.css, tokens.css, components.css, landing.css, not-found.css and
+    // <group>/<Name>.css), as published: the './*' pattern below would append .js to it. Node and the bundlers
+    // prefer the longer of two patterns with the same prefix, so this one wins over './*.js' and './*'.
+    './*.css': './*.css',
     './tokens/*': './tokens/*',
     // Tools read this directly; without an entry the './*' pattern rewrites it
     // to package.json.js and the read fails.
@@ -266,9 +288,16 @@ files.set('README.md',
   '```js\n' +
   `import '@efolusi/meridian/styles.css';\n` +
   `import { Button, Field, FieldLabel, Input } from '@efolusi/meridian';\n` +
-  `// or per component, for the smallest graph:\n` +
-  `import { Button } from '@efolusi/meridian/forms/Button.js';\n` +
   '```\n\n' +
+  `A page that ships only what it uses imports the base stylesheet, the CSS file of each component it uses, and its icons one by one:\n\n` +
+  '```js\n' +
+  `import '@efolusi/meridian/base.css';\n` +
+  `import '@efolusi/meridian/forms/Button.css';\n` +
+  `import { Button } from '@efolusi/meridian/forms/Button.js';\n` +
+  `import { checkGlyph } from '@efolusi/meridian/icons/check.js';\n\n` +
+  `<Button iconLeft={checkGlyph}>Save</Button>;\n` +
+  '```\n\n' +
+  `To keep icon names (\`iconLeft="check"\`), put \`<IconNames>\` from \`@efolusi/meridian/icons/IconNames.js\` around the app once. A site with its own base and no component imports \`@efolusi/meridian/tokens.css\`.\n\n` +
   `\`react\` and \`react-dom\` are peer dependencies. Full docs, live demos and the zero-build CDN path: https://meridian.efolusi.com\n`);
 
 if (CHECK) {

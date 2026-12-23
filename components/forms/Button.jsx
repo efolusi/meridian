@@ -142,7 +142,7 @@ function renderButtonInner({ size, iconLeft, iconRight, iconBubble, bubble, load
       {loading && !bubble ? <span className="ef-btn__spin" aria-hidden="true"><Icon name="loader-circle" size={isz} /></span> : slot ? <span className="ef-btn__slot" aria-hidden="true"><Icon name="loader-circle" size={isz} /></span> : iconLeft ? <Icon name={iconLeft} size={isz} /> : null}
       {label}
       {trailing ? <Icon name={trailing} size={isz} /> : null}
-      {bubble ? <span className="ef-btn__bubble" data-turn={iconBubble === 'arrow-up-right' ? '' : undefined} aria-hidden="true">{loading ? <span className="ef-btn__spin"><Icon name="loader-circle" size={bubbleIcon} /></span> : <Icon name={iconBubble} size={bubbleIcon} />}</span> : null}
+      {bubble ? <span className="ef-btn__bubble" data-turn={(iconBubble && typeof iconBubble === 'object' ? iconBubble.name : iconBubble) === 'arrow-up-right' ? '' : undefined} aria-hidden="true">{loading ? <span className="ef-btn__spin"><Icon name="loader-circle" size={bubbleIcon} /></span> : <Icon name={iconBubble} size={bubbleIcon} />}</span> : null}
     </>
   );
 }

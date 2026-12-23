@@ -128,6 +128,11 @@ jobs:
         run: '"$RUNNER_TEMP/pw-node" scripts/check_button_link.mjs'
       - name: A loading Button never changes its width or moves its neighbour
         run: '"$RUNNER_TEMP/pw-node" scripts/check_button_loading_width.mjs'
+      # The npm package, built on the host: the next check renders every demo from dist/.
+      - name: Build the npm package
+        run: node scripts/build_npm.mjs
+      - name: A page on base.css and the CSS files of its components looks like the page on styles.css, with no script, under a strict CSP and after a later import
+        run: '"$RUNNER_TEMP/pw-node" scripts/check_light_pages.mjs'
       - name: Upload button interaction receipts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

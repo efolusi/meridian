@@ -20,7 +20,7 @@
     {
       "path": "components/display/Timeline.d.ts",
       "type": "registry:component",
-      "content": "export type TimelineTone = 'neutral' | 'success' | 'warning' | 'danger';\n\nexport interface TimelineItem {\n  id?: React.Key;\n  title: React.ReactNode;\n  description?: React.ReactNode;\n  /** Human-readable time shown in the UI. */\n  time?: React.ReactNode;\n  /** Machine-readable ISO date/time passed to the native time element. */\n  dateTime?: string;\n  actor?: React.ReactNode;\n  meta?: React.ReactNode;\n  tone?: TimelineTone;\n  /** Lucide icon name. Defaults from tone. */\n  icon?: string;\n}\n\nexport interface TimelineProps extends Omit<React.OlHTMLAttributes<HTMLOListElement>, 'children'> {\n  items: TimelineItem[];\n  compact?: boolean;\n}\n\nexport declare function Timeline(props: TimelineProps): React.JSX.Element;\n\n"
+      "content": "import type { IconSource } from '../icons/Icon.jsx';\nexport type TimelineTone = 'neutral' | 'success' | 'warning' | 'danger';\n\nexport interface TimelineItem {\n  id?: React.Key;\n  title: React.ReactNode;\n  description?: React.ReactNode;\n  /** Human-readable time shown in the UI. */\n  time?: React.ReactNode;\n  /** Machine-readable ISO date/time passed to the native time element. */\n  dateTime?: string;\n  actor?: React.ReactNode;\n  meta?: React.ReactNode;\n  tone?: TimelineTone;\n  /** Icon: a glyph or a Lucide name. Defaults from tone. */\n  icon?: IconSource;\n}\n\nexport interface TimelineProps extends Omit<React.OlHTMLAttributes<HTMLOListElement>, 'children'> {\n  items: TimelineItem[];\n  compact?: boolean;\n}\n\nexport declare function Timeline(props: TimelineProps): React.JSX.Element;\n\n"
     },
     {
       "path": "components/display/Timeline.prompt.md",

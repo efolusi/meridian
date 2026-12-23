@@ -108,6 +108,19 @@ import { Button, Field, FieldLabel } from '@efolusi/meridian';
 import { Button } from '@efolusi/meridian/forms/Button.js';
 ```
 
+A page that ships only the CSS and icons it uses imports `base.css` once instead of `styles.css`, then the CSS file beside each component it uses and each icon as a glyph:
+
+```js
+import '@efolusi/meridian/base.css';           // once: tokens, fonts, the base layer
+import '@efolusi/meridian/forms/Button.css';   // beside forms/Button.js
+import { Button } from '@efolusi/meridian/forms/Button.js';
+import { checkGlyph } from '@efolusi/meridian/icons/check.js';
+
+<Button iconLeft={checkGlyph}>Save</Button>
+```
+
+To pass icon names (`iconLeft="check"`), put `<IconNames>` from `@efolusi/meridian/icons/IconNames.js` around the app once. A site with its own base that uses no component imports `@efolusi/meridian/tokens.css`. The details and the measured sizes are in [frameworks.md](guidelines/frameworks.md#ship-only-what-a-page-uses).
+
 `react` and `react-dom` are peer dependencies (>=18). The package is the same source as the CDN bundle, compiled to ES modules, and it carries its own fonts, so the stylesheet works with no extra asset setup. Types are included and compile against `@types/react` 18 and 19.
 
 ## Design language

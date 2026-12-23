@@ -1,7 +1,8 @@
+import type { IconSource } from '../icons/Icon.jsx';
 export interface ToolbarItem {
   id: string;
-  /** Lucide icon */
-  icon?: string;
+  /** Icon: a glyph or a Lucide name */
+  icon?: IconSource;
   label?: React.ReactNode;
   /** Tooltip text */
   tip?: string;

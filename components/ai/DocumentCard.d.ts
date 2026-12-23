@@ -1,9 +1,10 @@
+import type { IconSource } from '../icons/Icon.jsx';
 export interface DocumentCardProps {
   title: React.ReactNode;
   /** Muted meta, e.g. "1,240 words" */
   meta?: React.ReactNode;
   /** Icon name. Default 'file-text' */
-  icon?: string;
+  icon?: IconSource;
   /** Clipped height in px before expand. Default 200 */
   collapsedHeight?: number;
   defaultOpen?: boolean;

@@ -1,3 +1,4 @@
+import type { IconSource } from '../icons/Icon.jsx';
 export interface ThreadProps extends React.HTMLAttributes<HTMLDivElement> {
   /** The name a screen reader reads for the whole conversation. */
   label: string;
@@ -14,7 +15,7 @@ export interface ThreadMessageProps extends React.LiHTMLAttributes<HTMLLIElement
   /** The label above the message, such as "You" or "Your agent". Left out, no label is drawn. */
   author?: React.ReactNode;
   /** Lucide icon in the label's disc. @default 'user' for a person, 'bot' for an agent */
-  icon?: string;
+  icon?: IconSource;
   /** The message: a `Bubble`, a `Confirmation`, a `ToolCall`, a `PostCard`, or several. */
   children?: React.ReactNode;
 }

@@ -1,8 +1,9 @@
+import type { IconSource } from '../icons/Icon.jsx';
 export interface BannerProps {
   /** @default 'neutral' */
   tone?: 'neutral' | 'brand' | 'warning' | 'danger';
-  /** Lucide icon name */
-  icon?: string;
+  /** Icon: a glyph or a Lucide name */
+  icon?: IconSource;
   /** Action slot, rendered as-is. */
   action?: React.ReactNode;
   /** Shows a dismiss ✕ */

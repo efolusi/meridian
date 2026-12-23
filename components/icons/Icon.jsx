@@ -37,11 +37,21 @@ function useOffScaleSize(ref, size) {
   }, [size]);
 }
 
+// A glyph from the npm package (@efolusi/meridian/icons/<name>.js) carries its markup and a brand, a symbol no JSON
+// value can hold. It draws at once, with no request; any other object draws nothing.
+const GLYPH = Symbol.for('@efolusi/meridian:glyph');
+function glyphMarkup(value) {
+  return value !== null && typeof value === 'object' ? (value[GLYPH] === true && typeof value.svg === 'string' ? value.svg : '') : null;
+}
+
 export function Icon({ name, size = 16, strokeWidth = 1.5, title, className, style, ...rest }) {
   const ref = React.useRef(null);
   useOffScaleSize(ref, size);
-  const [svg, setSvg] = React.useState(name in _cache ? _cache[name] : null);
+  const glyph = glyphMarkup(name);
+  const [fetched, setSvg] = React.useState(glyph === null && name in _cache ? _cache[name] : null);
+  const svg = glyph === null ? fetched : glyph;
   React.useEffect(() => {
+    if (glyph !== null) return;
     // `name in _cache` rather than a truthy check, so a name that 404s is
     // remembered as '' instead of being refetched by every later mount.
     if (name in _cache) { setSvg(_cache[name]); return; }
@@ -76,7 +86,7 @@ export function Icon({ name, size = 16, strokeWidth = 1.5, title, className, sty
     }
     _inflight[name].then(t => { if (live) setSvg(t); });
     return () => { live = false; };
-  }, [name]);
+  }, [name, glyph]);
   const html = svg
     ? svg.replace('width="24"', 'width="' + size + '"').replace('height="24"', 'height="' + size + '"').replace('stroke-width="2"', 'stroke-width="' + strokeWidth + '"')
     : '';

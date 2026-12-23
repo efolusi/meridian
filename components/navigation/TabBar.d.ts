@@ -1,10 +1,11 @@
+import type { IconSource } from '../icons/Icon.jsx';
 export interface TabBarItem {
   id: string;
   label: React.ReactNode;
   /** Only https, http, mailto and a relative path are used (any letter case, spaces around are trimmed); any other scheme, such as `javascript:`, `data:` or `tel:`, draws the item without an address. */
   href: string;
-  /** Lucide icon name */
-  icon?: string;
+  /** Icon: a glyph or a Lucide name */
+  icon?: IconSource;
 }
 export interface TabBarProps extends React.HTMLAttributes<HTMLElement> {
   /** Three to five destinations */

@@ -1,5 +1,6 @@
+import type { IconSource } from '../icons/Icon.jsx';
 export interface GeneratedImageAction {
-  icon: string;
+  icon: IconSource;
   label: string;
   onClick?: () => void;
 }

@@ -1,7 +1,8 @@
 {
   "/": 103000,
-  "/_not-found": 103000,
-  "/client": 114000,
-  "/client-deep": 114000,
-  "/server": 114000
+  "/_not-found": 104000,
+  "/client": 109000,
+  "/client-deep": 109000,
+  "/light": 106000,
+  "/server": 108000
 }

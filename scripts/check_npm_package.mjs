@@ -64,6 +64,11 @@ try {
     `${NAME}/forms/Button.js`, `${NAME}/forms/Button`,
     `${NAME}/data/Table.js`, `${NAME}/data/Table`,
     `${NAME}/overlay/Portal.js`, `${NAME}/feedback/Toast.js`,
+    // the stylesheets: everything, the base, the tokens alone, and one component's file
+    `${NAME}/styles.css`, `${NAME}/base.css`, `${NAME}/tokens.css`, `${NAME}/components.css`,
+    `${NAME}/forms/Button.css`, `${NAME}/navigation/SkipLink.css`, `${NAME}/tokens/base.css`,
+    // one icon, and every icon by name
+    `${NAME}/icons/check.js`, `${NAME}/icons/arrow-right.js`, `${NAME}/icons/IconNames.js`,
   ];
   const unresolvable = [];
   for (const s of specs) if (!(await resolvesByName(sandbox, s))) unresolvable.push(s);
@@ -81,6 +86,18 @@ try {
       console.error('deep import exported nothing renderable:', s);
       process.exit(1);
     }
+  }
+
+  // A glyph is the icon's markup with the brand the npm Icon checks; IconNames is a component.
+  fs.writeFileSync(probe, `export * from ${JSON.stringify(`${NAME}/icons/check.js`)};\nexport * from ${JSON.stringify(`${NAME}/icons/IconNames.js`)};\n`);
+  const icons = await import(pathToFileURL(probe).href + '?u=glyph');
+  if (!icons.checkGlyph || icons.checkGlyph.name !== 'check' || !/^<svg[\s>]/.test(icons.checkGlyph.svg) || icons.checkGlyph[Symbol.for('@efolusi/meridian:glyph')] !== true) {
+    console.error(`${NAME}/icons/check.js must export checkGlyph: the check icon's markup, branded`);
+    process.exit(1);
+  }
+  if (typeof icons.IconNames !== 'function') {
+    console.error(`${NAME}/icons/IconNames.js must export the IconNames component`);
+    process.exit(1);
   }
 
   // MD21: server layouts (a Next.js App Router layout, Astro) import the theme contract
@@ -152,12 +169,21 @@ try {
 // noticed, but a bundler CSS pipeline may read it as a module request into
 // node_modules. Reported from a real downstream build. './' works everywhere.
 const bareImports = [];
-for (const rel of ['styles.css']) {
+const listCss = (dir, base = '') => fs.readdirSync(dir, { withFileTypes: true }).flatMap(e =>
+  e.isDirectory() ? listCss(path.join(dir, e.name), `${base}${e.name}/`) : e.name.endsWith('.css') ? [`${base}${e.name}`] : []);
+const unresolvedImports = [];
+for (const rel of listCss(path.join(ROOT, 'dist'))) {
   const p = path.join(ROOT, 'dist', rel);
-  if (!fs.existsSync(p)) continue;
-  for (const [, spec] of fs.readFileSync(p, 'utf8').matchAll(/@import\s+['"]([^'"]+)['"]/g)) {
+  // An @import inside a comment (a usage example) is not one.
+  for (const [, spec] of fs.readFileSync(p, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/@import\s+['"]([^'"]+)['"]/g)) {
     if (!/^(\.|https?:|\/)/.test(spec)) bareImports.push(`${rel} -> @import "${spec}"`);
+    else if (spec.startsWith('.') && !fs.existsSync(path.join(path.dirname(p), spec))) unresolvedImports.push(`${rel} -> @import "${spec}"`);
   }
+}
+if (unresolvedImports.length) {
+  console.error('CSS imports a file the package does not ship:');
+  for (const b of unresolvedImports) console.error(`  ${b}`);
+  process.exit(1);
 }
 if (bareImports.length) {
   console.error('CSS uses bare @import specifiers (prefix with "./"):');
@@ -176,6 +202,11 @@ if (!fs.existsSync(svgModule)) {
 const shippedIcons = Object.keys((await import(pathToFileURL(svgModule).href)).SVGS).length;
 if (shippedIcons !== repoIcons) {
   console.error(`icon count mismatch: ${repoIcons} in assets/icons, ${shippedIcons} inlined in the package`);
+  process.exit(1);
+}
+const glyphModules = fs.readdirSync(path.join(ROOT, 'dist', 'icons')).filter(f => /^[a-z0-9-]+\.js$/.test(f) && f !== '_svg.js').length;
+if (glyphModules !== repoIcons) {
+  console.error(`glyph module count mismatch: ${repoIcons} in assets/icons, ${glyphModules} icons/<name>.js in the package`);
   process.exit(1);
 }
 

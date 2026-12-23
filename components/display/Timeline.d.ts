@@ -1,3 +1,4 @@
+import type { IconSource } from '../icons/Icon.jsx';
 export type TimelineTone = 'neutral' | 'success' | 'warning' | 'danger';
 
 export interface TimelineItem {
@@ -11,8 +12,8 @@ export interface TimelineItem {
   actor?: React.ReactNode;
   meta?: React.ReactNode;
   tone?: TimelineTone;
-  /** Lucide icon name. Defaults from tone. */
-  icon?: string;
+  /** Icon: a glyph or a Lucide name. Defaults from tone. */
+  icon?: IconSource;
 }
 
 export interface TimelineProps extends Omit<React.OlHTMLAttributes<HTMLOListElement>, 'children'> {

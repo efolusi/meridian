@@ -1,3 +1,4 @@
+import type { IconSource } from '../icons/Icon.jsx';
 export interface ToolCallProps {
   /** Tool name, mono */
   name: string;
@@ -22,7 +23,7 @@ export interface ToolCallProps {
   /** @default 'Reject' */
   rejectLabel?: string;
   /** Lucide icon @default 'wrench' */
-  icon?: string;
+  icon?: IconSource;
   /** Body visibility; errors and approvals open by default */
   defaultOpen?: boolean;
   children?: React.ReactNode;

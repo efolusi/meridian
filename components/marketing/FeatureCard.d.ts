@@ -1,11 +1,12 @@
+import type { IconSource } from '../icons/Icon.jsx';
 export interface FeatureGridProps extends React.HTMLAttributes<HTMLDivElement> {}
 export declare const FeatureGrid: React.ForwardRefExoticComponent<FeatureGridProps & React.RefAttributes<HTMLDivElement>>;
 
 export interface FeatureCardProps extends Omit<React.HTMLAttributes<HTMLElement>, 'title'> {
   /** Makes the whole card a link. */
   href?: string;
-  /** Lucide icon name shown in the card's top corner. */
-  icon?: string;
+  /** Icon: a glyph or a Lucide name shown in the card's top corner. */
+  icon?: IconSource;
   /** The card title. */
   title: React.ReactNode;
   /** One or two sentences under the title. */

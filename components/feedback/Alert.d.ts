@@ -1,9 +1,10 @@
 import type * as React from 'react';
+import type { IconSource } from '../icons/Icon.jsx';
 
 export interface AlertProps extends React.HTMLAttributes<HTMLDivElement> {
   variant?: 'default' | 'success' | 'warning' | 'danger';
   /** Icon name. Default: info, circle-check, triangle-alert or circle-alert by variant. `false` shows none. An icon child replaces it. */
-  icon?: string | false;
+  icon?: IconSource | false;
 }
 
 export type AlertTitleProps = React.HTMLAttributes<HTMLDivElement>;

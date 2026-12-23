@@ -1,6 +1,7 @@
+import type { IconSource } from '../icons/Icon.jsx';
 export interface TagProps extends React.HTMLAttributes<HTMLSpanElement> {
-  /** Lucide icon name, leading */
-  icon?: string;
+  /** Icon: a glyph or a Lucide name, leading */
+  icon?: IconSource;
   /** Shows a remove ✕ button */
   onRemove?: (e: React.MouseEvent) => void;
   onClick?: (e: React.MouseEvent) => void;

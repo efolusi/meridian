@@ -1,3 +1,4 @@
+import type { IconSource } from '../icons/Icon.jsx';
 export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'> {
   /** Clear glass, for a search field in a bar or toolbar (design-tokens docs/glass.md) */
   glass?: boolean;
@@ -7,8 +8,8 @@ export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElem
   hint?: string;
   /** Error message below; also sets invalid styling. */
   error?: string;
-  /** Meridian icon name inside the field at inline start. */
-  iconLeft?: string;
+  /** Icon (a glyph or a Meridian name) inside the field at inline start. */
+  iconLeft?: IconSource;
   /** Native numeric width or Meridian's additive visual sizes. */
   size?: number | 'sm' | 'md' | 'lg' | 'xl';
   invalid?: boolean;

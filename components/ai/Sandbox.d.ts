@@ -1,7 +1,8 @@
+import type { IconSource } from '../icons/Icon.jsx';
 export interface SandboxTab {
   id: string;
   label: string;
-  icon?: string;
+  icon?: IconSource;
   content: React.ReactNode;
 }
 export interface SandboxProps {
