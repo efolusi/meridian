@@ -107,7 +107,6 @@ export function BadgePageDemo() {
       <Badge variant="soon-accent" size="page" lang="id" />
       <Badge variant="success" size="page"><Icon name="check" size={12} data-icon="inline-start" />Free</Badge>
       <Badge variant="secondary" size="page">v1.0.0</Badge>
-      <Badge variant="sample" size="page">Sample output</Badge>
     </div>
   );
 }
