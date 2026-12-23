@@ -63,7 +63,10 @@ const demos = [];
 for (const f of fs.readdirSync(path.join(ROOT, 'site', 'examples')).sort()) {
   if (!f.endsWith('.jsx')) continue;
   const group = f.slice(0, -4);
-  for (const chunk of fs.readFileSync(path.join(ROOT, 'site', 'examples', f), 'utf8').split('// @demo ').slice(1)) {
+  for (const chunk of fs
+    .readFileSync(path.join(ROOT, 'site', 'examples', f), 'utf8')
+    .split('// @demo ')
+    .slice(1)) {
     const m = chunk.match(/export function (\w+)/);
     if (!m) continue;
     const code = chunk.slice(chunk.indexOf('\n') + 1).replace('export function', 'function');
@@ -107,7 +110,11 @@ process.stdout.write(JSON.stringify(warned));
 function warningsAlone(d) {
   const r = spawnSync(process.execPath, ['--input-type=module', '-e', ALONE], {
     encoding: 'utf8',
-    env: { ...process.env, ROOT, DEMO: JSON.stringify({ code: d.code, exp: d.exp, modules: d.used.map((n) => [n, moduleOf.get(n)]) }) },
+    env: {
+      ...process.env,
+      ROOT,
+      DEMO: JSON.stringify({ code: d.code, exp: d.exp, modules: d.used.map((n) => [n, moduleOf.get(n)]) }),
+    },
   });
   try {
     return JSON.parse(r.stdout);
@@ -134,7 +141,8 @@ for (const d of demos) {
     if (m && !new RegExp(`['"]${m[1]}['"]`).test(d.code)) missedIcons.push(`${d.group}#${d.exp}: ${m[1]}`);
   }
 }
-if (missedIcons.length) problems.push(`icons a component drew by name without its glyph:\n    ${missedIcons.join('\n    ')}`);
+if (missedIcons.length)
+  problems.push(`icons a component drew by name without its glyph:\n    ${missedIcons.join('\n    ')}`);
 const rendered = demos.filter((d) => d.html !== undefined);
 
 const PAGE_CSS =
@@ -151,7 +159,10 @@ const groups = [...new Set(rendered.map((d) => d.group))];
 for (const group of groups) {
   const list = rendered.filter((d) => d.group === group);
   const body = list
-    .map((d) => `<div class="demo" data-demo="${d.exp}"${d.code.includes('// @live') ? ' data-live' : ''}><h4>${group}#${d.exp}</h4><div>${d.html}</div></div>`)
+    .map(
+      (d) =>
+        `<div class="demo" data-demo="${d.exp}"${d.code.includes('// @live') ? ' data-live' : ''}><h4>${group}#${d.exp}</h4><div>${d.html}</div></div>`,
+    )
     .join('');
   const own = [...new Set(list.flatMap((d) => d.used.map((n) => `${moduleOf.get(n)}.css`)))].sort();
   for (const { theme } of MODES) {
@@ -160,11 +171,18 @@ for (const group of groups) {
   }
 }
 // A second component later, and strict CSP.
-const later = (ns.Button && ns.SkipLink && renderToString(
-  React.createElement('main', null,
-    React.createElement(ns.SkipLink, { href: '#main' }),
-    React.createElement('div', { id: 'later' }, React.createElement(ns.Button, { variant: 'primary' }, 'Save'))),
-)) || '';
+const later =
+  (ns.Button &&
+    ns.SkipLink &&
+    renderToString(
+      React.createElement(
+        'main',
+        null,
+        React.createElement(ns.SkipLink, { href: '#main' }),
+        React.createElement('div', { id: 'later' }, React.createElement(ns.Button, { variant: 'primary' }, 'Save')),
+      ),
+    )) ||
+  '';
 pages.set('/full/later-light.html', { html: doc('light', ['styles.css'], later) });
 pages.set('/light/later-light.html', {
   html: doc('light', ['base.css', 'navigation/SkipLink.css'], later).replace(
@@ -173,15 +191,21 @@ pages.set('/light/later-light.html', {
   ),
 });
 const cspBody = renderToString(
-  React.createElement('main', null,
+  React.createElement(
+    'main',
+    null,
     React.createElement(ns.SkipLink, { href: '#main' }),
     React.createElement(ns.Button, { variant: 'primary', id: 'csp-button' }, 'Save'),
     React.createElement(ns.Badge, null, 'New'),
-    React.createElement(ns.Card, null, 'A card')),
+    React.createElement(ns.Card, null, 'A card'),
+  ),
 );
 pages.set('/light/csp.html', {
   html: `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>csp</title>${links(['base.css', 'navigation/SkipLink.css', 'forms/Button.css', 'display/Badge.css', 'display/Card.css'])}</head><body>${cspBody}</body></html>`,
-  headers: { 'content-security-policy': "default-src 'self'; style-src 'self'; script-src 'none'; font-src 'self'; img-src 'self' data:" },
+  headers: {
+    'content-security-policy':
+      "default-src 'self'; style-src 'self'; script-src 'none'; font-src 'self'; img-src 'self' data:",
+  },
 });
 
 const TYPES = { '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.js': 'text/javascript' };
@@ -205,7 +229,11 @@ try {
     if (p.startsWith('/dist/')) {
       const file = path.join(DIST, p.slice(6));
       if (file.startsWith(DIST) && fs.existsSync(file))
-        return route.fulfill({ status: 200, contentType: TYPES[path.extname(file)] || 'application/octet-stream', body: fs.readFileSync(file) });
+        return route.fulfill({
+          status: 200,
+          contentType: TYPES[path.extname(file)] || 'application/octet-stream',
+          body: fs.readFileSync(file),
+        });
     }
     return route.fulfill({ status: 404, body: '' });
   });
@@ -221,7 +249,8 @@ try {
   };
   const compare = async (label, a, b, file) => {
     compared += 1;
-    if (a.width !== b.width || a.height !== b.height) return `${label}: size ${a.width}x${a.height} on styles.css, ${b.width}x${b.height} on base.css and its components`;
+    if (a.width !== b.width || a.height !== b.height)
+      return `${label}: size ${a.width}x${a.height} on styles.css, ${b.width}x${b.height} on base.css and its components`;
     const diff = new PNG({ width: a.width, height: a.height });
     const n = pixelmatch(a.data, b.data, diff.data, a.width, a.height, { threshold: 0.1 });
     if (!n) return '';
@@ -232,9 +261,13 @@ try {
     for (const { theme, width } of MODES) {
       const file = `${group}-${theme}-${width}`;
       const a = await shoot(page, `/full/${group}-${theme}.html`, width);
-      const boxesA = await page.$$eval('[data-demo]', (els) => els.map((e) => [e.dataset.demo, e.getBoundingClientRect().height]));
+      const boxesA = await page.$$eval('[data-demo]', (els) =>
+        els.map((e) => [e.dataset.demo, e.getBoundingClientRect().height]),
+      );
       const b = await shoot(page, `/light/${group}-${theme}.html`, width);
-      const boxesB = await page.$$eval('[data-demo]', (els) => els.map((e) => [e.dataset.demo, e.getBoundingClientRect().height]));
+      const boxesB = await page.$$eval('[data-demo]', (els) =>
+        els.map((e) => [e.dataset.demo, e.getBoundingClientRect().height]),
+      );
       save(`${file}-full.png`, a);
       save(`${file}-light.png`, b);
       const problem = await compare(`${group} ${theme} ${width}px`, a, b, file);
@@ -266,4 +299,6 @@ if (problems.length) {
   console.error(`light pages:\n  ${problems.join('\n  ')}`);
   process.exit(1);
 }
-console.log('light pages: base.css plus the components\' CSS looks the same as styles.css; strict CSP and a later import hold');
+console.log(
+  "light pages: base.css plus the components' CSS looks the same as styles.css; strict CSP and a later import hold",
+);

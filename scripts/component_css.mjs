@@ -100,4 +100,3 @@ export function resolveCss(dir, files) {
   };
   return files.map((f) => read(path.join(dir, f))).join('');
 }
-

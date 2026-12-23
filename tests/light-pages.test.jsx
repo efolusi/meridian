@@ -30,7 +30,10 @@ describe('the CSS file of each component', () => {
 
   it('imports the CSS of the components it draws, by relative path, before its own rules', () => {
     const css = files.get('feedback/Dialog.css');
-    expect(css.split('\n').slice(0, 2)).toEqual(['@import "../forms/IconButton.css";', '@import "../overlay/Portal.css";']);
+    expect(css.split('\n').slice(0, 2)).toEqual([
+      '@import "../forms/IconButton.css";',
+      '@import "../overlay/Portal.css";',
+    ]);
     expect(css).toMatch(/\n@layer meridian\{\n?\.ef-dialog/);
     expect(files.get('marketing/SiteHeader.css')).toContain('@import "./LanguageSwitch.css";');
   });
@@ -48,7 +51,9 @@ describe('the CSS file of each component', () => {
   });
 
   it('gives every component module a file, and a component with no CSS a comment, never an empty file', () => {
-    const withComponent = mods.filter((m) => /^export (?:function|const|class) [A-Z]/m.test(m.src)).map((m) => `${m.id}.css`);
+    const withComponent = mods
+      .filter((m) => /^export (?:function|const|class) [A-Z]/m.test(m.src))
+      .map((m) => `${m.id}.css`);
     expect([...files.keys()].sort()).toEqual(withComponent.sort());
     expect(files.get('icons/Icon.css')).toBe('/* Icon has no CSS of its own. */\n');
     expect(files.has('runtime/runtime.css')).toBe(false);
@@ -89,7 +94,9 @@ describe('one module per icon', () => {
 
   it('registers the icon names a component quotes, and none it does not', () => {
     const button = mods.find((m) => m.id === 'forms/Button').src;
-    expect(quotedIconNames(button, Object.keys(SVGS))).toEqual(expect.arrayContaining(['loader-circle', 'arrow-up-right']));
+    expect(quotedIconNames(button, Object.keys(SVGS))).toEqual(
+      expect.arrayContaining(['loader-circle', 'arrow-up-right']),
+    );
     const skip = mods.find((m) => m.id === 'navigation/SkipLink').src;
     expect(quotedIconNames(skip, Object.keys(SVGS))).toEqual([]);
     expect(registrations([])).toBe('');
@@ -134,7 +141,7 @@ describe('the npm Icon', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const outside = render(<Icon name="wallet" />).container;
     expect(outside.querySelector('[data-slot="icon"]').innerHTML).toBe('');
-    expect(warn).toHaveBeenCalledWith(expect.stringContaining("@efolusi/meridian/icons/wallet.js"));
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('@efolusi/meridian/icons/wallet.js'));
     cleanup();
     const under = render(
       <iconNamesContext.Provider value={SVGS}>
@@ -173,10 +180,18 @@ describe('a glyph where a component takes a name', () => {
   const glyph = (name) => Object.freeze({ name, svg: SVGS[name], [Symbol.for('@efolusi/meridian:glyph')]: true });
 
   it('turns the arrow-up-right bubble of a Button by its glyph as by its name', () => {
-    const byGlyph = render(<Button size="lg" variant="primary" iconBubble={glyph('arrow-up-right')}>Go</Button>).container;
+    const byGlyph = render(
+      <Button size="lg" variant="primary" iconBubble={glyph('arrow-up-right')}>
+        Go
+      </Button>,
+    ).container;
     expect(byGlyph.querySelector('.ef-btn__bubble').hasAttribute('data-turn')).toBe(true);
     cleanup();
-    const other = render(<Button size="lg" variant="primary" iconBubble={glyph('arrow-right')}>Go</Button>).container;
+    const other = render(
+      <Button size="lg" variant="primary" iconBubble={glyph('arrow-right')}>
+        Go
+      </Button>,
+    ).container;
     expect(other.querySelector('.ef-btn__bubble').hasAttribute('data-turn')).toBe(false);
   });
 
@@ -197,7 +212,7 @@ describe('the docs name every new entry', () => {
     expect(guide).toContain("import '@efolusi/meridian/base.css';");
     expect(guide).toContain("import '@efolusi/meridian/forms/Button.css';");
     expect(guide).toContain("import { checkGlyph } from '@efolusi/meridian/icons/check.js';");
-    expect(guide).toContain("@efolusi/meridian/tokens.css");
+    expect(guide).toContain('@efolusi/meridian/tokens.css');
     expect(guide).toContain('IconNames');
   });
 });

@@ -34,7 +34,11 @@ function warnMissing(name) {
   _warned.add(key);
   console.warn(
     typeof name === 'string'
-      ? '[meridian] <Icon name="' + name + '"> draws nothing: import its glyph (import { ... } from \'@efolusi/meridian/icons/' + name + '.js\') and pass that, or put <IconNames> from \'@efolusi/meridian/icons/IconNames.js\' around the app to use names. A name that is not in the icon gallery never draws.'
+      ? '[meridian] <Icon name="' +
+          name +
+          '"> draws nothing: import its glyph (import { ... } from \'@efolusi/meridian/icons/' +
+          name +
+          ".js') and pass that, or put <IconNames> from '@efolusi/meridian/icons/IconNames.js' around the app to use names. A name that is not in the icon gallery never draws."
       : '[meridian] <Icon> was given an object that is not a Meridian glyph, so it draws nothing. Pass a glyph imported from @efolusi/meridian/icons/<name>.js.',
   );
 }
