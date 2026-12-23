@@ -3704,6 +3704,41 @@
       }
     },
     {
+      "name": "featurematrix",
+      "type": "registry:ui",
+      "title": "FeatureMatrix",
+      "description": "Use `FeatureMatrix` to compare plans or editions feature by feature: plans across, features down, in grouped rows. Each cell is included (a check), not included (a dash), Coming soon (the soon `Badge`, in the matrix's `lang`) or a short value such as \"50\" or \"No limit\". Every cell says its meaning i",
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "https://meridian.efolusi.com/site/registry/meridian-base.json",
+        "https://meridian.efolusi.com/site/registry/badge.json",
+        "https://meridian.efolusi.com/site/registry/icon.json",
+        "https://meridian.efolusi.com/site/registry/meridian-runtime.json"
+      ],
+      "files": [
+        {
+          "path": "components/marketing/FeatureMatrix.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/marketing/FeatureMatrix.d.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/marketing/FeatureMatrix.prompt.md",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ],
+      "meta": {
+        "docsName": "FeatureMatrix"
+      }
+    },
+    {
       "name": "hero",
       "type": "registry:ui",
       "title": "Hero + HeroAccent",

@@ -1,0 +1,198 @@
+import React from 'react';
+import { readFileSync } from 'node:fs';
+import { renderToString } from 'react-dom/server';
+import { describe, expect, it } from 'vitest';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { FeatureMatrix } from '../components/marketing/FeatureMatrix.jsx';
+import { rulesOf } from './helpers/component-css.mjs';
+
+// Plans across, features down, in grouped rows: a real table whose every cell says its meaning in words.
+const PLANS = [
+  { id: 'free', name: 'Free', note: 'For one person' },
+  { id: 'team', name: 'Team' },
+  { id: 'company', name: 'Company' },
+];
+const GROUPS = [
+  { id: 'access', label: 'Access' },
+  { id: 'audit', label: 'Audit' },
+];
+const FEATURES = [
+  { name: 'Servers', group: 'access', values: { free: '3', team: '50', company: 'No limit' } },
+  {
+    name: 'Single sign-on',
+    note: 'SAML and OIDC',
+    group: 'access',
+    values: { free: false, team: true, company: true },
+  },
+  { name: 'Audit log', group: 'audit', values: { free: false, team: true, company: true } },
+  { name: 'Log export', group: 'audit', values: { free: false, team: 'soon', company: 'soon' } },
+];
+const cssOf = () => {
+  const src = readFileSync('components/marketing/FeatureMatrix.jsx', 'utf8');
+  return src.slice(src.indexOf('const CSS = `') + 13, src.indexOf('`;'));
+};
+const setup = (props = {}) =>
+  render(<FeatureMatrix label="Compare plans" plans={PLANS} groups={GROUPS} features={FEATURES} {...props} />);
+
+describe('FeatureMatrix as a table', () => {
+  it('is one table named by its caption, with a header cell per plan and a row header per feature', () => {
+    setup();
+    const table = screen.getByRole('table', { name: 'Compare plans' });
+    const cols = within(table).getAllByRole('columnheader');
+    expect(cols.map((c) => c.getAttribute('scope'))).toEqual(['col', 'col', 'col', 'col']);
+    expect(cols.slice(1).map((c) => c.textContent)).toEqual(['FreeFor one person', 'Team', 'Company']);
+    expect(cols[0].textContent).toBe('Feature');
+    const rows = within(table).getAllByRole('rowheader');
+    expect(rows.map((r) => r.getAttribute('scope'))).toEqual(['rowgroup', 'row', 'row', 'rowgroup', 'row', 'row']);
+    expect(rows.map((r) => r.textContent)).toEqual([
+      'Access',
+      'Servers',
+      'Single sign-onSAML and OIDC',
+      'Audit',
+      'Audit log',
+      'Log export',
+    ]);
+  });
+
+  it('puts each group in its own tbody, its heading spanning the row', () => {
+    const { container } = setup();
+    const bodies = container.querySelectorAll('tbody');
+    expect(bodies).toHaveLength(2);
+    expect(bodies[0].querySelector('th[scope="rowgroup"]').getAttribute('colspan')).toBe('4');
+  });
+
+  it('says what each cell means in words: Included, Not included, Coming soon, or the value', () => {
+    setup();
+    const row = (name) => screen.getByRole('rowheader', { name: new RegExp(`^${name}`) }).closest('tr');
+    const cells = (name) =>
+      within(row(name))
+        .getAllByRole('cell')
+        .map((c) => c.textContent);
+    expect(cells('Servers')).toEqual(['3', '50', 'No limit']);
+    expect(cells('Single sign-on')).toEqual(['Not included', 'Included', 'Included']);
+    expect(cells('Log export')).toEqual(['Not included', 'Coming soon', 'Coming soon']);
+  });
+
+  it('draws the included and not-included marks as icons hidden from assistive tech, beside the words', () => {
+    setup();
+    const sso = screen.getByRole('rowheader', { name: /^Single sign-on/ }).closest('tr');
+    const [no, yes] = within(sso).getAllByRole('cell');
+    for (const cell of [no, yes]) {
+      const icon = cell.querySelector('[data-slot="icon"]');
+      expect(icon.getAttribute('aria-hidden')).toBe('true');
+      expect(cell.querySelector('.ef-matrix__sr').textContent).toMatch(/Included|Not included/);
+    }
+    expect(no.dataset.value).toBe('no');
+    expect(yes.dataset.value).toBe('yes');
+  });
+
+  it('speaks Indonesian when lang is id', () => {
+    setup({ lang: 'id', label: 'Bandingkan paket' });
+    expect(screen.getAllByRole('columnheader')[0].textContent).toBe('Fitur');
+    const exportRow = screen.getByRole('rowheader', { name: /^Log export/ }).closest('tr');
+    expect(
+      within(exportRow)
+        .getAllByRole('cell')
+        .map((c) => c.textContent),
+    ).toEqual(['Tidak termasuk', 'Segera hadir', 'Segera hadir']);
+    expect(screen.getByRole('radiogroup', { name: 'Tampilkan paket' })).toBeTruthy();
+  });
+
+  it('a feature missing a value for a plan says Not included, and features without a group come first, unheaded', () => {
+    const { container } = render(
+      <FeatureMatrix
+        label="Plans"
+        plans={PLANS}
+        features={[{ name: 'Seats', values: { free: '1' } }, ...FEATURES]}
+        groups={GROUPS}
+      />,
+    );
+    const first = container.querySelector('tbody');
+    expect(first.querySelector('th[scope="rowgroup"]')).toBeNull();
+    expect([...first.querySelectorAll('td')].map((c) => c.textContent)).toEqual(['1', 'Not included', 'Not included']);
+  });
+
+  it('renders every cell on the server, with the first plan chosen for the phone switch', () => {
+    const html = renderToString(
+      <FeatureMatrix label="Compare plans" plans={PLANS} groups={GROUPS} features={FEATURES} />,
+    );
+    expect(html.match(/<td/g)).toHaveLength(12);
+    const radios = html.match(/<input[^>]*type="radio"[^>]*>/g);
+    expect(radios.map((tag) => /\schecked=""/.test(tag))).toEqual([true, false, false]);
+    expect(radios.map((tag) => tag.match(/value="(\d)"/)[1])).toEqual(['0', '1', '2']);
+  });
+});
+
+describe('FeatureMatrix plan switch', () => {
+  it('is a labelled group of radio buttons, one per plan, the first chosen; defaultPlan picks another', () => {
+    const { unmount } = setup();
+    const radios = within(screen.getByRole('radiogroup', { name: 'Show plan' })).getAllByRole('radio');
+    expect(radios.map((r) => r.closest('label').textContent)).toEqual(['Free', 'Team', 'Company']);
+    expect(radios.map((r) => r.checked)).toEqual([true, false, false]);
+    unmount();
+    setup({ defaultPlan: 'team' });
+    expect(screen.getByRole('radio', { name: 'Team' }).checked).toBe(true);
+  });
+
+  it('marks every plan cell with its column, so the narrow layout can keep one', async () => {
+    const { container } = setup();
+    const marked = [...container.querySelectorAll('[data-plan]')];
+    expect(marked).toHaveLength(3 + 12);
+    expect(new Set(marked.map((c) => c.dataset.plan))).toEqual(new Set(['0', '1', '2']));
+    await act(async () => fireEvent.click(screen.getByRole('radio', { name: 'Company' })));
+    expect(screen.getByRole('radio', { name: 'Company' }).checked).toBe(true);
+  });
+
+  it('narrow: hides every other plan column through the chosen radio, with no script, for up to eight plans', () => {
+    const css = cssOf();
+    const narrow = css.slice(css.indexOf('@container'));
+    for (let i = 0; i < 8; i += 1) {
+      expect(narrow).toContain(`input[value="${i}"]:checked`);
+      expect(narrow).toContain(`[data-plan]:not([data-plan="${i}"])`);
+    }
+    expect(narrow).toMatch(/display:none/);
+  });
+
+  it('one plan draws no switch', () => {
+    render(<FeatureMatrix label="Plan" plans={[PLANS[0]]} features={FEATURES} />);
+    expect(screen.queryByRole('radiogroup')).toBeNull();
+  });
+});
+
+describe('FeatureMatrix layout', () => {
+  const rules = rulesOf(cssOf());
+  const body = (sel) =>
+    rules
+      .filter((r) =>
+        r.selector
+          .split(',')
+          .map((s) => s.trim())
+          .includes(sel),
+      )
+      .map((r) => r.body)
+      .join(';');
+
+  it('keeps the header row and the first column in place while the table scrolls, on an opaque ground', () => {
+    expect(body('.ef-matrix__table thead th')).toMatch(/position:sticky/);
+    expect(body('.ef-matrix__table thead th')).toMatch(/inset-block-start:0/);
+    expect(body('.ef-matrix__table th[scope="row"]')).toMatch(/position:sticky/);
+    expect(body('.ef-matrix__table th[scope="row"]')).toMatch(/inset-inline-start:0/);
+    expect(body('.ef-matrix__table th[scope="row"]')).toMatch(/background:var\(--surface-card\)/);
+  });
+
+  it('the scroll box holds the hidden words of its cells, so cells scrolled out of view do not widen the page', () => {
+    expect(body('.ef-matrix__sr')).toMatch(/position:absolute/);
+    expect(body('.ef-matrix__scroll')).toMatch(/position:relative/);
+    expect(body('.ef-matrix__scroll')).toMatch(/overflow:auto/);
+  });
+
+  it('uses logical properties only, so it mirrors in RTL', () => {
+    expect(cssOf()).not.toMatch(/(margin|padding|border)-(left|right)|[^-]left:|[^-]right:|text-align:(left|right)/);
+  });
+
+  it('no plans or no features says so instead of an empty table', () => {
+    render(<FeatureMatrix label="Plans" plans={[]} features={FEATURES} />);
+    expect(screen.queryByRole('table')).toBeNull();
+    expect(screen.getByText('Nothing to compare yet.')).toBeTruthy();
+  });
+});

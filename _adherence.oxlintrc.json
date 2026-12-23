@@ -1105,6 +1105,9 @@
       "FeatureCard": {
         "replaces": []
       },
+      "FeatureMatrix": {
+        "replaces": []
+      },
       "Hero": {
         "replaces": []
       },

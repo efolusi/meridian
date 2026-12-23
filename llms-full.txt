@@ -2,7 +2,7 @@
 
 The entire design system in one file, generated from llms.txt, components/*/, and tokens/*.css by scripts/build_llms.py. Do not edit by hand. The short map of the repository is /llms.txt.
 
-> Meridian is a general-purpose open-source design system by Efolusi: 140 accessible React components, 398 design tokens (light, dark, compact), blocks, charts, and full example apps, served browser-native with zero build step. Apache-2.0 licensed.
+> Meridian is a general-purpose open-source design system by Efolusi: 141 accessible React components, 398 design tokens (light, dark, compact), blocks, charts, and full example apps, served browser-native with zero build step. Apache-2.0 licensed.
 
 Live docs: https://meridian.efolusi.com · Source: https://github.com/efolusi/meridian · License: Apache-2.0
 
@@ -34,7 +34,7 @@ Dark mode: set data-theme="dark" on any subtree. Compact density: data-density="
 
 ## Components
 
-140 components across 13 groups: ai, code, data, dates, display, feedback, files, finance, forms, icons, marketing, navigation, overlay. Each entry lists the component's public exports, its usage guidance (.prompt.md), and its typed props interface (.d.ts).
+141 components across 13 groups: ai, code, data, dates, display, feedback, files, finance, forms, icons, marketing, navigation, overlay. Each entry lists the component's public exports, its usage guidance (.prompt.md), and its typed props interface (.d.ts).
 
 ### ai
 
@@ -4307,6 +4307,94 @@ export interface FeatureCardProps extends Omit<React.HTMLAttributes<HTMLElement>
   as?: 'h2' | 'h3' | 'h4';
 }
 export declare const FeatureCard: React.ForwardRefExoticComponent<FeatureCardProps & React.RefAttributes<HTMLElement>>;
+```
+
+#### FeatureMatrix
+
+Group: marketing · Source: /components/marketing/FeatureMatrix.jsx · Exports: FeatureMatrix
+
+# FeatureMatrix
+
+Use `FeatureMatrix` to compare plans or editions feature by feature: plans across, features down, in grouped rows. Each cell is included (a check), not included (a dash), Coming soon (the soon `Badge`, in the matrix's `lang`) or a short value such as "50" or "No limit". Every cell says its meaning in words to a screen reader, and a part not built yet keeps its row with Coming soon, never left out. For a list of tools or integrations use `IntegrationGrid`; for three to six headline points use `FeatureGrid`.
+
+It is a real table: a caption (`label`, read by screen readers; the page shows its own heading), a header cell per plan, a row header per feature, and a `tbody` per group with its heading spanning the row. On a wide screen the table scrolls in its own box (at most 80vh tall, `--ef-feature-matrix-height` to change it), with the header row and the first column held in place; the box takes keyboard focus only when it scrolls.
+
+Where the matrix is narrower than 40rem it shows one plan at a time beside the first column, with a row of buttons to choose the plan (native radio buttons in a fieldset). The other columns are hidden by CSS through the chosen button, so the switch works before and without JavaScript. Up to eight plans get the switch; more scroll sideways with the first column held. `defaultPlan` picks the plan shown first.
+
+```jsx
+<FeatureMatrix
+  label="Compare plans"
+  plans={[{ id: 'free', name: 'Free', note: 'For one person' }, { id: 'team', name: 'Team' }]}
+  groups={[{ id: 'access', label: 'Access' }]}
+  features={[
+    { name: 'Servers', group: 'access', values: { free: '3', team: '50' } },
+    { name: 'Single sign-on', note: 'SAML and OIDC', group: 'access', values: { free: false, team: true } },
+    { name: 'Log export', group: 'access', values: { free: false, team: 'soon' } },
+  ]}
+/>
+```
+
+```jsx
+<FeatureMatrix label="Bandingkan paket" lang="id" plans={plans} groups={groups} features={features} />
+```
+
+Highlight no plan as "most popular": the table compares, the page around it recommends. `labels` changes any built-in word (`feature`, `plan`, `yes`, `no`, `empty`).
+
+```ts
+export interface FeatureMatrixPlan {
+  /** The key the features' `values` use. */
+  id: string;
+  /** The plan or edition, as the column header. */
+  name: React.ReactNode;
+  /** One short line under the name, such as who it is for. */
+  note?: React.ReactNode;
+}
+
+/** `true` is included, `false` or no value is not included, `'soon'` is Coming soon, anything else is a short value shown as it is. */
+export type FeatureMatrixValue = boolean | 'soon' | React.ReactNode;
+
+export interface FeatureMatrixFeature {
+  /** Stable key. Defaults to the name and its place. */
+  id?: string;
+  /** The feature, as the row header. */
+  name: React.ReactNode;
+  /** One short line under the name. */
+  note?: React.ReactNode;
+  /** The `id` of its group. Features without one come first, under no heading. */
+  group?: string;
+  /** The value for each plan, by plan `id`. */
+  values?: Record<string, FeatureMatrixValue>;
+}
+
+export interface FeatureMatrixGroup {
+  id: string;
+  /** The heading of the group's rows. @default id */
+  label?: string;
+}
+
+export type FeatureMatrixLabel = 'feature' | 'plan' | 'yes' | 'no' | 'empty';
+
+export interface FeatureMatrixProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** The columns, in order. Up to eight get the phone switch; more scroll sideways on a phone. */
+  plans: FeatureMatrixPlan[];
+  /** The rows, in order within their group. */
+  features: FeatureMatrixFeature[];
+  /** The order and names of the groups. Groups that features use and this list leaves out follow, in order of first use. */
+  groups?: FeatureMatrixGroup[];
+  /** The table's caption, read by screen readers; the page shows its own heading. */
+  label: string;
+  /** Language of the built-in words. `en` and `id` have words; another language uses the English words. @default 'en' */
+  lang?: string;
+  /** Override the built-in words: `feature` (the first column's header), `plan` (the switch), `yes`, `no`, `empty`. */
+  labels?: Partial<Record<FeatureMatrixLabel, string>>;
+  /** The `id` of the plan the phone layout shows first. @default the first plan */
+  defaultPlan?: string;
+}
+
+/** Plans across, features down, in grouped rows: a table with a held header row and first column, one plan at a time on a phone. */
+export declare const FeatureMatrix: React.ForwardRefExoticComponent<
+  FeatureMatrixProps & React.RefAttributes<HTMLDivElement>
+>;
 ```
 
 #### Hero
