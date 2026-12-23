@@ -13,7 +13,6 @@ Compact status or category label.
 <Badge variant="warning">Degraded</Badge>
 <Badge variant="soon" />
 <Badge variant="soon-accent" size="page" />
-<Badge variant="sample" size="page">Sample output</Badge>
 <Badge variant="success" size="page">Free</Badge>
 <Badge asChild variant="link"><a href="/updates">Updates</a></Badge>
 ```
@@ -30,8 +29,7 @@ increased-contrast tables. A part of a product that is not built yet keeps its
 place with `variant="soon"`: it says "Coming soon" when it has no children and
 "Segera hadir" with `lang="id"`; a page writes neither itself, and on a toned `FeatureCard`,
 `PostCard` or `Section` band it takes the edge and ink of that tone. `soon-accent` is the same mark filled: the accent tint (`--accent-subtle`), its
-edge and its ink; it keeps that ground and ink on any card or band. Beside a card title, pass either one as the `badge` of a `FeatureCard`. A result that
-is an example, not real data, takes `variant="sample"`: a dashed outline in the muted ink.
+edge and its ink; it keeps that ground and ink on any card or band. Beside a card title, pass either one as the `badge` of a `FeatureCard`.
 
 On a product page, pass `size="page"` to every badge: 24px tall with semibold words, 10px at the sides
 (`--space-2-5`) and an icon 6px from the words (`--space-1-5`), the badge of the approved product pages. A filled

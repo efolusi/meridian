@@ -2,6 +2,7 @@
 import React from 'react';
 import { injectEfCss, mergeRefs, prefersReducedMotion, styleRef } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
+import { bugGlyph, chevronDownGlyph, chevronRightGlyph, circleAlertGlyph, infoGlyph, terminalGlyph, triangleAlertGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
 .ef-console__count{margin-inline-start:auto;color:var(--text-muted)}
 .ef-console{position:relative;display:flex;flex-direction:column;border:1px solid var(--border-default);border-radius:var(--radius-md);background:var(--surface-card);overflow:hidden;font-family:var(--font-sans)}
@@ -28,7 +29,7 @@ const CSS = `
 .ef-console__stackbtn:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:color-mix(in srgb,currentColor 14%,transparent)}
 .ef-console__jump:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:color-mix(in srgb,currentColor 14%,transparent)}
 `;
-const GLYPH = { info: 'info', warning: 'triangle-alert', danger: 'circle-alert', debug: 'bug' };
+const GLYPH = { info: infoGlyph, warning: triangleAlertGlyph, danger: circleAlertGlyph, debug: bugGlyph };
 function Row({ e }) {
   const [open, setOpen] = React.useState(false);
   const lvl = e.level || 'log';
@@ -39,7 +40,7 @@ function Row({ e }) {
       <span className="ef-console__msg">
         {e.stack ? (
           <button type="button" className="ef-console__stackbtn" aria-expanded={open} onClick={() => setOpen(!open)}>
-            <span className={`ef-console__stackchev${open ? ' ef-console__stackchev--open' : ''}`}><Icon name="chevron-right" size={12} /></span>
+            <span className={`ef-console__stackchev${open ? ' ef-console__stackchev--open' : ''}`}><Icon name={chevronRightGlyph} size={12} /></span>
             <span>{e.text}</span>
           </button>
         ) : e.text}
@@ -68,11 +69,11 @@ export function Console({ title = 'Console', entries = [], height = 240, style, 
   }, [entries.length]);
   return (
     <div {...rest} className={`ef-console${className ? ' ' + className : ''}`} style={style}>
-      <div className="ef-console__head"><Icon name="terminal" size={12} />{title}<span className="ef-console__count">{entries.length} entries</span></div>
+      <div className="ef-console__head"><Icon name={terminalGlyph} size={12} />{title}<span className="ef-console__count">{entries.length} entries</span></div>
       <div ref={mergeRefs(viewport, styleRef({ height }))} className="ef-console__scroll" role="log" aria-label={title} tabIndex={0} aria-live="polite" onScroll={recompute}>
         {entries.map((e, i) => <Row key={i} e={e} />)}
       </div>
-      {!atBottom ? <button type="button" className="ef-console__jump" onClick={() => { const v = viewport.current; if (v) v.scrollTo({ top: v.scrollHeight, behavior: prefersReducedMotion() ? 'auto' : 'smooth' }); }}><Icon name="chevron-down" size={12} />Latest</button> : null}
+      {!atBottom ? <button type="button" className="ef-console__jump" onClick={() => { const v = viewport.current; if (v) v.scrollTo({ top: v.scrollHeight, behavior: prefersReducedMotion() ? 'auto' : 'smooth' }); }}><Icon name={chevronDownGlyph} size={12} />Latest</button> : null}
     </div>
   );
 }

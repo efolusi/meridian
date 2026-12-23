@@ -98,21 +98,6 @@ describe('Badge variant="soon-accent"', () => {
   });
 });
 
-describe('Badge variant="sample"', () => {
-  it('is a dashed outline in the muted ink, with no ground', () => {
-    const body = bodyOf(BADGE, '.ef-badge--sample');
-    expect(has(body, 'background:transparent')).toBe(true);
-    expect(has(body, 'border-style:dashed')).toBe(true);
-    expect(has(body, 'border-color:var(--text-muted)')).toBe(true);
-    expect(has(body, 'color:var(--text-muted)')).toBe(true);
-  });
-
-  it('writes no words of its own', () => {
-    const { container } = render(<Badge variant="sample" />);
-    expect(container.textContent).toBe('');
-  });
-});
-
 describe('Button size="page" and "page-sm"', () => {
   it('maps to their own classes and leaves md and sm as they were', () => {
     expect(buttonVariants({ size: 'page' })).toBe('ef-btn ef-btn--primary ef-btn--page');
@@ -330,16 +315,13 @@ describe('Stage takes the approved ground', () => {
 });
 
 describe('the contrast gate', () => {
-  it('measures the soon-accent and sample words in all four modes', () => {
+  it('measures the soon-accent words in all four modes', () => {
     const report = spawnSync('python3', ['scripts/check_contrast.py'], { encoding: 'utf8' }).stdout;
     for (const mode of ['light', 'dark', 'increased', 'increased-dark']) {
       expect(report, mode).toMatch(
         new RegExp(
           `ok\\s+${mode}\\s+--accent-subtle-fg\\s+on --accent-subtle\\s+[\\d.]+:1\\s+\\(min 4\\.5, Badge soon-accent`,
         ),
-      );
-      expect(report, mode).toMatch(
-        new RegExp(`ok\\s+${mode}\\s+--text-muted\\s+on --surface-page\\s+[\\d.]+:1\\s+\\(min 4\\.5, Badge sample`),
       );
     }
   });
@@ -386,7 +368,7 @@ describe('a filled page badge takes no room for an edge', () => {
     }
   });
   it('a page badge with a visible edge keeps its border', () => {
-    for (const v of ['default', 'outline', 'soon', 'soon-accent', 'sample', 'solid']) {
+    for (const v of ['default', 'outline', 'soon', 'soon-accent', 'solid']) {
       expect(bodyOf(BADGE, `.ef-badge--${v}[data-size="page"]`), v).toBe('');
     }
     expect(bodyOf(BADGE, '.ef-badge')).toContain('border:1px solid transparent');

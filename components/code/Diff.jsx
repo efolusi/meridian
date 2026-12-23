@@ -2,6 +2,7 @@
 import React from 'react';
 import { injectEfCss, styleRef } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
+import { chevronRightGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
 .ef-diff__name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .ef-diff{border:1px solid var(--border-default);border-radius:var(--radius-md);background:var(--surface-card);overflow:hidden;font-family:var(--font-mono);font-size:var(--text-sm);line-height:1.7}
@@ -141,7 +142,7 @@ function DiffFile({ file, wordLevel, contextLines }) {
   return (
     <div className="ef-diff__file">
       <button type="button" className="ef-diff__filehead" aria-expanded={open} onClick={() => setOpen(!open)}>
-        <span className={`ef-diff__filechev${open ? ' ef-diff__filechev--open' : ''}`}><Icon name="chevron-right" size={12} /></span>
+        <span className={`ef-diff__filechev${open ? ' ef-diff__filechev--open' : ''}`}><Icon name={chevronRightGlyph} size={12} /></span>
         <span className="ef-diff__name">{file.name}</span>
         <Counts adds={r.adds} dels={r.dels} />
       </button>

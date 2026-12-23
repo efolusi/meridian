@@ -58,13 +58,17 @@
       "name": "meridian-runtime",
       "type": "registry:ui",
       "title": "Meridian runtime helpers",
-      "description": "The helpers every component imports: CSS injection, ref merging, CSSOM styles, an SSR-safe layout effect and small DOM guards. Components depend on this item; you rarely add it yourself.",
+      "description": "The helpers every component imports: CSS injection, ref merging, CSSOM styles, an SSR-safe layout effect and small DOM guards, and every icon as a glyph. Components depend on this item; you rarely add it yourself.",
       "dependencies": [
         "react"
       ],
       "files": [
         {
           "path": "components/runtime/runtime.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/runtime/glyphs.jsx",
           "type": "registry:ui"
         }
       ],

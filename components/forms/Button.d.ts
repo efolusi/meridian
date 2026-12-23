@@ -1,3 +1,4 @@
+import type { IconSource } from '../icons/Icon.jsx';
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement>, Pick<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'target' | 'rel' | 'download' | 'hrefLang' | 'referrerPolicy'> {
   /** @default 'default' */
   /** `band` is for a button that sits on a Section `tone="band"` (the cream band in light, the dark band in dark): a cream fill with dark ink, the same in both themes. @default 'default' */
@@ -6,12 +7,12 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   size?: 'default' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg' | 'md' | 'xl' | 'page' | 'page-sm';
   /** `pill` rounds the ends fully and widens the side padding, for marketing pages. Icon sizes become circles. @default 'default' */
   shape?: 'default' | 'pill';
-  /** Lucide icon name rendered before the label */
-  iconLeft?: string;
-  /** Lucide icon name rendered after the label */
-  iconRight?: string;
-  /** Lucide icon name rendered in a round bubble at the end of the button, for the one hero or closing call to action (`arrow-right`, or `arrow-up-right`, which turns 45 degrees on hover while any other arrow nudges). The bubble takes the label colour and the arrow takes the button colour, so both read in light and dark. It makes the button a pill, replaces `iconRight`, and draws only at sizes `md`, `lg` and `xl` and not on `ghost` or `link`; anywhere else the glyph is a plain trailing icon. */
-  iconBubble?: string;
+  /** Icon (a glyph or a Lucide name) rendered before the label */
+  iconLeft?: IconSource;
+  /** Icon (a glyph or a Lucide name) rendered after the label */
+  iconRight?: IconSource;
+  /** Icon (a glyph or a Lucide name) rendered in a round bubble at the end of the button, for the one hero or closing call to action (`arrow-right`, or `arrow-up-right`, which turns 45 degrees on hover while any other arrow nudges). The bubble takes the label colour and the arrow takes the button colour, so both read in light and dark. It makes the button a pill, replaces `iconRight`, and draws only at sizes `md`, `lg` and `xl` and not on `ghost` or `link`; anywhere else the glyph is a plain trailing icon. */
+  iconBubble?: IconSource;
   fullWidth?: boolean;
   /** Shows a spinner and disables the button. On a link (`href` or `asChild`) it sets `aria-busy` and `aria-disabled`, takes the link out of the tab order and swallows the click. */
   loading?: boolean;

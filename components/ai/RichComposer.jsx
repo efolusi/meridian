@@ -2,6 +2,7 @@
 import React from 'react';
 import { injectEfCss } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
+import { sendGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
 .ef-richcomposer{position:relative;border:1px solid var(--border-strong);border-radius:var(--radius-lg);background:var(--surface-card);transition:border-color var(--dur-fast) var(--ease-enter),box-shadow var(--dur-fast) var(--ease-enter)}
 .ef-richcomposer:focus-within{border-color:var(--text-muted);box-shadow:var(--focus-ring)}
@@ -149,7 +150,7 @@ export function RichComposer({ placeholder = 'Message… use @ to mention, / for
       <div className="ef-richcomposer__bar">
         {actions}
         {hint ? <span className="ef-richcomposer__hint">{hint}</span> : null}
-        <button type="button" className="ef-richcomposer__send" aria-label="Send" disabled={empty || disabled} onClick={submit}><Icon name="send" size={16} /></button>
+        <button type="button" className="ef-richcomposer__send" aria-label="Send" disabled={empty || disabled} onClick={submit}><Icon name={sendGlyph} size={16} /></button>
       </div>
     </div>
   );

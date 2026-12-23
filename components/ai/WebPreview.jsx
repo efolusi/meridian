@@ -2,6 +2,7 @@
 import React from 'react';
 import { injectEfCss, styleRef } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
+import { circleAlertGlyph, externalLinkGlyph, infoGlyph, monitorGlyph, refreshCwGlyph, smartphoneGlyph, tabletGlyph, terminalGlyph, triangleAlertGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
 .ef-webprev__btn--cons{position:relative}
 .ef-webprev__log--empty{color:var(--text-muted)}
@@ -39,7 +40,7 @@ function safeUrl(url) {
   const scheme = /^\s*([a-z][a-z0-9+.-]*):/i.exec(s.replace(/[\u0000-\u001F\u007F]/g, ''));
   return !scheme || /^(https?|mailto)$/i.test(scheme[1]) ? s : undefined;
 }
-const VIEWPORTS = [{ id: 'desktop', icon: 'monitor', width: null }, { id: 'tablet', icon: 'tablet', width: 768 }, { id: 'mobile', icon: 'smartphone', width: 390 }];
+const VIEWPORTS = [{ id: 'desktop', icon: monitorGlyph, width: null }, { id: 'tablet', icon: tabletGlyph, width: 768 }, { id: 'mobile', icon: smartphoneGlyph, width: 390 }];
 export function WebPreview({ url: urlProp = '', height = 340, logs = [], defaultOpen = false, children, onUrlChange, style, className, ...rest }) {
   injectEfCss('ef-css-webprev', CSS);
   const [url, setUrl] = React.useState(urlProp);
@@ -59,11 +60,11 @@ export function WebPreview({ url: urlProp = '', height = 340, logs = [], default
   };
   const safe = safeUrl(url);
   const width = (VIEWPORTS.find(v => v.id === vp) || {}).width;
-  const LOG_ICON = { warning: 'triangle-alert', danger: 'circle-alert', info: 'info' };
+  const LOG_ICON = { warning: triangleAlertGlyph, danger: circleAlertGlyph, info: infoGlyph };
   return (
     <div {...rest} className={`ef-webprev${cons ? ' ef-webprev--console' : ''}${className ? ' ' + className : ''}`} style={style}>
       <div className="ef-webprev__bar">
-        <button type="button" className="ef-webprev__btn" aria-label="Reload" onClick={() => setKey(k => k + 1)}><Icon name="refresh-cw" size={12} /></button>
+        <button type="button" className="ef-webprev__btn" aria-label="Reload" onClick={() => setKey(k => k + 1)}><Icon name={refreshCwGlyph} size={12} /></button>
         <input className="ef-webprev__addr" type="text" value={draft} placeholder="Enter a URL to preview" spellCheck={false}
           onChange={e => setDraft(e.target.value)}
           onKeyDown={e => { if (e.key === 'Enter') { commit(draft); e.currentTarget.blur(); } if (e.key === 'Escape') { setDraft(url); e.currentTarget.blur(); } }}
@@ -72,10 +73,10 @@ export function WebPreview({ url: urlProp = '', height = 340, logs = [], default
           <button key={v.id} type="button" className={`ef-webprev__btn${vp === v.id ? ' ef-webprev__btn--on' : ''}`} aria-label={v.id} aria-pressed={vp === v.id} onClick={() => setVp(v.id)}><Icon name={v.icon} size={16} /></button>
         ))}
         <button type="button" className={`ef-webprev__btn ef-webprev__btn--cons${cons ? ' ef-webprev__btn--on' : ''}`} aria-label="Console" aria-pressed={cons} onClick={() => setCons(!cons)}>
-          <Icon name="terminal" size={16} />
+          <Icon name={terminalGlyph} size={16} />
           {errs ? <span className="ef-webprev__badge">{errs}</span> : null}
         </button>
-        <a className="ef-webprev__btn" aria-label="Open in new tab" href={safe} target="_blank" rel="noreferrer noopener"><Icon name="external-link" size={12} /></a>
+        <a className="ef-webprev__btn" aria-label="Open in new tab" href={safe} target="_blank" rel="noreferrer noopener"><Icon name={externalLinkGlyph} size={12} /></a>
       </div>
       <div className="ef-webprev__stage" ref={styleRef({ height })}>
         {children

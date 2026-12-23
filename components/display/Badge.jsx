@@ -20,7 +20,6 @@ const CSS = `
 .ef-badge--solid{background:var(--accent);border-color:var(--accent-edge);color:var(--accent-contrast)}
 .ef-badge--soon{background:transparent;border-color:var(--border-strong);color:var(--text-primary);font-weight:var(--weight-semibold)}
 .ef-badge--soon-accent{background:var(--accent-subtle);border-color:var(--accent-subtle-border);color:var(--accent-subtle-fg);font-weight:var(--weight-semibold)}
-.ef-badge--sample{background:transparent;border-style:dashed;border-color:var(--text-muted);color:var(--text-muted)}
 /* The badge of a product page: 24px, semibold, padded 10px, an icon 6px from the words (design-tokens v0.17.0). */
 .ef-badge[data-size="page"]{height:var(--space-6);padding:0 var(--space-2-5);gap:var(--space-1-5);font-size:var(--text-xs);font-weight:var(--weight-semibold);line-height:1}
 .ef-badge--link[data-size="page"]{height:auto}

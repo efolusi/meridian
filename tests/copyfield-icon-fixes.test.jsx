@@ -57,14 +57,17 @@ describe('Icon', () => {
   });
 
   it('warns from the npm build too, which ships its own inlined-SVG implementation', () => {
-    // The bundle and the npm package have separate Icon implementations, so a
+    // The bundle, the registry and the npm package have separate Icon implementations, so a
     // fix applied only to the .jsx source leaves every `npm install` consumer
     // failing in silence. That is exactly how 1.9.1 shipped incomplete.
-    // build_npm.mjs and the registry both ship registry/icons/Icon.jsx.
-    const inline = readFileSync('registry/icons/Icon.jsx', 'utf8');
-    expect(readFileSync('scripts/build_npm.mjs', 'utf8')).toContain("'registry', 'icons', 'Icon.jsx'");
-    expect(inline).toContain('console.warn');
-    expect(inline).toContain('SVGS[name]');
+    // build_npm.mjs ships scripts/npm/Icon.js; the registry ships registry/icons/Icon.jsx.
+    const npm = readFileSync('scripts/npm/Icon.js', 'utf8');
+    const registry = readFileSync('registry/icons/Icon.jsx', 'utf8');
+    expect(readFileSync('scripts/build_npm.mjs', 'utf8')).toContain("'scripts', 'npm', 'Icon.js'");
+    for (const inline of [npm, registry]) expect(inline).toContain('console.warn');
+    expect(registry).toContain('SVGS[name]');
+    // the npm Icon throws on the server and in development, and warns in a production browser
+    expect(npm).toContain('throw new Error(message)');
   });
 
   it('does not inject a 200 response that is not an SVG, such as an SPA index.html', async () => {

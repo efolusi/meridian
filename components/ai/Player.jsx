@@ -2,6 +2,7 @@
 import React from 'react';
 import { injectEfCss, cssPct, styleRef } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
+import { pauseGlyph, playGlyph, skipBackGlyph, skipForwardGlyph, volume2Glyph, volumeXGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
 .ef-player__btn--end{margin-inline-start:auto}
 .ef-player{display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-4);border:1px solid var(--border-default);border-radius:var(--radius-md);background:var(--surface-card);font-family:var(--font-sans)}
@@ -112,11 +113,11 @@ export const Player = React.forwardRef(function Player({ src, title, meta, peaks
         ))}
       </div>
       <div className="ef-player__row">
-        <button type="button" className="ef-player__btn" aria-label="Back 10 seconds" onClick={() => jumpTo(t - 10)}><Icon name="skip-back" size={16} /></button>
-        <button type="button" className="ef-player__btn ef-player__play" aria-label={playing ? 'Pause' : 'Play'} onClick={toggle}><Icon name={playing ? 'pause' : 'play'} size={16} /></button>
-        <button type="button" className="ef-player__btn" aria-label="Forward 10 seconds" onClick={() => jumpTo(t + 10)}><Icon name="skip-forward" size={16} /></button>
+        <button type="button" className="ef-player__btn" aria-label="Back 10 seconds" onClick={() => jumpTo(t - 10)}><Icon name={skipBackGlyph} size={16} /></button>
+        <button type="button" className="ef-player__btn ef-player__play" aria-label={playing ? 'Pause' : 'Play'} onClick={toggle}><Icon name={playing ? pauseGlyph : playGlyph} size={16} /></button>
+        <button type="button" className="ef-player__btn" aria-label="Forward 10 seconds" onClick={() => jumpTo(t + 10)}><Icon name={skipForwardGlyph} size={16} /></button>
         <span className="ef-player__time">{formatTime(t, dur)} / {formatTime(dur)}</span>
-        <button type="button" className="ef-player__btn ef-player__btn--end" aria-label={muted ? 'Unmute' : 'Mute'} aria-pressed={muted} onClick={() => setMuted(!muted)}><Icon name={muted ? 'volume-x' : 'volume-2'} size={16} /></button>
+        <button type="button" className="ef-player__btn ef-player__btn--end" aria-label={muted ? 'Unmute' : 'Mute'} aria-pressed={muted} onClick={() => setMuted(!muted)}><Icon name={muted ? volumeXGlyph : volume2Glyph} size={16} /></button>
       </div>
     </div>
   );

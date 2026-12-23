@@ -3,6 +3,7 @@ import React from 'react';
 import { Icon } from '../icons/Icon.jsx';
 import { injectEfCss, mergeRefs, isElementOfType, styleRefUnder, usePresence } from '../runtime/runtime.jsx';
 import { Portal, useAnchoredStyle, useHydrated } from '../overlay/Portal.jsx';
+import { checkGlyph, chevronDownGlyph } from '../runtime/glyphs.jsx';
 
 const CSS = `
 .ef-select-trigger{display:flex;width:100%;height:var(--control-h-md);align-items:center;justify-content:space-between;gap:var(--gap-label-icon);padding:0 var(--space-3);border:1px solid var(--border-control,var(--border-strong));border-radius:var(--field-radius,var(--radius-sm));background:var(--surface-sunken);color:var(--text-primary);font:inherit;font-size:var(--text-sm);text-align:start;cursor:pointer;transition:border-color var(--dur-fast) var(--ease-enter),background-color var(--dur-fast) var(--ease-enter)}
@@ -73,7 +74,7 @@ export const SelectTrigger = React.forwardRef(function SelectTrigger({ children,
     onKeyDown?.(event);
     if (!event.defaultPrevented && ['Enter', ' ', 'ArrowDown', 'ArrowUp'].includes(event.key)) { event.preventDefault(); ctx?.setOpen(true); }
   };
-  return <button {...props} ref={mergeRefs(ref, ctx?.triggerRef)} type="button" role="combobox" aria-haspopup="listbox" aria-expanded={!!ctx?.open} disabled={ctx?.disabled || props.disabled} data-slot="select-trigger" className={`ef-select-trigger${className ? ` ${className}` : ''}`} onClick={event => { onClick?.(event); if (!event.defaultPrevented) ctx?.setOpen(!ctx.open); }} onKeyDown={key}>{children}<Icon name="chevron-down" size={16} /></button>;
+  return <button {...props} ref={mergeRefs(ref, ctx?.triggerRef)} type="button" role="combobox" aria-haspopup="listbox" aria-expanded={!!ctx?.open} disabled={ctx?.disabled || props.disabled} data-slot="select-trigger" className={`ef-select-trigger${className ? ` ${className}` : ''}`} onClick={event => { onClick?.(event); if (!event.defaultPrevented) ctx?.setOpen(!ctx.open); }} onKeyDown={key}>{children}<Icon name={chevronDownGlyph} size={16} /></button>;
 });
 
 export function SelectValue({ placeholder, children, className }) {
@@ -122,5 +123,5 @@ export const SelectItem = React.forwardRef(function SelectItem({ value, disabled
   const label = itemText(children) || value;
   React.useEffect(() => { ctx?.register(value, label); }, [ctx?.register, value, label]);
   const selected = ctx?.value === value;
-  return <button {...props} ref={ref} type="button" role="option" aria-selected={selected} disabled={disabled} data-slot="select-item" className={`ef-select-item${className ? ` ${className}` : ''}`} onClick={event => { onClick?.(event); if (!event.defaultPrevented) ctx?.choose(value, label); }}>{children}{selected ? <span className="ef-select-check"><Icon name="check" size={16} /></span> : null}</button>;
+  return <button {...props} ref={ref} type="button" role="option" aria-selected={selected} disabled={disabled} data-slot="select-item" className={`ef-select-item${className ? ` ${className}` : ''}`} onClick={event => { onClick?.(event); if (!event.defaultPrevented) ctx?.choose(value, label); }}>{children}{selected ? <span className="ef-select-check"><Icon name={checkGlyph} size={16} /></span> : null}</button>;
 });

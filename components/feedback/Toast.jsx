@@ -4,6 +4,7 @@ import { Icon } from '../icons/Icon.jsx';
 import { IconButton } from '../forms/IconButton.jsx';
 import { injectEfCss, styleRef, useIsoLayoutEffect, usePresence } from '../runtime/runtime.jsx';
 import { Portal, useHydrated } from '../overlay/Portal.jsx';
+import { circleAlertGlyph, circleCheckGlyph, infoGlyph, triangleAlertGlyph, xGlyph } from '../runtime/glyphs.jsx';
 
 const CSS = `
 .ef-toast__body{flex:1}
@@ -24,7 +25,7 @@ const CSS = `
 @media (prefers-reduced-motion:reduce){.ef-toast{--ef-motion-guard:var(--dur-fast);animation-name:ef-reduce-fade}}
 .ef-toast__action:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:color-mix(in srgb,currentColor 14%,transparent)}
 `;
-const ICONS = { success: 'circle-check', danger: 'circle-alert', warning: 'triangle-alert', info: 'info' };
+const ICONS = { success: circleCheckGlyph, danger: circleAlertGlyph, warning: triangleAlertGlyph, info: infoGlyph };
 
 // `leaving` is a toast that was dismissed or timed out: it stays, closed, until its exit has played, then calls onGone.
 function ToastItem({ tone = 'info', title, description, actionProps, onClose, role = 'status', style, className, leaving = false, onGone, ...rest }) {
@@ -35,9 +36,9 @@ function ToastItem({ tone = 'info', title, description, actionProps, onClose, ro
   if (!present) return null;
   const actionNode = actionProps ? <button type="button" {...actionProps} className={`ef-toast__action${actionProps.className ? ` ${actionProps.className}` : ''}`} /> : null;
   return <div {...rest} ref={ref} data-slot="toast" data-state={state} className={`ef-toast ef-toast--${tone}${className ? ` ${className}` : ''}`} role={role || undefined} style={style}>
-    <span className="ef-toast__icon" aria-hidden="true"><Icon name={ICONS[tone] || 'info'} size={20} /></span>
+    <span className="ef-toast__icon" aria-hidden="true"><Icon name={ICONS[tone] || infoGlyph} size={20} /></span>
     <div className="ef-toast__body"><div className="ef-toast__title">{title}</div>{description ? <div className="ef-toast__desc">{description}</div> : null}{actionNode}</div>
-    {onClose ? <IconButton icon="x" label="Dismiss" size="sm" onClick={onClose} /> : null}
+    {onClose ? <IconButton icon={xGlyph} label="Dismiss" size="sm" onClick={onClose} /> : null}
   </div>;
 }
 

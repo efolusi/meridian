@@ -1,10 +1,11 @@
+import type { IconSource } from '../icons/Icon.jsx';
 export interface PostCardProps extends React.HTMLAttributes<HTMLElement> {
   /** `post` shows text and media; `file` shows the text in a block that keeps its line breaks. @default 'post' */
   variant?: 'post' | 'file';
   /** A card tone from the `--tone-*` tokens. Left out, the card is plain. */
   tone?: 'cocoa' | 'copper' | 'sand' | 'olive';
   /** Lucide icon on a round disc at the start of the head, in the card's tone. */
-  icon?: string;
+  icon?: IconSource;
   /** The name in the head, such as where the post lands. A `file` card without a label shows its `fileName` here. */
   label?: React.ReactNode;
   /** A short note at the end of the head, such as a handle or a badge. */

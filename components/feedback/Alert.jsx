@@ -2,9 +2,10 @@
 import React from 'react';
 import { Icon } from '../icons/Icon.jsx';
 import { injectEfCss } from '../runtime/runtime.jsx';
+import { circleAlertGlyph, circleCheckGlyph, infoGlyph, triangleAlertGlyph } from '../runtime/glyphs.jsx';
 
 // Colour alone must not carry the state (WCAG 1.4.1): each variant has a glyph. A caller icon replaces it.
-const DEFAULT_ICON = { default: 'info', success: 'circle-check', warning: 'triangle-alert', danger: 'circle-alert' };
+const DEFAULT_ICON = { default: infoGlyph, success: circleCheckGlyph, warning: triangleAlertGlyph, danger: circleAlertGlyph };
 const isIcon = (child) => React.isValidElement(child) && (child.type === Icon || child.type === 'svg' || child.props['data-slot'] === 'icon');
 
 const CSS = `

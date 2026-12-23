@@ -1,4 +1,5 @@
-export interface SuggestionItem { label: string; /** Lucide icon */ icon?: string; }
+import type { IconSource } from '../icons/Icon.jsx';
+export interface SuggestionItem { label: string; /** Icon: a glyph or a Lucide name */ icon?: IconSource; }
 export interface SuggestionsProps {
   /** Strings or { label, icon } */
   items: Array<string | SuggestionItem>;

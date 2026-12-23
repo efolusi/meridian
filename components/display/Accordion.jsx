@@ -2,6 +2,7 @@
 import React from 'react';
 import { Icon } from '../icons/Icon.jsx';
 import { injectEfCss, mergeRefs } from '../runtime/runtime.jsx';
+import { chevronDownGlyph } from '../runtime/glyphs.jsx';
 
 const CSS = `
 .ef-acc{display:flex;flex-direction:column}
@@ -209,7 +210,7 @@ export const AccordionTrigger = React.forwardRef(function AccordionTrigger({ asC
       onClick: composeEventHandlers(child.props.onClick, props.onClick),
       onKeyDown: composeEventHandlers(child.props.onKeyDown, props.onKeyDown),
     });
-  })() : <button {...props}>{children}<span className="ef-acc__chev"><Icon name="chevron-down" size={16} /></span></button>;
+  })() : <button {...props}>{children}<span className="ef-acc__chev"><Icon name={chevronDownGlyph} size={16} /></span></button>;
   return <h3 className="ef-acc__header">{trigger}</h3>;
 });
 

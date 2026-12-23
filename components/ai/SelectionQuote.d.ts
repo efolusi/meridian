@@ -1,7 +1,8 @@
+import type { IconSource } from '../icons/Icon.jsx';
 export interface SelectionAction {
   id: string;
   label: string;
-  icon?: string;
+  icon?: IconSource;
 }
 export interface SelectionQuoteProps {
   /** The selectable content */

@@ -2,6 +2,7 @@
 import React from 'react';
 import { injectEfCss } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
+import { chevronDownGlyph, circleAlertGlyph, circleCheckGlyph, clockGlyph, loaderCircleGlyph, shieldCheckGlyph, wrenchGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
 .ef-toolcall{border:1px solid var(--border-default);border-radius:var(--radius-md);background:var(--surface-card);overflow:hidden;transition:border-color var(--dur-fast) var(--ease-enter),box-shadow var(--dur-fast) var(--ease-enter)}
 .ef-toolcall--approval{border-color:var(--accent-subtle-border);box-shadow:0 0 0 2px var(--accent-subtle)}
@@ -48,7 +49,7 @@ const CSS = `
 .ef-toolcall__btn:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 const STATES = { pending: 'Queued', approval: 'Needs approval', busy: 'Running', success: 'Done', danger: 'Failed' };
-export function ToolCall({ name, summary, status = 'busy', args, result, error, icon = 'wrench', defaultOpen, streaming, onApprove, onReject, approveLabel = 'Approve', rejectLabel = 'Reject', children, style, className, ...rest }) {
+export function ToolCall({ name, summary, status = 'busy', args, result, error, icon = wrenchGlyph, defaultOpen, streaming, onApprove, onReject, approveLabel = 'Approve', rejectLabel = 'Reject', children, style, className, ...rest }) {
   injectEfCss('ef-css-toolcall', CSS);
   const [open, setOpen] = React.useState(defaultOpen !== undefined ? !!defaultOpen : (status === 'danger' || status === 'approval'));
   const body = children || result;
@@ -62,13 +63,13 @@ export function ToolCall({ name, summary, status = 'busy', args, result, error, 
         <span className="ef-toolcall__verb">tool</span>
         <span className="ef-toolcall__label">{name}{summary ? <span className="ef-toolcall__summary">{summary}</span> : null}</span>
         <span className={`ef-toolcall__state ef-toolcall__state--${status}`}>
-          {status === 'busy' ? <span className="ef-toolcall__spin"><Icon name="loader-circle" size={12} /></span>
-            : status === 'approval' ? <Icon name="shield-check" size={12} />
-            : status === 'pending' ? <Icon name="clock" size={12} />
-            : <Icon name={status === 'success' ? 'circle-check' : 'circle-alert'} size={12} />}
+          {status === 'busy' ? <span className="ef-toolcall__spin"><Icon name={loaderCircleGlyph} size={12} /></span>
+            : status === 'approval' ? <Icon name={shieldCheckGlyph} size={12} />
+            : status === 'pending' ? <Icon name={clockGlyph} size={12} />
+            : <Icon name={status === 'success' ? circleCheckGlyph : circleAlertGlyph} size={12} />}
           {STATES[status]}
         </span>
-        <span className="ef-toolcall__chev"><Icon name="chevron-down" size={16} /></span>
+        <span className="ef-toolcall__chev"><Icon name={chevronDownGlyph} size={16} /></span>
       </button>
       {open ? (
         <div className="ef-toolcall__body">

@@ -2,6 +2,7 @@
 import React from 'react';
 import { Icon } from '../icons/Icon.jsx';
 import { injectEfCss, mergeRefs } from '../runtime/runtime.jsx';
+import { chevronRightGlyph, ellipsisGlyph } from '../runtime/glyphs.jsx';
 
 const CSS = `
 .ef-breadcrumb__list{display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap;margin:0;padding:0;list-style:none;font-size:var(--text-sm);color:var(--text-muted);overflow-wrap:anywhere}
@@ -51,7 +52,7 @@ export const BreadcrumbPage = React.forwardRef(function BreadcrumbPage({ classNa
 export const BreadcrumbSeparator = React.forwardRef(function BreadcrumbSeparator({ children, className, ...rest }, ref) {
   return (
     <li {...rest} ref={ref} data-slot="breadcrumb-separator" role="presentation" aria-hidden="true" className={`ef-breadcrumb__separator${className ? ' ' + className : ''}`}>
-      {children ?? <Icon name="chevron-right" size={16} />}
+      {children ?? <Icon name={chevronRightGlyph} size={16} />}
     </li>
   );
 });
@@ -59,7 +60,7 @@ export const BreadcrumbSeparator = React.forwardRef(function BreadcrumbSeparator
 export const BreadcrumbEllipsis = React.forwardRef(function BreadcrumbEllipsis({ className, ...rest }, ref) {
   return (
     <span {...rest} ref={ref} data-slot="breadcrumb-ellipsis" role="presentation" aria-hidden="true" className={`ef-breadcrumb__ellipsis${className ? ' ' + className : ''}`}>
-      <Icon name="ellipsis" size={16} />
+      <Icon name={ellipsisGlyph} size={16} />
       <span className="ef-breadcrumb__sr">More</span>
     </span>
   );

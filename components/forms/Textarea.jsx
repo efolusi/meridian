@@ -3,6 +3,7 @@ import React from 'react';
 import { Icon } from '../icons/Icon.jsx';
 import { injectEfCss } from '../runtime/runtime.jsx';
 import { useFieldProps } from './Field.jsx';
+import { circleAlertGlyph } from '../runtime/glyphs.jsx';
 
 const CSS = `
 .ef-field{display:flex;flex-direction:column;gap:var(--space-2)}
@@ -48,7 +49,7 @@ export const Textarea = React.forwardRef(function Textarea(
     <div className="ef-field">
       {label ? <label className="ef-field__label" htmlFor={controlId}>{label}</label> : null}
       {control}
-      {error ? <span id={noteId} role="alert" className="ef-field__error"><Icon name="circle-alert" size={12} />{error}</span> : hint ? <span id={noteId} className="ef-field__hint">{hint}</span> : null}
+      {error ? <span id={noteId} role="alert" className="ef-field__error"><Icon name={circleAlertGlyph} size={12} />{error}</span> : hint ? <span id={noteId} className="ef-field__hint">{hint}</span> : null}
     </div>
   );
 });

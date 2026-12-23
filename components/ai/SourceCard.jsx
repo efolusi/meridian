@@ -2,6 +2,7 @@
 import React from 'react';
 import { injectEfCss } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
+import { globeGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
 .ef-sourcecard{display:flex;flex-direction:column;overflow-wrap:break-word;gap:var(--space-2);padding:var(--space-3);border:1px solid var(--border-default);border-radius:var(--radius-md);background:var(--surface-card);text-decoration:none;color:inherit;transition:border-color var(--dur-fast) var(--ease-enter),background var(--dur-fast) var(--ease-enter)}
 a.ef-sourcecard{cursor:pointer;transition:border-color var(--dur-fast) var(--ease-enter),background-color var(--dur-fast) var(--ease-enter)}
@@ -23,7 +24,7 @@ function safeUrl(url) {
   const scheme = /^\s*([a-z][a-z0-9+.-]*):/i.exec(s.replace(/[\u0000-\u001F\u007F]/g, ''));
   return !scheme || /^(https?|mailto)$/i.test(scheme[1]) ? s : undefined;
 }
-export function SourceCard({ href, title, description, domain, favicon, icon = 'globe', thumbnail, variant = 'card', onClick, style, className, ...rest }) {
+export function SourceCard({ href, title, description, domain, favicon, icon = globeGlyph, thumbnail, variant = 'card', onClick, style, className, ...rest }) {
   injectEfCss('ef-css-sourcecard', CSS);
   const link = safeUrl(href);
   const Tag = link || onClick ? 'a' : 'div';

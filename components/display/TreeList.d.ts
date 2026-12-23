@@ -1,8 +1,9 @@
+import type { IconSource } from '../icons/Icon.jsx';
 export interface TreeNode {
   id: string;
   label: React.ReactNode;
-  /** Lucide icon */
-  icon?: string;
+  /** Icon: a glyph or a Lucide name */
+  icon?: IconSource;
   /** Right-aligned mono count */
   count?: number;
   children?: TreeNode[];

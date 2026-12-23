@@ -7,6 +7,8 @@ const data = JSON.parse(readFileSync('site/sizes.json', 'utf8'))
 const componentModules = readdirSync('components')
   .filter((g) => statSync('components/' + g).isDirectory())
   .flatMap((g) => readdirSync('components/' + g).filter((f) => f.endsWith('.jsx')).map((f) => `${g}/${f.replace(/\.jsx$/, '.js')}`))
+  // the sources' module of every glyph is not shipped; the package has one module per icon
+  .filter((m) => m !== 'runtime/glyphs.js')
   .sort()
 
 describe('per-component size table', () => {
@@ -20,6 +22,21 @@ describe('per-component size table', () => {
       expect(m.gzip).toBeGreaterThan(0)
       expect(m.gzip).toBeLessThan(m.bytes)
     }
+  })
+
+  it('records each component\'s stylesheet: none for a module without CSS, and less than every component together', () => {
+    const all = data.totals['dist/components.css'].bytes
+    for (const m of data.modules) {
+      expect(m.css, m.module).toBeGreaterThanOrEqual(0)
+      expect(m.css, m.module).toBeLessThan(all)
+    }
+    expect(data.modules.find((m) => m.module === 'forms/Button.js').css).toBeGreaterThan(0)
+    expect(data.modules.find((m) => m.module === 'runtime/runtime.js').css).toBe(0)
+  })
+
+  it('a component does not carry the icon set: Button is smaller than every glyph by name', () => {
+    const button = data.modules.find((m) => m.module === 'forms/Button.js')
+    expect(button.bytes).toBeLessThan(data.totals['icons/IconNames.js'].bytes)
   })
 
   it('counts a module\'s Meridian dependencies: anything importing Icon is at least as big as Icon', () => {

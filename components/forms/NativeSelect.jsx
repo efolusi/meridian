@@ -2,6 +2,7 @@
 import React from 'react';
 import { Icon } from '../icons/Icon.jsx';
 import { injectEfCss, mergeRefs } from '../runtime/runtime.jsx';
+import { chevronDownGlyph } from '../runtime/glyphs.jsx';
 
 const CSS = `
 .ef-native-select{position:relative;display:flex;align-items:center;width:100%}
@@ -15,7 +16,7 @@ const CSS = `
 `;
 export const NativeSelect = React.forwardRef(function NativeSelect({ size = 'md', className, style, ...props }, ref) {
   injectEfCss('ef-css-native-select', CSS);
-  return <span data-slot="native-select" data-size={size} className={`ef-native-select${className ? ` ${className}` : ''}`} style={style}><select {...props} ref={ref} /><span className="ef-native-select__icon"><Icon name="chevron-down" size={16} /></span></span>;
+  return <span data-slot="native-select" data-size={size} className={`ef-native-select${className ? ` ${className}` : ''}`} style={style}><select {...props} ref={ref} /><span className="ef-native-select__icon"><Icon name={chevronDownGlyph} size={16} /></span></span>;
 });
 export const NativeSelectOption = React.forwardRef(function NativeSelectOption(props, ref) { return <option {...props} ref={ref} />; });
 export const NativeSelectOptGroup = React.forwardRef(function NativeSelectOptGroup(props, ref) { return <optgroup {...props} ref={ref} />; });

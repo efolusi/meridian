@@ -1,3 +1,4 @@
+import type { IconSource } from '../icons/Icon.jsx';
 export interface SourceCardProps {
   href?: string;
   title: React.ReactNode;
@@ -6,7 +7,7 @@ export interface SourceCardProps {
   domain?: string;
   /** Favicon URL; falls back to icon */
   favicon?: string;
-  icon?: string;
+  icon?: IconSource;
   thumbnail?: string;
   /** 'card' | 'plain' */
   variant?: 'card' | 'plain';

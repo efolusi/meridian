@@ -1,4 +1,5 @@
-export interface SideNavItem { id: string; label: React.ReactNode; icon: string; badge?: React.ReactNode; }
+import type { IconSource } from '../icons/Icon.jsx';
+export interface SideNavItem { id: string; label: React.ReactNode; icon: IconSource; badge?: React.ReactNode; }
 export interface SideNavGroup { /** Uppercase group heading (omit for main nav) */ label?: string; items: SideNavItem[]; }
 /** One choice of a `choice` row. */
 export interface SideNavChoiceOption {
@@ -14,9 +15,9 @@ export type SideNavAccountRow =
   /** The Theme row: a label with a Light pill and a Dark pill, on Meridian's own theme contract. There is no System choice. Words come from `lang` and `labels`. */
   | { kind: 'theme'; id?: string; /** Replaces the row label (the default is `labels.theme`). */ label?: string; /** Told the new theme after Meridian has switched it and stored the choice. */ onChange?: (theme: 'light' | 'dark') => void }
   /** A row with a label on the left and two or more pills on the right (for example Language). The product owns the value: pass the current one and change it in `onChange`. A pick keeps the menu open. */
-  | { kind: 'choice'; id: string; label: string; /** A Meridian icon name drawn before the label. */ icon?: string; value: string; options: SideNavChoiceOption[]; /** Called with the picked value; not called for the one already checked. */ onChange?: (value: string) => void }
+  | { kind: 'choice'; id: string; label: string; /** An icon (a glyph or a Meridian name) drawn before the label. */ icon?: IconSource; value: string; options: SideNavChoiceOption[]; /** Called with the picked value; not called for the one already checked. */ onChange?: (value: string) => void }
   /** A real `<a>` row (middle press and copy address work). The menu closes when it is pressed. */
-  | { kind: 'link'; id: string; label: string; icon?: string; /** Only https, http, mailto, tel and a relative path are used (any letter case, spaces around are trimmed); any other scheme, such as `javascript:` or `data:`, draws the row without an address. */ href: string; /** Opens a new tab (`rel="noopener noreferrer"`), draws the external-link icon and adds the words of `labels.newTab` for a screen reader. */ external?: boolean }
+  | { kind: 'link'; id: string; label: string; icon?: IconSource; /** Only https, http, mailto, tel and a relative path are used (any letter case, spaces around are trimmed); any other scheme, such as `javascript:` or `data:`, draws the row without an address. */ href: string; /** Opens a new tab (`rel="noopener noreferrer"`), draws the external-link icon and adds the words of `labels.newTab` for a screen reader. */ external?: boolean }
   /** A line between groups. Meridian adds none of its own to a menu with `account.items`. */
   | { kind: 'divider'; id?: string };
 export interface SideNavAccount {
@@ -31,8 +32,8 @@ export interface SideNavAccount {
 export interface SideNavMenuItem {
   id: string;
   label: React.ReactNode;
-  /** A Meridian icon name drawn before the label. */
-  icon?: string;
+  /** An icon (a glyph or a Meridian name) drawn before the label. */
+  icon?: IconSource;
   /** Called when the item is chosen; the menu then closes. */
   onSelect?: (event: React.SyntheticEvent) => void;
 }

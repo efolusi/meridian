@@ -4,6 +4,7 @@ import { Icon } from '../icons/Icon.jsx';
 import { IconButton } from '../forms/IconButton.jsx';
 import { Progress } from '../feedback/Progress.jsx';
 import { injectEfCss } from '../runtime/runtime.jsx';
+import { codeGlyph, fileGlyph, fileTextGlyph, imageGlyph, musicGlyph, packageGlyph, videoGlyph, xGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
 .ef-filetile{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-3) var(--space-3);border:1px solid var(--border-default);border-radius:var(--radius-md);background:var(--surface-card)}
 .ef-filetile:focus-within{border-color:var(--focus-ring-color)}
@@ -14,12 +15,12 @@ const CSS = `
 .ef-filetile__meta{font-size:var(--text-xs);color:var(--text-muted);margin-top:1px}
 .ef-filetile__meta--err{color:var(--status-danger-text)}
 `;
-const KIND_ICON = { image: 'image', video: 'video', audio: 'music', code: 'code', archive: 'package', doc: 'file-text' };
+const KIND_ICON = { image: imageGlyph, video: videoGlyph, audio: musicGlyph, code: codeGlyph, archive: packageGlyph, doc: fileTextGlyph };
 const EXT_KIND = { png: 'image', jpg: 'image', jpeg: 'image', gif: 'image', svg: 'image', webp: 'image', mp4: 'video', mov: 'video', webm: 'video', mp3: 'audio', wav: 'audio', flac: 'audio', js: 'code', ts: 'code', py: 'code', json: 'code', zip: 'archive', tar: 'archive', gz: 'archive', pdf: 'doc', doc: 'doc', docx: 'doc', md: 'doc', txt: 'doc', csv: 'doc' };
 export function FileTile({ name, size, kind, status, progress, error, onRemove, actions, style, className, ...rest }) {
   injectEfCss('ef-css-filetile', CSS);
   const ext = (name || '').split('.').pop().toLowerCase();
-  const icon = KIND_ICON[kind || EXT_KIND[ext]] || 'file';
+  const icon = KIND_ICON[kind || EXT_KIND[ext]] || fileGlyph;
   return (
     <div {...rest} className={`ef-filetile${className ? ' ' + className : ''}`} style={style}>
       <span className="ef-filetile__icon"><Icon name={icon} size={16} /></span>
@@ -30,7 +31,7 @@ export function FileTile({ name, size, kind, status, progress, error, onRemove, 
           : <div className="ef-filetile__meta">{[size, status].filter(Boolean).join(' · ')}</div>}
       </div>
       {actions}
-      {onRemove ? <IconButton icon="x" label="Remove" size="sm" onClick={onRemove} /> : null}
+      {onRemove ? <IconButton icon={xGlyph} label="Remove" size="sm" onClick={onRemove} /> : null}
     </div>
   );
 }

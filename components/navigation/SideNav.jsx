@@ -8,6 +8,7 @@ import { useDirection } from '../display/Direction.jsx';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../feedback/Tooltip.jsx';
 import { injectEfCss, safeHref, useIsoLayoutEffect } from '../runtime/runtime.jsx';
 import { AccountCard } from './AccountCard.jsx';
+import { externalLinkGlyph, logOutGlyph, moonGlyph, panelLeftGlyph, sunGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
 .ef-sidenav{display:flex;flex-direction:column;width:240px;flex:none;overflow:hidden;background:var(--surface-subtle);border-inline-end:1px solid var(--border-default);align-self:stretch}
 .ef-sidenav[data-ready]{transition:width var(--dur-slow) var(--ease-standard)}
@@ -126,7 +127,7 @@ function LinkRow({ row, text, close }) {
       <span className="ef-sidenav__row-text">{label}</span>
       {external ? (
         <>
-          <Icon name="external-link" size={16} className="ef-sidenav__row-end" />
+          <Icon name={externalLinkGlyph} size={16} className="ef-sidenav__row-end" />
           <span className="ef-sidenav__sr">{`, ${text.newTab}`}</span>
         </>
       ) : null}
@@ -159,7 +160,7 @@ function AccountFoot({ account, collapsed, lang, labels, menuItems, onSignOut })
   // The menu is at least as wide as the card it opens from (216px in the rail, the drawer's width on a phone).
   const change = (next) => { fresh.current = next; setOpen(next); if (next) setMinWidth(Math.round(cardRef.current?.getBoundingClientRect().width || 0)); };
   const theme = (row, key) => (
-    <ChoiceRow key={key} label={row.label ?? text.theme} icon={shown === 'dark' ? 'moon' : 'sun'} value={shown}
+    <ChoiceRow key={key} label={row.label ?? text.theme} icon={shown === 'dark' ? moonGlyph : sunGlyph} value={shown}
       options={[{ value: 'light', label: text.light }, { value: 'dark', label: text.dark }]}
       onChange={(next) => { set(next); row.onChange?.(next); }} />
   );
@@ -181,7 +182,7 @@ function AccountFoot({ account, collapsed, lang, labels, menuItems, onSignOut })
   ));
   const signOut = onSignOut ? (
     <DropdownMenuItem onSelect={onSignOut}>
-      <Icon name="log-out" size={16} />
+      <Icon name={logOutGlyph} size={16} />
       <span>{text.signOut}</span>
     </DropdownMenuItem>
   ) : null;
@@ -281,7 +282,7 @@ export function SideNav({ brand = 'Meridian', brandBadge, brandHref, logoSrc, gr
           <Tooltip>
             <TooltipTrigger asChild>
               <button type="button" className="ef-sidenav__toggle" aria-expanded={!collapsed} aria-controls={id || railId} aria-label={collapsed ? text.expand : text.collapse} onClick={toggle}>
-                <span className="ef-sidenav__icon"><Icon name="panel-left" size={16} /></span>
+                <span className="ef-sidenav__icon"><Icon name={panelLeftGlyph} size={16} /></span>
               </button>
             </TooltipTrigger>
             <TooltipContent side={collapsed ? 'right' : 'bottom'}>{collapsed ? text.expand : text.collapse}</TooltipContent>

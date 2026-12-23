@@ -2,6 +2,7 @@
 import React from 'react';
 import { injectEfCss } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
+import { chevronRightGlyph, loaderCircleGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
 .ef-sandbox{border:1px solid var(--border-default);border-radius:var(--radius-md);background:var(--surface-card);overflow:hidden;font-family:var(--font-sans);transition:border-color var(--dur-fast) var(--ease-enter),box-shadow var(--dur-fast) var(--ease-enter)}
 .ef-sandbox--busy{border-color:var(--accent-subtle-border);box-shadow:0 0 0 3px var(--accent-subtle)}
@@ -40,10 +41,10 @@ export function Sandbox({ title, status = 'success', meta, tabs = [], defaultOpe
   return (
     <div {...rest} className={`ef-sandbox ef-sandbox--${s}${open ? ' ef-sandbox--open' : ''}${className ? ' ' + className : ''}`} style={style} data-state={s}>
       <button type="button" className="ef-sandbox__head" aria-expanded={open} onClick={() => setOpen(!open)}>
-        <span className="ef-sandbox__chev"><Icon name="chevron-right" size={16} /></span>
+        <span className="ef-sandbox__chev"><Icon name={chevronRightGlyph} size={16} /></span>
         <span className="ef-sandbox__title">{title}</span>
         <span className="ef-sandbox__meta">
-          {s === 'busy' ? <span className="ef-sandbox__spin"><Icon name="loader-circle" size={12} /></span> : null}
+          {s === 'busy' ? <span className="ef-sandbox__spin"><Icon name={loaderCircleGlyph} size={12} /></span> : null}
           {meta || STATES[s]}
         </span>
       </button>

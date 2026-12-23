@@ -2,6 +2,7 @@
 import React from 'react';
 import { injectEfCss } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
+import { botGlyph, userGlyph } from '../runtime/glyphs.jsx';
 
 // A conversation shown on a marketing page: a person asks, an agent answers. Messages hold
 // Bubble, Confirmation, ToolCall or PostCard. The entrance deals the messages in one by one,
@@ -58,7 +59,7 @@ export const ThreadMessage = React.forwardRef(function ThreadMessage(
       {author ? (
         <p className="ef-thread__who">
           <span className="ef-thread__disc" aria-hidden="true">
-            <Icon name={icon || (who === 'person' ? 'user' : 'bot')} size={12} />
+            <Icon name={icon || (who === 'person' ? userGlyph : botGlyph)} size={12} />
           </span>
           {author}
         </p>

@@ -48,6 +48,7 @@ monorepo.
 ## The pipeline
 
 - Components are plain `.jsx` files styling against semantic tokens only. Each calls `injectEfCss(id, css)` (from `components/runtime/runtime.jsx`: the runtime folder holds the shared helpers) and is compiled by **`scripts/build_bundle.mjs`** into `_ds_bundle.js`, which attaches every export to `window.EfolusiDesignSystem_4ffc3d`. Run `npm install` once, then `node scripts/build_bundle.mjs`.
+- **`scripts/build_npm.mjs`** compiles the same sources into the npm package in `dist/` (not committed): one ES module per component with the runtime CSS injection stripped, and the CSS as static files instead. `styles.css` carries every component (`components.css`); `base.css` is the root `styles.css` alone (tokens, fonts, base layer); `tokens.css` leaves out the base layer; `<group>/<Name>.css` is one component, importing the CSS of the components it draws (`scripts/component_css.mjs`). Each icon is a module, `icons/<name>.js` (`scripts/icon_glyphs.mjs`). Components import the glyphs they draw from `components/runtime/glyphs.jsx`, and this build turns each import into the module of that icon. The npm Icon (`scripts/npm/Icon.js`) draws a glyph, or a name only under `IconNames` (`scripts/npm/IconNames.js`, the whole map); it throws on any other name while rendering on the server and in development. The CDN bundle keeps runtime injection and draws a name by fetching it.
 - Pages load `react`, `react-dom`, and the bundle, then read components off that namespace. `.dc.html` pages additionally use the `x-dc` runtime in `support.js`.
 - `Icon` fetches `assets/icons/<name>.svg` relative to the **bundle script's URL**, not the page URL. Root placement of `_ds_bundle.js` is therefore load-bearing.
 - Each starter (and `site/`) carries its own `ds-base.js` (one `base` line pointing at the root) and a copy of `support.js`, so a copied folder works standalone. The copies must stay byte-identical; `scripts/check_runtime_copies.py` enforces that. A patch on this generated file is listed in `site/support-patches.md` and applied to every copy at once.
@@ -57,6 +58,7 @@ monorepo.
 | Path | Written by | Committed because |
 |---|---|---|
 | `_ds_bundle.js` | `scripts/build_bundle.mjs` | zero-build distribution: pages run from it directly |
+| `components/runtime/glyphs.jsx` | `scripts/icon_glyphs.mjs` | the glyphs the components draw, as values: the CDN bundle and the copy-in registry take it as it is |
 | `_ds_manifest.json` | DS compiler, `components` + `tokens` by `scripts/sync_manifest.py` | machine-readable inventory for tools and agents |
 | `_adherence.oxlintrc.json` | DS compiler | token/prop adherence rules for linting; its public-component inventory is checked against the manifest |
 | `site/registry.json`, `site/registry/*.json` | `scripts/build_registry.py` | open-schema registry items; any static host can serve them |
@@ -96,7 +98,7 @@ Two gates protect this. `scripts/check_bundle_hashes.py` is a fast check of the 
 2. **Path depth table.** Root references by location: `blocks/*.html` and `site/*` are one directory down and use `../`; `components/<g>/*.card.html`, `showcases/<p>/*`, and `starters/<j>/*` are two down and use `../../`. When adding a page, copy an existing neighbor and keep its prefix.
 3. **Namespace collisions.** Local helpers must never share a name with a DS export (the runtime resolves against the namespace first). See CLAUDE.md and STYLEGUIDE.md.
 4. **Verification gate.** `site/_smoke.html` must render every registered demo with zero console errors; `scripts/check_contrast.py` and `scripts/check_runtime_copies.py` must pass before any push.
-5. **Size budget.** `scripts/size_budget.json` records the size of `_ds_bundle.js` and the npm `dist/`. `scripts/check_size.mjs` allows each one 4 KiB (`TOLERANCE_BYTES`) over its record and fails past that. Growth beyond the tolerance is a decision: run `node scripts/check_size.mjs --update` and commit the new record with the change that caused it.
+5. **Size budget.** `scripts/size_budget.json` records the size of `_ds_bundle.js` and the npm `dist/`. `scripts/check_size.mjs` allows each one 256 bytes (`TOLERANCE_BYTES`) over its record and fails past that. `scripts/check_entry_size.mjs` holds what one import costs to the same tolerance (`scripts/entry_size_budget.json`): the entries, a page with one component and a page with a Button and three icons, JavaScript and CSS each, and `styles.css`. Growth beyond the tolerance is a decision: run `node scripts/check_size.mjs --update` and commit the new record with the change that caused it.
 
 ## Verifying locally
 

@@ -1,8 +1,9 @@
+import type { IconSource } from '../icons/Icon.jsx';
 export interface SegmentOption {
   id: string;
   label: React.ReactNode;
-  /** Lucide icon name */
-  icon?: string;
+  /** Icon: a glyph or a Lucide name */
+  icon?: IconSource;
   disabled?: boolean;
 }
 export interface SegmentedControlProps {

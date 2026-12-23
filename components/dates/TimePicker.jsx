@@ -4,6 +4,7 @@ import { Icon } from '../icons/Icon.jsx';
 import { injectEfCss, mergeRefs, styleRef, usePresence } from '../runtime/runtime.jsx';
 import { useFieldProps } from '../forms/Field.jsx';
 import { Portal, useAnchoredStyle } from '../overlay/Portal.jsx';
+import { checkGlyph, clockGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
 .ef-field{display:flex;flex-direction:column;gap:var(--space-2)}
 .ef-field__label{font-size:var(--text-sm);font-weight:var(--weight-semibold);color:var(--text-primary)}
@@ -126,7 +127,7 @@ export function TimePicker({ label, hint, value, onChange, stepMinutes = 30, min
         value={q != null ? q : value ? fmtSlot(value) : ''}
         onChange={e => { setQ(e.target.value); setOpen(true); setHi(0); }}
         onClick={openList} onFocus={openList} onBlur={onBlur} onKeyDown={onKey} />
-      <span className="ef-timepicker__icon"><Icon name="clock" size={16} /></span>
+      <span className="ef-timepicker__icon"><Icon name={clockGlyph} size={16} /></span>
       {present && (
         <Portal>
           {/* mousedown is swallowed so an option click never blurs the input into a stray typed-commit */}
@@ -137,7 +138,7 @@ export function TimePicker({ label, hint, value, onChange, stepMinutes = 30, min
                 className={`ef-timepicker__opt${i === hi ? ' ef-timepicker__opt--hi' : ''}`}
                 onMouseEnter={() => setHi(i)} onClick={() => pick(t)}>
                 {fmtSlot(t)}
-                {t === value ? <span className="ef-timepicker__opt__check"><Icon name="check" size={16} /></span> : null}
+                {t === value ? <span className="ef-timepicker__opt__check"><Icon name={checkGlyph} size={16} /></span> : null}
               </button>
             ))}
           </div>

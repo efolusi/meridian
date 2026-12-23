@@ -1,7 +1,8 @@
+import type { IconSource } from '../icons/Icon.jsx';
 export interface ComposerItem {
   id: string;
   label: string;
-  icon?: string;
+  icon?: IconSource;
   description?: string;
   group?: string;
   keywords?: string[];

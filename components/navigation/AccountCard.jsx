@@ -3,6 +3,7 @@ import React from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from '../display/Avatar.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { injectEfCss } from '../runtime/runtime.jsx';
+import { chevronUpGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
 .ef-account-card{position:relative;display:flex;align-items:center;gap:var(--space-3);min-width:0;padding:var(--space-3);background:var(--surface-card);border:1px solid var(--border-default);border-radius:var(--radius-md);color:var(--text-primary)}
 .ef-account-card__text{display:grid;min-width:0;line-height:1.25}
@@ -38,7 +39,7 @@ export const AccountCard = React.forwardRef(function AccountCard({ name, email, 
         <span className="ef-account-card__name">{name || email}</span>
         {name ? <span className="ef-account-card__email">{email}</span> : null}
       </span>
-      {interactive ? <span className="ef-account-card__mark" aria-hidden="true"><Icon name="chevron-up" size={16} /></span> : null}
+      {interactive ? <span className="ef-account-card__mark" aria-hidden="true"><Icon name={chevronUpGlyph} size={16} /></span> : null}
     </Root>
   );
 });

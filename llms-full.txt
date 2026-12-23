@@ -198,6 +198,7 @@ Use in the thread when the agent needs permission; use ConfirmDialog only for ap
 The approve and reject buttons move to a second row when they do not fit, and a long label wraps inside its button; the button height is a minimum, so a short label does not change.
 
 ```ts
+import type { IconSource } from '../icons/Icon.jsx';
 export interface ConfirmationProps {
   title: React.ReactNode;
   description?: React.ReactNode;
@@ -209,7 +210,7 @@ export interface ConfirmationProps {
   defaultStatus?: 'pending' | 'approved' | 'rejected';
   onStatusChange?: (status: 'pending' | 'approved' | 'rejected') => void;
   /** Lucide icon; defaults by tone */
-  icon?: string;
+  icon?: IconSource;
   /** @default 'Approve' */
   approveLabel?: string;
   /** @default 'Reject' */
@@ -279,12 +280,13 @@ Inline document artifact: header with copy + expand, content clipped at `collaps
 ```
 
 ```ts
+import type { IconSource } from '../icons/Icon.jsx';
 export interface DocumentCardProps {
   title: React.ReactNode;
   /** Muted meta, e.g. "1,240 words" */
   meta?: React.ReactNode;
   /** Icon name. Default 'file-text' */
-  icon?: string;
+  icon?: IconSource;
   /** Clipped height in px before expand. Default 200 */
   collapsedHeight?: number;
   defaultOpen?: boolean;
@@ -341,8 +343,9 @@ Image-generation frame with queued / generating (pulsing dot-grid on dark) / com
 ```
 
 ```ts
+import type { IconSource } from '../icons/Icon.jsx';
 export interface GeneratedImageAction {
-  icon: string;
+  icon: IconSource;
   label: string;
   onClick?: () => void;
 }
@@ -713,10 +716,11 @@ Composer with @-mention chips and /-commands. Typing a trigger opens a filtered 
 ```
 
 ```ts
+import type { IconSource } from '../icons/Icon.jsx';
 export interface ComposerItem {
   id: string;
   label: string;
-  icon?: string;
+  icon?: IconSource;
   description?: string;
   group?: string;
   keywords?: string[];
@@ -756,10 +760,11 @@ Collapsible code-run panel: mono title, soft ring while running / on error, tabb
 ```
 
 ```ts
+import type { IconSource } from '../icons/Icon.jsx';
 export interface SandboxTab {
   id: string;
   label: string;
-  icon?: string;
+  icon?: IconSource;
   content: React.ReactNode;
 }
 export interface SandboxProps {
@@ -795,10 +800,11 @@ Select-to-quote affordance. Wrap message content; selecting text floats a small 
 ```
 
 ```ts
+import type { IconSource } from '../icons/Icon.jsx';
 export interface SelectionAction {
   id: string;
   label: string;
-  icon?: string;
+  icon?: IconSource;
 }
 export interface SelectionQuoteProps {
   /** The selectable content */
@@ -825,6 +831,7 @@ Web-source card for grounded answers: optional 16:9 thumbnail, favicon + domain 
 ```
 
 ```ts
+import type { IconSource } from '../icons/Icon.jsx';
 export interface SourceCardProps {
   href?: string;
   title: React.ReactNode;
@@ -833,7 +840,7 @@ export interface SourceCardProps {
   domain?: string;
   /** Favicon URL; falls back to icon */
   favicon?: string;
-  icon?: string;
+  icon?: IconSource;
   thumbnail?: string;
   /** 'card' | 'plain' */
   variant?: 'card' | 'plain';
@@ -859,7 +866,8 @@ Prompt-suggestion chip row for empty chats and follow-ups.
 Suggestion commands report the chosen item through `onSelect`.
 
 ```ts
-export interface SuggestionItem { label: string; /** Lucide icon */ icon?: string; }
+import type { IconSource } from '../icons/Icon.jsx';
+export interface SuggestionItem { label: string; /** Icon: a glyph or a Lucide name */ icon?: IconSource; }
 export interface SuggestionsProps {
   /** Strings or { label, icon } */
   items: Array<string | SuggestionItem>;
@@ -888,9 +896,10 @@ Rail-connected list of agent actions: icon rows joined by hairline connectors; l
 ```
 
 ```ts
+import type { IconSource } from '../icons/Icon.jsx';
 export interface TaskItem {
-  /** Lucide icon name; omit for a dot */
-  icon?: string;
+  /** Icon: a glyph or a Lucide name; omit for a dot */
+  icon?: IconSource;
   label: React.ReactNode;
   /** Muted inline detail after the label */
   detail?: React.ReactNode;
@@ -954,6 +963,7 @@ Errors open by default and show the error prop. Stack several inside a message o
 The approve and reject buttons move to a second row when they do not fit, and a long label wraps inside its button; the button height is a minimum, so a short label does not change.
 
 ```ts
+import type { IconSource } from '../icons/Icon.jsx';
 export interface ToolCallProps {
   /** Tool name, mono */
   name: string;
@@ -978,7 +988,7 @@ export interface ToolCallProps {
   /** @default 'Reject' */
   rejectLabel?: string;
   /** Lucide icon @default 'wrench' */
-  icon?: string;
+  icon?: IconSource;
   /** Body visibility; errors and approvals open by default */
   defaultOpen?: boolean;
   children?: React.ReactNode;
@@ -2038,7 +2048,6 @@ Compact status or category label.
 <Badge variant="warning">Degraded</Badge>
 <Badge variant="soon" />
 <Badge variant="soon-accent" size="page" />
-<Badge variant="sample" size="page">Sample output</Badge>
 <Badge variant="success" size="page">Free</Badge>
 <Badge asChild variant="link"><a href="/updates">Updates</a></Badge>
 ```
@@ -2055,8 +2064,7 @@ increased-contrast tables. A part of a product that is not built yet keeps its
 place with `variant="soon"`: it says "Coming soon" when it has no children and
 "Segera hadir" with `lang="id"`; a page writes neither itself, and on a toned `FeatureCard`,
 `PostCard` or `Section` band it takes the edge and ink of that tone. `soon-accent` is the same mark filled: the accent tint (`--accent-subtle`), its
-edge and its ink; it keeps that ground and ink on any card or band. Beside a card title, pass either one as the `badge` of a `FeatureCard`. A result that
-is an example, not real data, takes `variant="sample"`: a dashed outline in the muted ink.
+edge and its ink; it keeps that ground and ink on any card or band. Beside a card title, pass either one as the `badge` of a `FeatureCard`.
 
 On a product page, pass `size="page"` to every badge: 24px tall with semibold words, 10px at the sides
 (`--space-2-5`) and an icon 6px from the words (`--space-1-5`), the badge of the approved product pages. A filled
@@ -2078,9 +2086,8 @@ Compose icons as children with `data-icon="inline-start"` or
  * `accent` is the soft copper tint (`--accent-subtle`). `warning` is the amber status tint (Degraded, Needs attention).
  * `soon` marks a part that is not built yet; it says "Coming soon" when it has no children ("Segera hadir" with `lang="id"`), and takes the ink of the
  * toned card or band that holds it. `soon-accent` is the same mark filled: the accent tint (`--accent-subtle`), its edge and its ink.
- * `sample` marks an example, not real data: a dashed outline in the muted ink.
  */
-export type BadgeVariant = 'default' | 'secondary' | 'danger' | 'outline' | 'ghost' | 'link' | 'solid' | 'success' | 'brand' | 'accent' | 'warning' | 'soon' | 'soon-accent' | 'sample';
+export type BadgeVariant = 'default' | 'secondary' | 'danger' | 'outline' | 'ghost' | 'link' | 'solid' | 'success' | 'brand' | 'accent' | 'warning' | 'soon' | 'soon-accent';
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   /** @default 'default' */
@@ -2424,11 +2431,12 @@ Styled anchor, underlined so a link in running text is not marked by colour alon
 ```
 
 ```ts
+import type { IconSource } from '../icons/Icon.jsx';
 export interface LinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
   /** Opens in new tab + trailing ↗ */
   external?: boolean;
   /** Leading Lucide icon */
-  icon?: string;
+  icon?: IconSource;
   /** 'quiet' is secondary text, plain at rest and underlined on hover and focus: for navigation and footers, never running text @default 'default' */
   variant?: 'default' | 'quiet';
   /** Semibold + trailing → for standalone CTAs */
@@ -2540,9 +2548,10 @@ Chip for filters and labels; removable via `onRemove`, clickable via `onClick`.
 Under `data-shape="pill"` on `<html>` or `<body>` the Tag is a full pill (`--press-radius`); see `guidelines/theming.md`, section Shape.
 
 ```ts
+import type { IconSource } from '../icons/Icon.jsx';
 export interface TagProps extends React.HTMLAttributes<HTMLSpanElement> {
-  /** Lucide icon name, leading */
-  icon?: string;
+  /** Icon: a glyph or a Lucide name, leading */
+  icon?: IconSource;
   /** Shows a remove ✕ button */
   onRemove?: (e: React.MouseEvent) => void;
   onClick?: (e: React.MouseEvent) => void;
@@ -2567,6 +2576,7 @@ Chronological, immutable events for audit logs, incidents, approvals, and relati
 Tone is optional and never the only state signal: titles and descriptions carry the meaning. Supply `dateTime` whenever `time` represents a real timestamp.
 
 ```ts
+import type { IconSource } from '../icons/Icon.jsx';
 export type TimelineTone = 'neutral' | 'success' | 'warning' | 'danger';
 
 export interface TimelineItem {
@@ -2580,8 +2590,8 @@ export interface TimelineItem {
   actor?: React.ReactNode;
   meta?: React.ReactNode;
   tone?: TimelineTone;
-  /** Lucide icon name. Defaults from tone. */
-  icon?: string;
+  /** Icon: a glyph or a Lucide name. Defaults from tone. */
+  icon?: IconSource;
 }
 
 export interface TimelineProps extends Omit<React.OlHTMLAttributes<HTMLOListElement>, 'children'> {
@@ -2608,10 +2618,11 @@ Grouped icon actions on a hairline chip for editors, chart controls, and bulk ba
 ```
 
 ```ts
+import type { IconSource } from '../icons/Icon.jsx';
 export interface ToolbarItem {
   id: string;
-  /** Lucide icon */
-  icon?: string;
+  /** Icon: a glyph or a Lucide name */
+  icon?: IconSource;
   label?: React.ReactNode;
   /** Tooltip text */
   tip?: string;
@@ -2649,11 +2660,12 @@ Collapsible tree for file/nav hierarchies. Rows take icons + mono counts; branch
 Tree selection is state-bearing, so changes are reported through `onChange`.
 
 ```ts
+import type { IconSource } from '../icons/Icon.jsx';
 export interface TreeNode {
   id: string;
   label: React.ReactNode;
-  /** Lucide icon */
-  icon?: string;
+  /** Icon: a glyph or a Lucide name */
+  icon?: IconSource;
   /** Right-aligned mono count */
   count?: number;
   children?: TreeNode[];
@@ -2697,11 +2709,12 @@ A long `AlertAction` label (for example "Saya sudah membaca dan menyetujui") wra
 
 ```ts
 import type * as React from 'react';
+import type { IconSource } from '../icons/Icon.jsx';
 
 export interface AlertProps extends React.HTMLAttributes<HTMLDivElement> {
   variant?: 'default' | 'success' | 'warning' | 'danger';
   /** Icon name. Default: info, circle-check, triangle-alert or circle-alert by variant. `false` shows none. An icon child replaces it. */
-  icon?: string | false;
+  icon?: IconSource | false;
 }
 
 export type AlertTitleProps = React.HTMLAttributes<HTMLDivElement>;
@@ -2790,11 +2803,12 @@ Full-width strip above the app chrome for trials, incidents, and announcements. 
 A long action label wraps inside its own button: the action takes at most 60% of the banner, so the text keeps the rest.
 
 ```ts
+import type { IconSource } from '../icons/Icon.jsx';
 export interface BannerProps {
   /** @default 'neutral' */
   tone?: 'neutral' | 'brand' | 'warning' | 'danger';
-  /** Lucide icon name */
-  icon?: string;
+  /** Icon: a glyph or a Lucide name */
+  icon?: IconSource;
   /** Action slot, rendered as-is. */
   action?: React.ReactNode;
   /** Shows a dismiss ✕ */
@@ -3290,6 +3304,7 @@ A band is the brand-colour section (`Section tone="band"`): cream in light, dark
 A Button stays on one line everywhere by default. A container that holds actions can set `data-wrap-buttons` on itself: a Button inside then wraps a label wider than the row, keeping its size height as the minimum, and a short label does not move. `AlertAction`, `CardFooter`, `CardAction`, `ItemActions`, `AlertDialogFooter`, `DialogFooter` (so `DrawerFooter` and `SheetFooter` too), the actions of `Hero` and the actions of `SiteHeader` set it; set it on your own action row for the same behaviour.
 
 ```ts
+import type { IconSource } from '../icons/Icon.jsx';
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement>, Pick<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'target' | 'rel' | 'download' | 'hrefLang' | 'referrerPolicy'> {
   /** @default 'default' */
   /** `band` is for a button that sits on a Section `tone="band"` (the cream band in light, the dark band in dark): a cream fill with dark ink, the same in both themes. @default 'default' */
@@ -3298,12 +3313,12 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   size?: 'default' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg' | 'md' | 'xl' | 'page' | 'page-sm';
   /** `pill` rounds the ends fully and widens the side padding, for marketing pages. Icon sizes become circles. @default 'default' */
   shape?: 'default' | 'pill';
-  /** Lucide icon name rendered before the label */
-  iconLeft?: string;
-  /** Lucide icon name rendered after the label */
-  iconRight?: string;
-  /** Lucide icon name rendered in a round bubble at the end of the button, for the one hero or closing call to action (`arrow-right`, or `arrow-up-right`, which turns 45 degrees on hover while any other arrow nudges). The bubble takes the label colour and the arrow takes the button colour, so both read in light and dark. It makes the button a pill, replaces `iconRight`, and draws only at sizes `md`, `lg` and `xl` and not on `ghost` or `link`; anywhere else the glyph is a plain trailing icon. */
-  iconBubble?: string;
+  /** Icon (a glyph or a Lucide name) rendered before the label */
+  iconLeft?: IconSource;
+  /** Icon (a glyph or a Lucide name) rendered after the label */
+  iconRight?: IconSource;
+  /** Icon (a glyph or a Lucide name) rendered in a round bubble at the end of the button, for the one hero or closing call to action (`arrow-right`, or `arrow-up-right`, which turns 45 degrees on hover while any other arrow nudges). The bubble takes the label colour and the arrow takes the button colour, so both read in light and dark. It makes the button a pill, replaces `iconRight`, and draws only at sizes `md`, `lg` and `xl` and not on `ghost` or `link`; anywhere else the glyph is a plain trailing icon. */
+  iconBubble?: IconSource;
   fullWidth?: boolean;
   /** Shows a spinner and disables the button. On a link (`href` or `asChild`) it sets `aria-busy` and `aria-disabled`, takes the link out of the tab order and swallows the click. */
   loading?: boolean;
@@ -3365,9 +3380,10 @@ Large selectable tile for plan pickers and onboarding choices. Wrap in `ButtonTi
 ```
 
 ```ts
+import type { IconSource } from '../icons/Icon.jsx';
 export interface ButtonTileProps {
-  /** Lucide icon */
-  icon?: string;
+  /** Icon: a glyph or a Lucide name */
+  icon?: IconSource;
   title: React.ReactNode;
   description?: React.ReactNode;
   selected?: boolean;
@@ -3513,9 +3529,10 @@ Square icon-only button for toolbars, card actions, and dense rows; `label` is r
 Variants: `quiet` (default, transparent), `outline`, `solid` (espresso ink). Sizes `sm|md|lg`.
 
 ```ts
+import type { IconSource } from '../icons/Icon.jsx';
 export interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  /** Lucide icon name */
-  icon: string;
+  /** Icon: a glyph or a Lucide name */
+  icon: IconSource;
   /** Accessible label (required; rendered as aria-label + title) */
   label: string;
   /** @default 'quiet' */
@@ -3541,6 +3558,7 @@ Native text input with ref forwarding, file-input styling, disabled and invalid 
 `error` implies invalid styling and an accessible alert. `iconLeft` takes a Meridian icon name. Under `data-shape="pill"` on `<html>` or `<body>` the corners follow `--field-radius` (`--radius-md`, 16px, not a full pill, so a multi-line Textarea reads the same; sm is a stadium, md a near-stadium, lg and xl rounded rectangles); see `guidelines/theming.md`, section Shape. Visual sizes `sm|md|lg|xl` are additive (28, 36, 44 and 52px; `md` is the default). `xl` is the Button `xl` height, 52px, for the main form of a page such as sign-in, so the field and its submit button line up; on touch the sizes up to `lg` grow to 44px and `xl` stays 52px. A numeric `size` is forwarded as the native input width.
 
 ```ts
+import type { IconSource } from '../icons/Icon.jsx';
 export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'> {
   /** Clear glass, for a search field in a bar or toolbar (design-tokens docs/glass.md) */
   glass?: boolean;
@@ -3550,8 +3568,8 @@ export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElem
   hint?: string;
   /** Error message below; also sets invalid styling. */
   error?: string;
-  /** Meridian icon name inside the field at inline start. */
-  iconLeft?: string;
+  /** Icon (a glyph or a Meridian name) inside the field at inline start. */
+  iconLeft?: IconSource;
   /** Native numeric width or Meridian's additive visual sizes. */
   size?: number | 'sm' | 'md' | 'lg' | 'xl';
   invalid?: boolean;
@@ -4027,12 +4045,167 @@ Renders one of the 117 glyphs shipped in `assets/icons/` (114 curated Lucide ico
 <Icon name="trash-2" size={16} title="Delete" />
 ```
 
+In the npm package, a page ships only the icons it uses: import each as a glyph and pass it where a name goes, in `Icon` and in every icon prop (`iconLeft`, `icon`, …). A name draws only under `<IconNames>`, put once around the app, which brings every glyph; without it a name throws while rendering on the server and in development.
+
+```jsx
+import { checkGlyph } from '@efolusi/meridian/icons/check.js';
+import { IconNames } from '@efolusi/meridian/icons/IconNames.js';
+
+<Icon name={checkGlyph} />
+<Button iconLeft={checkGlyph}>Save</Button>
+<IconNames><App /></IconNames>   // names everywhere below it
+```
+
+The glyph is the name in camel case with `Glyph` after it: `arrow-right` is `arrowRightGlyph`, `trash-2` is `trash2Glyph`. Only a glyph the package made draws; any other object draws nothing.
+
 Sizes: 16 inline/buttons, 20 nav/lists, 22 the glyph on a feature disc (`--icon-disc`), 24 feature spots. The scale is 8, 12, 16, 20, 22, 24 and 32 (`--icon-xs` to `--icon-2xl`). Keep strokeWidth 1.5 (brand default). Available names = filenames in `assets/icons/` (arrow-right, check, x, plus, search, settings, user, users, bell, house, menu, chevron-*, calendar, clock, mail, lock, eye, eye-off, upload, download, trash-2, pencil, copy, external-link, ellipsis, log-out, credit-card, layout-dashboard, folder, file-text, star, circle-alert, triangle-alert, circle-check, info, sparkles, zap, globe, book-open, code, terminal, shield, shield-check, log-in, laptop, monitor, sun, moon, refresh-cw, chart-column, chart-line, trending-up, inbox, sliders-horizontal, loader-circle, panel-left, funnel, link, activity, wallet, database, rocket, life-buoy, message-square, send, badge-check, …).
 
 ```ts
+/**
+ * One icon, imported by itself from the npm package: `import { checkGlyph } from '@efolusi/meridian/icons/check.js'`.
+ * A page that passes glyphs ships only those icons. Only a glyph the package made draws: the npm Icon refuses any other object.
+ */
+export interface IconGlyph {
+  readonly name: IconName;
+  /** The SVG markup, 24x24 with a 2px stroke, as in assets/icons/. */
+  readonly svg: string;
+}
+/** The name of a file in assets/icons/. tests/light-pages.test.jsx keeps this list equal to the folder. */
+export type IconName =
+  | 'activity'
+  | 'archive'
+  | 'arrow-down-right'
+  | 'arrow-right'
+  | 'arrow-up-right'
+  | 'at-sign'
+  | 'badge-check'
+  | 'banknote'
+  | 'battery'
+  | 'bell'
+  | 'book-open'
+  | 'bot'
+  | 'brain'
+  | 'bug'
+  | 'calendar'
+  | 'chart-candlestick'
+  | 'chart-column'
+  | 'chart-line'
+  | 'check'
+  | 'chevron-down'
+  | 'chevron-left'
+  | 'chevron-right'
+  | 'chevron-up'
+  | 'circle'
+  | 'circle-alert'
+  | 'circle-check'
+  | 'clock'
+  | 'cloud'
+  | 'code'
+  | 'coins'
+  | 'copy'
+  | 'corner-up-left'
+  | 'cpu'
+  | 'credit-card'
+  | 'database'
+  | 'download'
+  | 'ellipsis'
+  | 'ellipsis-vertical'
+  | 'external-link'
+  | 'eye'
+  | 'eye-off'
+  | 'file'
+  | 'file-text'
+  | 'files'
+  | 'fingerprint'
+  | 'folder'
+  | 'funnel'
+  | 'github'
+  | 'github-brand'
+  | 'globe'
+  | 'hard-drive'
+  | 'house'
+  | 'image'
+  | 'inbox'
+  | 'info'
+  | 'key'
+  | 'key-round'
+  | 'laptop'
+  | 'layers'
+  | 'layout-dashboard'
+  | 'life-buoy'
+  | 'link'
+  | 'linkedin'
+  | 'list-todo'
+  | 'loader-circle'
+  | 'lock'
+  | 'log-in'
+  | 'log-out'
+  | 'mail'
+  | 'menu'
+  | 'message-square'
+  | 'mic'
+  | 'minus'
+  | 'monitor'
+  | 'moon'
+  | 'mouse-pointer'
+  | 'music'
+  | 'network'
+  | 'package'
+  | 'panel-left'
+  | 'paperclip'
+  | 'pause'
+  | 'pencil'
+  | 'play'
+  | 'plug'
+  | 'plus'
+  | 'qr-code'
+  | 'refresh-cw'
+  | 'rocket'
+  | 'scan'
+  | 'search'
+  | 'send'
+  | 'server'
+  | 'settings'
+  | 'shield'
+  | 'shield-check'
+  | 'signal'
+  | 'skip-back'
+  | 'skip-forward'
+  | 'sliders-horizontal'
+  | 'smartphone'
+  | 'sparkles'
+  | 'square'
+  | 'star'
+  | 'sun'
+  | 'table'
+  | 'tablet'
+  | 'terminal'
+  | 'thumbs-down'
+  | 'thumbs-up'
+  | 'trash-2'
+  | 'trending-up'
+  | 'triangle-alert'
+  | 'upload'
+  | 'user'
+  | 'users'
+  | 'video'
+  | 'volume-2'
+  | 'volume-x'
+  | 'wallet'
+  | 'wifi'
+  | 'wrench'
+  | 'x'
+  | 'x-brand'
+  | 'zap';
+/**
+ * An icon: a glyph, or the name of a file in assets/icons/ (e.g. "arrow-right"). In the npm package a name draws only
+ * under `<IconNames>` (`@efolusi/meridian/icons/IconNames.js`); without it the Icon throws while rendering on the server
+ * and in development.
+ */
+export type IconSource = IconName | IconGlyph;
 export interface IconProps {
-  /** Lucide icon name matching a file in assets/icons/, e.g. "arrow-right" */
-  name: string;
+  /** The icon: a glyph, or a Lucide icon name matching a file in assets/icons/, e.g. "arrow-right" */
+  name: IconSource;
   /** Square size in px @default 16 */
   size?: number;
   /** Stroke width @default 1.5 */
@@ -4111,14 +4284,15 @@ A card for a part that is not built yet keeps its place and says so: pass `badge
 ```
 
 ```ts
+import type { IconSource } from '../icons/Icon.jsx';
 export interface FeatureGridProps extends React.HTMLAttributes<HTMLDivElement> {}
 export declare const FeatureGrid: React.ForwardRefExoticComponent<FeatureGridProps & React.RefAttributes<HTMLDivElement>>;
 
 export interface FeatureCardProps extends Omit<React.HTMLAttributes<HTMLElement>, 'title'> {
   /** Makes the whole card a link. */
   href?: string;
-  /** Lucide icon name shown in the card's top corner. */
-  icon?: string;
+  /** Icon: a glyph or a Lucide name shown in the card's top corner. */
+  icon?: IconSource;
   /** The card title. */
   title: React.ReactNode;
   /** One or two sentences under the title. */
@@ -4350,13 +4524,14 @@ Use `PostCard` to show a thing the product made: a post with its text and pictur
 It is not a link and holds no controls of its own. For a document the agent wrote, use `DocumentCard`; for a link to a source, `SourceCard`.
 
 ```ts
+import type { IconSource } from '../icons/Icon.jsx';
 export interface PostCardProps extends React.HTMLAttributes<HTMLElement> {
   /** `post` shows text and media; `file` shows the text in a block that keeps its line breaks. @default 'post' */
   variant?: 'post' | 'file';
   /** A card tone from the `--tone-*` tokens. Left out, the card is plain. */
   tone?: 'cocoa' | 'copper' | 'sand' | 'olive';
   /** Lucide icon on a round disc at the start of the head, in the card's tone. */
-  icon?: string;
+  icon?: IconSource;
   /** The name in the head, such as where the post lands. A `file` card without a label shows its `fileName` here. */
   label?: React.ReactNode;
   /** A short note at the end of the head, such as a handle or a badge. */
@@ -4711,6 +4886,7 @@ Put it on `Section tone="band-strong"` beside the hero text. The messages deal i
 Do not use it for a real conversation: that is `Conversation` with `ChatMessage`.
 
 ```ts
+import type { IconSource } from '../icons/Icon.jsx';
 export interface ThreadProps extends React.HTMLAttributes<HTMLDivElement> {
   /** The name a screen reader reads for the whole conversation. */
   label: string;
@@ -4727,7 +4903,7 @@ export interface ThreadMessageProps extends React.LiHTMLAttributes<HTMLLIElement
   /** The label above the message, such as "You" or "Your agent". Left out, no label is drawn. */
   author?: React.ReactNode;
   /** Lucide icon in the label's disc. @default 'user' for a person, 'bot' for an agent */
-  icon?: string;
+  icon?: IconSource;
   /** The message: a `Bubble`, a `Confirmation`, a `ToolCall`, a `PostCard`, or several. */
   children?: React.ReactNode;
 }
@@ -5005,11 +5181,12 @@ Inline toggle for 2 to 5 options on a clear-glass track; the active segment is t
 ```
 
 ```ts
+import type { IconSource } from '../icons/Icon.jsx';
 export interface SegmentOption {
   id: string;
   label: React.ReactNode;
-  /** Lucide icon name */
-  icon?: string;
+  /** Icon: a glyph or a Lucide name */
+  icon?: IconSource;
   disabled?: boolean;
 }
 export interface SegmentedControlProps {
@@ -5085,7 +5262,8 @@ The foot shows when `account` is given.
 - On a phone put the same `SideNav` in a drawer at its full width, so the foot is the same there.
 
 ```ts
-export interface SideNavItem { id: string; label: React.ReactNode; icon: string; badge?: React.ReactNode; }
+import type { IconSource } from '../icons/Icon.jsx';
+export interface SideNavItem { id: string; label: React.ReactNode; icon: IconSource; badge?: React.ReactNode; }
 export interface SideNavGroup { /** Uppercase group heading (omit for main nav) */ label?: string; items: SideNavItem[]; }
 /** One choice of a `choice` row. */
 export interface SideNavChoiceOption {
@@ -5101,9 +5279,9 @@ export type SideNavAccountRow =
   /** The Theme row: a label with a Light pill and a Dark pill, on Meridian's own theme contract. There is no System choice. Words come from `lang` and `labels`. */
   | { kind: 'theme'; id?: string; /** Replaces the row label (the default is `labels.theme`). */ label?: string; /** Told the new theme after Meridian has switched it and stored the choice. */ onChange?: (theme: 'light' | 'dark') => void }
   /** A row with a label on the left and two or more pills on the right (for example Language). The product owns the value: pass the current one and change it in `onChange`. A pick keeps the menu open. */
-  | { kind: 'choice'; id: string; label: string; /** A Meridian icon name drawn before the label. */ icon?: string; value: string; options: SideNavChoiceOption[]; /** Called with the picked value; not called for the one already checked. */ onChange?: (value: string) => void }
+  | { kind: 'choice'; id: string; label: string; /** An icon (a glyph or a Meridian name) drawn before the label. */ icon?: IconSource; value: string; options: SideNavChoiceOption[]; /** Called with the picked value; not called for the one already checked. */ onChange?: (value: string) => void }
   /** A real `<a>` row (middle press and copy address work). The menu closes when it is pressed. */
-  | { kind: 'link'; id: string; label: string; icon?: string; /** Only https, http, mailto, tel and a relative path are used (any letter case, spaces around are trimmed); any other scheme, such as `javascript:` or `data:`, draws the row without an address. */ href: string; /** Opens a new tab (`rel="noopener noreferrer"`), draws the external-link icon and adds the words of `labels.newTab` for a screen reader. */ external?: boolean }
+  | { kind: 'link'; id: string; label: string; icon?: IconSource; /** Only https, http, mailto, tel and a relative path are used (any letter case, spaces around are trimmed); any other scheme, such as `javascript:` or `data:`, draws the row without an address. */ href: string; /** Opens a new tab (`rel="noopener noreferrer"`), draws the external-link icon and adds the words of `labels.newTab` for a screen reader. */ external?: boolean }
   /** A line between groups. Meridian adds none of its own to a menu with `account.items`. */
   | { kind: 'divider'; id?: string };
 export interface SideNavAccount {
@@ -5118,8 +5296,8 @@ export interface SideNavAccount {
 export interface SideNavMenuItem {
   id: string;
   label: React.ReactNode;
-  /** A Meridian icon name drawn before the label. */
-  icon?: string;
+  /** An icon (a glyph or a Meridian name) drawn before the label. */
+  icon?: IconSource;
   /** Called when the item is chosen; the menu then closes. */
   onSelect?: (event: React.SyntheticEvent) => void;
 }
@@ -5319,13 +5497,14 @@ Use `TabBar` on phone screens for three to five top destinations. It floats abov
 ```
 
 ```ts
+import type { IconSource } from '../icons/Icon.jsx';
 export interface TabBarItem {
   id: string;
   label: React.ReactNode;
   /** Only https, http, mailto and a relative path are used (any letter case, spaces around are trimmed); any other scheme, such as `javascript:`, `data:` or `tel:`, draws the item without an address. */
   href: string;
-  /** Lucide icon name */
-  icon?: string;
+  /** Icon: a glyph or a Lucide name */
+  icon?: IconSource;
 }
 export interface TabBarProps extends React.HTMLAttributes<HTMLElement> {
   /** Three to five destinations */
@@ -5356,11 +5535,12 @@ Underline tabs with a spring-sliding caramel ink bar. Controlled: pass `value` +
 ```
 
 ```ts
+import type { IconSource } from '../icons/Icon.jsx';
 export interface TabItem {
   id: string;
   label: React.ReactNode;
-  /** Lucide icon name */
-  icon?: string;
+  /** Icon: a glyph or a Lucide name */
+  icon?: IconSource;
   /** Count pill */
   count?: number;
 }

@@ -3,6 +3,7 @@ import React from 'react';
 import { Icon } from '../icons/Icon.jsx';
 import { IconButton } from '../forms/IconButton.jsx';
 import { injectEfCss } from '../runtime/runtime.jsx';
+import { arrowUpRightGlyph, micGlyph, paperclipGlyph, squareGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
 .ef-composer__attach{display:flex;gap:var(--space-2);flex-wrap:wrap;padding:10px 12px 0}.ef-composer__send-icon{transform:rotate(-45deg)}
 .ef-composer{display:flex;flex-direction:column;background:var(--surface-card);border:1px solid var(--border-strong);border-radius:var(--radius-lg);transition:border-color var(--dur-fast) var(--ease-enter),box-shadow var(--dur-fast) var(--ease-enter)}
@@ -32,15 +33,15 @@ export const PromptComposer = React.forwardRef(function PromptComposer({ value, 
         onChange={e => set(e.target.value, e)}
         onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); send(); } }} />
       <div className="ef-composer__bar">
-        {onAttach ? <IconButton icon="paperclip" label="Attach files" size="sm" onClick={onAttach} /> : null}
-        {onVoice ? <IconButton icon="mic" label="Voice input" size="sm" onClick={onVoice} /> : null}
+        {onAttach ? <IconButton icon={paperclipGlyph} label="Attach files" size="sm" onClick={onAttach} /> : null}
+        {onVoice ? <IconButton icon={micGlyph} label="Voice input" size="sm" onClick={onVoice} /> : null}
         {hint ? <span className="ef-composer__hint">{hint}</span> : null}
         {busy
           ? <button type="button" className="ef-composer__send" aria-label="Stop generating" onClick={onStop} disabled={!onStop}>
-              <Icon name="square" size={12} strokeWidth={2.5} />
+              <Icon name={squareGlyph} size={12} strokeWidth={2.5} />
             </button>
           : <button type="button" className="ef-composer__send" aria-label="Send" disabled={disabled || !v.trim()} onClick={send}>
-              <Icon name="arrow-up-right" size={16} strokeWidth={2} className="ef-composer__send-icon" />
+              <Icon name={arrowUpRightGlyph} size={16} strokeWidth={2} className="ef-composer__send-icon" />
             </button>}
       </div>
     </div>

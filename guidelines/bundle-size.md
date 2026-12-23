@@ -5,162 +5,164 @@ What each component adds to an app that installs `@efolusi/meridian` from npm.
 
 Every row is one deep import, such as `@efolusi/meridian/forms/Button.js`, bundled on its own and minified. It includes the Meridian modules that component imports and leaves out React, react-dom and recharts, which the app already loads. Components that import the same module (Icon, Button, Portal) share those bytes, so the rows do not add up to the total.
 
-Any component that renders an icon carries the full icon set, about 7.5 kB gzipped, because the icon name is a runtime string a bundler cannot tree-shake.
+A component carries the glyphs of the icons it draws itself (its spinner, chevrons, close mark), not the icon set. A page passes its own icons as glyphs imported one by one (`@efolusi/meridian/icons/check.js`), or puts `<IconNames>` around the app to pass names, which brings every glyph: the `icons/IconNames.js` row of Totals.
 
-CSS is not counted per component: `styles.css` ships every component style in one file.
+The CSS column is the component's stylesheet, `<group>/<Name>.css`, with the stylesheets it imports, as shipped. A page that imports base.css once (Totals) and the CSS of each component it uses pays for those rows only; `styles.css` carries the CSS of every component (`dist/components.css`).
 
 ## Totals
 
 | File | Size | Gzip |
 | --- | ---: | ---: |
-| `@efolusi/meridian` | 397.3 kB | 91.4 kB |
-| `dist/components.css` | 319.3 kB | 45.0 kB |
-| `_ds_bundle.js` | 1027.2 kB | 192.4 kB |
+| `@efolusi/meridian` | 377.8 kB | 89.0 kB |
+| `icons/IconNames.js` | 44.7 kB | 6.9 kB |
+| `dist/base.css` | 51.9 kB | 12.7 kB |
+| `dist/components.css` | 319.2 kB | 45.0 kB |
+| `_ds_bundle.js` | 1067.0 kB | 198.0 kB |
 
-The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the zero-build CDN bundle, which also carries each component's CSS. The root import is minified; the CSS and the CDN bundle are measured as shipped.
+The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the zero-build CDN bundle, which also carries each component's CSS. `dist/base.css` is the tokens, the fonts and the base layer, with their imports. The JavaScript is minified; the CSS and the CDN bundle are measured as shipped.
 
 ## Per component
 
-| Import | Exports | Minified | Gzip |
-| --- | --- | ---: | ---: |
-| `ai/AgentRun.js` | AgentRun | 48.6 kB | 8.1 kB |
-| `ai/Bubble.js` | BubbleGroup, Bubble, BubbleContent, BubbleReactions | 1.7 kB | 0.7 kB |
-| `ai/ChatMessage.js` | ChatMessage | 49.4 kB | 8.4 kB |
-| `ai/Citation.js` | Citation, SourceList | 50.1 kB | 8.9 kB |
-| `ai/Confirmation.js` | Confirmation | 48.2 kB | 8.1 kB |
-| `ai/Conversation.js` | Conversation | 48.9 kB | 8.7 kB |
-| `ai/DocumentCard.js` | DocumentCard | 48.6 kB | 8.4 kB |
-| `ai/FeedbackBar.js` | FeedbackBar | 48.1 kB | 8.0 kB |
-| `ai/GeneratedImage.js` | GeneratedImage | 48.5 kB | 8.1 kB |
-| `ai/Marker.js` | Marker, MarkerIcon, MarkerContent | 1.4 kB | 0.6 kB |
-| `ai/Message.js` | Message, MessageGroup, MessageAvatar, MessageContent, MessageHeader, MessageFooter | 1.5 kB | 0.5 kB |
-| `ai/MessageScroller.js` | MessageScrollerProvider, MessageScroller, MessageScrollerViewport, MessageScrollerContent, MessageScrollerItem, MessageScrollerButton | 52.7 kB | 9.8 kB |
-| `ai/ModelSelector.js` | ModelSelector | 51.5 kB | 9.7 kB |
-| `ai/Player.js` | Player | 50.9 kB | 9.2 kB |
-| `ai/PromptComposer.js` | PromptComposer | 48.9 kB | 8.4 kB |
-| `ai/PromptSteps.js` | PromptSteps | 49.7 kB | 8.7 kB |
-| `ai/Reasoning.js` | Reasoning | 47.5 kB | 8.0 kB |
-| `ai/RichComposer.js` | RichComposer | 50.9 kB | 9.3 kB |
-| `ai/Sandbox.js` | Sandbox | 48.3 kB | 8.2 kB |
-| `ai/SelectionQuote.js` | SelectionQuote | 49.0 kB | 8.7 kB |
-| `ai/SourceCard.js` | SourceCard | 47.7 kB | 8.0 kB |
-| `ai/Suggestions.js` | Suggestions | 47.2 kB | 7.8 kB |
-| `ai/Task.js` | Task | 47.5 kB | 7.8 kB |
-| `ai/Todo.js` | Todo | 48.2 kB | 8.0 kB |
-| `ai/ToolCall.js` | ToolCall | 49.9 kB | 8.5 kB |
-| `ai/Transcript.js` | Transcript | 2.6 kB | 1.1 kB |
-| `ai/UsageMeter.js` | UsageMeter | 2.1 kB | 1.0 kB |
-| `ai/WebPreview.js` | WebPreview | 50.3 kB | 9.0 kB |
-| `code/CodeBlock.js` | CodeBlock | 49.3 kB | 8.6 kB |
-| `code/Console.js` | Console | 49.3 kB | 8.5 kB |
-| `code/CopyField.js` | CopyField | 48.7 kB | 8.3 kB |
-| `code/Diff.js` | Diff | 51.5 kB | 9.4 kB |
-| `code/EnvList.js` | EnvList | 48.2 kB | 8.1 kB |
-| `code/Exception.js` | Exception | 48.6 kB | 8.1 kB |
-| `code/Terminal.js` | Terminal | 1.5 kB | 0.7 kB |
-| `data/BarChart.js` | BarChart | 2.0 kB | 0.9 kB |
-| `data/Chart.js` | ChartStyle, ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent | 4.3 kB | 1.7 kB |
-| `data/DonutChart.js` | DonutChart | 3.0 kB | 1.2 kB |
-| `data/EmptyState.js` | Empty, EmptyHeader, EmptyMedia, EmptyTitle, EmptyDescription, EmptyContent | 1.5 kB | 0.5 kB |
-| `data/KeyValueList.js` | KeyValueList | 0.9 kB | 0.5 kB |
-| `data/LineChart.js` | LineChart | 3.2 kB | 1.4 kB |
-| `data/Skeleton.js` | Skeleton | 0.5 kB | 0.3 kB |
-| `data/Sparkline.js` | Sparkline | 1.1 kB | 0.7 kB |
-| `data/Stat.js` | Stat | 0.8 kB | 0.4 kB |
-| `data/StatusDot.js` | StatusDot | 0.8 kB | 0.5 kB |
-| `data/Table.js` | Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, TableCaption | 54.2 kB | 10.5 kB |
-| `dates/Calendar.js` | CalendarDayButton, Calendar | 55.1 kB | 10.5 kB |
-| `dates/TimePicker.js` | TimePicker | 53.8 kB | 10.7 kB |
-| `display/Accordion.js` | Accordion, AccordionItem, AccordionTrigger, AccordionContent | 51.8 kB | 9.2 kB |
-| `display/AspectRatio.js` | AspectRatio | 0.9 kB | 0.5 kB |
-| `display/Avatar.js` | Avatar, AvatarImage, AvatarFallback, AvatarBadge, AvatarGroup, AvatarGroupCount | 1.8 kB | 0.6 kB |
-| `display/Badge.js` | Badge | 1.2 kB | 0.7 kB |
-| `display/Card.js` | CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardFooter, Card | 1.9 kB | 0.6 kB |
-| `display/Carousel.js` | Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext | 52.3 kB | 9.8 kB |
-| `display/Collapsible.js` | Collapsible, CollapsibleTrigger, CollapsibleContent | 2.8 kB | 1.0 kB |
-| `display/Decor.js` | Decor | 0.5 kB | 0.4 kB |
-| `display/Direction.js` | DirectionProvider | 0.4 kB | 0.2 kB |
-| `display/Divider.js` | Divider | 0.8 kB | 0.4 kB |
-| `display/Item.js` | ItemGroup, ItemSeparator, Item, ItemMedia, ItemContent, ItemTitle, ItemDescription, ItemActions, ItemHeader, ItemFooter | 3.7 kB | 1.1 kB |
-| `display/Kbd.js` | Kbd, KbdGroup | 0.7 kB | 0.4 kB |
-| `display/Link.js` | Link | 47.2 kB | 7.8 kB |
-| `display/Resizable.js` | ResizablePanelGroup, ResizablePanel, ResizableHandle | 4.6 kB | 2.0 kB |
-| `display/ScrollArea.js` | ScrollArea, ScrollBar | 1.6 kB | 0.8 kB |
-| `display/Separator.js` | Separator | 0.6 kB | 0.4 kB |
-| `display/Tag.js` | Tag | 47.5 kB | 7.8 kB |
-| `display/Timeline.js` | Timeline | 48.0 kB | 8.0 kB |
-| `display/Toolbar.js` | Toolbar | 53.3 kB | 10.2 kB |
-| `display/TreeList.js` | TreeList | 48.4 kB | 8.2 kB |
-| `feedback/Alert.js` | Alert, AlertTitle, AlertDescription, AlertAction | 47.9 kB | 8.0 kB |
-| `feedback/AlertDialog.js` | AlertDialog, AlertDialogTrigger, AlertDialogPortal, AlertDialogOverlay, AlertDialogContent, AlertDialogHeader, AlertDialogFooter, AlertDialogMedia, AlertDialogTitle, AlertDialogDescription, AlertDialogCancel, AlertDialogAction | 7.6 kB | 2.7 kB |
-| `feedback/Banner.js` | Banner | 47.8 kB | 8.0 kB |
-| `feedback/ConfirmDialog.js` | ConfirmDialog | 61.1 kB | 12.4 kB |
-| `feedback/Dialog.js` | Dialog, DialogTrigger, DialogPortal, DialogOverlay, DialogClose, DialogContent, DialogHeader, DialogFooter, DialogTitle, DialogDescription | 54.3 kB | 10.2 kB |
-| `feedback/Loader.js` | Loader | 1.0 kB | 0.5 kB |
-| `feedback/Progress.js` | Progress | 1.5 kB | 0.8 kB |
-| `feedback/Spinner.js` | Spinner | 0.7 kB | 0.4 kB |
-| `feedback/Toast.js` | Toaster | 53.9 kB | 10.5 kB |
-| `feedback/Tooltip.js` | Tooltip, TooltipProvider, TooltipTrigger, TooltipContent | 6.1 kB | 2.5 kB |
-| `files/Attachment.js` | Attachment, AttachmentMedia, AttachmentContent, AttachmentTitle, AttachmentDescription, AttachmentActions, AttachmentAction, AttachmentTrigger, AttachmentGroup | 52.6 kB | 9.5 kB |
-| `files/FileDrop.js` | FileDrop | 48.3 kB | 8.4 kB |
-| `files/FileTile.js` | FileTile | 50.1 kB | 8.8 kB |
-| `files/FileTypeIcon.js` | FileTypeIcon | 48.8 kB | 8.2 kB |
-| `finance/PaymentCard.js` | PaymentCard | 1.7 kB | 0.5 kB |
-| `forms/Button.js` | Button | 50.5 kB | 9.1 kB |
-| `forms/ButtonGroup.js` | ButtonGroup, ButtonGroupText, ButtonGroupSeparator | 2.1 kB | 0.8 kB |
-| `forms/ButtonTile.js` | ButtonTile, ButtonTileGroup | 47.8 kB | 8.0 kB |
-| `forms/Checkbox.js` | Checkbox | 48.8 kB | 8.5 kB |
-| `forms/Combobox.js` | Combobox, ComboboxValue, ComboboxTrigger, ComboboxClear, ComboboxInput, ComboboxContent, ComboboxList, ComboboxItem, ComboboxGroup, ComboboxLabel, ComboboxCollection, ComboboxEmpty, ComboboxSeparator, ComboboxChips, ComboboxChip, ComboboxChipsInput | 60.9 kB | 12.3 kB |
-| `forms/Field.js` | Field, FieldSet, FieldGroup, FieldContent, FieldLabel, FieldTitle, FieldDescription, FieldLegend, FieldSeparator, FieldError | 2.6 kB | 1.0 kB |
-| `forms/IconButton.js` | IconButton | 47.1 kB | 7.8 kB |
-| `forms/Input.js` | Input | 49.4 kB | 8.6 kB |
-| `forms/InputGroup.js` | InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupTextarea, InputGroupText | 2.2 kB | 0.8 kB |
-| `forms/InputOTP.js` | InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator | 2.5 kB | 1.1 kB |
-| `forms/Label.js` | Label | 0.7 kB | 0.4 kB |
-| `forms/NativeSelect.js` | NativeSelect, NativeSelectOption, NativeSelectOptGroup | 47.4 kB | 7.8 kB |
-| `forms/NumberInput.js` | NumberInput | 50.8 kB | 9.4 kB |
-| `forms/Questionnaire.js` | Questionnaire, QuestionnaireProgress, QuestionnaireItem, QuestionnaireTitle, QuestionnaireDescription, QuestionnaireChoices, QuestionnaireChoice, QuestionnaireInput, QuestionnaireError, QuestionnaireActions, QuestionnairePrevious, QuestionnaireSkip, QuestionnaireNext, QuestionnaireSubmit | 7.4 kB | 2.5 kB |
-| `forms/Radio.js` | RadioGroup, RadioGroupItem, Radio | 2.3 kB | 1.0 kB |
-| `forms/Select.js` | Select, SelectTrigger, SelectValue, SelectContent, SelectGroup, SelectLabel, SelectSeparator, SelectItem | 55.2 kB | 10.9 kB |
-| `forms/Slider.js` | Slider | 3.1 kB | 1.5 kB |
-| `forms/Switch.js` | Switch | 2.0 kB | 0.9 kB |
-| `forms/Textarea.js` | Textarea | 48.1 kB | 8.2 kB |
-| `forms/Toggle.js` | Toggle, ToggleGroup, ToggleGroupItem | 3.3 kB | 1.6 kB |
-| `icons/Icon.js` | Icon | 46.5 kB | 7.5 kB |
-| `marketing/Counter.js` | Counter | 1.9 kB | 0.9 kB |
-| `marketing/FeatureCard.js` | FeatureGrid, FeatureCard | 47.8 kB | 8.0 kB |
-| `marketing/Hero.js` | Hero, HeroAccent | 1.6 kB | 0.7 kB |
-| `marketing/LanguageSwitch.js` | LanguageSwitch | 1.4 kB | 0.7 kB |
-| `marketing/LegalDocument.js` | LegalDocument | 2.5 kB | 1.0 kB |
-| `marketing/Marquee.js` | Marquee | 48.0 kB | 8.1 kB |
-| `marketing/PostCard.js` | PostCard | 48.7 kB | 8.2 kB |
-| `marketing/Reveal.js` | Reveal | 1.4 kB | 0.8 kB |
-| `marketing/Section.js` | Section, SectionHead | 1.3 kB | 0.6 kB |
-| `marketing/SiteFooter.js` | SiteFooter | 3.4 kB | 1.3 kB |
-| `marketing/SiteHeader.js` | SiteHeader | 56.5 kB | 11.4 kB |
-| `marketing/Stage.js` | Stage | 0.6 kB | 0.4 kB |
-| `marketing/ThemeToggle.js` | ThemeToggle | 49.9 kB | 9.1 kB |
-| `marketing/Thread.js` | Thread, ThreadMessage | 47.7 kB | 8.0 kB |
-| `navigation/AccountCard.js` | AccountCard | 48.7 kB | 8.5 kB |
-| `navigation/Breadcrumbs.js` | Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis | 48.9 kB | 8.1 kB |
-| `navigation/Menubar.js` | Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarPortal, MenubarGroup, MenubarRadioGroup, MenubarLabel, MenubarSeparator, MenubarShortcut, MenubarItem, MenubarCheckboxItem, MenubarRadioItem, MenubarSub, MenubarSubTrigger, MenubarSubContent | 63.4 kB | 12.9 kB |
-| `navigation/NavigationMenu.js` | NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink, NavigationMenuIndicator, NavigationMenuViewport | 53.7 kB | 10.2 kB |
-| `navigation/PageControl.js` | PageControl | 0.7 kB | 0.4 kB |
-| `navigation/Pagination.js` | Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis | 48.8 kB | 8.1 kB |
-| `navigation/SegmentedControl.js` | SegmentedControl | 47.2 kB | 7.9 kB |
-| `navigation/SideNav.js` | SideNav | 74.0 kB | 16.3 kB |
-| `navigation/Sidebar.js` | SidebarProvider, Sidebar, SidebarTrigger, SidebarRail, SidebarInset, SidebarHeader, SidebarFooter, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarMenu, SidebarMenuItem, SidebarMenuSub, SidebarMenuSubItem, SidebarInput, SidebarSeparator, SidebarGroupLabel, SidebarGroupAction, SidebarMenuButton, SidebarMenuAction, SidebarMenuBadge, SidebarMenuSubButton, SidebarMenuSkeleton | 55.5 kB | 10.5 kB |
-| `navigation/SkipLink.js` | SkipLink | 0.7 kB | 0.5 kB |
-| `navigation/Steps.js` | Steps | 47.6 kB | 7.9 kB |
-| `navigation/TabBar.js` | TabBar | 47.6 kB | 8.1 kB |
-| `navigation/Tabs.js` | Tabs, TabsList, TabsTrigger, TabsContent | 49.9 kB | 8.8 kB |
-| `navigation/TopNav.js` | TopNav | 0.8 kB | 0.5 kB |
-| `overlay/Command.js` | Command, CommandDialog, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem, CommandShortcut, CommandSeparator | 58.5 kB | 11.6 kB |
-| `overlay/ContextMenu.js` | ContextMenu, ContextMenuTrigger, ContextMenuPortal, ContextMenuContent, ContextMenuGroup, ContextMenuLabel, ContextMenuSeparator, ContextMenuShortcut, ContextMenuItem, ContextMenuCheckboxItem, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuSub, ContextMenuSubTrigger, ContextMenuSubContent | 59.5 kB | 12.1 kB |
-| `overlay/Drawer.js` | Drawer, DrawerTrigger, DrawerPortal, DrawerClose, DrawerOverlay, DrawerContent, DrawerHeader, DrawerFooter, DrawerTitle, DrawerDescription | 57.8 kB | 11.4 kB |
-| `overlay/DropdownMenu.js` | DropdownMenu, DropdownMenuTrigger, DropdownMenuPortal, DropdownMenuContent, DropdownMenuGroup, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuItem, DropdownMenuCheckboxItem, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSub, DropdownMenuSubTrigger, DropdownMenuSubContent | 59.5 kB | 12.1 kB |
-| `overlay/HoverCard.js` | HoverCard, HoverCardTrigger, HoverCardContent | 6.6 kB | 2.7 kB |
-| `overlay/Popover.js` | Popover, PopoverTrigger, PopoverContent, PopoverHeader, PopoverTitle, PopoverDescription | 7.7 kB | 3.0 kB |
-| `overlay/Portal.js` | Portal | 3.1 kB | 1.4 kB |
-| `overlay/Sheet.js` | Sheet, SheetTrigger, SheetClose, SheetContent, SheetHeader, SheetFooter, SheetTitle, SheetDescription | 55.4 kB | 10.4 kB |
-| `runtime/runtime.js` | shared helpers | 3.4 kB | 1.7 kB |
+| Import | Exports | Minified | Gzip | CSS | CSS gzip |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `ai/AgentRun.js` | AgentRun | 5.0 kB | 1.7 kB | 2.9 kB | 0.9 kB |
+| `ai/Bubble.js` | BubbleGroup, Bubble, BubbleContent, BubbleReactions | 1.7 kB | 0.7 kB | 2.7 kB | 0.8 kB |
+| `ai/ChatMessage.js` | ChatMessage | 5.8 kB | 2.1 kB | 5.8 kB | 1.4 kB |
+| `ai/Citation.js` | Citation, SourceList | 6.6 kB | 2.4 kB | 4.7 kB | 1.2 kB |
+| `ai/Confirmation.js` | Confirmation | 5.0 kB | 1.9 kB | 2.4 kB | 0.7 kB |
+| `ai/Conversation.js` | Conversation | 4.3 kB | 2.0 kB | 2.0 kB | 0.8 kB |
+| `ai/DocumentCard.js` | DocumentCard | 5.3 kB | 2.0 kB | 2.3 kB | 0.9 kB |
+| `ai/FeedbackBar.js` | FeedbackBar | 5.3 kB | 1.9 kB | 1.1 kB | 0.5 kB |
+| `ai/GeneratedImage.js` | GeneratedImage | 4.9 kB | 1.8 kB | 4.1 kB | 1.2 kB |
+| `ai/Marker.js` | Marker, MarkerIcon, MarkerContent | 1.4 kB | 0.6 kB | 1.2 kB | 0.5 kB |
+| `ai/Message.js` | Message, MessageGroup, MessageAvatar, MessageContent, MessageHeader, MessageFooter | 1.5 kB | 0.5 kB | 1.2 kB | 0.4 kB |
+| `ai/MessageScroller.js` | MessageScrollerProvider, MessageScroller, MessageScrollerViewport, MessageScrollerContent, MessageScrollerItem, MessageScrollerButton | 8.2 kB | 3.1 kB | 2.0 kB | 0.8 kB |
+| `ai/ModelSelector.js` | ModelSelector | 8.2 kB | 3.1 kB | 3.3 kB | 1.0 kB |
+| `ai/Player.js` | Player | 8.6 kB | 2.9 kB | 2.5 kB | 0.9 kB |
+| `ai/PromptComposer.js` | PromptComposer | 5.5 kB | 2.1 kB | 4.0 kB | 1.0 kB |
+| `ai/PromptSteps.js` | PromptSteps | 5.4 kB | 2.2 kB | 2.7 kB | 0.7 kB |
+| `ai/Reasoning.js` | Reasoning | 3.8 kB | 1.7 kB | 1.4 kB | 0.6 kB |
+| `ai/RichComposer.js` | RichComposer | 6.5 kB | 2.8 kB | 3.5 kB | 1.0 kB |
+| `ai/Sandbox.js` | Sandbox | 4.1 kB | 1.7 kB | 3.2 kB | 0.9 kB |
+| `ai/SelectionQuote.js` | SelectionQuote | 4.5 kB | 2.1 kB | 1.2 kB | 0.5 kB |
+| `ai/SourceCard.js` | SourceCard | 3.3 kB | 1.6 kB | 1.7 kB | 0.7 kB |
+| `ai/Suggestions.js` | Suggestions | 2.3 kB | 1.2 kB | 1.0 kB | 0.4 kB |
+| `ai/Task.js` | Task | 2.7 kB | 1.2 kB | 1.1 kB | 0.5 kB |
+| `ai/Todo.js` | Todo | 4.7 kB | 1.7 kB | 2.5 kB | 0.8 kB |
+| `ai/ToolCall.js` | ToolCall | 7.7 kB | 2.3 kB | 5.0 kB | 1.3 kB |
+| `ai/Transcript.js` | Transcript | 2.6 kB | 1.1 kB | 5.3 kB | 1.3 kB |
+| `ai/UsageMeter.js` | UsageMeter | 2.1 kB | 1.0 kB | 1.1 kB | 0.5 kB |
+| `ai/WebPreview.js` | WebPreview | 8.9 kB | 2.8 kB | 3.8 kB | 1.1 kB |
+| `code/CodeBlock.js` | CodeBlock | 6.1 kB | 2.2 kB | 3.1 kB | 1.0 kB |
+| `code/Console.js` | Console | 7.2 kB | 2.3 kB | 3.3 kB | 1.0 kB |
+| `code/CopyField.js` | CopyField | 5.9 kB | 2.1 kB | 3.1 kB | 0.9 kB |
+| `code/Diff.js` | Diff | 6.9 kB | 2.7 kB | 3.1 kB | 0.9 kB |
+| `code/EnvList.js` | EnvList | 5.4 kB | 2.0 kB | 2.3 kB | 0.8 kB |
+| `code/Exception.js` | Exception | 4.5 kB | 1.7 kB | 3.7 kB | 1.0 kB |
+| `code/Terminal.js` | Terminal | 1.5 kB | 0.7 kB | 2.6 kB | 0.8 kB |
+| `data/BarChart.js` | BarChart | 2.0 kB | 0.9 kB | 1.0 kB | 0.6 kB |
+| `data/Chart.js` | ChartStyle, ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent | 4.3 kB | 1.7 kB | 2.2 kB | 0.8 kB |
+| `data/DonutChart.js` | DonutChart | 3.0 kB | 1.2 kB | 1.6 kB | 0.6 kB |
+| `data/EmptyState.js` | Empty, EmptyHeader, EmptyMedia, EmptyTitle, EmptyDescription, EmptyContent | 1.5 kB | 0.5 kB | 1.1 kB | 0.4 kB |
+| `data/KeyValueList.js` | KeyValueList | 0.9 kB | 0.5 kB | 0.5 kB | 0.3 kB |
+| `data/LineChart.js` | LineChart | 3.2 kB | 1.4 kB | 0.6 kB | 0.3 kB |
+| `data/Skeleton.js` | Skeleton | 0.5 kB | 0.3 kB | 0.9 kB | 0.4 kB |
+| `data/Sparkline.js` | Sparkline | 1.1 kB | 0.7 kB | 0.0 kB | 0.1 kB |
+| `data/Stat.js` | Stat | 0.8 kB | 0.4 kB | 0.9 kB | 0.3 kB |
+| `data/StatusDot.js` | StatusDot | 0.8 kB | 0.5 kB | 1.4 kB | 0.5 kB |
+| `data/Table.js` | Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, TableCaption | 10.5 kB | 3.9 kB | 9.5 kB | 2.8 kB |
+| `dates/Calendar.js` | CalendarDayButton, Calendar | 11.2 kB | 3.9 kB | 5.8 kB | 1.4 kB |
+| `dates/TimePicker.js` | TimePicker | 9.6 kB | 4.1 kB | 5.2 kB | 1.4 kB |
+| `display/Accordion.js` | Accordion, AccordionItem, AccordionTrigger, AccordionContent | 7.2 kB | 2.6 kB | 1.5 kB | 0.7 kB |
+| `display/AspectRatio.js` | AspectRatio | 0.9 kB | 0.5 kB | 0.2 kB | 0.1 kB |
+| `display/Avatar.js` | Avatar, AvatarImage, AvatarFallback, AvatarBadge, AvatarGroup, AvatarGroupCount | 1.8 kB | 0.6 kB | 2.1 kB | 0.6 kB |
+| `display/Badge.js` | Badge | 1.2 kB | 0.7 kB | 4.1 kB | 1.0 kB |
+| `display/Card.js` | CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardFooter, Card | 1.9 kB | 0.6 kB | 4.9 kB | 1.4 kB |
+| `display/Carousel.js` | Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext | 8.6 kB | 3.2 kB | 2.6 kB | 0.8 kB |
+| `display/Collapsible.js` | Collapsible, CollapsibleTrigger, CollapsibleContent | 2.8 kB | 1.0 kB | 0.8 kB | 0.4 kB |
+| `display/Decor.js` | Decor | 0.5 kB | 0.4 kB | 1.7 kB | 0.5 kB |
+| `display/Direction.js` | DirectionProvider | 0.4 kB | 0.2 kB | 0.0 kB | 0.1 kB |
+| `display/Divider.js` | Divider | 0.8 kB | 0.4 kB | 0.5 kB | 0.3 kB |
+| `display/Item.js` | ItemGroup, ItemSeparator, Item, ItemMedia, ItemContent, ItemTitle, ItemDescription, ItemActions, ItemHeader, ItemFooter | 3.7 kB | 1.1 kB | 3.2 kB | 1.0 kB |
+| `display/Kbd.js` | Kbd, KbdGroup | 0.7 kB | 0.4 kB | 0.5 kB | 0.3 kB |
+| `display/Link.js` | Link | 3.0 kB | 1.4 kB | 1.0 kB | 0.4 kB |
+| `display/Resizable.js` | ResizablePanelGroup, ResizablePanel, ResizableHandle | 4.6 kB | 2.0 kB | 2.1 kB | 0.8 kB |
+| `display/ScrollArea.js` | ScrollArea, ScrollBar | 1.6 kB | 0.8 kB | 0.9 kB | 0.4 kB |
+| `display/Separator.js` | Separator | 0.6 kB | 0.4 kB | 0.3 kB | 0.2 kB |
+| `display/Tag.js` | Tag | 3.0 kB | 1.4 kB | 2.3 kB | 0.7 kB |
+| `display/Timeline.js` | Timeline | 4.5 kB | 1.7 kB | 2.1 kB | 0.7 kB |
+| `display/Toolbar.js` | Toolbar | 8.5 kB | 3.4 kB | 4.2 kB | 1.3 kB |
+| `display/TreeList.js` | TreeList | 3.8 kB | 1.7 kB | 1.7 kB | 0.7 kB |
+| `feedback/Alert.js` | Alert, AlertTitle, AlertDescription, AlertAction | 4.6 kB | 1.7 kB | 3.2 kB | 0.9 kB |
+| `feedback/AlertDialog.js` | AlertDialog, AlertDialogTrigger, AlertDialogPortal, AlertDialogOverlay, AlertDialogContent, AlertDialogHeader, AlertDialogFooter, AlertDialogMedia, AlertDialogTitle, AlertDialogDescription, AlertDialogCancel, AlertDialogAction | 7.6 kB | 2.7 kB | 15.7 kB | 4.0 kB |
+| `feedback/Banner.js` | Banner | 3.2 kB | 1.5 kB | 3.7 kB | 1.0 kB |
+| `feedback/ConfirmDialog.js` | ConfirmDialog | 18.7 kB | 6.1 kB | 25.0 kB | 5.3 kB |
+| `feedback/Dialog.js` | Dialog, DialogTrigger, DialogPortal, DialogOverlay, DialogClose, DialogContent, DialogHeader, DialogFooter, DialogTitle, DialogDescription | 9.8 kB | 3.6 kB | 5.0 kB | 1.4 kB |
+| `feedback/Loader.js` | Loader | 1.0 kB | 0.5 kB | 1.7 kB | 0.6 kB |
+| `feedback/Progress.js` | Progress | 1.5 kB | 0.8 kB | 1.4 kB | 0.6 kB |
+| `feedback/Spinner.js` | Spinner | 0.7 kB | 0.4 kB | 0.2 kB | 0.2 kB |
+| `feedback/Toast.js` | Toaster | 10.9 kB | 4.1 kB | 6.6 kB | 1.6 kB |
+| `feedback/Tooltip.js` | Tooltip, TooltipProvider, TooltipTrigger, TooltipContent | 6.1 kB | 2.5 kB | 2.3 kB | 0.8 kB |
+| `files/Attachment.js` | Attachment, AttachmentMedia, AttachmentContent, AttachmentTitle, AttachmentDescription, AttachmentActions, AttachmentAction, AttachmentTrigger, AttachmentGroup | 8.1 kB | 2.9 kB | 16.2 kB | 4.1 kB |
+| `files/FileDrop.js` | FileDrop | 3.9 kB | 1.8 kB | 1.3 kB | 0.5 kB |
+| `files/FileTile.js` | FileTile | 8.5 kB | 2.7 kB | 4.5 kB | 1.2 kB |
+| `files/FileTypeIcon.js` | FileTypeIcon | 7.1 kB | 2.1 kB | 0.6 kB | 0.4 kB |
+| `finance/PaymentCard.js` | PaymentCard | 1.7 kB | 0.5 kB | 1.8 kB | 0.7 kB |
+| `forms/Button.js` | Button | 6.0 kB | 2.6 kB | 12.6 kB | 3.3 kB |
+| `forms/ButtonGroup.js` | ButtonGroup, ButtonGroupText, ButtonGroupSeparator | 2.1 kB | 0.8 kB | 1.9 kB | 0.6 kB |
+| `forms/ButtonTile.js` | ButtonTile, ButtonTileGroup | 3.2 kB | 1.5 kB | 1.8 kB | 0.7 kB |
+| `forms/Checkbox.js` | Checkbox | 4.6 kB | 2.0 kB | 4.3 kB | 1.4 kB |
+| `forms/Combobox.js` | Combobox, ComboboxValue, ComboboxTrigger, ComboboxClear, ComboboxInput, ComboboxContent, ComboboxList, ComboboxItem, ComboboxGroup, ComboboxLabel, ComboboxCollection, ComboboxEmpty, ComboboxSeparator, ComboboxChips, ComboboxChip, ComboboxChipsInput | 17.0 kB | 5.6 kB | 10.0 kB | 2.1 kB |
+| `forms/Field.js` | Field, FieldSet, FieldGroup, FieldContent, FieldLabel, FieldTitle, FieldDescription, FieldLegend, FieldSeparator, FieldError | 2.6 kB | 1.0 kB | 1.8 kB | 0.6 kB |
+| `forms/IconButton.js` | IconButton | 2.2 kB | 1.2 kB | 2.1 kB | 0.6 kB |
+| `forms/Input.js` | Input | 6.3 kB | 2.4 kB | 7.3 kB | 1.7 kB |
+| `forms/InputGroup.js` | InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupTextarea, InputGroupText | 2.2 kB | 0.8 kB | 4.8 kB | 1.3 kB |
+| `forms/InputOTP.js` | InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator | 2.5 kB | 1.1 kB | 1.6 kB | 0.7 kB |
+| `forms/Label.js` | Label | 0.7 kB | 0.4 kB | 0.4 kB | 0.2 kB |
+| `forms/NativeSelect.js` | NativeSelect, NativeSelectOption, NativeSelectOptGroup | 2.8 kB | 1.3 kB | 1.1 kB | 0.5 kB |
+| `forms/NumberInput.js` | NumberInput | 6.9 kB | 2.8 kB | 5.0 kB | 1.3 kB |
+| `forms/Questionnaire.js` | Questionnaire, QuestionnaireProgress, QuestionnaireItem, QuestionnaireTitle, QuestionnaireDescription, QuestionnaireChoices, QuestionnaireChoice, QuestionnaireInput, QuestionnaireError, QuestionnaireActions, QuestionnairePrevious, QuestionnaireSkip, QuestionnaireNext, QuestionnaireSubmit | 7.4 kB | 2.5 kB | 3.1 kB | 0.8 kB |
+| `forms/Radio.js` | RadioGroup, RadioGroupItem, Radio | 2.3 kB | 1.0 kB | 3.6 kB | 1.1 kB |
+| `forms/Select.js` | Select, SelectTrigger, SelectValue, SelectContent, SelectGroup, SelectLabel, SelectSeparator, SelectItem | 10.9 kB | 4.2 kB | 3.4 kB | 1.1 kB |
+| `forms/Slider.js` | Slider | 3.1 kB | 1.5 kB | 4.0 kB | 1.1 kB |
+| `forms/Switch.js` | Switch | 2.0 kB | 0.9 kB | 4.1 kB | 1.3 kB |
+| `forms/Textarea.js` | Textarea | 3.6 kB | 1.7 kB | 3.1 kB | 0.9 kB |
+| `forms/Toggle.js` | Toggle, ToggleGroup, ToggleGroupItem | 3.3 kB | 1.6 kB | 1.7 kB | 0.7 kB |
+| `icons/Icon.js` | Icon | 1.6 kB | 0.9 kB | 0.0 kB | 0.1 kB |
+| `marketing/Counter.js` | Counter | 1.9 kB | 0.9 kB | 0.3 kB | 0.2 kB |
+| `marketing/FeatureCard.js` | FeatureGrid, FeatureCard | 3.3 kB | 1.5 kB | 4.8 kB | 1.2 kB |
+| `marketing/Hero.js` | Hero, HeroAccent | 1.6 kB | 0.7 kB | 3.2 kB | 1.1 kB |
+| `marketing/LanguageSwitch.js` | LanguageSwitch | 1.4 kB | 0.7 kB | 1.4 kB | 0.5 kB |
+| `marketing/LegalDocument.js` | LegalDocument | 2.5 kB | 1.0 kB | 1.9 kB | 0.7 kB |
+| `marketing/Marquee.js` | Marquee | 3.9 kB | 1.7 kB | 2.8 kB | 1.0 kB |
+| `marketing/PostCard.js` | PostCard | 3.8 kB | 1.6 kB | 4.9 kB | 1.1 kB |
+| `marketing/Reveal.js` | Reveal | 1.4 kB | 0.8 kB | 0.5 kB | 0.2 kB |
+| `marketing/Section.js` | Section, SectionHead | 1.3 kB | 0.6 kB | 5.7 kB | 1.1 kB |
+| `marketing/SiteFooter.js` | SiteFooter | 3.4 kB | 1.3 kB | 3.0 kB | 0.8 kB |
+| `marketing/SiteHeader.js` | SiteHeader | 13.2 kB | 4.6 kB | 8.3 kB | 1.9 kB |
+| `marketing/Stage.js` | Stage | 0.6 kB | 0.4 kB | 0.5 kB | 0.3 kB |
+| `marketing/ThemeToggle.js` | ThemeToggle | 6.0 kB | 2.6 kB | 1.0 kB | 0.4 kB |
+| `marketing/Thread.js` | Thread, ThreadMessage | 3.7 kB | 1.6 kB | 1.5 kB | 0.6 kB |
+| `navigation/AccountCard.js` | AccountCard | 4.2 kB | 1.7 kB | 3.9 kB | 1.0 kB |
+| `navigation/Breadcrumbs.js` | Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis | 4.7 kB | 1.7 kB | 1.2 kB | 0.5 kB |
+| `navigation/Menubar.js` | Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarPortal, MenubarGroup, MenubarRadioGroup, MenubarLabel, MenubarSeparator, MenubarShortcut, MenubarItem, MenubarCheckboxItem, MenubarRadioItem, MenubarSub, MenubarSubTrigger, MenubarSubContent | 19.4 kB | 6.0 kB | 6.1 kB | 1.7 kB |
+| `navigation/NavigationMenu.js` | NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink, NavigationMenuIndicator, NavigationMenuViewport | 9.2 kB | 3.4 kB | 4.5 kB | 1.3 kB |
+| `navigation/PageControl.js` | PageControl | 0.7 kB | 0.4 kB | 1.3 kB | 0.6 kB |
+| `navigation/Pagination.js` | Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis | 4.9 kB | 1.6 kB | 2.0 kB | 0.8 kB |
+| `navigation/SegmentedControl.js` | SegmentedControl | 2.4 kB | 1.2 kB | 1.5 kB | 0.6 kB |
+| `navigation/SideNav.js` | SideNav | 31.8 kB | 9.8 kB | 24.0 kB | 4.5 kB |
+| `navigation/Sidebar.js` | SidebarProvider, Sidebar, SidebarTrigger, SidebarRail, SidebarInset, SidebarHeader, SidebarFooter, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarMenu, SidebarMenuItem, SidebarMenuSub, SidebarMenuSubItem, SidebarInput, SidebarSeparator, SidebarGroupLabel, SidebarGroupAction, SidebarMenuButton, SidebarMenuAction, SidebarMenuBadge, SidebarMenuSubButton, SidebarMenuSkeleton | 11.0 kB | 3.9 kB | 10.5 kB | 2.0 kB |
+| `navigation/SkipLink.js` | SkipLink | 0.7 kB | 0.5 kB | 1.1 kB | 0.6 kB |
+| `navigation/Steps.js` | Steps | 3.1 kB | 1.4 kB | 2.2 kB | 0.7 kB |
+| `navigation/TabBar.js` | TabBar | 2.7 kB | 1.4 kB | 1.5 kB | 0.7 kB |
+| `navigation/Tabs.js` | Tabs, TabsList, TabsTrigger, TabsContent | 5.0 kB | 2.1 kB | 2.3 kB | 0.9 kB |
+| `navigation/TopNav.js` | TopNav | 0.8 kB | 0.5 kB | 0.8 kB | 0.4 kB |
+| `overlay/Command.js` | Command, CommandDialog, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem, CommandShortcut, CommandSeparator | 14.3 kB | 4.9 kB | 7.8 kB | 2.0 kB |
+| `overlay/ContextMenu.js` | ContextMenu, ContextMenuTrigger, ContextMenuPortal, ContextMenuContent, ContextMenuGroup, ContextMenuLabel, ContextMenuSeparator, ContextMenuShortcut, ContextMenuItem, ContextMenuCheckboxItem, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuSub, ContextMenuSubTrigger, ContextMenuSubContent | 15.6 kB | 5.2 kB | 3.9 kB | 1.4 kB |
+| `overlay/Drawer.js` | Drawer, DrawerTrigger, DrawerPortal, DrawerClose, DrawerOverlay, DrawerContent, DrawerHeader, DrawerFooter, DrawerTitle, DrawerDescription | 13.2 kB | 4.4 kB | 8.8 kB | 1.9 kB |
+| `overlay/DropdownMenu.js` | DropdownMenu, DropdownMenuTrigger, DropdownMenuPortal, DropdownMenuContent, DropdownMenuGroup, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuItem, DropdownMenuCheckboxItem, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSub, DropdownMenuSubTrigger, DropdownMenuSubContent | 15.6 kB | 5.2 kB | 4.8 kB | 1.5 kB |
+| `overlay/HoverCard.js` | HoverCard, HoverCardTrigger, HoverCardContent | 6.6 kB | 2.7 kB | 1.6 kB | 0.6 kB |
+| `overlay/Popover.js` | Popover, PopoverTrigger, PopoverContent, PopoverHeader, PopoverTitle, PopoverDescription | 7.7 kB | 3.0 kB | 2.2 kB | 0.8 kB |
+| `overlay/Portal.js` | Portal | 3.1 kB | 1.4 kB | 0.1 kB | 0.1 kB |
+| `overlay/Sheet.js` | Sheet, SheetTrigger, SheetClose, SheetContent, SheetHeader, SheetFooter, SheetTitle, SheetDescription | 10.8 kB | 3.7 kB | 7.9 kB | 1.8 kB |
+| `runtime/runtime.js` | shared helpers | 3.4 kB | 1.7 kB | 0.0 kB | 0.0 kB |

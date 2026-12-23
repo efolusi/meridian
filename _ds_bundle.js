@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"EfolusiDesignSystem_4ffc3d","components":[{"name":"AgentRun","sourcePath":"components/ai/AgentRun.jsx"},{"name":"BubbleGroup","sourcePath":"components/ai/Bubble.jsx"},{"name":"Bubble","sourcePath":"components/ai/Bubble.jsx"},{"name":"BubbleContent","sourcePath":"components/ai/Bubble.jsx"},{"name":"BubbleReactions","sourcePath":"components/ai/Bubble.jsx"},{"name":"ChatMessage","sourcePath":"components/ai/ChatMessage.jsx"},{"name":"Citation","sourcePath":"components/ai/Citation.jsx"},{"name":"SourceList","sourcePath":"components/ai/Citation.jsx"},{"name":"Confirmation","sourcePath":"components/ai/Confirmation.jsx"},{"name":"Conversation","sourcePath":"components/ai/Conversation.jsx"},{"name":"DocumentCard","sourcePath":"components/ai/DocumentCard.jsx"},{"name":"FeedbackBar","sourcePath":"components/ai/FeedbackBar.jsx"},{"name":"GeneratedImage","sourcePath":"components/ai/GeneratedImage.jsx"},{"name":"Marker","sourcePath":"components/ai/Marker.jsx"},{"name":"MarkerIcon","sourcePath":"components/ai/Marker.jsx"},{"name":"MarkerContent","sourcePath":"components/ai/Marker.jsx"},{"name":"Message","sourcePath":"components/ai/Message.jsx"},{"name":"MessageGroup","sourcePath":"components/ai/Message.jsx"},{"name":"MessageAvatar","sourcePath":"components/ai/Message.jsx"},{"name":"MessageContent","sourcePath":"components/ai/Message.jsx"},{"name":"MessageHeader","sourcePath":"components/ai/Message.jsx"},{"name":"MessageFooter","sourcePath":"components/ai/Message.jsx"},{"name":"MessageScrollerProvider","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"MessageScroller","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"MessageScrollerViewport","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"MessageScrollerContent","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"MessageScrollerItem","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"MessageScrollerButton","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"ModelSelector","sourcePath":"components/ai/ModelSelector.jsx"},{"name":"Player","sourcePath":"components/ai/Player.jsx"},{"name":"PromptComposer","sourcePath":"components/ai/PromptComposer.jsx"},{"name":"PromptSteps","sourcePath":"components/ai/PromptSteps.jsx"},{"name":"Reasoning","sourcePath":"components/ai/Reasoning.jsx"},{"name":"RichComposer","sourcePath":"components/ai/RichComposer.jsx"},{"name":"Sandbox","sourcePath":"components/ai/Sandbox.jsx"},{"name":"SelectionQuote","sourcePath":"components/ai/SelectionQuote.jsx"},{"name":"SourceCard","sourcePath":"components/ai/SourceCard.jsx"},{"name":"Suggestions","sourcePath":"components/ai/Suggestions.jsx"},{"name":"Task","sourcePath":"components/ai/Task.jsx"},{"name":"Todo","sourcePath":"components/ai/Todo.jsx"},{"name":"ToolCall","sourcePath":"components/ai/ToolCall.jsx"},{"name":"Transcript","sourcePath":"components/ai/Transcript.jsx"},{"name":"UsageMeter","sourcePath":"components/ai/UsageMeter.jsx"},{"name":"WebPreview","sourcePath":"components/ai/WebPreview.jsx"},{"name":"CodeBlock","sourcePath":"components/code/CodeBlock.jsx"},{"name":"Console","sourcePath":"components/code/Console.jsx"},{"name":"CopyField","sourcePath":"components/code/CopyField.jsx"},{"name":"Diff","sourcePath":"components/code/Diff.jsx"},{"name":"EnvList","sourcePath":"components/code/EnvList.jsx"},{"name":"Exception","sourcePath":"components/code/Exception.jsx"},{"name":"Terminal","sourcePath":"components/code/Terminal.jsx"},{"name":"BarChart","sourcePath":"components/data/BarChart.jsx"},{"name":"ChartStyle","sourcePath":"components/data/Chart.jsx"},{"name":"ChartContainer","sourcePath":"components/data/Chart.jsx"},{"name":"ChartTooltip","sourcePath":"components/data/Chart.jsx"},{"name":"ChartTooltipContent","sourcePath":"components/data/Chart.jsx"},{"name":"ChartLegend","sourcePath":"components/data/Chart.jsx"},{"name":"ChartLegendContent","sourcePath":"components/data/Chart.jsx"},{"name":"DonutChart","sourcePath":"components/data/DonutChart.jsx"},{"name":"Empty","sourcePath":"components/data/EmptyState.jsx"},{"name":"EmptyHeader","sourcePath":"components/data/EmptyState.jsx"},{"name":"EmptyMedia","sourcePath":"components/data/EmptyState.jsx"},{"name":"EmptyTitle","sourcePath":"components/data/EmptyState.jsx"},{"name":"EmptyDescription","sourcePath":"components/data/EmptyState.jsx"},{"name":"EmptyContent","sourcePath":"components/data/EmptyState.jsx"},{"name":"KeyValueList","sourcePath":"components/data/KeyValueList.jsx"},{"name":"LineChart","sourcePath":"components/data/LineChart.jsx"},{"name":"Skeleton","sourcePath":"components/data/Skeleton.jsx"},{"name":"Sparkline","sourcePath":"components/data/Sparkline.jsx"},{"name":"Stat","sourcePath":"components/data/Stat.jsx"},{"name":"StatusDot","sourcePath":"components/data/StatusDot.jsx"},{"name":"Table","sourcePath":"components/data/Table.jsx"},{"name":"TableHeader","sourcePath":"components/data/Table.jsx"},{"name":"TableBody","sourcePath":"components/data/Table.jsx"},{"name":"TableFooter","sourcePath":"components/data/Table.jsx"},{"name":"TableRow","sourcePath":"components/data/Table.jsx"},{"name":"TableHead","sourcePath":"components/data/Table.jsx"},{"name":"TableCell","sourcePath":"components/data/Table.jsx"},{"name":"TableCaption","sourcePath":"components/data/Table.jsx"},{"name":"CalendarDayButton","sourcePath":"components/dates/Calendar.jsx"},{"name":"Calendar","sourcePath":"components/dates/Calendar.jsx"},{"name":"TimePicker","sourcePath":"components/dates/TimePicker.jsx"},{"name":"Accordion","sourcePath":"components/display/Accordion.jsx"},{"name":"AccordionItem","sourcePath":"components/display/Accordion.jsx"},{"name":"AccordionTrigger","sourcePath":"components/display/Accordion.jsx"},{"name":"AccordionContent","sourcePath":"components/display/Accordion.jsx"},{"name":"AspectRatio","sourcePath":"components/display/AspectRatio.jsx"},{"name":"Avatar","sourcePath":"components/display/Avatar.jsx"},{"name":"AvatarImage","sourcePath":"components/display/Avatar.jsx"},{"name":"AvatarFallback","sourcePath":"components/display/Avatar.jsx"},{"name":"AvatarBadge","sourcePath":"components/display/Avatar.jsx"},{"name":"AvatarGroup","sourcePath":"components/display/Avatar.jsx"},{"name":"AvatarGroupCount","sourcePath":"components/display/Avatar.jsx"},{"name":"Badge","sourcePath":"components/display/Badge.jsx"},{"name":"CardHeader","sourcePath":"components/display/Card.jsx"},{"name":"CardTitle","sourcePath":"components/display/Card.jsx"},{"name":"CardDescription","sourcePath":"components/display/Card.jsx"},{"name":"CardAction","sourcePath":"components/display/Card.jsx"},{"name":"CardContent","sourcePath":"components/display/Card.jsx"},{"name":"CardFooter","sourcePath":"components/display/Card.jsx"},{"name":"Card","sourcePath":"components/display/Card.jsx"},{"name":"Carousel","sourcePath":"components/display/Carousel.jsx"},{"name":"CarouselContent","sourcePath":"components/display/Carousel.jsx"},{"name":"CarouselItem","sourcePath":"components/display/Carousel.jsx"},{"name":"CarouselPrevious","sourcePath":"components/display/Carousel.jsx"},{"name":"CarouselNext","sourcePath":"components/display/Carousel.jsx"},{"name":"Collapsible","sourcePath":"components/display/Collapsible.jsx"},{"name":"CollapsibleTrigger","sourcePath":"components/display/Collapsible.jsx"},{"name":"CollapsibleContent","sourcePath":"components/display/Collapsible.jsx"},{"name":"Decor","sourcePath":"components/display/Decor.jsx"},{"name":"DirectionProvider","sourcePath":"components/display/Direction.jsx"},{"name":"Divider","sourcePath":"components/display/Divider.jsx"},{"name":"ItemGroup","sourcePath":"components/display/Item.jsx"},{"name":"ItemSeparator","sourcePath":"components/display/Item.jsx"},{"name":"Item","sourcePath":"components/display/Item.jsx"},{"name":"ItemMedia","sourcePath":"components/display/Item.jsx"},{"name":"ItemContent","sourcePath":"components/display/Item.jsx"},{"name":"ItemTitle","sourcePath":"components/display/Item.jsx"},{"name":"ItemDescription","sourcePath":"components/display/Item.jsx"},{"name":"ItemActions","sourcePath":"components/display/Item.jsx"},{"name":"ItemHeader","sourcePath":"components/display/Item.jsx"},{"name":"ItemFooter","sourcePath":"components/display/Item.jsx"},{"name":"Kbd","sourcePath":"components/display/Kbd.jsx"},{"name":"KbdGroup","sourcePath":"components/display/Kbd.jsx"},{"name":"Link","sourcePath":"components/display/Link.jsx"},{"name":"ResizablePanelGroup","sourcePath":"components/display/Resizable.jsx"},{"name":"ResizablePanel","sourcePath":"components/display/Resizable.jsx"},{"name":"ResizableHandle","sourcePath":"components/display/Resizable.jsx"},{"name":"ScrollArea","sourcePath":"components/display/ScrollArea.jsx"},{"name":"ScrollBar","sourcePath":"components/display/ScrollArea.jsx"},{"name":"Separator","sourcePath":"components/display/Separator.jsx"},{"name":"Tag","sourcePath":"components/display/Tag.jsx"},{"name":"Timeline","sourcePath":"components/display/Timeline.jsx"},{"name":"Toolbar","sourcePath":"components/display/Toolbar.jsx"},{"name":"TreeList","sourcePath":"components/display/TreeList.jsx"},{"name":"Alert","sourcePath":"components/feedback/Alert.jsx"},{"name":"AlertTitle","sourcePath":"components/feedback/Alert.jsx"},{"name":"AlertDescription","sourcePath":"components/feedback/Alert.jsx"},{"name":"AlertAction","sourcePath":"components/feedback/Alert.jsx"},{"name":"AlertDialog","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogTrigger","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogPortal","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogOverlay","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogContent","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogHeader","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogFooter","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogMedia","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogTitle","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogDescription","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogCancel","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogAction","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"Banner","sourcePath":"components/feedback/Banner.jsx"},{"name":"ConfirmDialog","sourcePath":"components/feedback/ConfirmDialog.jsx"},{"name":"Dialog","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogTrigger","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogPortal","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogOverlay","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogClose","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogContent","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogHeader","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogFooter","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogTitle","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogDescription","sourcePath":"components/feedback/Dialog.jsx"},{"name":"Loader","sourcePath":"components/feedback/Loader.jsx"},{"name":"Progress","sourcePath":"components/feedback/Progress.jsx"},{"name":"Spinner","sourcePath":"components/feedback/Spinner.jsx"},{"name":"Toaster","sourcePath":"components/feedback/Toast.jsx"},{"name":"Tooltip","sourcePath":"components/feedback/Tooltip.jsx"},{"name":"TooltipProvider","sourcePath":"components/feedback/Tooltip.jsx"},{"name":"TooltipTrigger","sourcePath":"components/feedback/Tooltip.jsx"},{"name":"TooltipContent","sourcePath":"components/feedback/Tooltip.jsx"},{"name":"Attachment","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentMedia","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentContent","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentTitle","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentDescription","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentActions","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentAction","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentTrigger","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentGroup","sourcePath":"components/files/Attachment.jsx"},{"name":"FileDrop","sourcePath":"components/files/FileDrop.jsx"},{"name":"FileTile","sourcePath":"components/files/FileTile.jsx"},{"name":"FileTypeIcon","sourcePath":"components/files/FileTypeIcon.jsx"},{"name":"PaymentCard","sourcePath":"components/finance/PaymentCard.jsx"},{"name":"Button","sourcePath":"components/forms/Button.jsx"},{"name":"ButtonGroup","sourcePath":"components/forms/ButtonGroup.jsx"},{"name":"ButtonGroupText","sourcePath":"components/forms/ButtonGroup.jsx"},{"name":"ButtonGroupSeparator","sourcePath":"components/forms/ButtonGroup.jsx"},{"name":"ButtonTile","sourcePath":"components/forms/ButtonTile.jsx"},{"name":"ButtonTileGroup","sourcePath":"components/forms/ButtonTile.jsx"},{"name":"Checkbox","sourcePath":"components/forms/Checkbox.jsx"},{"name":"Combobox","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxValue","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxTrigger","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxClear","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxInput","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxContent","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxList","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxItem","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxGroup","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxLabel","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxCollection","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxEmpty","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxSeparator","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxChips","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxChip","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxChipsInput","sourcePath":"components/forms/Combobox.jsx"},{"name":"Field","sourcePath":"components/forms/Field.jsx"},{"name":"FieldSet","sourcePath":"components/forms/Field.jsx"},{"name":"FieldGroup","sourcePath":"components/forms/Field.jsx"},{"name":"FieldContent","sourcePath":"components/forms/Field.jsx"},{"name":"FieldLabel","sourcePath":"components/forms/Field.jsx"},{"name":"FieldTitle","sourcePath":"components/forms/Field.jsx"},{"name":"FieldDescription","sourcePath":"components/forms/Field.jsx"},{"name":"FieldLegend","sourcePath":"components/forms/Field.jsx"},{"name":"FieldSeparator","sourcePath":"components/forms/Field.jsx"},{"name":"FieldError","sourcePath":"components/forms/Field.jsx"},{"name":"IconButton","sourcePath":"components/forms/IconButton.jsx"},{"name":"Input","sourcePath":"components/forms/Input.jsx"},{"name":"InputGroup","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputGroupAddon","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputGroupButton","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputGroupInput","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputGroupTextarea","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputGroupText","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputOTP","sourcePath":"components/forms/InputOTP.jsx"},{"name":"InputOTPGroup","sourcePath":"components/forms/InputOTP.jsx"},{"name":"InputOTPSlot","sourcePath":"components/forms/InputOTP.jsx"},{"name":"InputOTPSeparator","sourcePath":"components/forms/InputOTP.jsx"},{"name":"Label","sourcePath":"components/forms/Label.jsx"},{"name":"NativeSelect","sourcePath":"components/forms/NativeSelect.jsx"},{"name":"NativeSelectOption","sourcePath":"components/forms/NativeSelect.jsx"},{"name":"NativeSelectOptGroup","sourcePath":"components/forms/NativeSelect.jsx"},{"name":"NumberInput","sourcePath":"components/forms/NumberInput.jsx"},{"name":"Questionnaire","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireProgress","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireItem","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireTitle","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireDescription","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireChoices","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireChoice","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireInput","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireError","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireActions","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnairePrevious","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireSkip","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireNext","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireSubmit","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"RadioGroup","sourcePath":"components/forms/Radio.jsx"},{"name":"RadioGroupItem","sourcePath":"components/forms/Radio.jsx"},{"name":"Radio","sourcePath":"components/forms/Radio.jsx"},{"name":"Select","sourcePath":"components/forms/Select.jsx"},{"name":"SelectTrigger","sourcePath":"components/forms/Select.jsx"},{"name":"SelectValue","sourcePath":"components/forms/Select.jsx"},{"name":"SelectContent","sourcePath":"components/forms/Select.jsx"},{"name":"SelectGroup","sourcePath":"components/forms/Select.jsx"},{"name":"SelectLabel","sourcePath":"components/forms/Select.jsx"},{"name":"SelectSeparator","sourcePath":"components/forms/Select.jsx"},{"name":"SelectItem","sourcePath":"components/forms/Select.jsx"},{"name":"Slider","sourcePath":"components/forms/Slider.jsx"},{"name":"Switch","sourcePath":"components/forms/Switch.jsx"},{"name":"Textarea","sourcePath":"components/forms/Textarea.jsx"},{"name":"Toggle","sourcePath":"components/forms/Toggle.jsx"},{"name":"ToggleGroup","sourcePath":"components/forms/Toggle.jsx"},{"name":"ToggleGroupItem","sourcePath":"components/forms/Toggle.jsx"},{"name":"Icon","sourcePath":"components/icons/Icon.jsx"},{"name":"Counter","sourcePath":"components/marketing/Counter.jsx"},{"name":"FeatureGrid","sourcePath":"components/marketing/FeatureCard.jsx"},{"name":"FeatureCard","sourcePath":"components/marketing/FeatureCard.jsx"},{"name":"Hero","sourcePath":"components/marketing/Hero.jsx"},{"name":"HeroAccent","sourcePath":"components/marketing/Hero.jsx"},{"name":"LanguageSwitch","sourcePath":"components/marketing/LanguageSwitch.jsx"},{"name":"LegalDocument","sourcePath":"components/marketing/LegalDocument.jsx"},{"name":"Marquee","sourcePath":"components/marketing/Marquee.jsx"},{"name":"PostCard","sourcePath":"components/marketing/PostCard.jsx"},{"name":"Reveal","sourcePath":"components/marketing/Reveal.jsx"},{"name":"Section","sourcePath":"components/marketing/Section.jsx"},{"name":"SectionHead","sourcePath":"components/marketing/Section.jsx"},{"name":"SiteFooter","sourcePath":"components/marketing/SiteFooter.jsx"},{"name":"SiteHeader","sourcePath":"components/marketing/SiteHeader.jsx"},{"name":"Stage","sourcePath":"components/marketing/Stage.jsx"},{"name":"ThemeToggle","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"Thread","sourcePath":"components/marketing/Thread.jsx"},{"name":"ThreadMessage","sourcePath":"components/marketing/Thread.jsx"},{"name":"AccountCard","sourcePath":"components/navigation/AccountCard.jsx"},{"name":"Breadcrumb","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbList","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbItem","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbLink","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbPage","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbSeparator","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbEllipsis","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"Menubar","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarMenu","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarTrigger","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarContent","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarPortal","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarGroup","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarRadioGroup","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarLabel","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarSeparator","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarShortcut","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarItem","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarCheckboxItem","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarRadioItem","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarSub","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarSubTrigger","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarSubContent","sourcePath":"components/navigation/Menubar.jsx"},{"name":"NavigationMenu","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuList","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuItem","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuTrigger","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuContent","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuLink","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuIndicator","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuViewport","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"PageControl","sourcePath":"components/navigation/PageControl.jsx"},{"name":"Pagination","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationContent","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationItem","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationLink","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationPrevious","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationNext","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationEllipsis","sourcePath":"components/navigation/Pagination.jsx"},{"name":"SegmentedControl","sourcePath":"components/navigation/SegmentedControl.jsx"},{"name":"SideNav","sourcePath":"components/navigation/SideNav.jsx"},{"name":"SidebarProvider","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"Sidebar","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarTrigger","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarRail","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarInset","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarHeader","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarFooter","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarContent","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarGroup","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarGroupContent","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenu","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuItem","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuSub","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuSubItem","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarInput","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarSeparator","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarGroupLabel","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarGroupAction","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuButton","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuAction","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuBadge","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuSubButton","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuSkeleton","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SkipLink","sourcePath":"components/navigation/SkipLink.jsx"},{"name":"Steps","sourcePath":"components/navigation/Steps.jsx"},{"name":"TabBar","sourcePath":"components/navigation/TabBar.jsx"},{"name":"Tabs","sourcePath":"components/navigation/Tabs.jsx"},{"name":"TabsList","sourcePath":"components/navigation/Tabs.jsx"},{"name":"TabsTrigger","sourcePath":"components/navigation/Tabs.jsx"},{"name":"TabsContent","sourcePath":"components/navigation/Tabs.jsx"},{"name":"TopNav","sourcePath":"components/navigation/TopNav.jsx"},{"name":"Command","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandDialog","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandInput","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandList","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandEmpty","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandGroup","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandItem","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandShortcut","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandSeparator","sourcePath":"components/overlay/Command.jsx"},{"name":"ContextMenu","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuTrigger","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuPortal","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuContent","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuGroup","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuLabel","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuSeparator","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuShortcut","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuItem","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuCheckboxItem","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuRadioGroup","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuRadioItem","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuSub","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuSubTrigger","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuSubContent","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"Drawer","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerTrigger","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerPortal","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerClose","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerOverlay","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerContent","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerHeader","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerFooter","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerTitle","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerDescription","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DropdownMenu","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuTrigger","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuPortal","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuContent","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuGroup","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuLabel","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuSeparator","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuShortcut","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuItem","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuCheckboxItem","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuRadioGroup","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuRadioItem","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuSub","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuSubTrigger","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuSubContent","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"HoverCard","sourcePath":"components/overlay/HoverCard.jsx"},{"name":"HoverCardTrigger","sourcePath":"components/overlay/HoverCard.jsx"},{"name":"HoverCardContent","sourcePath":"components/overlay/HoverCard.jsx"},{"name":"Popover","sourcePath":"components/overlay/Popover.jsx"},{"name":"PopoverTrigger","sourcePath":"components/overlay/Popover.jsx"},{"name":"PopoverContent","sourcePath":"components/overlay/Popover.jsx"},{"name":"PopoverHeader","sourcePath":"components/overlay/Popover.jsx"},{"name":"PopoverTitle","sourcePath":"components/overlay/Popover.jsx"},{"name":"PopoverDescription","sourcePath":"components/overlay/Popover.jsx"},{"name":"Portal","sourcePath":"components/overlay/Portal.jsx"},{"name":"Sheet","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetTrigger","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetClose","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetContent","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetHeader","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetFooter","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetTitle","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetDescription","sourcePath":"components/overlay/Sheet.jsx"}],"publicHelpers":[{"name":"markerVariants","sourcePath":"components/ai/Marker.jsx"},{"name":"useMessageScroller","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"useMessageScrollerVisibility","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"useMessageScrollerScrollable","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"useChart","sourcePath":"components/data/Chart.jsx"},{"name":"badgeVariants","sourcePath":"components/display/Badge.jsx"},{"name":"useDirection","sourcePath":"components/display/Direction.jsx"},{"name":"toast","sourcePath":"components/feedback/Toast.jsx"},{"name":"buttonVariants","sourcePath":"components/forms/Button.jsx"},{"name":"buttonGroupVariants","sourcePath":"components/forms/ButtonGroup.jsx"},{"name":"useComboboxAnchor","sourcePath":"components/forms/Combobox.jsx"},{"name":"toggleVariants","sourcePath":"components/forms/Toggle.jsx"},{"name":"parseLegalInline","sourcePath":"components/marketing/LegalDocument.jsx"},{"name":"readThemePreference","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"resolveTheme","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"writeThemeCookie","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"writeThemePreference","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"applyTheme","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"swapTheme","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"themeInitScript","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"navigationMenuTriggerStyle","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"useSidebar","sourcePath":"components/navigation/Sidebar.jsx"}],"sourceHashes":{"components/ai/AgentRun.jsx":"6f065a543b59","components/ai/Bubble.jsx":"9532259df4c5","components/ai/ChatMessage.jsx":"7c90d3857cda","components/ai/Citation.jsx":"7bb8c178054b","components/ai/Confirmation.jsx":"b90e32af4f80","components/ai/Conversation.jsx":"53499d7fb835","components/ai/DocumentCard.jsx":"ac8211266fa7","components/ai/FeedbackBar.jsx":"ccb48d52aedf","components/ai/GeneratedImage.jsx":"0ebf327a7828","components/ai/Marker.jsx":"3ba9d3210f99","components/ai/Message.jsx":"7551262b2699","components/ai/MessageScroller.jsx":"8c92189cf96e","components/ai/ModelSelector.jsx":"1b60c88bb36c","components/ai/Player.jsx":"2388192ccd48","components/ai/PromptComposer.jsx":"5bf743baf810","components/ai/PromptSteps.jsx":"efcdc1f26481","components/ai/Reasoning.jsx":"16a8c4d8d3ef","components/ai/RichComposer.jsx":"5c8e96c3123a","components/ai/Sandbox.jsx":"ab5f1de54b95","components/ai/SelectionQuote.jsx":"7345b51622e4","components/ai/SourceCard.jsx":"0786688cb119","components/ai/Suggestions.jsx":"c1e40348bd47","components/ai/Task.jsx":"973820c75d78","components/ai/Todo.jsx":"d3515ced8dae","components/ai/ToolCall.jsx":"2b80f3b9a928","components/ai/Transcript.jsx":"4617057c4b14","components/ai/UsageMeter.jsx":"00fdc6404e5d","components/ai/WebPreview.jsx":"089bcdc95c42","components/code/CodeBlock.jsx":"3b03a8365ad0","components/code/Console.jsx":"8274c6ec701f","components/code/CopyField.jsx":"be664d12431f","components/code/Diff.jsx":"5755926d9967","components/code/EnvList.jsx":"45c5ce873d3f","components/code/Exception.jsx":"d922d03e652f","components/code/Terminal.jsx":"81cb297b8ccf","components/data/BarChart.jsx":"cf4dfe0b8b26","components/data/Chart.jsx":"ef46f2a3ec9b","components/data/DonutChart.jsx":"cf6247f1087c","components/data/EmptyState.jsx":"619fd2d2abf4","components/data/KeyValueList.jsx":"7709582f927c","components/data/LineChart.jsx":"e8a80205f537","components/data/Skeleton.jsx":"4e6b3bb84387","components/data/Sparkline.jsx":"5f8f035c3536","components/data/Stat.jsx":"92b9c79825e6","components/data/StatusDot.jsx":"c27dfa6b00e6","components/data/Table.jsx":"8968f22aa51f","components/dates/Calendar.jsx":"008a8e998cce","components/dates/TimePicker.jsx":"fe3600752754","components/display/Accordion.jsx":"bebd791bdefd","components/display/AspectRatio.jsx":"d0db5f008a16","components/display/Avatar.jsx":"37c0008a5a85","components/display/Badge.jsx":"1c229952ad5f","components/display/Card.jsx":"084c5d268d76","components/display/Carousel.jsx":"3fd37be4f8e2","components/display/Collapsible.jsx":"a17980e03445","components/display/Decor.jsx":"807df653c84d","components/display/Direction.jsx":"496b315ce934","components/display/Divider.jsx":"5e45b6ebf9a8","components/display/Item.jsx":"bffcc487f941","components/display/Kbd.jsx":"fe5bf3150fc5","components/display/Link.jsx":"a6c226c9f041","components/display/Resizable.jsx":"835e6b198a23","components/display/ScrollArea.jsx":"2157e7e04c79","components/display/Separator.jsx":"f2a070d3dd77","components/display/Tag.jsx":"f4bb8fa083fa","components/display/Timeline.jsx":"ad14fdfb0fb1","components/display/Toolbar.jsx":"4981f73aea57","components/display/TreeList.jsx":"f00e9b7b449d","components/feedback/Alert.jsx":"fb5b6f63d528","components/feedback/AlertDialog.jsx":"a51e9c1023d4","components/feedback/Banner.jsx":"f53f5c314172","components/feedback/ConfirmDialog.jsx":"dd0042f6af61","components/feedback/Dialog.jsx":"72974bb31f5c","components/feedback/Loader.jsx":"4fc5ac8c3104","components/feedback/Progress.jsx":"7d111a9a19be","components/feedback/Spinner.jsx":"9a01865b321c","components/feedback/Toast.jsx":"9ea7d64dded9","components/feedback/Tooltip.jsx":"a98ab6c33a05","components/files/Attachment.jsx":"99c7c0cb7534","components/files/FileDrop.jsx":"5895b02a8610","components/files/FileTile.jsx":"741aaf2f0dd0","components/files/FileTypeIcon.jsx":"2d4ae99e2cca","components/finance/PaymentCard.jsx":"0f6e45d12319","components/forms/Button.jsx":"b7240d38b02f","components/forms/ButtonGroup.jsx":"07ca6624effb","components/forms/ButtonTile.jsx":"aa1ae24500ff","components/forms/Checkbox.jsx":"1afc1d97e802","components/forms/Combobox.jsx":"33a81673f58a","components/forms/Field.jsx":"d319ab2daa7c","components/forms/IconButton.jsx":"c63acd884c4e","components/forms/Input.jsx":"67b8c3e7be3c","components/forms/InputGroup.jsx":"c0bead64583f","components/forms/InputOTP.jsx":"5841fe4d0f6b","components/forms/Label.jsx":"e578f162c6ca","components/forms/NativeSelect.jsx":"bed59129bf67","components/forms/NumberInput.jsx":"68aa0a78a2a5","components/forms/Questionnaire.jsx":"0f2db5d5be72","components/forms/Radio.jsx":"8f8ea67b2fd0","components/forms/Select.jsx":"f3c1c96f1ba8","components/forms/Slider.jsx":"a19e75869c62","components/forms/Switch.jsx":"2a49f58c460c","components/forms/Textarea.jsx":"0a2ccff0953b","components/forms/Toggle.jsx":"91244ef71c83","components/icons/Icon.jsx":"b624692542aa","components/marketing/Counter.jsx":"75351126284e","components/marketing/FeatureCard.jsx":"cf32769c9bb1","components/marketing/Hero.jsx":"ccc5b207ec8b","components/marketing/LanguageSwitch.jsx":"a02c9ca71364","components/marketing/LegalDocument.jsx":"24baadf131aa","components/marketing/Marquee.jsx":"789bc7d46eb3","components/marketing/PostCard.jsx":"eec72a61fd1f","components/marketing/Reveal.jsx":"3a0eed67379d","components/marketing/Section.jsx":"bb52831c9287","components/marketing/SiteFooter.jsx":"cf4695a2fa03","components/marketing/SiteHeader.jsx":"5b2c441ce1b7","components/marketing/Stage.jsx":"da9ed101282a","components/marketing/ThemeToggle.jsx":"ec816e2bccf6","components/marketing/Thread.jsx":"cfc9ad8abf88","components/navigation/AccountCard.jsx":"54151f689e43","components/navigation/Breadcrumbs.jsx":"607db7ed9c96","components/navigation/Menubar.jsx":"8602029575d0","components/navigation/NavigationMenu.jsx":"f241cd67a30d","components/navigation/PageControl.jsx":"d4e5876596f6","components/navigation/Pagination.jsx":"2833ed5de5b3","components/navigation/SegmentedControl.jsx":"9b3b696dae01","components/navigation/SideNav.jsx":"3c4abcc4a60d","components/navigation/Sidebar.jsx":"4ebf3e053a82","components/navigation/SkipLink.jsx":"bccd54bd3d38","components/navigation/Steps.jsx":"d3ba46f61b19","components/navigation/TabBar.jsx":"f58b95a44ceb","components/navigation/Tabs.jsx":"832e3ba4a2ae","components/navigation/TopNav.jsx":"ffd9465ae123","components/overlay/Command.jsx":"fe39703aa897","components/overlay/ContextMenu.jsx":"5d399cd57bb8","components/overlay/Drawer.jsx":"144a23e8ff6f","components/overlay/DropdownMenu.jsx":"5f973bdf4955","components/overlay/HoverCard.jsx":"1cf9a5ec434a","components/overlay/Popover.jsx":"cea7646da99c","components/overlay/Portal.jsx":"0f1fdfed26e4","components/overlay/Sheet.jsx":"4984c7140078","components/runtime/runtime.jsx":"e85534c81967"},"inlinedExternals":[],"unexposedExports":[{"name":"computeDiff","sourcePath":"components/code/Diff.jsx"},{"name":"cssPct","sourcePath":"components/runtime/runtime.jsx"},{"name":"escapeLayerContext","sourcePath":"components/overlay/Portal.jsx"},{"name":"formatTime","sourcePath":"components/ai/Player.jsx"},{"name":"holdMs","sourcePath":"components/runtime/runtime.jsx"},{"name":"inertProp","sourcePath":"components/marketing/Marquee.jsx"},{"name":"injectButtonCss","sourcePath":"components/forms/Button.jsx"},{"name":"injectEfCss","sourcePath":"components/runtime/runtime.jsx"},{"name":"isElementOfType","sourcePath":"components/runtime/runtime.jsx"},{"name":"mergeRefs","sourcePath":"components/runtime/runtime.jsx"},{"name":"prefersReducedMotion","sourcePath":"components/runtime/runtime.jsx"},{"name":"renderLink","sourcePath":"components/runtime/runtime.jsx"},{"name":"safeHref","sourcePath":"components/runtime/runtime.jsx"},{"name":"styleRef","sourcePath":"components/runtime/runtime.jsx"},{"name":"styleRefUnder","sourcePath":"components/runtime/runtime.jsx"},{"name":"useAnchoredStyle","sourcePath":"components/overlay/Portal.jsx"},{"name":"useBusyHold","sourcePath":"components/runtime/runtime.jsx"},{"name":"useEscapeLayer","sourcePath":"components/overlay/Portal.jsx"},{"name":"useFieldProps","sourcePath":"components/forms/Field.jsx"},{"name":"useHydrated","sourcePath":"components/overlay/Portal.jsx"},{"name":"useIsoLayoutEffect","sourcePath":"components/runtime/runtime.jsx"},{"name":"usePresence","sourcePath":"components/runtime/runtime.jsx"},{"name":"useScrollLock","sourcePath":"components/overlay/Portal.jsx"},{"name":"useThemeState","sourcePath":"components/marketing/ThemeToggle.jsx"}]} */
+/* @ds-bundle: {"format":4,"namespace":"EfolusiDesignSystem_4ffc3d","components":[{"name":"AgentRun","sourcePath":"components/ai/AgentRun.jsx"},{"name":"BubbleGroup","sourcePath":"components/ai/Bubble.jsx"},{"name":"Bubble","sourcePath":"components/ai/Bubble.jsx"},{"name":"BubbleContent","sourcePath":"components/ai/Bubble.jsx"},{"name":"BubbleReactions","sourcePath":"components/ai/Bubble.jsx"},{"name":"ChatMessage","sourcePath":"components/ai/ChatMessage.jsx"},{"name":"Citation","sourcePath":"components/ai/Citation.jsx"},{"name":"SourceList","sourcePath":"components/ai/Citation.jsx"},{"name":"Confirmation","sourcePath":"components/ai/Confirmation.jsx"},{"name":"Conversation","sourcePath":"components/ai/Conversation.jsx"},{"name":"DocumentCard","sourcePath":"components/ai/DocumentCard.jsx"},{"name":"FeedbackBar","sourcePath":"components/ai/FeedbackBar.jsx"},{"name":"GeneratedImage","sourcePath":"components/ai/GeneratedImage.jsx"},{"name":"Marker","sourcePath":"components/ai/Marker.jsx"},{"name":"MarkerIcon","sourcePath":"components/ai/Marker.jsx"},{"name":"MarkerContent","sourcePath":"components/ai/Marker.jsx"},{"name":"Message","sourcePath":"components/ai/Message.jsx"},{"name":"MessageGroup","sourcePath":"components/ai/Message.jsx"},{"name":"MessageAvatar","sourcePath":"components/ai/Message.jsx"},{"name":"MessageContent","sourcePath":"components/ai/Message.jsx"},{"name":"MessageHeader","sourcePath":"components/ai/Message.jsx"},{"name":"MessageFooter","sourcePath":"components/ai/Message.jsx"},{"name":"MessageScrollerProvider","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"MessageScroller","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"MessageScrollerViewport","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"MessageScrollerContent","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"MessageScrollerItem","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"MessageScrollerButton","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"ModelSelector","sourcePath":"components/ai/ModelSelector.jsx"},{"name":"Player","sourcePath":"components/ai/Player.jsx"},{"name":"PromptComposer","sourcePath":"components/ai/PromptComposer.jsx"},{"name":"PromptSteps","sourcePath":"components/ai/PromptSteps.jsx"},{"name":"Reasoning","sourcePath":"components/ai/Reasoning.jsx"},{"name":"RichComposer","sourcePath":"components/ai/RichComposer.jsx"},{"name":"Sandbox","sourcePath":"components/ai/Sandbox.jsx"},{"name":"SelectionQuote","sourcePath":"components/ai/SelectionQuote.jsx"},{"name":"SourceCard","sourcePath":"components/ai/SourceCard.jsx"},{"name":"Suggestions","sourcePath":"components/ai/Suggestions.jsx"},{"name":"Task","sourcePath":"components/ai/Task.jsx"},{"name":"Todo","sourcePath":"components/ai/Todo.jsx"},{"name":"ToolCall","sourcePath":"components/ai/ToolCall.jsx"},{"name":"Transcript","sourcePath":"components/ai/Transcript.jsx"},{"name":"UsageMeter","sourcePath":"components/ai/UsageMeter.jsx"},{"name":"WebPreview","sourcePath":"components/ai/WebPreview.jsx"},{"name":"CodeBlock","sourcePath":"components/code/CodeBlock.jsx"},{"name":"Console","sourcePath":"components/code/Console.jsx"},{"name":"CopyField","sourcePath":"components/code/CopyField.jsx"},{"name":"Diff","sourcePath":"components/code/Diff.jsx"},{"name":"EnvList","sourcePath":"components/code/EnvList.jsx"},{"name":"Exception","sourcePath":"components/code/Exception.jsx"},{"name":"Terminal","sourcePath":"components/code/Terminal.jsx"},{"name":"BarChart","sourcePath":"components/data/BarChart.jsx"},{"name":"ChartStyle","sourcePath":"components/data/Chart.jsx"},{"name":"ChartContainer","sourcePath":"components/data/Chart.jsx"},{"name":"ChartTooltip","sourcePath":"components/data/Chart.jsx"},{"name":"ChartTooltipContent","sourcePath":"components/data/Chart.jsx"},{"name":"ChartLegend","sourcePath":"components/data/Chart.jsx"},{"name":"ChartLegendContent","sourcePath":"components/data/Chart.jsx"},{"name":"DonutChart","sourcePath":"components/data/DonutChart.jsx"},{"name":"Empty","sourcePath":"components/data/EmptyState.jsx"},{"name":"EmptyHeader","sourcePath":"components/data/EmptyState.jsx"},{"name":"EmptyMedia","sourcePath":"components/data/EmptyState.jsx"},{"name":"EmptyTitle","sourcePath":"components/data/EmptyState.jsx"},{"name":"EmptyDescription","sourcePath":"components/data/EmptyState.jsx"},{"name":"EmptyContent","sourcePath":"components/data/EmptyState.jsx"},{"name":"KeyValueList","sourcePath":"components/data/KeyValueList.jsx"},{"name":"LineChart","sourcePath":"components/data/LineChart.jsx"},{"name":"Skeleton","sourcePath":"components/data/Skeleton.jsx"},{"name":"Sparkline","sourcePath":"components/data/Sparkline.jsx"},{"name":"Stat","sourcePath":"components/data/Stat.jsx"},{"name":"StatusDot","sourcePath":"components/data/StatusDot.jsx"},{"name":"Table","sourcePath":"components/data/Table.jsx"},{"name":"TableHeader","sourcePath":"components/data/Table.jsx"},{"name":"TableBody","sourcePath":"components/data/Table.jsx"},{"name":"TableFooter","sourcePath":"components/data/Table.jsx"},{"name":"TableRow","sourcePath":"components/data/Table.jsx"},{"name":"TableHead","sourcePath":"components/data/Table.jsx"},{"name":"TableCell","sourcePath":"components/data/Table.jsx"},{"name":"TableCaption","sourcePath":"components/data/Table.jsx"},{"name":"CalendarDayButton","sourcePath":"components/dates/Calendar.jsx"},{"name":"Calendar","sourcePath":"components/dates/Calendar.jsx"},{"name":"TimePicker","sourcePath":"components/dates/TimePicker.jsx"},{"name":"Accordion","sourcePath":"components/display/Accordion.jsx"},{"name":"AccordionItem","sourcePath":"components/display/Accordion.jsx"},{"name":"AccordionTrigger","sourcePath":"components/display/Accordion.jsx"},{"name":"AccordionContent","sourcePath":"components/display/Accordion.jsx"},{"name":"AspectRatio","sourcePath":"components/display/AspectRatio.jsx"},{"name":"Avatar","sourcePath":"components/display/Avatar.jsx"},{"name":"AvatarImage","sourcePath":"components/display/Avatar.jsx"},{"name":"AvatarFallback","sourcePath":"components/display/Avatar.jsx"},{"name":"AvatarBadge","sourcePath":"components/display/Avatar.jsx"},{"name":"AvatarGroup","sourcePath":"components/display/Avatar.jsx"},{"name":"AvatarGroupCount","sourcePath":"components/display/Avatar.jsx"},{"name":"Badge","sourcePath":"components/display/Badge.jsx"},{"name":"CardHeader","sourcePath":"components/display/Card.jsx"},{"name":"CardTitle","sourcePath":"components/display/Card.jsx"},{"name":"CardDescription","sourcePath":"components/display/Card.jsx"},{"name":"CardAction","sourcePath":"components/display/Card.jsx"},{"name":"CardContent","sourcePath":"components/display/Card.jsx"},{"name":"CardFooter","sourcePath":"components/display/Card.jsx"},{"name":"Card","sourcePath":"components/display/Card.jsx"},{"name":"Carousel","sourcePath":"components/display/Carousel.jsx"},{"name":"CarouselContent","sourcePath":"components/display/Carousel.jsx"},{"name":"CarouselItem","sourcePath":"components/display/Carousel.jsx"},{"name":"CarouselPrevious","sourcePath":"components/display/Carousel.jsx"},{"name":"CarouselNext","sourcePath":"components/display/Carousel.jsx"},{"name":"Collapsible","sourcePath":"components/display/Collapsible.jsx"},{"name":"CollapsibleTrigger","sourcePath":"components/display/Collapsible.jsx"},{"name":"CollapsibleContent","sourcePath":"components/display/Collapsible.jsx"},{"name":"Decor","sourcePath":"components/display/Decor.jsx"},{"name":"DirectionProvider","sourcePath":"components/display/Direction.jsx"},{"name":"Divider","sourcePath":"components/display/Divider.jsx"},{"name":"ItemGroup","sourcePath":"components/display/Item.jsx"},{"name":"ItemSeparator","sourcePath":"components/display/Item.jsx"},{"name":"Item","sourcePath":"components/display/Item.jsx"},{"name":"ItemMedia","sourcePath":"components/display/Item.jsx"},{"name":"ItemContent","sourcePath":"components/display/Item.jsx"},{"name":"ItemTitle","sourcePath":"components/display/Item.jsx"},{"name":"ItemDescription","sourcePath":"components/display/Item.jsx"},{"name":"ItemActions","sourcePath":"components/display/Item.jsx"},{"name":"ItemHeader","sourcePath":"components/display/Item.jsx"},{"name":"ItemFooter","sourcePath":"components/display/Item.jsx"},{"name":"Kbd","sourcePath":"components/display/Kbd.jsx"},{"name":"KbdGroup","sourcePath":"components/display/Kbd.jsx"},{"name":"Link","sourcePath":"components/display/Link.jsx"},{"name":"ResizablePanelGroup","sourcePath":"components/display/Resizable.jsx"},{"name":"ResizablePanel","sourcePath":"components/display/Resizable.jsx"},{"name":"ResizableHandle","sourcePath":"components/display/Resizable.jsx"},{"name":"ScrollArea","sourcePath":"components/display/ScrollArea.jsx"},{"name":"ScrollBar","sourcePath":"components/display/ScrollArea.jsx"},{"name":"Separator","sourcePath":"components/display/Separator.jsx"},{"name":"Tag","sourcePath":"components/display/Tag.jsx"},{"name":"Timeline","sourcePath":"components/display/Timeline.jsx"},{"name":"Toolbar","sourcePath":"components/display/Toolbar.jsx"},{"name":"TreeList","sourcePath":"components/display/TreeList.jsx"},{"name":"Alert","sourcePath":"components/feedback/Alert.jsx"},{"name":"AlertTitle","sourcePath":"components/feedback/Alert.jsx"},{"name":"AlertDescription","sourcePath":"components/feedback/Alert.jsx"},{"name":"AlertAction","sourcePath":"components/feedback/Alert.jsx"},{"name":"AlertDialog","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogTrigger","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogPortal","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogOverlay","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogContent","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogHeader","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogFooter","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogMedia","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogTitle","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogDescription","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogCancel","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogAction","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"Banner","sourcePath":"components/feedback/Banner.jsx"},{"name":"ConfirmDialog","sourcePath":"components/feedback/ConfirmDialog.jsx"},{"name":"Dialog","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogTrigger","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogPortal","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogOverlay","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogClose","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogContent","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogHeader","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogFooter","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogTitle","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogDescription","sourcePath":"components/feedback/Dialog.jsx"},{"name":"Loader","sourcePath":"components/feedback/Loader.jsx"},{"name":"Progress","sourcePath":"components/feedback/Progress.jsx"},{"name":"Spinner","sourcePath":"components/feedback/Spinner.jsx"},{"name":"Toaster","sourcePath":"components/feedback/Toast.jsx"},{"name":"Tooltip","sourcePath":"components/feedback/Tooltip.jsx"},{"name":"TooltipProvider","sourcePath":"components/feedback/Tooltip.jsx"},{"name":"TooltipTrigger","sourcePath":"components/feedback/Tooltip.jsx"},{"name":"TooltipContent","sourcePath":"components/feedback/Tooltip.jsx"},{"name":"Attachment","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentMedia","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentContent","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentTitle","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentDescription","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentActions","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentAction","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentTrigger","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentGroup","sourcePath":"components/files/Attachment.jsx"},{"name":"FileDrop","sourcePath":"components/files/FileDrop.jsx"},{"name":"FileTile","sourcePath":"components/files/FileTile.jsx"},{"name":"FileTypeIcon","sourcePath":"components/files/FileTypeIcon.jsx"},{"name":"PaymentCard","sourcePath":"components/finance/PaymentCard.jsx"},{"name":"Button","sourcePath":"components/forms/Button.jsx"},{"name":"ButtonGroup","sourcePath":"components/forms/ButtonGroup.jsx"},{"name":"ButtonGroupText","sourcePath":"components/forms/ButtonGroup.jsx"},{"name":"ButtonGroupSeparator","sourcePath":"components/forms/ButtonGroup.jsx"},{"name":"ButtonTile","sourcePath":"components/forms/ButtonTile.jsx"},{"name":"ButtonTileGroup","sourcePath":"components/forms/ButtonTile.jsx"},{"name":"Checkbox","sourcePath":"components/forms/Checkbox.jsx"},{"name":"Combobox","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxValue","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxTrigger","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxClear","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxInput","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxContent","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxList","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxItem","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxGroup","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxLabel","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxCollection","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxEmpty","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxSeparator","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxChips","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxChip","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxChipsInput","sourcePath":"components/forms/Combobox.jsx"},{"name":"Field","sourcePath":"components/forms/Field.jsx"},{"name":"FieldSet","sourcePath":"components/forms/Field.jsx"},{"name":"FieldGroup","sourcePath":"components/forms/Field.jsx"},{"name":"FieldContent","sourcePath":"components/forms/Field.jsx"},{"name":"FieldLabel","sourcePath":"components/forms/Field.jsx"},{"name":"FieldTitle","sourcePath":"components/forms/Field.jsx"},{"name":"FieldDescription","sourcePath":"components/forms/Field.jsx"},{"name":"FieldLegend","sourcePath":"components/forms/Field.jsx"},{"name":"FieldSeparator","sourcePath":"components/forms/Field.jsx"},{"name":"FieldError","sourcePath":"components/forms/Field.jsx"},{"name":"IconButton","sourcePath":"components/forms/IconButton.jsx"},{"name":"Input","sourcePath":"components/forms/Input.jsx"},{"name":"InputGroup","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputGroupAddon","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputGroupButton","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputGroupInput","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputGroupTextarea","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputGroupText","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputOTP","sourcePath":"components/forms/InputOTP.jsx"},{"name":"InputOTPGroup","sourcePath":"components/forms/InputOTP.jsx"},{"name":"InputOTPSlot","sourcePath":"components/forms/InputOTP.jsx"},{"name":"InputOTPSeparator","sourcePath":"components/forms/InputOTP.jsx"},{"name":"Label","sourcePath":"components/forms/Label.jsx"},{"name":"NativeSelect","sourcePath":"components/forms/NativeSelect.jsx"},{"name":"NativeSelectOption","sourcePath":"components/forms/NativeSelect.jsx"},{"name":"NativeSelectOptGroup","sourcePath":"components/forms/NativeSelect.jsx"},{"name":"NumberInput","sourcePath":"components/forms/NumberInput.jsx"},{"name":"Questionnaire","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireProgress","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireItem","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireTitle","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireDescription","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireChoices","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireChoice","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireInput","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireError","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireActions","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnairePrevious","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireSkip","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireNext","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireSubmit","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"RadioGroup","sourcePath":"components/forms/Radio.jsx"},{"name":"RadioGroupItem","sourcePath":"components/forms/Radio.jsx"},{"name":"Radio","sourcePath":"components/forms/Radio.jsx"},{"name":"Select","sourcePath":"components/forms/Select.jsx"},{"name":"SelectTrigger","sourcePath":"components/forms/Select.jsx"},{"name":"SelectValue","sourcePath":"components/forms/Select.jsx"},{"name":"SelectContent","sourcePath":"components/forms/Select.jsx"},{"name":"SelectGroup","sourcePath":"components/forms/Select.jsx"},{"name":"SelectLabel","sourcePath":"components/forms/Select.jsx"},{"name":"SelectSeparator","sourcePath":"components/forms/Select.jsx"},{"name":"SelectItem","sourcePath":"components/forms/Select.jsx"},{"name":"Slider","sourcePath":"components/forms/Slider.jsx"},{"name":"Switch","sourcePath":"components/forms/Switch.jsx"},{"name":"Textarea","sourcePath":"components/forms/Textarea.jsx"},{"name":"Toggle","sourcePath":"components/forms/Toggle.jsx"},{"name":"ToggleGroup","sourcePath":"components/forms/Toggle.jsx"},{"name":"ToggleGroupItem","sourcePath":"components/forms/Toggle.jsx"},{"name":"Icon","sourcePath":"components/icons/Icon.jsx"},{"name":"Counter","sourcePath":"components/marketing/Counter.jsx"},{"name":"FeatureGrid","sourcePath":"components/marketing/FeatureCard.jsx"},{"name":"FeatureCard","sourcePath":"components/marketing/FeatureCard.jsx"},{"name":"Hero","sourcePath":"components/marketing/Hero.jsx"},{"name":"HeroAccent","sourcePath":"components/marketing/Hero.jsx"},{"name":"LanguageSwitch","sourcePath":"components/marketing/LanguageSwitch.jsx"},{"name":"LegalDocument","sourcePath":"components/marketing/LegalDocument.jsx"},{"name":"Marquee","sourcePath":"components/marketing/Marquee.jsx"},{"name":"PostCard","sourcePath":"components/marketing/PostCard.jsx"},{"name":"Reveal","sourcePath":"components/marketing/Reveal.jsx"},{"name":"Section","sourcePath":"components/marketing/Section.jsx"},{"name":"SectionHead","sourcePath":"components/marketing/Section.jsx"},{"name":"SiteFooter","sourcePath":"components/marketing/SiteFooter.jsx"},{"name":"SiteHeader","sourcePath":"components/marketing/SiteHeader.jsx"},{"name":"Stage","sourcePath":"components/marketing/Stage.jsx"},{"name":"ThemeToggle","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"Thread","sourcePath":"components/marketing/Thread.jsx"},{"name":"ThreadMessage","sourcePath":"components/marketing/Thread.jsx"},{"name":"AccountCard","sourcePath":"components/navigation/AccountCard.jsx"},{"name":"Breadcrumb","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbList","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbItem","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbLink","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbPage","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbSeparator","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbEllipsis","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"Menubar","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarMenu","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarTrigger","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarContent","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarPortal","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarGroup","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarRadioGroup","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarLabel","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarSeparator","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarShortcut","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarItem","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarCheckboxItem","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarRadioItem","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarSub","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarSubTrigger","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarSubContent","sourcePath":"components/navigation/Menubar.jsx"},{"name":"NavigationMenu","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuList","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuItem","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuTrigger","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuContent","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuLink","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuIndicator","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuViewport","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"PageControl","sourcePath":"components/navigation/PageControl.jsx"},{"name":"Pagination","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationContent","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationItem","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationLink","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationPrevious","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationNext","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationEllipsis","sourcePath":"components/navigation/Pagination.jsx"},{"name":"SegmentedControl","sourcePath":"components/navigation/SegmentedControl.jsx"},{"name":"SideNav","sourcePath":"components/navigation/SideNav.jsx"},{"name":"SidebarProvider","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"Sidebar","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarTrigger","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarRail","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarInset","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarHeader","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarFooter","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarContent","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarGroup","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarGroupContent","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenu","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuItem","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuSub","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuSubItem","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarInput","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarSeparator","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarGroupLabel","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarGroupAction","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuButton","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuAction","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuBadge","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuSubButton","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuSkeleton","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SkipLink","sourcePath":"components/navigation/SkipLink.jsx"},{"name":"Steps","sourcePath":"components/navigation/Steps.jsx"},{"name":"TabBar","sourcePath":"components/navigation/TabBar.jsx"},{"name":"Tabs","sourcePath":"components/navigation/Tabs.jsx"},{"name":"TabsList","sourcePath":"components/navigation/Tabs.jsx"},{"name":"TabsTrigger","sourcePath":"components/navigation/Tabs.jsx"},{"name":"TabsContent","sourcePath":"components/navigation/Tabs.jsx"},{"name":"TopNav","sourcePath":"components/navigation/TopNav.jsx"},{"name":"Command","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandDialog","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandInput","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandList","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandEmpty","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandGroup","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandItem","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandShortcut","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandSeparator","sourcePath":"components/overlay/Command.jsx"},{"name":"ContextMenu","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuTrigger","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuPortal","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuContent","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuGroup","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuLabel","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuSeparator","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuShortcut","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuItem","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuCheckboxItem","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuRadioGroup","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuRadioItem","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuSub","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuSubTrigger","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuSubContent","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"Drawer","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerTrigger","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerPortal","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerClose","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerOverlay","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerContent","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerHeader","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerFooter","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerTitle","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerDescription","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DropdownMenu","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuTrigger","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuPortal","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuContent","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuGroup","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuLabel","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuSeparator","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuShortcut","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuItem","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuCheckboxItem","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuRadioGroup","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuRadioItem","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuSub","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuSubTrigger","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuSubContent","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"HoverCard","sourcePath":"components/overlay/HoverCard.jsx"},{"name":"HoverCardTrigger","sourcePath":"components/overlay/HoverCard.jsx"},{"name":"HoverCardContent","sourcePath":"components/overlay/HoverCard.jsx"},{"name":"Popover","sourcePath":"components/overlay/Popover.jsx"},{"name":"PopoverTrigger","sourcePath":"components/overlay/Popover.jsx"},{"name":"PopoverContent","sourcePath":"components/overlay/Popover.jsx"},{"name":"PopoverHeader","sourcePath":"components/overlay/Popover.jsx"},{"name":"PopoverTitle","sourcePath":"components/overlay/Popover.jsx"},{"name":"PopoverDescription","sourcePath":"components/overlay/Popover.jsx"},{"name":"Portal","sourcePath":"components/overlay/Portal.jsx"},{"name":"Sheet","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetTrigger","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetClose","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetContent","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetHeader","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetFooter","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetTitle","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetDescription","sourcePath":"components/overlay/Sheet.jsx"}],"publicHelpers":[{"name":"markerVariants","sourcePath":"components/ai/Marker.jsx"},{"name":"useMessageScroller","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"useMessageScrollerVisibility","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"useMessageScrollerScrollable","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"useChart","sourcePath":"components/data/Chart.jsx"},{"name":"badgeVariants","sourcePath":"components/display/Badge.jsx"},{"name":"useDirection","sourcePath":"components/display/Direction.jsx"},{"name":"toast","sourcePath":"components/feedback/Toast.jsx"},{"name":"buttonVariants","sourcePath":"components/forms/Button.jsx"},{"name":"buttonGroupVariants","sourcePath":"components/forms/ButtonGroup.jsx"},{"name":"useComboboxAnchor","sourcePath":"components/forms/Combobox.jsx"},{"name":"toggleVariants","sourcePath":"components/forms/Toggle.jsx"},{"name":"parseLegalInline","sourcePath":"components/marketing/LegalDocument.jsx"},{"name":"readThemePreference","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"resolveTheme","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"writeThemeCookie","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"writeThemePreference","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"applyTheme","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"swapTheme","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"themeInitScript","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"navigationMenuTriggerStyle","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"useSidebar","sourcePath":"components/navigation/Sidebar.jsx"}],"sourceHashes":{"components/ai/AgentRun.jsx":"dcf2a70e7f79","components/ai/Bubble.jsx":"9532259df4c5","components/ai/ChatMessage.jsx":"b0b44f712364","components/ai/Citation.jsx":"b27a20c955c9","components/ai/Confirmation.jsx":"5f46ccde3da7","components/ai/Conversation.jsx":"347599d5fb11","components/ai/DocumentCard.jsx":"f00d1fa49617","components/ai/FeedbackBar.jsx":"33cbf0e95af3","components/ai/GeneratedImage.jsx":"17fa70cb1f29","components/ai/Marker.jsx":"3ba9d3210f99","components/ai/Message.jsx":"7551262b2699","components/ai/MessageScroller.jsx":"21345f27eb55","components/ai/ModelSelector.jsx":"82173eab1568","components/ai/Player.jsx":"9d0d746d2eb2","components/ai/PromptComposer.jsx":"9c14a56b4c97","components/ai/PromptSteps.jsx":"85ea635763b6","components/ai/Reasoning.jsx":"2fdc1673e9d4","components/ai/RichComposer.jsx":"c0c940353d61","components/ai/Sandbox.jsx":"deb766730f67","components/ai/SelectionQuote.jsx":"00bf6c7bc4ac","components/ai/SourceCard.jsx":"3b65e1351fac","components/ai/Suggestions.jsx":"c1e40348bd47","components/ai/Task.jsx":"973820c75d78","components/ai/Todo.jsx":"6e1372c56881","components/ai/ToolCall.jsx":"013d1b3abb07","components/ai/Transcript.jsx":"4617057c4b14","components/ai/UsageMeter.jsx":"00fdc6404e5d","components/ai/WebPreview.jsx":"d235d33fb4a4","components/code/CodeBlock.jsx":"ed7e44032de7","components/code/Console.jsx":"10b3122a1259","components/code/CopyField.jsx":"4a5b25f71743","components/code/Diff.jsx":"2632a29e705b","components/code/EnvList.jsx":"7d0df022b37f","components/code/Exception.jsx":"51c5c4c2f300","components/code/Terminal.jsx":"81cb297b8ccf","components/data/BarChart.jsx":"cf4dfe0b8b26","components/data/Chart.jsx":"ef46f2a3ec9b","components/data/DonutChart.jsx":"cf6247f1087c","components/data/EmptyState.jsx":"619fd2d2abf4","components/data/KeyValueList.jsx":"7709582f927c","components/data/LineChart.jsx":"e8a80205f537","components/data/Skeleton.jsx":"4e6b3bb84387","components/data/Sparkline.jsx":"5f8f035c3536","components/data/Stat.jsx":"92b9c79825e6","components/data/StatusDot.jsx":"c27dfa6b00e6","components/data/Table.jsx":"4e6bab9bc7d2","components/dates/Calendar.jsx":"f1b923730d26","components/dates/TimePicker.jsx":"162a6cb8cac1","components/display/Accordion.jsx":"589e556b37f1","components/display/AspectRatio.jsx":"d0db5f008a16","components/display/Avatar.jsx":"37c0008a5a85","components/display/Badge.jsx":"c231a0983677","components/display/Card.jsx":"084c5d268d76","components/display/Carousel.jsx":"fa6a753aae11","components/display/Collapsible.jsx":"a17980e03445","components/display/Decor.jsx":"807df653c84d","components/display/Direction.jsx":"496b315ce934","components/display/Divider.jsx":"5e45b6ebf9a8","components/display/Item.jsx":"bffcc487f941","components/display/Kbd.jsx":"fe5bf3150fc5","components/display/Link.jsx":"f7b8f65162c7","components/display/Resizable.jsx":"835e6b198a23","components/display/ScrollArea.jsx":"2157e7e04c79","components/display/Separator.jsx":"f2a070d3dd77","components/display/Tag.jsx":"095915c15b87","components/display/Timeline.jsx":"48aaa4b35507","components/display/Toolbar.jsx":"4981f73aea57","components/display/TreeList.jsx":"92ba601cc6d0","components/feedback/Alert.jsx":"23a3a58b2897","components/feedback/AlertDialog.jsx":"a51e9c1023d4","components/feedback/Banner.jsx":"0211d4853a04","components/feedback/ConfirmDialog.jsx":"dd0042f6af61","components/feedback/Dialog.jsx":"98db3591df30","components/feedback/Loader.jsx":"4fc5ac8c3104","components/feedback/Progress.jsx":"7d111a9a19be","components/feedback/Spinner.jsx":"9a01865b321c","components/feedback/Toast.jsx":"b4e307759cb4","components/feedback/Tooltip.jsx":"a98ab6c33a05","components/files/Attachment.jsx":"99c7c0cb7534","components/files/FileDrop.jsx":"a6f9944b434a","components/files/FileTile.jsx":"9c0daf035340","components/files/FileTypeIcon.jsx":"51ad80d60327","components/finance/PaymentCard.jsx":"0f6e45d12319","components/forms/Button.jsx":"46bc3bacde93","components/forms/ButtonGroup.jsx":"07ca6624effb","components/forms/ButtonTile.jsx":"91aa78b7aaee","components/forms/Checkbox.jsx":"a3a2fd4120a7","components/forms/Combobox.jsx":"d35a9b71c73f","components/forms/Field.jsx":"d319ab2daa7c","components/forms/IconButton.jsx":"c63acd884c4e","components/forms/Input.jsx":"5ee5f9c14c86","components/forms/InputGroup.jsx":"c0bead64583f","components/forms/InputOTP.jsx":"5841fe4d0f6b","components/forms/Label.jsx":"e578f162c6ca","components/forms/NativeSelect.jsx":"16c5a5adcb18","components/forms/NumberInput.jsx":"81a4b2ad421c","components/forms/Questionnaire.jsx":"0f2db5d5be72","components/forms/Radio.jsx":"8f8ea67b2fd0","components/forms/Select.jsx":"e532db9f792f","components/forms/Slider.jsx":"a19e75869c62","components/forms/Switch.jsx":"2a49f58c460c","components/forms/Textarea.jsx":"f8797e7a0717","components/forms/Toggle.jsx":"91244ef71c83","components/icons/Icon.jsx":"b9669855def7","components/marketing/Counter.jsx":"75351126284e","components/marketing/FeatureCard.jsx":"dcc1fd41e7a9","components/marketing/Hero.jsx":"ccc5b207ec8b","components/marketing/LanguageSwitch.jsx":"a02c9ca71364","components/marketing/LegalDocument.jsx":"24baadf131aa","components/marketing/Marquee.jsx":"9941433248aa","components/marketing/PostCard.jsx":"eec72a61fd1f","components/marketing/Reveal.jsx":"3a0eed67379d","components/marketing/Section.jsx":"bb52831c9287","components/marketing/SiteFooter.jsx":"cf4695a2fa03","components/marketing/SiteHeader.jsx":"7696daaf8d0d","components/marketing/Stage.jsx":"da9ed101282a","components/marketing/ThemeToggle.jsx":"5875d7ecd9c7","components/marketing/Thread.jsx":"212759d332e5","components/navigation/AccountCard.jsx":"fd7f1562b57a","components/navigation/Breadcrumbs.jsx":"2172bb3cb789","components/navigation/Menubar.jsx":"8602029575d0","components/navigation/NavigationMenu.jsx":"82241c881db7","components/navigation/PageControl.jsx":"d4e5876596f6","components/navigation/Pagination.jsx":"659ea2103f52","components/navigation/SegmentedControl.jsx":"9b3b696dae01","components/navigation/SideNav.jsx":"a6babdca5339","components/navigation/Sidebar.jsx":"6c11dde8b54a","components/navigation/SkipLink.jsx":"bccd54bd3d38","components/navigation/Steps.jsx":"1b1452ca5310","components/navigation/TabBar.jsx":"f58b95a44ceb","components/navigation/Tabs.jsx":"832e3ba4a2ae","components/navigation/TopNav.jsx":"ffd9465ae123","components/overlay/Command.jsx":"3a46021ec555","components/overlay/ContextMenu.jsx":"cb8f270df4a4","components/overlay/Drawer.jsx":"144a23e8ff6f","components/overlay/DropdownMenu.jsx":"4a6e5e2380f9","components/overlay/HoverCard.jsx":"1cf9a5ec434a","components/overlay/Popover.jsx":"cea7646da99c","components/overlay/Portal.jsx":"0f1fdfed26e4","components/overlay/Sheet.jsx":"4984c7140078","components/runtime/glyphs.jsx":"bc5bf8929039","components/runtime/runtime.jsx":"e85534c81967"},"inlinedExternals":[],"unexposedExports":[{"name":"archiveGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"arrowRightGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"arrowUpRightGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"botGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"brainGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"bugGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"checkGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"chevronDownGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"chevronLeftGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"chevronRightGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"chevronUpGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"circleAlertGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"circleCheckGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"circleGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"clockGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"codeGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"computeDiff","sourcePath":"components/code/Diff.jsx"},{"name":"copyGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"cornerUpLeftGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"cssPct","sourcePath":"components/runtime/runtime.jsx"},{"name":"ellipsisGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"escapeLayerContext","sourcePath":"components/overlay/Portal.jsx"},{"name":"externalLinkGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"eyeGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"eyeOffGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"fileGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"fileTextGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"formatTime","sourcePath":"components/ai/Player.jsx"},{"name":"globeGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"holdMs","sourcePath":"components/runtime/runtime.jsx"},{"name":"imageGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"inertProp","sourcePath":"components/marketing/Marquee.jsx"},{"name":"infoGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"injectButtonCss","sourcePath":"components/forms/Button.jsx"},{"name":"injectEfCss","sourcePath":"components/runtime/runtime.jsx"},{"name":"isElementOfType","sourcePath":"components/runtime/runtime.jsx"},{"name":"keyGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"listTodoGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"loaderCircleGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"logOutGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"menuGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"mergeRefs","sourcePath":"components/runtime/runtime.jsx"},{"name":"micGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"minusGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"monitorGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"moonGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"musicGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"packageGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"panelLeftGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"paperclipGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"pauseGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"playGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"prefersReducedMotion","sourcePath":"components/runtime/runtime.jsx"},{"name":"refreshCwGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"renderLink","sourcePath":"components/runtime/runtime.jsx"},{"name":"safeHref","sourcePath":"components/runtime/runtime.jsx"},{"name":"searchGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"sendGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"shieldCheckGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"skipBackGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"skipForwardGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"smartphoneGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"sparklesGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"squareGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"styleRef","sourcePath":"components/runtime/runtime.jsx"},{"name":"styleRefUnder","sourcePath":"components/runtime/runtime.jsx"},{"name":"sunGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"tableGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"tabletGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"terminalGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"thumbsDownGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"thumbsUpGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"triangleAlertGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"uploadGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"useAnchoredStyle","sourcePath":"components/overlay/Portal.jsx"},{"name":"useBusyHold","sourcePath":"components/runtime/runtime.jsx"},{"name":"useEscapeLayer","sourcePath":"components/overlay/Portal.jsx"},{"name":"useFieldProps","sourcePath":"components/forms/Field.jsx"},{"name":"useHydrated","sourcePath":"components/overlay/Portal.jsx"},{"name":"useIsoLayoutEffect","sourcePath":"components/runtime/runtime.jsx"},{"name":"usePresence","sourcePath":"components/runtime/runtime.jsx"},{"name":"useScrollLock","sourcePath":"components/overlay/Portal.jsx"},{"name":"useThemeState","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"userGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"videoGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"volume2Glyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"volumeXGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"wrenchGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"xGlyph","sourcePath":"components/runtime/glyphs.jsx"}]} */
 
 (() => {
 
@@ -121,6 +121,13 @@ function useOffScaleSize(ref, size) {
     node.style.setProperty('height', `${size}px`);
   }, [size]);
 }
+
+// A glyph from the npm package (@efolusi/meridian/icons/<name>.js) carries its markup and a brand, a symbol no JSON
+// value can hold. It draws at once, with no request; any other object draws nothing.
+const GLYPH = Symbol.for('@efolusi/meridian:glyph');
+function glyphMarkup(value) {
+  return value !== null && typeof value === 'object' ? value[GLYPH] === true && typeof value.svg === 'string' ? value.svg : '' : null;
+}
 function Icon({
   name,
   size = 16,
@@ -132,8 +139,11 @@ function Icon({
 }) {
   const ref = React.useRef(null);
   useOffScaleSize(ref, size);
-  const [svg, setSvg] = React.useState(name in _cache ? _cache[name] : null);
+  const glyph = glyphMarkup(name);
+  const [fetched, setSvg] = React.useState(glyph === null && name in _cache ? _cache[name] : null);
+  const svg = glyph === null ? fetched : glyph;
   React.useEffect(() => {
+    if (glyph !== null) return;
     // `name in _cache` rather than a truthy check, so a name that 404s is
     // remembered as '' instead of being refetched by every later mount.
     if (name in _cache) {
@@ -176,7 +186,7 @@ function Icon({
     return () => {
       live = false;
     };
-  }, [name]);
+  }, [name, glyph]);
   const html = svg ? svg.replace('width="24"', 'width="' + size + '"').replace('height="24"', 'height="' + size + '"').replace('stroke-width="2"', 'stroke-width="' + strokeWidth + '"') : '';
   return /*#__PURE__*/React.createElement("span", _extends({}, rest, {
     "data-slot": "icon",
@@ -194,6 +204,339 @@ function Icon({
 }
 Object.assign(__ds_scope, { Icon });
 })(); } catch (e) { __ds_ns.__errors.push({ path: "components/icons/Icon.jsx", error: String((e && e.message) || e) }); }
+
+// components/runtime/glyphs.jsx
+try { (() => {
+// Generated by scripts/icon_glyphs.mjs from assets/icons/. Do not edit.
+// The glyphs the components draw themselves. A component imports the ones it needs; the npm build turns each import
+// into the module of that one icon (icons/<name>.js).
+const archiveGlyph = /*#__PURE__*/Object.freeze({
+  name: "archive",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"20\" height=\"5\" x=\"2\" y=\"3\" rx=\"1\"></rect><path d=\"M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8\"></path><path d=\"M10 12h4\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const arrowRightGlyph = /*#__PURE__*/Object.freeze({
+  name: "arrow-right",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"></path><path d=\"m12 5 7 7-7 7\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const arrowUpRightGlyph = /*#__PURE__*/Object.freeze({
+  name: "arrow-up-right",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const botGlyph = /*#__PURE__*/Object.freeze({
+  name: "bot",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 8V4H8\"></path><rect width=\"16\" height=\"12\" x=\"4\" y=\"8\" rx=\"2\"></rect><path d=\"M2 14h2\"></path><path d=\"M20 14h2\"></path><path d=\"M15 13v2\"></path><path d=\"M9 13v2\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const brainGlyph = /*#__PURE__*/Object.freeze({
+  name: "brain",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z\"></path><path d=\"M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z\"></path><path d=\"M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4\"></path><path d=\"M17.599 6.5a3 3 0 0 0 .399-1.375\"></path><path d=\"M6.003 5.125A3 3 0 0 0 6.401 6.5\"></path><path d=\"M3.477 10.896a4 4 0 0 1 .585-.396\"></path><path d=\"M19.938 10.5a4 4 0 0 1 .585.396\"></path><path d=\"M6 18a4 4 0 0 1-1.967-.516\"></path><path d=\"M19.967 17.484A4 4 0 0 1 18 18\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const bugGlyph = /*#__PURE__*/Object.freeze({
+  name: "bug",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m8 2 1.88 1.88\"></path><path d=\"M14.12 3.88 16 2\"></path><path d=\"M9 7.13v-1a3.003 3.003 0 1 1 6 0v1\"></path><path d=\"M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6\"></path><path d=\"M12 20v-9\"></path><path d=\"M6.53 9C4.6 8.8 3 7.1 3 5\"></path><path d=\"M6 13H2\"></path><path d=\"M3 21c0-2.1 1.7-3.9 3.8-4\"></path><path d=\"M20.97 5c0 2.1-1.6 3.8-3.5 4\"></path><path d=\"M22 13h-4\"></path><path d=\"M17.2 17c2.1.1 3.8 1.9 3.8 4\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const checkGlyph = /*#__PURE__*/Object.freeze({
+  name: "check",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const chevronDownGlyph = /*#__PURE__*/Object.freeze({
+  name: "chevron-down",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const chevronLeftGlyph = /*#__PURE__*/Object.freeze({
+  name: "chevron-left",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m15 18-6-6 6-6\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const chevronRightGlyph = /*#__PURE__*/Object.freeze({
+  name: "chevron-right",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m9 18 6-6-6-6\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const chevronUpGlyph = /*#__PURE__*/Object.freeze({
+  name: "chevron-up",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m18 15-6-6-6 6\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const circleGlyph = /*#__PURE__*/Object.freeze({
+  name: "circle",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const circleAlertGlyph = /*#__PURE__*/Object.freeze({
+  name: "circle-alert",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\"></line><line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\"></line></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const circleCheckGlyph = /*#__PURE__*/Object.freeze({
+  name: "circle-check",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"m9 12 2 2 4-4\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const clockGlyph = /*#__PURE__*/Object.freeze({
+  name: "clock",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 6v6l4 2\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const codeGlyph = /*#__PURE__*/Object.freeze({
+  name: "code",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m16 18 6-6-6-6\"></path><path d=\"m8 6-6 6 6 6\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const copyGlyph = /*#__PURE__*/Object.freeze({
+  name: "copy",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"></rect><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const cornerUpLeftGlyph = /*#__PURE__*/Object.freeze({
+  name: "corner-up-left",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"9 14 4 9 9 4\"></polyline><path d=\"M20 20v-7a4 4 0 0 0-4-4H4\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const ellipsisGlyph = /*#__PURE__*/Object.freeze({
+  name: "ellipsis",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"1\"></circle><circle cx=\"19\" cy=\"12\" r=\"1\"></circle><circle cx=\"5\" cy=\"12\" r=\"1\"></circle></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const externalLinkGlyph = /*#__PURE__*/Object.freeze({
+  name: "external-link",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 3h6v6\"></path><path d=\"M10 14 21 3\"></path><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const eyeGlyph = /*#__PURE__*/Object.freeze({
+  name: "eye",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const eyeOffGlyph = /*#__PURE__*/Object.freeze({
+  name: "eye-off",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49\"></path><path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\"></path><path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\"></path><path d=\"m2 2 20 20\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const fileGlyph = /*#__PURE__*/Object.freeze({
+  name: "file",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"></path><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const fileTextGlyph = /*#__PURE__*/Object.freeze({
+  name: "file-text",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"></path><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"></path><path d=\"M10 9H8\"></path><path d=\"M16 13H8\"></path><path d=\"M16 17H8\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const globeGlyph = /*#__PURE__*/Object.freeze({
+  name: "globe",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"></path><path d=\"M2 12h20\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const imageGlyph = /*#__PURE__*/Object.freeze({
+  name: "image",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\"></rect><circle cx=\"9\" cy=\"9\" r=\"2\"></circle><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const infoGlyph = /*#__PURE__*/Object.freeze({
+  name: "info",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 16v-4\"></path><path d=\"M12 8h.01\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const keyGlyph = /*#__PURE__*/Object.freeze({
+  name: "key",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4\"></path><path d=\"m21 2-9.6 9.6\"></path><circle cx=\"7.5\" cy=\"15.5\" r=\"5.5\"></circle></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const listTodoGlyph = /*#__PURE__*/Object.freeze({
+  name: "list-todo",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"5\" width=\"6\" height=\"6\" rx=\"1\"></rect><path d=\"m3 17 2 2 4-4\"></path><path d=\"M13 6h8\"></path><path d=\"M13 12h8\"></path><path d=\"M13 18h8\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const loaderCircleGlyph = /*#__PURE__*/Object.freeze({
+  name: "loader-circle",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12a9 9 0 1 1-6.219-8.56\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const logOutGlyph = /*#__PURE__*/Object.freeze({
+  name: "log-out",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m16 17 5-5-5-5\"></path><path d=\"M21 12H9\"></path><path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const menuGlyph = /*#__PURE__*/Object.freeze({
+  name: "menu",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16\"></path><path d=\"M4 12h16\"></path><path d=\"M4 19h16\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const micGlyph = /*#__PURE__*/Object.freeze({
+  name: "mic",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 19v3\"></path><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"></path><rect x=\"9\" y=\"2\" width=\"6\" height=\"13\" rx=\"3\"></rect></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const minusGlyph = /*#__PURE__*/Object.freeze({
+  name: "minus",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const monitorGlyph = /*#__PURE__*/Object.freeze({
+  name: "monitor",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\"></rect><line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\"></line><line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\"></line></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const moonGlyph = /*#__PURE__*/Object.freeze({
+  name: "moon",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const musicGlyph = /*#__PURE__*/Object.freeze({
+  name: "music",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 18V5l12-2v13\"></path><circle cx=\"6\" cy=\"18\" r=\"3\"></circle><circle cx=\"18\" cy=\"16\" r=\"3\"></circle></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const packageGlyph = /*#__PURE__*/Object.freeze({
+  name: "package",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\"></path><path d=\"M12 22V12\"></path><polyline points=\"3.29 7 12 12 20.71 7\"></polyline><path d=\"m7.5 4.27 9 5.15\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const panelLeftGlyph = /*#__PURE__*/Object.freeze({
+  name: "panel-left",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"></rect><path d=\"M9 3v18\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const paperclipGlyph = /*#__PURE__*/Object.freeze({
+  name: "paperclip",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const pauseGlyph = /*#__PURE__*/Object.freeze({
+  name: "pause",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"14\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\"></rect><rect x=\"5\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\"></rect></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const playGlyph = /*#__PURE__*/Object.freeze({
+  name: "play",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const refreshCwGlyph = /*#__PURE__*/Object.freeze({
+  name: "refresh-cw",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"></path><path d=\"M21 3v5h-5\"></path><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"></path><path d=\"M8 16H3v5\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const searchGlyph = /*#__PURE__*/Object.freeze({
+  name: "search",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m21 21-4.34-4.34\"></path><circle cx=\"11\" cy=\"11\" r=\"8\"></circle></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const sendGlyph = /*#__PURE__*/Object.freeze({
+  name: "send",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\"></path><path d=\"m21.854 2.147-10.94 10.939\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const shieldCheckGlyph = /*#__PURE__*/Object.freeze({
+  name: "shield-check",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const skipBackGlyph = /*#__PURE__*/Object.freeze({
+  name: "skip-back",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"19 20 9 12 19 4 19 20\"></polygon><line x1=\"5\" x2=\"5\" y1=\"19\" y2=\"5\"></line></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const skipForwardGlyph = /*#__PURE__*/Object.freeze({
+  name: "skip-forward",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"5 4 15 12 5 20 5 4\"></polygon><line x1=\"19\" x2=\"19\" y1=\"5\" y2=\"19\"></line></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const smartphoneGlyph = /*#__PURE__*/Object.freeze({
+  name: "smartphone",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"14\" height=\"20\" x=\"5\" y=\"2\" rx=\"2\"></rect><path d=\"M12 18h.01\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const sparklesGlyph = /*#__PURE__*/Object.freeze({
+  name: "sparkles",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"></path><path d=\"M20 2v4\"></path><path d=\"M22 4h-4\"></path><circle cx=\"4\" cy=\"20\" r=\"2\"></circle></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const squareGlyph = /*#__PURE__*/Object.freeze({
+  name: "square",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"></rect></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const sunGlyph = /*#__PURE__*/Object.freeze({
+  name: "sun",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"4\"></circle><path d=\"M12 2v2\"></path><path d=\"M12 20v2\"></path><path d=\"m4.93 4.93 1.41 1.41\"></path><path d=\"m17.66 17.66 1.41 1.41\"></path><path d=\"M2 12h2\"></path><path d=\"M20 12h2\"></path><path d=\"m6.34 17.66-1.41 1.41\"></path><path d=\"m19.07 4.93-1.41 1.41\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const tableGlyph = /*#__PURE__*/Object.freeze({
+  name: "table",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3v18\"></path><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"></rect><path d=\"M3 9h18\"></path><path d=\"M3 15h18\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const tabletGlyph = /*#__PURE__*/Object.freeze({
+  name: "tablet",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"></rect><line x1=\"12\" x2=\"12.01\" y1=\"18\" y2=\"18\"></line></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const terminalGlyph = /*#__PURE__*/Object.freeze({
+  name: "terminal",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 19h8\"></path><path d=\"m4 17 6-6-6-6\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const thumbsDownGlyph = /*#__PURE__*/Object.freeze({
+  name: "thumbs-down",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 14V2\"></path><path d=\"M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const thumbsUpGlyph = /*#__PURE__*/Object.freeze({
+  name: "thumbs-up",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 10v12\"></path><path d=\"M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const triangleAlertGlyph = /*#__PURE__*/Object.freeze({
+  name: "triangle-alert",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"></path><path d=\"M12 9v4\"></path><path d=\"M12 17h.01\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const uploadGlyph = /*#__PURE__*/Object.freeze({
+  name: "upload",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3v12\"></path><path d=\"m17 8-5-5-5 5\"></path><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const userGlyph = /*#__PURE__*/Object.freeze({
+  name: "user",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"></path><circle cx=\"12\" cy=\"7\" r=\"4\"></circle></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const videoGlyph = /*#__PURE__*/Object.freeze({
+  name: "video",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5\"></path><rect x=\"2\" y=\"6\" width=\"14\" height=\"12\" rx=\"2\"></rect></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const volume2Glyph = /*#__PURE__*/Object.freeze({
+  name: "volume-2",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z\"></path><path d=\"M16 9a5 5 0 0 1 0 6\"></path><path d=\"M19.364 18.364a9 9 0 0 0 0-12.728\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const volumeXGlyph = /*#__PURE__*/Object.freeze({
+  name: "volume-x",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z\"></path><line x1=\"22\" x2=\"16\" y1=\"9\" y2=\"15\"></line><line x1=\"16\" x2=\"22\" y1=\"9\" y2=\"15\"></line></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const wrenchGlyph = /*#__PURE__*/Object.freeze({
+  name: "wrench",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+const xGlyph = /*#__PURE__*/Object.freeze({
+  name: "x",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
+Object.assign(__ds_scope, { archiveGlyph, arrowRightGlyph, arrowUpRightGlyph, botGlyph, brainGlyph, bugGlyph, checkGlyph, chevronDownGlyph, chevronLeftGlyph, chevronRightGlyph, chevronUpGlyph, circleGlyph, circleAlertGlyph, circleCheckGlyph, clockGlyph, codeGlyph, copyGlyph, cornerUpLeftGlyph, ellipsisGlyph, externalLinkGlyph, eyeGlyph, eyeOffGlyph, fileGlyph, fileTextGlyph, globeGlyph, imageGlyph, infoGlyph, keyGlyph, listTodoGlyph, loaderCircleGlyph, logOutGlyph, menuGlyph, micGlyph, minusGlyph, monitorGlyph, moonGlyph, musicGlyph, packageGlyph, panelLeftGlyph, paperclipGlyph, pauseGlyph, playGlyph, refreshCwGlyph, searchGlyph, sendGlyph, shieldCheckGlyph, skipBackGlyph, skipForwardGlyph, smartphoneGlyph, sparklesGlyph, squareGlyph, sunGlyph, tableGlyph, tabletGlyph, terminalGlyph, thumbsDownGlyph, thumbsUpGlyph, triangleAlertGlyph, uploadGlyph, userGlyph, videoGlyph, volume2Glyph, volumeXGlyph, wrenchGlyph, xGlyph });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/runtime/glyphs.jsx", error: String((e && e.message) || e) }); }
 
 // components/runtime/runtime.jsx
 try { (() => {
@@ -551,15 +894,15 @@ function AgentRun({
     }, /*#__PURE__*/React.createElement("span", {
       className: "ef-agentrun__dot"
     }, st === 'done' ? /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-      name: "check",
+      name: __ds_scope.checkGlyph,
       size: 12
     }) : st === 'active' ? /*#__PURE__*/React.createElement("span", {
       className: "ef-agentrun__spin"
     }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-      name: "loader-circle",
+      name: __ds_scope.loaderCircleGlyph,
       size: 12
     })) : st === 'error' ? /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-      name: "x",
+      name: __ds_scope.xGlyph,
       size: 12
     }) : /*#__PURE__*/React.createElement("span", {
       className: "ef-agentrun__pip"
@@ -581,7 +924,7 @@ function AgentRun({
     }, openIds.has(s.id || i) ? 'Hide detail' : 'Show detail', /*#__PURE__*/React.createElement("span", {
       className: "ef-agentrun__tchev"
     }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-      name: "chevron-down",
+      name: __ds_scope.chevronDownGlyph,
       size: 12
     }))), openIds.has(s.id || i) ? /*#__PURE__*/React.createElement("div", {
       className: "ef-agentrun__panel"
@@ -804,7 +1147,7 @@ function Citation({
   }, /*#__PURE__*/React.createElement("span", {
     className: "ef-citation__pop-name"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "globe",
+    name: __ds_scope.globeGlyph,
     size: 12
   }), cur.domain || 'source'), /*#__PURE__*/React.createElement("span", {
     className: "ef-citation__pop-title"
@@ -818,7 +1161,7 @@ function Citation({
     className: "ef-citation__pop-btn",
     onClick: () => setI((i - 1 + list.length) % list.length)
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "chevron-left",
+    name: __ds_scope.chevronLeftGlyph,
     size: 12
   })), /*#__PURE__*/React.createElement("button", {
     type: "button",
@@ -826,7 +1169,7 @@ function Citation({
     className: "ef-citation__pop-btn",
     onClick: () => setI((i + 1) % list.length)
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "chevron-right",
+    name: __ds_scope.chevronRightGlyph,
     size: 12
   })), /*#__PURE__*/React.createElement("span", {
     className: "ef-citation__pop-count"
@@ -862,7 +1205,7 @@ function SourceList({
     }, s.domain) : null, /*#__PURE__*/React.createElement("span", {
       className: "ef-sources__ext"
     }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-      name: "external-link",
+      name: __ds_scope.externalLinkGlyph,
       size: 12
     })));
   }));
@@ -931,7 +1274,7 @@ function Confirmation({
   }, /*#__PURE__*/React.createElement("span", {
     className: "ef-confirm__icon"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: icon || (tone === 'danger' ? 'triangle-alert' : 'shield-check'),
+    name: icon || (tone === 'danger' ? __ds_scope.triangleAlertGlyph : __ds_scope.shieldCheckGlyph),
     size: 16
   })), /*#__PURE__*/React.createElement("span", {
     className: "ef-confirm__title"
@@ -952,7 +1295,7 @@ function Confirmation({
   }, approveLabel)) : /*#__PURE__*/React.createElement("div", {
     className: `ef-confirm__status ef-confirm__status--${cur}`
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: cur === 'approved' ? 'circle-check' : 'circle-alert',
+    name: cur === 'approved' ? __ds_scope.circleCheckGlyph : __ds_scope.circleAlertGlyph,
     size: 16
   }), cur === 'approved' ? approvedNote : rejectedNote));
 }
@@ -1054,7 +1397,7 @@ const Conversation = React.forwardRef(function Conversation({
     className: "ef-conversation__jump",
     onClick: () => toBottom()
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "chevron-down",
+    name: __ds_scope.chevronDownGlyph,
     size: 12
   }), jumpLabel) : null);
 });
@@ -1089,7 +1432,7 @@ const CSS = `
 function DocumentCard({
   title,
   meta,
-  icon = 'file-text',
+  icon = __ds_scope.fileTextGlyph,
   collapsedHeight = 200,
   defaultOpen = false,
   onCopy,
@@ -1142,7 +1485,7 @@ function DocumentCard({
     "aria-label": "Copy document",
     onClick: copy
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: copied ? 'check' : 'copy',
+    name: copied ? __ds_scope.checkGlyph : __ds_scope.copyGlyph,
     size: 16
   })), overflows || !open ? /*#__PURE__*/React.createElement("button", {
     type: "button",
@@ -1151,7 +1494,7 @@ function DocumentCard({
     "aria-label": open ? 'Collapse' : 'Expand',
     onClick: () => setOpen(!open)
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "chevron-down",
+    name: __ds_scope.chevronDownGlyph,
     size: 16
   })) : null), /*#__PURE__*/React.createElement("div", {
     className: "ef-doccard__win",
@@ -1221,7 +1564,7 @@ function FeedbackBar({
     className: `ef-feedback__btn${vote === 'up' ? ' ef-feedback__btn--on' : ''}`,
     onClick: () => cast('up')
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "thumbs-up",
+    name: __ds_scope.thumbsUpGlyph,
     size: 12
   })), /*#__PURE__*/React.createElement("button", {
     type: "button",
@@ -1230,7 +1573,7 @@ function FeedbackBar({
     className: `ef-feedback__btn${vote === 'down' ? ' ef-feedback__btn--on' : ''}`,
     onClick: () => cast('down')
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "thumbs-down",
+    name: __ds_scope.thumbsDownGlyph,
     size: 12
   })), /*#__PURE__*/React.createElement("span", {
     className: "ef-feedback__sep"
@@ -1240,7 +1583,7 @@ function FeedbackBar({
     className: `ef-feedback__btn${copied ? ' ef-feedback__btn--on' : ''}`,
     onClick: copy
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: copied ? 'check' : 'copy',
+    name: copied ? __ds_scope.checkGlyph : __ds_scope.copyGlyph,
     size: 12
   })) : null, onRetry ? /*#__PURE__*/React.createElement("button", {
     type: "button",
@@ -1248,7 +1591,7 @@ function FeedbackBar({
     className: "ef-feedback__btn",
     onClick: onRetry
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "refresh-cw",
+    name: __ds_scope.refreshCwGlyph,
     size: 12
   })) : null, note ? /*#__PURE__*/React.createElement("span", {
     className: "ef-feedback__note"
@@ -1329,7 +1672,7 @@ function GeneratedImage({
   }, prompt) : null, s === 'queued' ? /*#__PURE__*/React.createElement("div", {
     className: "ef-genimg__center"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "image",
+    name: __ds_scope.imageGlyph,
     size: 20
   }), /*#__PURE__*/React.createElement("span", null, "Queued\u2026")) : null, s === 'busy' ? /*#__PURE__*/React.createElement("div", {
     className: "ef-genimg__status"
@@ -1338,7 +1681,7 @@ function GeneratedImage({
   }, /*#__PURE__*/React.createElement("span", {
     className: "ef-genimg__err"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "circle-alert",
+    name: __ds_scope.circleAlertGlyph,
     size: 20
   })), /*#__PURE__*/React.createElement("span", {
     className: "ef-genimg__err"
@@ -1347,7 +1690,7 @@ function GeneratedImage({
     className: "ef-genimg__retry",
     onClick: onRetry
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "refresh-cw",
+    name: __ds_scope.refreshCwGlyph,
     size: 12
   }), "Retry") : null) : null, actions && actions.length ? /*#__PURE__*/React.createElement("div", {
     className: "ef-genimg__actions"
@@ -1828,7 +2171,7 @@ const MessageScrollerButton = React.forwardRef(function MessageScrollerButton({
   }), children || /*#__PURE__*/React.createElement("span", {
     className: "ef-message-scroller__button-icon"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "chevron-down",
+    name: __ds_scope.chevronDownGlyph,
     size: 16
   })));
 });
@@ -2024,7 +2367,7 @@ const Player = React.forwardRef(function Player({
     "aria-label": "Back 10 seconds",
     onClick: () => jumpTo(t - 10)
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "skip-back",
+    name: __ds_scope.skipBackGlyph,
     size: 16
   })), /*#__PURE__*/React.createElement("button", {
     type: "button",
@@ -2032,7 +2375,7 @@ const Player = React.forwardRef(function Player({
     "aria-label": playing ? 'Pause' : 'Play',
     onClick: toggle
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: playing ? 'pause' : 'play',
+    name: playing ? __ds_scope.pauseGlyph : __ds_scope.playGlyph,
     size: 16
   })), /*#__PURE__*/React.createElement("button", {
     type: "button",
@@ -2040,7 +2383,7 @@ const Player = React.forwardRef(function Player({
     "aria-label": "Forward 10 seconds",
     onClick: () => jumpTo(t + 10)
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "skip-forward",
+    name: __ds_scope.skipForwardGlyph,
     size: 16
   })), /*#__PURE__*/React.createElement("span", {
     className: "ef-player__time"
@@ -2051,7 +2394,7 @@ const Player = React.forwardRef(function Player({
     "aria-pressed": muted,
     onClick: () => setMuted(!muted)
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: muted ? 'volume-x' : 'volume-2',
+    name: muted ? __ds_scope.volumeXGlyph : __ds_scope.volume2Glyph,
     size: 16
   }))));
 });
@@ -2217,7 +2560,7 @@ function PromptSteps({
     className: "ef-promptsteps__back",
     onClick: back
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: direction === 'rtl' ? 'chevron-right' : 'chevron-left',
+    name: direction === 'rtl' ? __ds_scope.chevronRightGlyph : __ds_scope.chevronLeftGlyph,
     size: 12
   }), "Back") : null, /*#__PURE__*/React.createElement("span", null, idx + 1, " of ", steps.length), /*#__PURE__*/React.createElement("span", {
     className: "ef-promptsteps__kbd"
@@ -2272,12 +2615,12 @@ function Reasoning({
   }, /*#__PURE__*/React.createElement("span", {
     className: "ef-reasoning__glyph"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "brain",
+    name: __ds_scope.brainGlyph,
     size: 16
   })), head, /*#__PURE__*/React.createElement("span", {
     className: "ef-reasoning__chev"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "chevron-down",
+    name: __ds_scope.chevronDownGlyph,
     size: 16
   }))), isOpen ? /*#__PURE__*/React.createElement("div", {
     className: "ef-reasoning__body"
@@ -2534,7 +2877,7 @@ function RichComposer({
     disabled: empty || disabled,
     onClick: submit
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "send",
+    name: __ds_scope.sendGlyph,
     size: 16
   }))));
 }
@@ -2605,7 +2948,7 @@ function Sandbox({
   }, /*#__PURE__*/React.createElement("span", {
     className: "ef-sandbox__chev"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "chevron-right",
+    name: __ds_scope.chevronRightGlyph,
     size: 16
   })), /*#__PURE__*/React.createElement("span", {
     className: "ef-sandbox__title"
@@ -2614,7 +2957,7 @@ function Sandbox({
   }, s === 'busy' ? /*#__PURE__*/React.createElement("span", {
     className: "ef-sandbox__spin"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "loader-circle",
+    name: __ds_scope.loaderCircleGlyph,
     size: 12
   })) : null, meta || STATES[s])), /*#__PURE__*/React.createElement("div", {
     className: "ef-sandbox__body"
@@ -2661,7 +3004,7 @@ function SelectionQuote({
   actions = [{
     id: 'quote',
     label: 'Quote',
-    icon: 'corner-up-left'
+    icon: __ds_scope.cornerUpLeftGlyph
   }],
   onAction,
   style,
@@ -2799,7 +3142,7 @@ function SourceCard({
   description,
   domain,
   favicon,
-  icon = 'globe',
+  icon = __ds_scope.globeGlyph,
   thumbnail,
   variant = 'card',
   onClick,
@@ -2980,7 +3323,7 @@ function Todo({
   }, /*#__PURE__*/React.createElement("span", {
     className: "ef-todo__glyph"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "list-todo",
+    name: __ds_scope.listTodoGlyph,
     size: 16
   })), /*#__PURE__*/React.createElement("span", {
     className: "ef-todo__title"
@@ -2989,7 +3332,7 @@ function Todo({
   }, done, "/", items.length), /*#__PURE__*/React.createElement("span", {
     className: "ef-todo__chev"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "chevron-down",
+    name: __ds_scope.chevronDownGlyph,
     size: 16
   }))), /*#__PURE__*/React.createElement("div", {
     className: "ef-todo__body"
@@ -3008,10 +3351,10 @@ function Todo({
     }, st === 'progress' ? /*#__PURE__*/React.createElement("span", {
       className: "ef-todo__spin"
     }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-      name: "loader-circle",
+      name: __ds_scope.loaderCircleGlyph,
       size: 16
     })) : null, st === 'done' ? /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-      name: "check",
+      name: __ds_scope.checkGlyph,
       size: 12,
       strokeWidth: 3
     }) : null), /*#__PURE__*/React.createElement("span", {
@@ -3084,7 +3427,7 @@ function ToolCall({
   args,
   result,
   error,
-  icon = 'wrench',
+  icon = __ds_scope.wrenchGlyph,
   defaultOpen,
   streaming,
   onApprove,
@@ -3126,21 +3469,21 @@ function ToolCall({
   }, status === 'busy' ? /*#__PURE__*/React.createElement("span", {
     className: "ef-toolcall__spin"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "loader-circle",
+    name: __ds_scope.loaderCircleGlyph,
     size: 12
   })) : status === 'approval' ? /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "shield-check",
+    name: __ds_scope.shieldCheckGlyph,
     size: 12
   }) : status === 'pending' ? /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "clock",
+    name: __ds_scope.clockGlyph,
     size: 12
   }) : /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: status === 'success' ? 'circle-check' : 'circle-alert',
+    name: status === 'success' ? __ds_scope.circleCheckGlyph : __ds_scope.circleAlertGlyph,
     size: 12
   }), STATES[status]), /*#__PURE__*/React.createElement("span", {
     className: "ef-toolcall__chev"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "chevron-down",
+    name: __ds_scope.chevronDownGlyph,
     size: 16
   }))), open ? /*#__PURE__*/React.createElement("div", {
     className: "ef-toolcall__body"
@@ -3414,15 +3757,15 @@ function safeUrl(url) {
 }
 const VIEWPORTS = [{
   id: 'desktop',
-  icon: 'monitor',
+  icon: __ds_scope.monitorGlyph,
   width: null
 }, {
   id: 'tablet',
-  icon: 'tablet',
+  icon: __ds_scope.tabletGlyph,
   width: 768
 }, {
   id: 'mobile',
-  icon: 'smartphone',
+  icon: __ds_scope.smartphoneGlyph,
   width: 390
 }];
 function WebPreview({
@@ -3459,9 +3802,9 @@ function WebPreview({
   const safe = safeUrl(url);
   const width = (VIEWPORTS.find(v => v.id === vp) || {}).width;
   const LOG_ICON = {
-    warning: 'triangle-alert',
-    danger: 'circle-alert',
-    info: 'info'
+    warning: __ds_scope.triangleAlertGlyph,
+    danger: __ds_scope.circleAlertGlyph,
+    info: __ds_scope.infoGlyph
   };
   return /*#__PURE__*/React.createElement("div", _extends({}, rest, {
     className: `ef-webprev${cons ? ' ef-webprev--console' : ''}${className ? ' ' + className : ''}`,
@@ -3474,7 +3817,7 @@ function WebPreview({
     "aria-label": "Reload",
     onClick: () => setKey(k => k + 1)
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "refresh-cw",
+    name: __ds_scope.refreshCwGlyph,
     size: 12
   })), /*#__PURE__*/React.createElement("input", {
     className: "ef-webprev__addr",
@@ -3512,7 +3855,7 @@ function WebPreview({
     "aria-pressed": cons,
     onClick: () => setCons(!cons)
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "terminal",
+    name: __ds_scope.terminalGlyph,
     size: 16
   }), errs ? /*#__PURE__*/React.createElement("span", {
     className: "ef-webprev__badge"
@@ -3523,7 +3866,7 @@ function WebPreview({
     target: "_blank",
     rel: "noreferrer noopener"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "external-link",
+    name: __ds_scope.externalLinkGlyph,
     size: 12
   }))), /*#__PURE__*/React.createElement("div", {
     className: "ef-webprev__stage",
@@ -3654,7 +3997,7 @@ function CodeBlock({
     className: `ef-code__copy${copied !== 'idle' ? ' ef-code__copy--' + copied : ''}`,
     onClick: copy
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: copied === 'done' ? 'check' : copied === 'failed' ? 'circle-alert' : 'copy',
+    name: copied === 'done' ? __ds_scope.checkGlyph : copied === 'failed' ? __ds_scope.circleAlertGlyph : __ds_scope.copyGlyph,
     size: 12
   }), copied === 'done' ? 'Copied' : copied === 'failed' ? 'Copy failed' : 'Copy'), /*#__PURE__*/React.createElement("span", {
     className: "ef-code__sr",
@@ -3676,7 +4019,7 @@ function CodeBlock({
     className: "ef-code__more",
     onClick: () => setOpen(true)
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "chevron-down",
+    name: __ds_scope.chevronDownGlyph,
     size: 12
   }), "Show all")) : null, open && full !== null && full > clipHeight ? /*#__PURE__*/React.createElement("div", {
     className: "ef-code__less"
@@ -3685,7 +4028,7 @@ function CodeBlock({
     className: "ef-code__more",
     onClick: () => setOpen(false)
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "chevron-up",
+    name: __ds_scope.chevronUpGlyph,
     size: 12
   }), "Collapse")) : null) : /*#__PURE__*/React.createElement("pre", {
     ref: __ds_scope.mergeRefs(ref, __ds_scope.styleRef({
@@ -3730,10 +4073,10 @@ const CSS = `
 .ef-console__jump:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:color-mix(in srgb,currentColor 14%,transparent)}
 `;
 const GLYPH = {
-  info: 'info',
-  warning: 'triangle-alert',
-  danger: 'circle-alert',
-  debug: 'bug'
+  info: __ds_scope.infoGlyph,
+  warning: __ds_scope.triangleAlertGlyph,
+  danger: __ds_scope.circleAlertGlyph,
+  debug: __ds_scope.bugGlyph
 };
 function Row({
   e
@@ -3759,7 +4102,7 @@ function Row({
   }, /*#__PURE__*/React.createElement("span", {
     className: `ef-console__stackchev${open ? ' ef-console__stackchev--open' : ''}`
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "chevron-right",
+    name: __ds_scope.chevronRightGlyph,
     size: 12
   })), /*#__PURE__*/React.createElement("span", null, e.text)) : e.text, e.stack && open ? /*#__PURE__*/React.createElement("div", {
     className: "ef-console__stack"
@@ -3797,7 +4140,7 @@ function Console({
   }), /*#__PURE__*/React.createElement("div", {
     className: "ef-console__head"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "terminal",
+    name: __ds_scope.terminalGlyph,
     size: 12
   }), title, /*#__PURE__*/React.createElement("span", {
     className: "ef-console__count"
@@ -3825,7 +4168,7 @@ function Console({
       });
     }
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "chevron-down",
+    name: __ds_scope.chevronDownGlyph,
     size: 12
   }), "Latest") : null);
 }
@@ -4106,7 +4449,7 @@ function DiffFile({
   }, /*#__PURE__*/React.createElement("span", {
     className: `ef-diff__filechev${open ? ' ef-diff__filechev--open' : ''}`
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "chevron-right",
+    name: __ds_scope.chevronRightGlyph,
     size: 12
   })), /*#__PURE__*/React.createElement("span", {
     className: "ef-diff__name"
@@ -4225,7 +4568,7 @@ function Row({
     "aria-label": 'Copy ' + v.name,
     onClick: copy
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: copied ? 'check' : 'copy',
+    name: copied ? __ds_scope.checkGlyph : __ds_scope.copyGlyph,
     size: 12
   })));
 }
@@ -4248,7 +4591,7 @@ function EnvList({
   }, /*#__PURE__*/React.createElement("span", {
     className: "ef-env__glyph"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "key",
+    name: __ds_scope.keyGlyph,
     size: 16
   })), /*#__PURE__*/React.createElement("span", {
     className: "ef-env__title"
@@ -4259,7 +4602,7 @@ function EnvList({
     "aria-pressed": visible,
     onClick: () => setVisible(!visible)
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: visible ? 'eye-off' : 'eye',
+    name: visible ? __ds_scope.eyeOffGlyph : __ds_scope.eyeGlyph,
     size: 16
   })) : null), /*#__PURE__*/React.createElement("div", {
     className: "ef-env__list"
@@ -4332,7 +4675,7 @@ function Exception({
   }, frames.length ? frames.length + ' frames' : 'Source', /*#__PURE__*/React.createElement("span", {
     className: "ef-exception__chev"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "chevron-right",
+    name: __ds_scope.chevronRightGlyph,
     size: 12
   }))) : null), /*#__PURE__*/React.createElement("div", {
     className: "ef-exception__body"
@@ -4352,7 +4695,7 @@ function Exception({
   }, /*#__PURE__*/React.createElement("div", {
     className: "ef-exception__srchead"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "file-text",
+    name: __ds_scope.fileTextGlyph,
     size: 12
   }), source.title), /*#__PURE__*/React.createElement("pre", {
     className: "ef-exception__code",
@@ -5439,7 +5782,7 @@ const AccordionTrigger = React.forwardRef(function AccordionTrigger({
   })() : /*#__PURE__*/React.createElement("button", props, children, /*#__PURE__*/React.createElement("span", {
     className: "ef-acc__chev"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "chevron-down",
+    name: __ds_scope.chevronDownGlyph,
     size: 16
   })));
   return /*#__PURE__*/React.createElement("h3", {
@@ -5642,7 +5985,6 @@ const CSS = `
 .ef-badge--solid{background:var(--accent);border-color:var(--accent-edge);color:var(--accent-contrast)}
 .ef-badge--soon{background:transparent;border-color:var(--border-strong);color:var(--text-primary);font-weight:var(--weight-semibold)}
 .ef-badge--soon-accent{background:var(--accent-subtle);border-color:var(--accent-subtle-border);color:var(--accent-subtle-fg);font-weight:var(--weight-semibold)}
-.ef-badge--sample{background:transparent;border-style:dashed;border-color:var(--text-muted);color:var(--text-muted)}
 /* The badge of a product page: 24px, semibold, padded 10px, an icon 6px from the words (design-tokens v0.17.0). */
 .ef-badge[data-size="page"]{height:var(--space-6);padding:0 var(--space-2-5);gap:var(--space-1-5);font-size:var(--text-xs);font-weight:var(--weight-semibold);line-height:1}
 .ef-badge--link[data-size="page"]{height:auto}
@@ -6114,7 +6456,7 @@ function CarouselButton({
   const disabled = previous ? !ctx?.api.canScrollPrev() : !ctx?.api.canScrollNext();
   const vertical = ctx?.orientation === 'vertical';
   const rtl = ctx?.direction === 'rtl';
-  const icon = vertical ? previous ? 'chevron-up' : 'chevron-down' : previous !== rtl ? 'chevron-left' : 'chevron-right';
+  const icon = vertical ? previous ? __ds_scope.chevronUpGlyph : __ds_scope.chevronDownGlyph : previous !== rtl ? __ds_scope.chevronLeftGlyph : __ds_scope.chevronRightGlyph;
   return /*#__PURE__*/React.createElement("button", _extends({}, props, {
     ref: ref,
     type: "button",
@@ -6450,10 +6792,10 @@ function Link({
     name: icon,
     size: 16
   }) : null, children, external ? /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "arrow-up-right",
+    name: __ds_scope.arrowUpRightGlyph,
     size: 12
   }) : standalone ? /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "arrow-right",
+    name: __ds_scope.arrowRightGlyph,
     size: 16
   }) : null);
 }
@@ -6966,7 +7308,7 @@ function Tag({
       onRemove(e);
     }
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "x",
+    name: __ds_scope.xGlyph,
     size: 12
   })) : null;
   // A clickable tag has to be a real button, or the keyboard never reaches it.
@@ -7021,9 +7363,9 @@ const CSS = `
 .ef-timeline--compact .ef-timeline__content{padding-bottom:var(--space-3)}
 `;
 const TONE_ICONS = {
-  success: 'check',
-  warning: 'triangle-alert',
-  danger: 'x'
+  success: __ds_scope.checkGlyph,
+  warning: __ds_scope.triangleAlertGlyph,
+  danger: __ds_scope.xGlyph
 };
 function Timeline({
   items = [],
@@ -7038,7 +7380,7 @@ function Timeline({
     style: style
   }), items.map((item, index) => {
     const tone = ['success', 'warning', 'danger'].includes(item.tone) ? item.tone : 'neutral';
-    const icon = item.icon || TONE_ICONS[tone] || 'circle';
+    const icon = item.icon || TONE_ICONS[tone] || __ds_scope.circleGlyph;
     return /*#__PURE__*/React.createElement("li", {
       key: item.id ?? index,
       className: `ef-timeline__item ef-timeline__item--${tone}`
@@ -7117,7 +7459,7 @@ function Node({
   }, kids.length ? /*#__PURE__*/React.createElement("span", {
     className: `ef-tree__chev${isOpen ? ' ef-tree__chev--open' : ''}`
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "chevron-right",
+    name: __ds_scope.chevronRightGlyph,
     size: 12
   })) : /*#__PURE__*/React.createElement("span", {
     className: "ef-tree__spacer"
@@ -7184,10 +7526,10 @@ try { (() => {
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 // Colour alone must not carry the state (WCAG 1.4.1): each variant has a glyph. A caller icon replaces it.
 const DEFAULT_ICON = {
-  default: 'info',
-  success: 'circle-check',
-  warning: 'triangle-alert',
-  danger: 'circle-alert'
+  default: __ds_scope.infoGlyph,
+  success: __ds_scope.circleCheckGlyph,
+  warning: __ds_scope.triangleAlertGlyph,
+  danger: __ds_scope.circleAlertGlyph
 };
 const isIcon = child => React.isValidElement(child) && (child.type === __ds_scope.Icon || child.type === 'svg' || child.props['data-slot'] === 'icon');
 const CSS = `
@@ -7506,7 +7848,7 @@ function FileDrop({
   }), /*#__PURE__*/React.createElement("span", {
     className: "ef-filedrop__icon"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "upload",
+    name: __ds_scope.uploadGlyph,
     size: 24
   })), /*#__PURE__*/React.createElement("span", {
     className: "ef-filedrop__title"
@@ -7549,102 +7891,102 @@ const T = {
 };
 const KIND = {
   pdf: {
-    icon: 'file-text',
+    icon: __ds_scope.fileTextGlyph,
     color: 'var(--status-danger-text)',
     label: T.flipD
   },
   doc: {
-    icon: 'file-text',
+    icon: __ds_scope.fileTextGlyph,
     color: 'var(--brand-700)',
     label: T.white
   },
   docx: {
-    icon: 'file-text',
+    icon: __ds_scope.fileTextGlyph,
     color: 'var(--brand-700)',
     label: T.white
   },
   txt: {
-    icon: 'file-text',
+    icon: __ds_scope.fileTextGlyph,
     color: 'var(--sand-600)',
     label: T.white
   },
   md: {
-    icon: 'file-text',
+    icon: __ds_scope.fileTextGlyph,
     color: 'var(--sand-600)',
     label: T.white
   },
   csv: {
-    icon: 'table',
+    icon: __ds_scope.tableGlyph,
     color: 'var(--status-success-text)',
     label: T.flipS
   },
   xls: {
-    icon: 'table',
+    icon: __ds_scope.tableGlyph,
     color: 'var(--status-success-text)',
     label: T.flipS
   },
   xlsx: {
-    icon: 'table',
+    icon: __ds_scope.tableGlyph,
     color: 'var(--status-success-text)',
     label: T.flipS
   },
   png: {
-    icon: 'image',
+    icon: __ds_scope.imageGlyph,
     color: 'var(--brand-500)',
     label: T.ink
   },
   jpg: {
-    icon: 'image',
+    icon: __ds_scope.imageGlyph,
     color: 'var(--brand-500)',
     label: T.ink
   },
   svg: {
-    icon: 'image',
+    icon: __ds_scope.imageGlyph,
     color: 'var(--brand-500)',
     label: T.ink
   },
   gif: {
-    icon: 'image',
+    icon: __ds_scope.imageGlyph,
     color: 'var(--brand-500)',
     label: T.ink
   },
   mp4: {
-    icon: 'video',
+    icon: __ds_scope.videoGlyph,
     color: 'var(--status-warning-text)',
     label: T.flipW
   },
   mov: {
-    icon: 'video',
+    icon: __ds_scope.videoGlyph,
     color: 'var(--status-warning-text)',
     label: T.flipW
   },
   mp3: {
-    icon: 'mic',
+    icon: __ds_scope.micGlyph,
     color: 'var(--status-warning-text)',
     label: T.flipW
   },
   wav: {
-    icon: 'mic',
+    icon: __ds_scope.micGlyph,
     color: 'var(--status-warning-text)',
     label: T.flipW
   },
   zip: {
-    icon: 'archive',
+    icon: __ds_scope.archiveGlyph,
     color: 'var(--sand-600)',
     label: T.white
   },
   json: {
-    icon: 'code',
+    icon: __ds_scope.codeGlyph,
     color: 'var(--sand-800)',
     label: T.white
   },
   js: {
-    icon: 'code',
+    icon: __ds_scope.codeGlyph,
     color: 'var(--status-warning-text)',
     label: T.flipW
   },
   ts: {
-    icon: 'code',
+    icon: __ds_scope.codeGlyph,
     color: 'var(--brand-700)',
     label: T.white
   }
@@ -7659,7 +8001,7 @@ function FileTypeIcon({
 }) {
   __ds_scope.injectEfCss('ef-css-filetype', CSS);
   const k = KIND[ext.toLowerCase()] || {
-    icon: 'file',
+    icon: __ds_scope.fileGlyph,
     color: 'var(--sand-500)',
     label: T.ink
   };
@@ -7913,13 +8255,13 @@ function renderButtonInner({
     className: "ef-btn__spin",
     "aria-hidden": "true"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "loader-circle",
+    name: __ds_scope.loaderCircleGlyph,
     size: isz
   })) : slot ? /*#__PURE__*/React.createElement("span", {
     className: "ef-btn__slot",
     "aria-hidden": "true"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "loader-circle",
+    name: __ds_scope.loaderCircleGlyph,
     size: isz
   })) : iconLeft ? /*#__PURE__*/React.createElement(__ds_scope.Icon, {
     name: iconLeft,
@@ -7929,12 +8271,12 @@ function renderButtonInner({
     size: isz
   }) : null, bubble ? /*#__PURE__*/React.createElement("span", {
     className: "ef-btn__bubble",
-    "data-turn": iconBubble === 'arrow-up-right' ? '' : undefined,
+    "data-turn": (iconBubble && typeof iconBubble === 'object' ? iconBubble.name : iconBubble) === 'arrow-up-right' ? '' : undefined,
     "aria-hidden": "true"
   }, loading ? /*#__PURE__*/React.createElement("span", {
     className: "ef-btn__spin"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "loader-circle",
+    name: __ds_scope.loaderCircleGlyph,
     size: bubbleIcon
   })) : /*#__PURE__*/React.createElement(__ds_scope.Icon, {
     name: iconBubble,
@@ -8359,7 +8701,7 @@ function ButtonTile({
   }, description) : null, /*#__PURE__*/React.createElement("span", {
     className: "ef-tile__check"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "check",
+    name: __ds_scope.checkGlyph,
     size: 12,
     strokeWidth: 3
   })));
@@ -8623,7 +8965,7 @@ const Checkbox = React.forwardRef(function Checkbox({
       if (!event.defaultPrevented) toggle();
     }
   }), /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: current === 'indeterminate' ? 'minus' : 'check',
+    name: current === 'indeterminate' ? __ds_scope.minusGlyph : __ds_scope.checkGlyph,
     size: 12,
     strokeWidth: 3
   })), label ? /*#__PURE__*/React.createElement("span", {
@@ -8852,7 +9194,7 @@ const Table = React.forwardRef(function Table({
     }, c.label, /*#__PURE__*/React.createElement("span", {
       className: "ef-table__sort__i"
     }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-      name: on && sort.direction === 'desc' ? 'chevron-down' : 'chevron-up',
+      name: on && sort.direction === 'desc' ? __ds_scope.chevronDownGlyph : __ds_scope.chevronUpGlyph,
       size: 12
     }))) : c.label);
   }))), /*#__PURE__*/React.createElement("tbody", null, loading ? Array.from({
@@ -9008,12 +9350,12 @@ function ChatMessage({
   // Only render an action a caller can actually handle: a button with nowhere to
   // go is worse than no button. `actions` may be a node to replace the row wholesale.
   const builtIn = onCopy || onRetry ? /*#__PURE__*/React.createElement(React.Fragment, null, onCopy ? /*#__PURE__*/React.createElement(__ds_scope.IconButton, {
-    icon: "copy",
+    icon: __ds_scope.copyGlyph,
     label: "Copy",
     size: "sm",
     onClick: onCopy
   }) : null, onRetry ? /*#__PURE__*/React.createElement(__ds_scope.IconButton, {
-    icon: "refresh-cw",
+    icon: __ds_scope.refreshCwGlyph,
     label: "Retry",
     size: "sm",
     onClick: onRetry
@@ -9025,7 +9367,7 @@ function ChatMessage({
   }), role === 'assistant' || role === 'system' ? /*#__PURE__*/React.createElement("span", {
     className: "ef-msg__bot"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "bot",
+    name: __ds_scope.botGlyph,
     size: 16
   })) : /*#__PURE__*/React.createElement("span", {
     className: "ef-msg__avatar"
@@ -9124,12 +9466,12 @@ const PromptComposer = React.forwardRef(function PromptComposer({
   }), /*#__PURE__*/React.createElement("div", {
     className: "ef-composer__bar"
   }, onAttach ? /*#__PURE__*/React.createElement(__ds_scope.IconButton, {
-    icon: "paperclip",
+    icon: __ds_scope.paperclipGlyph,
     label: "Attach files",
     size: "sm",
     onClick: onAttach
   }) : null, onVoice ? /*#__PURE__*/React.createElement(__ds_scope.IconButton, {
-    icon: "mic",
+    icon: __ds_scope.micGlyph,
     label: "Voice input",
     size: "sm",
     onClick: onVoice
@@ -9142,7 +9484,7 @@ const PromptComposer = React.forwardRef(function PromptComposer({
     onClick: onStop,
     disabled: !onStop
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "square",
+    name: __ds_scope.squareGlyph,
     size: 12,
     strokeWidth: 2.5
   })) : /*#__PURE__*/React.createElement("button", {
@@ -9152,7 +9494,7 @@ const PromptComposer = React.forwardRef(function PromptComposer({
     disabled: disabled || !v.trim(),
     onClick: send
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "arrow-up-right",
+    name: __ds_scope.arrowUpRightGlyph,
     size: 16,
     strokeWidth: 2,
     className: "ef-composer__send-icon"
@@ -9210,12 +9552,12 @@ function CopyField({
   }, /*#__PURE__*/React.createElement("span", {
     className: "ef-copyfield__value"
   }, shown), secret ? /*#__PURE__*/React.createElement(__ds_scope.IconButton, {
-    icon: show ? 'eye-off' : 'eye',
+    icon: show ? __ds_scope.eyeOffGlyph : __ds_scope.eyeGlyph,
     label: show ? 'Hide' : 'Reveal',
     size: "sm",
     onClick: () => setShow(s => !s)
   }) : null, /*#__PURE__*/React.createElement(__ds_scope.IconButton, {
-    icon: copied === 'done' ? 'check' : copied === 'failed' ? 'circle-alert' : 'copy',
+    icon: copied === 'done' ? __ds_scope.checkGlyph : copied === 'failed' ? __ds_scope.circleAlertGlyph : __ds_scope.copyGlyph,
     label: copied === 'done' ? 'Copied' : copied === 'failed' ? 'Copy failed' : 'Copy',
     size: "sm",
     onClick: copy
@@ -9279,7 +9621,7 @@ function Banner({
   })) : null, /*#__PURE__*/React.createElement("span", {
     className: "ef-banner__text"
   }, children), action || null, onDismiss ? /*#__PURE__*/React.createElement(__ds_scope.IconButton, {
-    icon: "x",
+    icon: __ds_scope.xGlyph,
     label: "Dismiss",
     size: "sm",
     onClick: onDismiss
@@ -9302,12 +9644,12 @@ const CSS = `
 .ef-filetile__meta--err{color:var(--status-danger-text)}
 `;
 const KIND_ICON = {
-  image: 'image',
-  video: 'video',
-  audio: 'music',
-  code: 'code',
-  archive: 'package',
-  doc: 'file-text'
+  image: __ds_scope.imageGlyph,
+  video: __ds_scope.videoGlyph,
+  audio: __ds_scope.musicGlyph,
+  code: __ds_scope.codeGlyph,
+  archive: __ds_scope.packageGlyph,
+  doc: __ds_scope.fileTextGlyph
 };
 const EXT_KIND = {
   png: 'image',
@@ -9351,7 +9693,7 @@ function FileTile({
 }) {
   __ds_scope.injectEfCss('ef-css-filetile', CSS);
   const ext = (name || '').split('.').pop().toLowerCase();
-  const icon = KIND_ICON[kind || EXT_KIND[ext]] || 'file';
+  const icon = KIND_ICON[kind || EXT_KIND[ext]] || __ds_scope.fileGlyph;
   return /*#__PURE__*/React.createElement("div", _extends({}, rest, {
     className: `ef-filetile${className ? ' ' + className : ''}`,
     style: style
@@ -9373,7 +9715,7 @@ function FileTile({
   }) : /*#__PURE__*/React.createElement("div", {
     className: "ef-filetile__meta"
   }, [size, status].filter(Boolean).join(' · '))), actions, onRemove ? /*#__PURE__*/React.createElement(__ds_scope.IconButton, {
-    icon: "x",
+    icon: __ds_scope.xGlyph,
     label: "Remove",
     size: "sm",
     onClick: onRemove
@@ -9485,7 +9827,7 @@ const Input = React.forwardRef(function Input({
     className: "ef-file-input__button",
     "aria-hidden": "true"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "upload",
+    name: __ds_scope.uploadGlyph,
     size: 16
   }), "Choose file"), /*#__PURE__*/React.createElement("span", {
     className: "ef-file-input__name",
@@ -9505,7 +9847,7 @@ const Input = React.forwardRef(function Input({
     "aria-pressed": revealed,
     onClick: () => setRevealed(current => !current)
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: revealed ? 'eye-off' : 'eye',
+    name: revealed ? __ds_scope.eyeOffGlyph : __ds_scope.eyeGlyph,
     size: 16
   })) : null) : input;
   if (!label && !hint && !error) return decorated;
@@ -9519,7 +9861,7 @@ const Input = React.forwardRef(function Input({
     role: "alert",
     className: "ef-field__error"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "circle-alert",
+    name: __ds_scope.circleAlertGlyph,
     size: 12
   }), error) : hint ? /*#__PURE__*/React.createElement("span", {
     id: noteId,
@@ -9834,7 +10176,7 @@ const NativeSelect = React.forwardRef(function NativeSelect({
   })), /*#__PURE__*/React.createElement("span", {
     className: "ef-native-select__icon"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "chevron-down",
+    name: __ds_scope.chevronDownGlyph,
     size: 16
   })));
 });
@@ -10079,7 +10421,7 @@ function Calendar({
     }, /*#__PURE__*/React.createElement("div", {
       className: "ef-cal__head"
     }, viewIndex === 0 ? /*#__PURE__*/React.createElement(__ds_scope.IconButton, {
-      icon: direction === 'rtl' ? 'chevron-right' : 'chevron-left',
+      icon: direction === 'rtl' ? __ds_scope.chevronRightGlyph : __ds_scope.chevronLeftGlyph,
       label: "Previous month",
       size: "sm",
       disabled: !!startMonth && view <= new Date(startMonth.getFullYear(), startMonth.getMonth(), 1),
@@ -10108,7 +10450,7 @@ function Calendar({
       className: "ef-cal__caption",
       "aria-live": "polite"
     }, monthLabel(view)), viewIndex === monthViews.length - 1 ? /*#__PURE__*/React.createElement(__ds_scope.IconButton, {
-      icon: direction === 'rtl' ? 'chevron-left' : 'chevron-right',
+      icon: direction === 'rtl' ? __ds_scope.chevronLeftGlyph : __ds_scope.chevronRightGlyph,
       label: "Next month",
       size: "sm",
       disabled: nextDisabled,
@@ -10392,7 +10734,7 @@ function NumberInput({
     onMouseDown: e => e.preventDefault(),
     onClick: e => stepBy(1, 1, e)
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "chevron-up",
+    name: __ds_scope.chevronUpGlyph,
     size: size === 'lg' || size === 'xl' ? 16 : 12
   })), /*#__PURE__*/React.createElement("button", {
     type: "button",
@@ -10403,7 +10745,7 @@ function NumberInput({
     onMouseDown: e => e.preventDefault(),
     onClick: e => stepBy(-1, 1, e)
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "chevron-down",
+    name: __ds_scope.chevronDownGlyph,
     size: size === 'lg' || size === 'xl' ? 16 : 12
   }))));
   if (!label && !hint && !error) return React.cloneElement(control, {
@@ -10421,7 +10763,7 @@ function NumberInput({
     role: "alert",
     className: "ef-field__error"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "circle-alert",
+    name: __ds_scope.circleAlertGlyph,
     size: 12
   }), error) : hint ? /*#__PURE__*/React.createElement("span", {
     id: noteId,
@@ -11277,7 +11619,7 @@ const Textarea = React.forwardRef(function Textarea({
     role: "alert",
     className: "ef-field__error"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "circle-alert",
+    name: __ds_scope.circleAlertGlyph,
     size: 12
   }), error) : hint ? /*#__PURE__*/React.createElement("span", {
     id: noteId,
@@ -11645,7 +11987,7 @@ const FeatureCard = React.forwardRef(function FeatureCard({
   }, body) : null, children, cta ? /*#__PURE__*/React.createElement("span", {
     className: "ef-feature-card__cta"
   }, cta, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "arrow-right",
+    name: __ds_scope.arrowRightGlyph,
     size: 16
   })) : null);
 });
@@ -12080,7 +12422,7 @@ const Marquee = React.forwardRef(function Marquee({
     "aria-label": paused ? text.play : text.pause,
     onClick: () => setPaused(p => !p)
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: paused ? 'play' : 'pause',
+    name: paused ? __ds_scope.playGlyph : __ds_scope.pauseGlyph,
     size: 16,
     "aria-hidden": "true"
   })));
@@ -12692,8 +13034,8 @@ function themeInitScript() {
 // theme-contract:end
 
 const ICONS = {
-  light: 'sun',
-  dark: 'moon'
+  light: __ds_scope.sunGlyph,
+  dark: __ds_scope.moonGlyph
 };
 const CSS = `
 .ef-theme-toggle{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--control-h-md);height:var(--control-h-md);padding:0;border:0;border-radius:var(--radius-full);background:transparent;color:var(--text-secondary);cursor:pointer;transition:background var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter)}
@@ -12871,7 +13213,7 @@ const ThreadMessage = React.forwardRef(function ThreadMessage({
     className: "ef-thread__disc",
     "aria-hidden": "true"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: icon || (who === 'person' ? 'user' : 'bot'),
+    name: icon || (who === 'person' ? __ds_scope.userGlyph : __ds_scope.botGlyph),
     size: 12
   })), author) : null, children);
 });
@@ -12934,7 +13276,7 @@ const AccountCard = React.forwardRef(function AccountCard({
     className: "ef-account-card__mark",
     "aria-hidden": "true"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "chevron-up",
+    name: __ds_scope.chevronUpGlyph,
     size: 16
   })) : null);
 });
@@ -13037,7 +13379,7 @@ const BreadcrumbSeparator = React.forwardRef(function BreadcrumbSeparator({
     "aria-hidden": "true",
     className: `ef-breadcrumb__separator${className ? ' ' + className : ''}`
   }), children ?? /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "chevron-right",
+    name: __ds_scope.chevronRightGlyph,
     size: 16
   }));
 });
@@ -13052,7 +13394,7 @@ const BreadcrumbEllipsis = React.forwardRef(function BreadcrumbEllipsis({
     "aria-hidden": "true",
     className: `ef-breadcrumb__ellipsis${className ? ' ' + className : ''}`
   }), /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "ellipsis",
+    name: __ds_scope.ellipsisGlyph,
     size: 16
   }), /*#__PURE__*/React.createElement("span", {
     className: "ef-breadcrumb__sr"
@@ -13285,7 +13627,7 @@ const NavigationMenuTrigger = React.forwardRef(function NavigationMenuTrigger({
     className: "ef-navigation-menu__chevron",
     "aria-hidden": "true"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "chevron-down",
+    name: __ds_scope.chevronDownGlyph,
     size: 12
   })));
 });
@@ -13517,7 +13859,7 @@ const PaginationPrevious = React.forwardRef(function PaginationPrevious({
     "aria-label": props['aria-label'] || 'Go to previous page',
     className: `ef-pagination__previous${className ? ' ' + className : ''}`
   }), /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "chevron-left",
+    name: __ds_scope.chevronLeftGlyph,
     size: 16
   }), /*#__PURE__*/React.createElement("span", null, text));
 });
@@ -13532,7 +13874,7 @@ const PaginationNext = React.forwardRef(function PaginationNext({
     "aria-label": props['aria-label'] || 'Go to next page',
     className: `ef-pagination__next${className ? ' ' + className : ''}`
   }), /*#__PURE__*/React.createElement("span", null, text), /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "chevron-right",
+    name: __ds_scope.chevronRightGlyph,
     size: 16
   }));
 });
@@ -13546,7 +13888,7 @@ const PaginationEllipsis = React.forwardRef(function PaginationEllipsis({
     "data-slot": "pagination-ellipsis",
     className: `ef-pagination__ellipsis${className ? ' ' + className : ''}`
   }), /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "ellipsis",
+    name: __ds_scope.ellipsisGlyph,
     size: 16
   }), /*#__PURE__*/React.createElement("span", {
     className: "ef-pagination__sr"
@@ -13875,12 +14217,12 @@ const SiteHeader = React.forwardRef(function SiteHeader({
     "data-label-close": text.close,
     onClick: () => open ? close() : setOpen(true)
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "menu",
+    name: __ds_scope.menuGlyph,
     size: 20,
     "data-icon": "menu",
     "aria-hidden": "true"
   }), /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "x",
+    name: __ds_scope.xGlyph,
     size: 20,
     "data-icon": "x",
     "aria-hidden": "true"
@@ -13967,7 +14309,7 @@ function Steps({
     }, /*#__PURE__*/React.createElement("span", {
       className: "ef-steps__marker"
     }, state === 'done' ? /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-      name: "check",
+      name: __ds_scope.checkGlyph,
       size: 12,
       strokeWidth: 2.5
     }) : i + 1), (orientation === 'horizontal' || i < items.length - 1) && /*#__PURE__*/React.createElement("span", {
@@ -14605,14 +14947,14 @@ function ModelSelector({
     "aria-expanded": open,
     onClick: () => setOpen(!open)
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "sparkles",
+    name: __ds_scope.sparklesGlyph,
     size: 12
   }), cur.name || 'Choose model', cur.provider ? /*#__PURE__*/React.createElement("span", {
     className: "ef-modelsel__provider"
   }, cur.provider) : null, /*#__PURE__*/React.createElement("span", {
     className: "ef-modelsel__chev"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: dir === 'bottom' ? 'chevron-down' : 'chevron-up',
+    name: dir === 'bottom' ? __ds_scope.chevronDownGlyph : __ds_scope.chevronUpGlyph,
     size: 12
   }))), present ? /*#__PURE__*/React.createElement(__ds_scope.Portal, null, /*#__PURE__*/React.createElement("div", {
     role: "listbox",
@@ -14640,7 +14982,7 @@ function ModelSelector({
   }, m.badge) : null, m.id === cur.id ? /*#__PURE__*/React.createElement("span", {
     className: "ef-modelsel__check"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "check",
+    name: __ds_scope.checkGlyph,
     size: 16
   })) : null)))) : null);
 }
@@ -14854,7 +15196,7 @@ function TimePicker({
   })), /*#__PURE__*/React.createElement("span", {
     className: "ef-timepicker__icon"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "clock",
+    name: __ds_scope.clockGlyph,
     size: 16
   })), present && /*#__PURE__*/React.createElement(__ds_scope.Portal, null, /*#__PURE__*/React.createElement("div", {
     ref: __ds_scope.mergeRefs(panelRef, __ds_scope.styleRef(anchored)),
@@ -14878,7 +15220,7 @@ function TimePicker({
   }, fmtSlot(t), t === value ? /*#__PURE__*/React.createElement("span", {
     className: "ef-timepicker__opt__check"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "check",
+    name: __ds_scope.checkGlyph,
     size: 16
   })) : null)))));
   if (!label && !hint) return /*#__PURE__*/React.createElement("div", _extends({}, rest, {
@@ -15408,7 +15750,7 @@ const DialogContent = React.forwardRef(function DialogContent({
   }, children), showCloseButton ? /*#__PURE__*/React.createElement("div", {
     className: "ef-dialog__close"
   }, /*#__PURE__*/React.createElement(__ds_scope.IconButton, {
-    icon: "x",
+    icon: __ds_scope.xGlyph,
     label: closeLabel,
     size: "sm",
     onClick: () => ctx.setOpen(false)
@@ -15545,10 +15887,10 @@ const CSS = `
 .ef-toast__action:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:color-mix(in srgb,currentColor 14%,transparent)}
 `;
 const ICONS = {
-  success: 'circle-check',
-  danger: 'circle-alert',
-  warning: 'triangle-alert',
-  info: 'info'
+  success: __ds_scope.circleCheckGlyph,
+  danger: __ds_scope.circleAlertGlyph,
+  warning: __ds_scope.triangleAlertGlyph,
+  info: __ds_scope.infoGlyph
 };
 
 // `leaving` is a toast that was dismissed or timed out: it stays, closed, until its exit has played, then calls onGone.
@@ -15591,7 +15933,7 @@ function ToastItem({
     className: "ef-toast__icon",
     "aria-hidden": "true"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: ICONS[tone] || 'info',
+    name: ICONS[tone] || __ds_scope.infoGlyph,
     size: 20
   })), /*#__PURE__*/React.createElement("div", {
     className: "ef-toast__body"
@@ -15600,7 +15942,7 @@ function ToastItem({
   }, title), description ? /*#__PURE__*/React.createElement("div", {
     className: "ef-toast__desc"
   }, description) : null, actionNode), onClose ? /*#__PURE__*/React.createElement(__ds_scope.IconButton, {
-    icon: "x",
+    icon: __ds_scope.xGlyph,
     label: "Dismiss",
     size: "sm",
     onClick: onClose
@@ -16365,7 +16707,7 @@ const ComboboxTrigger = React.forwardRef(function ComboboxTrigger({
       if (!event.defaultPrevented) context?.setOpen(!context.isOpen);
     }
   }, props), children, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "chevron-down",
+    name: __ds_scope.chevronDownGlyph,
     size: 16
   }));
 });
@@ -16389,7 +16731,7 @@ const ComboboxClear = React.forwardRef(function ComboboxClear({
       if (!event.defaultPrevented) context?.clear();
     }
   }, props), children || /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "x",
+    name: __ds_scope.xGlyph,
     size: 16
   }));
 });
@@ -16586,7 +16928,7 @@ const ComboboxItem = React.forwardRef(function ComboboxItem({
     "data-slot": "combobox-item-indicator",
     className: "ef-combobox__indicator"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "check",
+    name: __ds_scope.checkGlyph,
     size: 16
   })) : null);
 });
@@ -16674,7 +17016,7 @@ const ComboboxChip = React.forwardRef(function ComboboxChip({
     "aria-label": `Remove ${itemText(nextValue)}`,
     onClick: () => context?.remove(nextValue)
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "x",
+    name: __ds_scope.xGlyph,
     size: 12
   })) : null);
 });
@@ -16856,7 +17198,7 @@ const SelectTrigger = React.forwardRef(function SelectTrigger({
     },
     onKeyDown: key
   }), children, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "chevron-down",
+    name: __ds_scope.chevronDownGlyph,
     size: 16
   }));
 });
@@ -17004,7 +17346,7 @@ const SelectItem = React.forwardRef(function SelectItem({
   }), children, selected ? /*#__PURE__*/React.createElement("span", {
     className: "ef-select-check"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "check",
+    name: __ds_scope.checkGlyph,
     size: 16
   })) : null);
 });
@@ -17259,7 +17601,7 @@ const SidebarTrigger = React.forwardRef(function SidebarTrigger({
     className: join('ef-sidebar-trigger', className),
     onClick: click
   }, ref, children || /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "panel-left",
+    name: __ds_scope.panelLeftGlyph,
     size: 20
   }));
 });
@@ -17567,7 +17909,7 @@ const CommandInput = React.forwardRef(function CommandInput({
     "data-slot": "command-input-wrapper",
     className: "ef-command__input-wrap"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "search",
+    name: __ds_scope.searchGlyph,
     size: 16
   }), /*#__PURE__*/React.createElement("input", _extends({
     ref: ref,
@@ -18065,7 +18407,7 @@ const ContextMenuCheckboxItem = React.forwardRef(function ContextMenuCheckboxIte
   }), /*#__PURE__*/React.createElement("span", {
     className: "ef-context-menu__indicator"
   }, checked ? /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "check",
+    name: __ds_scope.checkGlyph,
     size: 16
   }) : null), children);
 });
@@ -18125,7 +18467,7 @@ const ContextMenuRadioItem = React.forwardRef(function ContextMenuRadioItem({
   }), /*#__PURE__*/React.createElement("span", {
     className: "ef-context-menu__indicator"
   }, checked ? /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "circle",
+    name: __ds_scope.circleGlyph,
     size: 8
   }) : null), children);
 });
@@ -18186,7 +18528,7 @@ const ContextMenuSubTrigger = React.forwardRef(function ContextMenuSubTrigger({
   }), children, /*#__PURE__*/React.createElement("span", {
     className: "ef-context-menu__chevron"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "chevron-right",
+    name: __ds_scope.chevronRightGlyph,
     size: 16
   })));
 });
@@ -18836,7 +19178,7 @@ const DropdownMenuCheckboxItem = React.forwardRef(function DropdownMenuCheckboxI
   }), /*#__PURE__*/React.createElement("span", {
     className: "ef-dropdown-menu__indicator"
   }, checked ? /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "check",
+    name: __ds_scope.checkGlyph,
     size: 16
   }) : null), children);
 });
@@ -18898,7 +19240,7 @@ const DropdownMenuRadioItem = React.forwardRef(function DropdownMenuRadioItem({
   }), /*#__PURE__*/React.createElement("span", {
     className: "ef-dropdown-menu__indicator"
   }, checked ? /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "circle",
+    name: __ds_scope.circleGlyph,
     size: 8
   }) : null), children);
 });
@@ -18960,7 +19302,7 @@ const DropdownMenuSubTrigger = React.forwardRef(function DropdownMenuSubTrigger(
   }), children, /*#__PURE__*/React.createElement("span", {
     className: "ef-dropdown-menu__chevron"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "chevron-right",
+    name: __ds_scope.chevronRightGlyph,
     size: 16
   })));
 });
@@ -19430,7 +19772,7 @@ function LinkRow({
   }) : null, /*#__PURE__*/React.createElement("span", {
     className: "ef-sidenav__row-text"
   }, label), external ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "external-link",
+    name: __ds_scope.externalLinkGlyph,
     size: 16,
     className: "ef-sidenav__row-end"
   }), /*#__PURE__*/React.createElement("span", {
@@ -19484,7 +19826,7 @@ function AccountFoot({
   const theme = (row, key) => /*#__PURE__*/React.createElement(ChoiceRow, {
     key: key,
     label: row.label ?? text.theme,
-    icon: shown === 'dark' ? 'moon' : 'sun',
+    icon: shown === 'dark' ? __ds_scope.moonGlyph : __ds_scope.sunGlyph,
     value: shown,
     options: [{
       value: 'light',
@@ -19516,7 +19858,7 @@ function AccountFoot({
   const signOut = onSignOut ? /*#__PURE__*/React.createElement(__ds_scope.DropdownMenuItem, {
     onSelect: onSignOut
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "log-out",
+    name: __ds_scope.logOutGlyph,
     size: 16
   }), /*#__PURE__*/React.createElement("span", null, text.signOut)) : null;
   return /*#__PURE__*/React.createElement("div", {
@@ -19674,7 +20016,7 @@ function SideNav({
   }, /*#__PURE__*/React.createElement("span", {
     className: "ef-sidenav__icon"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "panel-left",
+    name: __ds_scope.panelLeftGlyph,
     size: 16
   })))), /*#__PURE__*/React.createElement(__ds_scope.TooltipContent, {
     side: collapsed ? 'right' : 'bottom'

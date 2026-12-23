@@ -1,3 +1,4 @@
+import type { IconSource } from '../icons/Icon.jsx';
 export interface ConfirmationProps {
   title: React.ReactNode;
   description?: React.ReactNode;
@@ -9,7 +10,7 @@ export interface ConfirmationProps {
   defaultStatus?: 'pending' | 'approved' | 'rejected';
   onStatusChange?: (status: 'pending' | 'approved' | 'rejected') => void;
   /** Lucide icon; defaults by tone */
-  icon?: string;
+  icon?: IconSource;
   /** @default 'Approve' */
   approveLabel?: string;
   /** @default 'Reject' */

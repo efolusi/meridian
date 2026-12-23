@@ -3,6 +3,7 @@ import React from 'react';
 import { Icon } from '../icons/Icon.jsx';
 import { injectEfCss } from '../runtime/runtime.jsx';
 import { useFieldProps } from './Field.jsx';
+import { checkGlyph, minusGlyph } from '../runtime/glyphs.jsx';
 
 const CSS = `
 .ef-check{display:inline-flex;align-items:flex-start;gap:var(--space-3);user-select:none}
@@ -116,7 +117,7 @@ export const Checkbox = React.forwardRef(function Checkbox({
           if (!event.defaultPrevented) toggle();
         }}
       >
-        <Icon name={current === 'indeterminate' ? 'minus' : 'check'} size={12} strokeWidth={3} />
+        <Icon name={current === 'indeterminate' ? minusGlyph : checkGlyph} size={12} strokeWidth={3} />
       </button>
       {label ? (
         <span className="ef-check__label" onClick={toggle}>

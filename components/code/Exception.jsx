@@ -2,6 +2,7 @@
 import React from 'react';
 import { injectEfCss } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
+import { chevronRightGlyph, fileTextGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
 .ef-exception{border:1px solid var(--border-default);border-radius:var(--radius-md);background:var(--surface-card);font-family:var(--font-sans);overflow:hidden}
 .ef-exception__head{display:flex;align-items:flex-start;gap:var(--space-3);padding:var(--space-3) var(--space-4)}
@@ -41,7 +42,7 @@ export function Exception({ type = 'Error', message, frames = [], source, defaul
         {frames.length || source ? (
           <button type="button" className="ef-exception__toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
             {frames.length ? frames.length + ' frames' : 'Source'}
-            <span className="ef-exception__chev"><Icon name="chevron-right" size={12} /></span>
+            <span className="ef-exception__chev"><Icon name={chevronRightGlyph} size={12} /></span>
           </button>
         ) : null}
       </div>
@@ -58,7 +59,7 @@ export function Exception({ type = 'Error', message, frames = [], source, defaul
         ) : null}
         {source ? (
           <div className="ef-exception__src">
-            <div className="ef-exception__srchead"><Icon name="file-text" size={12} />{source.title}</div>
+            <div className="ef-exception__srchead"><Icon name={fileTextGlyph} size={12} />{source.title}</div>
             {/* It scrolls sideways, so a keyboard reaches it; while the trace is closed it is clipped and out of the tab order. */}
             <pre className="ef-exception__code" tabIndex={open ? 0 : -1} role="group" aria-label={source.title || 'Source'}>
               {(source.lines || []).map((l, i) => (

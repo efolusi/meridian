@@ -3,6 +3,7 @@ import React from 'react';
 import { Icon } from '../icons/Icon.jsx';
 import { injectEfCss } from '../runtime/runtime.jsx';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '../feedback/Dialog.jsx';
+import { searchGlyph } from '../runtime/glyphs.jsx';
 
 const CSS = `
 .ef-command{display:flex;width:100%;height:100%;flex-direction:column;overflow:hidden;border-radius:var(--radius-md);background:var(--surface-card);color:var(--text-primary);font-family:var(--font-sans)}
@@ -80,7 +81,7 @@ export function CommandDialog({ title = 'Command Palette', description = 'Search
 export const CommandInput = React.forwardRef(function CommandInput({ className, value, onChange, ...props }, ref) {
   const context = React.useContext(CommandContext);
   const current = value === undefined ? context?.search || '' : value;
-  return <div data-slot="command-input-wrapper" className="ef-command__input-wrap"><Icon name="search" size={16} /><input ref={ref} data-slot="command-input" className={join('ef-command__input', className)} value={current} onChange={event => { if (value === undefined) context?.setSearch(event.target.value); onChange?.(event); }} role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls={context?.listId} aria-activedescendant={context?.activeId} aria-label={props['aria-label'] || props.placeholder} {...props} /></div>;
+  return <div data-slot="command-input-wrapper" className="ef-command__input-wrap"><Icon name={searchGlyph} size={16} /><input ref={ref} data-slot="command-input" className={join('ef-command__input', className)} value={current} onChange={event => { if (value === undefined) context?.setSearch(event.target.value); onChange?.(event); }} role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls={context?.listId} aria-activedescendant={context?.activeId} aria-label={props['aria-label'] || props.placeholder} {...props} /></div>;
 });
 
 export const CommandList = React.forwardRef(function CommandList({ className, ...props }, ref) {

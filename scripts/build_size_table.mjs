@@ -9,6 +9,10 @@
 // nothing else from Meridian. Two imports that share a dependency (Icon,
 // Button, Portal) share those bytes, so the rows do not add up to the total.
 //
+// Each row also carries the component's stylesheet, dist/<group>/<Name>.css with
+// the stylesheets it imports, as shipped: what a page that imports base.css and
+// the CSS of each component it uses pays for that component.
+//
 // Writes site/sizes.json (read by the Docs page) and guidelines/bundle-size.md.
 // Builds dist/ first so the numbers always describe the current sources.
 //
@@ -28,6 +32,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import zlib from 'node:zlib';
+import { resolveCss } from './component_css.mjs';
+import { SOURCE as GLYPH_SOURCE } from './icon_glyphs.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -43,7 +49,8 @@ function modules() {
     const dir = path.join(ROOT, 'components', group);
     if (!fs.statSync(dir).isDirectory()) continue;
     for (const f of fs.readdirSync(dir).sort()) {
-      if (f.endsWith('.jsx')) out.push(`${group}/${f.replace(/\.jsx$/, '.js')}`);
+      // The sources' module of every glyph is not shipped: the package has one module per icon.
+      if (f.endsWith('.jsx') && `components/${group}/${f}` !== GLYPH_SOURCE) out.push(`${group}/${f.replace(/\.jsx$/, '.js')}`);
     }
   }
   return out;
@@ -93,11 +100,13 @@ export function renderMarkdown(data) {
       'which the app already loads. Components that import the same module (Icon, Button, Portal) share those bytes, ' +
       'so the rows do not add up to the total.',
     '',
-    'Any component that renders an icon carries the full icon set, about ' +
-      `${kb(data.modules.find((m) => m.module === 'icons/Icon.js')?.gzip ?? 0)} gzipped, ` +
-      'because the icon name is a runtime string a bundler cannot tree-shake.',
+    'A component carries the glyphs of the icons it draws itself (its spinner, chevrons, close mark), not the icon set. ' +
+      'A page passes its own icons as glyphs imported one by one (`@efolusi/meridian/icons/check.js`), or puts ' +
+      '`<IconNames>` around the app to pass names, which brings every glyph: the `icons/IconNames.js` row of Totals.',
     '',
-    'CSS is not counted per component: `styles.css` ships every component style in one file.',
+    'The CSS column is the component\'s stylesheet, `<group>/<Name>.css`, with the stylesheets it imports, as shipped. ' +
+      'A page that imports base.css once (Totals) and the CSS of each component it uses pays for those rows only; ' +
+      '`styles.css` carries the CSS of every component (`dist/components.css`).',
     '',
     '## Totals',
     '',
@@ -106,13 +115,16 @@ export function renderMarkdown(data) {
     ...Object.entries(data.totals).map(([k, v]) => `| \`${k}\` | ${kb(v.bytes)} | ${kb(v.gzip)} |`),
     '',
     'The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the zero-build CDN bundle, which also ' +
-      'carries each component\'s CSS. The root import is minified; the CSS and the CDN bundle are measured as shipped.',
+      'carries each component\'s CSS. `dist/base.css` is the tokens, the fonts and the base layer, with their imports. ' +
+      'The JavaScript is minified; the CSS and the CDN bundle are measured as shipped.',
     '',
     '## Per component',
     '',
-    '| Import | Exports | Minified | Gzip |',
-    '| --- | --- | ---: | ---: |',
-    ...data.modules.map((m) => `| \`${m.module}\` | ${m.exports.join(', ')} | ${kb(m.bytes)} | ${kb(m.gzip)} |`),
+    '| Import | Exports | Minified | Gzip | CSS | CSS gzip |',
+    '| --- | --- | ---: | ---: | ---: | ---: |',
+    ...data.modules.map(
+      (m) => `| \`${m.module}\` | ${m.exports.join(', ')} | ${kb(m.bytes)} | ${kb(m.gzip)} | ${kb(m.css)} | ${kb(m.cssGzip)} |`,
+    ),
     '',
   ];
   return lines.join('\n');
@@ -137,23 +149,35 @@ async function main() {
   const prevModules = Object.fromEntries((previous?.modules ?? []).map((m) => [m.module, m]));
 
   const measured = {};
+  const measuredCss = {};
   for (const rel of modules()) {
     const code = await bundle(rolldown, rel);
     measured[rel] = { bytes: Buffer.byteLength(code), gzip: gzip(code) };
+    const cssFile = rel.replace(/\.js$/, '.css');
+    const css = fs.existsSync(path.join(DIST, cssFile)) ? resolveCss(DIST, [cssFile]) : '';
+    measuredCss[rel] = { bytes: Buffer.byteLength(css), gzip: gzip(css) };
   }
   const kept = carryGzip(measured, prevModules);
+  const prevCss = Object.fromEntries(Object.entries(prevModules).map(([k, m]) => [k, { bytes: m.css, gzip: m.cssGzip }]));
+  const keptCss = carryGzip(measuredCss, prevCss);
   const mods = Object.entries(kept).map(([rel, v]) => ({
     module: rel,
     group: rel.split('/')[0],
     exports: exportsOf(rel),
     bytes: v.bytes,
     gzip: v.gzip,
+    css: keptCss[rel].bytes,
+    cssGzip: keptCss[rel].gzip,
   }));
 
   const rootCode = await bundle(rolldown, 'index.js');
+  const namesCode = await bundle(rolldown, 'icons/IconNames.js');
+  const baseCss = resolveCss(DIST, ['base.css']);
   const file = (p) => fs.readFileSync(path.join(ROOT, p));
   const totals = carryGzip({
     '@efolusi/meridian': { bytes: Buffer.byteLength(rootCode), gzip: gzip(rootCode) },
+    'icons/IconNames.js': { bytes: Buffer.byteLength(namesCode), gzip: gzip(namesCode) },
+    'dist/base.css': { bytes: Buffer.byteLength(baseCss), gzip: gzip(baseCss) },
     'dist/components.css': { bytes: file('dist/components.css').length, gzip: gzip(file('dist/components.css')) },
     '_ds_bundle.js': { bytes: file('_ds_bundle.js').length, gzip: gzip(file('_ds_bundle.js')) },
   }, previous?.totals);

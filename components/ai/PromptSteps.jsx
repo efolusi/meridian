@@ -3,6 +3,7 @@ import React from 'react';
 import { injectEfCss } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { useDirection } from '../display/Direction.jsx';
+import { chevronLeftGlyph, chevronRightGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
 .ef-promptsteps__opt--other{cursor:text}.ef-promptsteps__text{flex:1}
 .ef-promptsteps{border:1px solid var(--border-default);border-radius:var(--radius-md);background:var(--surface-card);padding:var(--space-1);font-family:var(--font-sans)}
@@ -76,7 +77,7 @@ export function PromptSteps({ steps = [], defaultValues = {}, onAnswer, onComple
         </button>
       ))}
       <div className="ef-promptsteps__foot">
-        {idx > 0 ? <button type="button" className="ef-promptsteps__back" onClick={back}><Icon name={direction === 'rtl' ? 'chevron-right' : 'chevron-left'} size={12} />Back</button> : null}
+        {idx > 0 ? <button type="button" className="ef-promptsteps__back" onClick={back}><Icon name={direction === 'rtl' ? chevronRightGlyph : chevronLeftGlyph} size={12} />Back</button> : null}
         <span>{idx + 1} of {steps.length}</span>
         <span className="ef-promptsteps__kbd">select <kbd>↑↓</kbd> or <kbd>1–9</kbd> · confirm <kbd>↵</kbd></span>
       </div>

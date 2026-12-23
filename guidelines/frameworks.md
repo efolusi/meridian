@@ -55,6 +55,43 @@ import { Button, Dialog } from '@efolusi/meridian';
 
 Every component module already carries the `"use client"` directive, so importing one into a Server Component is not a build error: the client boundary is handled for you, and you do not add `"use client"` yourself. Server-rendered HTML is styled on first paint (the component CSS is a static stylesheet, not injected by JS), so there is no unstyled flash and no hydration mismatch.
 
+### Ship only what a page uses
+
+`styles.css` carries the CSS of every component, about 380 kB raw and 59 kB gzipped, and the browser reads all of it before the first paint. A page can import the base stylesheet once and the CSS file of each component it uses instead, and its icons one by one:
+
+```tsx
+// app/layout.tsx
+import '@efolusi/meridian/base.css';
+```
+
+```tsx
+// the page, or the component that draws the parts
+import '@efolusi/meridian/navigation/SkipLink.css';
+import '@efolusi/meridian/forms/Button.css';
+import { SkipLink } from '@efolusi/meridian/navigation/SkipLink.js';
+import { Button } from '@efolusi/meridian/forms/Button.js';
+import { checkGlyph } from '@efolusi/meridian/icons/check.js';
+
+<Button iconLeft={checkGlyph}>Save</Button>;
+```
+
+- `base.css` is the tokens, the fonts and the base layer, the focus ring included: `styles.css` without the component CSS.
+- `<group>/<Name>.css` sits beside the module of the same name. It imports the CSS of the components that module draws (a `Dialog` brings its `IconButton`), so a page names only the components it imports itself. A bundler reads each file once, however many files import it. A component whose CSS file a page did not import draws unstyled. The order does not matter: each file opens with the layer order of `base.css` (`@layer theme,base,tw-preflight,meridian,components,utilities;`), so a component stylesheet that loads before `base.css` or before Tailwind still sits above its preflight.
+- Every icon prop takes a glyph where it takes a name. A glyph is a module of its own, `@efolusi/meridian/icons/<name>.js`, exporting the name in camel case with `Glyph` after it (`arrow-right` is `arrowRightGlyph`, `trash-2` is `trash2Glyph`). A page that passes glyphs ships those icons and no others; a Server Component can pass one to a component.
+- A name (`iconLeft="check"`) draws only under `IconNames`. Put it once around the app, in each root that renders a document (the root layout, `global-error`, `global-not-found`). It brings every glyph into every page, about 7 kB gzipped, as the package did before 2.18.0. Without it a name throws while rendering on the server and in development, so `next build` or `next dev` names the glyph to import; a production browser draws nothing. A name that is not an icon is a type error. Meridian's own components pass their glyphs, so their spinners, chevrons and close marks need nothing.
+
+```tsx
+// app/layout.tsx, for a site that keeps icon names
+import { IconNames } from '@efolusi/meridian/icons/IconNames.js';
+
+<body><IconNames>{children}</IconNames></body>;
+```
+
+- A site with its own base layer that uses no component imports `@efolusi/meridian/tokens.css`: the custom properties, the font faces and the text selection colour, without the base layer.
+- `styles.css` stays the one-line choice for a page that wants every component, and it is unchanged.
+
+Measured on the package (`scripts/check_entry_size.mjs`, raw bytes): the stylesheet of a page with one component, `base.css` and `SkipLink.css`, is 54 kB (13.6 kB gzipped) against 380 kB (59 kB gzipped) for `styles.css`. `Button` imported alone is 6.8 kB of JavaScript, where it carried the whole icon map at 51.7 kB.
+
 `SiteHeader` and `SiteFooter` draw plain `<a>` elements, which load a page on each click. Pass Next's link as `linkComponent` (`import Link from 'next/link'`, then `<SiteHeader linkComponent={Link} … />`) to keep client navigation for the brand and the navigation links.
 
 ### Next.js: set `optimizePackageImports` for the package
@@ -91,10 +128,13 @@ import '@efolusi/meridian/styles.css';
 import { Button } from '@efolusi/meridian';
 ```
 
-Nothing framework-specific. For the smallest graph, import per component:
+Nothing framework-specific. For the smallest page, import the base stylesheet, then each component, its CSS file and its icons ([Ship only what a page uses](#ship-only-what-a-page-uses)):
 
 ```jsx
+import '@efolusi/meridian/base.css';
+import '@efolusi/meridian/forms/Button.css';
 import { Button } from '@efolusi/meridian/forms/Button.js';
+import { checkGlyph } from '@efolusi/meridian/icons/check.js';
 ```
 
 ## Remix (Vite)
@@ -139,7 +179,7 @@ No Meridian component writes a `style` attribute of its own. Runtime sizes and p
 
 | Install | Under a strict `style-src` | What to do |
 |---|---|---|
-| npm, `@efolusi/meridian` | Works: the component CSS is the static `styles.css` | Nothing |
+| npm, `@efolusi/meridian` | Works: the component CSS is static, in `styles.css` or in `base.css` and the CSS file of each component | Nothing |
 | Registry copies, `npx meridian add` | Each component adds a `<style>` element when it renders, and the policy blocks it | Add `meridian-ssr-css` and import its `components.css`; components then skip the CSS it carries. A copy you edit adds its own CSS again, and that is blocked |
 | CDN bundle, `_ds_bundle.js` | Each component adds a `<style>` element when it renders, and the policy blocks it | Allow `'unsafe-inline'` in `style-src`, or use the npm package |
 

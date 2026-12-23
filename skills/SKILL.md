@@ -11,7 +11,7 @@ If the user invokes this skill without any other guidance, ask them what they wa
 Quick orientation:
 - `styles.css` imports all tokens (`tokens/*.css`); link it and you have the full system.
 - Fonts: Bricolage Grotesque (display), Figtree (UI/body), JetBrains Mono (code). Variable WOFF2 lives in `assets/fonts/`, @font-face in `tokens/fonts.css`.
-- For bundler projects the same system installs from npm: `npm install @efolusi/meridian`, then `import '@efolusi/meridian/styles.css'` and import components by name.
+- For bundler projects the same system installs from npm: `npm install @efolusi/meridian`, then `import '@efolusi/meridian/styles.css'` and import components by name. A page that ships only what it uses imports `base.css`, the CSS file beside each component (`@efolusi/meridian/forms/Button.css`) and its icons as glyphs (`import { checkGlyph } from '@efolusi/meridian/icons/check.js'`); see `guidelines/frameworks.md`.
 - Palette: Meridian’s coffee ramp runs cream→latte→caramel→cocoa→espresso (`--brand-50…950`), espresso ink (`--brand-950` `#2C1709`) for primary actions, caramel (`--brand-700`) for links and focus, warm sand neutrals for everything else. Hairline borders, near-zero shadows, no gradients.
 - Components: React primitives in the 13 groups under `components/`, each with a `.prompt.md` for usage.
 - Use cases: the `ai/`, `code/`, `files/`, and `data/` groups exist for richer product surfaces: AI workspaces, infrastructure consoles, file tools, and trading/finance dashboards.

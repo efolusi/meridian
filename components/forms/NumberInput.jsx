@@ -3,6 +3,7 @@ import React from 'react';
 import { Icon } from '../icons/Icon.jsx';
 import { injectEfCss } from '../runtime/runtime.jsx';
 import { useFieldProps } from './Field.jsx';
+import { chevronDownGlyph, chevronUpGlyph, circleAlertGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
 .ef-field{display:flex;flex-direction:column;gap:var(--space-2)}
 .ef-field__label{font-size:var(--text-sm);font-weight:var(--weight-semibold);color:var(--text-primary)}
@@ -157,9 +158,9 @@ export function NumberInput({ label, hint, error, invalid, value, defaultValue, 
         onChange={e => setDraft(e.target.value)} onKeyDown={keys} onBlur={e => { commit(e); rest.onBlur?.(e); }} />
       <span className="ef-number__steps">
         <button type="button" className="ef-number__step" aria-label="Increase" tabIndex={-1} disabled={upStuck}
-          onMouseDown={e => e.preventDefault()} onClick={e => stepBy(1, 1, e)}><Icon name="chevron-up" size={size === 'lg' || size === 'xl' ? 16 : 12} /></button>
+          onMouseDown={e => e.preventDefault()} onClick={e => stepBy(1, 1, e)}><Icon name={chevronUpGlyph} size={size === 'lg' || size === 'xl' ? 16 : 12} /></button>
         <button type="button" className="ef-number__step" aria-label="Decrease" tabIndex={-1} disabled={downStuck}
-          onMouseDown={e => e.preventDefault()} onClick={e => stepBy(-1, 1, e)}><Icon name="chevron-down" size={size === 'lg' || size === 'xl' ? 16 : 12} /></button>
+          onMouseDown={e => e.preventDefault()} onClick={e => stepBy(-1, 1, e)}><Icon name={chevronDownGlyph} size={size === 'lg' || size === 'xl' ? 16 : 12} /></button>
       </span>
     </span>
   );
@@ -168,7 +169,7 @@ export function NumberInput({ label, hint, error, invalid, value, defaultValue, 
     <div className={`ef-field${className ? ' ' + className : ''}`} style={style}>
       {label ? <label htmlFor={inputId} className="ef-field__label">{label}</label> : null}
       {control}
-      {error ? <span id={noteId} role="alert" className="ef-field__error"><Icon name="circle-alert" size={12} />{error}</span> : hint ? <span id={noteId} className="ef-field__hint">{hint}</span> : null}
+      {error ? <span id={noteId} role="alert" className="ef-field__error"><Icon name={circleAlertGlyph} size={12} />{error}</span> : hint ? <span id={noteId} className="ef-field__hint">{hint}</span> : null}
     </div>
   );
 }

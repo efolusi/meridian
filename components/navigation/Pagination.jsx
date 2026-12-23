@@ -2,6 +2,7 @@
 import React from 'react';
 import { Icon } from '../icons/Icon.jsx';
 import { injectEfCss } from '../runtime/runtime.jsx';
+import { chevronLeftGlyph, chevronRightGlyph, ellipsisGlyph } from '../runtime/glyphs.jsx';
 
 const CSS = `
 .ef-pagination{display:flex;width:100%;justify-content:center}
@@ -37,11 +38,11 @@ export const PaginationLink = React.forwardRef(function PaginationLink({ isActiv
   return <a {...props} ref={ref} data-slot="pagination-link" data-size={size} aria-current={isActive ? 'page' : props['aria-current']} className={`ef-pagination__link${className ? ' ' + className : ''}`} />;
 });
 export const PaginationPrevious = React.forwardRef(function PaginationPrevious({ text = 'Previous', className, ...props }, ref) {
-  return <PaginationLink {...props} ref={ref} size="default" aria-label={props['aria-label'] || 'Go to previous page'} className={`ef-pagination__previous${className ? ' ' + className : ''}`}><Icon name="chevron-left" size={16} /><span>{text}</span></PaginationLink>;
+  return <PaginationLink {...props} ref={ref} size="default" aria-label={props['aria-label'] || 'Go to previous page'} className={`ef-pagination__previous${className ? ' ' + className : ''}`}><Icon name={chevronLeftGlyph} size={16} /><span>{text}</span></PaginationLink>;
 });
 export const PaginationNext = React.forwardRef(function PaginationNext({ text = 'Next', className, ...props }, ref) {
-  return <PaginationLink {...props} ref={ref} size="default" aria-label={props['aria-label'] || 'Go to next page'} className={`ef-pagination__next${className ? ' ' + className : ''}`}><span>{text}</span><Icon name="chevron-right" size={16} /></PaginationLink>;
+  return <PaginationLink {...props} ref={ref} size="default" aria-label={props['aria-label'] || 'Go to next page'} className={`ef-pagination__next${className ? ' ' + className : ''}`}><span>{text}</span><Icon name={chevronRightGlyph} size={16} /></PaginationLink>;
 });
 export const PaginationEllipsis = React.forwardRef(function PaginationEllipsis({ className, ...props }, ref) {
-  return <span {...props} ref={ref} aria-hidden="true" data-slot="pagination-ellipsis" className={`ef-pagination__ellipsis${className ? ' ' + className : ''}`}><Icon name="ellipsis" size={16} /><span className="ef-pagination__sr">More pages</span></span>;
+  return <span {...props} ref={ref} aria-hidden="true" data-slot="pagination-ellipsis" className={`ef-pagination__ellipsis${className ? ' ' + className : ''}`}><Icon name={ellipsisGlyph} size={16} /><span className="ef-pagination__sr">More pages</span></span>;
 });

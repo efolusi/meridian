@@ -2,6 +2,7 @@
 import React from 'react';
 import { Icon } from '../icons/Icon.jsx';
 import { holdMs, injectEfCss, mergeRefs, useBusyHold } from '../runtime/runtime.jsx';
+import { loaderCircleGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
 .ef-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--gap-label-icon);text-decoration:none;border:1px solid transparent;border-radius:var(--press-radius,var(--radius-sm));font-family:var(--font-sans);font-weight:var(--weight-semibold);cursor:pointer;white-space:nowrap;user-select:none;transition:background var(--dur-fast) var(--ease-enter),border-color var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter),box-shadow var(--dur-fast) var(--ease-enter),transform var(--dur-fast) var(--ease-enter),filter var(--dur-fast) var(--ease-enter)}
 .ef-btn{line-height:var(--leading-normal)}
@@ -139,10 +140,10 @@ function renderButtonInner({ size, iconLeft, iconRight, iconBubble, bubble, load
   const slot = waiting && !bubble && !iconLeft;
   return (
     <>
-      {loading && !bubble ? <span className="ef-btn__spin" aria-hidden="true"><Icon name="loader-circle" size={isz} /></span> : slot ? <span className="ef-btn__slot" aria-hidden="true"><Icon name="loader-circle" size={isz} /></span> : iconLeft ? <Icon name={iconLeft} size={isz} /> : null}
+      {loading && !bubble ? <span className="ef-btn__spin" aria-hidden="true"><Icon name={loaderCircleGlyph} size={isz} /></span> : slot ? <span className="ef-btn__slot" aria-hidden="true"><Icon name={loaderCircleGlyph} size={isz} /></span> : iconLeft ? <Icon name={iconLeft} size={isz} /> : null}
       {label}
       {trailing ? <Icon name={trailing} size={isz} /> : null}
-      {bubble ? <span className="ef-btn__bubble" data-turn={iconBubble === 'arrow-up-right' ? '' : undefined} aria-hidden="true">{loading ? <span className="ef-btn__spin"><Icon name="loader-circle" size={bubbleIcon} /></span> : <Icon name={iconBubble} size={bubbleIcon} />}</span> : null}
+      {bubble ? <span className="ef-btn__bubble" data-turn={(iconBubble && typeof iconBubble === 'object' ? iconBubble.name : iconBubble) === 'arrow-up-right' ? '' : undefined} aria-hidden="true">{loading ? <span className="ef-btn__spin"><Icon name={loaderCircleGlyph} size={bubbleIcon} /></span> : <Icon name={iconBubble} size={bubbleIcon} />}</span> : null}
     </>
   );
 }

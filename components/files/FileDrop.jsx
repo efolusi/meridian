@@ -2,6 +2,7 @@
 import React from 'react';
 import { Icon } from '../icons/Icon.jsx';
 import { injectEfCss } from '../runtime/runtime.jsx';
+import { uploadGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
 .ef-filedrop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-2);padding:var(--space-8) var(--space-6);border:1px dashed var(--border-control, var(--border-strong));border-radius:var(--radius-md);background:var(--surface-card);cursor:pointer;text-align:center;transition:border-color var(--dur-fast) var(--ease-enter),background var(--dur-fast) var(--ease-enter)}
 .ef-filedrop--over{border-color:var(--accent-edge);background:var(--surface-subtle)}@media (hover:hover){.ef-filedrop:hover{border-color:var(--accent-edge);background:var(--surface-subtle)}}
@@ -53,7 +54,7 @@ export function FileDrop({ onFiles, onReject, accept, maxSize, multiple = true, 
       onDragOver={e => { e.preventDefault(); setOver(true); }}
       onDragLeave={() => setOver(false)}
       onDrop={e => { e.preventDefault(); setOver(false); handle(e.dataTransfer.files); }}>
-      <span className="ef-filedrop__icon"><Icon name="upload" size={24} /></span>
+      <span className="ef-filedrop__icon"><Icon name={uploadGlyph} size={24} /></span>
       <span className="ef-filedrop__title">{title || <span>Drop files here or <span className="ef-filedrop__action">browse</span></span>}</span>
       {hint ? <span className="ef-filedrop__hint">{hint}</span> : null}
       <input ref={inputRef} type="file" accept={accept} multiple={multiple} hidden onChange={e => { handle(e.target.files); e.target.value = ''; }} />

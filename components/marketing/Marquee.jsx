@@ -2,6 +2,7 @@
 import React from 'react';
 import { injectEfCss } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
+import { pauseGlyph, playGlyph } from '../runtime/glyphs.jsx';
 
 // The items are listed once for assistive tech and keyboards (the list shows itself when
 // a link in it takes focus); the moving track is a decorative, inert copy.
@@ -78,7 +79,7 @@ export const Marquee = React.forwardRef(function Marquee(
         </div>
       </div>
       <button type="button" className="ef-marquee__pause" aria-pressed={paused} aria-label={paused ? text.play : text.pause} onClick={() => setPaused((p) => !p)}>
-        <Icon name={paused ? 'play' : 'pause'} size={16} aria-hidden="true" />
+        <Icon name={paused ? playGlyph : pauseGlyph} size={16} aria-hidden="true" />
       </button>
     </div>
   );

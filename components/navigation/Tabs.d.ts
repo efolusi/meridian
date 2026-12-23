@@ -1,8 +1,9 @@
+import type { IconSource } from '../icons/Icon.jsx';
 export interface TabItem {
   id: string;
   label: React.ReactNode;
-  /** Lucide icon name */
-  icon?: string;
+  /** Icon: a glyph or a Lucide name */
+  icon?: IconSource;
   /** Count pill */
   count?: number;
 }

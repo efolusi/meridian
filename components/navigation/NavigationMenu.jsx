@@ -4,6 +4,7 @@ import ReactDOM from 'react-dom';
 import { injectEfCss, mergeRefs, styleRef, useIsoLayoutEffect } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { useDirection } from '../display/Direction.jsx';
+import { chevronDownGlyph } from '../runtime/glyphs.jsx';
 
 const CSS = `
 .ef-navigation-menu{position:relative;display:flex;width:max-content;max-width:100%;align-items:center;justify-content:center}
@@ -121,7 +122,7 @@ export const NavigationMenuTrigger = React.forwardRef(function NavigationMenuTri
     }
   };
   const focus = event => { root?.setTabStop(itemValue); onFocus?.(event); };
-  return <button {...props} ref={mergeRefs(forwardedRef, localRef)} type="button" disabled={disabled} data-slot="navigation-menu-trigger" data-item-value={itemValue} data-state={open ? 'open' : 'closed'} aria-expanded={open} aria-haspopup="true" tabIndex={root?.tabStop === null || root?.tabStop === itemValue ? 0 : -1} className={join(navigationMenuTriggerStyle(), className)} onClick={compose(onClick, () => root?.openItem(open ? '' : itemValue, localRef.current, true))} onMouseEnter={compose(onMouseEnter, () => root?.openItem(itemValue, localRef.current))} onFocus={focus} onKeyDown={keyboard}>{children}<span className="ef-navigation-menu__chevron" aria-hidden="true"><Icon name="chevron-down" size={12} /></span></button>;
+  return <button {...props} ref={mergeRefs(forwardedRef, localRef)} type="button" disabled={disabled} data-slot="navigation-menu-trigger" data-item-value={itemValue} data-state={open ? 'open' : 'closed'} aria-expanded={open} aria-haspopup="true" tabIndex={root?.tabStop === null || root?.tabStop === itemValue ? 0 : -1} className={join(navigationMenuTriggerStyle(), className)} onClick={compose(onClick, () => root?.openItem(open ? '' : itemValue, localRef.current, true))} onMouseEnter={compose(onMouseEnter, () => root?.openItem(itemValue, localRef.current))} onFocus={focus} onKeyDown={keyboard}>{children}<span className="ef-navigation-menu__chevron" aria-hidden="true"><Icon name={chevronDownGlyph} size={12} /></span></button>;
 });
 
 export const NavigationMenuContent = React.forwardRef(function NavigationMenuContent({ className, forceMount = false, children, onKeyDown, ...props }, ref) {
