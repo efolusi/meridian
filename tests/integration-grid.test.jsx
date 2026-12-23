@@ -257,8 +257,8 @@ describe('IntegrationGrid filter', () => {
       const { container } = render(<IntegrationGrid label="Tools" items={many} />);
       const hiddenCount = () => container.querySelectorAll('.ef-integrations__item[hidden]').length;
       await act(async () => fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'alpha' } }));
-      // 400 items change (every one not a multiple of three); one frame takes at most 200, the first ones in the page.
-      expect(hiddenCount()).toBe(200);
+      // 400 items change (every one not a multiple of three); the first frame takes the first 100 in the page.
+      expect(hiddenCount()).toBe(100);
       expect(container.querySelector('[data-i="1"]').hidden).toBe(true);
       expect(container.querySelector('[data-i="599"]').hidden).toBe(false);
       await act(async () => vi.advanceTimersByTime(100));

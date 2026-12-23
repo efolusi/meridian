@@ -10,8 +10,8 @@ import { checkGlyph, searchGlyph } from '../runtime/glyphs.jsx';
 // The full scope of a product: every tool or integration it works with, each with its mark, its name and its state.
 // The server renders every item, so a page without JavaScript is the whole list; the filter bar needs a script, so it is
 // hidden where scripting is off. React renders the items once and never again while filtering: a filter sets `hidden`
-// on the items already in the page, only on those whose state changes, at most CHUNK of them per frame, so the work of
-// one frame does not grow with the list. The group choice sets `hidden` on whole sections, one attribute per group.
+// on the items already in the page, only on those whose state changes, a batch per frame sized by how fast the last
+// frame drew, so the work of one frame does not grow with the list. The group choice sets `hidden` on whole sections, one attribute per group.
 // Each group and each item skips its own style, layout and paint while it is off screen (content-visibility:auto). A
 // group's placeholder height is its rows (--ef-integrations-rows, from its item count and the column count) times the
 // height of a row measured on a group already drawn (--ef-integrations-row), and is replaced by the real size once drawn.
@@ -44,7 +44,10 @@ const CSS = `
 .ef-integrations__heading{margin:0;font-family:var(--font-display);font-size:var(--text-lg);font-weight:var(--weight-semibold);line-height:var(--leading-snug);letter-spacing:var(--tracking-tight);overflow-wrap:anywhere}
 .ef-integrations__list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:var(--space-3);margin:0;padding:0;list-style:none}
 .ef-integrations__item{display:flex;min-width:0;content-visibility:auto;contain-intrinsic-block-size:auto 4.75rem}
-.ef-integrations__item[hidden],.ef-integrations__group[hidden]{display:none}
+.ef-integrations__item[hidden]{display:none}
+/* A group hidden by the filter keeps its rendering state (content-visibility:hidden, no box height), so showing it again
+   does not restyle every item in it. The negative margin takes back the gap the empty box would leave. */
+.ef-integrations__group[hidden]{display:flex;content-visibility:hidden;contain-intrinsic-block-size:0;block-size:0;margin-block-start:calc(-1 * var(--space-6));overflow:hidden}
 .ef-integrations__tile{display:flex;align-items:flex-start;gap:var(--space-3);width:100%;min-width:0;padding:var(--space-3) var(--space-4);border:1px solid var(--border-default);border-radius:var(--radius-md-minus);background:var(--surface-card);color:var(--text-primary);text-decoration:none;transition:border-color var(--dur-fast) var(--ease-enter),background-color var(--dur-fast) var(--ease-enter)}
 .ef-integrations__tile[data-state="soon"]{border-style:dashed;border-color:var(--border-strong);background:transparent}
 @media (hover:hover){a.ef-integrations__tile:hover{border-color:var(--border-hover);background:var(--surface-subtle);color:var(--text-primary)}}
@@ -92,8 +95,15 @@ const ALL = Symbol('all');
 // How long the count waits after the last keystroke before it is announced, so a screen reader hears one number.
 const ANNOUNCE_MS = 500;
 
-// How many items the filter shows or hides in one frame: small enough that a slow phone stays under 50 ms a task.
-const CHUNK = 200;
+// How many items the filter shows or hides in one frame. It starts at FIRST and follows the device: the gap between two
+// frames is how long the last batch took to draw, so a slow frame halves the batch and a quick one grows it, between
+// FEWEST and MOST. The writes of one batch also stop after BUDGET_MS, whatever the size.
+const FIRST = 100;
+const FEWEST = 25;
+const MOST = 400;
+const BUDGET_MS = 8;
+const SLOW_FRAME_MS = 33;
+const QUICK_FRAME_MS = 20;
 const nextFrame = (fn) =>
   typeof requestAnimationFrame === 'function' ? requestAnimationFrame(fn) : setTimeout(fn, 16);
 const cancelFrame = (id) => (typeof cancelAnimationFrame === 'function' ? cancelAnimationFrame(id) : clearTimeout(id));
@@ -260,14 +270,15 @@ export const IntegrationGrid = React.forwardRef(function IntegrationGrid(
       root.querySelectorAll('.ef-integrations__group').forEach((section) => {
         section.style.setProperty('--ef-integrations-rows', String(Math.ceil(Number(section.dataset.count) / cols)));
       });
-      // The height of one row: the tallest item of the first row of the first group on screen, once drawn, plus the gap.
+      // The height of one row: the tallest drawn tile of the first row of the first group on screen, plus the gap. Asking
+      // a tile for its height draws it even when its item has not been drawn yet.
       cancelFrame(measure);
       measure = nextFrame(() => {
         const section = [...root.querySelectorAll('.ef-integrations__group')].find(
           (s) => !s.hidden && s.getBoundingClientRect().top < window.innerHeight,
         );
         const row = section ? [...section.querySelectorAll('.ef-integrations__item:not([hidden])')].slice(0, cols) : [];
-        const tallest = Math.max(0, ...row.map((li) => li.offsetHeight));
+        const tallest = Math.max(0, ...row.map((li) => li.firstElementChild?.offsetHeight ?? 0));
         if (tallest > 0) root.style.setProperty('--ef-integrations-row', `${tallest + 12}px`);
       });
     };
@@ -283,7 +294,7 @@ export const IntegrationGrid = React.forwardRef(function IntegrationGrid(
   }, [items, sections]);
 
   // The filter, applied to the elements already in the page. Groups first (one attribute each, from the tally), then the
-  // items whose state changes, in page order so the top of the list is right first, at most CHUNK per frame.
+  // items whose state changes, in page order so the top of the list is right first, one batch per frame.
   React.useEffect(() => {
     const root = rootRef.current;
     if (!root) return undefined;
@@ -299,12 +310,18 @@ export const IntegrationGrid = React.forwardRef(function IntegrationGrid(
     }
     let at = 0;
     let frame = 0;
-    const step = () => {
-      const end = Math.min(todo.length, at + CHUNK);
-      for (; at < end; at += 1) todo[at].hidden = !todo[at].hidden;
+    let size = FIRST;
+    let last = 0;
+    const step = (now) => {
+      if (last && now - last > SLOW_FRAME_MS) size = Math.max(FEWEST, size >> 1);
+      else if (last && now - last < QUICK_FRAME_MS) size = Math.min(MOST, size + (size >> 1));
+      last = now;
+      const start = performance.now();
+      const end = Math.min(todo.length, at + size);
+      for (; at < end && performance.now() - start < BUDGET_MS; at += 1) todo[at].hidden = !todo[at].hidden;
       if (at < todo.length) frame = nextFrame(step);
     };
-    step();
+    step(0);
     return () => cancelFrame(frame);
   }, [view, deferredGroup, sections]);
 
