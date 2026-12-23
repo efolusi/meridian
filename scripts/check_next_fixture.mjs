@@ -68,7 +68,7 @@ try {
   if (build.status !== 0) {
     console.error(output.slice(-4000));
     throw new Error(
-      "next build failed: a module without the 'use client' directive may use client-only React, or the entries do not resolve",
+      "next build failed: a module without the 'use client' directive may use client-only React, the entries do not resolve, or a page passes an icon name with no IconNames above it (the prerender error above names it)",
     );
   }
   // The prerendered /light page and the stylesheets it links.

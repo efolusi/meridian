@@ -13,6 +13,7 @@ import { Stat } from '@efolusi/meridian/data/Stat.js';
 import { StatusDot } from '@efolusi/meridian/data/StatusDot.js';
 import { Skeleton } from '@efolusi/meridian/data/Skeleton.js';
 import { Button } from '@efolusi/meridian/forms/Button.js';
+import { plusGlyph } from '@efolusi/meridian/icons/plus.js';
 
 export default function Page() {
   return (
@@ -27,7 +28,7 @@ export default function Page() {
         <Skeleton />
         <Stat label="Runs" value="12" />
         <Alert>Rendered on the server</Alert>
-        <IconButton icon="plus" label="Add" />
+        <IconButton icon={plusGlyph} label="Add" />
         <Button>Client component as an element</Button>
       </Card>
     </main>
