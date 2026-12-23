@@ -2,6 +2,7 @@
 import React from 'react';
 import { Icon } from '../icons/Icon.jsx';
 import { injectEfCss, mergeRefs, styleRef } from '../runtime/runtime.jsx';
+import { checkGlyph, chevronDownGlyph, chevronUpGlyph, circleAlertGlyph, copyGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
 .ef-code__less{display:flex;justify-content:center;padding:0 0 var(--space-2)}
 .ef-code{position:relative;background:var(--surface-code);color:var(--text-code);border:1px solid var(--border-code);border-radius:var(--radius-md);overflow:hidden}
@@ -79,7 +80,7 @@ export function CodeBlock({ lang, title, children, maxHeight, clip, clipHeight =
           className={`ef-code__copy${copied !== 'idle' ? ' ef-code__copy--' + copied : ''}`}
           onClick={copy}
         >
-          <Icon name={copied === 'done' ? 'check' : copied === 'failed' ? 'circle-alert' : 'copy'} size={12} />
+          <Icon name={copied === 'done' ? checkGlyph : copied === 'failed' ? circleAlertGlyph : copyGlyph} size={12} />
           {copied === 'done' ? 'Copied' : copied === 'failed' ? 'Copy failed' : 'Copy'}
         </button>
         <span className="ef-code__sr" role="status">
@@ -99,7 +100,7 @@ export function CodeBlock({ lang, title, children, maxHeight, clip, clipHeight =
           {full !== null && full > clipHeight && !open ? (
             <div className="ef-code__fade">
               <button type="button" className="ef-code__more" onClick={() => setOpen(true)}>
-                <Icon name="chevron-down" size={12} />
+                <Icon name={chevronDownGlyph} size={12} />
                 Show all
               </button>
             </div>
@@ -107,7 +108,7 @@ export function CodeBlock({ lang, title, children, maxHeight, clip, clipHeight =
           {open && full !== null && full > clipHeight ? (
             <div className="ef-code__less">
               <button type="button" className="ef-code__more" onClick={() => setOpen(false)}>
-                <Icon name="chevron-up" size={12} />
+                <Icon name={chevronUpGlyph} size={12} />
                 Collapse
               </button>
             </div>

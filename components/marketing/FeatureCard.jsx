@@ -2,6 +2,7 @@
 import React from 'react';
 import { injectEfCss } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
+import { arrowRightGlyph } from '../runtime/glyphs.jsx';
 
 // The card of the approved product pages: 22px corners, the small shadow, 32px padding (24px on a phone), a 48px icon disc
 // in the accent tint with 14px corners (--radius-disc) and a 22px glyph (--icon-disc).
@@ -81,7 +82,7 @@ export const FeatureCard = React.forwardRef(function FeatureCard(
       <Heading className="ef-feature-card__title">{title}</Heading>
       {body ? <p className="ef-feature-card__body">{body}</p> : null}
       {children}
-      {cta ? <span className="ef-feature-card__cta">{cta}<Icon name="arrow-right" size={16} /></span> : null}
+      {cta ? <span className="ef-feature-card__cta">{cta}<Icon name={arrowRightGlyph} size={16} /></span> : null}
     </Root>
   );
 });

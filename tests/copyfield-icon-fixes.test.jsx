@@ -66,7 +66,8 @@ describe('Icon', () => {
     expect(readFileSync('scripts/build_npm.mjs', 'utf8')).toContain("'scripts', 'npm', 'Icon.js'");
     for (const inline of [npm, registry]) expect(inline).toContain('console.warn');
     expect(registry).toContain('SVGS[name]');
-    expect(npm).toContain('registered.get(name)');
+    // the npm Icon throws on the server and in development, and warns in a production browser
+    expect(npm).toContain('throw new Error(message)');
   });
 
   it('does not inject a 200 response that is not an SVG, such as an SPA index.html', async () => {

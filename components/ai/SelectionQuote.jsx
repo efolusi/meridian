@@ -2,6 +2,7 @@
 import React from 'react';
 import { injectEfCss, mergeRefs, styleRef, useIsoLayoutEffect } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
+import { cornerUpLeftGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
 .ef-selq{position:relative}
 .ef-selq__bar{position:absolute;z-index:30;display:inline-flex;align-items:center;gap:var(--space-0-5);padding:var(--space-1);border:1px solid var(--border-default);border-radius:var(--radius-md);background:var(--surface-card);box-shadow:var(--shadow-lg);user-select:none;visibility:hidden}
@@ -12,7 +13,7 @@ const CSS = `
 .ef-selq__sep{width:1px;height:16px;background:var(--border-default);margin:0 var(--space-1)}
 .ef-selq__btn:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
-export function SelectionQuote({ children, actions = [{ id: 'quote', label: 'Quote', icon: 'corner-up-left' }], onAction, style, className, ...rest }) {
+export function SelectionQuote({ children, actions = [{ id: 'quote', label: 'Quote', icon: cornerUpLeftGlyph }], onAction, style, className, ...rest }) {
   injectEfCss('ef-css-selq', CSS);
   const contRef = React.useRef(null);
   const barRef = React.useRef(null);

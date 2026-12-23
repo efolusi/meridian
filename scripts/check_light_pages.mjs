@@ -1,19 +1,23 @@
 // Real Chromium: a page on base.css plus the CSS files of its components looks the same as the page on styles.css.
 //
 // Every site demo (site/examples/*.jsx) is rendered on the server from the npm build (dist/), once, with no script on
-// the page: the server-rendered page a browser shows before any JavaScript runs. Each example group then loads twice:
-//   - full:  styles.css, the one-line choice;
-//   - light: base.css and the CSS file of each component the group's demos use (a <link> each, so a file that two
-//            components import loads twice, the case of a page that imports a component twice).
-// Each pair is captured in light and dark at 1280 px, and in light at 390 and 320 px, and compared pixel by pixel; a
-// group that differs is named with the demo whose box differs. Two more pages:
+// the page: the server-rendered page a browser shows before any JavaScript runs. A demo that fails to render there
+// fails the check. Each example group then loads five ways, each compared pixel by pixel with the first:
+//   - full:     styles.css, the one-line choice;
+//   - light:    base.css, then the CSS file of each component the group's demos use (a <link> each, so a file that two
+//               components import loads twice, the case of a page that imports a component twice);
+//   - reversed: the same files with base.css last, as when a layout imports a component before its global stylesheet;
+//   - full and reversed again, each with a Tailwind-style preflight layer (`@layer base`) between them and base.css:
+//     every component file opens with the layer order of tokens/layers.css, so preflight stays below meridian.
+// Each is captured in light and dark at 1280 px, and in light at 390 and 320 px; a group that differs is named with
+// the demo whose box differs. Two more pages:
 //   - a second component later: a page on base.css and SkipLink.css that gains Button.css and a Button after load
 //     looks the same as the same markup on styles.css;
 //   - strict CSP: a page of components on base.css and their CSS files, served with `style-src 'self'`, shows no
 //     violation and its Button takes its CSS.
-// It also renders every demo without <IconNames>, each in a process of its own that imports only the modules the demo
-// uses, as a page does, and fails on an icon a component drew by a name it did not register: a name the demo's own
-// source does not pass (the build registers the names a component quotes; this catches one it missed).
+// It also renders every demo in a process of its own that imports only the modules the demo uses, as a page does, under
+// an <IconNames> that notes every name asked of it, and fails on a name the demo's own source does not pass: a
+// component that draws an icon by name instead of passing its glyph.
 //
 //   node scripts/build_npm.mjs && node scripts/check_light_pages.mjs [playwright entrypoint]
 // EXECUTABLE_PATH picks the browser; SHOTS=<dir> keeps the pictures and the diffs.
@@ -87,27 +91,30 @@ function renderDemo(d) {
   return renderToString(React.createElement(IconNames, null, el));
 }
 
-// One demo alone: a fresh process imports only the modules of the components it uses (their deep paths), renders it
-// without <IconNames> and prints the warnings. In one process the barrel's registrations would cover for each other.
+// One demo alone: a fresh process imports only the modules of the components it uses (their deep paths) and renders it
+// under an IconNames whose map notes each name asked of it. The names a component asks for are names it should not pass.
 const ALONE = `
 import { createRequire } from 'node:module';
 const require = createRequire(process.env.ROOT + '/package.json');
 const React = require('react');
 const { renderToString } = require('react-dom/server');
 const Babel = require('@babel/standalone');
+const { iconNamesContext } = await import(process.env.ROOT + '/dist/icons/Icon.js');
+const { SVGS } = await import(process.env.ROOT + '/dist/icons/_svg.js');
 const d = JSON.parse(process.env.DEMO);
 const ns = {};
 for (const [name, file] of d.modules) ns[name] = (await import(process.env.ROOT + '/dist/' + file + '.js'))[name];
-const warned = [];
-console.warn = (...a) => warned.push(a.join(' '));
+const asked = [];
+const names = new Proxy(SVGS, { getOwnPropertyDescriptor(t, k) { asked.push(String(k)); return Reflect.getOwnPropertyDescriptor(t, k); } });
 console.error = () => {};
 try {
   const js = Babel.transform(d.code, { presets: ['react'] }).code;
-  renderToString(React.createElement(new Function('React', 'window', js + '\\nreturn ' + d.exp + ';')(React, { ${NS}: ns })));
-} catch {}
-process.stdout.write(JSON.stringify(warned));
+  const el = React.createElement(new Function('React', 'window', js + '\\nreturn ' + d.exp + ';')(React, { ${NS}: ns }));
+  renderToString(React.createElement(iconNamesContext.Provider, { value: names }, el));
+} catch (e) { asked.push('(threw: ' + String(e.message || e).split('\\n')[0] + ')'); }
+process.stdout.write(JSON.stringify(asked));
 `;
-function warningsAlone(d) {
+function namesAskedAlone(d) {
   const r = spawnSync(process.execPath, ['--input-type=module', '-e', ALONE], {
     encoding: 'utf8',
     env: {
@@ -136,20 +143,29 @@ for (const d of demos) {
   } finally {
     console.error = origError;
   }
-  for (const w of warningsAlone(d)) {
-    const m = /<Icon name="([^"]+)"> draws nothing/.exec(w);
-    if (m && !new RegExp(`['"]${m[1]}['"]`).test(d.code)) missedIcons.push(`${d.group}#${d.exp}: ${m[1]}`);
-  }
+  for (const name of new Set(namesAskedAlone(d)))
+    if (!new RegExp(`['"]${name.replace(/[^a-z0-9-]/g, '')}['"]`).test(d.code) || name.startsWith('('))
+      missedIcons.push(`${d.group}#${d.exp}: ${name}`);
 }
 if (missedIcons.length)
-  problems.push(`icons a component drew by name without its glyph:\n    ${missedIcons.join('\n    ')}`);
+  problems.push(`icons a component drew by name instead of passing its glyph:\n    ${missedIcons.join('\n    ')}`);
+if (failedToRender.length)
+  problems.push(`demos that do not render on the server:\n    ${failedToRender.join('\n    ')}`);
 const rendered = demos.filter((d) => d.html !== undefined);
 
 const PAGE_CSS =
   'body{margin:0;font-family:var(--font-sans);background:var(--surface-page);color:var(--text-primary)}' +
   '.demo{border-bottom:1px solid var(--border-default);padding:18px 22px}' +
   '.demo h4{margin:0 0 10px;font:600 12px var(--font-mono);color:var(--text-muted)}';
-const links = (hrefs) => hrefs.map((h) => `<link rel="stylesheet" href="/dist/${h}">`).join('');
+const links = (hrefs) =>
+  hrefs.map((h) => `<link rel="stylesheet" href="${h.startsWith('/') ? h : `/dist/${h}`}">`).join('');
+// What Tailwind's preflight does to the elements a component styles, in the layer Tailwind v4 puts it in.
+const PREFLIGHT =
+  '@layer base{*,::after,::before{box-sizing:border-box;border:0 solid;margin:0;padding:0}' +
+  'button,input,select,textarea{font:inherit;color:inherit;background-color:transparent;border-radius:0}' +
+  'a{color:inherit;text-decoration:inherit}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}ol,ul{list-style:none}' +
+  'img,svg{display:block;vertical-align:middle}}';
+const VARIANTS = ['light', 'reversed', 'full-preflight', 'reversed-preflight'];
 const doc = (theme, sheets, body) =>
   `<!doctype html><html lang="en" data-theme="${theme}"><head><meta charset="utf-8"><title>light pages</title>` +
   `<meta name="viewport" content="width=device-width,initial-scale=1"><style>${PAGE_CSS}\n${CAPTURE_CSS}</style>${links(sheets)}</head><body>${body}</body></html>`;
@@ -168,6 +184,11 @@ for (const group of groups) {
   for (const { theme } of MODES) {
     pages.set(`/full/${group}-${theme}.html`, { html: doc(theme, ['styles.css'], body) });
     pages.set(`/light/${group}-${theme}.html`, { html: doc(theme, ['base.css', ...own], body) });
+    pages.set(`/reversed/${group}-${theme}.html`, { html: doc(theme, [...own, 'base.css'], body) });
+    pages.set(`/full-preflight/${group}-${theme}.html`, { html: doc(theme, ['styles.css', '/preflight.css'], body) });
+    pages.set(`/reversed-preflight/${group}-${theme}.html`, {
+      html: doc(theme, [...own, '/preflight.css', 'base.css'], body),
+    });
   }
 }
 // A second component later, and strict CSP.
@@ -226,6 +247,7 @@ try {
       const { html, headers } = pages.get(p);
       return route.fulfill({ status: 200, contentType: 'text/html', body: html, headers });
     }
+    if (p === '/preflight.css') return route.fulfill({ status: 200, contentType: 'text/css', body: PREFLIGHT });
     if (p.startsWith('/dist/')) {
       const file = path.join(DIST, p.slice(6));
       if (file.startsWith(DIST) && fs.existsSync(file))
@@ -250,7 +272,7 @@ try {
   const compare = async (label, a, b, file) => {
     compared += 1;
     if (a.width !== b.width || a.height !== b.height)
-      return `${label}: size ${a.width}x${a.height} on styles.css, ${b.width}x${b.height} on base.css and its components`;
+      return `${label}: size ${a.width}x${a.height} on styles.css, ${b.width}x${b.height} on the component files`;
     const diff = new PNG({ width: a.width, height: a.height });
     const n = pixelmatch(a.data, b.data, diff.data, a.width, a.height, { threshold: 0.1 });
     if (!n) return '';
@@ -260,20 +282,30 @@ try {
   for (const group of groups) {
     for (const { theme, width } of MODES) {
       const file = `${group}-${theme}-${width}`;
+      const boxes = () =>
+        page.$$eval('[data-demo]', (els) => els.map((e) => [e.dataset.demo, e.getBoundingClientRect().height]));
       const a = await shoot(page, `/full/${group}-${theme}.html`, width);
-      const boxesA = await page.$$eval('[data-demo]', (els) =>
-        els.map((e) => [e.dataset.demo, e.getBoundingClientRect().height]),
-      );
-      const b = await shoot(page, `/light/${group}-${theme}.html`, width);
-      const boxesB = await page.$$eval('[data-demo]', (els) =>
-        els.map((e) => [e.dataset.demo, e.getBoundingClientRect().height]),
-      );
+      const boxesA = await boxes();
       save(`${file}-full.png`, a);
-      save(`${file}-light.png`, b);
-      const problem = await compare(`${group} ${theme} ${width}px`, a, b, file);
-      if (problem) {
-        const moved = boxesA.filter(([, h], i) => boxesB[i] && boxesB[i][1] !== h).map(([d]) => d);
-        problems.push(`${problem}${moved.length ? ` (demos whose box differs: ${moved.join(', ')})` : ''}`);
+      let pre = null;
+      for (const variant of VARIANTS) {
+        // the preflight variants compare with the full page under the same preflight
+        if (variant === 'full-preflight') {
+          pre = await shoot(page, `/full-preflight/${group}-${theme}.html`, width);
+          continue;
+        }
+        const base = variant === 'reversed-preflight' ? pre : a;
+        const b = await shoot(page, `/${variant}/${group}-${theme}.html`, width);
+        const boxesB = await boxes();
+        save(`${file}-${variant}.png`, b);
+        const problem = await compare(`${group} ${theme} ${width}px ${variant}`, base, b, `${file}-${variant}`);
+        if (problem) {
+          const moved =
+            variant === 'reversed-preflight'
+              ? []
+              : boxesA.filter(([, h], i) => boxesB[i] && boxesB[i][1] !== h).map(([d]) => d);
+          problems.push(`${problem}${moved.length ? ` (demos whose box differs: ${moved.join(', ')})` : ''}`);
+        }
       }
     }
   }
@@ -291,14 +323,12 @@ try {
 }
 
 console.log(
-  `light pages: ${rendered.length}/${demos.length} demos rendered on the server, ${groups.length} groups, ${compared} picture pairs compared` +
-    (failedToRender.length ? `; not rendered on the server (they need a browser): ${failedToRender.length}` : ''),
+  `light pages: ${rendered.length}/${demos.length} demos rendered on the server, ${groups.length} groups, ${compared} picture pairs compared`,
 );
-if (failedToRender.length) console.log(`  ${failedToRender.join('\n  ')}`);
 if (problems.length) {
   console.error(`light pages:\n  ${problems.join('\n  ')}`);
   process.exit(1);
 }
 console.log(
-  "light pages: base.css plus the components' CSS looks the same as styles.css; strict CSP and a later import hold",
+  "light pages: base.css plus the components' CSS looks the same as styles.css, in either order and under a preflight layer; strict CSP and a later import hold",
 );

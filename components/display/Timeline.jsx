@@ -2,6 +2,7 @@
 import React from 'react';
 import { Icon } from '../icons/Icon.jsx';
 import { injectEfCss } from '../runtime/runtime.jsx';
+import { checkGlyph, circleGlyph, triangleAlertGlyph, xGlyph } from '../runtime/glyphs.jsx';
 
 const CSS = `
 .ef-timeline{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
@@ -23,7 +24,7 @@ const CSS = `
 .ef-timeline--compact .ef-timeline__content{padding-bottom:var(--space-3)}
 `;
 
-const TONE_ICONS = { success: 'check', warning: 'triangle-alert', danger: 'x' };
+const TONE_ICONS = { success: checkGlyph, warning: triangleAlertGlyph, danger: xGlyph };
 
 export function Timeline({ items = [], compact = false, style, className, ...rest }) {
   injectEfCss('ef-css-timeline', CSS);
@@ -31,7 +32,7 @@ export function Timeline({ items = [], compact = false, style, className, ...res
     <ol {...rest} className={`ef-timeline${compact ? ' ef-timeline--compact' : ''}${className ? ' ' + className : ''}`} style={style}>
       {items.map((item, index) => {
         const tone = ['success', 'warning', 'danger'].includes(item.tone) ? item.tone : 'neutral';
-        const icon = item.icon || TONE_ICONS[tone] || 'circle';
+        const icon = item.icon || TONE_ICONS[tone] || circleGlyph;
         return (
           <li key={item.id ?? index} className={`ef-timeline__item ef-timeline__item--${tone}`}>
             <span className="ef-timeline__rail" aria-hidden="true">

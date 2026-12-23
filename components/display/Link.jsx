@@ -2,6 +2,7 @@
 import React from 'react';
 import { Icon } from '../icons/Icon.jsx';
 import { injectEfCss } from '../runtime/runtime.jsx';
+import { arrowRightGlyph, arrowUpRightGlyph } from '../runtime/glyphs.jsx';
 // A link in running text is underlined, always: the link colour is 2.43:1 against the body ink in light and
 // 1.88:1 in dark, under the 3:1 that lets colour alone mark it (WCAG 1.4.1). Hover deepens the hue and keeps
 // the underline. The standalone call to action (alone, with an arrow) and the quiet variant (navigation and footers,
@@ -23,7 +24,7 @@ export function Link({ href = '#', external, icon, variant = 'default', standalo
       className={`ef-link${variant === 'quiet' ? ' ef-link--quiet' : ''}${standalone ? ' ef-link--standalone' : ''}${className ? ' ' + className : ''}`} style={style} {...rest}>
       {icon ? <Icon name={icon} size={16} /> : null}
       {children}
-      {external ? <Icon name="arrow-up-right" size={12} /> : standalone ? <Icon name="arrow-right" size={16} /> : null}
+      {external ? <Icon name={arrowUpRightGlyph} size={12} /> : standalone ? <Icon name={arrowRightGlyph} size={16} /> : null}
     </a>
   );
 }

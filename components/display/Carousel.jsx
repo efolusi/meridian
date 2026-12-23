@@ -3,6 +3,7 @@ import React from 'react';
 import { injectEfCss, prefersReducedMotion } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { useDirection } from './Direction.jsx';
+import { chevronDownGlyph, chevronLeftGlyph, chevronRightGlyph, chevronUpGlyph } from '../runtime/glyphs.jsx';
 
 const CSS = `
 .ef-carousel{position:relative}
@@ -176,7 +177,7 @@ function CarouselButton({ kind, className, children, ...props }, ref) {
   const disabled = previous ? !ctx?.api.canScrollPrev() : !ctx?.api.canScrollNext();
   const vertical = ctx?.orientation === 'vertical';
   const rtl = ctx?.direction === 'rtl';
-  const icon = vertical ? (previous ? 'chevron-up' : 'chevron-down') : (previous !== rtl ? 'chevron-left' : 'chevron-right');
+  const icon = vertical ? (previous ? chevronUpGlyph : chevronDownGlyph) : (previous !== rtl ? chevronLeftGlyph : chevronRightGlyph);
   return <button {...props} ref={ref} type="button" disabled={props.disabled || disabled} aria-label={props['aria-label'] || (previous ? 'Previous slide' : 'Next slide')} data-slot={`carousel-${kind}`} className={`ef-carousel__nav ef-carousel__nav--${kind}${className ? ' ' + className : ''}`} onClick={event => { props.onClick?.(event); if (!event.defaultPrevented) previous ? ctx?.api.scrollPrev() : ctx?.api.scrollNext(); }}>{children || <Icon name={icon} size={16} />}</button>;
 }
 export const CarouselPrevious = React.forwardRef((props, ref) => CarouselButton({ ...props, kind: 'previous' }, ref));

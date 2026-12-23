@@ -7,6 +7,8 @@ const data = JSON.parse(readFileSync('site/sizes.json', 'utf8'))
 const componentModules = readdirSync('components')
   .filter((g) => statSync('components/' + g).isDirectory())
   .flatMap((g) => readdirSync('components/' + g).filter((f) => f.endsWith('.jsx')).map((f) => `${g}/${f.replace(/\.jsx$/, '.js')}`))
+  // the sources' module of every glyph is not shipped; the package has one module per icon
+  .filter((m) => m !== 'runtime/glyphs.js')
   .sort()
 
 describe('per-component size table', () => {

@@ -3,6 +3,7 @@ import React from 'react';
 import { Icon } from '../icons/Icon.jsx';
 import { IconButton } from '../forms/IconButton.jsx';
 import { injectEfCss } from '../runtime/runtime.jsx';
+import { xGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
 .ef-banner{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-2) var(--space-4);font-size:var(--text-sm);border-bottom:1px solid var(--border-default)}
 .ef-banner--neutral{background:var(--surface-sunken);color:var(--text-primary)}
@@ -25,7 +26,7 @@ export function Banner({ tone = 'neutral', icon, action, onDismiss, children, st
       {icon ? <span className="ef-banner__icon"><Icon name={icon} size={16} /></span> : null}
       <span className="ef-banner__text">{children}</span>
       {action || null}
-      {onDismiss ? <IconButton icon="x" label="Dismiss" size="sm" onClick={onDismiss} /> : null}
+      {onDismiss ? <IconButton icon={xGlyph} label="Dismiss" size="sm" onClick={onDismiss} /> : null}
     </div>
   );
 }

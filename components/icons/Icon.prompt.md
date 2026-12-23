@@ -6,7 +6,7 @@ Renders one of the 117 glyphs shipped in `assets/icons/` (114 curated Lucide ico
 <Icon name="trash-2" size={16} title="Delete" />
 ```
 
-In the npm package, a page ships only the icons it uses: import each as a glyph and pass it where a name goes, in `Icon` and in every icon prop (`iconLeft`, `icon`, …). A name draws under `<IconNames>`, put once around the app, which brings every glyph.
+In the npm package, a page ships only the icons it uses: import each as a glyph and pass it where a name goes, in `Icon` and in every icon prop (`iconLeft`, `icon`, …). A name draws only under `<IconNames>`, put once around the app, which brings every glyph; without it a name throws while rendering on the server and in development.
 
 ```jsx
 import { checkGlyph } from '@efolusi/meridian/icons/check.js';

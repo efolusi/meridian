@@ -3,6 +3,7 @@ import React from 'react';
 import { injectEfCss, mergeRefs, styleRef } from '../runtime/runtime.jsx';
 import { Checkbox } from '../forms/Checkbox.jsx';
 import { Icon } from '../icons/Icon.jsx';
+import { chevronDownGlyph, chevronUpGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
 .ef-table-wrap{max-width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
 .ef-table-wrap--sticky{overflow-y:auto}
@@ -174,7 +175,7 @@ export const Table = React.forwardRef(function Table({
                   <button type="button" className={`ef-table__sort${on ? ' ef-table__sort--on' : ''}`} onClick={() => toggleSort(c.key)}>
                     {c.label}
                     <span className="ef-table__sort__i">
-                      <Icon name={on && sort.direction === 'desc' ? 'chevron-down' : 'chevron-up'} size={12} />
+                      <Icon name={on && sort.direction === 'desc' ? chevronDownGlyph : chevronUpGlyph} size={12} />
                     </span>
                   </button>
                 ) : c.label}

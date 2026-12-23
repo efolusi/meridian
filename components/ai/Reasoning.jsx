@@ -2,6 +2,7 @@
 import React from 'react';
 import { injectEfCss } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
+import { brainGlyph, chevronDownGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
 .ef-reasoning{border:1px solid var(--border-default);border-radius:var(--radius-md);background:var(--surface-subtle);overflow:hidden}
 .ef-reasoning__head{display:flex;align-items:center;gap:var(--space-2);width:100%;padding:var(--space-2) var(--space-3);border:none;background:none;cursor:pointer;text-align:start;font-family:var(--font-sans);font-size:var(--text-sm);font-weight:500;color:var(--text-secondary);transition:background-color var(--dur-fast) var(--ease-enter)}
@@ -26,9 +27,9 @@ export function Reasoning({ streaming, duration, defaultOpen, open, onOpenChange
   return (
     <div {...rest} className={`ef-reasoning${isOpen ? ' ef-reasoning--open' : ''}${streaming ? ' ef-reasoning--streaming' : ''}${className ? ' ' + className : ''}`} style={style}>
       <button type="button" className="ef-reasoning__head" aria-expanded={isOpen} onClick={flip}>
-        <span className="ef-reasoning__glyph"><Icon name="brain" size={16} /></span>
+        <span className="ef-reasoning__glyph"><Icon name={brainGlyph} size={16} /></span>
         {head}
-        <span className="ef-reasoning__chev"><Icon name="chevron-down" size={16} /></span>
+        <span className="ef-reasoning__chev"><Icon name={chevronDownGlyph} size={16} /></span>
       </button>
       {isOpen ? <div className="ef-reasoning__body">{children}</div> : null}
     </div>

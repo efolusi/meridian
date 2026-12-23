@@ -2,6 +2,7 @@
 import React from 'react';
 import { Icon } from '../icons/Icon.jsx';
 import { injectEfCss, styleRef } from '../runtime/runtime.jsx';
+import { checkGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
 .ef-tilegroup{display:grid;grid-template-columns:repeat(var(--ef-tile-columns,3),minmax(0,1fr));gap:var(--space-3)}
 .ef-tile{overflow-wrap:break-word;position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-2);padding:var(--space-4);border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--surface-card);cursor:pointer;text-align:start;font-family:var(--font-sans);color:var(--text-primary);transition:border-color var(--dur-fast) var(--ease-enter),background var(--dur-fast) var(--ease-enter)}
@@ -25,7 +26,7 @@ export function ButtonTile({ icon, title, description, selected, disabled, onCli
       {icon ? <span className="ef-tile__icon"><Icon name={icon} size={20} /></span> : null}
       <span className="ef-tile__title">{title}</span>
       {description ? <span className="ef-tile__desc">{description}</span> : null}
-      <span className="ef-tile__check"><Icon name="check" size={12} strokeWidth={3} /></span>
+      <span className="ef-tile__check"><Icon name={checkGlyph} size={12} strokeWidth={3} /></span>
     </button>
   );
 }

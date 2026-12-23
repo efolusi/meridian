@@ -2,6 +2,7 @@
 import React from 'react';
 import { injectEfCss } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
+import { checkGlyph, chevronDownGlyph, listTodoGlyph, loaderCircleGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
 .ef-todo{border:1px solid var(--border-default);border-radius:var(--radius-md);background:var(--surface-card);font-family:var(--font-sans)}
 .ef-todo__head{display:flex;align-items:center;gap:var(--space-2);width:100%;padding:var(--space-3) var(--space-4);border:none;background:none;cursor:pointer;text-align:start;font-family:inherit;transition:background-color var(--dur-fast) var(--ease-enter)}
@@ -32,10 +33,10 @@ export function Todo({ title = 'Tasks', items = [], defaultOpen = true, style, c
   return (
     <div {...rest} className={`ef-todo${open ? ' ef-todo--open' : ''}${className ? ' ' + className : ''}`} style={style}>
       <button type="button" className="ef-todo__head" aria-expanded={open} onClick={() => setOpen(!open)}>
-        <span className="ef-todo__glyph"><Icon name="list-todo" size={16} /></span>
+        <span className="ef-todo__glyph"><Icon name={listTodoGlyph} size={16} /></span>
         <span className="ef-todo__title">{title}</span>
         <span className="ef-todo__count">{done}/{items.length}</span>
-        <span className="ef-todo__chev"><Icon name="chevron-down" size={16} /></span>
+        <span className="ef-todo__chev"><Icon name={chevronDownGlyph} size={16} /></span>
       </button>
       <div className="ef-todo__body"><div className="ef-todo__clip">
         <ul className="ef-todo__list">
@@ -44,8 +45,8 @@ export function Todo({ title = 'Tasks', items = [], defaultOpen = true, style, c
             return (
               <li key={i} className={`ef-todo__item ef-todo__item--${st}`}>
                 <span className="ef-todo__mark" aria-hidden="true">
-                  {st === 'progress' ? <span className="ef-todo__spin"><Icon name="loader-circle" size={16} /></span> : null}
-                  {st === 'done' ? <Icon name="check" size={12} strokeWidth={3} /> : null}
+                  {st === 'progress' ? <span className="ef-todo__spin"><Icon name={loaderCircleGlyph} size={16} /></span> : null}
+                  {st === 'done' ? <Icon name={checkGlyph} size={12} strokeWidth={3} /> : null}
                 </span>
                 <span className="ef-todo__text">{it.label}</span>
               </li>

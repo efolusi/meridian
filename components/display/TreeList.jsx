@@ -2,6 +2,7 @@
 import React from 'react';
 import { Icon } from '../icons/Icon.jsx';
 import { injectEfCss, styleRef } from '../runtime/runtime.jsx';
+import { chevronRightGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
 .ef-tree__spacer{width:13px;flex:none}
 .ef-tree__label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -28,7 +29,7 @@ function Node({ node, depth, open, sel, toggle, select }) {
       <button type="button" className={`ef-tree__row${sel === node.id ? ' ef-tree__row--sel' : ''}`} ref={styleRef({ '--ef-tree-depth': String(depth) })}
         aria-expanded={kids.length ? isOpen : undefined} aria-current={sel === node.id ? 'true' : undefined}
         onClick={() => { if (kids.length) toggle(node.id); select(node.id, node); }}>
-        {kids.length ? <span className={`ef-tree__chev${isOpen ? ' ef-tree__chev--open' : ''}`}><Icon name="chevron-right" size={12} /></span> : <span className="ef-tree__spacer"></span>}
+        {kids.length ? <span className={`ef-tree__chev${isOpen ? ' ef-tree__chev--open' : ''}`}><Icon name={chevronRightGlyph} size={12} /></span> : <span className="ef-tree__spacer"></span>}
         {node.icon ? <span className="ef-tree__icon"><Icon name={node.icon} size={16} /></span> : null}
         <span className="ef-tree__label">{node.label}</span>
         {node.count != null ? <span className="ef-tree__count">{node.count}</span> : null}

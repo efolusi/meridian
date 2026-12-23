@@ -315,7 +315,6 @@
     "tests/ai-safe-url.test.jsx",
     "tests/alert-compatibility.test.jsx",
     "tests/alert-dialog-compatibility.test.jsx",
-    "tests/alert-icons.test.jsx",
     "tests/anchored-align-right.test.jsx",
     "tests/apps-control-wiring.test.mjs",
     "tests/apps-ds-name-collisions.test.mjs",

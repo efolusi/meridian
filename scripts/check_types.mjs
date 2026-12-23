@@ -82,6 +82,32 @@ if (fs.existsSync(path.join(ROOT, 'dist', 'index.d.ts'))) {
   } finally {
     fs.rmSync(probe, { force: true });
   }
+  // An icon is a glyph or a name from assets/icons/: a name that is not there is a type error where it is written,
+  // on Icon and on a component's icon prop alike. @ts-expect-error fails the pass when the error does not come.
+  const icons = path.join(ROOT, '.check-types-icons.ts');
+  fs.writeFileSync(icons, [
+    "import * as React from 'react';",
+    "import { Icon } from './dist/icons/Icon.js';",
+    "import { Button } from './dist/forms/Button.js';",
+    "import { checkGlyph } from './dist/icons/check.js';",
+    'export const ok = [',
+    '  React.createElement(Icon, { name: checkGlyph }),',
+    "  React.createElement(Icon, { name: 'check' }),",
+    '  React.createElement(Button, { iconLeft: checkGlyph }),',
+    '];',
+    '// @ts-expect-error not an icon name',
+    "export const unknown = React.createElement(Icon, { name: 'chekc' });",
+    '// @ts-expect-error not an icon name',
+    "export const unknownProp = React.createElement(Button, { iconLeft: 'chekc' });",
+    '',
+  ].join('\n'));
+  try {
+    failures += run('icon names and glyphs (consumer import)', [
+      ...BASE, '--moduleResolution', 'bundler', '--module', 'esnext', '.check-types-icons.ts',
+    ]);
+  } finally {
+    fs.rmSync(icons, { force: true });
+  }
 } else {
   console.log('dist/ not built — skipping the package barrel pass');
 }

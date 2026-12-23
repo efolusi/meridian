@@ -4,6 +4,7 @@ import { injectEfCss, mergeRefs, styleRefUnder, useIsoLayoutEffect, usePresence 
 import { Icon } from '../icons/Icon.jsx';
 import { Portal, useAnchoredStyle, useHydrated } from './Portal.jsx';
 import { useDirection } from '../display/Direction.jsx';
+import { checkGlyph, chevronRightGlyph, circleGlyph } from '../runtime/glyphs.jsx';
 
 const CSS = `
 .ef-dropdown-menu__content{position:fixed;min-width:128px;max-height:calc(100vh - 16px);overflow:auto;background:color-mix(in srgb,var(--material-tint) calc(var(--material-thick) * 100%),transparent);-webkit-backdrop-filter:blur(var(--material-blur-thick)) saturate(var(--material-saturate));backdrop-filter:blur(var(--material-blur-thick)) saturate(var(--material-saturate));color:var(--text-primary);border:1px solid var(--border-strong);border-radius:var(--radius-md);box-shadow:var(--shadow-md);padding:var(--space-1);z-index:var(--z-popover);animation:ef-dropdown-menu-in var(--dur-base) var(--ease-enter),ef-dropdown-menu-fade var(--dur-fast) var(--ease-enter)}
@@ -189,7 +190,7 @@ export const DropdownMenuCheckboxItem = React.forwardRef(function DropdownMenuCh
   const [inner, setInner] = React.useState(defaultChecked);
   const checked = controlled !== undefined ? controlled : inner;
   const activate = event => { onClick?.(event); if (event.defaultPrevented || disabled) return; const next = !checked; if (controlled === undefined) setInner(next); onCheckedChange?.(next); onSelect?.(event); if (!event.defaultPrevented) root?.setOpen(false); };
-  return <button {...props} ref={ref} type="button" role="menuitemcheckbox" aria-checked={checked} disabled={disabled} data-slot={slot} data-state={checked ? 'checked' : 'unchecked'} data-disabled={disabled ? 'true' : undefined} className={join('ef-dropdown-menu__item', className)} onClick={activate}><span className="ef-dropdown-menu__indicator">{checked ? <Icon name="check" size={16} /> : null}</span>{children}</button>;
+  return <button {...props} ref={ref} type="button" role="menuitemcheckbox" aria-checked={checked} disabled={disabled} data-slot={slot} data-state={checked ? 'checked' : 'unchecked'} data-disabled={disabled ? 'true' : undefined} className={join('ef-dropdown-menu__item', className)} onClick={activate}><span className="ef-dropdown-menu__indicator">{checked ? <Icon name={checkGlyph} size={16} /> : null}</span>{children}</button>;
 });
 
 export function DropdownMenuRadioGroup({ value: controlled, defaultValue = '', onValueChange, children, slot = 'dropdown-menu-radio-group', ...props }) {
@@ -204,7 +205,7 @@ export const DropdownMenuRadioItem = React.forwardRef(function DropdownMenuRadio
   const radio = React.useContext(RadioCtx);
   const checked = radio?.value === value;
   const activate = event => { onClick?.(event); if (event.defaultPrevented || disabled) return; radio?.setValue(value); onSelect?.(event); if (!event.defaultPrevented) root?.setOpen(false); };
-  return <button {...props} ref={ref} type="button" role="menuitemradio" aria-checked={checked} disabled={disabled} data-slot={slot} data-state={checked ? 'checked' : 'unchecked'} data-disabled={disabled ? 'true' : undefined} className={join('ef-dropdown-menu__item', className)} onClick={activate}><span className="ef-dropdown-menu__indicator">{checked ? <Icon name="circle" size={8} /> : null}</span>{children}</button>;
+  return <button {...props} ref={ref} type="button" role="menuitemradio" aria-checked={checked} disabled={disabled} data-slot={slot} data-state={checked ? 'checked' : 'unchecked'} data-disabled={disabled ? 'true' : undefined} className={join('ef-dropdown-menu__item', className)} onClick={activate}><span className="ef-dropdown-menu__indicator">{checked ? <Icon name={circleGlyph} size={8} /> : null}</span>{children}</button>;
 });
 
 export function DropdownMenuSub({ open: controlled, defaultOpen = false, onOpenChange, children }) {
@@ -222,7 +223,7 @@ export const DropdownMenuSubTrigger = React.forwardRef(function DropdownMenuSubT
   const sub = React.useContext(SubCtx);
   const rtl = useDirection() === 'rtl';
   const keyboard = event => { if (!disabled && event.key === (rtl ? 'ArrowLeft' : 'ArrowRight')) { event.preventDefault(); sub?.setOpen(true); requestAnimationFrame(() => menuItems(sub?.contentRef.current)[0]?.focus()); } };
-  return <button {...props} ref={mergeRefs(forwardedRef, sub?.triggerRef)} type="button" role="menuitem" disabled={disabled} data-slot={slot} data-state={sub?.open ? 'open' : 'closed'} data-inset={inset ? 'true' : undefined} data-disabled={disabled ? 'true' : undefined} className={join('ef-dropdown-menu__item', className)} onMouseEnter={() => !disabled && sub?.setOpen(true)} onKeyDown={compose(onKeyDown, keyboard)}>{children}<span className="ef-dropdown-menu__chevron"><Icon name="chevron-right" size={16} /></span></button>;
+  return <button {...props} ref={mergeRefs(forwardedRef, sub?.triggerRef)} type="button" role="menuitem" disabled={disabled} data-slot={slot} data-state={sub?.open ? 'open' : 'closed'} data-inset={inset ? 'true' : undefined} data-disabled={disabled ? 'true' : undefined} className={join('ef-dropdown-menu__item', className)} onMouseEnter={() => !disabled && sub?.setOpen(true)} onKeyDown={compose(onKeyDown, keyboard)}>{children}<span className="ef-dropdown-menu__chevron"><Icon name={chevronRightGlyph} size={16} /></span></button>;
 });
 
 export const DropdownMenuSubContent = React.forwardRef(function DropdownMenuSubContent({ sideOffset = 4, alignOffset = -4, loop = true, className, style, onKeyDown, children, slot = 'dropdown-menu-sub-content', ...props }, forwardedRef) {

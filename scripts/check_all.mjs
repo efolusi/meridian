@@ -31,6 +31,8 @@ const CONSUMER_DIR = process.env.MERIDIAN_CONSUMER_DIR ?? ''
  * JSON file somewhere else also has to move.
  */
 const GENERATORS = [
+  // First: the registry embeds the glyph module it writes.
+  ['node', ['scripts/icon_glyphs.mjs']],
   ['python3', ['scripts/build_registry.py']],
   ['node', ['scripts/build_docs_registry.mjs']],
   ['node', ['scripts/build_adherence_rules.mjs']],
@@ -54,6 +56,7 @@ const GENERATORS = [
  * script did exactly that and passed on a tree it should have rejected.
  */
 const GENERATED_PATHS = [
+  'components/runtime/glyphs.jsx',
   'registry.json',
   'registry/icons/_svg.js',
   'registry/tokens/fonts.css',

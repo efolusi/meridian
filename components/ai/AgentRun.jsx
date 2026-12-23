@@ -2,6 +2,7 @@
 import React from 'react';
 import { injectEfCss } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
+import { checkGlyph, chevronDownGlyph, loaderCircleGlyph, xGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
 .ef-agentrun{display:flex;flex-direction:column}
 .ef-agentrun__step{display:flex;gap:var(--space-3);position:relative}
@@ -41,9 +42,9 @@ export function AgentRun({ steps = [], style, className, ...rest }) {
           <div key={s.id || i} role="listitem" className={`ef-agentrun__step ef-agentrun__step--${st}`}>
             <div className="ef-agentrun__rail">
               <span className="ef-agentrun__dot">
-                {st === 'done' ? <Icon name="check" size={12} />
-                  : st === 'active' ? <span className="ef-agentrun__spin"><Icon name="loader-circle" size={12} /></span>
-                  : st === 'error' ? <Icon name="x" size={12} />
+                {st === 'done' ? <Icon name={checkGlyph} size={12} />
+                  : st === 'active' ? <span className="ef-agentrun__spin"><Icon name={loaderCircleGlyph} size={12} /></span>
+                  : st === 'error' ? <Icon name={xGlyph} size={12} />
                   : <span className="ef-agentrun__pip"></span>}
               </span>
               {i < steps.length - 1 ? <span className="ef-agentrun__line"></span> : null}
@@ -55,7 +56,7 @@ export function AgentRun({ steps = [], style, className, ...rest }) {
                 <React.Fragment>
                   <button type="button" className={`ef-agentrun__toggle${openIds.has(s.id || i) ? ' ef-agentrun__toggle--open' : ''}`} aria-expanded={openIds.has(s.id || i)} onClick={() => flip(s.id || i)}>
                     {openIds.has(s.id || i) ? 'Hide detail' : 'Show detail'}
-                    <span className="ef-agentrun__tchev"><Icon name="chevron-down" size={12} /></span>
+                    <span className="ef-agentrun__tchev"><Icon name={chevronDownGlyph} size={12} /></span>
                   </button>
                   {openIds.has(s.id || i) ? <div className="ef-agentrun__panel">{s.children}</div> : null}
                 </React.Fragment>

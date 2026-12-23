@@ -2,6 +2,7 @@
 import React from 'react';
 import { injectEfCss } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
+import { circleAlertGlyph, imageGlyph, refreshCwGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
 .ef-genimg{position:relative;width:100%;overflow:hidden;border-radius:var(--radius-md);border:1px solid var(--border-default);background:var(--surface-sunken);font-family:var(--font-sans)}
 .ef-genimg--square{aspect-ratio:1}
@@ -45,13 +46,13 @@ export function GeneratedImage({ status = 'complete', src, alt, prompt, aspect =
       <div className="ef-genimg__dark">{s === 'busy' ? <div className="ef-genimg__backdrop"></div> : null}</div>
       <div className="ef-genimg__scrim ef-genimg__scrim--top" aria-hidden="true"></div>
       {prompt ? <div className="ef-genimg__prompt">{prompt}</div> : null}
-      {s === 'queued' ? <div className="ef-genimg__center"><Icon name="image" size={20} /><span>Queued…</span></div> : null}
+      {s === 'queued' ? <div className="ef-genimg__center"><Icon name={imageGlyph} size={20} /><span>Queued…</span></div> : null}
       {s === 'busy' ? <div className="ef-genimg__status">Generating…</div> : null}
       {s === 'danger' ? (
         <div className="ef-genimg__center">
-          <span className="ef-genimg__err"><Icon name="circle-alert" size={20} /></span>
+          <span className="ef-genimg__err"><Icon name={circleAlertGlyph} size={20} /></span>
           <span className="ef-genimg__err">{error || 'Generation failed'}</span>
-          {onRetry ? <button type="button" className="ef-genimg__retry" onClick={onRetry}><Icon name="refresh-cw" size={12} />Retry</button> : null}
+          {onRetry ? <button type="button" className="ef-genimg__retry" onClick={onRetry}><Icon name={refreshCwGlyph} size={12} />Retry</button> : null}
         </div>
       ) : null}
       {actions && actions.length ? (

@@ -2,6 +2,7 @@
 import React from 'react';
 import { injectEfCss, useIsoLayoutEffect } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
+import { moonGlyph, sunGlyph } from '../runtime/glyphs.jsx';
 
 // One theme control for every Efolusi site; the contract is guidelines/theming.md (Theme contract).
 // The switch offers light and dark only. localStorage holds this origin's choice, written
@@ -102,7 +103,7 @@ export function themeInitScript() {
 }
 // theme-contract:end
 
-const ICONS = { light: 'sun', dark: 'moon' };
+const ICONS = { light: sunGlyph, dark: moonGlyph };
 
 const CSS = `
 .ef-theme-toggle{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--control-h-md);height:var(--control-h-md);padding:0;border:0;border-radius:var(--radius-full);background:transparent;color:var(--text-secondary);cursor:pointer;transition:background var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter)}

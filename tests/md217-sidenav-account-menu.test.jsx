@@ -5,6 +5,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { SideNav } from '../components/navigation/SideNav.jsx';
 import { DirectionProvider } from '../components/display/Direction.jsx';
+import { moonGlyph, sunGlyph } from '../components/runtime/glyphs.jsx';
 
 // MD217 (owner, 2026-11-29, from pictures): the account menu of the rail foot can show, in this order, a quiet first line
 // (the email), a Theme row and a Language row (a label on the left, two pills on the right), link rows (Help, Terms,
@@ -452,19 +453,15 @@ describe('the Theme row on Meridian’s own theme contract', () => {
   });
 
   it('swaps the row icon with the theme (sun for light, moon for dark)', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn(
-        async (url) => new Response(`<svg width="24" height="24" data-from="${String(url).split('/').pop()}"></svg>`),
-      ),
-    );
+    // SideNav passes the glyphs; the shapes inside the drawn <svg> say which one it is.
+    const shapes = (glyph) => glyph.svg.slice(glyph.svg.indexOf('>') + 1);
     rail({ account: account([{ kind: 'theme' }]) });
     const menu = open();
-    const drawn = () => menu.querySelector('.ef-sidenav__choice-label svg')?.getAttribute('data-from');
-    await vi.waitFor(() => expect(drawn()).toBe('sun.svg'));
+    const drawn = () => menu.querySelector('.ef-sidenav__choice-label [data-slot="icon"]')?.innerHTML ?? '';
+    await vi.waitFor(() => expect(drawn()).toContain(shapes(sunGlyph)));
     await userEvent.setup().click(within(menu).getByRole('menuitemradio', { name: 'Dark' }));
-    await vi.waitFor(() => expect(drawn()).toBe('moon.svg'));
-    vi.unstubAllGlobals();
+    await vi.waitFor(() => expect(drawn()).toContain(shapes(moonGlyph)));
+    expect(drawn()).not.toContain(shapes(sunGlyph));
   });
 
   it('overrides its words through labels', () => {

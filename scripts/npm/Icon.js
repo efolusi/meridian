@@ -1,46 +1,55 @@
 'use client';
 // The Icon of the npm package: scripts/build_npm.mjs writes it to icons/Icon.js. A page brings only the icons it uses.
 //
-// `name` takes a glyph, imported by itself (`import { checkGlyph } from '@efolusi/meridian/icons/check.js'`), or a
-// name. A name is found under <IconNames> (icons/IconNames.js, every glyph), or among the glyphs the package's own
-// components register for the names they draw themselves (their spinner, chevrons, close mark). Any other name draws
-// nothing and says so once.
+// `name` takes a glyph, imported by itself (`import { checkGlyph } from '@efolusi/meridian/icons/check.js'`); the
+// package's own components pass theirs the same way. A name draws only under <IconNames> (icons/IconNames.js, every
+// glyph), so what a page draws never depends on which other modules happen to be loaded.
+//
+// A name with no <IconNames> above it, or an object that is not a glyph, is a mistake in the page: it throws while
+// rendering on the server and in development, so a prerender, a server render or `next dev` names the glyph to
+// import. A production browser draws nothing and says so once.
 //
 // The markup is the markup of components/icons/Icon.jsx (the CDN Icon) and registry/icons/Icon.jsx (the copy-in
 // Icon); tests/light-pages.test.jsx compares them.
 import React from 'react';
 
 const GLYPH = Symbol.for('@efolusi/meridian:glyph');
-const registered = new Map();
-
-/** Make glyphs findable by name. The build calls it at the top of each component module that draws icons by name. */
-export function registerGlyphs(...glyphs) {
-  for (const glyph of glyphs) registered.set(glyph.name, glyph.svg);
-}
 
 /** The name -> markup map <IconNames> provides; null outside it. */
 export const iconNamesContext = React.createContext(null);
 
 // A glyph made by the package carries the brand, a symbol no JSON or form value can hold. Anything else that is an
-// object draws nothing: its markup would go into the page as HTML.
+// object is refused: its markup would go into the page as HTML.
 function glyphMarkup(value) {
   return value[GLYPH] === true && typeof value.svg === 'string' ? value.svg : '';
 }
 
+function problem(name) {
+  return typeof name === 'string'
+    ? '[meridian] <Icon name="' +
+        name +
+        '"> has no glyph: no <IconNames> is above it. Import the glyph and pass it (import { ' +
+        name.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase()) +
+        "Glyph } from '@efolusi/meridian/icons/" +
+        name +
+        ".js'), or put <IconNames> from '@efolusi/meridian/icons/IconNames.js' around the app."
+    : '[meridian] <Icon> was given ' +
+        (name === undefined || name === null ? 'no icon' : 'an object that is not a Meridian glyph') +
+        '. Pass a glyph imported from @efolusi/meridian/icons/<name>.js.';
+}
+
+// Server render and development throw; a bundler sets NODE_ENV, and with no bundler (no `process`) it is production.
+const strict = () =>
+  typeof window === 'undefined' ||
+  (typeof process !== 'undefined' && process.env && process.env.NODE_ENV !== 'production');
+
 const _warned = new Set();
-function warnMissing(name) {
-  const key = typeof name === 'string' ? name : '[object]';
-  if (_warned.has(key) || typeof console === 'undefined') return;
-  _warned.add(key);
-  console.warn(
-    typeof name === 'string'
-      ? '[meridian] <Icon name="' +
-          name +
-          '"> draws nothing: import its glyph (import { ... } from \'@efolusi/meridian/icons/' +
-          name +
-          ".js') and pass that, or put <IconNames> from '@efolusi/meridian/icons/IconNames.js' around the app to use names. A name that is not in the icon gallery never draws."
-      : '[meridian] <Icon> was given an object that is not a Meridian glyph, so it draws nothing. Pass a glyph imported from @efolusi/meridian/icons/<name>.js.',
-  );
+function refuse(name) {
+  const message = problem(name);
+  if (strict()) throw new Error(message);
+  if (_warned.has(message) || typeof console === 'undefined') return;
+  _warned.add(message);
+  console.warn(message);
 }
 
 const ICON_SCALE = [8, 12, 16, 20, 22, 24, 32];
@@ -62,8 +71,8 @@ export function Icon({ name, size = 16, strokeWidth = 1.5, title, className, sty
   const svg =
     name !== null && typeof name === 'object'
       ? glyphMarkup(name)
-      : (names && Object.hasOwn(names, name) && names[name]) || registered.get(name) || '';
-  if (!svg) warnMissing(name);
+      : (typeof name === 'string' && names && Object.hasOwn(names, name) && names[name]) || '';
+  if (!svg) refuse(name);
   const html = svg
     ? svg
         .replace('width="24"', 'width="' + size + '"')

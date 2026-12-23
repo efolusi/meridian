@@ -118,7 +118,7 @@ export function outsideHoverMedia(text) {
 export function componentFiles() {
   return execFileSync('git', ['ls-files', '-z', 'components'], { cwd: ROOT, encoding: 'utf8' })
     .split('\0')
-    .filter((f) => f.endsWith('.jsx') && f !== 'components/runtime/runtime.jsx');
+    .filter((f) => f.endsWith('.jsx') && !f.startsWith('components/runtime/'));
 }
 
 // The CSS a component injects: the template literals named CSS, CSS_*, and the like.

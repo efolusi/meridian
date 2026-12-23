@@ -7,8 +7,18 @@ import React from 'react';
 import { render, cleanup } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { componentCssFiles, componentModules, ownCss } from '../scripts/component_css.mjs';
-import { glyphExport, glyphFiles, iconNames, quotedIconNames, registrations } from '../scripts/icon_glyphs.mjs';
-import { Icon, iconNamesContext, registerGlyphs } from '../scripts/npm/Icon.js';
+import {
+  SOURCE as GLYPH_SOURCE,
+  glyphExport,
+  glyphFiles,
+  glyphSource,
+  iconNames,
+  namesInIconPositions,
+  readSvgs,
+  splitGlyphImports,
+  usedGlyphs,
+} from '../scripts/icon_glyphs.mjs';
+import * as npmIcon from '../scripts/npm/Icon.js';
 import { Icon as CopyInIcon } from '../registry/icons/Icon.jsx';
 import { SVGS } from '../registry/icons/_svg.js';
 import { Button } from '../components/forms/Button.jsx';
@@ -30,7 +40,7 @@ describe('the CSS file of each component', () => {
 
   it('imports the CSS of the components it draws, by relative path, before its own rules', () => {
     const css = files.get('feedback/Dialog.css');
-    expect(css.split('\n').slice(0, 2)).toEqual([
+    expect(css.split('\n').slice(1, 3)).toEqual([
       '@import "../forms/IconButton.css";',
       '@import "../overlay/Portal.css";',
     ]);
@@ -57,6 +67,15 @@ describe('the CSS file of each component', () => {
     expect([...files.keys()].sort()).toEqual(withComponent.sort());
     expect(files.get('icons/Icon.css')).toBe('/* Icon has no CSS of its own. */\n');
     expect(files.has('runtime/runtime.css')).toBe(false);
+  });
+
+  it('opens with the layer order of tokens/layers.css, so meridian stays above a preflight layer whatever loads first', () => {
+    const order = fs.readFileSync(path.join(ROOT, 'tokens', 'layers.css'), 'utf8').match(/@layer [^;{]+;/)[0];
+    expect(order).toBe('@layer theme,base,tw-preflight,meridian,components,utilities;');
+    for (const [file, css] of files) {
+      if (css.startsWith('/*')) continue;
+      expect(css.split('\n')[0], file).toBe(order);
+    }
   });
 
   it('imports only files that carry a rule', () => {
@@ -92,23 +111,47 @@ describe('one module per icon', () => {
     expect(out.get('icons/check.d.ts')).toContain('export declare const checkGlyph: IconGlyph;');
   });
 
-  it('registers the icon names a component quotes, and none it does not', () => {
-    const button = mods.find((m) => m.id === 'forms/Button').src;
-    expect(quotedIconNames(button, Object.keys(SVGS))).toEqual(
-      expect.arrayContaining(['loader-circle', 'arrow-up-right']),
-    );
-    const skip = mods.find((m) => m.id === 'navigation/SkipLink').src;
-    expect(quotedIconNames(skip, Object.keys(SVGS))).toEqual([]);
-    expect(registrations([])).toBe('');
-    expect(registrations(['check', 'x']).split('\n')).toEqual([
-      "import { registerGlyphs } from '../icons/Icon.js';",
-      "import { checkGlyph } from '../icons/check.js';",
-      "import { xGlyph } from '../icons/x.js';",
-      'registerGlyphs(checkGlyph, xGlyph);',
-    ]);
+  it("keeps the sources' glyph module to the glyphs the components import, with the markup of the name map", () => {
+    const used = usedGlyphs(ROOT);
+    expect(fs.readFileSync(path.join(ROOT, GLYPH_SOURCE), 'utf8')).toBe(glyphSource(readSvgs(ROOT), used));
+    expect(used).toEqual(expect.arrayContaining(['chevron-down', 'loader-circle', 'x']));
+    expect(used.length).toBeLessThan(iconNames(ROOT).length);
+    expect(readSvgs(ROOT)).toEqual(SVGS);
   });
 
-  it('finds no component that builds an icon name at run time, which the scan would miss', () => {
+  it('keeps the IconName type equal to assets/icons/, so an unknown name is a type error', () => {
+    const types = fs.readFileSync(path.join(ROOT, 'components', 'icons', 'Icon.d.ts'), 'utf8');
+    const union = types.slice(
+      types.indexOf('export type IconName ='),
+      types.indexOf(';', types.indexOf('export type IconName =')),
+    );
+    expect([...union.matchAll(/'([a-z0-9-]+)'/g)].map((m) => m[1])).toEqual(iconNames(ROOT));
+    expect(types).toContain('export type IconSource = IconName | IconGlyph;');
+  });
+
+  it("turns a component's import of the glyph module into one import per icon module, and refuses a name that is no glyph", () => {
+    const src = "import React from 'react';\nimport { chevronDownGlyph, xGlyph } from '../runtime/glyphs.jsx';\n";
+    expect(splitGlyphImports(src, iconNames(ROOT))).toBe(
+      "import React from 'react';\nimport { chevronDownGlyph } from '../icons/chevron-down.js';\nimport { xGlyph } from '../icons/x.js';\n",
+    );
+    expect(() => splitGlyphImports("import { nopeGlyph } from '../runtime/glyphs.jsx';", iconNames(ROOT))).toThrow(
+      'nopeGlyph is not a glyph',
+    );
+  });
+
+  it('finds every component passing glyphs, never a name, where an icon goes', () => {
+    const names = iconNames(ROOT);
+    for (const mod of mods) expect(namesInIconPositions(mod.src, names), mod.id).toEqual([]);
+    // the check sees a name in each position it covers
+    expect(
+      namesInIconPositions(
+        'const a = <Icon name={on ? "check" : "x"} />; const b = { icon: "bell" }; const c = <Button iconLeft="copy" />;',
+        names,
+      ).map(([n]) => n),
+    ).toEqual(['check', 'x', 'bell', 'copy']);
+  });
+
+  it('finds no component that builds an icon name at run time', () => {
     for (const mod of mods) {
       const code = mod.src.replace(/const CSS = `[\s\S]*?`;/, '');
       expect(code, mod.id).not.toMatch(/\b(?:name|icon\w*)=\{\s*`/);
@@ -118,7 +161,10 @@ describe('one module per icon', () => {
 });
 
 describe('the npm Icon', () => {
+  const { Icon, iconNamesContext } = npmIcon;
   const glyph = (name) => Object.freeze({ name, svg: SVGS[name], [Symbol.for('@efolusi/meridian:glyph')]: true });
+  // React logs a caught render error; the assertion is on the throw.
+  const quiet = () => vi.spyOn(console, 'error').mockImplementation(() => {});
 
   it('draws a glyph with the markup of the copy-in Icon by name', () => {
     const a = render(<Icon name={glyph('check')} size={20} title="Done" />).container.innerHTML;
@@ -128,42 +174,57 @@ describe('the npm Icon', () => {
     expect(a).toContain('<svg');
   });
 
-  it('draws an object without the brand as nothing, so no JSON value reaches the page as HTML', () => {
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    const forged = { name: 'check', svg: '<img src=x onerror=alert(1)>' };
-    const { container } = render(<Icon name={forged} />);
-    expect(container.querySelector('[data-slot="icon"]').innerHTML).toBe('');
-    expect(warn).toHaveBeenCalledWith(expect.stringContaining('not a Meridian glyph'));
-    warn.mockRestore();
-  });
-
-  it('draws a name under the name map, and nothing outside it unless a component registered it', () => {
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    const outside = render(<Icon name="wallet" />).container;
-    expect(outside.querySelector('[data-slot="icon"]').innerHTML).toBe('');
-    expect(warn).toHaveBeenCalledWith(expect.stringContaining('@efolusi/meridian/icons/wallet.js'));
-    cleanup();
+  it('has no list of names that other modules fill: a name draws under IconNames or not at all', () => {
+    expect(Object.keys(npmIcon).sort()).toEqual(['Icon', 'iconNamesContext']);
     const under = render(
       <iconNamesContext.Provider value={SVGS}>
         <Icon name="wallet" />
       </iconNamesContext.Provider>,
     ).container;
     expect(under.querySelector('svg')).not.toBeNull();
-    cleanup();
-    registerGlyphs(glyph('wallet'));
-    expect(render(<Icon name="wallet" />).container.querySelector('svg')).not.toBeNull();
-    warn.mockRestore();
+  });
+
+  it('throws in development on a name with no IconNames above it, naming the glyph to import', () => {
+    const error = quiet();
+    expect(() => render(<Icon name="chevron-down" />)).toThrow(
+      "import { chevronDownGlyph } from '@efolusi/meridian/icons/chevron-down.js'",
+    );
+    error.mockRestore();
+  });
+
+  it('throws in development on an object that is not a glyph, so no JSON value reaches the page as HTML', () => {
+    const error = quiet();
+    expect(() => render(<Icon name={{ name: 'check', svg: '<img src=x onerror=alert(1)>' }} />)).toThrow(
+      'not a Meridian glyph',
+    );
+    error.mockRestore();
+  });
+
+  it('in a production browser draws nothing and warns once instead', () => {
+    vi.stubEnv('NODE_ENV', 'production');
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      const a = render(<Icon name="mail" />).container;
+      expect(a.querySelector('[data-slot="icon"]').innerHTML).toBe('');
+      render(<Icon name="mail" />);
+      expect(warn).toHaveBeenCalledTimes(1);
+      expect(warn.mock.calls[0][0]).toContain('@efolusi/meridian/icons/mail.js');
+    } finally {
+      warn.mockRestore();
+      vi.unstubAllEnvs();
+    }
   });
 
   it('does not read a name that is a property of every object', () => {
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    const { container } = render(
-      <iconNamesContext.Provider value={SVGS}>
-        <Icon name="constructor" />
-      </iconNamesContext.Provider>,
-    );
-    expect(container.querySelector('[data-slot="icon"]').innerHTML).toBe('');
-    warn.mockRestore();
+    const error = quiet();
+    expect(() =>
+      render(
+        <iconNamesContext.Provider value={SVGS}>
+          <Icon name="constructor" />
+        </iconNamesContext.Provider>,
+      ),
+    ).toThrow('has no glyph');
+    error.mockRestore();
   });
 });
 

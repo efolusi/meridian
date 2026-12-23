@@ -42,6 +42,8 @@ BASE_ITEM = "meridian-base"
 # item whose imports reach it depends on it.
 RUNTIME_ITEM = "meridian-runtime"
 RUNTIME_SOURCE = "components/runtime/runtime.jsx"
+# Every icon as a glyph (scripts/icon_glyphs.mjs generates it); it travels in the runtime item, which every component needs.
+GLYPHS_SOURCE = "components/runtime/glyphs.jsx"
 
 # Registry item names are install contracts. Keep them stable when a source
 # gains compositional exports whose declaration order differs from the root.
@@ -71,7 +73,7 @@ def _source_to_item_name():
     return {
         src: REGISTRY_NAME_OVERRIDES.get(src, names[0].lower())
         for src, names in by_source.items()
-    } | {RUNTIME_SOURCE: RUNTIME_ITEM}, by_source
+    } | {RUNTIME_SOURCE: RUNTIME_ITEM, GLYPHS_SOURCE: RUNTIME_ITEM}, by_source
 
 
 def _docs_names():
@@ -146,7 +148,9 @@ def write_copy_in_sources():
     """
     icon_dir = ROOT / "assets" / "icons"
     lines = [
-        f"  {json.dumps(f.stem, ensure_ascii=False)}: {json.dumps(f.read_text().strip(), ensure_ascii=False)},"
+        # The space between tags goes: it is not part of the drawing, and inside an inline icon it became text that
+        # a label's textContent picked up. scripts/icon_glyphs.mjs reads the files the same way.
+        f"  {json.dumps(f.stem, ensure_ascii=False)}: {json.dumps(re.sub(r'>\s+<', '><', f.read_text().strip()), ensure_ascii=False)},"
         for f in sorted(icon_dir.glob("*.svg"), key=lambda f: f.name)
     ]
     (REG_SRC / "icons").mkdir(parents=True, exist_ok=True)
@@ -283,9 +287,9 @@ def runtime_item(embed):
         "name": RUNTIME_ITEM,
         "type": "registry:ui",
         "title": "Meridian runtime helpers",
-        "description": "The helpers every component imports: CSS injection, ref merging, CSSOM styles, an SSR-safe layout effect and small DOM guards. Components depend on this item; you rarely add it yourself.",
+        "description": "The helpers every component imports: CSS injection, ref merging, CSSOM styles, an SSR-safe layout effect and small DOM guards, and every icon as a glyph. Components depend on this item; you rarely add it yourself.",
         "dependencies": ["react"],
-        "files": [file_entry(ROOT / RUNTIME_SOURCE, "registry:ui", embed)],
+        "files": [file_entry(ROOT / RUNTIME_SOURCE, "registry:ui", embed), file_entry(ROOT / GLYPHS_SOURCE, "registry:ui", embed)],
         "categories": ["foundation"],
     }]
 

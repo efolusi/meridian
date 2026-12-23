@@ -2,6 +2,7 @@
 import React from 'react';
 import { injectEfCss, prefersReducedMotion, mergeRefs, styleRef, usePresence } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
+import { chevronDownGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
 .ef-conversation{position:relative;overflow:hidden;display:flex;flex-direction:column}
 .ef-conversation__viewport{overflow-y:auto;overscroll-behavior:contain;flex:1;min-height:0}
@@ -56,7 +57,7 @@ export const Conversation = React.forwardRef(function Conversation({ height = 42
       </div>
       {jumpPresent ? (
         <button type="button" ref={jumpRef} data-state={jumpState} className="ef-conversation__jump" onClick={() => toBottom()}>
-          <Icon name="chevron-down" size={12} />
+          <Icon name={chevronDownGlyph} size={12} />
           {jumpLabel}
         </button>
       ) : null}

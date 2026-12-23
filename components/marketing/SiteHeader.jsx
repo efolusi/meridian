@@ -5,6 +5,7 @@ import { LanguageSwitch } from './LanguageSwitch.jsx';
 import { ThemeToggle } from './ThemeToggle.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { SkipLink } from '../navigation/SkipLink.jsx';
+import { menuGlyph, xGlyph } from '../runtime/glyphs.jsx';
 
 // The header of a marketing site. Products put their own account entry, theme
 // control and main call to action in `actions`; Meridian fetches nothing.
@@ -224,8 +225,8 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
             data-label-close={text.close}
             onClick={() => (open ? close() : setOpen(true))}
           >
-            <Icon name="menu" size={20} data-icon="menu" aria-hidden="true" />
-            <Icon name="x" size={20} data-icon="x" aria-hidden="true" />
+            <Icon name={menuGlyph} size={20} data-icon="menu" aria-hidden="true" />
+            <Icon name={xGlyph} size={20} data-icon="x" aria-hidden="true" />
           </button>
         </div>
         <div

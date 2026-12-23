@@ -58,6 +58,11 @@ function hasComponent(src) {
  * every component it imports.
  */
 export function componentCssFiles(root) {
+  // The layer order statement of tokens/layers.css opens every file that carries a rule. A component stylesheet that
+  // loads before base.css (a layout that imports a component before its global stylesheet) would otherwise make
+  // `meridian` the first layer, below Tailwind's `tw-preflight`, and preflight would undo the component's look.
+  const order = fs.readFileSync(path.join(root, 'tokens', 'layers.css'), 'utf8').match(/@layer [^;{]+;/);
+  if (!order) throw new Error('tokens/layers.css has no @layer order statement');
   const mods = componentModules(root);
   const byId = new Map(mods.map((m) => [m.id, m]));
   const carries = new Map(); // id -> whether the module's CSS, with what it imports, has any rule
@@ -82,7 +87,10 @@ export function componentCssFiles(root) {
     }
     const own = ownCss(mod.src);
     if (own) lines.push(`@layer meridian{${own}\n}`);
-    files.set(`${mod.id}.css`, lines.length ? `${lines.join('\n')}\n` : `/* ${mod.name} has no CSS of its own. */\n`);
+    files.set(
+      `${mod.id}.css`,
+      lines.length ? `${[order[0], ...lines].join('\n')}\n` : `/* ${mod.name} has no CSS of its own. */\n`,
+    );
   }
   return files;
 }

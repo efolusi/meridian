@@ -3,6 +3,7 @@ import React from 'react';
 import { injectEfCss, mergeRefs, styleRef, usePresence } from '../runtime/runtime.jsx';
 import { Portal, useAnchoredStyle } from '../overlay/Portal.jsx';
 import { Icon } from '../icons/Icon.jsx';
+import { checkGlyph, chevronDownGlyph, chevronUpGlyph, sparklesGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
 .ef-modelsel{position:relative;display:inline-flex}
 .ef-modelsel__btn{display:inline-flex;align-items:center;gap:var(--gap-label-icon);height:32px;padding:0 var(--space-3);border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--surface-card);cursor:pointer;font-family:var(--font-sans);font-size:var(--text-sm);font-weight:500;color:var(--text-primary);transition:border-color var(--dur-fast) var(--ease-enter),background-color var(--dur-fast) var(--ease-enter)}
@@ -50,10 +51,10 @@ export function ModelSelector({ models = [], value, onChange, side = 'top', styl
   return (
     <span {...rest} ref={ref} className={`ef-modelsel${dir === 'bottom' ? ' ef-modelsel--down' : ''}${className ? ' ' + className : ''}`} style={style}>
       <button type="button" className="ef-modelsel__btn" aria-haspopup="listbox" aria-expanded={open} onClick={() => setOpen(!open)}>
-        <Icon name="sparkles" size={12} />
+        <Icon name={sparklesGlyph} size={12} />
         {cur.name || 'Choose model'}
         {cur.provider ? <span className="ef-modelsel__provider">{cur.provider}</span> : null}
-        <span className="ef-modelsel__chev"><Icon name={dir === 'bottom' ? 'chevron-down' : 'chevron-up'} size={12} /></span>
+        <span className="ef-modelsel__chev"><Icon name={dir === 'bottom' ? chevronDownGlyph : chevronUpGlyph} size={12} /></span>
       </button>
       {present ? (
         <Portal><div role="listbox" data-state={state} ref={mergeRefs(panelRef, styleRef(anchored))} className="ef-modelsel__panel">
@@ -65,7 +66,7 @@ export function ModelSelector({ models = [], value, onChange, side = 'top', styl
                 {m.hint ? <div className="ef-modelsel__hint">{m.hint}</div> : null}
               </span>
               {m.badge ? <span className="ef-modelsel__badge">{m.badge}</span> : null}
-              {m.id === cur.id ? <span className="ef-modelsel__check"><Icon name="check" size={16} /></span> : null}
+              {m.id === cur.id ? <span className="ef-modelsel__check"><Icon name={checkGlyph} size={16} /></span> : null}
             </button>
           ))}
         </div></Portal>

@@ -4,6 +4,7 @@ import { Icon } from '../icons/Icon.jsx';
 import { Avatar, AvatarFallback } from '../display/Avatar.jsx';
 import { IconButton } from '../forms/IconButton.jsx';
 import { injectEfCss } from '../runtime/runtime.jsx';
+import { botGlyph, copyGlyph, refreshCwGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
 .ef-msg__main{flex:1;min-width:0}
 .ef-msg{display:flex;gap:var(--space-3);max-width:720px}
@@ -28,15 +29,15 @@ export function ChatMessage({ role = 'assistant', name, time, streaming, actions
   // go is worse than no button. `actions` may be a node to replace the row wholesale.
   const builtIn = onCopy || onRetry ? (
     <React.Fragment>
-      {onCopy ? <IconButton icon="copy" label="Copy" size="sm" onClick={onCopy} /> : null}
-      {onRetry ? <IconButton icon="refresh-cw" label="Retry" size="sm" onClick={onRetry} /> : null}
+      {onCopy ? <IconButton icon={copyGlyph} label="Copy" size="sm" onClick={onCopy} /> : null}
+      {onRetry ? <IconButton icon={refreshCwGlyph} label="Retry" size="sm" onClick={onRetry} /> : null}
     </React.Fragment>
   ) : null;
   const actionRow = actions === false ? null : (actions != null && actions !== true ? actions : builtIn);
   return (
     <div {...rest} className={`ef-msg ef-msg--${role}${className ? ' ' + className : ''}`} style={style}>
       {role === 'assistant' || role === 'system'
-        ? <span className="ef-msg__bot"><Icon name="bot" size={16} /></span>
+        ? <span className="ef-msg__bot"><Icon name={botGlyph} size={16} /></span>
         : <span className="ef-msg__avatar"><Avatar><AvatarFallback>{who.split(/\s+/).map((part) => part[0]).slice(0, 2).join('').toUpperCase()}</AvatarFallback></Avatar></span>}
       <div className="ef-msg__main">
         <div className="ef-msg__meta"><span className="ef-msg__name">{who}</span>{time ? <span className="ef-msg__time">{time}</span> : null}</div>

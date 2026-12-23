@@ -2,6 +2,7 @@
 import React from 'react';
 import { injectEfCss, usePresence } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
+import { chevronLeftGlyph, chevronRightGlyph, externalLinkGlyph, globeGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
 .ef-citation__pop-title,.ef-citation__pop-desc{display:block}
 .ef-citation__pop-nav{display:flex}
@@ -70,13 +71,13 @@ export function Citation({ index, href, title, sources, onClick, style, classNam
       {chip}
       {present ? (
         <span ref={popRef} className="ef-citation__pop" role="dialog" data-state={state}>
-          <span className="ef-citation__pop-name"><Icon name="globe" size={12} />{cur.domain || 'source'}</span>
+          <span className="ef-citation__pop-name"><Icon name={globeGlyph} size={12} />{cur.domain || 'source'}</span>
           <span className="ef-citation__pop-title">{cur.title}</span>
           {cur.description ? <span className="ef-citation__pop-desc">{cur.description}</span> : null}
           {list.length > 1 ? (
             <span className="ef-citation__pop-nav">
-              <button type="button" aria-label="Previous source" className="ef-citation__pop-btn" onClick={() => setI((i - 1 + list.length) % list.length)}><Icon name="chevron-left" size={12} /></button>
-              <button type="button" aria-label="Next source" className="ef-citation__pop-btn" onClick={() => setI((i + 1) % list.length)}><Icon name="chevron-right" size={12} /></button>
+              <button type="button" aria-label="Previous source" className="ef-citation__pop-btn" onClick={() => setI((i - 1 + list.length) % list.length)}><Icon name={chevronLeftGlyph} size={12} /></button>
+              <button type="button" aria-label="Next source" className="ef-citation__pop-btn" onClick={() => setI((i + 1) % list.length)}><Icon name={chevronRightGlyph} size={12} /></button>
               <span className="ef-citation__pop-count">{(Math.abs(i) % list.length) + 1}/{list.length}</span>
             </span>
           ) : null}
@@ -97,7 +98,7 @@ export function SourceList({ sources = [], title = 'Sources', style, className, 
           <span className="ef-sources__num">{s.index || i + 1}</span>
           <span className="ef-sources__title">{s.title}</span>
           {s.domain ? <span className="ef-sources__domain">{s.domain}</span> : null}
-          <span className="ef-sources__ext"><Icon name="external-link" size={12} /></span>
+          <span className="ef-sources__ext"><Icon name={externalLinkGlyph} size={12} /></span>
         </a>
         );
       })}

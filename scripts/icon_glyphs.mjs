@@ -1,15 +1,26 @@
-// One module per icon for the npm build (scripts/build_npm.mjs), so a page imports only the icons it uses.
+// The glyphs: every icon as a value, so a component or a page passes the icon itself instead of a name that has to be
+// looked up in the whole set.
 //
-// `icons/<name>.js` exports `<name in camel case>Glyph`: `import { arrowRightGlyph } from
-// '@efolusi/meridian/icons/arrow-right.js'`. Every icon prop takes a glyph where it takes a name. The suffix keeps the
-// export names clear of reserved words (`package`) and of a page's own variables (`check`).
+// - components/runtime/glyphs.jsx, generated here, holds the glyphs the components draw themselves: a component
+//   imports them (`import { chevronDownGlyph } from '../runtime/glyphs.jsx'`). The CDN bundle and the copy-in registry
+//   take that file as it is, so it carries only those (a page passes a name there, which the CDN Icon fetches).
+// - The npm build (scripts/build_npm.mjs) writes one module per icon, `icons/<name>.js` exporting `<name>Glyph`, and
+//   rewrites each component's import of runtime/glyphs.jsx into imports of those modules, so a page carries the
+//   glyphs of the components it imports and the glyphs it imports itself, and no others.
 //
-// A name still works: the npm Icon finds it under <IconNames> (every glyph), or among the glyphs the package's own
-// components register for the names they draw themselves. `registrations` writes those lines for each compiled
-// module, from the icon names its source quotes.
+// The export is the name in camel case with `Glyph` after it, clear of reserved words (`package`) and of a page's own
+// variables (`check`). Run this file to regenerate the source module: `node scripts/icon_glyphs.mjs` (`--check`
+// fails when it is stale).
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+
+const require = createRequire(import.meta.url);
+
+const BRAND = "Symbol.for('@efolusi/meridian:glyph')";
+export const SOURCE = 'components/runtime/glyphs.jsx';
 
 /** The export name of a glyph: `arrow-right` -> `arrowRightGlyph`, `trash-2` -> `trash2Glyph`. */
 export function glyphExport(name) {
@@ -26,33 +37,55 @@ export function iconNames(root) {
 }
 
 /**
- * The icon names a component source quotes, outside its CSS. A quoted word that is also an icon name but is used
- * as something else (a `link` variant) registers a glyph the module does not draw: a few hundred bytes, never a
- * missing icon. A name built at run time would be missed, so tests/light-pages.test.jsx fails on one.
+ * name -> SVG markup, each file trimmed and without the space between its tags (it is not part of the drawing, and in
+ * an inline icon it became text a label's textContent picked up): the same text as registry/icons/_svg.js.
  */
-export function quotedIconNames(src, names) {
-  const known = new Set(names);
-  const code = src.replace(/const CSS = `[\s\S]*?`;/, '');
-  const found = new Set();
-  for (const [, word] of code.matchAll(/['"]([a-z0-9-]+)['"]/g)) if (known.has(word)) found.add(word);
-  return [...found].sort();
+export function readSvgs(root) {
+  const out = {};
+  for (const name of iconNames(root))
+    out[name] = fs
+      .readFileSync(path.join(root, 'assets', 'icons', `${name}.svg`), 'utf8')
+      .trim()
+      .replace(/>\s+</g, '><');
+  return out;
 }
 
-/** The lines a compiled module in `<group>/` needs to register the glyphs of `names`, or '' for none. */
-export function registrations(names) {
-  if (!names.length) return '';
-  const imports = names.map((n) => `import { ${glyphExport(n)} } from '../icons/${n}.js';`);
-  return [
-    "import { registerGlyphs } from '../icons/Icon.js';",
-    ...imports,
-    `registerGlyphs(${names.map(glyphExport).join(', ')});`,
-  ].join('\n');
+const glyphValue = (name, svg) =>
+  `Object.freeze({ name: ${JSON.stringify(name)}, svg: ${JSON.stringify(svg)}, [${BRAND}]: true })`;
+
+/** The icon names whose glyphs the component sources import from runtime/glyphs.jsx, sorted. */
+export function usedGlyphs(root) {
+  const byExport = new Map(iconNames(root).map((n) => [glyphExport(n), n]));
+  const used = new Set();
+  for (const group of fs.readdirSync(path.join(root, 'components'))) {
+    const dir = path.join(root, 'components', group);
+    if (!fs.statSync(dir).isDirectory()) continue;
+    for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.jsx'))) {
+      const m = fs
+        .readFileSync(path.join(dir, f), 'utf8')
+        .match(/^import \{([^}]+)\} from '\.\.\/runtime\/glyphs\.jsx';$/m);
+      for (const id of m ? m[1].split(',').map((x) => x.trim()) : []) {
+        if (!byExport.has(id))
+          throw new Error(`components/${group}/${f} imports ${id}, which is not a glyph of assets/icons/`);
+        used.add(byExport.get(id));
+      }
+    }
+  }
+  return [...used].sort();
 }
 
-/**
- * The glyph modules and their types: Map of dist path to text. `svgs` is the name -> markup map the registry
- * generates (registry/icons/_svg.js), so a glyph draws the same markup as a name.
- */
+/** The text of components/runtime/glyphs.jsx: the glyphs of `names`. */
+export function glyphSource(svgs, names) {
+  return (
+    "'use client';\n" +
+    '// Generated by scripts/icon_glyphs.mjs from assets/icons/. Do not edit.\n' +
+    '// The glyphs the components draw themselves. A component imports the ones it needs; the npm build turns each import\n' +
+    '// into the module of that one icon (icons/<name>.js).\n' +
+    names.map((n) => `export const ${glyphExport(n)} = /*#__PURE__*/ ${glyphValue(n, svgs[n])};\n`).join('')
+  );
+}
+
+/** The npm modules of the glyphs and their types: Map of dist path to text. */
 export function glyphFiles(svgs) {
   const files = new Map();
   for (const name of Object.keys(svgs).sort()) {
@@ -61,7 +94,7 @@ export function glyphFiles(svgs) {
       `icons/${name}.js`,
       "'use client';\n" +
         `// Generated by scripts/build_npm.mjs from assets/icons/${name}.svg. Do not edit.\n` +
-        `export const ${id} = Object.freeze({ name: ${JSON.stringify(name)}, svg: ${JSON.stringify(svgs[name])}, [Symbol.for('@efolusi/meridian:glyph')]: true });\n`,
+        `export const ${id} = /*#__PURE__*/ ${glyphValue(name, svgs[name])};\n`,
     );
     files.set(
       `icons/${name}.d.ts`,
@@ -69,4 +102,84 @@ export function glyphFiles(svgs) {
     );
   }
   return files;
+}
+
+/**
+ * For the npm build: replace a component's import of runtime/glyphs.jsx with one import per icon module. `names` is
+ * the list of icon names; an imported name that is not a glyph is a build error.
+ */
+export function splitGlyphImports(src, names) {
+  const byExport = new Map(names.map((n) => [glyphExport(n), n]));
+  return src.replace(/^import \{([^}]+)\} from '\.\.\/runtime\/glyphs\.jsx';$/m, (_, list) =>
+    list
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .map((id) => {
+        if (!byExport.has(id)) throw new Error(`${id} is not a glyph of assets/icons/`);
+        return `import { ${id} } from '../icons/${byExport.get(id)}.js';`;
+      })
+      .join('\n'),
+  );
+}
+
+const ICON_PROPS = new Set(['icon', 'iconLeft', 'iconRight', 'iconBubble']);
+
+/**
+ * The icon names a source passes as strings where an icon goes: a value of `icon`, `iconLeft`, `iconRight` or
+ * `iconBubble` (a JSX attribute, an object key, a default), or the `name` of an `<Icon>`, including both arms of a
+ * condition. A component passes glyphs there; a string would draw only under <IconNames>. Returns [name, line] pairs.
+ */
+export function namesInIconPositions(src, names) {
+  const known = new Set(names);
+  const { parse } = require('@babel/standalone').packages.parser;
+  const ast = parse(src, { sourceType: 'module', plugins: ['jsx'] });
+  const found = [];
+  const collect = (node) => {
+    if (!node) return;
+    if (node.type === 'StringLiteral') {
+      if (known.has(node.value)) found.push([node.value, node.loc.start.line]);
+    } else if (node.type === 'ConditionalExpression') {
+      collect(node.consequent);
+      collect(node.alternate);
+    } else if (node.type === 'LogicalExpression') {
+      collect(node.left);
+      collect(node.right);
+    } else if (node.type === 'AssignmentPattern') collect(node.right);
+    else if (node.type === 'JSXExpressionContainer') collect(node.expression);
+  };
+  const keyName = (k) => (k.type === 'Identifier' ? k.name : k.type === 'StringLiteral' ? k.value : null);
+  const walk = (node) => {
+    if (!node || typeof node.type !== 'string') return;
+    if (node.type === 'JSXOpeningElement') {
+      const isIcon = node.name.type === 'JSXIdentifier' && node.name.name === 'Icon';
+      for (const a of node.attributes)
+        if (a.type === 'JSXAttribute' && (ICON_PROPS.has(a.name.name) || (isIcon && a.name.name === 'name')))
+          collect(a.value);
+    } else if (node.type === 'ObjectProperty' && ICON_PROPS.has(keyName(node.key))) collect(node.value);
+    for (const k of Object.keys(node)) {
+      if (k === 'loc') continue;
+      const v = node[k];
+      if (Array.isArray(v)) v.forEach(walk);
+      else if (v && typeof v.type === 'string') walk(v);
+    }
+  };
+  walk(ast.program);
+  return found;
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const text = glyphSource(readSvgs(root), usedGlyphs(root));
+  const file = path.join(root, SOURCE);
+  if (process.argv.includes('--check')) {
+    if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== text) {
+      console.error(`${SOURCE} is stale: run node scripts/icon_glyphs.mjs`);
+      process.exit(1);
+    }
+    console.log(`${SOURCE} matches assets/icons/`);
+  } else {
+    fs.writeFileSync(file, text);
+    console.log(`${SOURCE}: ${usedGlyphs(root).length} glyphs`);
+  }
 }

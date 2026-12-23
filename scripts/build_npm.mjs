@@ -15,10 +15,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 import { PUBLIC_HELPERS as PUBLIC_HELPER_NAMES } from './public_helpers.mjs';
 import { componentCssFiles } from './component_css.mjs';
-import { glyphFiles, iconNames, quotedIconNames, registrations } from './icon_glyphs.mjs';
+import { SOURCE as GLYPH_SOURCE, glyphFiles, iconNames, readSvgs, splitGlyphImports } from './icon_glyphs.mjs';
 
 const require = createRequire(import.meta.url);
 const Babel = require('@babel/standalone');
@@ -37,7 +37,8 @@ function sources() {
     const dir = path.join(ROOT, 'components', group);
     if (!fs.statSync(dir).isDirectory()) continue;
     for (const f of fs.readdirSync(dir).sort()) {
-      if (f.endsWith('.jsx')) out.push({ group, name: f.replace(/\.jsx$/, '') });
+      // Every glyph in one module is the sources' form; the package ships one module per icon instead (below).
+      if (f.endsWith('.jsx') && `components/${group}/${f}` !== GLYPH_SOURCE) out.push({ group, name: f.replace(/\.jsx$/, '') });
     }
   }
   return out;
@@ -51,12 +52,12 @@ function sources() {
  * strings that also run injection work on every component's first render. The
  * CDN bundle keeps injection; only this build strips it.
  *
- * A module that draws icons by name also registers the glyphs of the names it
- * quotes (scripts/icon_glyphs.mjs), so those names draw without the whole icon
- * map, which only <IconNames> brings.
+ * A component imports the glyphs it draws from runtime/glyphs.jsx; here each
+ * becomes an import of that icon's own module (scripts/icon_glyphs.mjs), so a
+ * page carries those glyphs and no others.
  */
 function compile(rel) {
-  const src = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+  const src = splitGlyphImports(fs.readFileSync(path.join(ROOT, rel), 'utf8'), ICON_NAMES);
   const code = Babel.transform(src, {
     presets: [['react', { runtime: 'classic' }]],
     plugins: [() => ({
@@ -92,10 +93,7 @@ function compile(rel) {
   if (!code.startsWith("'use client';") && !code.startsWith('"use client";')) {
     throw new Error(`${rel} lost its 'use client' directive; add it as the first line of the source`);
   }
-  const glyphs = rel.startsWith('components/icons/') ? '' : registrations(quotedIconNames(src, ICON_NAMES));
-  if (!glyphs) return code;
-  const directive = code.indexOf('\n') + 1;
-  return code.slice(0, directive) + glyphs + '\n' + code.slice(directive);
+  return code;
 }
 
 const files = new Map(); // dist-relative path -> contents
@@ -118,14 +116,11 @@ for (const { group, name } of sources()) {
 // gzip), since `name` is a run-time string no bundler can shake. So each icon is
 // also a module of its own, `icons/<name>.js` exporting `<name>Glyph`, and every
 // icon prop takes a glyph: a page that passes glyphs brings those and no others.
-// The npm Icon (scripts/npm/Icon.js) finds a name under <IconNames>, which brings
-// the whole map, or among the glyphs the package's components register for the
-// names they draw themselves (see compile above).
+// The components pass their own glyphs (see compile above). The npm Icon
+// (scripts/npm/Icon.js) draws a name only under <IconNames>, which brings the
+// whole map (icons/_svg.js, the copy-in registry's generated map).
 const ICON_DIR = path.join(ROOT, 'assets', 'icons');
-// registry/icons/_svg.js is the generated glyph map of the copy-in registry
-// (build_registry.py regenerates it; `npm run check` fails when it is stale). The
-// glyph modules take their markup from it, so a glyph and a name draw the same.
-const { SVGS } = await import(pathToFileURL(path.join(ROOT, 'registry', 'icons', '_svg.js')).href);
+const SVGS = readSvgs(ROOT);
 files.set('icons/_svg.js', fs.readFileSync(path.join(ROOT, 'registry', 'icons', '_svg.js'), 'utf8'));
 files.set('icons/Icon.js', fs.readFileSync(path.join(ROOT, 'scripts', 'npm', 'Icon.js'), 'utf8'));
 files.set('icons/IconNames.js', fs.readFileSync(path.join(ROOT, 'scripts', 'npm', 'IconNames.js'), 'utf8'));

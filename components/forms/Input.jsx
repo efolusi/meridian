@@ -3,6 +3,7 @@ import React from 'react';
 import { Icon } from '../icons/Icon.jsx';
 import { injectEfCss } from '../runtime/runtime.jsx';
 import { useFieldProps } from './Field.jsx';
+import { circleAlertGlyph, eyeGlyph, eyeOffGlyph, uploadGlyph } from '../runtime/glyphs.jsx';
 
 const CSS = `
 .ef-field{display:flex;flex-direction:column;gap:var(--space-2)}
@@ -99,7 +100,7 @@ export const Input = React.forwardRef(function Input({
     ? (
       <span className="ef-file-input" style={style}>
         {input}
-        <span className="ef-file-input__button" aria-hidden="true"><Icon name="upload" size={16} />Choose file</span>
+        <span className="ef-file-input__button" aria-hidden="true"><Icon name={uploadGlyph} size={16} />Choose file</span>
         <span className="ef-file-input__name" aria-hidden="true">{fileName}</span>
       </span>
     )
@@ -116,7 +117,7 @@ export const Input = React.forwardRef(function Input({
             aria-pressed={revealed}
             onClick={() => setRevealed((current) => !current)}
           >
-            <Icon name={revealed ? 'eye-off' : 'eye'} size={16} />
+            <Icon name={revealed ? eyeOffGlyph : eyeGlyph} size={16} />
           </button>
         ) : null}
       </span>
@@ -129,7 +130,7 @@ export const Input = React.forwardRef(function Input({
       {label ? <label className="ef-field__label" htmlFor={controlId}>{label}</label> : null}
       {decorated}
       {error
-        ? <span id={noteId} role="alert" className="ef-field__error"><Icon name="circle-alert" size={12} />{error}</span>
+        ? <span id={noteId} role="alert" className="ef-field__error"><Icon name={circleAlertGlyph} size={12} />{error}</span>
         : hint ? <span id={noteId} className="ef-field__hint">{hint}</span> : null}
     </div>
   );

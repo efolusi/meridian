@@ -33,6 +33,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import zlib from 'node:zlib';
 import { resolveCss } from './component_css.mjs';
+import { SOURCE as GLYPH_SOURCE } from './icon_glyphs.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -48,7 +49,8 @@ function modules() {
     const dir = path.join(ROOT, 'components', group);
     if (!fs.statSync(dir).isDirectory()) continue;
     for (const f of fs.readdirSync(dir).sort()) {
-      if (f.endsWith('.jsx')) out.push(`${group}/${f.replace(/\.jsx$/, '.js')}`);
+      // The sources' module of every glyph is not shipped: the package has one module per icon.
+      if (f.endsWith('.jsx') && `components/${group}/${f}` !== GLYPH_SOURCE) out.push(`${group}/${f.replace(/\.jsx$/, '.js')}`);
     }
   }
   return out;
