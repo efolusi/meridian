@@ -284,6 +284,17 @@ describe('IntegrationGrid filter', () => {
 });
 
 describe('IntegrationGrid CSS', () => {
+  it('draws a glyph mark plain: the ink of the text on the neutral square, no accent tint', () => {
+    const css = cssOf();
+    const glyph = rulesOf(css)
+      .filter((r) => r.selector.includes('.ef-integrations__mark[data-mark="glyph"]'))
+      .map((r) => r.body)
+      .join(';');
+    expect(glyph).toContain('color:var(--text-primary)');
+    expect(glyph).not.toMatch(/accent/);
+    expect(rulesOf(css).find((r) => r.selector === '.ef-integrations__mark').body).toContain('background:var(--surface-subtle)');
+  });
+
   const rules = rulesOf(cssOf());
   const body = (sel) =>
     rules

@@ -54,7 +54,7 @@ const CSS = `
 a.ef-integrations__tile:active{background:var(--state-pressed)}
 a.ef-integrations__tile:focus-visible{outline:2px solid transparent;box-shadow:var(--focus-ring)}
 .ef-integrations__mark{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--control-h-md-plus);height:var(--control-h-md-plus);border-radius:var(--radius-sm);background:var(--surface-subtle);color:var(--text-secondary)}
-.ef-integrations__mark[data-mark="glyph"]{background:var(--accent-subtle);color:var(--accent-subtle-fg)}
+.ef-integrations__mark[data-mark="glyph"]{color:var(--text-primary)}
 .ef-integrations__mark img{display:block;width:28px;height:28px;object-fit:contain}
 .ef-integrations__text{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-1);min-width:0;padding-block:var(--space-0-5)}
 .ef-integrations__name{font-size:var(--text-md);font-weight:var(--weight-semibold);line-height:var(--leading-snug);overflow-wrap:anywhere}

@@ -15,7 +15,7 @@ export interface IntegrationItem {
   note?: string;
   /** The `id` of its group. Items without one share a group named "Other". */
   group?: string;
-  /** A glyph or icon name drawn on a tinted square, or an image with its alt text. */
+  /** A glyph or icon name drawn plain in the ink of the text on a neutral square, or an image with its alt text drawn as it is. Pass a mark only where you may: Meridian ships no LinkedIn mark; give such an item a neutral glyph such as `briefcase`. */
   mark?: IconSource | IntegrationImageMark;
   /** `soon` shows "Coming soon" in words (in the grid's `lang`) and a dashed edge; the item keeps its place. @default 'available' */
   state?: 'available' | 'soon';
