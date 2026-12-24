@@ -310,6 +310,46 @@ export function IntegrationGridIndonesian() {
   return <IntegrationGrid label="Integrasi" lang="id" groups={groups} items={items} />;
 }
 
+// @demo FeatureMatrix Plans compared by group
+export function FeatureMatrixDemo() {
+  const { FeatureMatrix } = window.EfolusiDesignSystem_4ffc3d;
+  const plans = [
+    { id: 'free', name: 'Free', note: 'One person' },
+    { id: 'team', name: 'Team', note: 'Up to 20 people' },
+    { id: 'company', name: 'Company', note: 'Your own server' },
+  ];
+  const groups = [
+    { id: 'servers', label: 'Servers' },
+    { id: 'people', label: 'People' },
+    { id: 'audit', label: 'Audit' },
+  ];
+  const features = [
+    { name: 'Servers', group: 'servers', values: { free: '3', team: '50', company: 'No limit' } },
+    { name: 'Databases and caches', group: 'servers', values: { free: true, team: true, company: true } },
+    { name: 'Kubernetes clusters', group: 'servers', values: { free: false, team: true, company: true } },
+    { name: 'Approve from your phone', group: 'people', values: { free: 'soon', team: 'soon', company: 'soon' } },
+    { name: 'Single sign-on', note: 'SAML and OIDC', group: 'people', values: { free: false, team: false, company: true } },
+    { name: 'Audit log', group: 'audit', values: { free: '7 days', team: '90 days', company: '1 year' } },
+    { name: 'Log export', group: 'audit', values: { free: false, team: 'soon', company: 'soon' } },
+  ];
+  return <FeatureMatrix label="Compare plans" plans={plans} groups={groups} features={features} />;
+}
+
+// @demo FeatureMatrix In Indonesian, two plans
+export function FeatureMatrixIndonesian() {
+  const { FeatureMatrix } = window.EfolusiDesignSystem_4ffc3d;
+  const plans = [
+    { id: 'free', name: 'Gratis' },
+    { id: 'team', name: 'Tim' },
+  ];
+  const features = [
+    { name: 'Server', values: { free: '3', team: '50' } },
+    { name: 'Persetujuan dari ponsel', values: { free: 'soon', team: 'soon' } },
+    { name: 'Log audit', values: { free: false, team: true } },
+  ];
+  return <FeatureMatrix label="Bandingkan paket" lang="id" plans={plans} features={features} defaultPlan="team" />;
+}
+
 // @demo Marquee Labels with a pause button
 export function MarqueeDemo() {
   const { Marquee } = window.EfolusiDesignSystem_4ffc3d;

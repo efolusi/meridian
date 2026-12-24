@@ -731,6 +731,10 @@
       "sourcePath": "components/marketing/FeatureCard.jsx"
     },
     {
+      "name": "FeatureMatrix",
+      "sourcePath": "components/marketing/FeatureMatrix.jsx"
+    },
+    {
       "name": "FeedbackBar",
       "sourcePath": "components/ai/FeedbackBar.jsx"
     },

@@ -9,6 +9,8 @@ export default defineConfig({
     testTimeout: 30000,
     // Hooks spawn processes (the MCP server's stdio client); a loaded runner needs the same headroom.
     hookTimeout: 30000,
+    // The test run shares the machine with other work, so it uses at most half the cores.
+    maxWorkers: '50%',
     projects: [
       {
         extends: true,

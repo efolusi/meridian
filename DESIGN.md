@@ -169,7 +169,7 @@ brand.md says 22px for all overlays; popovers, menus, hover cards and toasts tak
 
 ## Components and states
 
-141 components and one shared runtime file under `components/`, in 13 groups (ai, code, data, dates, display, feedback, files, finance, forms, icons, marketing, navigation, overlay). Each component ships `.jsx`, `.d.ts`, `.prompt.md` and a specimen in its group card.
+142 components and one shared runtime file under `components/`, in 13 groups (ai, code, data, dates, display, feedback, files, finance, forms, icons, marketing, navigation, overlay). Each component ships `.jsx`, `.d.ts`, `.prompt.md` and a specimen in its group card.
 
 **Variant axes:** `variant` (visual style), `size` (scale), `tone` (semantic colour). The values a component takes are the unions in its own `.d.ts`; this file holds no per-component list of them (`tests/props-one-source.test.mjs` fails a `size` or `tone` list written here). Component data keeps its own name: Toast `type`, Terminal line `type`, FileTile `kind`. Never `color` for a visual axis. A numeric `size` means pixels. Button variants: `default`, `primary`, `secondary`, `ghost`, `link`, `danger`, `brand`, `band`. One primary action per view; never two ink buttons side by side.
 

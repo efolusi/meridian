@@ -127,6 +127,7 @@
   "Section": "Blok halaman pemasaran selebar layar, dengan ritme dari --section-y; tone band memakai latar brand, band-strong menjadi pita hangat hero, dan band-dark menaruh isi di panel gelap untuk aplikasi atau paket. SectionHead memberi eyebrow, judul, dan lede.",
   "Hero": "Bagian pembuka halaman pemasaran: judul, sub, tombol aksi, dan baris bukti; HeroAccent memberi garis bawah gambar tangan pada satu kata.",
   "FeatureCard": "Kartu fitur pemasaran dalam FeatureGrid: ikon, judul, isi, dan tautan; tone peach, band, atau amber, dan tone kartu cocoa, copper, sand, atau olive untuk halaman produk, dengan garis tepi tipis di setiap tema.",
+  "FeatureMatrix": "Tabel perbandingan paket dan fitur: paket mendatar, fitur menurun dalam kelompok; tiap sel menyebut artinya dengan kata (termasuk, tidak termasuk, Segera hadir, atau nilai). Baris judul dan kolom pertama tetap di tempat; di ponsel satu paket sekaligus dengan pemilih.",
   "Marquee": "Pita label yang bergerak pelan di bawah hero; berhenti saat hover, fokus keyboard, atau tombol jeda, dan diam dengan gerak dikurangi.",
   "Counter": "Angka statistik yang menghitung naik saat masuk layar; nilai akhir selalu ada di markup, jadi terbaca tanpa JavaScript, dengan gerak dikurangi, dan oleh pembaca layar.",
   "Reveal": "Memudarkan dan mengangkat konten saat masuk layar, dengan jeda bertingkat; tetap terlihat tanpa JavaScript dan dengan gerak dikurangi.",
