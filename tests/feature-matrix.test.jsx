@@ -248,3 +248,45 @@ describe('FeatureMatrix size="compact"', () => {
     expect(row.body).toContain('min-width:8rem');
   });
 });
+
+// A page that compares channels groups its columns: what works today, what comes next.
+describe('FeatureMatrix planGroups and plan state', () => {
+  const plans = [
+    { id: 'a', name: 'Alpha', group: 'on', state: 'available' },
+    { id: 'b', name: 'Beta', group: 'on', state: 'available' },
+    { id: 'c', name: 'Gamma', group: 'soon' },
+    { id: 'd', name: 'Delta' },
+  ];
+  const planGroups = [{ id: 'on', label: 'Available', state: 'available' }, { id: 'soon', label: 'Coming soon' }];
+  const features = [{ name: 'Post', values: { a: true, b: true, c: 'soon', d: false } }];
+
+  it('heads each run of plans with a colgroup header cell spanning them, over the plan names', () => {
+    const { container } = render(<FeatureMatrix label="Channels" plans={plans} planGroups={planGroups} features={features} />);
+    const rows = container.querySelectorAll('thead tr');
+    expect(rows).toHaveLength(2);
+    const heads = [...rows[0].querySelectorAll('th')].map((th) => [th.textContent, th.getAttribute('scope'), th.colSpan]);
+    expect(heads).toEqual([
+      ['Available', 'colgroup', 2],
+      ['Coming soon', 'colgroup', 1],
+    ]);
+    expect(rows[0].lastElementChild.tagName).toBe('TD');
+    expect([...container.querySelectorAll('colgroup')].map((c) => c.span)).toEqual([1, 2, 1, 1]);
+    expect(screen.getByRole('columnheader', { name: 'Available' })).toBeTruthy();
+  });
+
+  it('marks the state of a plan and a group, and colours available names in the success ink', () => {
+    const { container } = render(<FeatureMatrix label="Channels" plans={plans} planGroups={planGroups} features={features} />);
+    const head = (name) => [...container.querySelectorAll('thead th[scope="col"]')].find((th) => th.textContent === name);
+    expect(head('Alpha').dataset.state).toBe('available');
+    expect(head('Gamma').dataset.state).toBeUndefined();
+    const css = cssOf();
+    expect(rulesOf(css).find((r) => r.selector.includes('thead th[data-state="available"] .ef-matrix__name')).body).toContain('--status-success-text');
+    expect(container.querySelector('.ef-matrix__groups th[data-state="available"]')).not.toBeNull();
+  });
+
+  it('draws no group row without planGroups, as before', () => {
+    const { container } = render(<FeatureMatrix label="Channels" plans={plans} features={features} />);
+    expect(container.querySelectorAll('thead tr')).toHaveLength(1);
+    expect(container.querySelector('colgroup')).toBeNull();
+  });
+});

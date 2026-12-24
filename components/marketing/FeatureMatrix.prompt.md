@@ -27,6 +27,16 @@ Highlight no plan as "most popular": the table compares, the page around it reco
 
 With many plans, such as channels or integrations side by side, pass `size="compact"`: each column takes the width of its words (4.5rem at least) in smaller type, so 11 plans fit a 75rem page where the default 8rem columns fit 8. A Coming soon cell is then a clock, with "Coming soon" for screen readers; show a legend beside the table for sighted readers (a check, a clock and a dash, with their words).
 
+Group the plans with `planGroups`: give each plan a `group`, and each run of neighbouring plans of one group gets one header cell above their names (a real `th` with `scope="colgroup"`). `state: 'available'` on a plan or a group draws it in the success ink, so what works today stands apart from what is coming; the words still say it, the colour only adds to them.
+
 ```jsx
-<FeatureMatrix label="Capabilities by channel" size="compact" plans={channels} features={capabilities} />
+<FeatureMatrix
+  label="Capabilities by channel" size="compact"
+  planGroups={[{ id: 'on', label: 'Available', state: 'available' }, { id: 'social', label: 'Coming soon: social networks' }]}
+  plans={[
+    { id: 'tg', name: 'Telegram', group: 'on', state: 'available' },
+    { id: 'fb', name: 'Facebook', group: 'social' },
+  ]}
+  features={capabilities}
+/>
 ```

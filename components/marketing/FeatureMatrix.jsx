@@ -53,6 +53,14 @@ const CSS = `
 .ef-matrix__table td[data-value="no"] .ef-matrix__mark{color:var(--text-muted)}
 .ef-matrix__table td[data-value="text"]{font-weight:var(--weight-medium);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .ef-matrix__empty{margin:0;padding:var(--space-8) var(--space-6);border:1px dashed var(--border-strong);border-radius:var(--radius-md);text-align:center;color:var(--text-secondary)}
+/* Plan groups: a header row over the plan columns. It does not stick (the plan names do), and the narrow one-plan view
+   hides it: the shown plan's column carries its own name. An available group or plan is told by the success ink and,
+   on the group, an edge under it. */
+.ef-matrix__table .ef-matrix__groups>*{position:static;padding-block:var(--space-2);border-block-end-color:var(--border-default);font-family:var(--font-sans);font-size:var(--text-sm);font-weight:var(--weight-medium);color:var(--text-secondary)}
+.ef-matrix__table .ef-matrix__groups>:first-child{position:sticky;inset-inline-start:0;z-index:3;border-inline-end:1px solid var(--border-default)}
+.ef-matrix__table .ef-matrix__groups th[data-state="available"]{color:var(--status-success-text);box-shadow:inset 0 -2px 0 var(--status-success-text)}
+.ef-matrix__table thead th[data-state="available"] .ef-matrix__name{color:var(--status-success-text)}
+.ef-matrix:has(.ef-matrix__switch) .ef-matrix__groups{display:none}
 /* size="compact": columns sized to their words, so eleven plans fit 75rem; a Coming soon cell is a clock. */
 .ef-matrix[data-size="compact"] .ef-matrix__table{font-size:var(--text-sm)}
 .ef-matrix[data-size="compact"] .ef-matrix__table :is(th,td){padding:var(--space-2-5) var(--space-2)}
@@ -145,7 +153,7 @@ function Cell({ value, plan, text, lang, compact }) {
 }
 
 export const FeatureMatrix = React.forwardRef(function FeatureMatrix(
-  { plans = [], features = [], groups, label, size = 'default', lang = 'en', labels, defaultPlan, className, ...rest },
+  { plans = [], features = [], groups, planGroups, label, size = 'default', lang = 'en', labels, defaultPlan, className, ...rest },
   ref,
 ) {
   injectEfCss('ef-css-feature-matrix', CSS);
@@ -155,6 +163,21 @@ export const FeatureMatrix = React.forwardRef(function FeatureMatrix(
   const scrollRef = React.useRef(null);
   const [scrolls, setScrolls] = React.useState(false);
   const sections = React.useMemo(() => sectionsOf(features, groups), [features, groups]);
+  // Plan groups: each run of neighbouring plans with the same group is one header cell over them (scope="colgroup").
+  const runs = React.useMemo(() => {
+    if (!planGroups?.length) return null;
+    const byId = new Map(planGroups.map((g) => [g.id, g]));
+    const out = [];
+    for (const p of plans) {
+      const last = out[out.length - 1];
+      if (last && last.id === (p.group ?? null)) last.span += 1;
+      else {
+        const g = byId.get(p.group);
+        out.push({ id: p.group ?? null, label: g ? (g.label ?? g.id) : null, state: g?.state, span: 1 });
+      }
+    }
+    return out;
+  }, [plans, planGroups]);
 
   // The box takes keyboard focus only when it scrolls, so a keyboard can move it; a box that fits is no tab stop.
   React.useEffect(() => {
@@ -208,13 +231,37 @@ export const FeatureMatrix = React.forwardRef(function FeatureMatrix(
       >
         <table className="ef-matrix__table">
           <caption className="ef-matrix__sr">{label}</caption>
+          {runs ? (
+            <colgroup>
+              <col />
+            </colgroup>
+          ) : null}
+          {runs
+            ? runs.map((r, n) => (
+                <colgroup key={n} span={r.span} />
+              ))
+            : null}
           <thead>
+            {runs ? (
+              <tr className="ef-matrix__groups">
+                <td />
+                {runs.map((r, n) =>
+                  r.label != null ? (
+                    <th key={n} scope="colgroup" colSpan={r.span} data-state={r.state}>
+                      {r.label}
+                    </th>
+                  ) : (
+                    <td key={n} colSpan={r.span} />
+                  ),
+                )}
+              </tr>
+            ) : null}
             <tr>
               <th scope="col">
                 <span className="ef-matrix__sr">{text.feature}</span>
               </th>
               {plans.map((p, i) => (
-                <th scope="col" key={p.id ?? i} data-plan={i}>
+                <th scope="col" key={p.id ?? i} data-plan={i} data-state={p.state}>
                   <span className="ef-matrix__name">{p.name}</span>
                   {p.note ? <span className="ef-matrix__note">{p.note}</span> : null}
                 </th>

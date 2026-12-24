@@ -335,19 +335,20 @@ export function FeatureMatrixDemo() {
   return <FeatureMatrix label="Compare plans" plans={plans} groups={groups} features={features} />;
 }
 
-// @demo FeatureMatrix Eleven columns, compact
-// Channels side by side: each column takes the width of its words, a Coming soon cell is a clock.
+// @demo FeatureMatrix Eleven columns, compact, in groups
+// Channels side by side: each column takes the width of its words, a Coming soon cell is a clock, groups head the columns.
 export function FeatureMatrixCompact() {
   const { FeatureMatrix } = window.EfolusiDesignSystem_4ffc3d;
   const names = ['Web', 'Email', 'Chat', 'Folder', 'Phone', 'Tablet', 'Watch', 'TV', 'Car', 'Kiosk', 'Printer'];
-  const plans = names.map((name, i) => ({ id: `c${i}`, name, note: i < 4 ? 'Available' : 'Coming soon' }));
+  const plans = names.map((name, i) => ({ id: `c${i}`, name, group: i < 4 ? 'on' : 'soon', state: i < 4 ? 'available' : 'soon' }));
+  const planGroups = [{ id: 'on', label: 'Available', state: 'available' }, { id: 'soon', label: 'Coming soon' }];
   const row = (name, at) => ({ name, values: Object.fromEntries(plans.map((p, i) => [p.id, at(i)])) });
   const features = [
     row('Send', (i) => (i < 4 ? true : 'soon')),
     row('Schedule', (i) => (i < 4 ? true : i > 8 ? false : 'soon')),
     row('Read replies', (i) => (i === 3 ? false : 'soon')),
   ];
-  return <FeatureMatrix label="Capabilities by channel" size="compact" plans={plans} features={features} />;
+  return <FeatureMatrix label="Capabilities by channel" size="compact" planGroups={planGroups} plans={plans} features={features} />;
 }
 
 // @demo FeatureMatrix In Indonesian, two plans
