@@ -1,5 +1,27 @@
 # Changelog
 
+## v2.19.0 - 2026-12-24
+
+**Meridian 2.19.0 adds two parts that let a product page show its full scope: IntegrationGrid for every tool or integration, and FeatureMatrix for plans compared feature by feature.**
+
+Nothing that already ships changes. Semver level: MINOR (two new components). Tokens unchanged, vendored at v0.17.0.
+
+### New
+
+- **`IntegrationGrid`: every tool or integration of a product, each with its mark, its name and its state, filterable by group and by text.** A mark is a glyph or an image with alt text. A part not built yet keeps its place with `state: 'soon'`: "Coming soon" in words, in the grid's `lang`, and a dashed edge. The filter is a labelled search field and native group radio buttons with a count each; the number shown is announced politely once typing settles, and an empty result offers one button that shows everything again. The server renders every item; without JavaScript the filter is hidden and the whole list shows. React draws the items once: a filter sets `hidden` only on items whose state changes, one batch per frame sized by how fast the last frame drew, and a group choice hides whole groups.
+- **`FeatureMatrix`: plans or editions across, features down, in grouped rows.** A real table with a caption, a header cell per plan, a row header per feature and a `tbody` per group; every cell says its meaning in words (included, not included, Coming soon, or a short value). On a wide screen the table scrolls in its own box with the header row and the first column held. Narrower than 40rem it shows one plan beside the first column, chosen with radio buttons that work without JavaScript. With more than 8 plans there is no switch: the table keeps its column widths and scrolls sideways with the first column held.
+
+### Checks that keep it
+
+- IntegrationGrid holds 1000 items to no task over 50 ms on a quiet machine with the CPU slowed six times; the CI step judges each step against a calibration, 50 ms × max(1, calibration / 17 ms). The new smoke step `scripts/check_integration_grid_speed.mjs` types a word, deletes it, chooses a group and goes back to All by keyboard, and fails on a task over the step's limit, a layout shift without input, or a wrong count.
+- Unit tests for both parts: their markup and words in English and Indonesian, the filter and the count, the plan switch and its fallback above 8 plans, and their CSS rules.
+- The unit tests run on at most half the cores (`maxWorkers: '50%'` in `vitest.config.js`): the run shares its machine with other work.
+- The CDN bundle grows by 37.4 kB raw, `styles.css` and `components.css` by 12.7 kB, and the npm package on disk by 54.9 kB; a page that imports neither part pays nothing for them. Both have their own stylesheet beside their module (`marketing/IntegrationGrid.css`, `marketing/FeatureMatrix.css`).
+
+**What a consumer does.** Bump all five packages to 2.19.0. Nothing else is needed; a page that wants the new parts imports them, and on a light page their stylesheets.
+
+**Rollback.** Pin the five packages back to 2.18.0; nothing changed in existing parts. The production site deploys from the tag, so rolling it back is running the production deploy workflow on the tag `v2.18.0`.
+
 ## v2.18.0 - 2026-12-23
 
 **Meridian 2.18.0 lets a page ship only the CSS and the icons it uses: a base stylesheet, one stylesheet per component, and one module per icon.**
