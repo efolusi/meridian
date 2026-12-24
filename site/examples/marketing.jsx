@@ -290,6 +290,65 @@ export function IntegrationGridDemo() {
   return <IntegrationGrid label="Integrations" groups={INTEGRATION_GROUPS} items={INTEGRATIONS} id="integration-grid" />;
 }
 
+// @demo IntegrationGrid Groups side by side, vertical tiles
+// A short list needs no filter: eight tracks, each group its span, each tile its share of the group.
+export function IntegrationGridSideBySide() {
+  const { IntegrationGrid } = window.EfolusiDesignSystem_4ffc3d;
+  const groups = [
+    { id: 'db', label: 'Databases', icon: 'database', span: 8 },
+    { id: 'queue', label: 'Message queues', icon: 'send', span: 6, itemSpan: 2 },
+    { id: 'store', label: 'Object storage', icon: 'hard-drive', span: 2, itemSpan: 2 },
+  ];
+  const items = [
+    { name: 'PostgreSQL', note: 'Query, back up and restore.', group: 'db', mark: 'database' },
+    { name: 'MySQL', note: 'Query, back up and restore.', group: 'db', mark: 'database' },
+    { name: 'MariaDB', note: 'Query and back up.', group: 'db', mark: 'database' },
+    { name: 'SQLite', group: 'db', mark: 'file', state: 'soon' },
+    { name: 'Oracle', group: 'db', mark: 'database', state: 'soon' },
+    { name: 'SQL Server', group: 'db', mark: 'database', state: 'soon' },
+    { name: 'CockroachDB', group: 'db', mark: 'database', state: 'soon' },
+    { name: 'ClickHouse', group: 'db', mark: 'database', state: 'soon' },
+    { name: 'Kafka', group: 'queue', mark: 'send', state: 'soon' },
+    { name: 'RabbitMQ', group: 'queue', mark: 'send', state: 'soon' },
+    { name: 'More queues', group: 'queue', mark: 'plus', state: 'soon', edge: 'dashed' },
+    { name: 'S3-compatible storage', note: 'List, read and copy objects.', group: 'store', mark: 'hard-drive' },
+  ];
+  return (
+    <IntegrationGrid
+      label="Integrations" filter={false} columns={8} arrange="side" groupStyle="label" tile="stack"
+      states="both" tint badgeIcons groups={groups} items={items}
+    />
+  );
+}
+
+// @demo IntegrationGrid Group cards with a state filter
+// Three tracks, a group card that spans two, a count on each card, a code line under each item, and "And many more".
+export function IntegrationGridCards() {
+  const { IntegrationGrid } = window.EfolusiDesignSystem_4ffc3d;
+  const groups = [
+    { id: 'db', label: 'Databases', icon: 'database', description: 'Ask, back up and restore, on the server.', tone: 'cocoa', span: 2, more: true },
+    { id: 'cache', label: 'Caches', icon: 'layers', description: 'Read and flush keys.', tone: 'sand', more: true },
+    { id: 'queue', label: 'Message queues', icon: 'send', description: 'Peek at what waits.', more: true },
+  ];
+  const items = [
+    { name: 'Query a database', code: 'db query', group: 'db' },
+    { name: 'Back up a database', code: 'db backup', group: 'db' },
+    { name: 'Restore a backup', code: 'db restore', group: 'db' },
+    { name: 'List the tables', code: 'db tables', group: 'db' },
+    { name: 'Read a key', code: 'cache get', group: 'cache' },
+    { name: 'Flush keys', code: 'cache flush', group: 'cache' },
+    { name: 'Peek at a topic', group: 'queue', state: 'soon' },
+  ];
+  return (
+    <IntegrationGrid
+      label="Find a command" columns={3} arrange="side" groupStyle="card" tile="list" groupCount
+      filter={{ states: true, tallies: false, count: false, legend: false }}
+      labels={{ search: 'Find a command', placeholder: 'query, backup, flush' }}
+      groups={groups} items={items}
+    />
+  );
+}
+
 // @demo IntegrationGrid In Indonesian
 export function IntegrationGridIndonesian() {
   const { IntegrationGrid } = window.EfolusiDesignSystem_4ffc3d;

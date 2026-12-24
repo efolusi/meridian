@@ -216,6 +216,18 @@ BADGE_PAIRS = [
     ("--text-on-brand", ["--surface-brand"], 4.5, "Badge soon on the band"),
 ]
 
+# IntegrationGrid (groupStyle="card", tint): the description and code line of a toned card in its muted ink, the note and
+# the code of a tinted available tile in the secondary ink on the success ground, and a badge glyph pill on the sunken
+# ground. Measured in all four modes; the label starts "IntegrationGrid" (tests/integration-grid.test.jsx).
+INTEGRATION_PAIRS = [
+    *[(f"--tone-{t}-muted", [f"--tone-{t}-fill"], 4.5, f"IntegrationGrid {t} card line and code") for t in ("cocoa", "copper", "sand", "olive")],
+    *[(f"--tone-{t}-on-fill", [f"--tone-{t}-fill"], 4.5, f"IntegrationGrid {t} card words") for t in ("cocoa", "copper", "sand", "olive")],
+    ("--text-secondary", ["--status-success-bg"], 4.5, "IntegrationGrid tinted tile note"),
+    ("--text-primary", ["--status-success-bg"], 4.5, "IntegrationGrid tinted tile name"),
+    ("--status-success-text", ["--status-success-bg", "--surface-card"], 4.5, "IntegrationGrid Available badge"),
+    ("--text-secondary", ["--surface-sunken"], 4.5, "IntegrationGrid Coming soon glyph badge"),
+]
+
 # Terminal variant="quiet" is a command line on the page: the sunken page ground and the page inks, so it follows the
 # theme. Measured in all four modes, like BADGE_PAIRS; the label starts "Terminal quiet" (tests/terminal-quiet-display.test.jsx).
 TERMINAL_QUIET_PAIRS = [
@@ -276,10 +288,10 @@ failures, unresolved, stale, tolerated, checked = [], [], [], [], 0
 increased_light = {**light, **increased("light")}
 increased_dark = {**dark, **increased("dark")}
 for theme, table, fallback, pairs in (
-    ("light", light, None, PAIRS + EDGE_PAIRS + BADGE_PAIRS + TERMINAL_QUIET_PAIRS),
-    ("dark", dark, light, PAIRS + EDGE_PAIRS + BADGE_PAIRS + TERMINAL_QUIET_PAIRS),
-    ("increased", increased_light, None, EDGE_PAIRS + BADGE_PAIRS + TERMINAL_QUIET_PAIRS),
-    ("increased-dark", increased_dark, light, EDGE_PAIRS + BADGE_PAIRS + TERMINAL_QUIET_PAIRS),
+    ("light", light, None, PAIRS + EDGE_PAIRS + BADGE_PAIRS + TERMINAL_QUIET_PAIRS + INTEGRATION_PAIRS),
+    ("dark", dark, light, PAIRS + EDGE_PAIRS + BADGE_PAIRS + TERMINAL_QUIET_PAIRS + INTEGRATION_PAIRS),
+    ("increased", increased_light, None, EDGE_PAIRS + BADGE_PAIRS + TERMINAL_QUIET_PAIRS + INTEGRATION_PAIRS),
+    ("increased-dark", increased_dark, light, EDGE_PAIRS + BADGE_PAIRS + TERMINAL_QUIET_PAIRS + INTEGRATION_PAIRS),
 ):
     for fg_tok, bg_toks, minimum, label in pairs:
         fg_raw = resolve(fg_tok, table, fallback)
