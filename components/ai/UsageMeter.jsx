@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss, cssPct, prefersReducedMotion, styleRef } from '../runtime/runtime.jsx';
+import { injectEfCss, cssPct, prefersReducedMotion, styleRef, labelsFor } from '../runtime/runtime.jsx';
 const CSS = `
 .ef-usage{display:flex;flex-direction:column;gap:var(--space-2)}
 .ef-usage__row{display:flex;align-items:baseline;gap:var(--space-2)}
@@ -15,8 +15,13 @@ const CSS = `
 /* Reduced motion: nothing moves or resizes; the end state is shown at once. */
 @media (prefers-reduced-motion:reduce){.ef-usage__fill{transition:none}}
 `;
-export function UsageMeter({ used = 0, limit = 100, label = 'Usage', unit = '', cost, hint, warnAt = 0.8, animated, format, locale = 'en-US', style, className, ...rest }) {
+const LABELS = {
+  en: { label: 'Usage' },
+  id: { label: 'Pemakaian' },
+};
+export function UsageMeter({ used = 0, limit = 100, label: labelProp, lang = 'en', unit = '', cost, hint, warnAt = 0.8, animated, format, locale = 'en-US', style, className, ...rest }) {
   injectEfCss('ef-css-usage', CSS);
+  const label = labelProp ?? labelsFor(LABELS, lang).label;
   const [shown, setShown] = React.useState(animated ? 0 : used);
   React.useEffect(() => {
     if (!animated || prefersReducedMotion()) { setShown(used); return; }

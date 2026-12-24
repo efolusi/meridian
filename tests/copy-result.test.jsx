@@ -15,7 +15,7 @@ describe('CodeBlock copy result', () => {
   it('says Copied only after the write resolves', async () => {
     let resolve;
     setClipboard(vi.fn(() => new Promise(r => { resolve = r; })));
-    render(<CodeBlock lang="sh">npm i</CodeBlock>);
+    render(<CodeBlock language="sh">npm i</CodeBlock>);
     fireEvent.click(screen.getByRole('button', { name: /Copy/ }));
     expect(screen.queryByText('Copied')).toBeNull();
     await act(async () => { resolve(); });
@@ -24,7 +24,7 @@ describe('CodeBlock copy result', () => {
   });
   it('shows a failure when the write rejects', async () => {
     setClipboard(vi.fn(() => Promise.reject(new Error('denied'))));
-    render(<CodeBlock lang="sh">npm i</CodeBlock>);
+    render(<CodeBlock language="sh">npm i</CodeBlock>);
     fireEvent.click(screen.getByRole('button', { name: /Copy/ }));
     await flush();
     expect(screen.queryByText('Copied')).toBeNull();
@@ -32,7 +32,7 @@ describe('CodeBlock copy result', () => {
   });
   it('shows a failure when there is no clipboard API', async () => {
     setClipboard(undefined);
-    render(<CodeBlock lang="sh">npm i</CodeBlock>);
+    render(<CodeBlock language="sh">npm i</CodeBlock>);
     fireEvent.click(screen.getByRole('button', { name: /Copy/ }));
     await flush();
     expect(screen.getByRole('button', { name: 'Copy failed' })).toBeTruthy();
@@ -41,7 +41,7 @@ describe('CodeBlock copy result', () => {
     vi.useFakeTimers();
     setClipboard(vi.fn(() => Promise.resolve()));
     const clear = vi.spyOn(globalThis, 'clearTimeout');
-    const { unmount } = render(<CodeBlock lang="sh">npm i</CodeBlock>);
+    const { unmount } = render(<CodeBlock language="sh">npm i</CodeBlock>);
     const btn = screen.getByRole('button', { name: /Copy/ });
     fireEvent.click(btn); await flush();
     act(() => { vi.advanceTimersByTime(1000); });

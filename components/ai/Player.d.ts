@@ -3,6 +3,7 @@ export interface PlayerHandle {
   play: () => void;
   pause: () => void;
 }
+export type PlayerLabel = 'seek' | 'position' | 'back' | 'forward' | 'play' | 'pause' | 'mute' | 'unmute';
 export interface PlayerProps {
   src?: string;
   title?: React.ReactNode;
@@ -14,5 +15,9 @@ export interface PlayerProps {
   onTimeChange?: (seconds: number) => void;
   style?: React.CSSProperties;
   className?: string;
+  /** Language of the built-in words: `en` or `id` (`id-ID` reads `id`); another language uses the English words. @default 'en' */
+  lang?: string;
+  /** Replace built-in words by key; a key left out keeps the word of `lang`. */
+  labels?: Partial<Record<PlayerLabel, string>>;
 }
 export declare const Player: React.ForwardRefExoticComponent<PlayerProps & React.RefAttributes<PlayerHandle>>;

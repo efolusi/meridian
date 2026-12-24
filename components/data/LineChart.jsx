@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss, cssPct, styleRef } from '../runtime/runtime.jsx';
+import { injectEfCss, cssPct, styleRef, labelsFor, pluralLabel } from '../runtime/runtime.jsx';
 const CSS = `
 .ef-linechart__svg{display:block}
 .ef-linechart{position:relative}
@@ -9,7 +9,12 @@ const CSS = `
 `;
 // A fixed default locale: the runtime default differs between server and
 // browser and would make the first render mismatch on hydration.
-export function LineChart({ data = [], height = 150, showArea = true, showDots = false, format, locale = 'en-US', 'aria-label': ariaLabel, style, className, ...rest }) {
+const LABELS = {
+  en: { 'summary.one': 'Line chart, {count} point: {first} to {last}, low {low}, high {high}', 'summary.other': 'Line chart, {count} points: {first} to {last}, low {low}, high {high}', empty: 'Line chart, no data', label: 'Label', value: 'Value' },
+  id: { 'summary.other': 'Diagram garis, {count} titik: {first} sampai {last}, terendah {low}, tertinggi {high}', empty: 'Diagram garis, tanpa data', label: 'Label', value: 'Nilai' },
+};
+export function LineChart({ data = [], height = 150, showArea = true, showDots = false, format, locale = 'en-US', lang = 'en', labels, 'aria-label': ariaLabel, style, className, ...rest }) {
+  const text = labelsFor(LABELS, lang, labels);
   injectEfCss('ef-css-linechart', CSS);
   const [hov, setHov] = React.useState(null);
   const ref = React.useRef(null);
@@ -22,8 +27,8 @@ export function LineChart({ data = [], height = 150, showArea = true, showDots =
   const fmt = v => format ? format(v) : nf.format(v);
   const name = (d, i) => d.label != null && d.label !== '' ? d.label : String(i + 1);
   const summary = ariaLabel || (n
-    ? `Line chart, ${n} point${n === 1 ? '' : 's'}: ${name(data[0], 0)} ${fmt(data[0].value)} to ${name(data[n - 1], n - 1)} ${fmt(data[n - 1].value)}, low ${fmt(min)}, high ${fmt(max)}`
-    : 'Line chart, no data');
+    ? pluralLabel(text, 'summary', n, lang, { first: `${name(data[0], 0)} ${fmt(data[0].value)}`, last: `${name(data[n - 1], n - 1)} ${fmt(data[n - 1].value)}`, low: fmt(min), high: fmt(max) })
+    : text.empty);
   const x = i => PAD + (n === 1 ? 0.5 : i / (n - 1)) * (W - PAD * 2);
   const y = v => n === 1 ? H / 2 : H - PAD - ((v - min) / span) * (H - PAD * 2);
   // One reading has no left-to-right span; draw it as a flat line across the
@@ -53,7 +58,7 @@ export function LineChart({ data = [], height = 150, showArea = true, showDots =
       {n ? (
         <div className="ef-linechart__sr">
           <table>
-            <thead><tr><th scope="col">Label</th><th scope="col">Value</th></tr></thead>
+            <thead><tr><th scope="col">{text.label}</th><th scope="col">{text.value}</th></tr></thead>
             <tbody>{data.map((d, i) => <tr key={i}><th scope="row">{name(d, i)}</th><td>{fmt(d.value)}</td></tr>)}</tbody>
           </table>
         </div>

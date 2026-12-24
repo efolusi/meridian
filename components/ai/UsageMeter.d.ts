@@ -1,7 +1,7 @@
 export interface UsageMeterProps extends React.HTMLAttributes<HTMLDivElement> {
   used: number;
   limit: number;
-  /** @default 'Usage' */
+  /** @default 'Usage' ('Pemakaian' with `lang="id"`) */
   label?: string;
   /** Appended to figures, e.g. 'tokens' */
   unit?: string;
@@ -19,5 +19,7 @@ export interface UsageMeterProps extends React.HTMLAttributes<HTMLDivElement> {
   locale?: string;
   style?: React.CSSProperties;
   className?: string;
+  /** Language of the built-in words: `en` or `id` (`id-ID` reads `id`); another language uses the English words. @default 'en' */
+  lang?: string;
 }
 export declare function UsageMeter(props: UsageMeterProps): React.JSX.Element;

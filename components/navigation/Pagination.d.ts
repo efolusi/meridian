@@ -1,4 +1,10 @@
-export type PaginationProps = React.HTMLAttributes<HTMLElement>;
+export type PaginationLabel = 'label' | 'previous' | 'next' | 'previousPage' | 'nextPage' | 'more';
+export type PaginationProps = React.HTMLAttributes<HTMLElement> & {
+  /** Language of the built-in words: `en` or `id` (`id-ID` reads `id`); another language uses the English words. @default 'en' */
+  lang?: string;
+  /** Replace built-in words by key; a key left out keeps the word of `lang`. */
+  labels?: Partial<Record<PaginationLabel, string>>;
+};
 export interface PaginationLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> { isActive?: boolean; size?: 'default' | 'icon'; }
 export interface PaginationDirectionProps extends PaginationLinkProps { text?: string; }
 export declare const Pagination: React.ForwardRefExoticComponent<PaginationProps & React.RefAttributes<HTMLElement>>;

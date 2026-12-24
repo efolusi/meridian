@@ -238,6 +238,42 @@ export function useBusyHold(loading) {
   return { busy: Boolean(loading) || spinner, spinner };
 }
 /**
+ * The words of a part: its built-in set for `lang` (the first subtag, so `id-ID` reads `id`; a language with no set
+ * reads `en`), with the caller's `labels` over it; a label left undefined keeps the built-in word. Every word a part shows or speaks comes from here
+ * (scripts/check_labels.mjs fails on one written in the markup).
+ */
+export function labelsFor(sets, lang, labels) {
+  const code = String(lang || 'en')
+    .split('-')[0]
+    .toLowerCase();
+  const words = { ...(sets[code] || sets.en) };
+  for (const key in labels) if (labels[key] != null) words[key] = labels[key];
+  return words;
+}
+
+/**
+ * A label that counts: `key.one`, `key.few` and the other CLDR forms of `lang`, falling back to `key.other`, with
+ * `{count}` filled in the language's number format and any other `{name}` from `values`. English sets write `.one` and `.other`; Indonesian has one
+ * form, so its sets write only `.other`.
+ */
+export function pluralLabel(words, key, count, lang, values = {}) {
+  let rule = 'other';
+  let shown = String(count);
+  try {
+    rule = new Intl.PluralRules(lang || 'en').select(count);
+    shown = new Intl.NumberFormat(lang || 'en').format(count);
+  } catch {
+    // A tag the browser does not know: the other form and the plain number.
+  }
+  return fillLabel(words[`${key}.${rule}`] ?? words[`${key}.other`], { ...values, count: shown });
+}
+
+/** Fill `{name}` placeholders in a label with `values`; a missing value is left empty. */
+export function fillLabel(text, values) {
+  return String(text).replace(/\{(\w+)\}/g, (_, k) => (values[k] ?? '') + '');
+}
+
+/**
  * Point several refs at one node.
  *
  * A component that forwards a ref usually needs the same node itself — to

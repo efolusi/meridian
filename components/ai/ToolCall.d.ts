@@ -1,4 +1,5 @@
 import type { IconSource } from '../icons/Icon.jsx';
+export type ToolCallLabel = 'pending' | 'approval' | 'busy' | 'success' | 'danger' | 'verb' | 'input' | 'error' | 'result';
 export interface ToolCallProps {
   /** Tool name, mono */
   name: string;
@@ -18,9 +19,9 @@ export interface ToolCallProps {
   onApprove?: () => void;
   /** Reject action, rendered when status is 'approval' */
   onReject?: () => void;
-  /** @default 'Approve' */
+  /** @default 'Approve' ('Setujui' with `lang="id"`) */
   approveLabel?: string;
-  /** @default 'Reject' */
+  /** @default 'Reject' ('Tolak' with `lang="id"`) */
   rejectLabel?: string;
   /** Lucide icon @default 'wrench' */
   icon?: IconSource;
@@ -29,5 +30,9 @@ export interface ToolCallProps {
   children?: React.ReactNode;
   style?: React.CSSProperties;
   className?: string;
+  /** Language of the built-in words: `en` or `id` (`id-ID` reads `id`); another language uses the English words. @default 'en' */
+  lang?: string;
+  /** Replace built-in words by key; a key left out keeps the word of `lang`. */
+  labels?: Partial<Record<ToolCallLabel, string>>;
 }
 export declare function ToolCall(props: ToolCallProps): React.JSX.Element;

@@ -55,7 +55,7 @@ function UsageScreen() {
         <Card style={{ flex: 1, '--card-spacing': '16px' }}><CardContent><Stat label="Peak day" value="21.4M" hint="Jul 9 · product launch" /></CardContent></Card>
         <Card style={{ flex: 1, '--card-spacing': '16px' }}><CardContent><Stat label="Plan quota used" value="61%" hint="Resets Aug 1" /></CardContent></Card>
       </div>
-      <Card><CardHeader><CardTitle>Requests per day</CardTitle><CardDescription>Last 30 days · ink bars are this week</CardDescription></CardHeader><CardContent><BarChart height={150} highlightLast={7} labels={['Jun 17', 'Jul 1', 'Jul 16']} format={v => (v / 10).toFixed(1) + 'M requests'}
+      <Card><CardHeader><CardTitle>Requests per day</CardTitle><CardDescription>Last 30 days · ink bars are this week</CardDescription></CardHeader><CardContent><BarChart height={150} highlightLast={7} categories={['Jun 17', 'Jul 1', 'Jul 16']} format={v => (v / 10).toFixed(1) + 'M requests'}
           data={[82, 95, 88, 101, 98, 112, 106, 120, 114, 128, 132, 124, 136, 130, 144, 138, 152, 148, 158, 151, 164, 170, 162, 178, 172, 184, 190, 181, 196, 214]} /></CardContent></Card>
       <Card style={{ '--card-spacing': '20px' }}><CardHeader><CardTitle>By surface</CardTitle></CardHeader><CardContent>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px 40px' }}>

@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss } from '../runtime/runtime.jsx';
+import { injectEfCss, labelsFor, fillLabel } from '../runtime/runtime.jsx';
 const CSS = `
 .ef-dots{display:inline-flex;align-items:center}
 .ef-dots__dot{position:relative;width:24px;height:24px;padding:0;border:none;background:transparent;cursor:pointer;transition:opacity var(--dur-fast) var(--ease-enter)}
@@ -15,12 +15,17 @@ const CSS = `
 @media (prefers-reduced-motion:reduce){.ef-dots__dot::before{transition:background var(--dur-fast) var(--ease-enter)}}
 .ef-dots__dot:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){opacity:.6}
 `;
-export function PageControl({ count, index = 0, onChange, label = 'Page', style, className, ...rest }) {
+const LABELS = {
+  en: { label: 'Page', page: '{label} {page} of {count}' },
+  id: { label: 'Halaman', page: '{label} {page} dari {count}' },
+};
+export function PageControl({ count, index = 0, onChange, label, lang = 'en', labels, style, className, ...rest }) {
+  const text = labelsFor(LABELS, lang, { ...labels, label });
   injectEfCss('ef-css-dots', CSS);
   return (
-    <div {...rest} role="tablist" aria-label={label} className={`ef-dots${className ? ' ' + className : ''}`} style={style}>
+    <div {...rest} role="tablist" aria-label={text.label} className={`ef-dots${className ? ' ' + className : ''}`} style={style}>
       {Array.from({ length: count }, (_, i) => (
-        <button key={i} type="button" role="tab" aria-selected={i === index} aria-label={`${label} ${i + 1} of ${count}`}
+        <button key={i} type="button" role="tab" aria-selected={i === index} aria-label={fillLabel(text.page, { label: text.label, page: i + 1, count })}
           className={`ef-dots__dot${i === index ? ' ef-dots__dot--on' : ''}`} onClick={() => onChange && onChange(i)} />
       ))}
     </div>

@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss, cssPct, styleRef } from '../runtime/runtime.jsx';
+import { injectEfCss, cssPct, styleRef, labelsFor, pluralLabel } from '../runtime/runtime.jsx';
 const CSS = `
 .ef-bars-chart{position:relative}
 .ef-bars{display:flex;align-items:flex-end;gap:var(--space-1);width:100%}
@@ -13,17 +13,22 @@ const CSS = `
 .ef-bars__labels{display:flex;justify-content:space-between;margin-top:var(--space-2);font-family:var(--font-mono);font-size:10px;color:var(--text-muted)}
 `;
 // Fixed default locale: the runtime default would differ between server and browser.
-export function BarChart({ data = [], height = 140, highlightLast = 0, labels, format, locale = 'en-US', 'aria-label': ariaLabel, style, className, ...rest }) {
+const LABELS = {
+  en: { 'summary.one': 'Bar chart, {count} bar, highest {name} {value}', 'summary.other': 'Bar chart, {count} bars, highest {name} {value}', empty: 'Bar chart, no data', label: 'Label', value: 'Value' },
+  id: { 'summary.other': 'Diagram batang, {count} batang, tertinggi {name} {value}', empty: 'Diagram batang, tanpa data', label: 'Label', value: 'Nilai' },
+};
+export function BarChart({ data = [], height = 140, highlightLast = 0, categories, lang = 'en', labels, format, locale = 'en-US', 'aria-label': ariaLabel, style, className, ...rest }) {
+  const text = labelsFor(LABELS, lang, labels);
   injectEfCss('ef-css-bars', CSS);
   const vals = data.map(d => typeof d === 'number' ? d : d.value);
   const max = Math.max(...vals, 1);
   const nf = new Intl.NumberFormat(locale);
   const fmt = v => format ? format(v) : nf.format(v);
-  const name = i => (data[i] && data[i].label) || (labels && labels[i]) || String(i + 1);
+  const name = i => (data[i] && data[i].label) || (categories && categories[i]) || String(i + 1);
   const top = vals.reduce((best, v, i) => v > vals[best] ? i : best, 0);
   const summary = ariaLabel || (vals.length
-    ? `Bar chart, ${vals.length} bar${vals.length === 1 ? '' : 's'}, highest ${name(top)} ${fmt(vals[top])}`
-    : 'Bar chart, no data');
+    ? pluralLabel(text, 'summary', vals.length, lang, { name: name(top), value: fmt(vals[top]) })
+    : text.empty);
   return (
     <div {...rest} className={`ef-bars-chart${className ? ' ' + className : ''}`} style={style}>
       <div className="ef-bars" role="img" aria-label={summary} ref={styleRef({ height })}>
@@ -36,12 +41,12 @@ export function BarChart({ data = [], height = 140, highlightLast = 0, labels, f
       {vals.length ? (
         <div className="ef-bars__sr">
           <table>
-            <thead><tr><th scope="col">Label</th><th scope="col">Value</th></tr></thead>
+            <thead><tr><th scope="col">{text.label}</th><th scope="col">{text.value}</th></tr></thead>
             <tbody>{vals.map((v, i) => <tr key={i}><th scope="row">{name(i)}</th><td>{fmt(v)}</td></tr>)}</tbody>
           </table>
         </div>
       ) : null}
-      {labels && labels.length ? <div className="ef-bars__labels" aria-hidden="true">{labels.map((l, i) => <span key={i}>{l}</span>)}</div> : null}
+      {categories && categories.length ? <div className="ef-bars__labels" aria-hidden="true">{categories.map((l, i) => <span key={i}>{l}</span>)}</div> : null}
     </div>
   );
 }

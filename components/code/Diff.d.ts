@@ -1,3 +1,4 @@
+export type DiffLabel = 'unchanged.one' | 'unchanged.other';
 export interface DiffProps {
   /** Header: file path etc. Shows +/− counts */
   title?: React.ReactNode;
@@ -13,7 +14,7 @@ export interface DiffProps {
   contextLines?: number;
   /** Scroll past this height */
   maxHeight?: number | string;
-  /** Default name of a single diff's scroll part when you give none and the title is not a string; the part is then a group. Translate it here @default 'Diff' */
+  /** Default name of a single diff's scroll part when you give none and the title is not a string; the part is then a group. @default 'Diff' ('Diff' with `lang="id"`) */
   label?: string;
   /** Names the scroll part of a single diff and makes it a region; ignored with `files` */
   'aria-label'?: string;
@@ -21,5 +22,9 @@ export interface DiffProps {
   'aria-labelledby'?: string;
   style?: React.CSSProperties;
   className?: string;
+  /** Language of the built-in words: `en` or `id` (`id-ID` reads `id`); another language uses the English words. @default 'en' */
+  lang?: string;
+  /** Replace built-in words by key; a key left out keeps the word of `lang`. */
+  labels?: Partial<Record<DiffLabel, string>>;
 }
 export declare function Diff(props: DiffProps): React.JSX.Element;

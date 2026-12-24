@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss, styleRef } from '../runtime/runtime.jsx';
+import { injectEfCss, styleRef, labelsFor, pluralLabel } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { chevronRightGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
@@ -117,10 +117,14 @@ export function computeDiff(from, to, { wordLevel = true, contextLines = 3 } = {
   }
   return { rows, adds, dels };
 }
-function Rows({ rows }) {
+const LABELS = {
+  en: { label: 'Diff', 'unchanged.one': '{count} unchanged line', 'unchanged.other': '{count} unchanged lines' },
+  id: { label: 'Diff', 'unchanged.other': '{count} baris tidak berubah' },
+};
+function Rows({ rows, text, lang }) {
   return rows.map((l, i) => {
     if (l.type === 'skip') return (
-      <div key={i} className="ef-diff__skip"><span className="ef-diff__skipno">⋯</span><span>{l.count} unchanged lines</span></div>
+      <div key={i} className="ef-diff__skip"><span className="ef-diff__skipno">⋯</span><span>{pluralLabel(text, 'unchanged', l.count, lang)}</span></div>
     );
     const t = l.type || 'ctx';
     return (
@@ -136,7 +140,7 @@ function Rows({ rows }) {
 function Counts({ adds, dels }) {
   return <span className="ef-diff__counts"><span className="ef-diff__plus">+{adds}</span><span className="ef-diff__minus">−{dels}</span></span>;
 }
-function DiffFile({ file, wordLevel, contextLines }) {
+function DiffFile({ file, wordLevel, contextLines, text, lang }) {
   const [open, setOpen] = React.useState(file.defaultOpen !== false);
   const r = React.useMemo(() => computeDiff(file.from || '', file.to || '', { wordLevel, contextLines }), [file, wordLevel, contextLines]);
   return (
@@ -146,12 +150,13 @@ function DiffFile({ file, wordLevel, contextLines }) {
         <span className="ef-diff__name">{file.name}</span>
         <Counts adds={r.adds} dels={r.dels} />
       </button>
-      {open ? <div className="ef-diff__scroll" role="group" aria-label={file.name} tabIndex={0}><Rows rows={r.rows} /></div> : null}
+      {open ? <div className="ef-diff__scroll" role="group" aria-label={file.name} tabIndex={0}><Rows rows={r.rows} text={text} lang={lang} /></div> : null}
     </div>
   );
 }
-export function Diff({ title, from, to, files, wordLevel = true, contextLines = 3, maxHeight, label = 'Diff', 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, style, className, ...rest }) {
+export function Diff({ title, from, to, files, wordLevel = true, contextLines = 3, maxHeight, label, lang = 'en', labels, 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, style, className, ...rest }) {
   injectEfCss('ef-css-diff', CSS);
+  const text = labelsFor(LABELS, lang, { ...labels, label });
   const single = React.useMemo(() => {
     if (files) return null;
     return computeDiff(from || '', to || '', { wordLevel, contextLines: from !== undefined ? contextLines : null });
@@ -161,8 +166,8 @@ export function Diff({ title, from, to, files, wordLevel = true, contextLines = 
       {title && single ? (
         <div className="ef-diff__head">{title}<Counts adds={single.adds} dels={single.dels} /></div>
       ) : null}
-      {files ? files.map((f, i) => <DiffFile key={f.name || i} file={f} wordLevel={wordLevel} contextLines={contextLines} />) : (
-        <div className="ef-diff__scroll" role={ariaLabel || labelledBy ? 'region' : 'group'} aria-label={labelledBy ? undefined : (ariaLabel || (typeof title === 'string' && title) || label)} aria-labelledby={labelledBy} tabIndex={0} ref={styleRef({ 'max-height': maxHeight || undefined })}><Rows rows={single.rows} /></div>
+      {files ? files.map((f, i) => <DiffFile key={f.name || i} file={f} wordLevel={wordLevel} contextLines={contextLines} text={text} lang={lang} />) : (
+        <div className="ef-diff__scroll" role={ariaLabel || labelledBy ? 'region' : 'group'} aria-label={labelledBy ? undefined : (ariaLabel || (typeof title === 'string' && title) || text.label)} aria-labelledby={labelledBy} tabIndex={0} ref={styleRef({ 'max-height': maxHeight || undefined })}><Rows rows={single.rows} text={text} lang={lang} /></div>
       )}
     </div>
   );

@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss } from '../runtime/runtime.jsx';
+import { injectEfCss, labelsFor, fillLabel } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { sendGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
@@ -36,8 +36,13 @@ function findTrigger(root) {
   if (!m) return null;
   return { node, offset: s.anchorOffset, char: m[2], query: m[3] };
 }
-export function RichComposer({ placeholder = 'Message… use @ to mention, / for commands', mentions = [], commands = [], hint, actions, disabled, autoFocus, onSubmit, onCommand, style, className, ...rest }) {
+const LABELS = {
+  en: { placeholder: 'Message… use @ to mention, / for commands', noMatches: 'No matches for {query}', send: 'Send' },
+  id: { placeholder: 'Pesan… ketik @ untuk menyebut, / untuk perintah', noMatches: 'Tidak ada yang cocok dengan {query}', send: 'Kirim' },
+};
+export function RichComposer({ placeholder, lang = 'en', labels, mentions = [], commands = [], hint, actions, disabled, autoFocus, onSubmit, onCommand, style, className, ...rest }) {
   injectEfCss('ef-css-richcomposer', CSS);
+  const text = labelsFor(LABELS, lang, { ...labels, placeholder });
   const edRef = React.useRef(null);
   const [pop, setPop] = React.useState(null);
   const [empty, setEmpty] = React.useState(true);
@@ -127,7 +132,7 @@ export function RichComposer({ placeholder = 'Message… use @ to mention, / for
     <div {...rest} className={`ef-richcomposer${className ? ' ' + className : ''}`} style={style}>
       {pop ? (
         <div className="ef-richcomposer__pop" role="listbox">
-          {!items.length ? <div className="ef-richcomposer__empty">No matches for {pop.char}{pop.query}</div> : null}
+          {!items.length ? <div className="ef-richcomposer__empty">{fillLabel(text.noMatches, { query: pop.char + pop.query })}</div> : null}
           {items.map((it, i) => {
             const head = it.group && it.group !== lastGroup ? <div key={'g' + it.group} className="ef-richcomposer__group">{it.group}</div> : null;
             lastGroup = it.group;
@@ -144,13 +149,13 @@ export function RichComposer({ placeholder = 'Message… use @ to mention, / for
           })}
         </div>
       ) : null}
-      <div ref={edRef} className="ef-richcomposer__input" contentEditable={!disabled} suppressContentEditableWarning data-placeholder={placeholder}
-        role="textbox" aria-multiline="true" aria-label={placeholder} aria-placeholder={placeholder} aria-disabled={disabled || undefined} spellCheck={false}
+      <div ref={edRef} className="ef-richcomposer__input" contentEditable={!disabled} suppressContentEditableWarning data-placeholder={text.placeholder}
+        role="textbox" aria-multiline="true" aria-label={text.placeholder} aria-placeholder={text.placeholder} aria-disabled={disabled || undefined} spellCheck={false}
         onInput={refresh} onKeyUp={refresh} onClick={refresh} onKeyDown={onKey} onBlur={() => setTimeout(() => setPop(null), 120)}></div>
       <div className="ef-richcomposer__bar">
         {actions}
         {hint ? <span className="ef-richcomposer__hint">{hint}</span> : null}
-        <button type="button" className="ef-richcomposer__send" aria-label="Send" disabled={empty || disabled} onClick={submit}><Icon name={sendGlyph} size={16} /></button>
+        <button type="button" className="ef-richcomposer__send" aria-label={text.send} disabled={empty || disabled} onClick={submit}><Icon name={sendGlyph} size={16} /></button>
       </div>
     </div>
   );

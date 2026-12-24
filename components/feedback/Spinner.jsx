@@ -1,14 +1,18 @@
 'use client';
 import React from 'react';
-import { injectEfCss } from '../runtime/runtime.jsx';
+import { injectEfCss, labelsFor } from '../runtime/runtime.jsx';
 
 const CSS = `
 @keyframes ef-spinner{to{transform:rotate(360deg)}}
 .ef-spinner{display:inline-block;flex:none;color:var(--text-muted);animation:ef-spinner var(--dur-spin) linear infinite}
 `;
 
+const LABELS = {
+  en: { loading: 'Loading' },
+  id: { loading: 'Memuat' },
+};
 export const Spinner = React.forwardRef(function Spinner(
-  { className, ...props },
+  { lang = 'en', labels, className, ...props },
   ref,
 ) {
   injectEfCss('ef-css-spinner', CSS);
@@ -16,7 +20,7 @@ export const Spinner = React.forwardRef(function Spinner(
     <svg
       ref={ref}
       role="status"
-      aria-label="Loading"
+      aria-label={labelsFor(LABELS, lang, labels).loading}
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"

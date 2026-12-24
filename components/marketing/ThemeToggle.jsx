@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss, useIsoLayoutEffect } from '../runtime/runtime.jsx';
+import { injectEfCss, useIsoLayoutEffect, labelsFor } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { moonGlyph, sunGlyph } from '../runtime/glyphs.jsx';
 
@@ -168,7 +168,7 @@ export function useThemeState(onChange) {
 
 export const ThemeToggle = React.forwardRef(function ThemeToggle({ lang = 'en', labels, className, onChange, ...rest }, ref) {
   injectEfCss('ef-css-theme-toggle', CSS);
-  const text = { ...(LABELS[lang] || LABELS.en), ...labels };
+  const text = labelsFor(LABELS, lang, labels);
   const { shown, other, choose } = useThemeState(onChange);
 
   return (

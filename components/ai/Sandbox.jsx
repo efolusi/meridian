@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss } from '../runtime/runtime.jsx';
+import { injectEfCss, labelsFor } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { chevronRightGlyph, loaderCircleGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
@@ -31,10 +31,14 @@ const CSS = `
 .ef-sandbox__head:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 .ef-sandbox__tab:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
-const STATES = { busy: 'Running', success: 'Done', danger: 'Failed' };
-export function Sandbox({ title, status = 'success', meta, tabs = [], defaultOpen, defaultTab, style, className, ...rest }) {
+const LABELS = {
+  en: { busy: 'Running', success: 'Done', danger: 'Failed' },
+  id: { busy: 'Berjalan', success: 'Selesai', danger: 'Gagal' },
+};
+export function Sandbox({ title, status = 'success', meta, tabs = [], defaultOpen, defaultTab, lang = 'en', labels, style, className, ...rest }) {
   const s = status;
   injectEfCss('ef-css-sandbox', CSS);
+  const text = labelsFor(LABELS, lang, labels);
   const [open, setOpen] = React.useState(defaultOpen !== undefined ? !!defaultOpen : s === 'danger');
   const [tab, setTab] = React.useState(defaultTab || (tabs[0] && tabs[0].id));
   const active = tabs.find(t => t.id === tab) || tabs[0];
@@ -45,7 +49,7 @@ export function Sandbox({ title, status = 'success', meta, tabs = [], defaultOpe
         <span className="ef-sandbox__title">{title}</span>
         <span className="ef-sandbox__meta">
           {s === 'busy' ? <span className="ef-sandbox__spin"><Icon name={loaderCircleGlyph} size={12} /></span> : null}
-          {meta || STATES[s]}
+          {meta || text[s]}
         </span>
       </button>
       <div className="ef-sandbox__body"><div className="ef-sandbox__clip"><div className="ef-sandbox__inner">

@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss } from '../runtime/runtime.jsx';
+import { injectEfCss, labelsFor } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { checkGlyph, chevronDownGlyph, loaderCircleGlyph, xGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
@@ -30,8 +30,13 @@ const CSS = `
 .ef-agentrun__panel{margin-top:var(--space-2);display:flex;flex-direction:column;gap:var(--space-2)}
 .ef-agentrun__toggle:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
-export function AgentRun({ steps = [], style, className, ...rest }) {
+const LABELS = {
+  en: { showDetail: 'Show detail', hideDetail: 'Hide detail' },
+  id: { showDetail: 'Tampilkan detail', hideDetail: 'Sembunyikan detail' },
+};
+export function AgentRun({ steps = [], lang = 'en', labels, style, className, ...rest }) {
   injectEfCss('ef-css-agentrun', CSS);
+  const text = labelsFor(LABELS, lang, labels);
   const [openIds, setOpenIds] = React.useState(() => new Set(steps.filter(s => s.defaultOpen).map((s, idx) => s.id || idx)));
   const flip = key => setOpenIds(prev => { const n = new Set(prev); if (n.has(key)) n.delete(key); else n.add(key); return n; });
   return (
@@ -55,7 +60,7 @@ export function AgentRun({ steps = [], style, className, ...rest }) {
               {s.children ? (
                 <React.Fragment>
                   <button type="button" className={`ef-agentrun__toggle${openIds.has(s.id || i) ? ' ef-agentrun__toggle--open' : ''}`} aria-expanded={openIds.has(s.id || i)} onClick={() => flip(s.id || i)}>
-                    {openIds.has(s.id || i) ? 'Hide detail' : 'Show detail'}
+                    {openIds.has(s.id || i) ? text.hideDetail : text.showDetail}
                     <span className="ef-agentrun__tchev"><Icon name={chevronDownGlyph} size={12} /></span>
                   </button>
                   {openIds.has(s.id || i) ? <div className="ef-agentrun__panel">{s.children}</div> : null}

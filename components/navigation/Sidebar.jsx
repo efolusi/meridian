@@ -1,7 +1,7 @@
 'use client';
 import React from 'react';
 import { Icon } from '../icons/Icon.jsx';
-import { injectEfCss, mergeRefs, safeHref } from '../runtime/runtime.jsx';
+import { injectEfCss, mergeRefs, safeHref, labelsFor } from '../runtime/runtime.jsx';
 import { useScrollLock, useEscapeLayer, escapeLayerContext } from '../overlay/Portal.jsx';
 import { panelLeftGlyph } from '../runtime/glyphs.jsx';
 
@@ -71,7 +71,12 @@ export function useSidebar() {
   return value;
 }
 
-export const SidebarProvider = React.forwardRef(function SidebarProvider({ defaultOpen = true, open: controlledOpen, onOpenChange, style, className, children, ...props }, ref) {
+const LABELS = {
+  en: { label: 'Sidebar', close: 'Close sidebar', toggle: 'Toggle sidebar' },
+  id: { label: 'Sidebar', close: 'Tutup sidebar', toggle: 'Buka atau tutup sidebar' },
+};
+const wordsOf = (context) => context?.text ?? LABELS.en;
+export const SidebarProvider = React.forwardRef(function SidebarProvider({ defaultOpen = true, open: controlledOpen, onOpenChange, lang = 'en', labels, style, className, children, ...props }, ref) {
   injectEfCss('ef-css-sidebar', CSS);
   const [internalOpen, setInternalOpen] = React.useState(defaultOpen);
   const [openMobile, setOpenMobile] = React.useState(false);
@@ -97,7 +102,8 @@ export const SidebarProvider = React.forwardRef(function SidebarProvider({ defau
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [toggleSidebar]);
-  const context = React.useMemo(() => ({ state: open ? 'expanded' : 'collapsed', open, setOpen, openMobile, setOpenMobile, isMobile, toggleSidebar }), [open, setOpen, openMobile, isMobile, toggleSidebar]);
+  const text = React.useMemo(() => labelsFor(LABELS, lang, labels), [lang, labels]);
+  const context = React.useMemo(() => ({ state: open ? 'expanded' : 'collapsed', open, setOpen, openMobile, setOpenMobile, isMobile, toggleSidebar, text }), [open, setOpen, openMobile, isMobile, toggleSidebar, text]);
   return <SidebarContext.Provider value={context}><div {...props} ref={ref} data-slot="sidebar-wrapper" style={style} className={join('ef-sidebar-provider', className)}>{children}</div></SidebarContext.Provider>;
 });
 
@@ -106,7 +112,7 @@ export const Sidebar = React.forwardRef(function Sidebar({ side = 'left', varian
   const common = { 'data-side': side, 'data-variant': variant, 'data-collapsible': collapsible, 'data-state': context.state };
   return <>
     <aside {...props} {...common} ref={ref} dir={dir} data-slot="sidebar" className={join('ef-sidebar', className)}><div data-slot="sidebar-container" className="ef-sidebar__panel">{children}</div></aside>
-    {context.openMobile ? <MobileSidebarPanel common={common} dir={dir} label={props['aria-label'] || 'Sidebar'} onClose={() => context.setOpenMobile(false)}>{children}</MobileSidebarPanel> : null}
+    {context.openMobile ? <MobileSidebarPanel common={common} dir={dir} label={props['aria-label'] || wordsOf(context).label} closeLabel={wordsOf(context).close} onClose={() => context.setOpenMobile(false)}>{children}</MobileSidebarPanel> : null}
   </>;
 });
 
@@ -117,7 +123,7 @@ const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:n
 // scroll, and closing returns focus to whatever opened it. Escape goes through
 // the shared layer stack, so a menu, popover or dialog opened inside the panel
 // closes first and the panel only on the next press.
-function MobileSidebarPanel({ common, dir, label, onClose, children }) {
+function MobileSidebarPanel({ common, dir, label, closeLabel, onClose, children }) {
   const panelRef = React.useRef(null);
   useScrollLock(true);
   const layer = useEscapeLayer(true, event => { event.preventDefault(); onClose(); });
@@ -138,13 +144,13 @@ function MobileSidebarPanel({ common, dir, label, onClose, children }) {
     else if (!event.shiftKey && (index < 0 || index === items.length - 1)) { event.preventDefault(); items[0].focus(); }
   };
   return <>
-    <button type="button" className="ef-sidebar-mobile-backdrop" aria-label="Close sidebar" tabIndex={-1} onClick={onClose} />
+    <button type="button" className="ef-sidebar-mobile-backdrop" aria-label={closeLabel} tabIndex={-1} onClick={onClose} />
     <aside {...common} ref={panelRef} dir={dir} data-mobile="true" role="dialog" aria-modal="true" aria-label={label} tabIndex={-1} className="ef-sidebar-mobile" onKeyDown={keydown}><escapeLayerContext.Provider value={layer}>{children}</escapeLayerContext.Provider></aside>
   </>;
 }
 
-export const SidebarTrigger = React.forwardRef(function SidebarTrigger({ render, className, onClick, children, ...props }, ref) { const context = useSidebar(); const click = event => { onClick?.(event); if (!event.defaultPrevented) context.toggleSidebar(); }; return compose(render, 'button', { ...props, type: render ? undefined : 'button', 'data-slot': 'sidebar-trigger', 'aria-label': props['aria-label'] || 'Toggle sidebar', 'aria-expanded': context.isMobile ? context.openMobile : context.open, className: join('ef-sidebar-trigger', className), onClick: click }, ref, children || <Icon name={panelLeftGlyph} size={20} />); });
-export const SidebarRail = React.forwardRef(function SidebarRail({ className, onClick, ...props }, ref) { const context = useSidebar(); return <button {...props} ref={ref} type="button" data-slot="sidebar-rail" aria-label={props['aria-label'] || 'Toggle sidebar'} tabIndex={-1} className={join('ef-sidebar-rail', className)} onClick={event => { onClick?.(event); if (!event.defaultPrevented) context.toggleSidebar(); }} />; });
+export const SidebarTrigger = React.forwardRef(function SidebarTrigger({ render, className, onClick, children, ...props }, ref) { const context = useSidebar(); const click = event => { onClick?.(event); if (!event.defaultPrevented) context.toggleSidebar(); }; return compose(render, 'button', { ...props, type: render ? undefined : 'button', 'data-slot': 'sidebar-trigger', 'aria-label': props['aria-label'] || wordsOf(context).toggle, 'aria-expanded': context.isMobile ? context.openMobile : context.open, className: join('ef-sidebar-trigger', className), onClick: click }, ref, children || <Icon name={panelLeftGlyph} size={20} />); });
+export const SidebarRail = React.forwardRef(function SidebarRail({ className, onClick, ...props }, ref) { const context = useSidebar(); return <button {...props} ref={ref} type="button" data-slot="sidebar-rail" aria-label={props['aria-label'] || wordsOf(context).toggle} tabIndex={-1} className={join('ef-sidebar-rail', className)} onClick={event => { onClick?.(event); if (!event.defaultPrevented) context.toggleSidebar(); }} />; });
 
 function region(name, tag, base) { return React.forwardRef(function SidebarRegion({ className, ...props }, ref) { return React.createElement(tag, { ...props, ref, 'data-slot': name, className: join(base, className) }); }); }
 export const SidebarInset = region('sidebar-inset', 'main', 'ef-sidebar-inset');

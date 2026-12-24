@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss, mergeRefs, styleRef } from '../runtime/runtime.jsx';
+import { injectEfCss, mergeRefs, styleRef, labelsFor, fillLabel } from '../runtime/runtime.jsx';
 import { Checkbox } from '../forms/Checkbox.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { chevronDownGlyph, chevronUpGlyph } from '../runtime/glyphs.jsx';
@@ -63,14 +63,19 @@ const compare = (a, b) => {
   return String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: 'base' });
 };
 
+const LABELS = {
+  en: { label: 'Table', empty: 'Nothing to show yet.', selectAll: 'Select all rows', deselectAll: 'Deselect all rows', selectRow: 'Select row {row}' },
+  id: { label: 'Tabel', empty: 'Belum ada yang ditampilkan.', selectAll: 'Pilih semua baris', deselectAll: 'Batalkan pilihan semua baris', selectRow: 'Pilih baris {row}' },
+};
 export const Table = React.forwardRef(function Table({
   columns, rows, rowKey, onRowClick, dense, children,
   sort: sortProp, defaultSort, onSortChange,
   selectable, selected: selectedProp, defaultSelected, onSelectionChange,
-  label = 'Table', stickyHeader, maxHeight, loading, loadingRows = 3, empty = 'Nothing to show yet.',
+  label, stickyHeader, maxHeight, loading, loadingRows = 3, empty, lang = 'en', labels,
   style, className, ...rest
 }, ref) {
   injectEfCss('ef-css-table', CSS);
+  const text = labelsFor(LABELS, lang, { ...labels, label, empty });
   // A wrap that scrolls takes a tab stop so a keyboard user can scroll it (WCAG 2.1.1,
   // axe scrollable-region-focusable); one that fits stays out of the tab order.
   const wrapEl = React.useRef(null);
@@ -101,7 +106,7 @@ export const Table = React.forwardRef(function Table({
   // tables do not add several landmarks of one name.
   const callerName = rest['aria-labelledby'] || rest['aria-label'];
   const scrollRegion = scrolls
-    ? { tabIndex: 0, role: callerName ? 'region' : 'group', 'aria-label': rest['aria-labelledby'] ? undefined : (rest['aria-label'] || label), 'aria-labelledby': rest['aria-labelledby'] }
+    ? { tabIndex: 0, role: callerName ? 'region' : 'group', 'aria-label': rest['aria-labelledby'] ? undefined : (rest['aria-label'] || text.label), 'aria-labelledby': rest['aria-labelledby'] }
     : {};
   // Hooks first: the composition branch below returns early, and hooks after
   // it would drop sort and selection state whenever a table passes through it.
@@ -161,7 +166,7 @@ export const Table = React.forwardRef(function Table({
         <thead><tr>
           {selectable ? (
             <th className="ef-table__sel">
-              <Checkbox aria-label={allOn ? 'Deselect all rows' : 'Select all rows'}
+              <Checkbox aria-label={allOn ? text.deselectAll : text.selectAll}
                 checked={allOn ? true : someOn ? 'indeterminate' : false}
                 onCheckedChange={next => applySel(next === true ? allKeys : [])} />
             </th>
@@ -193,7 +198,7 @@ export const Table = React.forwardRef(function Table({
                 </tr>
               ))
             : sorted.length === 0
-              ? <tr><td className="ef-table__msg" colSpan={span}>{empty}</td></tr>
+              ? <tr><td className="ef-table__msg" colSpan={span}>{text.empty}</td></tr>
               : sorted.map((row, i) => {
                   const k = key(row, i);
                   const isSel = selectable && selected.includes(k);
@@ -210,7 +215,7 @@ export const Table = React.forwardRef(function Table({
                       } : undefined}>
                       {selectable ? (
                         <td className="ef-table__sel" onClick={e => e.stopPropagation()}>
-                          <Checkbox aria-label={`Select row ${i + 1}`} checked={!!isSel}
+                          <Checkbox aria-label={fillLabel(text.selectRow, { row: i + 1 })} checked={!!isSel}
                             onCheckedChange={next => applySel(next === true ? [...selected, k] : selected.filter(x => x !== k))} />
                         </td>
                       ) : null}

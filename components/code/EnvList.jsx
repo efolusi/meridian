@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss } from '../runtime/runtime.jsx';
+import { injectEfCss, labelsFor, fillLabel } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { checkGlyph, copyGlyph, eyeGlyph, eyeOffGlyph, keyGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
@@ -26,7 +26,11 @@ const CSS = `
 .ef-env__btn:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:color-mix(in srgb,currentColor 14%,transparent)}
 `;
 const MASK = '••••••••';
-function Row({ v, visible }) {
+const LABELS = {
+  en: { title: 'Environment', copy: 'Copy {name}', reveal: 'Reveal secrets', hide: 'Hide secrets' },
+  id: { title: 'Lingkungan', copy: 'Salin {name}', reveal: 'Tampilkan rahasia', hide: 'Sembunyikan rahasia' },
+};
+function Row({ v, visible, text }) {
   const [copied, setCopied] = React.useState(false);
   const masked = v.secret && !visible;
   const copy = () => {
@@ -37,23 +41,24 @@ function Row({ v, visible }) {
     <div className="ef-env__row">
       <span className="ef-env__name" title={v.name}>{v.name}</span>
       <span className="ef-env__val" title={masked ? undefined : v.value}>{masked ? MASK : v.value}</span>
-      <button type="button" className={`ef-env__btn${copied ? ' ef-env__btn--done' : ''}`} aria-label={'Copy ' + v.name} onClick={copy}><Icon name={copied ? checkGlyph : copyGlyph} size={12} /></button>
+      <button type="button" className={`ef-env__btn${copied ? ' ef-env__btn--done' : ''}`} aria-label={fillLabel(text.copy, { name: v.name })} onClick={copy}><Icon name={copied ? checkGlyph : copyGlyph} size={12} /></button>
     </div>
   );
 }
-export function EnvList({ title = 'Environment', vars = [], defaultOpen = false, style, className, ...rest }) {
+export function EnvList({ title, lang = 'en', labels, vars = [], defaultOpen = false, style, className, ...rest }) {
   injectEfCss('ef-css-env', CSS);
+  const text = labelsFor(LABELS, lang, { ...labels, title });
   const [visible, setVisible] = React.useState(!!defaultOpen);
   const hasSecrets = vars.some(v => v.secret);
   return (
     <div {...rest} className={`ef-env${className ? ' ' + className : ''}`} style={style}>
       <div className="ef-env__head">
         <span className="ef-env__glyph"><Icon name={keyGlyph} size={16} /></span>
-        <span className="ef-env__title">{title}</span>
-        {hasSecrets ? <button type="button" className="ef-env__btn" aria-label={visible ? 'Hide secrets' : 'Reveal secrets'} aria-pressed={visible} onClick={() => setVisible(!visible)}><Icon name={visible ? eyeOffGlyph : eyeGlyph} size={16} /></button> : null}
+        <span className="ef-env__title">{text.title}</span>
+        {hasSecrets ? <button type="button" className="ef-env__btn" aria-label={visible ? text.hide : text.reveal} aria-pressed={visible} onClick={() => setVisible(!visible)}><Icon name={visible ? eyeOffGlyph : eyeGlyph} size={16} /></button> : null}
       </div>
       <div className="ef-env__list">
-        {vars.map((v, i) => <Row key={i} v={v} visible={visible} />)}
+        {vars.map((v, i) => <Row key={i} v={v} visible={visible} text={text} />)}
       </div>
     </div>
   );

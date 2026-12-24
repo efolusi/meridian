@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss, isElementOfType, renderLink, safeHref } from '../runtime/runtime.jsx';
+import { injectEfCss, isElementOfType, renderLink, safeHref, labelsFor } from '../runtime/runtime.jsx';
 import { LanguageSwitch } from './LanguageSwitch.jsx';
 import { ThemeToggle } from './ThemeToggle.jsx';
 import { Icon } from '../icons/Icon.jsx';
@@ -113,7 +113,7 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
   ref,
 ) {
   injectEfCss('ef-css-site-header', CSS);
-  const text = { ...(LABELS[lang] || LABELS.en), ...labels };
+  const text = labelsFor(LABELS, lang, labels);
   const { actions, languageSwitch, themeToggle } = takeSettings(actionsProp, {
     languageSwitch: languageSwitchProp,
     themeToggle: themeToggleProp,

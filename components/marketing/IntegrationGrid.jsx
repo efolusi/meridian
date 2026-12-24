@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss, mergeRefs } from '../runtime/runtime.jsx';
+import { injectEfCss, mergeRefs, labelsFor, fillLabel } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { Badge } from '../display/Badge.jsx';
 import { Button } from '../forms/Button.jsx';
@@ -108,7 +108,6 @@ const nextFrame = (fn) =>
   typeof requestAnimationFrame === 'function' ? requestAnimationFrame(fn) : setTimeout(fn, 16);
 const cancelFrame = (id) => (typeof cancelAnimationFrame === 'function' ? cancelAnimationFrame(id) : clearTimeout(id));
 
-const fill = (text, values) => text.replace(/\{(\w+)\}/g, (_, k) => values[k] ?? '');
 /** Lower case without accents, so "kéys" finds "Keys" and "Résumé" finds "resume". */
 function foldText(text) {
   return String(text ?? '')
@@ -212,7 +211,7 @@ export const IntegrationGrid = React.forwardRef(function IntegrationGrid(
   ref,
 ) {
   injectEfCss('ef-css-integration-grid', CSS);
-  const text = { ...(LABELS[String(lang).split('-')[0].toLowerCase()] || LABELS.en), ...labels };
+  const text = labelsFor(LABELS, lang, labels);
   const uid = React.useId();
   const searchRef = React.useRef(null);
   const rootRef = React.useRef(null);
@@ -247,7 +246,7 @@ export const IntegrationGrid = React.forwardRef(function IntegrationGrid(
     return { shown: inText, tally, textCount, count };
   }, [items, folded, sections, deferredQuery, deferredGroup]);
 
-  const countText = fill(text.shown, { shown: format(view.count), total: format(items.length) });
+  const countText = fillLabel(text.shown, { shown: format(view.count), total: format(items.length) });
   const [announced, setAnnounced] = React.useState('');
   const touched = React.useRef(false);
   React.useEffect(() => {
@@ -433,7 +432,7 @@ export const IntegrationGrid = React.forwardRef(function IntegrationGrid(
       {nothing ? (
         <div className="ef-integrations__empty">
           <Icon name={searchGlyph} size={24} />
-          <p>{view.textCount === 0 ? fill(text.none, { query: deferredQuery.trim() }) : text.noneInGroup}</p>
+          <p>{view.textCount === 0 ? fillLabel(text.none, { query: deferredQuery.trim() }) : text.noneInGroup}</p>
           <Button type="button" variant="secondary" onClick={reset}>
             {text.reset}
           </Button>

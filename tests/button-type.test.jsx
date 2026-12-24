@@ -15,7 +15,7 @@ describe('buttons inside a <form> do not submit it', () => {
     return { onSubmit, ...utils };
   };
   it('CodeBlock copy', () => {
-    const { container, onSubmit } = inForm(<CodeBlock lang="sh">npm i</CodeBlock>);
+    const { container, onSubmit } = inForm(<CodeBlock language="sh">npm i</CodeBlock>);
     container.querySelectorAll('button').forEach(b => expect(b.getAttribute('type')).toBe('button'));
     fireEvent.click(screen.getByText('Copy'));
     expect(onSubmit).not.toHaveBeenCalled();

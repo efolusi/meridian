@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss, useIsoLayoutEffect } from '../runtime/runtime.jsx';
+import { injectEfCss, useIsoLayoutEffect, labelsFor, fillLabel } from '../runtime/runtime.jsx';
 const CSS = `
 .ef-donut{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-5)}
 .ef-donut__legend{display:flex;flex-direction:column;gap:var(--space-2)}
@@ -22,7 +22,12 @@ const CSS = `
 // slot 1, so keep a donut to five slices or fold the rest into "Other".
 const PALETTE = [1, 2, 3, 4, 5].map(n => `var(--chart-${n})`);
 // Fixed default locale: the runtime default would differ between server and browser.
-export function DonutChart({ data = [], size = 140, thickness = 16, centerLabel, centerValue, format, locale = 'en-US', 'aria-label': ariaLabel, style, className, ...rest }) {
+const LABELS = {
+  en: { chart: 'Donut chart', titled: 'Donut chart, {name}', summary: '{chart}: {parts}', empty: 'Donut chart, no data', label: 'Label', value: 'Value', share: 'Share' },
+  id: { chart: 'Diagram donat', titled: 'Diagram donat, {name}', summary: '{chart}: {parts}', empty: 'Diagram donat, tanpa data', label: 'Label', value: 'Nilai', share: 'Porsi' },
+};
+export function DonutChart({ data = [], size = 140, thickness = 16, centerLabel, centerValue, format, locale = 'en-US', lang = 'en', labels, 'aria-label': ariaLabel, style, className, ...rest }) {
+  const text = labelsFor(LABELS, lang, labels);
   injectEfCss('ef-css-donut', CSS);
   const [hov, setHov] = React.useState(null);
   // The centre figure scales with the chart; set through the CSSOM, not a style attribute (strict CSP).
@@ -35,8 +40,8 @@ export function DonutChart({ data = [], size = 140, thickness = 16, centerLabel,
   const fmt = v => format ? format(v) : nf.format(v);
   const pct = v => Math.round(v / total * 100) + '%';
   const summary = ariaLabel || (data.length
-    ? 'Donut chart' + (centerLabel ? ', ' + centerLabel : '') + ': ' + data.map(d => `${d.label} ${pct(d.value)}`).join(', ')
-    : 'Donut chart, no data');
+    ? fillLabel(text.summary, { chart: centerLabel ? fillLabel(text.titled, { name: centerLabel }) : text.chart, parts: data.map(d => `${d.label} ${pct(d.value)}`).join(', ') })
+    : text.empty);
   const R = 50 - thickness / 100 * 50;
   const C = 2 * Math.PI * R;
   // A 2px surface gap between segments at any size (viewBox is 100 units wide).
@@ -68,7 +73,7 @@ export function DonutChart({ data = [], size = 140, thickness = 16, centerLabel,
       {data.length ? (
         <div className="ef-donut__sr">
           <table>
-            <thead><tr><th scope="col">Label</th><th scope="col">Value</th><th scope="col">Share</th></tr></thead>
+            <thead><tr><th scope="col">{text.label}</th><th scope="col">{text.value}</th><th scope="col">{text.share}</th></tr></thead>
             <tbody>{segs.map(sg => <tr key={sg.i}><th scope="row">{sg.label}</th><td>{fmt(sg.value)}</td><td>{pct(sg.value)}</td></tr>)}</tbody>
           </table>
         </div>

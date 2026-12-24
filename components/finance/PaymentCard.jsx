@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss } from '../runtime/runtime.jsx';
+import { injectEfCss, labelsFor } from '../runtime/runtime.jsx';
 const CSS = `
 .ef-paycard{position:relative;width:320px;aspect-ratio:1.586;border-radius:var(--radius-lg);padding:var(--space-5);display:flex;flex-direction:column;color:var(--brand-50);background:var(--brand-950);overflow:hidden;font-family:var(--font-sans)}
 .ef-paycard--caramel{background:var(--brand-700)}
@@ -21,7 +21,12 @@ const CSS = `
 .ef-paycard__chip,.ef-paycard__lbl,.ef-paycard__val{display:block}
 .ef-paycard__holder{flex:1;min-width:0}
 `;
-export function PaymentCard({ name = 'ADA OBI', number = '•••• •••• •••• 4242', expiry = '09/29', network = 'Meridian', variant = 'espresso', frozen, style, className, ...rest }) {
+const LABELS = {
+  en: { frozen: 'Frozen', holder: 'Card holder', expires: 'Expires' },
+  id: { frozen: 'Dibekukan', holder: 'Pemegang kartu', expires: 'Berlaku hingga' },
+};
+export function PaymentCard({ lang = 'en', labels, name = 'ADA OBI', number = '•••• •••• •••• 4242', expiry = '09/29', network = 'Meridian', variant = 'espresso', frozen, style, className, ...rest }) {
+  const text = labelsFor(LABELS, lang, labels);
   injectEfCss('ef-css-paycard', CSS);
   return (
     <div {...rest} className={`ef-paycard${variant === 'caramel' ? ' ef-paycard--caramel' : variant === 'paper' ? ' ef-paycard--paper' : ''}${frozen ? ' ef-paycard--frozen' : ''}${className ? ' ' + className : ''}`} style={style}>
@@ -29,13 +34,13 @@ export function PaymentCard({ name = 'ADA OBI', number = '•••• •••
       <span className="ef-paycard__ring ef-paycard__ring--b"></span>
       <div className="ef-paycard__top">
         <span className="ef-paycard__network">{network}</span>
-        {frozen ? <span className="ef-paycard__frozen">Frozen</span> : null}
+        {frozen ? <span className="ef-paycard__frozen">{text.frozen}</span> : null}
       </div>
       <div className="ef-paycard__chip-row"><span className="ef-paycard__chip"></span></div>
       <div className="ef-paycard__num">{number}</div>
       <div className="ef-paycard__row">
-        <span className="ef-paycard__holder"><span className="ef-paycard__lbl">Card holder</span><span className="ef-paycard__val">{name}</span></span>
-        <span><span className="ef-paycard__lbl">Expires</span><span className="ef-paycard__val">{expiry}</span></span>
+        <span className="ef-paycard__holder"><span className="ef-paycard__lbl">{text.holder}</span><span className="ef-paycard__val">{name}</span></span>
+        <span><span className="ef-paycard__lbl">{text.expires}</span><span className="ef-paycard__val">{expiry}</span></span>
       </div>
     </div>
   );

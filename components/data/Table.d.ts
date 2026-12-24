@@ -17,6 +17,7 @@ export interface TableSort {
   key: string;
   direction: 'asc' | 'desc';
 }
+export type TableLabel = 'selectAll' | 'deselectAll' | 'selectRow';
 export interface TableProps extends React.TableHTMLAttributes<HTMLTableElement> {
   columns?: TableColumn[];
   rows?: any[];
@@ -43,14 +44,18 @@ export interface TableProps extends React.TableHTMLAttributes<HTMLTableElement> 
   loading?: boolean;
   /** @default 3 */
   loadingRows?: number;
-  /** Default name of the wrapper while the table scrolls and you give none; the wrapper is then a group. Translate it here @default 'Table' */
+  /** Default name of the wrapper while the table scrolls and you give none; the wrapper is then a group. @default 'Table' ('Tabel' with `lang="id"`) */
   label?: string;
   /** Names the wrapper while the table scrolls and makes it a region (or use `aria-labelledby`, which wins) */
   'aria-label'?: string;
-  /** Shown when there are no rows @default 'Nothing to show yet.' */
+  /** Shown when there are no rows @default 'Nothing to show yet.' ('Belum ada yang ditampilkan.' with `lang="id"`) */
   empty?: React.ReactNode;
   style?: React.CSSProperties;
   className?: string;
+  /** Language of the built-in words: `en` or `id` (`id-ID` reads `id`); another language uses the English words. @default 'en' */
+  lang?: string;
+  /** Replace built-in words by key; a key left out keeps the word of `lang`. */
+  labels?: Partial<Record<TableLabel, string>>;
 }
 /** Ref lands on the scrolling wrapper element. */
 export declare const Table: React.ForwardRefExoticComponent<

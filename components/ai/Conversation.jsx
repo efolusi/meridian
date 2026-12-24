@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss, prefersReducedMotion, mergeRefs, styleRef, usePresence } from '../runtime/runtime.jsx';
+import { injectEfCss, prefersReducedMotion, mergeRefs, styleRef, usePresence, labelsFor } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { chevronDownGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
@@ -19,8 +19,13 @@ const CSS = `
 @media (prefers-reduced-motion:reduce){.ef-conversation__jump{--ef-motion-guard:var(--dur-fast);animation-name:ef-reduce-fade}}
 .ef-conversation__jump:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
-export const Conversation = React.forwardRef(function Conversation({ height = 420, autoStick = true, jumpLabel = 'Jump to latest', padding = 4, label = 'Conversation', 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, children, style, className, ...rest }, ref) {
+const LABELS = {
+  en: { jump: 'Jump to latest', label: 'Conversation' },
+  id: { jump: 'Ke pesan terbaru', label: 'Percakapan' },
+};
+export const Conversation = React.forwardRef(function Conversation({ height = 420, autoStick = true, jumpLabel, padding = 4, label, lang = 'en', 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, children, style, className, ...rest }, ref) {
   injectEfCss('ef-css-conversation', CSS);
+  const text = labelsFor(LABELS, lang, { jump: jumpLabel, label });
   const viewport = React.useRef(null);
   const inner = React.useRef(null);
   const wasBottom = React.useRef(true);
@@ -52,13 +57,13 @@ export const Conversation = React.forwardRef(function Conversation({ height = 42
   const { present: jumpPresent, state: jumpState } = usePresence(!atBottom, jumpRef);
   return (
     <div ref={mergeRefs(ref, styleRef({ height }))} {...rest} className={`ef-conversation${className ? ' ' + className : ''}`} style={style}>
-      <div ref={mergeRefs(viewport, styleRef({ padding }))} className="ef-conversation__viewport" role={ariaLabel || labelledBy ? 'region' : 'group'} aria-label={labelledBy ? undefined : (ariaLabel || label)} aria-labelledby={labelledBy} tabIndex={0} onScroll={recompute}>
+      <div ref={mergeRefs(viewport, styleRef({ padding }))} className="ef-conversation__viewport" role={ariaLabel || labelledBy ? 'region' : 'group'} aria-label={labelledBy ? undefined : (ariaLabel || text.label)} aria-labelledby={labelledBy} tabIndex={0} onScroll={recompute}>
         <div ref={inner} className="ef-conversation__inner">{children}</div>
       </div>
       {jumpPresent ? (
         <button type="button" ref={jumpRef} data-state={jumpState} className="ef-conversation__jump" onClick={() => toBottom()}>
           <Icon name={chevronDownGlyph} size={12} />
-          {jumpLabel}
+          {text.jump}
         </button>
       ) : null}
     </div>

@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss } from '../runtime/runtime.jsx';
+import { injectEfCss, labelsFor } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { circleAlertGlyph, circleCheckGlyph, shieldCheckGlyph, triangleAlertGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
@@ -26,8 +26,13 @@ const CSS = `
 @media (pointer:coarse){.ef-confirm__btn{min-height:var(--tap-min)}}
 .ef-confirm__btn:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
-export function Confirmation({ title, description, tone = 'default', status, defaultStatus, onStatusChange, icon, approveLabel = 'Approve', rejectLabel = 'Reject', approvedNote = 'Approved. Continuing.', rejectedNote = 'Rejected. The agent will skip this.', children, style, className, ...rest }) {
+const LABELS = {
+  en: { approve: 'Approve', reject: 'Reject', approved: 'Approved. Continuing.', rejected: 'Rejected. The agent will skip this.' },
+  id: { approve: 'Setujui', reject: 'Tolak', approved: 'Disetujui. Melanjutkan.', rejected: 'Ditolak. Agen akan melewati langkah ini.' },
+};
+export function Confirmation({ title, description, tone = 'default', status, defaultStatus, onStatusChange, icon, approveLabel, rejectLabel, approvedNote, rejectedNote, lang = 'en', children, style, className, ...rest }) {
   injectEfCss('ef-css-confirm', CSS);
+  const text = labelsFor(LABELS, lang, { approve: approveLabel, reject: rejectLabel, approved: approvedNote, rejected: rejectedNote });
   const [un, setUn] = React.useState(defaultStatus ?? 'pending');
   const controlled = status;
   const cur = controlled !== undefined ? controlled : un;
@@ -46,13 +51,13 @@ export function Confirmation({ title, description, tone = 'default', status, def
       {children ? <div className="ef-confirm__content">{children}</div> : null}
       {cur === 'pending' ? (
         <div className="ef-confirm__actions">
-          <button type="button" className="ef-confirm__btn" onClick={() => set('rejected')}>{rejectLabel}</button>
-          <button type="button" className="ef-confirm__btn ef-confirm__btn--accept" onClick={() => set('approved')}>{approveLabel}</button>
+          <button type="button" className="ef-confirm__btn" onClick={() => set('rejected')}>{text.reject}</button>
+          <button type="button" className="ef-confirm__btn ef-confirm__btn--accept" onClick={() => set('approved')}>{text.approve}</button>
         </div>
       ) : (
         <div className={`ef-confirm__status ef-confirm__status--${cur}`}>
           <Icon name={cur === 'approved' ? circleCheckGlyph : circleAlertGlyph} size={16} />
-          {cur === 'approved' ? approvedNote : rejectedNote}
+          {cur === 'approved' ? text.approved : text.rejected}
         </div>
       )}
     </div>

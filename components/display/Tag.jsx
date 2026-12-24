@@ -1,7 +1,7 @@
 'use client';
 import React from 'react';
 import { Icon } from '../icons/Icon.jsx';
-import { injectEfCss } from '../runtime/runtime.jsx';
+import { injectEfCss, labelsFor } from '../runtime/runtime.jsx';
 import { xGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
 .ef-tag{display:inline-flex;align-items:center;gap:var(--gap-label-icon);height:26px;padding:0 var(--space-3);border-radius:var(--press-radius,var(--radius-sm));background:transparent;border:1px solid var(--border-strong);color:var(--text-secondary);font-family:var(--font-sans);font-size:var(--text-sm);font-weight:var(--weight-medium);white-space:nowrap;transition:background var(--dur-fast) var(--ease-enter),border-color var(--dur-fast) var(--ease-enter)}
@@ -19,7 +19,11 @@ const CSS = `
 .ef-tag__body:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 .ef-tag__x:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
-export function Tag({ icon, onRemove, onClick, children, style, className, ...rest }) {
+const LABELS = {
+  en: { remove: 'Remove' },
+  id: { remove: 'Hapus' },
+};
+export function Tag({ icon, onRemove, onClick, lang = 'en', labels, children, style, className, ...rest }) {
   injectEfCss('ef-css-tag', CSS);
   const body = (
     <React.Fragment>
@@ -28,7 +32,7 @@ export function Tag({ icon, onRemove, onClick, children, style, className, ...re
     </React.Fragment>
   );
   const removeBtn = onRemove
-    ? <button type="button" className="ef-tag__x" aria-label="Remove" onClick={e => { e.stopPropagation(); onRemove(e); }}><Icon name={xGlyph} size={12} /></button>
+    ? <button type="button" className="ef-tag__x" aria-label={labelsFor(LABELS, lang, labels).remove} onClick={e => { e.stopPropagation(); onRemove(e); }}><Icon name={xGlyph} size={12} /></button>
     : null;
   // A clickable tag has to be a real button, or the keyboard never reaches it.
   // With onRemove present the root cannot be one (interactive content must not

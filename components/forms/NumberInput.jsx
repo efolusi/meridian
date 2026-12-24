@@ -1,7 +1,7 @@
 'use client';
 import React from 'react';
 import { Icon } from '../icons/Icon.jsx';
-import { injectEfCss } from '../runtime/runtime.jsx';
+import { injectEfCss, labelsFor } from '../runtime/runtime.jsx';
 import { useFieldProps } from './Field.jsx';
 import { chevronDownGlyph, chevronUpGlyph, circleAlertGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
@@ -76,7 +76,12 @@ function localeNumber(locale) {
  * commits (parse → clamp → snap to step) on blur. Empty commits null.
  * ArrowUp/Down step, Shift multiplies by 10, Home/End jump to finite rails.
  */
-export function NumberInput({ label, hint, error, invalid, value, defaultValue, onChange, min, max, step = 1, size = 'md', disabled, placeholder, locale, format, parse, style, className, ...rest }) {
+const LABELS = {
+  en: { increase: 'Increase', decrease: 'Decrease' },
+  id: { increase: 'Tambah', decrease: 'Kurangi' },
+};
+export function NumberInput({ lang = 'en', labels, label, hint, error, invalid, value, defaultValue, onChange, min, max, step = 1, size = 'md', disabled, placeholder, locale, format, parse, style, className, ...rest }) {
+  const text = labelsFor(LABELS, lang, labels);
   injectEfCss('ef-css-number', CSS);
   // locale supplies a format/parse pair when neither is given explicitly; an
   // explicit format or parse always wins over it, and no locale keeps the old
@@ -157,9 +162,9 @@ export function NumberInput({ label, hint, error, invalid, value, defaultValue, 
         placeholder={placeholder} disabled={disabled} value={shown} aria-invalid={bad || undefined} aria-describedby={describedBy}
         onChange={e => setDraft(e.target.value)} onKeyDown={keys} onBlur={e => { commit(e); rest.onBlur?.(e); }} />
       <span className="ef-number__steps">
-        <button type="button" className="ef-number__step" aria-label="Increase" tabIndex={-1} disabled={upStuck}
+        <button type="button" className="ef-number__step" aria-label={text.increase} tabIndex={-1} disabled={upStuck}
           onMouseDown={e => e.preventDefault()} onClick={e => stepBy(1, 1, e)}><Icon name={chevronUpGlyph} size={size === 'lg' || size === 'xl' ? 16 : 12} /></button>
-        <button type="button" className="ef-number__step" aria-label="Decrease" tabIndex={-1} disabled={downStuck}
+        <button type="button" className="ef-number__step" aria-label={text.decrease} tabIndex={-1} disabled={downStuck}
           onMouseDown={e => e.preventDefault()} onClick={e => stepBy(-1, 1, e)}><Icon name={chevronDownGlyph} size={size === 'lg' || size === 'xl' ? 16 : 12} /></button>
       </span>
     </span>

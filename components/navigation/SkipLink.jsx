@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss } from '../runtime/runtime.jsx';
+import { injectEfCss, labelsFor } from '../runtime/runtime.jsx';
 const CSS = `
 /* Off-screen rather than display:none or visibility:hidden: both of those
    remove the link from the focus order entirely, which is the one thing a skip
@@ -21,7 +21,11 @@ const CSS = `
  * is focusable. The target gets `tabIndex=-1` when it has no tabindex, then
  * receives focus. An onClick that calls preventDefault keeps full control.
  */
-export function SkipLink({ href = '#main', children = 'Skip to content', style, className, onClick, ...rest }) {
+const LABELS = {
+  en: { skip: 'Skip to content' },
+  id: { skip: 'Lewati ke konten' },
+};
+export function SkipLink({ href = '#main', lang = 'en', labels, children, style, className, onClick, ...rest }) {
   injectEfCss('ef-css-skip', CSS);
   const jump = event => {
     onClick?.(event);
@@ -34,7 +38,7 @@ export function SkipLink({ href = '#main', children = 'Skip to content', style, 
   };
   return (
     <a {...rest} href={href} onClick={jump} className={`ef-skip${className ? ' ' + className : ''}`} style={style}>
-      {children}
+      {children ?? labelsFor(LABELS, lang, labels).skip}
     </a>
   );
 }

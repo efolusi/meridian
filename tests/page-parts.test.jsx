@@ -220,7 +220,7 @@ describe('CodeBlock and Terminal inside a toned card', () => {
   ];
   const code = () => (
     <>
-      <CodeBlock lang="sh">tool host exec web1 -- uptime</CodeBlock>
+      <CodeBlock language="sh">tool host exec web1 -- uptime</CodeBlock>
       <Terminal host="web1" lines={lines} />
     </>
   );

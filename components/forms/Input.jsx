@@ -1,7 +1,7 @@
 'use client';
 import React from 'react';
 import { Icon } from '../icons/Icon.jsx';
-import { injectEfCss } from '../runtime/runtime.jsx';
+import { injectEfCss, labelsFor } from '../runtime/runtime.jsx';
 import { useFieldProps } from './Field.jsx';
 import { circleAlertGlyph, eyeGlyph, eyeOffGlyph, uploadGlyph } from '../runtime/glyphs.jsx';
 
@@ -50,6 +50,10 @@ function classes(...values) {
   return values.filter(Boolean).join(' ');
 }
 
+const LABELS = {
+  en: { reveal: 'Show password', hide: 'Hide password', chooseFile: 'Choose file', noFile: 'No file chosen' },
+  id: { reveal: 'Tampilkan kata sandi', hide: 'Sembunyikan kata sandi', chooseFile: 'Pilih file', noFile: 'Belum ada file yang dipilih' },
+};
 export const Input = React.forwardRef(function Input({
   label,
   hint,
@@ -58,8 +62,10 @@ export const Input = React.forwardRef(function Input({
   size,
   invalid,
   revealable,
-  revealLabel = 'Show password',
-  hideLabel = 'Hide password',
+  revealLabel,
+  hideLabel,
+  lang,
+  labels,
   style,
   className,
   glass,
@@ -68,7 +74,8 @@ export const Input = React.forwardRef(function Input({
   injectEfCss('ef-css-input', CSS);
   const uid = React.useId();
   const [revealed, setRevealed] = React.useState(false);
-  const [fileName, setFileName] = React.useState('No file chosen');
+  const text = labelsFor(LABELS, lang, { ...labels, reveal: revealLabel, hide: hideLabel });
+  const [fileName, setFileName] = React.useState(null);
   const customSize = typeof size === 'string' && ['sm', 'md', 'lg', 'xl'].includes(size) ? size : 'md';
   const nativeSize = typeof size === 'number' ? size : undefined;
   const showToggle = !!(revealable && rest.type === 'password');
@@ -79,6 +86,7 @@ export const Input = React.forwardRef(function Input({
   const describedBy = [...new Set([field.controlProps['aria-describedby'], rest['aria-describedby'], noteId].filter(Boolean))].join(' ') || undefined;
   const input = (
     <input
+      lang={lang}
       {...rest}
       {...field.controlProps}
       ref={ref}
@@ -91,7 +99,7 @@ export const Input = React.forwardRef(function Input({
       className={classes('ef-input__el', customSize !== 'md' && `ef-input__el--${customSize}`, glass && 'ef-glass ef-glass--clear', className)}
       {...(rest.type === 'file' ? null : { style })}
       onChange={rest.type === 'file' ? (event) => {
-        setFileName(event.currentTarget.files?.[0]?.name || 'No file chosen');
+        setFileName(event.currentTarget.files?.[0]?.name || null);
         rest.onChange?.(event);
       } : rest.onChange}
     />
@@ -100,8 +108,8 @@ export const Input = React.forwardRef(function Input({
     ? (
       <span className="ef-file-input" style={style}>
         {input}
-        <span className="ef-file-input__button" aria-hidden="true"><Icon name={uploadGlyph} size={16} />Choose file</span>
-        <span className="ef-file-input__name" aria-hidden="true">{fileName}</span>
+        <span className="ef-file-input__button" aria-hidden="true"><Icon name={uploadGlyph} size={16} />{text.chooseFile}</span>
+        <span className="ef-file-input__name" aria-hidden="true">{fileName ?? text.noFile}</span>
       </span>
     )
     : iconLeft || showToggle
@@ -113,7 +121,7 @@ export const Input = React.forwardRef(function Input({
           <button
             type="button"
             className="ef-input__reveal"
-            aria-label={revealed ? hideLabel : revealLabel}
+            aria-label={revealed ? text.hide : text.reveal}
             aria-pressed={revealed}
             onClick={() => setRevealed((current) => !current)}
           >

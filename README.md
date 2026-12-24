@@ -182,6 +182,7 @@ import '@efolusi/meridian/not-found.css'
 - `guidelines/breakpoints.md`: the four viewport widths (xs 480, sm 640, md 768, lg 1024), what collapses at each, and the test that fails any other width
 - `guidelines/theming.md`: bring your own brand: token layers, the semantic override set, dark-mode invariants, font swaps, contrast duties
 - `guidelines/forms.md`: validation timing (blur → change → submit), error copy, submit states, async checks
+- `guidelines/languages.md`: every word a part shows or speaks is a prop: `lang` picks the English or Indonesian set, `labels` replaces words by key, and the check that fails on a hard-coded label
 - `guidelines/patterns.md`: the product-state playbook: loading, empty, error, destructive flows, and agent surfaces
 - `guidelines/frameworks.md`: install and integration guides for Next.js, Vite, Remix, and the zero-build CDN path
 - `guidelines/accessibility.md`: focus rules, full keyboard map, contrast targets, per-component semantics

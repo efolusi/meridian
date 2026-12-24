@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss } from '../runtime/runtime.jsx';
+import { injectEfCss, labelsFor } from '../runtime/runtime.jsx';
 
 // The language switch of every Efolusi site: one short code per language (ID, EN), each a link to the same page in
 // that language. The language in use is not a link; it is marked aria-current. Meridian fetches and stores nothing:
@@ -38,7 +38,7 @@ export const LanguageSwitch = React.forwardRef(function LanguageSwitch(
   ref,
 ) {
   injectEfCss('ef-css-language-switch', CSS);
-  const text = { ...(LABELS[lang] || LABELS.en), ...labels };
+  const text = labelsFor(LABELS, lang, labels);
   return (
     <nav aria-label={text.nav} {...rest} ref={ref} data-slot="language-switch" data-size={size} className={`ef-language-switch${className ? ` ${className}` : ''}`}>
       <ul className="ef-language-switch__list">

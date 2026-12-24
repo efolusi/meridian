@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss, usePresence } from '../runtime/runtime.jsx';
+import { injectEfCss, usePresence, labelsFor, fillLabel } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { chevronLeftGlyph, chevronRightGlyph, externalLinkGlyph, globeGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
@@ -46,8 +46,13 @@ function safeUrl(url) {
   const scheme = /^\s*([a-z][a-z0-9+.-]*):/i.exec(s.replace(/[\u0000-\u001F\u007F]/g, ''));
   return !scheme || /^(https?|mailto)$/i.test(scheme[1]) ? s : undefined;
 }
-export function Citation({ index, href, title, sources, onClick, style, className, ...rest }) {
+const LABELS = {
+  en: { source: 'Source {index}', sourceTitled: 'Source {index}: {title}', domain: 'source', previous: 'Previous source', next: 'Next source', sources: 'Sources' },
+  id: { source: 'Sumber {index}', sourceTitled: 'Sumber {index}: {title}', domain: 'sumber', previous: 'Sumber sebelumnya', next: 'Sumber berikutnya', sources: 'Sumber' },
+};
+export function Citation({ index, href, title, sources, onClick, lang = 'en', labels, style, className, ...rest }) {
   injectEfCss('ef-css-citation', CSS);
+  const text = labelsFor(LABELS, lang, labels);
   const [open, setOpen] = React.useState(false);
   const [i, setI] = React.useState(0);
   const t = React.useRef(null);
@@ -60,7 +65,7 @@ export function Citation({ index, href, title, sources, onClick, style, classNam
   React.useEffect(() => () => clearTimeout(t.current), []);
   const chip = (
     <a href={link || (list && list[0] && safeUrl(list[0].url)) || '#'} title={title} onClick={onClick} target={link ? '_blank' : undefined} rel={link ? 'noopener' : undefined}
-      className={`ef-citation${className ? ' ' + className : ''}`} {...(list ? {} : { style })} aria-label={title ? 'Source ' + index + ': ' + title : 'Source ' + index}>{index}</a>
+      className={`ef-citation${className ? ' ' + className : ''}`} {...(list ? {} : { style })} aria-label={fillLabel(title ? text.sourceTitled : text.source, { index, title })}>{index}</a>
   );
   if (!list) return chip;
   const cur = list[Math.abs(i) % list.length];
@@ -71,13 +76,13 @@ export function Citation({ index, href, title, sources, onClick, style, classNam
       {chip}
       {present ? (
         <span ref={popRef} className="ef-citation__pop" role="dialog" data-state={state}>
-          <span className="ef-citation__pop-name"><Icon name={globeGlyph} size={12} />{cur.domain || 'source'}</span>
+          <span className="ef-citation__pop-name"><Icon name={globeGlyph} size={12} />{cur.domain || text.domain}</span>
           <span className="ef-citation__pop-title">{cur.title}</span>
           {cur.description ? <span className="ef-citation__pop-desc">{cur.description}</span> : null}
           {list.length > 1 ? (
             <span className="ef-citation__pop-nav">
-              <button type="button" aria-label="Previous source" className="ef-citation__pop-btn" onClick={() => setI((i - 1 + list.length) % list.length)}><Icon name={chevronLeftGlyph} size={12} /></button>
-              <button type="button" aria-label="Next source" className="ef-citation__pop-btn" onClick={() => setI((i + 1) % list.length)}><Icon name={chevronRightGlyph} size={12} /></button>
+              <button type="button" aria-label={text.previous} className="ef-citation__pop-btn" onClick={() => setI((i - 1 + list.length) % list.length)}><Icon name={chevronLeftGlyph} size={12} /></button>
+              <button type="button" aria-label={text.next} className="ef-citation__pop-btn" onClick={() => setI((i + 1) % list.length)}><Icon name={chevronRightGlyph} size={12} /></button>
               <span className="ef-citation__pop-count">{(Math.abs(i) % list.length) + 1}/{list.length}</span>
             </span>
           ) : null}
@@ -86,11 +91,12 @@ export function Citation({ index, href, title, sources, onClick, style, classNam
     </span>
   );
 }
-export function SourceList({ sources = [], title = 'Sources', style, className, ...rest }) {
+export function SourceList({ sources = [], title, lang = 'en', style, className, ...rest }) {
   injectEfCss('ef-css-citation', CSS);
+  const heading = title ?? labelsFor(LABELS, lang).sources;
   return (
     <div {...rest} className={`ef-sources${className ? ' ' + className : ''}`} style={style}>
-      <div className="ef-sources__head">{title}</div>
+      <div className="ef-sources__head">{heading}</div>
       {sources.map((s, i) => {
         const url = safeUrl(s.url);
         return (

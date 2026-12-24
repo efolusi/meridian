@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss, isElementOfType, mergeRefs, styleRef } from '../runtime/runtime.jsx';
+import { injectEfCss, isElementOfType, mergeRefs, styleRef, labelsFor } from '../runtime/runtime.jsx';
 const CSS = `
 .ef-scrollarea{position:relative;overflow:hidden}
 .ef-scrollarea__viewport{width:100%;height:100%;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--border-strong) transparent}
@@ -11,8 +11,13 @@ const CSS = `
 @media (hover:hover){.ef-scrollarea__viewport::-webkit-scrollbar-thumb:hover{background:var(--text-muted);border:2px solid transparent;background-clip:content-box}}
 .ef-scrollarea__bar{position:absolute;pointer-events:none;opacity:0}
 `;
-export const ScrollArea = React.forwardRef(function ScrollArea({ maxHeight, height, label = 'Scroll area', 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, children, style, className, ...rest }, ref) {
+const LABELS = {
+  en: { label: 'Scroll area' },
+  id: { label: 'Area gulir' },
+};
+export const ScrollArea = React.forwardRef(function ScrollArea({ maxHeight, height, label: labelProp, lang = 'en', 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, children, style, className, ...rest }, ref) {
   injectEfCss('ef-css-scrollarea', CSS);
+  const label = labelProp ?? labelsFor(LABELS, lang).label;
   const nodes = React.Children.toArray(children);
   const bars = nodes.filter(child => isElementOfType(child, ScrollBar));
   const content = nodes.filter(child => !isElementOfType(child, ScrollBar));

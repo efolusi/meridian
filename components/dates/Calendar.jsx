@@ -1,7 +1,7 @@
 'use client';
 import React from 'react';
 import { IconButton } from '../forms/IconButton.jsx';
-import { injectEfCss } from '../runtime/runtime.jsx';
+import { injectEfCss, labelsFor } from '../runtime/runtime.jsx';
 import { NativeSelect, NativeSelectOption } from '../forms/NativeSelect.jsx';
 import { useDirection } from '../display/Direction.jsx';
 import { chevronLeftGlyph, chevronRightGlyph } from '../runtime/glyphs.jsx';
@@ -54,7 +54,13 @@ export const CalendarDayButton = React.forwardRef(function CalendarDayButton({ d
   return <button {...props} ref={ref} type="button" data-day={date?.toLocaleDateString(normalizeLocale(locale))} data-selected={modifiers.selected || undefined} data-today={modifiers.today || undefined} data-outside={modifiers.outside || undefined} data-range-start={modifiers.range_start || undefined} data-range-middle={modifiers.range_middle || undefined} data-range-end={modifiers.range_end || undefined} className={`ef-cal__day${className ? ` ${className}` : ''}`}>{children ?? date?.getDate()}</button>;
 });
 
+const LABELS = {
+  en: { previous: 'Previous month', next: 'Next month', month: 'Month', year: 'Year' },
+  id: { previous: 'Bulan sebelumnya', next: 'Bulan berikutnya', month: 'Bulan', year: 'Tahun' },
+};
 export function Calendar({
+  lang = 'en',
+  labels,
   mode = 'single', selected, onSelect, month: controlledMonth, defaultMonth, onMonthChange,
   disabled, required = false, showOutsideDays = true, fixedWeeks = true, numberOfMonths = 1,
   captionLayout = 'label', startMonth, endMonth, locale, dir, className, classNames = {},
@@ -63,6 +69,7 @@ export function Calendar({
   injectEfCss('ef-css-cal', CSS);
   const contextDirection = useDirection();
   const direction = dir || contextDirection;
+  const text = labelsFor(LABELS, lang, labels);
   const localeCode = normalizeLocale(locale);
   const selectedMonth = mode === 'range' ? selected?.from : mode === 'multiple' ? selected?.[0] : selected;
   const initial = controlledMonth || defaultMonth || selectedMonth || new Date();
@@ -154,15 +161,15 @@ export function Calendar({
           const cells = Array.from({ length: count }, (_, index) => addDays(start, index));
           return <div className="ef-cal__month-wrap" key={dayKey(view)}>
             <div className="ef-cal__head">
-              {viewIndex === 0 ? <IconButton icon={direction === 'rtl' ? chevronRightGlyph : chevronLeftGlyph} label="Previous month" size="sm" disabled={!!startMonth && view <= new Date(startMonth.getFullYear(), startMonth.getMonth(), 1)} onClick={() => setMonth(addMonths(visibleMonth, -1))} /> : null}
+              {viewIndex === 0 ? <IconButton icon={direction === 'rtl' ? chevronRightGlyph : chevronLeftGlyph} label={text.previous} size="sm" disabled={!!startMonth && view <= new Date(startMonth.getFullYear(), startMonth.getMonth(), 1)} onClick={() => setMonth(addMonths(visibleMonth, -1))} /> : null}
               {captionLayout === 'dropdown' || captionLayout === 'dropdown-months' || captionLayout === 'dropdown-years' ? <div className="ef-cal__dropdowns">
-                {captionLayout !== 'dropdown-years' ? <NativeSelect aria-label="Month" value={String(view.getMonth())} onChange={event => setMonth(new Date(view.getFullYear(), Number(event.target.value), 1))}>{Array.from({ length: 12 }, (_, index) => <NativeSelectOption key={index} value={String(index)}>{new Intl.DateTimeFormat(localeCode, { month: 'short' }).format(new Date(2024, index, 1))}</NativeSelectOption>)}</NativeSelect> : null}
-                {captionLayout !== 'dropdown-months' ? <NativeSelect aria-label="Year" value={String(view.getFullYear())} onChange={event => setMonth(new Date(Number(event.target.value), view.getMonth(), 1))}>{years.map(year => <NativeSelectOption key={year} value={String(year)}>{year}</NativeSelectOption>)}</NativeSelect> : null}
+                {captionLayout !== 'dropdown-years' ? <NativeSelect aria-label={text.month} value={String(view.getMonth())} onChange={event => setMonth(new Date(view.getFullYear(), Number(event.target.value), 1))}>{Array.from({ length: 12 }, (_, index) => <NativeSelectOption key={index} value={String(index)}>{new Intl.DateTimeFormat(localeCode, { month: 'short' }).format(new Date(2024, index, 1))}</NativeSelectOption>)}</NativeSelect> : null}
+                {captionLayout !== 'dropdown-months' ? <NativeSelect aria-label={text.year} value={String(view.getFullYear())} onChange={event => setMonth(new Date(Number(event.target.value), view.getMonth(), 1))}>{years.map(year => <NativeSelectOption key={year} value={String(year)}>{year}</NativeSelectOption>)}</NativeSelect> : null}
               </div> : <div className="ef-cal__caption" aria-live="polite">{monthLabel(view)}</div>}
               {viewIndex === monthViews.length - 1 ? (
                 <IconButton
                   icon={direction === 'rtl' ? chevronLeftGlyph : chevronRightGlyph}
-                  label="Next month"
+                  label={text.next}
                   size="sm"
                   disabled={nextDisabled}
                   onClick={() => setMonth(addMonths(visibleMonth, 1))}

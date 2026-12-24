@@ -1,7 +1,7 @@
 'use client';
 import React from 'react';
 import { Icon } from '../icons/Icon.jsx';
-import { injectEfCss, usePresence } from '../runtime/runtime.jsx';
+import { injectEfCss, usePresence, labelsFor, fillLabel } from '../runtime/runtime.jsx';
 import { InputGroup, InputGroupAddon, InputGroupInput } from './InputGroup.jsx';
 import { Portal, useAnchoredStyle, useHydrated } from '../overlay/Portal.jsx';
 import { checkGlyph, chevronDownGlyph, xGlyph } from '../runtime/glyphs.jsx';
@@ -30,7 +30,11 @@ const itemValue = item => typeof item === 'object' && item !== null ? item.value
 const itemText = item => typeof item === 'object' && item !== null ? String(item.label ?? item.name ?? item.value ?? item.id ?? '') : String(item ?? '');
 const same = (a, b) => Object.is(a, b) || itemValue(a) === itemValue(b);
 
-export function Combobox({ items = [], value, defaultValue, onValueChange, multiple = false, open, defaultOpen = false, onOpenChange, inputValue, defaultInputValue = '', onInputValueChange, disabled = false, autoHighlight = true, children }) {
+const LABELS = {
+  en: { clear: 'Clear selection', remove: 'Remove {item}', toggle: 'Show options' },
+  id: { clear: 'Hapus pilihan', remove: 'Hapus {item}', toggle: 'Tampilkan pilihan' },
+};
+export function Combobox({ lang = 'en', labels, items = [], value, defaultValue, onValueChange, multiple = false, open, defaultOpen = false, onOpenChange, inputValue, defaultInputValue = '', onInputValueChange, disabled = false, autoHighlight = true, children }) {
   injectEfCss('ef-css-combobox', CSS);
   const [internalValue, setInternalValue] = React.useState(defaultValue ?? (multiple ? [] : null));
   const [internalOpen, setInternalOpen] = React.useState(defaultOpen);
@@ -91,7 +95,8 @@ export function Combobox({ items = [], value, defaultValue, onValueChange, multi
   const remove = React.useCallback(next => { if (multiple) setValue(selected.filter(value => !same(value, next))); else { setValue(null); setQuery(''); } }, [multiple, selected, setQuery, setValue]);
   const clear = React.useCallback(() => { setValue(multiple ? [] : null); setQuery(''); }, [multiple, setQuery, setValue]);
   const filteredItems = items.filter(item => !query || itemText(item).toLocaleLowerCase().includes(query.toLocaleLowerCase()));
-  const context = React.useMemo(() => ({ active, anchorRef, choose, clear, disabled, filteredItems, isOpen, listId, matches, multiple, query, records, register, remove, selected, setActive, setOpen, setQuery, visibleCount: visibleRecords.length }), [active, choose, clear, disabled, filteredItems, isOpen, listId, matches, multiple, query, register, remove, selected, setOpen, setQuery, visibleRecords.length]);
+  const text = React.useMemo(() => labelsFor(LABELS, lang, labels), [lang, labels]);
+  const context = React.useMemo(() => ({ active, anchorRef, choose, clear, disabled, filteredItems, isOpen, listId, matches, multiple, query, records, register, remove, selected, setActive, setOpen, setQuery, text, visibleCount: visibleRecords.length }), [active, choose, clear, disabled, filteredItems, isOpen, listId, matches, multiple, query, register, remove, selected, setOpen, setQuery, text, visibleRecords.length]);
   return <ComboboxContext.Provider value={context}>{children}</ComboboxContext.Provider>;
 }
 
@@ -103,12 +108,12 @@ export const ComboboxValue = React.forwardRef(function ComboboxValue({ children,
 
 export const ComboboxTrigger = React.forwardRef(function ComboboxTrigger({ className, children, disabled, onClick, ...props }, ref) {
   const context = React.useContext(ComboboxContext);
-  return <button ref={ref} type="button" data-slot="combobox-trigger" aria-haspopup="listbox" aria-expanded={context?.isOpen} disabled={disabled ?? context?.disabled} className={join('ef-combobox__button', className)} onClick={event => { onClick?.(event); if (!event.defaultPrevented) context?.setOpen(!context.isOpen); }} {...props}>{children}<Icon name={chevronDownGlyph} size={16} /></button>;
+  return <button ref={ref} type="button" data-slot="combobox-trigger" aria-label={children ? undefined : (context?.text ?? LABELS.en).toggle} aria-haspopup="listbox" aria-expanded={context?.isOpen} disabled={disabled ?? context?.disabled} className={join('ef-combobox__button', className)} onClick={event => { onClick?.(event); if (!event.defaultPrevented) context?.setOpen(!context.isOpen); }} {...props}>{children}<Icon name={chevronDownGlyph} size={16} /></button>;
 });
 
 export const ComboboxClear = React.forwardRef(function ComboboxClear({ className, children, disabled, onClick, ...props }, ref) {
   const context = React.useContext(ComboboxContext);
-  return <button ref={ref} type="button" data-slot="combobox-clear" aria-label="Clear selection" disabled={disabled ?? context?.disabled} className={join('ef-combobox__button', className)} onClick={event => { onClick?.(event); if (!event.defaultPrevented) context?.clear(); }} {...props}>{children || <Icon name={xGlyph} size={16} />}</button>;
+  return <button ref={ref} type="button" data-slot="combobox-clear" aria-label={(context?.text ?? LABELS.en).clear} disabled={disabled ?? context?.disabled} className={join('ef-combobox__button', className)} onClick={event => { onClick?.(event); if (!event.defaultPrevented) context?.clear(); }} {...props}>{children || <Icon name={xGlyph} size={16} />}</button>;
 });
 
 function useInputKeyboard(context, onKeyDown) {
@@ -192,6 +197,6 @@ export const ComboboxChips = React.forwardRef(function ComboboxChips({ className
   React.useEffect(() => { if (context) context.anchorRef.current = localRef.current; }, [context]);
   return <div ref={localRef} data-slot="combobox-chips" className={join('ef-combobox__chips', className)} {...props} />;
 });
-export const ComboboxChip = React.forwardRef(function ComboboxChip({ value, className, children, showRemove = true, ...props }, ref) { const context = React.useContext(ComboboxContext); const nextValue = value ?? textOf(children); return <span ref={ref} data-slot="combobox-chip" className={join('ef-combobox__chip', className)} {...props}>{children}{showRemove ? <button type="button" data-slot="combobox-chip-remove" className="ef-combobox__chip-remove" aria-label={`Remove ${itemText(nextValue)}`} onClick={() => context?.remove(nextValue)}><Icon name={xGlyph} size={12} /></button> : null}</span>; });
+export const ComboboxChip = React.forwardRef(function ComboboxChip({ value, className, children, showRemove = true, ...props }, ref) { const context = React.useContext(ComboboxContext); const nextValue = value ?? textOf(children); return <span ref={ref} data-slot="combobox-chip" className={join('ef-combobox__chip', className)} {...props}>{children}{showRemove ? <button type="button" data-slot="combobox-chip-remove" className="ef-combobox__chip-remove" aria-label={fillLabel((context?.text ?? LABELS.en).remove, { item: itemText(nextValue) })} onClick={() => context?.remove(nextValue)}><Icon name={xGlyph} size={12} /></button> : null}</span>; });
 export const ComboboxChipsInput = React.forwardRef(function ComboboxChipsInput({ className, onChange, onFocus, onKeyDown, ...props }, ref) { const context = React.useContext(ComboboxContext); return <input ref={ref} data-slot="combobox-chips-input" role="combobox" aria-autocomplete="list" aria-expanded={context?.isOpen} aria-controls={context?.listId} aria-activedescendant={(context?.isOpen && context.active) || undefined} className={join('ef-combobox__chips-input', className)} value={context?.query ?? ''} onChange={event => { context?.setQuery(event.target.value); context?.setOpen(true); onChange?.(event); }} onFocus={event => { context?.setOpen(true); onFocus?.(event); }} onKeyDown={useInputKeyboard(context, onKeyDown)} {...props} />; });
 export function useComboboxAnchor() { return React.useRef(null); }

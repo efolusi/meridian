@@ -15,6 +15,8 @@ export interface CommandDialogProps {
   showCloseButton?: boolean;
   className?: string;
   children?: React.ReactNode;
+  /** Language of the built-in words: `en` or `id` (`id-ID` reads `id`); another language uses the English words. @default 'en' */
+  lang?: string;
 }
 export interface CommandItemProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onSelect'> {
   value?: string;

@@ -26,5 +26,11 @@ export interface ToastManager {
   promise<T>(promise: Promise<T> | (() => Promise<T>), options: ToastPromiseOptions<T>): string | number;
 }
 export const toast: ToastManager;
-export interface ToasterProps extends React.HTMLAttributes<HTMLDivElement> { position?: ToastPosition; visibleToasts?: number; /** Default true. */ closeButton?: boolean; richColors?: boolean; /** Default for toasts that dismiss themselves; the --hold-notice token when omitted. */ duration?: number; toastOptions?: Partial<ToastOptions>; expand?: boolean; theme?: 'light' | 'dark' | 'system'; dir?: 'ltr' | 'rtl'; gap?: number; offset?: number | string; mobileOffset?: number | string; label?: string; children?: React.ReactNode }
+export type ToasterLabel = 'dismiss';
+export interface ToasterProps extends React.HTMLAttributes<HTMLDivElement> { position?: ToastPosition; visibleToasts?: number; /** Default true. */ closeButton?: boolean; richColors?: boolean; /** Default for toasts that dismiss themselves; the --hold-notice token when omitted. */ duration?: number; toastOptions?: Partial<ToastOptions>; expand?: boolean; theme?: 'light' | 'dark' | 'system'; dir?: 'ltr' | 'rtl'; gap?: number; offset?: number | string; mobileOffset?: number | string; label?: string; children?: React.ReactNode 
+  /** Language of the built-in words: `en` or `id` (`id-ID` reads `id`); another language uses the English words. @default 'en' */
+  lang?: string;
+  /** Replace built-in words by key; a key left out keeps the word of `lang`. */
+  labels?: Partial<Record<ToasterLabel, string>>;
+}
 export function Toaster(props: ToasterProps): React.JSX.Element;

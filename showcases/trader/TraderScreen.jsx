@@ -38,7 +38,7 @@ function TraderScreen() {
             <SegmentedControl options={['24h', '7d', '30d']} value={range} onChange={setRange} />
             <Card style={{ width: 240, '--card-spacing': '14px' }}><CardContent>
               <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 8 }}>Daily volume</div>
-              <BarChart height={64} data={[42, 61, 38, 74, 52, 88, 66, 91, 58, 80, 96, 71, 84, 104]} highlightLast={3} labels={['Jul 3', 'Jul 16']} format={v => '€' + (v * 113).toLocaleString()} />
+              <BarChart height={64} data={[42, 61, 38, 74, 52, 88, 66, 91, 58, 80, 96, 71, 84, 104]} highlightLast={3} categories={['Jul 3', 'Jul 16']} format={v => '€' + (v * 113).toLocaleString()} />
             </CardContent></Card>
           </div>
         </div>

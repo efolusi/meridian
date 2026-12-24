@@ -2,7 +2,7 @@
 import React from 'react';
 import { Icon } from '../icons/Icon.jsx';
 import { IconButton } from '../forms/IconButton.jsx';
-import { injectEfCss } from '../runtime/runtime.jsx';
+import { injectEfCss, labelsFor } from '../runtime/runtime.jsx';
 import { checkGlyph, circleAlertGlyph, copyGlyph, eyeGlyph, eyeOffGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
 .ef-copyfield{position:relative;display:flex;flex-direction:column;gap:var(--space-2)}
@@ -13,8 +13,13 @@ const CSS = `
 .ef-copyfield__sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .ef-copyfield__value{flex:1;min-width:0;font-family:var(--font-mono);font-size:var(--text-sm);color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;user-select:all}
 `;
-export function CopyField({ label, value, secret, style, className, ...rest }) {
+const LABELS = {
+  en: { reveal: 'Reveal', hide: 'Hide', copy: 'Copy', copied: 'Copied', failed: 'Copy failed', copiedNote: 'Copied to clipboard' },
+  id: { reveal: 'Tampilkan', hide: 'Sembunyikan', copy: 'Salin', copied: 'Tersalin', failed: 'Gagal menyalin', copiedNote: 'Tersalin ke papan klip' },
+};
+export function CopyField({ label, value, secret, lang = 'en', labels, style, className, ...rest }) {
   injectEfCss('ef-css-copyfield', CSS);
+  const text = labelsFor(LABELS, lang, labels);
   const [show, setShow] = React.useState(!secret);
   // 'idle' | 'done' | 'failed': only a resolved clipboard write counts as copied.
   const [copied, setCopied] = React.useState('idle');
@@ -36,9 +41,9 @@ export function CopyField({ label, value, secret, style, className, ...rest }) {
   const box = (
     <span className="ef-copyfield__box">
       <span className="ef-copyfield__value">{shown}</span>
-      {secret ? <IconButton icon={show ? eyeOffGlyph : eyeGlyph} label={show ? 'Hide' : 'Reveal'} size="sm" onClick={() => setShow(s => !s)} /> : null}
-      <IconButton icon={copied === 'done' ? checkGlyph : copied === 'failed' ? circleAlertGlyph : copyGlyph} label={copied === 'done' ? 'Copied' : copied === 'failed' ? 'Copy failed' : 'Copy'} size="sm" onClick={copy} />
-      <span className="ef-copyfield__sr" role="status">{copied === 'done' ? 'Copied to clipboard' : copied === 'failed' ? 'Copy failed' : ''}</span>
+      {secret ? <IconButton icon={show ? eyeOffGlyph : eyeGlyph} label={show ? text.hide : text.reveal} size="sm" onClick={() => setShow(s => !s)} /> : null}
+      <IconButton icon={copied === 'done' ? checkGlyph : copied === 'failed' ? circleAlertGlyph : copyGlyph} label={copied === 'done' ? text.copied : copied === 'failed' ? text.failed : text.copy} size="sm" onClick={copy} />
+      <span className="ef-copyfield__sr" role="status">{copied === 'done' ? text.copiedNote : copied === 'failed' ? text.failed : ''}</span>
     </span>
   );
   if (!label) return React.cloneElement(box, { ...rest, className: 'ef-copyfield__box' + (className ? ' ' + className : ''), style });

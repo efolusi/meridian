@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss, cssPct, styleRef } from '../runtime/runtime.jsx';
+import { injectEfCss, cssPct, styleRef, labelsFor, fillLabel } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { pauseGlyph, playGlyph, skipBackGlyph, skipForwardGlyph, volume2Glyph, volumeXGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
@@ -44,7 +44,12 @@ function pseudoPeaks(seedStr, n) {
   }
   return out;
 }
-export const Player = React.forwardRef(function Player({ src, title, meta, peaks, samples = 72, onTimeChange, style, className }, ref) {
+const LABELS = {
+  en: { seek: 'Seek', position: '{time} of {duration}', back: 'Back 10 seconds', forward: 'Forward 10 seconds', play: 'Play', pause: 'Pause', mute: 'Mute', unmute: 'Unmute' },
+  id: { seek: 'Cari posisi', position: '{time} dari {duration}', back: 'Mundur 10 detik', forward: 'Maju 10 detik', play: 'Putar', pause: 'Jeda', mute: 'Bisukan', unmute: 'Bunyikan' },
+};
+export const Player = React.forwardRef(function Player({ src, title, meta, peaks, samples = 72, onTimeChange, lang = 'en', labels, style, className }, ref) {
+  const text = labelsFor(LABELS, lang, labels);
   injectEfCss('ef-css-player', CSS);
   const audio = React.useRef(null);
   const wave = React.useRef(null);
@@ -99,8 +104,8 @@ export const Player = React.forwardRef(function Player({ src, title, meta, peaks
           {meta ? <span className="ef-player__meta">{meta}</span> : null}
         </div>
       ) : null}
-      <div ref={wave} className="ef-player__wave" role="slider" aria-label="Seek" tabIndex={0}
-        aria-valuemin={0} aria-valuemax={Math.round(dur)} aria-valuenow={Math.round(t)} aria-valuetext={`${formatTime(t, dur)} of ${formatTime(dur)}`}
+      <div ref={wave} className="ef-player__wave" role="slider" aria-label={text.seek} tabIndex={0}
+        aria-valuemin={0} aria-valuemax={Math.round(dur)} aria-valuenow={Math.round(t)} aria-valuetext={fillLabel(text.position, { time: formatTime(t, dur), duration: formatTime(dur) })}
         onPointerDown={onPointerDown}
         onKeyDown={e => {
           if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); jumpTo(t + 5); }
@@ -113,11 +118,11 @@ export const Player = React.forwardRef(function Player({ src, title, meta, peaks
         ))}
       </div>
       <div className="ef-player__row">
-        <button type="button" className="ef-player__btn" aria-label="Back 10 seconds" onClick={() => jumpTo(t - 10)}><Icon name={skipBackGlyph} size={16} /></button>
-        <button type="button" className="ef-player__btn ef-player__play" aria-label={playing ? 'Pause' : 'Play'} onClick={toggle}><Icon name={playing ? pauseGlyph : playGlyph} size={16} /></button>
-        <button type="button" className="ef-player__btn" aria-label="Forward 10 seconds" onClick={() => jumpTo(t + 10)}><Icon name={skipForwardGlyph} size={16} /></button>
+        <button type="button" className="ef-player__btn" aria-label={text.back} onClick={() => jumpTo(t - 10)}><Icon name={skipBackGlyph} size={16} /></button>
+        <button type="button" className="ef-player__btn ef-player__play" aria-label={playing ? text.pause : text.play} onClick={toggle}><Icon name={playing ? pauseGlyph : playGlyph} size={16} /></button>
+        <button type="button" className="ef-player__btn" aria-label={text.forward} onClick={() => jumpTo(t + 10)}><Icon name={skipForwardGlyph} size={16} /></button>
         <span className="ef-player__time">{formatTime(t, dur)} / {formatTime(dur)}</span>
-        <button type="button" className="ef-player__btn ef-player__btn--end" aria-label={muted ? 'Unmute' : 'Mute'} aria-pressed={muted} onClick={() => setMuted(!muted)}><Icon name={muted ? volumeXGlyph : volume2Glyph} size={16} /></button>
+        <button type="button" className="ef-player__btn ef-player__btn--end" aria-label={muted ? text.unmute : text.mute} aria-pressed={muted} onClick={() => setMuted(!muted)}><Icon name={muted ? volumeXGlyph : volume2Glyph} size={16} /></button>
       </div>
     </div>
   );

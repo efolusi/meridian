@@ -2,7 +2,7 @@
 import React from 'react';
 import { Icon } from '../icons/Icon.jsx';
 import { IconButton } from '../forms/IconButton.jsx';
-import { injectEfCss, styleRef, useIsoLayoutEffect, usePresence } from '../runtime/runtime.jsx';
+import { injectEfCss, styleRef, useIsoLayoutEffect, usePresence, labelsFor } from '../runtime/runtime.jsx';
 import { Portal, useHydrated } from '../overlay/Portal.jsx';
 import { circleAlertGlyph, circleCheckGlyph, infoGlyph, triangleAlertGlyph, xGlyph } from '../runtime/glyphs.jsx';
 
@@ -28,7 +28,11 @@ const CSS = `
 const ICONS = { success: circleCheckGlyph, danger: circleAlertGlyph, warning: triangleAlertGlyph, info: infoGlyph };
 
 // `leaving` is a toast that was dismissed or timed out: it stays, closed, until its exit has played, then calls onGone.
-function ToastItem({ tone = 'info', title, description, actionProps, onClose, role = 'status', style, className, leaving = false, onGone, ...rest }) {
+const LABELS = {
+  en: { label: 'Notifications', dismiss: 'Dismiss' },
+  id: { label: 'Notifikasi', dismiss: 'Tutup' },
+};
+function ToastItem({ tone = 'info', title, description, actionProps, onClose, dismissLabel = LABELS.en.dismiss, role = 'status', style, className, leaving = false, onGone, ...rest }) {
   injectEfCss('ef-css-toast', CSS);
   const ref = React.useRef(null);
   const { present, state } = usePresence(!leaving, ref);
@@ -38,7 +42,7 @@ function ToastItem({ tone = 'info', title, description, actionProps, onClose, ro
   return <div {...rest} ref={ref} data-slot="toast" data-state={state} className={`ef-toast ef-toast--${tone}${className ? ` ${className}` : ''}`} role={role || undefined} style={style}>
     <span className="ef-toast__icon" aria-hidden="true"><Icon name={ICONS[tone] || infoGlyph} size={20} /></span>
     <div className="ef-toast__body"><div className="ef-toast__title">{title}</div>{description ? <div className="ef-toast__desc">{description}</div> : null}{actionNode}</div>
-    {onClose ? <IconButton icon={xGlyph} label="Dismiss" size="sm" onClick={onClose} /> : null}
+    {onClose ? <IconButton icon={xGlyph} label={dismissLabel} size="sm" onClick={onClose} /> : null}
   </div>;
 }
 
@@ -108,7 +112,8 @@ function hold(reason) { const idle = holds.size === 0; holds.add(reason); if (id
 function release(reason) { if (holds.delete(reason) && holds.size === 0) resume(); }
 function resume() { const expired = []; timers.forEach((timer, id) => { if (timer.handle) return; if (timer.remaining <= 0) { expired.push(id); return; } timer.startedAt = Date.now(); timer.handle = setTimeout(() => close(id), timer.remaining); }); expired.forEach(close); }
 
-export function Toaster({ position = 'bottom-right', visibleToasts = 3, closeButton = true, richColors = false, duration, toastOptions = {}, expand = false, theme = 'system', dir, gap = 10, offset, mobileOffset, label = 'Notifications', children, style, ...rest }) {
+export function Toaster({ position = 'bottom-right', visibleToasts = 3, closeButton = true, richColors = false, duration, toastOptions = {}, expand = false, theme = 'system', dir, gap = 10, offset, mobileOffset, label, lang = 'en', labels, children, style, ...rest }) {
+  const text = labelsFor(LABELS, lang, { ...labels, label });
   injectEfCss('ef-css-toast', CSS);
   const [items, setItems] = React.useState(records);
   // What is on screen: the toasts that are live, plus the ones that were just removed, each still in its old place until its exit ends.
@@ -137,9 +142,9 @@ export function Toaster({ position = 'bottom-right', visibleToasts = 3, closeBut
   // Mounted on every page load, so wait for hydration: see useHydrated.
   const hydrated = useHydrated();
   if (!hydrated) return <>{children}</>;
-  return <>{children}<Portal><ToastStack {...rest} dir={dir} position={position} data-rich-colors={richColors ? 'true' : 'false'} data-expand={expand ? 'true' : 'false'} data-theme={theme} data-mobile-offset={typeof mobileOffset === 'number' ? `${mobileOffset}px` : mobileOffset} gap={gap} offset={resolvedOffset} style={style} aria-label={label} role="log" aria-live="polite" aria-relevant="additions" onMouseEnter={() => hold('pointer')} onMouseLeave={() => release('pointer')} onFocusCapture={() => hold('focus')} onBlurCapture={() => release('focus')}>
+  return <>{children}<Portal><ToastStack {...rest} dir={dir} position={position} data-rich-colors={richColors ? 'true' : 'false'} data-expand={expand ? 'true' : 'false'} data-theme={theme} data-mobile-offset={typeof mobileOffset === 'number' ? `${mobileOffset}px` : mobileOffset} gap={gap} offset={resolvedOffset} style={style} aria-label={text.label} role="log" aria-live="polite" aria-relevant="additions" onMouseEnter={() => hold('pointer')} onMouseLeave={() => release('pointer')} onFocusCapture={() => hold('focus')} onBlurCapture={() => release('focus')}>
     {rendered.map(({ item, leaving }) => item.type === 'custom' && React.isValidElement(item.title)
       ? (leaving ? null : React.cloneElement(item.title, { key: item.id }))
-      : <ToastItem key={item.id} leaving={leaving} onGone={() => gone(item.id)} tone={['success', 'warning', 'danger', 'info'].includes(item.type) ? item.type : 'info'} title={item.title} description={item.description} actionProps={item.actionProps} role={null} onClose={item.closeButton ?? (closeButton || item.sticky) ? () => close(item.id) : undefined} />)}
+      : <ToastItem key={item.id} dismissLabel={text.dismiss} leaving={leaving} onGone={() => gone(item.id)} tone={['success', 'warning', 'danger', 'info'].includes(item.type) ? item.type : 'info'} title={item.title} description={item.description} actionProps={item.actionProps} role={null} onClose={item.closeButton ?? (closeButton || item.sticky) ? () => close(item.id) : undefined} />)}
   </ToastStack></Portal></>;
 }

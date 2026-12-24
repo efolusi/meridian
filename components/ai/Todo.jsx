@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss } from '../runtime/runtime.jsx';
+import { injectEfCss, labelsFor } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { checkGlyph, chevronDownGlyph, listTodoGlyph, loaderCircleGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
@@ -26,7 +26,11 @@ const CSS = `
 .ef-todo__item--done .ef-todo__text{color:var(--text-muted);text-decoration:line-through}
 .ef-todo__head:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
-export function Todo({ title = 'Tasks', items = [], defaultOpen = true, style, className, ...rest }) {
+const LABELS = {
+  en: { title: 'Tasks' },
+  id: { title: 'Tugas' },
+};
+export function Todo({ title, lang = 'en', items = [], defaultOpen = true, style, className, ...rest }) {
   injectEfCss('ef-css-todo', CSS);
   const [open, setOpen] = React.useState(!!defaultOpen);
   const done = items.filter(i => i.status === 'done').length;
@@ -34,7 +38,7 @@ export function Todo({ title = 'Tasks', items = [], defaultOpen = true, style, c
     <div {...rest} className={`ef-todo${open ? ' ef-todo--open' : ''}${className ? ' ' + className : ''}`} style={style}>
       <button type="button" className="ef-todo__head" aria-expanded={open} onClick={() => setOpen(!open)}>
         <span className="ef-todo__glyph"><Icon name={listTodoGlyph} size={16} /></span>
-        <span className="ef-todo__title">{title}</span>
+        <span className="ef-todo__title">{title ?? labelsFor(LABELS, lang).title}</span>
         <span className="ef-todo__count">{done}/{items.length}</span>
         <span className="ef-todo__chev"><Icon name={chevronDownGlyph} size={16} /></span>
       </button>

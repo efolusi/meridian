@@ -2,7 +2,7 @@
 import React from 'react';
 import { Icon } from '../icons/Icon.jsx';
 import { IconButton } from '../forms/IconButton.jsx';
-import { injectEfCss } from '../runtime/runtime.jsx';
+import { injectEfCss, labelsFor } from '../runtime/runtime.jsx';
 import { arrowUpRightGlyph, micGlyph, paperclipGlyph, squareGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
 .ef-composer__attach{display:flex;gap:var(--space-2);flex-wrap:wrap;padding:10px 12px 0}.ef-composer__send-icon{transform:rotate(-45deg)}
@@ -19,8 +19,13 @@ const CSS = `
 .ef-composer__hint{font-size:var(--text-xs);color:var(--text-muted);padding:0 var(--space-1)}
 @media (pointer:coarse){.ef-composer__send{min-width:var(--tap-min);min-height:var(--tap-min)}}
 `;
-export const PromptComposer = React.forwardRef(function PromptComposer({ value, defaultValue, onChange, onSend, onAttach, onVoice, busy, onStop, placeholder = 'Ask the agent anything…', rows = 2, disabled, attachments, hint, 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledby, style, className, ...rest }, ref) {
+const LABELS = {
+  en: { placeholder: 'Ask the agent anything…', attach: 'Attach files', voice: 'Voice input', stop: 'Stop generating', send: 'Send' },
+  id: { placeholder: 'Tanyakan apa saja kepada agen…', attach: 'Lampirkan file', voice: 'Input suara', stop: 'Hentikan', send: 'Kirim' },
+};
+export const PromptComposer = React.forwardRef(function PromptComposer({ value, defaultValue, onChange, onSend, onAttach, onVoice, busy, onStop, placeholder, lang = 'en', labels, rows = 2, disabled, attachments, hint, 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledby, style, className, ...rest }, ref) {
   injectEfCss('ef-css-composer', CSS);
+  const text = labelsFor(LABELS, lang, { ...labels, placeholder });
   const [inner, setInner] = React.useState(defaultValue || '');
   const v = value != null ? value : inner;
   const set = (t, e) => { if (value == null) setInner(t); if (onChange) onChange(t, e); };
@@ -28,19 +33,19 @@ export const PromptComposer = React.forwardRef(function PromptComposer({ value, 
   return (
     <div ref={ref} {...rest} className={`ef-composer${className ? ' ' + className : ''}`} style={style}>
       {attachments ? <div className="ef-composer__attach">{attachments}</div> : null}
-      <textarea className="ef-composer__input" rows={rows} placeholder={placeholder} value={v} disabled={disabled}
-        aria-label={ariaLabelledby ? undefined : ariaLabel || placeholder} aria-labelledby={ariaLabelledby}
+      <textarea className="ef-composer__input" rows={rows} placeholder={text.placeholder} value={v} disabled={disabled}
+        aria-label={ariaLabelledby ? undefined : ariaLabel || text.placeholder} aria-labelledby={ariaLabelledby}
         onChange={e => set(e.target.value, e)}
         onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); send(); } }} />
       <div className="ef-composer__bar">
-        {onAttach ? <IconButton icon={paperclipGlyph} label="Attach files" size="sm" onClick={onAttach} /> : null}
-        {onVoice ? <IconButton icon={micGlyph} label="Voice input" size="sm" onClick={onVoice} /> : null}
+        {onAttach ? <IconButton icon={paperclipGlyph} label={text.attach} size="sm" onClick={onAttach} /> : null}
+        {onVoice ? <IconButton icon={micGlyph} label={text.voice} size="sm" onClick={onVoice} /> : null}
         {hint ? <span className="ef-composer__hint">{hint}</span> : null}
         {busy
-          ? <button type="button" className="ef-composer__send" aria-label="Stop generating" onClick={onStop} disabled={!onStop}>
+          ? <button type="button" className="ef-composer__send" aria-label={text.stop} onClick={onStop} disabled={!onStop}>
               <Icon name={squareGlyph} size={12} strokeWidth={2.5} />
             </button>
-          : <button type="button" className="ef-composer__send" aria-label="Send" disabled={disabled || !v.trim()} onClick={send}>
+          : <button type="button" className="ef-composer__send" aria-label={text.send} disabled={disabled || !v.trim()} onClick={send}>
               <Icon name={arrowUpRightGlyph} size={16} strokeWidth={2} className="ef-composer__send-icon" />
             </button>}
       </div>

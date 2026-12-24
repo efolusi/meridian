@@ -1,7 +1,7 @@
 'use client';
 import React from 'react';
 import { Icon } from '../icons/Icon.jsx';
-import { injectEfCss, mergeRefs, styleRef, usePresence } from '../runtime/runtime.jsx';
+import { injectEfCss, mergeRefs, styleRef, usePresence, labelsFor } from '../runtime/runtime.jsx';
 import { useFieldProps } from '../forms/Field.jsx';
 import { Portal, useAnchoredStyle } from '../overlay/Portal.jsx';
 import { checkGlyph, clockGlyph } from '../runtime/glyphs.jsx';
@@ -50,7 +50,12 @@ const parseTyped = raw => {
   if (h > 23 || mm > 59) return null;
   return toHM(h * 60 + mm);
 };
-export function TimePicker({ label, hint, value, onChange, stepMinutes = 30, minTime, maxTime, format24 = true, placeholder = 'Pick a time', disabled, invalid, style, className, id, 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledBy, 'aria-describedby': ariaDescribedBy, ...rest }) {
+const LABELS = {
+  en: { placeholder: 'Pick a time', noMatch: 'No matching time.' },
+  id: { placeholder: 'Pilih waktu', noMatch: 'Tidak ada waktu yang cocok.' },
+};
+export function TimePicker({ lang = 'en', labels, label, hint, value, onChange, stepMinutes = 30, minTime, maxTime, format24 = true, placeholder, disabled, invalid, style, className, id, 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledBy, 'aria-describedby': ariaDescribedBy, ...rest }) {
+  const text = labelsFor(LABELS, lang, { ...labels, placeholder });
   injectEfCss('ef-css-timepicker', CSS);
   // Picks up id / aria wiring when nested in a Field; standalone this is a no-op.
   const field = useFieldProps({ invalid, id, 'aria-describedby': ariaDescribedBy });
@@ -123,7 +128,7 @@ export function TimePicker({ label, hint, value, onChange, stepMinutes = 30, min
       <input {...field.controlProps} id={inputId} aria-label={ariaLabel} aria-labelledby={ariaLabelledBy} aria-describedby={describedBy} className="ef-timepicker__input" role="combobox" aria-expanded={open}
         aria-controls={listId} aria-autocomplete="list" aria-invalid={bad || undefined}
         aria-activedescendant={open && shown.length ? `${listId}-opt-${hi}` : undefined}
-        placeholder={placeholder} disabled={disabled}
+        placeholder={text.placeholder} disabled={disabled}
         value={q != null ? q : value ? fmtSlot(value) : ''}
         onChange={e => { setQ(e.target.value); setOpen(true); setHi(0); }}
         onClick={openList} onFocus={openList} onBlur={onBlur} onKeyDown={onKey} />
@@ -132,7 +137,7 @@ export function TimePicker({ label, hint, value, onChange, stepMinutes = 30, min
         <Portal>
           {/* mousedown is swallowed so an option click never blurs the input into a stray typed-commit */}
           <div ref={mergeRefs(panelRef, styleRef(anchored))} className="ef-timepicker__panel" data-state={state} role="listbox" id={listId} onMouseDown={e => e.preventDefault()}>
-            {shown.length === 0 && <div className="ef-timepicker__empty">No matching time.</div>}
+            {shown.length === 0 && <div className="ef-timepicker__empty">{text.noMatch}</div>}
             {shown.map((t, i) => (
               <button key={t} type="button" role="option" id={`${listId}-opt-${i}`} tabIndex={-1} aria-selected={t === value}
                 className={`ef-timepicker__opt${i === hi ? ' ef-timepicker__opt--hi' : ''}`}

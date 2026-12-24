@@ -13,6 +13,7 @@ export interface TranscriptItem {
   /** Italic live-caption styling */
   interim?: boolean;
 }
+export type TranscriptLabel = 'autoScroll';
 export interface TranscriptProps {
   title?: string;
   items: TranscriptItem[];
@@ -23,5 +24,9 @@ export interface TranscriptProps {
   defaultAutoScroll?: boolean;
   style?: React.CSSProperties;
   className?: string;
+  /** Language of the built-in words: `en` or `id` (`id-ID` reads `id`); another language uses the English words. @default 'en' */
+  lang?: string;
+  /** Replace built-in words by key; a key left out keeps the word of `lang`. */
+  labels?: Partial<Record<TranscriptLabel, string>>;
 }
 export declare function Transcript(props: TranscriptProps): React.JSX.Element;

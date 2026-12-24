@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss, mergeRefs, styleRef, usePresence } from '../runtime/runtime.jsx';
+import { injectEfCss, mergeRefs, styleRef, usePresence, labelsFor } from '../runtime/runtime.jsx';
 import { Portal, useAnchoredStyle } from '../overlay/Portal.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { checkGlyph, chevronDownGlyph, chevronUpGlyph, sparklesGlyph } from '../runtime/glyphs.jsx';
@@ -31,8 +31,13 @@ const CSS = `
 .ef-modelsel__btn:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 .ef-modelsel__item:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
-export function ModelSelector({ models = [], value, onChange, side = 'top', style, className, ...rest }) {
+const LABELS = {
+  en: { choose: 'Choose model' },
+  id: { choose: 'Pilih model' },
+};
+export function ModelSelector({ models = [], value, onChange, side = 'top', lang = 'en', labels, style, className, ...rest }) {
   injectEfCss('ef-css-modelsel', CSS);
+  const text = labelsFor(LABELS, lang, labels);
   const dir = side === 'bottom' ? 'bottom' : 'top';
   const [open, setOpen] = React.useState(false);
   const ref = React.useRef(null);
@@ -52,7 +57,7 @@ export function ModelSelector({ models = [], value, onChange, side = 'top', styl
     <span {...rest} ref={ref} className={`ef-modelsel${dir === 'bottom' ? ' ef-modelsel--down' : ''}${className ? ' ' + className : ''}`} style={style}>
       <button type="button" className="ef-modelsel__btn" aria-haspopup="listbox" aria-expanded={open} onClick={() => setOpen(!open)}>
         <Icon name={sparklesGlyph} size={12} />
-        {cur.name || 'Choose model'}
+        {cur.name || text.choose}
         {cur.provider ? <span className="ef-modelsel__provider">{cur.provider}</span> : null}
         <span className="ef-modelsel__chev"><Icon name={dir === 'bottom' ? chevronDownGlyph : chevronUpGlyph} size={12} /></span>
       </button>

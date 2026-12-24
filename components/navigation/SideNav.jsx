@@ -6,7 +6,7 @@ import { useThemeState } from '../marketing/ThemeToggle.jsx';
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuRadioGroup, DropdownMenuRadioItem } from '../overlay/DropdownMenu.jsx';
 import { useDirection } from '../display/Direction.jsx';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../feedback/Tooltip.jsx';
-import { injectEfCss, safeHref, useIsoLayoutEffect } from '../runtime/runtime.jsx';
+import { injectEfCss, safeHref, useIsoLayoutEffect, labelsFor } from '../runtime/runtime.jsx';
 import { AccountCard } from './AccountCard.jsx';
 import { externalLinkGlyph, logOutGlyph, moonGlyph, panelLeftGlyph, sunGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
@@ -138,7 +138,7 @@ function LinkRow({ row, text, close }) {
 // the product's own items and Sign out. With `account.items` the product declares the rows as data, in order, and Meridian adds no divider of its own.
 // The menu is the DropdownMenu, so arrows, Escape and focus return come from it.
 function AccountFoot({ account, collapsed, lang, labels, menuItems, onSignOut }) {
-  const text = { ...(LABELS[lang] || LABELS.en), ...labels };
+  const text = labelsFor(LABELS, lang, labels);
   const [announce, setAnnounce] = React.useState('');
   const { shown, set } = useThemeState((next) => setAnnounce(`${text.theme}: ${text[next]}`));
   const [open, setOpen] = React.useState(false);
@@ -253,7 +253,7 @@ export function SideNav({ brand = 'Meridian', brandBadge, brandHref, logoSrc, gr
     onCollapsedChange?.(next);
   };
   const showToggle = collapsible && !phone && (!controlled || !!onCollapsedChange);
-  const text = { ...(LABELS[lang] || LABELS.en), ...labels };
+  const text = labelsFor(LABELS, lang, labels);
   const railTip = (label, side = 'right') => (collapsed ? <TooltipContent side={side}>{label}</TooltipContent> : null);
   const homeHref = safeHref(brandHref);
   const homeName = `${brand}, ${text.home}`;

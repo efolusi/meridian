@@ -1,7 +1,7 @@
 'use client';
 import React from 'react';
 import { Icon } from '../icons/Icon.jsx';
-import { injectEfCss } from '../runtime/runtime.jsx';
+import { injectEfCss, labelsFor } from '../runtime/runtime.jsx';
 import { chevronLeftGlyph, chevronRightGlyph, ellipsisGlyph } from '../runtime/glyphs.jsx';
 
 const CSS = `
@@ -22,9 +22,15 @@ const CSS = `
 .ef-pagination__link:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
 
-export const Pagination = React.forwardRef(function Pagination({ className, ...props }, ref) {
+const LABELS = {
+  en: { label: 'Pagination', previous: 'Previous', next: 'Next', previousPage: 'Go to previous page', nextPage: 'Go to next page', more: 'More pages' },
+  id: { label: 'Navigasi halaman', previous: 'Sebelumnya', next: 'Berikutnya', previousPage: 'Ke halaman sebelumnya', nextPage: 'Ke halaman berikutnya', more: 'Halaman lainnya' },
+};
+const PaginationCtx = React.createContext(LABELS.en);
+export const Pagination = React.forwardRef(function Pagination({ lang = 'en', labels, className, ...props }, ref) {
   injectEfCss('ef-css-pagination', CSS);
-  return <nav {...props} ref={ref} aria-label={props['aria-label'] || 'Pagination'} data-slot="pagination" className={`ef-pagination${className ? ' ' + className : ''}`} />;
+  const words = React.useMemo(() => labelsFor(LABELS, lang, labels), [lang, labels]);
+  return <PaginationCtx.Provider value={words}><nav {...props} ref={ref} aria-label={props['aria-label'] || words.label} data-slot="pagination" className={`ef-pagination${className ? ' ' + className : ''}`} /></PaginationCtx.Provider>;
 });
 
 export const PaginationContent = React.forwardRef(function PaginationContent({ className, ...props }, ref) {
@@ -37,12 +43,15 @@ export const PaginationItem = React.forwardRef(function PaginationItem({ classNa
 export const PaginationLink = React.forwardRef(function PaginationLink({ isActive, size = 'icon', className, ...props }, ref) {
   return <a {...props} ref={ref} data-slot="pagination-link" data-size={size} aria-current={isActive ? 'page' : props['aria-current']} className={`ef-pagination__link${className ? ' ' + className : ''}`} />;
 });
-export const PaginationPrevious = React.forwardRef(function PaginationPrevious({ text = 'Previous', className, ...props }, ref) {
-  return <PaginationLink {...props} ref={ref} size="default" aria-label={props['aria-label'] || 'Go to previous page'} className={`ef-pagination__previous${className ? ' ' + className : ''}`}><Icon name={chevronLeftGlyph} size={16} /><span>{text}</span></PaginationLink>;
+export const PaginationPrevious = React.forwardRef(function PaginationPrevious({ text, className, ...props }, ref) {
+  const words = React.useContext(PaginationCtx);
+  return <PaginationLink {...props} ref={ref} size="default" aria-label={props['aria-label'] || words.previousPage} className={`ef-pagination__previous${className ? ' ' + className : ''}`}><Icon name={chevronLeftGlyph} size={16} /><span>{text ?? words.previous}</span></PaginationLink>;
 });
-export const PaginationNext = React.forwardRef(function PaginationNext({ text = 'Next', className, ...props }, ref) {
-  return <PaginationLink {...props} ref={ref} size="default" aria-label={props['aria-label'] || 'Go to next page'} className={`ef-pagination__next${className ? ' ' + className : ''}`}><span>{text}</span><Icon name={chevronRightGlyph} size={16} /></PaginationLink>;
+export const PaginationNext = React.forwardRef(function PaginationNext({ text, className, ...props }, ref) {
+  const words = React.useContext(PaginationCtx);
+  return <PaginationLink {...props} ref={ref} size="default" aria-label={props['aria-label'] || words.nextPage} className={`ef-pagination__next${className ? ' ' + className : ''}`}><span>{text ?? words.next}</span><Icon name={chevronRightGlyph} size={16} /></PaginationLink>;
 });
 export const PaginationEllipsis = React.forwardRef(function PaginationEllipsis({ className, ...props }, ref) {
-  return <span {...props} ref={ref} aria-hidden="true" data-slot="pagination-ellipsis" className={`ef-pagination__ellipsis${className ? ' ' + className : ''}`}><Icon name={ellipsisGlyph} size={16} /><span className="ef-pagination__sr">More pages</span></span>;
+  const words = React.useContext(PaginationCtx);
+  return <span {...props} ref={ref} aria-hidden="true" data-slot="pagination-ellipsis" className={`ef-pagination__ellipsis${className ? ' ' + className : ''}`}><Icon name={ellipsisGlyph} size={16} /><span className="ef-pagination__sr">{words.more}</span></span>;
 });

@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss, mergeRefs, prefersReducedMotion, styleRef } from '../runtime/runtime.jsx';
+import { injectEfCss, mergeRefs, prefersReducedMotion, styleRef, labelsFor, pluralLabel } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { bugGlyph, chevronDownGlyph, chevronRightGlyph, circleAlertGlyph, infoGlyph, terminalGlyph, triangleAlertGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
@@ -50,8 +50,13 @@ function Row({ e }) {
     </div>
   );
 }
-export function Console({ title = 'Console', entries = [], height = 240, style, className, ...rest }) {
+const LABELS = {
+  en: { title: 'Console', 'entries.one': '{count} entry', 'entries.other': '{count} entries', latest: 'Latest' },
+  id: { title: 'Konsol', 'entries.other': '{count} entri', latest: 'Terbaru' },
+};
+export function Console({ title, lang = 'en', labels, entries = [], height = 240, style, className, ...rest }) {
   injectEfCss('ef-css-console', CSS);
+  const text = labelsFor(LABELS, lang, { ...labels, title });
   const viewport = React.useRef(null);
   const wasBottom = React.useRef(true);
   const [atBottom, setAtBottom] = React.useState(true);
@@ -69,11 +74,11 @@ export function Console({ title = 'Console', entries = [], height = 240, style, 
   }, [entries.length]);
   return (
     <div {...rest} className={`ef-console${className ? ' ' + className : ''}`} style={style}>
-      <div className="ef-console__head"><Icon name={terminalGlyph} size={12} />{title}<span className="ef-console__count">{entries.length} entries</span></div>
+      <div className="ef-console__head"><Icon name={terminalGlyph} size={12} />{text.title}<span className="ef-console__count">{pluralLabel(text, 'entries', entries.length, lang)}</span></div>
       <div ref={mergeRefs(viewport, styleRef({ height }))} className="ef-console__scroll" role="log" aria-label={title} tabIndex={0} aria-live="polite" onScroll={recompute}>
         {entries.map((e, i) => <Row key={i} e={e} />)}
       </div>
-      {!atBottom ? <button type="button" className="ef-console__jump" onClick={() => { const v = viewport.current; if (v) v.scrollTo({ top: v.scrollHeight, behavior: prefersReducedMotion() ? 'auto' : 'smooth' }); }}><Icon name={chevronDownGlyph} size={12} />Latest</button> : null}
+      {!atBottom ? <button type="button" className="ef-console__jump" onClick={() => { const v = viewport.current; if (v) v.scrollTo({ top: v.scrollHeight, behavior: prefersReducedMotion() ? 'auto' : 'smooth' }); }}><Icon name={chevronDownGlyph} size={12} />{text.latest}</button> : null}
     </div>
   );
 }

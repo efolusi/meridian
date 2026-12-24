@@ -9,7 +9,7 @@ export function RevenueBars() {
     '12m': { labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], data: [42, 38, 51, 46, 62, 58, 71, 66, 80, 92, 88, 104] },
   }[range];
   return (
-    <Card style={{ width: '100%', maxWidth: 560, '--card-spacing': '18px' }}><CardHeader><CardTitle>Revenue</CardTitle><CardDescription>Recognized, USD thousands</CardDescription><CardAction><SegmentedControl value={range} onChange={setRange} options={[{ id: '30d', label: '30d' }, { id: '12m', label: '12m' }]} /></CardAction></CardHeader><CardContent><BarChart height={160} data={series.data} labels={series.labels} highlightLast={3} format={(v) => '$' + v + 'k'} /></CardContent></Card>
+    <Card style={{ width: '100%', maxWidth: 560, '--card-spacing': '18px' }}><CardHeader><CardTitle>Revenue</CardTitle><CardDescription>Recognized, USD thousands</CardDescription><CardAction><SegmentedControl value={range} onChange={setRange} options={[{ id: '30d', label: '30d' }, { id: '12m', label: '12m' }]} /></CardAction></CardHeader><CardContent><BarChart height={160} data={series.data} categories={series.labels} highlightLast={3} format={(v) => '$' + v + 'k'} /></CardContent></Card>
   );
 }
 
@@ -90,7 +90,7 @@ export function DarkPanel() {
   return (
     <div data-theme="dark" style={{ width: '100%', maxWidth: 560, borderRadius: 'var(--radius-lg)', overflow: 'hidden' }}>
       <div style={{ background: 'var(--surface-page)', padding: 18 }}>
-        <Card style={{ '--card-spacing': '18px' }}><CardHeader><CardTitle>Night shift</CardTitle><CardDescription>Same component, data-theme=&quot;dark&quot; on the wrapper</CardDescription></CardHeader><CardContent><BarChart height={140} data={[42, 38, 51, 46, 62, 58, 71, 80]} labels={['Mar','Apr','May','Jun','Jul','Aug','Sep','Oct']} highlightLast={2} /></CardContent></Card>
+        <Card style={{ '--card-spacing': '18px' }}><CardHeader><CardTitle>Night shift</CardTitle><CardDescription>Same component, data-theme=&quot;dark&quot; on the wrapper</CardDescription></CardHeader><CardContent><BarChart height={140} data={[42, 38, 51, 46, 62, 58, 71, 80]} categories={['Mar','Apr','May','Jun','Jul','Aug','Sep','Oct']} highlightLast={2} /></CardContent></Card>
       </div>
     </div>
   );

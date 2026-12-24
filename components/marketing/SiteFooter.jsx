@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss, renderLink, safeHref } from '../runtime/runtime.jsx';
+import { injectEfCss, renderLink, safeHref, labelsFor } from '../runtime/runtime.jsx';
 
 const CSS = `
 .ef-site-footer{border-top:1px solid var(--border-default);background:var(--surface-subtle);color:var(--text-secondary)}
@@ -55,7 +55,7 @@ export const SiteFooter = React.forwardRef(function SiteFooter(
   ref,
 ) {
   injectEfCss('ef-css-site-footer', CSS);
-  const text = { ...(LABELS[lang] || LABELS.en), ...labels };
+  const text = labelsFor(LABELS, lang, labels);
   const hasMeta = Boolean(name) || legal.length > 0;
   return (
     <footer {...rest} ref={ref} data-slot="site-footer" className={`ef-site-footer${className ? ` ${className}` : ''}`}>

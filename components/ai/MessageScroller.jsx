@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss, mergeRefs } from '../runtime/runtime.jsx';
+import { injectEfCss, mergeRefs, labelsFor } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { chevronDownGlyph } from '../runtime/glyphs.jsx';
 
@@ -28,7 +28,11 @@ function readRows(viewport) {
   return viewport ? Array.from(viewport.querySelectorAll('[data-slot="message-scroller-item"]')) : [];
 }
 
-export function MessageScrollerProvider({ autoScroll = false, defaultScrollPosition = 'last-anchor', preserveScrollOnPrepend = true, scrollPreviousItemPeek = 64, children }) {
+const LABELS = {
+  en: { viewport: 'Messages', toEnd: 'Scroll to end', toStart: 'Scroll to start' },
+  id: { viewport: 'Pesan', toEnd: 'Gulir ke akhir', toStart: 'Gulir ke awal' },
+};
+export function MessageScrollerProvider({ autoScroll = false, defaultScrollPosition = 'last-anchor', preserveScrollOnPrepend = true, scrollPreviousItemPeek = 64, lang = 'en', labels, children }) {
   const viewportRef = React.useRef(null);
   const initializedRef = React.useRef(false);
   const followingRef = React.useRef(autoScroll);
@@ -130,7 +134,8 @@ export function MessageScrollerProvider({ autoScroll = false, defaultScrollPosit
     return () => { mutation.disconnect(); resize?.disconnect(); };
   }, [autoScroll, defaultScrollPosition, preserveScrollOnPrepend, readState, scrollPreviousItemPeek]);
 
-  const value = React.useMemo(() => ({ viewportRef, setViewport, handleScroll, scrollable, visibility, autoscrolling, scrollToStart, scrollToEnd, scrollToMessage }), [setViewport, handleScroll, scrollable, visibility, autoscrolling, scrollToStart, scrollToEnd, scrollToMessage]);
+  const text = React.useMemo(() => labelsFor(LABELS, lang, labels), [lang, labels]);
+  const value = React.useMemo(() => ({ viewportRef, setViewport, handleScroll, scrollable, visibility, autoscrolling, scrollToStart, scrollToEnd, scrollToMessage, text }), [setViewport, handleScroll, scrollable, visibility, autoscrolling, scrollToStart, scrollToEnd, scrollToMessage, text]);
   return <MessageScrollerContext.Provider value={value}>{children}</MessageScrollerContext.Provider>;
 }
 
@@ -160,10 +165,10 @@ export const MessageScroller = React.forwardRef(function MessageScroller({ class
   return <div {...props} ref={ref} data-slot="message-scroller" data-scrollable={directions} data-autoscrolling={context.autoscrolling ? 'true' : 'false'} className={join('ef-message-scroller', className)} />;
 });
 
-export const MessageScrollerViewport = React.forwardRef(function MessageScrollerViewport({ className, onScroll, role = 'region', 'aria-label': ariaLabel = 'Messages', tabIndex = 0, ...props }, ref) {
+export const MessageScrollerViewport = React.forwardRef(function MessageScrollerViewport({ className, onScroll, role = 'region', 'aria-label': ariaLabel, tabIndex = 0, ...props }, ref) {
   const context = useScrollerContext('MessageScrollerViewport');
   const handle = event => { context.handleScroll(event); onScroll?.(event); };
-  return <div {...props} ref={mergeRefs(ref, context.setViewport)} role={role} aria-label={ariaLabel} tabIndex={tabIndex} data-slot="message-scroller-viewport" data-scrollable={[context.scrollable.start && 'start', context.scrollable.end && 'end'].filter(Boolean).join(' ') || 'none'} data-autoscrolling={context.autoscrolling ? 'true' : 'false'} className={join('ef-message-scroller__viewport', className)} onScroll={handle} />;
+  return <div {...props} ref={mergeRefs(ref, context.setViewport)} role={role} aria-label={ariaLabel ?? context.text.viewport} tabIndex={tabIndex} data-slot="message-scroller-viewport" data-scrollable={[context.scrollable.start && 'start', context.scrollable.end && 'end'].filter(Boolean).join(' ') || 'none'} data-autoscrolling={context.autoscrolling ? 'true' : 'false'} className={join('ef-message-scroller__viewport', className)} onScroll={handle} />;
 });
 
 export const MessageScrollerContent = React.forwardRef(function MessageScrollerContent({ className, role = 'log', 'aria-live': ariaLive = 'polite', 'aria-relevant': ariaRelevant = 'additions', ...props }, ref) {
@@ -181,5 +186,5 @@ export const MessageScrollerButton = React.forwardRef(function MessageScrollerBu
     onClick?.(event);
     if (!event.defaultPrevented) direction === 'end' ? context.scrollToEnd() : context.scrollToStart();
   };
-  return <button {...props} ref={ref} type="button" aria-label={props['aria-label'] || (direction === 'end' ? 'Scroll to end' : 'Scroll to start')} tabIndex={active ? props.tabIndex : -1} inert={active ? undefined : ''} data-slot="message-scroller-button" data-active={active ? 'true' : 'false'} data-direction={direction} className={join('ef-message-scroller__button', className)} onClick={click}>{children || <span className="ef-message-scroller__button-icon"><Icon name={chevronDownGlyph} size={16} /></span>}</button>;
+  return <button {...props} ref={ref} type="button" aria-label={props['aria-label'] || (direction === 'end' ? context.text.toEnd : context.text.toStart)} tabIndex={active ? props.tabIndex : -1} inert={active ? undefined : ''} data-slot="message-scroller-button" data-active={active ? 'true' : 'false'} data-direction={direction} className={join('ef-message-scroller__button', className)} onClick={click}>{children || <span className="ef-message-scroller__button-icon"><Icon name={chevronDownGlyph} size={16} /></span>}</button>;
 });

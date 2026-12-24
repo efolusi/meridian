@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss } from '../runtime/runtime.jsx';
+import { injectEfCss, labelsFor } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { chevronDownGlyph, circleAlertGlyph, circleCheckGlyph, clockGlyph, loaderCircleGlyph, shieldCheckGlyph, wrenchGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
@@ -48,9 +48,13 @@ const CSS = `
 .ef-toolcall__head:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 .ef-toolcall__btn:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
-const STATES = { pending: 'Queued', approval: 'Needs approval', busy: 'Running', success: 'Done', danger: 'Failed' };
-export function ToolCall({ name, summary, status = 'busy', args, result, error, icon = wrenchGlyph, defaultOpen, streaming, onApprove, onReject, approveLabel = 'Approve', rejectLabel = 'Reject', children, style, className, ...rest }) {
+const LABELS = {
+  en: { pending: 'Queued', approval: 'Needs approval', busy: 'Running', success: 'Done', danger: 'Failed', verb: 'tool', input: 'Input', error: 'Error', result: 'Result', approve: 'Approve', reject: 'Reject' },
+  id: { pending: 'Dalam antrean', approval: 'Perlu persetujuan', busy: 'Berjalan', success: 'Selesai', danger: 'Gagal', verb: 'tool', input: 'Input', error: 'Error', result: 'Hasil', approve: 'Setujui', reject: 'Tolak' },
+};
+export function ToolCall({ name, summary, status = 'busy', args, result, error, icon = wrenchGlyph, defaultOpen, streaming, onApprove, onReject, approveLabel, rejectLabel, lang = 'en', labels, children, style, className, ...rest }) {
   injectEfCss('ef-css-toolcall', CSS);
+  const text = labelsFor(LABELS, lang, { ...labels, approve: approveLabel, reject: rejectLabel });
   const [open, setOpen] = React.useState(defaultOpen !== undefined ? !!defaultOpen : (status === 'danger' || status === 'approval'));
   const body = children || result;
   const entries = args != null && typeof args === 'object' && !Array.isArray(args) ? Object.entries(args) : null;
@@ -60,32 +64,32 @@ export function ToolCall({ name, summary, status = 'busy', args, result, error, 
     <div {...rest} className={`ef-toolcall ef-toolcall--${status}${open ? ' ef-toolcall--open' : ''}${streaming ? ' ef-toolcall--streaming' : ''}${className ? ' ' + className : ''}`} style={style}>
       <button type="button" className="ef-toolcall__head" aria-expanded={open} onClick={() => setOpen(!open)}>
         <span className="ef-toolcall__icon"><Icon name={icon} size={16} /></span>
-        <span className="ef-toolcall__verb">tool</span>
+        <span className="ef-toolcall__verb">{text.verb}</span>
         <span className="ef-toolcall__label">{name}{summary ? <span className="ef-toolcall__summary">{summary}</span> : null}</span>
         <span className={`ef-toolcall__state ef-toolcall__state--${status}`}>
           {status === 'busy' ? <span className="ef-toolcall__spin"><Icon name={loaderCircleGlyph} size={12} /></span>
             : status === 'approval' ? <Icon name={shieldCheckGlyph} size={12} />
             : status === 'pending' ? <Icon name={clockGlyph} size={12} />
             : <Icon name={status === 'success' ? circleCheckGlyph : circleAlertGlyph} size={12} />}
-          {STATES[status]}
+          {text[status]}
         </span>
         <span className="ef-toolcall__chev"><Icon name={chevronDownGlyph} size={16} /></span>
       </button>
       {open ? (
         <div className="ef-toolcall__body">
           {entries && entries.length ? (
-            <div><div className="ef-toolcall__sec">Input</div>
+            <div><div className="ef-toolcall__sec">{text.input}</div>
               <div className="ef-toolcall__grid">
                 {entries.map(([k, v]) => <div key={k} className="ef-toolcall__row"><span className="ef-toolcall__key">{k}</span><span className="ef-toolcall__val">{fmt(v)}</span></div>)}
               </div>
             </div>
-          ) : argText ? <div><div className="ef-toolcall__sec">Input</div><pre className="ef-toolcall__args">{argText}</pre></div> : null}
-          {error ? <div><div className="ef-toolcall__sec">Error</div><div className="ef-toolcall__error">{error}</div></div> : null}
-          {body ? <div><div className="ef-toolcall__sec">Result</div><div className="ef-toolcall__result">{body}</div></div> : null}
+          ) : argText ? <div><div className="ef-toolcall__sec">{text.input}</div><pre className="ef-toolcall__args">{argText}</pre></div> : null}
+          {error ? <div><div className="ef-toolcall__sec">{text.error}</div><div className="ef-toolcall__error">{error}</div></div> : null}
+          {body ? <div><div className="ef-toolcall__sec">{text.result}</div><div className="ef-toolcall__result">{body}</div></div> : null}
           {status === 'approval' && (onApprove || onReject) ? (
             <div className="ef-toolcall__actions">
-              {onReject ? <button type="button" className="ef-toolcall__btn" onClick={onReject}>{rejectLabel}</button> : null}
-              {onApprove ? <button type="button" className="ef-toolcall__btn ef-toolcall__btn--accept" onClick={onApprove}>{approveLabel}</button> : null}
+              {onReject ? <button type="button" className="ef-toolcall__btn" onClick={onReject}>{text.reject}</button> : null}
+              {onApprove ? <button type="button" className="ef-toolcall__btn ef-toolcall__btn--accept" onClick={onApprove}>{text.approve}</button> : null}
             </div>
           ) : null}
         </div>

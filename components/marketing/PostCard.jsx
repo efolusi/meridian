@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss } from '../runtime/runtime.jsx';
+import { injectEfCss, labelsFor } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
 
 // A made thing shown on a marketing page: a post with its text and image, or the file a tool wrote.
@@ -41,6 +41,11 @@ const CSS = `
 
 const cx = (base, className) => base + (className ? ` ${className}` : '');
 
+// The ALT mark on an image with alt text: a convention readers know from social posts, the same in both languages.
+const LABELS = {
+  en: { alt: 'ALT' },
+  id: { alt: 'ALT' },
+};
 export const PostCard = React.forwardRef(function PostCard(
   {
     variant = 'post',
@@ -56,6 +61,8 @@ export const PostCard = React.forwardRef(function PostCard(
     footer,
     facts,
     size = 'default',
+    lang = 'en',
+    labels,
     className,
     children,
     ...rest
@@ -63,6 +70,7 @@ export const PostCard = React.forwardRef(function PostCard(
   ref,
 ) {
   injectEfCss('ef-css-postcard', CSS);
+  const words = labelsFor(LABELS, lang, labels);
   const isFile = variant === 'file';
   const name = label || (isFile && fileName ? <code className="ef-postcard__path">{fileName}</code> : null);
   const showHead = icon || name || meta;
@@ -70,7 +78,7 @@ export const PostCard = React.forwardRef(function PostCard(
   const hasMedia = media && mediaAlt;
   const chip = altChip ? (
     <span className="ef-postcard__alt" aria-hidden="true">
-      ALT
+      {words.alt}
     </span>
   ) : null;
   return (

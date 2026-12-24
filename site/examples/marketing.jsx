@@ -249,7 +249,7 @@ export function FeatureCardCode() {
   return (
     <FeatureGrid>
       <FeatureCard tone="cocoa" icon="terminal" title="Install it in one line" body="The code block keeps its own surface on the card.">
-        <CodeBlock lang="sh">curl -fsSL https://example.com/install.sh | sh</CodeBlock>
+        <CodeBlock language="sh">curl -fsSL https://example.com/install.sh | sh</CodeBlock>
       </FeatureCard>
       <PostCard tone="sand" icon="key-round" label="web1" meta="protected">
         <Terminal host="web1" lines={[{ type: 'cmd', text: 'tool host exec web1 -- uptime' }, 'up 12 days', { type: 'success', text: 'ok' }]} />
@@ -301,7 +301,7 @@ export function IntegrationGridIndonesian() {
   const items = [
     { name: 'PostgreSQL', note: 'Kueri, cadangkan dan pulihkan', group: 'db', mark: 'database' },
     { name: 'MySQL', note: 'Kueri, cadangkan dan pulihkan', group: 'db', mark: 'database' },
-    { name: 'SQLite', note: 'Baca berkas di server', group: 'db', mark: 'file', state: 'soon' },
+    { name: 'SQLite', note: 'Baca file di server', group: 'db', mark: 'file', state: 'soon' },
     { name: 'Redis', note: 'Baca kunci dan aliran', group: 'cache', mark: 'layers' },
     { name: 'Memcached', note: 'Baca dan kosongkan kunci', group: 'cache', mark: 'layers', state: 'soon' },
     { name: 'Kafka', note: 'Intip sebuah topik', group: 'queue', mark: 'send' },

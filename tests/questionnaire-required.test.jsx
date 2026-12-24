@@ -14,9 +14,9 @@ const items = [
 
 function Fixture({ lang, labels }) {
   return (
-    <Questionnaire items={items} onSubmit={(e) => e.preventDefault()}>
+    <Questionnaire items={items} lang={lang} labels={labels} onSubmit={(e) => e.preventDefault()}>
       <QuestionnaireItem name="tools" required multiple>
-        <QuestionnaireTitle lang={lang} labels={labels}>Which tools do you use?</QuestionnaireTitle>
+        <QuestionnaireTitle>Which tools do you use?</QuestionnaireTitle>
         <QuestionnaireChoices>
           <QuestionnaireChoice value="git">Git</QuestionnaireChoice>
           <QuestionnaireChoice value="ci">CI</QuestionnaireChoice>

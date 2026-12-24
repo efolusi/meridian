@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss } from '../runtime/runtime.jsx';
+import { injectEfCss, labelsFor } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { Badge } from '../display/Badge.jsx';
 import { checkGlyph, minusGlyph } from '../runtime/glyphs.jsx';
@@ -130,7 +130,7 @@ export const FeatureMatrix = React.forwardRef(function FeatureMatrix(
   ref,
 ) {
   injectEfCss('ef-css-feature-matrix', CSS);
-  const text = { ...(LABELS[String(lang).split('-')[0].toLowerCase()] || LABELS.en), ...labels };
+  const text = labelsFor(LABELS, lang, labels);
   const uid = React.useId();
   const radioName = `${uid}p`;
   const scrollRef = React.useRef(null);

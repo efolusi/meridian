@@ -16,10 +16,16 @@ export interface CarouselApi {
 }
 export interface CarouselOptions { align?: 'start' | 'center' | 'end'; loop?: boolean; direction?: 'ltr' | 'rtl'; }
 export interface CarouselPlugin { init?(api: CarouselApi): void; destroy?(): void; }
-export interface CarouselProps extends React.HTMLAttributes<HTMLDivElement> { orientation?: 'horizontal' | 'vertical'; opts?: CarouselOptions; plugins?: CarouselPlugin[]; setApi?: (api: CarouselApi | undefined) => void; }
+export type CarouselLabel = 'carousel' | 'slide' | 'slides' | 'previous' | 'next';
+export interface CarouselProps extends React.HTMLAttributes<HTMLDivElement> { orientation?: 'horizontal' | 'vertical'; opts?: CarouselOptions; plugins?: CarouselPlugin[]; setApi?: (api: CarouselApi | undefined) => void; 
+  /** Language of the built-in words: `en` or `id` (`id-ID` reads `id`); another language uses the English words. @default 'en' */
+  lang?: string;
+  /** Replace built-in words by key; a key left out keeps the word of `lang`. */
+  labels?: Partial<Record<CarouselLabel, string>>;
+}
 export declare const Carousel: React.ForwardRefExoticComponent<CarouselProps & React.RefAttributes<HTMLDivElement>>;
 export interface CarouselContentProps extends React.HTMLAttributes<HTMLDivElement> {
-  /** The words of the group name: after the root's name when the root has one ('Featured work Slides'), alone otherwise. Translate them here @default 'Slides' */
+  /** The words of the group name: after the root's name when the root has one ('Featured work Slides'), alone otherwise. Translate them here @default 'Slides' ('Slide' with `lang="id"`) */
   label?: string;
   /** Replaces the whole name of the group, root name included */
   'aria-label'?: string;

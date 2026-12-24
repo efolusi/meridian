@@ -3,7 +3,7 @@ import React from 'react';
 import { Icon } from '../icons/Icon.jsx';
 import { IconButton } from '../forms/IconButton.jsx';
 import { Progress } from '../feedback/Progress.jsx';
-import { injectEfCss } from '../runtime/runtime.jsx';
+import { injectEfCss, labelsFor } from '../runtime/runtime.jsx';
 import { codeGlyph, fileGlyph, fileTextGlyph, imageGlyph, musicGlyph, packageGlyph, videoGlyph, xGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
 .ef-filetile{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-3) var(--space-3);border:1px solid var(--border-default);border-radius:var(--radius-md);background:var(--surface-card)}
@@ -17,7 +17,11 @@ const CSS = `
 `;
 const KIND_ICON = { image: imageGlyph, video: videoGlyph, audio: musicGlyph, code: codeGlyph, archive: packageGlyph, doc: fileTextGlyph };
 const EXT_KIND = { png: 'image', jpg: 'image', jpeg: 'image', gif: 'image', svg: 'image', webp: 'image', mp4: 'video', mov: 'video', webm: 'video', mp3: 'audio', wav: 'audio', flac: 'audio', js: 'code', ts: 'code', py: 'code', json: 'code', zip: 'archive', tar: 'archive', gz: 'archive', pdf: 'doc', doc: 'doc', docx: 'doc', md: 'doc', txt: 'doc', csv: 'doc' };
-export function FileTile({ name, size, kind, status, progress, error, onRemove, actions, style, className, ...rest }) {
+const LABELS = {
+  en: { remove: 'Remove' },
+  id: { remove: 'Hapus' },
+};
+export function FileTile({ name, size, kind, status, progress, error, onRemove, actions, lang = 'en', labels, style, className, ...rest }) {
   injectEfCss('ef-css-filetile', CSS);
   const ext = (name || '').split('.').pop().toLowerCase();
   const icon = KIND_ICON[kind || EXT_KIND[ext]] || fileGlyph;
@@ -31,7 +35,7 @@ export function FileTile({ name, size, kind, status, progress, error, onRemove, 
           : <div className="ef-filetile__meta">{[size, status].filter(Boolean).join(' · ')}</div>}
       </div>
       {actions}
-      {onRemove ? <IconButton icon={xGlyph} label="Remove" size="sm" onClick={onRemove} /> : null}
+      {onRemove ? <IconButton icon={xGlyph} label={labelsFor(LABELS, lang, labels).remove} size="sm" onClick={onRemove} /> : null}
     </div>
   );
 }

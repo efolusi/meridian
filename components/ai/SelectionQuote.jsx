@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss, mergeRefs, styleRef, useIsoLayoutEffect } from '../runtime/runtime.jsx';
+import { injectEfCss, mergeRefs, styleRef, useIsoLayoutEffect, labelsFor } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { cornerUpLeftGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
@@ -13,8 +13,14 @@ const CSS = `
 .ef-selq__sep{width:1px;height:16px;background:var(--border-default);margin:0 var(--space-1)}
 .ef-selq__btn:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
-export function SelectionQuote({ children, actions = [{ id: 'quote', label: 'Quote', icon: cornerUpLeftGlyph }], onAction, style, className, ...rest }) {
+const LABELS = {
+  en: { quote: 'Quote' },
+  id: { quote: 'Kutip' },
+};
+export function SelectionQuote({ children, actions, onAction, lang = 'en', labels, style, className, ...rest }) {
   injectEfCss('ef-css-selq', CSS);
+  const text = labelsFor(LABELS, lang, labels);
+  const items = actions ?? [{ id: 'quote', label: text.quote, icon: cornerUpLeftGlyph }];
   const contRef = React.useRef(null);
   const barRef = React.useRef(null);
   const [sel, setSel] = React.useState(null);
@@ -62,7 +68,7 @@ export function SelectionQuote({ children, actions = [{ id: 'quote', label: 'Quo
       {children}
       {sel ? (
         <div ref={mergeRefs(barRef, styleRef(pos ? { top: pos.top, left: pos.left } : { top: 0, left: 0 }))} className="ef-selq__bar" role="toolbar" data-placed={pos ? '' : undefined} onMouseDown={e => e.preventDefault()}>
-          {actions.map((a, i) => (
+          {items.map((a, i) => (
             <React.Fragment key={a.id || i}>
               {i > 0 ? <span className="ef-selq__sep" aria-hidden="true"></span> : null}
               <button type="button" className="ef-selq__btn" onClick={() => { if (onAction) onAction(a.id, sel.text); window.getSelection().removeAllRanges(); setSel(null); setPos(null); }}>

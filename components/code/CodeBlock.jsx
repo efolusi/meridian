@@ -1,7 +1,7 @@
 'use client';
 import React from 'react';
 import { Icon } from '../icons/Icon.jsx';
-import { injectEfCss, mergeRefs, styleRef } from '../runtime/runtime.jsx';
+import { injectEfCss, mergeRefs, styleRef, labelsFor } from '../runtime/runtime.jsx';
 import { checkGlyph, chevronDownGlyph, chevronUpGlyph, circleAlertGlyph, copyGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
 .ef-code__less{display:flex;justify-content:center;padding:0 0 var(--space-2)}
@@ -26,7 +26,12 @@ const CSS = `
 .ef-code__copy:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:color-mix(in srgb,currentColor 14%,transparent)}
 .ef-code__more:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:color-mix(in srgb,currentColor 14%,transparent)}
 `;
-export function CodeBlock({ lang, title, children, maxHeight, clip, clipHeight = 240, style, className, ...rest }) {
+const LABELS = {
+  en: { code: 'Code', copy: 'Copy', copied: 'Copied', failed: 'Copy failed', copiedNote: 'Copied to clipboard', showAll: 'Show all', collapse: 'Collapse' },
+  id: { code: 'Kode', copy: 'Salin', copied: 'Tersalin', failed: 'Gagal menyalin', copiedNote: 'Tersalin ke papan klip', showAll: 'Tampilkan semua', collapse: 'Ciutkan' },
+};
+export function CodeBlock({ language, title, lang = 'en', labels, children, maxHeight, clip, clipHeight = 240, style, className, ...rest }) {
+  const text = labelsFor(LABELS, lang, labels);
   injectEfCss('ef-css-code', CSS);
   // 'idle' | 'done' | 'failed': only a resolved clipboard write counts as copied.
   const [copied, setCopied] = React.useState('idle');
@@ -53,10 +58,10 @@ export function CodeBlock({ lang, title, children, maxHeight, clip, clipHeight =
     return () => ro.disconnect();
   }, [clip]);
   const copy = () => {
-    const text = ref.current ? ref.current.textContent : '';
+    const source = ref.current ? ref.current.textContent : '';
     const write =
       typeof navigator !== 'undefined' && navigator.clipboard
-        ? navigator.clipboard.writeText(text)
+        ? navigator.clipboard.writeText(source)
         : Promise.reject(new Error('no clipboard'));
     const settle = (result) => {
       if (!live.current) return;
@@ -70,21 +75,21 @@ export function CodeBlock({ lang, title, children, maxHeight, clip, clipHeight =
     );
   };
   // The pre scrolls sideways on a long line: it takes focus so a keyboard can scroll it (WCAG 2.1.1).
-  const name = (typeof title === 'string' && title) || lang || 'Code';
+  const name = (typeof title === 'string' && title) || language || text.code;
   return (
     <div {...rest} className={`ef-code${className ? ' ' + className : ''}`} style={style}>
       <div className="ef-code__head">
-        <span className="ef-code__lang">{title || lang}</span>
+        <span className="ef-code__lang">{title || language}</span>
         <button
           type="button"
           className={`ef-code__copy${copied !== 'idle' ? ' ef-code__copy--' + copied : ''}`}
           onClick={copy}
         >
           <Icon name={copied === 'done' ? checkGlyph : copied === 'failed' ? circleAlertGlyph : copyGlyph} size={12} />
-          {copied === 'done' ? 'Copied' : copied === 'failed' ? 'Copy failed' : 'Copy'}
+          {copied === 'done' ? text.copied : copied === 'failed' ? text.failed : text.copy}
         </button>
         <span className="ef-code__sr" role="status">
-          {copied === 'done' ? 'Copied to clipboard' : copied === 'failed' ? 'Copy failed' : ''}
+          {copied === 'done' ? text.copiedNote : copied === 'failed' ? text.failed : ''}
         </span>
       </div>
       {clip ? (
@@ -101,7 +106,7 @@ export function CodeBlock({ lang, title, children, maxHeight, clip, clipHeight =
             <div className="ef-code__fade">
               <button type="button" className="ef-code__more" onClick={() => setOpen(true)}>
                 <Icon name={chevronDownGlyph} size={12} />
-                Show all
+                {text.showAll}
               </button>
             </div>
           ) : null}
@@ -109,7 +114,7 @@ export function CodeBlock({ lang, title, children, maxHeight, clip, clipHeight =
             <div className="ef-code__less">
               <button type="button" className="ef-code__more" onClick={() => setOpen(false)}>
                 <Icon name={chevronUpGlyph} size={12} />
-                Collapse
+                {text.collapse}
               </button>
             </div>
           ) : null}

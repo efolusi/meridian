@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss } from '../runtime/runtime.jsx';
+import { injectEfCss, labelsFor } from '../runtime/runtime.jsx';
 const CSS = `
 .ef-status{display:inline-flex;align-items:center;gap:var(--gap-label-icon);font-size:var(--text-sm);color:var(--text-primary)}
 .ef-status__dot{position:relative;width:8px;height:8px;border-radius:var(--radius-full);flex:none}
@@ -17,14 +17,17 @@ const CSS = `
 .ef-status--danger .ef-status__dot::after{color:var(--status-danger-text)}
 .ef-status--busy .ef-status__dot::after{color:var(--caramel-500)}
 `;
-const STATE_TEXT = { success: 'OK', warning: 'Warning', danger: 'Error', busy: 'Busy', neutral: 'Offline' };
-export function StatusDot({ status = 'success', statusLabel, label, pulse, style, className, ...rest }) {
+const LABELS = {
+  en: { success: 'OK', warning: 'Warning', danger: 'Error', busy: 'Busy', neutral: 'Offline' },
+  id: { success: 'OK', warning: 'Peringatan', danger: 'Error', busy: 'Sibuk', neutral: 'Offline' },
+};
+export function StatusDot({ status = 'success', statusLabel, label, pulse, lang = 'en', labels, style, className, ...rest }) {
   const s = status;
   injectEfCss('ef-css-status', CSS);
   // The dot itself is colour-only, so the state must also exist as text. With a
   // visible label the state rides along visually hidden ("Error: API"); without
   // one the whole span becomes an image whose accessible name is the state.
-  const stateText = statusLabel || STATE_TEXT[s] || s;
+  const stateText = statusLabel || labelsFor(LABELS, lang, labels)[s] || s;
   return (
     <span {...rest} className={`ef-status ef-status--${s}${pulse ? ' ef-status--pulse' : ''}${className ? ' ' + className : ''}`} style={style}
       role={label ? undefined : 'img'} aria-label={label ? undefined : stateText}>

@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss } from '../runtime/runtime.jsx';
+import { injectEfCss, labelsFor, pluralLabel } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { chevronRightGlyph, fileTextGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
@@ -31,17 +31,22 @@ const CSS = `
 .ef-exception__no{flex:none;width:34px;color:var(--text-muted);user-select:none}
 .ef-exception__toggle:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:color-mix(in srgb,currentColor 14%,transparent)}
 `;
-export function Exception({ type = 'Error', message, frames = [], source, defaultOpen = false, style, className, ...rest }) {
+const LABELS = {
+  en: { type: 'Error', 'frames.one': '{count} frame', 'frames.other': '{count} frames', source: 'Source' },
+  id: { type: 'Error', 'frames.other': '{count} frame', source: 'Sumber' },
+};
+export function Exception({ type, lang = 'en', labels, message, frames = [], source, defaultOpen = false, style, className, ...rest }) {
   injectEfCss('ef-css-exception', CSS);
+  const text = labelsFor(LABELS, lang, { ...labels, type });
   const [open, setOpen] = React.useState(!!defaultOpen);
   return (
     <div {...rest} className={`ef-exception${open ? ' ef-exception--open' : ''}${className ? ' ' + className : ''}`} style={style}>
       <div className="ef-exception__head">
-        <span className="ef-exception__type">{type}</span>
+        <span className="ef-exception__type">{text.type}</span>
         <span className="ef-exception__msg">{message}</span>
         {frames.length || source ? (
           <button type="button" className="ef-exception__toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
-            {frames.length ? frames.length + ' frames' : 'Source'}
+            {frames.length ? pluralLabel(text, 'frames', frames.length, lang) : text.source}
             <span className="ef-exception__chev"><Icon name={chevronRightGlyph} size={12} /></span>
           </button>
         ) : null}
@@ -61,7 +66,7 @@ export function Exception({ type = 'Error', message, frames = [], source, defaul
           <div className="ef-exception__src">
             <div className="ef-exception__srchead"><Icon name={fileTextGlyph} size={12} />{source.title}</div>
             {/* It scrolls sideways, so a keyboard reaches it; while the trace is closed it is clipped and out of the tab order. */}
-            <pre className="ef-exception__code" tabIndex={open ? 0 : -1} role="group" aria-label={source.title || 'Source'}>
+            <pre className="ef-exception__code" tabIndex={open ? 0 : -1} role="group" aria-label={source.title || text.source}>
               {(source.lines || []).map((l, i) => (
                 <span key={i} className={`ef-exception__ln${l.active ? ' ef-exception__ln--active' : ''}`}>
                   <span className="ef-exception__no">{l.no}</span>{l.text}{'\n'}

@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss, prefersReducedMotion, mergeRefs, styleRef } from '../runtime/runtime.jsx';
+import { injectEfCss, prefersReducedMotion, mergeRefs, styleRef, labelsFor } from '../runtime/runtime.jsx';
 import { formatTime } from './Player.jsx';
 const CSS = `
 .ef-transcript{display:flex;flex-direction:column;border:1px solid var(--border-default);border-radius:var(--radius-md);background:var(--surface-card);overflow:hidden;font-family:var(--font-sans)}
@@ -25,8 +25,13 @@ const CSS = `
 .ef-transcript__auto:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 .ef-transcript__time:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
-export function Transcript({ title = 'Transcript', items = [], currentTime = 0, onJump, height = 280, defaultAutoScroll = true, style, className, ...rest }) {
+const LABELS = {
+  en: { title: 'Transcript', autoScroll: 'Auto-scroll' },
+  id: { title: 'Transkrip', autoScroll: 'Gulir otomatis' },
+};
+export function Transcript({ title, lang = 'en', labels, items = [], currentTime = 0, onJump, height = 280, defaultAutoScroll = true, style, className, ...rest }) {
   injectEfCss('ef-css-transcript', CSS);
+  const text = labelsFor(LABELS, lang, { ...labels, title });
   const [auto, setAuto] = React.useState(!!defaultAutoScroll);
   const viewport = React.useRef(null);
   const rowRefs = React.useRef([]);
@@ -45,8 +50,8 @@ export function Transcript({ title = 'Transcript', items = [], currentTime = 0, 
   return (
     <div {...rest} className={`ef-transcript${className ? ' ' + className : ''}`} style={style}>
       <div className="ef-transcript__head">
-        <span className="ef-transcript__title">{title}</span>
-        <button type="button" className={`ef-transcript__auto${auto ? ' ef-transcript__auto--on' : ''}`} aria-pressed={auto} onClick={() => setAuto(!auto)}>Auto-scroll</button>
+        <span className="ef-transcript__title">{text.title}</span>
+        <button type="button" className={`ef-transcript__auto${auto ? ' ef-transcript__auto--on' : ''}`} aria-pressed={auto} onClick={() => setAuto(!auto)}>{text.autoScroll}</button>
       </div>
       <div ref={mergeRefs(viewport, styleRef({ '--ef-transcript-h': height ?? 'auto' }))} className="ef-transcript__scroll">
         {items.map((it, i) => (

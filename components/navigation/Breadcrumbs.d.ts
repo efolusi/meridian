@@ -1,6 +1,12 @@
 import type * as React from 'react';
 
-export type BreadcrumbProps = React.ComponentPropsWithoutRef<'nav'>;
+export type BreadcrumbLabel = 'label' | 'more';
+export type BreadcrumbProps = React.ComponentPropsWithoutRef<'nav'> & {
+  /** Language of the built-in words: `en` or `id` (`id-ID` reads `id`); another language uses the English words. @default 'en' */
+  lang?: string;
+  /** Replace built-in words by key; a key left out keeps the word of `lang`. */
+  labels?: Partial<Record<BreadcrumbLabel, string>>;
+};
 export type BreadcrumbListProps = React.ComponentPropsWithoutRef<'ol'>;
 export type BreadcrumbItemProps = React.ComponentPropsWithoutRef<'li'>;
 export interface BreadcrumbLinkProps extends React.ComponentPropsWithoutRef<'a'> {

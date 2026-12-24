@@ -1,7 +1,7 @@
 'use client';
 import React from 'react';
 import { Icon } from '../icons/Icon.jsx';
-import { injectEfCss } from '../runtime/runtime.jsx';
+import { injectEfCss, labelsFor } from '../runtime/runtime.jsx';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '../feedback/Dialog.jsx';
 import { searchGlyph } from '../runtime/glyphs.jsx';
 
@@ -73,9 +73,14 @@ export const Command = React.forwardRef(function Command({ value, defaultValue =
   return <CommandContext.Provider value={context}><div ref={ref} data-slot="command" className={join('ef-command', className)} onKeyDown={keydown} {...props}>{children}</div></CommandContext.Provider>;
 });
 
-export function CommandDialog({ title = 'Command Palette', description = 'Search for a command to run…', children, className, showCloseButton = true, ...props }) {
+const LABELS = {
+  en: { title: 'Command palette', description: 'Search for a command to run…' },
+  id: { title: 'Palet perintah', description: 'Cari perintah untuk dijalankan…' },
+};
+export function CommandDialog({ title, description, lang = 'en', children, className, showCloseButton = true, ...props }) {
   injectEfCss('ef-css-command', CSS);
-  return <Dialog {...props}><DialogContent className={join('ef-command-dialog', className)} showCloseButton={showCloseButton} width={560}><DialogHeader className="ef-command__sr"><DialogTitle>{title}</DialogTitle><DialogDescription>{description}</DialogDescription></DialogHeader><Command>{children}</Command></DialogContent></Dialog>;
+  const text = labelsFor(LABELS, lang, { title, description });
+  return <Dialog {...props}><DialogContent className={join('ef-command-dialog', className)} showCloseButton={showCloseButton} width={560} lang={lang}><DialogHeader className="ef-command__sr"><DialogTitle>{text.title}</DialogTitle><DialogDescription>{text.description}</DialogDescription></DialogHeader><Command>{children}</Command></DialogContent></Dialog>;
 }
 
 export const CommandInput = React.forwardRef(function CommandInput({ className, value, onChange, ...props }, ref) {

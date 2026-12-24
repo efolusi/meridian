@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss } from '../runtime/runtime.jsx';
+import { injectEfCss, labelsFor, fillLabel } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { useDirection } from '../display/Direction.jsx';
 import { chevronLeftGlyph, chevronRightGlyph } from '../runtime/glyphs.jsx';
@@ -23,8 +23,18 @@ const CSS = `
 .ef-promptsteps__opt:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 .ef-promptsteps__back:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
-export function PromptSteps({ steps = [], defaultValues = {}, onAnswer, onComplete, onDismiss, style, className, ...rest }) {
+const LABELS = {
+  en: { other: 'Type your answer', back: 'Back', step: '{step} of {total}', keys: 'select {arrows} or {digits} · confirm {enter}' },
+  id: { other: 'Ketik jawaban Anda', back: 'Kembali', step: '{step} dari {total}', keys: 'pilih {arrows} atau {digits} · konfirmasi {enter}' },
+};
+const KEYS = { arrows: '↑↓', digits: '1–9', enter: '↵' };
+/** The key hint, with each `{key}` placeholder drawn as a <kbd>. */
+function keyHint(text) {
+  return text.split(/\{(\w+)\}/).map((part, i) => (i % 2 ? <kbd key={i}>{KEYS[part] ?? part}</kbd> : part));
+}
+export function PromptSteps({ steps = [], defaultValues = {}, onAnswer, onComplete, onDismiss, lang = 'en', labels, style, className, ...rest }) {
   injectEfCss('ef-css-promptsteps', CSS);
+  const text = labelsFor(LABELS, lang, labels);
   const direction = useDirection();
   const [idx, setIdx] = React.useState(0);
   const [hi, setHi] = React.useState(0);
@@ -68,7 +78,7 @@ export function PromptSteps({ steps = [], defaultValues = {}, onAnswer, onComple
       {opts.map((o, i) => i === otherIdx ? (
         <div key="__other" className={`ef-promptsteps__opt${hi === i ? ' ef-promptsteps__opt--hi' : ''} ef-promptsteps__opt--other`} onMouseEnter={() => setHi(i)} onClick={() => { setHi(i); if (otherRef.current) otherRef.current.focus(); }}>
           <span className="ef-promptsteps__num">{i + 1}.</span>
-          <input ref={otherRef} className="ef-promptsteps__other" type="text" value={other} placeholder={typeof step.other === 'string' ? step.other : 'Type your answer'} onChange={e => { setOther(e.target.value); setHi(i); }} onFocus={() => setHi(i)} />
+          <input ref={otherRef} className="ef-promptsteps__other" type="text" value={other} placeholder={typeof step.other === 'string' ? step.other : text.other} onChange={e => { setOther(e.target.value); setHi(i); }} onFocus={() => setHi(i)} />
         </div>
       ) : (
         <button key={o} type="button" className={`ef-promptsteps__opt${hi === i ? ' ef-promptsteps__opt--hi' : ''}`} onMouseEnter={() => setHi(i)} onClick={() => { setHi(i); submit(); }}>
@@ -77,9 +87,9 @@ export function PromptSteps({ steps = [], defaultValues = {}, onAnswer, onComple
         </button>
       ))}
       <div className="ef-promptsteps__foot">
-        {idx > 0 ? <button type="button" className="ef-promptsteps__back" onClick={back}><Icon name={direction === 'rtl' ? chevronRightGlyph : chevronLeftGlyph} size={12} />Back</button> : null}
-        <span>{idx + 1} of {steps.length}</span>
-        <span className="ef-promptsteps__kbd">select <kbd>↑↓</kbd> or <kbd>1–9</kbd> · confirm <kbd>↵</kbd></span>
+        {idx > 0 ? <button type="button" className="ef-promptsteps__back" onClick={back}><Icon name={direction === 'rtl' ? chevronRightGlyph : chevronLeftGlyph} size={12} />{text.back}</button> : null}
+        <span>{fillLabel(text.step, { step: idx + 1, total: steps.length })}</span>
+        <span className="ef-promptsteps__kbd">{keyHint(text.keys)}</span>
       </div>
     </div>
   );

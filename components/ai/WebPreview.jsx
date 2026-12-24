@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss, styleRef } from '../runtime/runtime.jsx';
+import { injectEfCss, styleRef, labelsFor } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { circleAlertGlyph, externalLinkGlyph, infoGlyph, monitorGlyph, refreshCwGlyph, smartphoneGlyph, tabletGlyph, terminalGlyph, triangleAlertGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
@@ -41,8 +41,13 @@ function safeUrl(url) {
   return !scheme || /^(https?|mailto)$/i.test(scheme[1]) ? s : undefined;
 }
 const VIEWPORTS = [{ id: 'desktop', icon: monitorGlyph, width: null }, { id: 'tablet', icon: tabletGlyph, width: 768 }, { id: 'mobile', icon: smartphoneGlyph, width: 390 }];
-export function WebPreview({ url: urlProp = '', height = 340, logs = [], defaultOpen = false, children, onUrlChange, style, className, ...rest }) {
+const LABELS = {
+  en: { reload: 'Reload', address: 'Enter a URL to preview', desktop: 'Desktop', tablet: 'Tablet', mobile: 'Phone', console: 'Console', open: 'Open in new tab', frame: 'Web preview', empty: 'Enter a URL to preview', noLogs: 'Console is empty' },
+  id: { reload: 'Muat ulang', address: 'Masukkan URL untuk pratinjau', desktop: 'Desktop', tablet: 'Tablet', mobile: 'Ponsel', console: 'Konsol', open: 'Buka di tab baru', frame: 'Pratinjau web', empty: 'Masukkan URL untuk pratinjau', noLogs: 'Konsol kosong' },
+};
+export function WebPreview({ url: urlProp = '', height = 340, logs = [], defaultOpen = false, children, onUrlChange, lang = 'en', labels, style, className, ...rest }) {
   injectEfCss('ef-css-webprev', CSS);
+  const text = labelsFor(LABELS, lang, labels);
   const [url, setUrl] = React.useState(urlProp);
   const [draft, setDraft] = React.useState(urlProp);
   const [key, setKey] = React.useState(0);
@@ -64,26 +69,26 @@ export function WebPreview({ url: urlProp = '', height = 340, logs = [], default
   return (
     <div {...rest} className={`ef-webprev${cons ? ' ef-webprev--console' : ''}${className ? ' ' + className : ''}`} style={style}>
       <div className="ef-webprev__bar">
-        <button type="button" className="ef-webprev__btn" aria-label="Reload" onClick={() => setKey(k => k + 1)}><Icon name={refreshCwGlyph} size={12} /></button>
-        <input className="ef-webprev__addr" type="text" value={draft} placeholder="Enter a URL to preview" spellCheck={false}
+        <button type="button" className="ef-webprev__btn" aria-label={text.reload} onClick={() => setKey(k => k + 1)}><Icon name={refreshCwGlyph} size={12} /></button>
+        <input className="ef-webprev__addr" type="text" value={draft} placeholder={text.address} aria-label={text.address} spellCheck={false}
           onChange={e => setDraft(e.target.value)}
           onKeyDown={e => { if (e.key === 'Enter') { commit(draft); e.currentTarget.blur(); } if (e.key === 'Escape') { setDraft(url); e.currentTarget.blur(); } }}
           onBlur={() => setDraft(url)} onFocus={e => e.currentTarget.select()} />
         {VIEWPORTS.map(v => (
-          <button key={v.id} type="button" className={`ef-webprev__btn${vp === v.id ? ' ef-webprev__btn--on' : ''}`} aria-label={v.id} aria-pressed={vp === v.id} onClick={() => setVp(v.id)}><Icon name={v.icon} size={16} /></button>
+          <button key={v.id} type="button" className={`ef-webprev__btn${vp === v.id ? ' ef-webprev__btn--on' : ''}`} aria-label={text[v.id]} aria-pressed={vp === v.id} onClick={() => setVp(v.id)}><Icon name={v.icon} size={16} /></button>
         ))}
-        <button type="button" className={`ef-webprev__btn ef-webprev__btn--cons${cons ? ' ef-webprev__btn--on' : ''}`} aria-label="Console" aria-pressed={cons} onClick={() => setCons(!cons)}>
+        <button type="button" className={`ef-webprev__btn ef-webprev__btn--cons${cons ? ' ef-webprev__btn--on' : ''}`} aria-label={text.console} aria-pressed={cons} onClick={() => setCons(!cons)}>
           <Icon name={terminalGlyph} size={16} />
           {errs ? <span className="ef-webprev__badge">{errs}</span> : null}
         </button>
-        <a className="ef-webprev__btn" aria-label="Open in new tab" href={safe} target="_blank" rel="noreferrer noopener"><Icon name={externalLinkGlyph} size={12} /></a>
+        <a className="ef-webprev__btn" aria-label={text.open} href={safe} target="_blank" rel="noreferrer noopener"><Icon name={externalLinkGlyph} size={12} /></a>
       </div>
       <div className="ef-webprev__stage" ref={styleRef({ height })}>
         {children
           ? <div className="ef-webprev__fake" ref={styleRef({ width })}>{children}</div>
           : safe
-            ? <iframe key={safe + '-' + key} className="ef-webprev__frame" src={safe} title="Web preview" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" ref={styleRef({ width })}></iframe>
-            : <div className="ef-webprev__empty">Enter a URL to preview</div>}
+            ? <iframe key={safe + '-' + key} className="ef-webprev__frame" src={safe} title={text.frame} sandbox="allow-scripts allow-same-origin allow-forms allow-popups" ref={styleRef({ width })}></iframe>
+            : <div className="ef-webprev__empty">{text.empty}</div>}
       </div>
       <div className="ef-webprev__consbody"><div className="ef-webprev__consclip">
         <div className="ef-webprev__cons">
@@ -93,7 +98,7 @@ export function WebPreview({ url: urlProp = '', height = 340, logs = [], default
               <span>{l.text}</span>
             </div>
           ))}
-          {!logs.length ? <div className="ef-webprev__log ef-webprev__log--empty">Console is empty</div> : null}
+          {!logs.length ? <div className="ef-webprev__log ef-webprev__log--empty">{text.noLogs}</div> : null}
         </div>
       </div></div>
     </div>

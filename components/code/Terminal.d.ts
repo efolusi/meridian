@@ -8,6 +8,7 @@ export interface TerminalLine {
   /** Muted timestamp prefix */
   time?: string;
 }
+export type TerminalLabel = 'label';
 export interface TerminalProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Header label, e.g. "deploy@efolusi-prod" */
   host?: string;
@@ -27,5 +28,9 @@ export interface TerminalProps extends React.HTMLAttributes<HTMLDivElement> {
   maxHeight?: number;
   style?: React.CSSProperties;
   className?: string;
+  /** Language of the built-in words: `en` or `id` (`id-ID` reads `id`); another language uses the English words. @default 'en' */
+  lang?: string;
+  /** Replace built-in words by key; a key left out keeps the word of `lang`. */
+  labels?: Partial<Record<TerminalLabel, string>>;
 }
 export declare function Terminal(props: TerminalProps): React.JSX.Element;

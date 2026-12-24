@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss } from '../runtime/runtime.jsx';
+import { injectEfCss, labelsFor } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { circleAlertGlyph, imageGlyph, refreshCwGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
@@ -37,22 +37,27 @@ const CSS = `
 .ef-genimg__act:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:color-mix(in srgb,currentColor 14%,transparent)}
 .ef-genimg__retry:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
-export function GeneratedImage({ status = 'complete', src, alt, prompt, aspect = 'square', error, onRetry, actions, style, className, ...rest }) {
+const LABELS = {
+  en: { queued: 'Queued…', generating: 'Generating…', failed: 'Generation failed', retry: 'Retry' },
+  id: { queued: 'Dalam antrean…', generating: 'Membuat gambar…', failed: 'Gambar gagal dibuat', retry: 'Coba lagi' },
+};
+export function GeneratedImage({ status = 'complete', src, alt, prompt, aspect = 'square', error, onRetry, actions, lang = 'en', labels, style, className, ...rest }) {
   const s = status;
   injectEfCss('ef-css-genimg', CSS);
+  const text = labelsFor(LABELS, lang, labels);
   return (
     <div {...rest} className={`ef-genimg ef-genimg--${aspect} ef-genimg--${s}${className ? ' ' + className : ''}`} style={style} data-state={s}>
       {src && (s === 'complete' || s === 'danger') ? <img className="ef-genimg__img" src={src} alt={alt || prompt || ''} /> : null}
       <div className="ef-genimg__dark">{s === 'busy' ? <div className="ef-genimg__backdrop"></div> : null}</div>
       <div className="ef-genimg__scrim ef-genimg__scrim--top" aria-hidden="true"></div>
       {prompt ? <div className="ef-genimg__prompt">{prompt}</div> : null}
-      {s === 'queued' ? <div className="ef-genimg__center"><Icon name={imageGlyph} size={20} /><span>Queued…</span></div> : null}
-      {s === 'busy' ? <div className="ef-genimg__status">Generating…</div> : null}
+      {s === 'queued' ? <div className="ef-genimg__center"><Icon name={imageGlyph} size={20} /><span>{text.queued}</span></div> : null}
+      {s === 'busy' ? <div className="ef-genimg__status">{text.generating}</div> : null}
       {s === 'danger' ? (
         <div className="ef-genimg__center">
           <span className="ef-genimg__err"><Icon name={circleAlertGlyph} size={20} /></span>
-          <span className="ef-genimg__err">{error || 'Generation failed'}</span>
-          {onRetry ? <button type="button" className="ef-genimg__retry" onClick={onRetry}><Icon name={refreshCwGlyph} size={12} />Retry</button> : null}
+          <span className="ef-genimg__err">{error || text.failed}</span>
+          {onRetry ? <button type="button" className="ef-genimg__retry" onClick={onRetry}><Icon name={refreshCwGlyph} size={12} />{text.retry}</button> : null}
         </div>
       ) : null}
       {actions && actions.length ? (

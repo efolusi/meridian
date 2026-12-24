@@ -18,7 +18,7 @@ export function CodeBlockDemo() {
   const snippet = 'const run = await agent.start({\n  goal: "Rebook LIS flight",\n  budget: { usd: 40 },\n});\nconsole.log(run.status); // "planning"';
   return (
     <div style={{ width: '100%', maxWidth: 520 }}>
-      <CodeBlock lang="javascript" title="start-run.js">{snippet}</CodeBlock>
+      <CodeBlock language="javascript" title="start-run.js">{snippet}</CodeBlock>
     </div>
   );
 }
@@ -177,7 +177,7 @@ export function CodeBlockClipDemo() {
   const body = Array.from({ length: 18 }, (_, i) => 'log("step ' + (i + 1) + ' of the replay pipeline");').join('\n');
   return (
     <div style={{ width: '100%', maxWidth: 560 }}>
-      <CodeBlock lang="ts" clip clipHeight={180}>{body}</CodeBlock>
+      <CodeBlock language="ts" clip clipHeight={180}>{body}</CodeBlock>
     </div>
   );
 }

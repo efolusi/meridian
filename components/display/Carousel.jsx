@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss, prefersReducedMotion } from '../runtime/runtime.jsx';
+import { injectEfCss, prefersReducedMotion, labelsFor } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { useDirection } from './Direction.jsx';
 import { chevronDownGlyph, chevronLeftGlyph, chevronRightGlyph, chevronUpGlyph } from '../runtime/glyphs.jsx';
@@ -60,7 +60,11 @@ function closestIndex(element, orientation) {
   return best;
 }
 
-export const Carousel = React.forwardRef(function Carousel({ orientation = 'horizontal', opts = {}, plugins = EMPTY_PLUGINS, setApi, children, className, onKeyDown, ...props }, ref) {
+const LABELS = {
+  en: { carousel: 'carousel', slide: 'slide', slides: 'Slides', previous: 'Previous slide', next: 'Next slide' },
+  id: { carousel: 'korsel', slide: 'slide', slides: 'Slide', previous: 'Slide sebelumnya', next: 'Slide berikutnya' },
+};
+export const Carousel = React.forwardRef(function Carousel({ orientation = 'horizontal', opts = {}, plugins = EMPTY_PLUGINS, setApi, lang = 'en', labels, children, className, onKeyDown, ...props }, ref) {
   injectEfCss('ef-css-carousel', CSS);
   const inheritedDirection = useDirection();
   const direction = opts.direction || props.dir || inheritedDirection;
@@ -137,11 +141,12 @@ export const Carousel = React.forwardRef(function Carousel({ orientation = 'hori
   };
   const label = props['aria-label'];
   const labelledBy = props['aria-labelledby'];
-  const value = React.useMemo(() => ({ api, direction, label, labelledBy, orientation, registerContent, selectFromScroll, selected, slideCount }), [api, direction, label, labelledBy, orientation, registerContent, selectFromScroll, selected, slideCount]);
-  return <CarouselCtx.Provider value={value}><div {...props} ref={ref} role="region" aria-roledescription="carousel" data-slot="carousel" data-orientation={orientation} data-align={align} className={`ef-carousel${className ? ' ' + className : ''}`} onKeyDown={handleKeyDown}>{children}</div></CarouselCtx.Provider>;
+  const text = React.useMemo(() => labelsFor(LABELS, lang, labels), [lang, labels]);
+  const value = React.useMemo(() => ({ api, direction, label, labelledBy, orientation, registerContent, selectFromScroll, selected, slideCount, text }), [api, direction, label, labelledBy, orientation, registerContent, selectFromScroll, selected, slideCount, text]);
+  return <CarouselCtx.Provider value={value}><div {...props} ref={ref} role="region" aria-roledescription={text.carousel} data-slot="carousel" data-orientation={orientation} data-align={align} className={`ef-carousel${className ? ' ' + className : ''}`} onKeyDown={handleKeyDown}>{children}</div></CarouselCtx.Provider>;
 });
 
-export const CarouselContent = React.forwardRef(function CarouselContent({ label = 'Slides', children, className, style, onScroll, ...props }, forwardedRef) {
+export const CarouselContent = React.forwardRef(function CarouselContent({ label: labelProp, children, className, style, onScroll, ...props }, forwardedRef) {
   const ctx = React.useContext(CarouselCtx);
   const registerContent = ctx?.registerContent;
   const setRef = React.useCallback(element => {
@@ -160,6 +165,7 @@ export const CarouselContent = React.forwardRef(function CarouselContent({ label
   // does not read the root's name twice. aria-label or aria-labelledby on the content replaces it all.
   const autoId = React.useId();
   const id = props.id || autoId;
+  const label = labelProp ?? (ctx?.text ?? LABELS.en).slides;
   let name = { 'aria-label': label };
   if (props['aria-label'] != null || props['aria-labelledby'] != null) name = {};
   else if (ctx?.labelledBy) name = { 'aria-labelledby': `${ctx.labelledBy} ${id}`, 'aria-label': label, id };
@@ -168,7 +174,8 @@ export const CarouselContent = React.forwardRef(function CarouselContent({ label
 });
 
 export const CarouselItem = React.forwardRef(function CarouselItem({ className, ...props }, ref) {
-  return <div {...props} ref={ref} role="group" aria-roledescription="slide" data-slot="carousel-item" className={`ef-carousel__item${className ? ' ' + className : ''}`} />;
+  const ctx = React.useContext(CarouselCtx);
+  return <div {...props} ref={ref} role="group" aria-roledescription={(ctx?.text ?? LABELS.en).slide} data-slot="carousel-item" className={`ef-carousel__item${className ? ' ' + className : ''}`} />;
 });
 
 function CarouselButton({ kind, className, children, ...props }, ref) {
@@ -178,7 +185,7 @@ function CarouselButton({ kind, className, children, ...props }, ref) {
   const vertical = ctx?.orientation === 'vertical';
   const rtl = ctx?.direction === 'rtl';
   const icon = vertical ? (previous ? chevronUpGlyph : chevronDownGlyph) : (previous !== rtl ? chevronLeftGlyph : chevronRightGlyph);
-  return <button {...props} ref={ref} type="button" disabled={props.disabled || disabled} aria-label={props['aria-label'] || (previous ? 'Previous slide' : 'Next slide')} data-slot={`carousel-${kind}`} className={`ef-carousel__nav ef-carousel__nav--${kind}${className ? ' ' + className : ''}`} onClick={event => { props.onClick?.(event); if (!event.defaultPrevented) previous ? ctx?.api.scrollPrev() : ctx?.api.scrollNext(); }}>{children || <Icon name={icon} size={16} />}</button>;
+  return <button {...props} ref={ref} type="button" disabled={props.disabled || disabled} aria-label={props['aria-label'] || (previous ? (ctx?.text ?? LABELS.en).previous : (ctx?.text ?? LABELS.en).next)} data-slot={`carousel-${kind}`} className={`ef-carousel__nav ef-carousel__nav--${kind}${className ? ' ' + className : ''}`} onClick={event => { props.onClick?.(event); if (!event.defaultPrevented) previous ? ctx?.api.scrollPrev() : ctx?.api.scrollNext(); }}>{children || <Icon name={icon} size={16} />}</button>;
 }
 export const CarouselPrevious = React.forwardRef((props, ref) => CarouselButton({ ...props, kind: 'previous' }, ref));
 export const CarouselNext = React.forwardRef((props, ref) => CarouselButton({ ...props, kind: 'next' }, ref));

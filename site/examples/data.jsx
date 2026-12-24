@@ -5,7 +5,7 @@ export function BarChartDemo() {
   const { BarChart } = window.EfolusiDesignSystem_4ffc3d;
   return (
     <div style={{ width: '100%', maxWidth: 460 }}>
-      <BarChart height={150} highlightLast={1} labels={['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']}
+      <BarChart height={150} highlightLast={1} categories={['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']}
         data={[42, 58, 51, 74, 66, 30, 89]} format={(v) => v + ' runs'} />
     </div>
   );

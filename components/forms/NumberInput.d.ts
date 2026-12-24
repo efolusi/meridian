@@ -1,3 +1,4 @@
+export type NumberInputLabel = 'increase' | 'decrease';
 export interface NumberInputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size' | 'value' | 'defaultValue' | 'onChange' | 'min' | 'max' | 'step'> {
   /** Field label rendered above */
   label?: string;
@@ -35,6 +36,10 @@ export interface NumberInputProps extends Omit<React.InputHTMLAttributes<HTMLInp
   parse?: (text: string) => number | null;
   style?: React.CSSProperties;
   className?: string;
+  /** Language of the built-in words: `en` or `id` (`id-ID` reads `id`); another language uses the English words. @default 'en' */
+  lang?: string;
+  /** Replace built-in words by key; a key left out keeps the word of `lang`. */
+  labels?: Partial<Record<NumberInputLabel, string>>;
 }
 /**
  * Numeric field with stepper buttons. A text input with inputmode="decimal"

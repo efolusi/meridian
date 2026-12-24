@@ -3,7 +3,7 @@ import React from 'react';
 import { Icon } from '../icons/Icon.jsx';
 import { Avatar, AvatarFallback } from '../display/Avatar.jsx';
 import { IconButton } from '../forms/IconButton.jsx';
-import { injectEfCss } from '../runtime/runtime.jsx';
+import { injectEfCss, labelsFor } from '../runtime/runtime.jsx';
 import { botGlyph, copyGlyph, refreshCwGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
 .ef-msg__main{flex:1;min-width:0}
@@ -22,15 +22,20 @@ const CSS = `
 @keyframes ef-caret{0%,100%{opacity:1}50%{opacity:0}}
 .ef-msg__caret{display:inline-block;width:7px;height:15px;background:var(--accent);margin-inline-start:var(--space-1);vertical-align:-2px;animation:ef-caret 1s steps(1) infinite}
 `;
-export function ChatMessage({ role = 'assistant', name, time, streaming, actions, onCopy, onRetry, children, style, className, ...rest }) {
+const LABELS = {
+  en: { user: 'You', system: 'System', assistant: 'Agent', copy: 'Copy', retry: 'Retry' },
+  id: { user: 'Anda', system: 'Sistem', assistant: 'Agen', copy: 'Salin', retry: 'Coba lagi' },
+};
+export function ChatMessage({ role = 'assistant', name, time, streaming, actions, onCopy, onRetry, lang = 'en', labels, children, style, className, ...rest }) {
   injectEfCss('ef-css-msg', CSS);
-  const who = name || (role === 'user' ? 'You' : role === 'system' ? 'System' : 'Agent');
+  const text = labelsFor(LABELS, lang, labels);
+  const who = name || (role === 'user' ? text.user : role === 'system' ? text.system : text.assistant);
   // Only render an action a caller can actually handle: a button with nowhere to
   // go is worse than no button. `actions` may be a node to replace the row wholesale.
   const builtIn = onCopy || onRetry ? (
     <React.Fragment>
-      {onCopy ? <IconButton icon={copyGlyph} label="Copy" size="sm" onClick={onCopy} /> : null}
-      {onRetry ? <IconButton icon={refreshCwGlyph} label="Retry" size="sm" onClick={onRetry} /> : null}
+      {onCopy ? <IconButton icon={copyGlyph} label={text.copy} size="sm" onClick={onCopy} /> : null}
+      {onRetry ? <IconButton icon={refreshCwGlyph} label={text.retry} size="sm" onClick={onRetry} /> : null}
     </React.Fragment>
   ) : null;
   const actionRow = actions === false ? null : (actions != null && actions !== true ? actions : builtIn);

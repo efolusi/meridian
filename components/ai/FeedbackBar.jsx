@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss } from '../runtime/runtime.jsx';
+import { injectEfCss, labelsFor } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { checkGlyph, copyGlyph, refreshCwGlyph, thumbsDownGlyph, thumbsUpGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
@@ -14,8 +14,13 @@ const CSS = `
 @media (pointer:coarse){.ef-feedback__btn{min-width:var(--tap-min);min-height:var(--tap-min)}}
 .ef-feedback__btn:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
-export function FeedbackBar({ onFeedback, onCopy, onRetry, copyText, note, style, className, ...rest }) {
+const LABELS = {
+  en: { good: 'Good response', bad: 'Bad response', copy: 'Copy', regenerate: 'Regenerate' },
+  id: { good: 'Respons bagus', bad: 'Respons buruk', copy: 'Salin', regenerate: 'Buat ulang' },
+};
+export function FeedbackBar({ onFeedback, onCopy, onRetry, copyText, note, lang = 'en', labels, style, className, ...rest }) {
   injectEfCss('ef-css-feedback', CSS);
+  const text = labelsFor(LABELS, lang, labels);
   const [vote, setVote] = React.useState(null);
   const [copied, setCopied] = React.useState(false);
   const cast = dir => {
@@ -31,11 +36,11 @@ export function FeedbackBar({ onFeedback, onCopy, onRetry, copyText, note, style
   };
   return (
     <div {...rest} className={`ef-feedback${className ? ' ' + className : ''}`} style={style}>
-      <button type="button" aria-label="Good response" aria-pressed={vote === 'up'} className={`ef-feedback__btn${vote === 'up' ? ' ef-feedback__btn--on' : ''}`} onClick={() => cast('up')}><Icon name={thumbsUpGlyph} size={12} /></button>
-      <button type="button" aria-label="Bad response" aria-pressed={vote === 'down'} className={`ef-feedback__btn${vote === 'down' ? ' ef-feedback__btn--on' : ''}`} onClick={() => cast('down')}><Icon name={thumbsDownGlyph} size={12} /></button>
+      <button type="button" aria-label={text.good} aria-pressed={vote === 'up'} className={`ef-feedback__btn${vote === 'up' ? ' ef-feedback__btn--on' : ''}`} onClick={() => cast('up')}><Icon name={thumbsUpGlyph} size={12} /></button>
+      <button type="button" aria-label={text.bad} aria-pressed={vote === 'down'} className={`ef-feedback__btn${vote === 'down' ? ' ef-feedback__btn--on' : ''}`} onClick={() => cast('down')}><Icon name={thumbsDownGlyph} size={12} /></button>
       <span className="ef-feedback__sep"></span>
-      {onCopy || copyText ? <button type="button" aria-label="Copy" className={`ef-feedback__btn${copied ? ' ef-feedback__btn--on' : ''}`} onClick={copy}><Icon name={copied ? checkGlyph : copyGlyph} size={12} /></button> : null}
-      {onRetry ? <button type="button" aria-label="Regenerate" className="ef-feedback__btn" onClick={onRetry}><Icon name={refreshCwGlyph} size={12} /></button> : null}
+      {onCopy || copyText ? <button type="button" aria-label={text.copy} className={`ef-feedback__btn${copied ? ' ef-feedback__btn--on' : ''}`} onClick={copy}><Icon name={copied ? checkGlyph : copyGlyph} size={12} /></button> : null}
+      {onRetry ? <button type="button" aria-label={text.regenerate} className="ef-feedback__btn" onClick={onRetry}><Icon name={refreshCwGlyph} size={12} /></button> : null}
       {note ? <span className="ef-feedback__note">{note}</span> : null}
     </div>
   );

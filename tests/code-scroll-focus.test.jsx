@@ -10,7 +10,7 @@ import { Exception } from '../components/code/Exception.jsx';
 describe('scrolling code regions take focus', () => {
   it('CodeBlock: the pre is in the tab order, named, and draws a focus outline', () => {
     const { container } = render(
-      <CodeBlock lang="bash" title="Install">
+      <CodeBlock language="bash" title="Install">
         curl -fsSL https://example.com/install.sh | sh
       </CodeBlock>,
     );
@@ -33,7 +33,7 @@ describe('scrolling code regions take focus', () => {
       },
     );
     const { container } = render(
-      <CodeBlock lang="bash" clip>
+      <CodeBlock language="bash" clip>
         echo hi
       </CodeBlock>,
     );

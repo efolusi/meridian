@@ -99,6 +99,7 @@ const GATES = [
   ['Adherence metadata matches manifest', 'node', ['scripts/check_adherence_manifest.mjs']],
   ['Public facts match inventories', 'python3', ['scripts/check_public_facts.py']],
   ['No dead interactive controls', 'python3', ['scripts/check_dead_controls.py']],
+  ['Component labels come from props, en and id sets match', 'node', ['scripts/check_labels.mjs']],
   ['No new raw colour literals', 'python3', ['scripts/check_token_adherence.py']],
   ['Motion uses the duration and curve tokens', 'node', ['scripts/check_motion.mjs']],
   ['Logical CSS direction safety', 'python3', ['scripts/check_logical_css.py']],

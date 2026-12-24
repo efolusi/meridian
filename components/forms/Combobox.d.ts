@@ -1,9 +1,14 @@
+export type ComboboxLabel = 'clear' | 'remove' | 'toggle';
 export interface ComboboxProps<T = string> {
   items?: T[]; value?: T | T[] | null; defaultValue?: T | T[] | null;
   onValueChange?: (value: T | T[] | null) => void; multiple?: boolean;
   open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void;
   inputValue?: string; defaultInputValue?: string; onInputValueChange?: (value: string) => void;
   disabled?: boolean; autoHighlight?: boolean; children?: React.ReactNode;
+  /** Language of the built-in words: `en` or `id` (`id-ID` reads `id`); another language uses the English words. @default 'en' */
+  lang?: string;
+  /** Replace built-in words by key; a key left out keeps the word of `lang`. */
+  labels?: Partial<Record<ComboboxLabel, string>>;
 }
 export declare function Combobox<T = string>(props: ComboboxProps<T>): React.JSX.Element;
 export declare const ComboboxValue: React.ForwardRefExoticComponent<React.HTMLAttributes<HTMLSpanElement> & { children?: React.ReactNode | ((value: unknown) => React.ReactNode) } & React.RefAttributes<HTMLSpanElement>>;

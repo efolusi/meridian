@@ -143,7 +143,7 @@ function Article({ page, onPage }) {
       <div style={{ display: 'flex', gap: 8, marginTop: 16 }}>{c.tags.map(([i, t]) => <Tag key={t} icon={i}>{t}</Tag>)}</div>
       <H2>{c.sections[0][0]}</H2>
       <P>{c.sections[0][1]}</P>
-      <CodeBlock lang={c.code[0]} style={{ margin: '18px 0' }}>{c.code[1]}</CodeBlock>
+      <CodeBlock language={c.code[0]} style={{ margin: '18px 0' }}>{c.code[1]}</CodeBlock>
       <H2>{c.sections[1][0]}</H2>
       <P>{c.sections[1][1]}</P>
       <Alert style={{ margin: '18px 0' }}><Icon name="info" size={16} /><AlertTitle>{c.tip[0]}</AlertTitle><AlertDescription>{c.tip[1]}</AlertDescription></Alert>
@@ -161,10 +161,10 @@ function QuickstartArticle({ onPage }) {
       <div style={{ display: 'flex', gap: 8, marginTop: 16 }}><Tag icon="clock">5 min</Tag><Tag icon="terminal">curl or SDK</Tag></div>
       <h2 id="install" style={{ fontSize: 24, fontWeight: 680, marginTop: 40 }}>1. Install the SDK</h2>
       <P>Grab the client for your stack, or skip straight to curl. The API is plain JSON over HTTPS.</P>
-      <CodeBlock lang="bash" style={{ margin: '18px 0' }}>npm install @fernwick/sdk</CodeBlock>
+      <CodeBlock language="bash" style={{ margin: '18px 0' }}>npm install @fernwick/sdk</CodeBlock>
       <h2 id="authenticate" style={{ fontSize: 24, fontWeight: 680, marginTop: 40 }}>2. Authenticate</h2>
       <P>Create a key in Console → Settings → API keys. Test keys are prefixed <code style={{ background: 'var(--sand-100)', padding: '2px 6px', borderRadius: 4, fontSize: 13 }}>fw_test_</code> and never touch live data.</P>
-      <CodeBlock lang="javascript" style={{ margin: '18px 0' }}>{`import Fernwick from '@fernwick/sdk';
+      <CodeBlock language="javascript" style={{ margin: '18px 0' }}>{`import Fernwick from '@fernwick/sdk';
 
 const fernwick = new Fernwick('fw_test_a91xK…');
 const task = await fernwick.agent.tasks.run('retry failed webhooks');`}</CodeBlock>

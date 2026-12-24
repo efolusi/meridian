@@ -28,7 +28,7 @@ function Block() {
       </div>
       <div className="bk-panels" style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr', gap: 14, marginTop: 14 }}>
         <Card style={{ '--card-spacing': '18px' }}><CardHeader><CardTitle>Runs per week</CardTitle></CardHeader><CardContent>
-          <BarChart height={170} highlightLast={1} labels={['W1','W2','W3','W4','W5','W6','W7','W8']} data={[820, 940, 1010, 890, 1180, 1260, 1340, 1520]} />
+          <BarChart height={170} highlightLast={1} categories={['W1','W2','W3','W4','W5','W6','W7','W8']} data={[820, 940, 1010, 890, 1180, 1260, 1340, 1520]} />
         </CardContent>
         </Card>
         <Card><CardHeader><CardTitle>Top agents</CardTitle></CardHeader><CardContent style={{ paddingInline: 0, marginBlockEnd: 'calc(var(--card-spacing) * -1)' }}>

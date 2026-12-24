@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss, styleRef } from '../runtime/runtime.jsx';
+import { injectEfCss, styleRef, labelsFor } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { checkGlyph, chevronDownGlyph, copyGlyph, fileTextGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
@@ -25,8 +25,13 @@ const CSS = `
 @media (prefers-reduced-motion:reduce){.ef-doccard__win{transition:none}}
 .ef-doccard__btn:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
-export function DocumentCard({ title, meta, icon = fileTextGlyph, collapsedHeight = 200, defaultOpen = false, onCopy, actions, children, style, className, ...rest }) {
+const LABELS = {
+  en: { copy: 'Copy document', expand: 'Expand', collapse: 'Collapse' },
+  id: { copy: 'Salin dokumen', expand: 'Perluas', collapse: 'Ciutkan' },
+};
+export function DocumentCard({ title, meta, icon = fileTextGlyph, collapsedHeight = 200, defaultOpen = false, onCopy, actions, lang = 'en', labels, children, style, className, ...rest }) {
   injectEfCss('ef-css-doccard', CSS);
+  const text = labelsFor(LABELS, lang, labels);
   const [open, setOpen] = React.useState(!!defaultOpen);
   const [full, setFull] = React.useState(null);
   const [copied, setCopied] = React.useState(false);
@@ -55,9 +60,9 @@ export function DocumentCard({ title, meta, icon = fileTextGlyph, collapsedHeigh
         <span className="ef-doccard__title">{title}</span>
         {meta ? <span className="ef-doccard__meta">{meta}</span> : null}
         {actions}
-        <button type="button" className="ef-doccard__btn" aria-label="Copy document" onClick={copy}><Icon name={copied ? checkGlyph : copyGlyph} size={16} /></button>
+        <button type="button" className="ef-doccard__btn" aria-label={text.copy} onClick={copy}><Icon name={copied ? checkGlyph : copyGlyph} size={16} /></button>
         {overflows || !open ? (
-          <button type="button" className={`ef-doccard__btn${open ? ' ef-doccard__btn--open' : ''}`} aria-expanded={open} aria-label={open ? 'Collapse' : 'Expand'} onClick={() => setOpen(!open)}><Icon name={chevronDownGlyph} size={16} /></button>
+          <button type="button" className={`ef-doccard__btn${open ? ' ef-doccard__btn--open' : ''}`} aria-expanded={open} aria-label={open ? text.collapse : text.expand} onClick={() => setOpen(!open)}><Icon name={chevronDownGlyph} size={16} /></button>
         ) : null}
       </div>
       <div className="ef-doccard__win" ref={styleRef({ '--ef-doccard-h': height })}>

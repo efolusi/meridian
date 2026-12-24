@@ -1,7 +1,13 @@
 import * as React from 'react';
 export type SidebarContextValue = { state: 'expanded' | 'collapsed'; open: boolean; setOpen: React.Dispatch<React.SetStateAction<boolean>>; openMobile: boolean; setOpenMobile: React.Dispatch<React.SetStateAction<boolean>>; isMobile: boolean; toggleSidebar: () => void };
 export function useSidebar(): SidebarContextValue;
-export interface SidebarProviderProps extends React.HTMLAttributes<HTMLDivElement> { defaultOpen?: boolean; open?: boolean; onOpenChange?: (open: boolean) => void }
+export type SidebarProviderLabel = 'label' | 'close' | 'toggle';
+export interface SidebarProviderProps extends React.HTMLAttributes<HTMLDivElement> { defaultOpen?: boolean; open?: boolean; onOpenChange?: (open: boolean) => void 
+  /** Language of the built-in words: `en` or `id` (`id-ID` reads `id`); another language uses the English words. @default 'en' */
+  lang?: string;
+  /** Replace built-in words by key; a key left out keeps the word of `lang`. */
+  labels?: Partial<Record<SidebarProviderLabel, string>>;
+}
 export const SidebarProvider: React.ForwardRefExoticComponent<SidebarProviderProps & React.RefAttributes<HTMLDivElement>>;
 export interface SidebarProps extends React.HTMLAttributes<HTMLElement> { side?: 'left' | 'right'; variant?: 'sidebar' | 'floating' | 'inset'; collapsible?: 'offcanvas' | 'icon' | 'none'; dir?: 'ltr' | 'rtl' }
 export const Sidebar: React.ForwardRefExoticComponent<SidebarProps & React.RefAttributes<HTMLElement>>;

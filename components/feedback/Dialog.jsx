@@ -1,7 +1,7 @@
 'use client';
 import React from 'react';
 import { IconButton } from '../forms/IconButton.jsx';
-import { injectEfCss, mergeRefs, styleRefUnder, useIsoLayoutEffect, usePresence } from '../runtime/runtime.jsx';
+import { injectEfCss, mergeRefs, styleRefUnder, useIsoLayoutEffect, usePresence, labelsFor } from '../runtime/runtime.jsx';
 import { Portal, useEscapeLayer, useScrollLock, escapeLayerContext, useHydrated } from '../overlay/Portal.jsx';
 import { xGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
@@ -59,7 +59,11 @@ export const DialogClose = React.forwardRef(function DialogClose({ asChild = fal
   if (asChild) { const child = React.Children.only(children); return React.cloneElement(child, { ...props, ref: mergeRefs(ref, child.ref), className: child.props.className }); }
   return <button {...props} ref={ref} type={rest.type || 'button'}>{children}</button>;
 });
-export const DialogContent = React.forwardRef(function DialogContent({ children, className, style, width = 440, showCloseButton = true, closeLabel = 'Close', onEscapeKeyDown, overlayProps, overlayRef, slot = 'dialog-content', ...rest }, ref) {
+const LABELS = {
+  en: { close: 'Close' },
+  id: { close: 'Tutup' },
+};
+export const DialogContent = React.forwardRef(function DialogContent({ children, className, style, width = 440, showCloseButton = true, closeLabel, lang = 'en', onEscapeKeyDown, overlayProps, overlayRef, slot = 'dialog-content', ...rest }, ref) {
   const ctx = React.useContext(DialogContext); const panelRef = React.useRef(null); const previous = React.useRef(null);
   // the overlay is the outermost node, so it is the one kept mounted while the exit runs
   const rootRef = React.useRef(null); const { present, state } = usePresence(!!(ctx && ctx.open), rootRef);
@@ -68,7 +72,7 @@ export const DialogContent = React.forwardRef(function DialogContent({ children,
   const layer = useEscapeLayer(!!(ctx && ctx.open), e => { if (onEscapeKeyDown) onEscapeKeyDown(e); if (!e.defaultPrevented) ctx.setOpen(false); });
   React.useEffect(() => { if (!ctx || !ctx.open) return; const key = e => { if (e.key !== 'Tab' || e.defaultPrevented) return; if (layer.children > 0 && !panelRef.current.contains(document.activeElement)) return; const f = tabbable(panelRef.current); if (!f.length) return e.preventDefault(); const i=f.indexOf(document.activeElement); if (e.shiftKey && i<=0) { e.preventDefault(); f[f.length-1].focus(); } else if (!e.shiftKey && (i<0 || i===f.length-1)) { e.preventDefault(); f[0].focus(); } }; document.addEventListener('keydown', key); return () => document.removeEventListener('keydown', key); }, [ctx && ctx.open]);
   if (!ctx || !present) return null;
-  return <DialogPortal><DialogOverlay {...overlayProps} ref={mergeRefs(overlayRef, rootRef)} data-state={state}><div {...rest} ref={mergeRefs(ref, panelRef, styleRefUnder({ 'max-width': width }, style))} data-slot={slot} data-state={state} role="dialog" aria-modal="true" aria-labelledby={rest['aria-label'] ? undefined : ctx.titleId} aria-describedby={rest['aria-describedby'] ?? ctx.describedBy} tabIndex={-1} className={cx('ef-dialog__content', className)} style={style}><escapeLayerContext.Provider value={layer}>{children}</escapeLayerContext.Provider>{showCloseButton ? <div className="ef-dialog__close"><IconButton icon={xGlyph} label={closeLabel} size="sm" onClick={() => ctx.setOpen(false)} /></div> : null}</div></DialogOverlay></DialogPortal>;
+  return <DialogPortal><DialogOverlay {...overlayProps} ref={mergeRefs(overlayRef, rootRef)} data-state={state}><div {...rest} ref={mergeRefs(ref, panelRef, styleRefUnder({ 'max-width': width }, style))} data-slot={slot} data-state={state} role="dialog" aria-modal="true" aria-labelledby={rest['aria-label'] ? undefined : ctx.titleId} aria-describedby={rest['aria-describedby'] ?? ctx.describedBy} tabIndex={-1} className={cx('ef-dialog__content', className)} style={style}><escapeLayerContext.Provider value={layer}>{children}</escapeLayerContext.Provider>{showCloseButton ? <div className="ef-dialog__close"><IconButton icon={xGlyph} label={closeLabel ?? labelsFor(LABELS, lang).close} size="sm" onClick={() => ctx.setOpen(false)} /></div> : null}</div></DialogOverlay></DialogPortal>;
 });
 export const DialogHeader = React.forwardRef(function DialogHeader({ className, slot = 'dialog-header', ...rest }, ref) { return <div {...rest} ref={ref} data-slot={slot} className={cx('ef-dialog__header', className)} />; });
 export const DialogFooter = React.forwardRef(function DialogFooter({ className, slot = 'dialog-footer', ...rest }, ref) { return <div {...rest} ref={ref} data-slot={slot} data-wrap-buttons="" className={cx('ef-dialog__footer', className)} />; });

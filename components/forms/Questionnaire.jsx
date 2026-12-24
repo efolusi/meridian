@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss } from '../runtime/runtime.jsx';
+import { injectEfCss, labelsFor, fillLabel } from '../runtime/runtime.jsx';
 
 const CSS = `
 .ef-questionnaire{display:grid;gap:var(--space-5)}
@@ -36,7 +36,12 @@ const join = (...parts) => parts.filter(Boolean).join(' ');
 
 function enabledItems(items) { return (items || []).filter(item => !item.disabled); }
 
-export const Questionnaire = React.forwardRef(function Questionnaire({ items = [], item: itemProp, defaultItem, onItemChange, shortcuts, onSubmit, onReset, className, children, ...rest }, ref) {
+const LABELS = {
+  en: { progress: 'Questionnaire progress', step: 'Question {step} of {total}', required: ' (required)', error: 'Choose an answer to continue.', previous: 'Previous', skip: 'Skip', next: 'Next', submit: 'Submit' },
+  id: { progress: 'Kemajuan kuesioner', step: 'Pertanyaan {step} dari {total}', required: ' (wajib)', error: 'Pilih jawaban untuk melanjutkan.', previous: 'Sebelumnya', skip: 'Lewati', next: 'Berikutnya', submit: 'Kirim' },
+};
+const wordsOf = (root) => root?.text ?? LABELS.en;
+export const Questionnaire = React.forwardRef(function Questionnaire({ lang = 'en', labels, items = [], item: itemProp, defaultItem, onItemChange, shortcuts, onSubmit, onReset, className, children, ...rest }, ref) {
   injectEfCss('ef-css-questionnaire', CSS);
   const formRef = React.useRef(null);
   const mergedRef = node => { formRef.current = node; if (typeof ref === 'function') ref(node); else if (ref) ref.current = node; };
@@ -99,14 +104,15 @@ export const Questionnaire = React.forwardRef(function Questionnaire({ items = [
     const controls = [...(formRef.current?.elements || [])].filter(control => control.name === activeItem && !control.disabled && /radio|checkbox/.test(control.type));
     if (controls[keyIndex]) { event.preventDefault(); controls[keyIndex].click(); }
   };
-  const context = { items: available, activeItem, index, statuses, invalid, setItem, move, answer, skip, validate, shortcuts };
+  const text = labelsFor(LABELS, lang, labels);
+  const context = { items: available, activeItem, index, statuses, invalid, setItem, move, answer, skip, validate, shortcuts, text };
   return <RootContext.Provider value={context}><form {...rest} ref={mergedRef} className={join('ef-questionnaire', className)} onSubmit={submit} onReset={reset} onKeyDown={onKeyDown}>{children}</form></RootContext.Provider>;
 });
 
 export const QuestionnaireProgress = React.forwardRef(function QuestionnaireProgress({ children, className, ...rest }, ref) {
   const root = React.useContext(RootContext);
   const value = root?.items.length ? root.index + 1 : 0;
-  return <div {...rest} ref={ref} role="progressbar" aria-label="Questionnaire progress" aria-valuemin={0} aria-valuemax={root?.items.length || 0} aria-valuenow={value} className={join('ef-questionnaire__progress', className)}>{children ?? `Question ${value} of ${root?.items.length || 0}`}</div>;
+  return <div {...rest} ref={ref} role="progressbar" aria-label={wordsOf(root).progress} aria-valuemin={0} aria-valuemax={root?.items.length || 0} aria-valuenow={value} className={join('ef-questionnaire__progress', className)}>{children ?? fillLabel(wordsOf(root).step, { step: value, total: root?.items.length || 0 })}</div>;
 });
 
 export const QuestionnaireItem = React.forwardRef(function QuestionnaireItem({ name, required, multiple, disabled, invalid: invalidProp, onStatusChange, className, children, ...rest }, ref) {
@@ -120,11 +126,10 @@ export const QuestionnaireItem = React.forwardRef(function QuestionnaireItem({ n
 });
 
 // The legend names the group, so its visible "required" mark is also what screen readers hear.
-const TITLE_LABELS = { en: { required: ' (required)' }, id: { required: ' (wajib)' } };
-export const QuestionnaireTitle = React.forwardRef(function QuestionnaireTitle({ lang = 'en', labels, className, children, ...rest }, ref) {
+export const QuestionnaireTitle = React.forwardRef(function QuestionnaireTitle({ className, children, ...rest }, ref) {
+  const root = React.useContext(RootContext);
   const item = React.useContext(ItemContext);
-  const text = { ...(TITLE_LABELS[lang] || TITLE_LABELS.en), ...labels };
-  return <legend {...rest} ref={ref} className={join('ef-questionnaire__title', className)}>{children}{item?.required ? <span className="ef-questionnaire__required">{text.required}</span> : null}</legend>;
+  return <legend {...rest} ref={ref} className={join('ef-questionnaire__title', className)}>{children}{item?.required ? <span className="ef-questionnaire__required">{wordsOf(root).required}</span> : null}</legend>;
 });
 export const QuestionnaireDescription = React.forwardRef(function QuestionnaireDescription({ className, ...rest }, ref) { return <p {...rest} ref={ref} className={join('ef-questionnaire__description', className)} />; });
 export const QuestionnaireChoices = React.forwardRef(function QuestionnaireChoices({ className, ...rest }, ref) { return <div {...rest} ref={ref} className={join('ef-questionnaire__choices', className)} />; });
@@ -152,7 +157,7 @@ export const QuestionnaireInput = React.forwardRef(function QuestionnaireInput({
   const root = React.useContext(RootContext); const item = React.useContext(ItemContext);
   return <input {...rest} ref={ref} type="text" name={item?.name} aria-invalid={item?.invalid || undefined} className={join('ef-questionnaire__input', className)} onChange={event => { root?.answer(item?.name, !!event.currentTarget.value.trim()); onChange?.(event); }} />;
 });
-export const QuestionnaireError = React.forwardRef(function QuestionnaireError({ children, className, ...rest }, ref) { const item = React.useContext(ItemContext); if (!item?.invalid) return null; return <p {...rest} ref={ref} role="alert" className={join('ef-questionnaire__error', className)}>{children || 'Choose an answer to continue.'}</p>; });
+export const QuestionnaireError = React.forwardRef(function QuestionnaireError({ children, className, ...rest }, ref) { const root = React.useContext(RootContext); const item = React.useContext(ItemContext); if (!item?.invalid) return null; return <p {...rest} ref={ref} role="alert" className={join('ef-questionnaire__error', className)}>{children || wordsOf(root).error}</p>; });
 export const QuestionnaireActions = React.forwardRef(function QuestionnaireActions({ className, ...rest }, ref) { return <div {...rest} ref={ref} className={join('ef-questionnaire__actions', className)} />; });
 
 const ActionButton = React.forwardRef(function ActionButton({ action, primary, children, className, ...rest }, ref) {
@@ -164,7 +169,7 @@ const ActionButton = React.forwardRef(function ActionButton({ action, primary, c
     : { type: 'submit', hidden: !last };
   return <button {...props} {...rest} ref={ref} data-primary={primary ? '' : undefined} className={join('ef-questionnaire__button', className)}>{children}</button>;
 });
-export const QuestionnairePrevious = React.forwardRef(function QuestionnairePrevious({ children = 'Previous', ...props }, ref) { return <ActionButton {...props} ref={ref} action="previous">{children}</ActionButton>; });
-export const QuestionnaireSkip = React.forwardRef(function QuestionnaireSkip({ children = 'Skip', ...props }, ref) { return <ActionButton {...props} ref={ref} action="skip">{children}</ActionButton>; });
-export const QuestionnaireNext = React.forwardRef(function QuestionnaireNext({ children = 'Next', ...props }, ref) { return <ActionButton {...props} ref={ref} action="next" primary>{children}</ActionButton>; });
-export const QuestionnaireSubmit = React.forwardRef(function QuestionnaireSubmit({ children = 'Submit', ...props }, ref) { return <ActionButton {...props} ref={ref} action="submit" primary>{children}</ActionButton>; });
+export const QuestionnairePrevious = React.forwardRef(function QuestionnairePrevious({ children, ...props }, ref) { const root = React.useContext(RootContext); return <ActionButton {...props} ref={ref} action="previous">{children ?? wordsOf(root).previous}</ActionButton>; });
+export const QuestionnaireSkip = React.forwardRef(function QuestionnaireSkip({ children, ...props }, ref) { const root = React.useContext(RootContext); return <ActionButton {...props} ref={ref} action="skip">{children ?? wordsOf(root).skip}</ActionButton>; });
+export const QuestionnaireNext = React.forwardRef(function QuestionnaireNext({ children, ...props }, ref) { const root = React.useContext(RootContext); return <ActionButton {...props} ref={ref} action="next" primary>{children ?? wordsOf(root).next}</ActionButton>; });
+export const QuestionnaireSubmit = React.forwardRef(function QuestionnaireSubmit({ children, ...props }, ref) { const root = React.useContext(RootContext); return <ActionButton {...props} ref={ref} action="submit" primary>{children ?? wordsOf(root).submit}</ActionButton>; });

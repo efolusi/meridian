@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss } from '../runtime/runtime.jsx';
+import { injectEfCss, labelsFor } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { pauseGlyph, playGlyph } from '../runtime/glyphs.jsx';
 
@@ -48,7 +48,7 @@ export const Marquee = React.forwardRef(function Marquee(
   ref,
 ) {
   injectEfCss('ef-css-marquee', CSS);
-  const text = { ...(LABELS[lang] || LABELS.en), ...labels };
+  const text = labelsFor(LABELS, lang, labels);
   const [paused, setPaused] = React.useState(false);
   // The duration goes through the CSSOM, not a style attribute, so strict-CSP pages keep it.
   const rootRef = React.useRef(null);

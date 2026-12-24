@@ -1,7 +1,7 @@
 'use client';
 import React from 'react';
 import { Icon } from '../icons/Icon.jsx';
-import { injectEfCss, mergeRefs } from '../runtime/runtime.jsx';
+import { injectEfCss, mergeRefs, labelsFor } from '../runtime/runtime.jsx';
 import { chevronRightGlyph, ellipsisGlyph } from '../runtime/glyphs.jsx';
 
 const CSS = `
@@ -17,9 +17,15 @@ const CSS = `
 .ef-breadcrumb__sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 `;
 
-export const Breadcrumb = React.forwardRef(function Breadcrumb({ className, ...rest }, ref) {
+const LABELS = {
+  en: { label: 'breadcrumb', more: 'More' },
+  id: { label: 'Navigasi jejak', more: 'Lainnya' },
+};
+const BreadcrumbCtx = React.createContext(LABELS.en);
+export const Breadcrumb = React.forwardRef(function Breadcrumb({ lang = 'en', labels, className, ...rest }, ref) {
   injectEfCss('ef-css-breadcrumb', CSS);
-  return <nav aria-label="breadcrumb" {...rest} ref={ref} data-slot="breadcrumb" className={`ef-breadcrumb${className ? ' ' + className : ''}`} />;
+  const text = React.useMemo(() => labelsFor(LABELS, lang, labels), [lang, labels]);
+  return <BreadcrumbCtx.Provider value={text}><nav aria-label={text.label} {...rest} ref={ref} data-slot="breadcrumb" className={`ef-breadcrumb${className ? ' ' + className : ''}`} /></BreadcrumbCtx.Provider>;
 });
 
 export const BreadcrumbList = React.forwardRef(function BreadcrumbList({ className, ...rest }, ref) {
@@ -58,10 +64,11 @@ export const BreadcrumbSeparator = React.forwardRef(function BreadcrumbSeparator
 });
 
 export const BreadcrumbEllipsis = React.forwardRef(function BreadcrumbEllipsis({ className, ...rest }, ref) {
+  const text = React.useContext(BreadcrumbCtx);
   return (
     <span {...rest} ref={ref} data-slot="breadcrumb-ellipsis" role="presentation" aria-hidden="true" className={`ef-breadcrumb__ellipsis${className ? ' ' + className : ''}`}>
       <Icon name={ellipsisGlyph} size={16} />
-      <span className="ef-breadcrumb__sr">More</span>
+      <span className="ef-breadcrumb__sr">{text.more}</span>
     </span>
   );
 });

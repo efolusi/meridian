@@ -1,3 +1,4 @@
+export type TimePickerLabel = 'noMatch';
 export interface TimePickerProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange'> {
   /** Field label rendered above the input */
   label?: string;
@@ -14,12 +15,16 @@ export interface TimePickerProps extends Omit<React.HTMLAttributes<HTMLDivElemen
   maxTime?: string;
   /** 24h labels; false renders 12h with AM/PM (value stays 24h) @default true */
   format24?: boolean;
-  /** @default 'Pick a time' */
+  /** @default 'Pick a time' ('Pilih waktu' with `lang="id"`) */
   placeholder?: string;
   disabled?: boolean;
   /** Danger border + aria-invalid */
   invalid?: boolean;
   style?: React.CSSProperties;
   className?: string;
+  /** Language of the built-in words: `en` or `id` (`id-ID` reads `id`); another language uses the English words. @default 'en' */
+  lang?: string;
+  /** Replace built-in words by key; a key left out keeps the word of `lang`. */
+  labels?: Partial<Record<TimePickerLabel, string>>;
 }
 export declare function TimePicker(props: TimePickerProps): React.JSX.Element;

@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss, styleRef } from '../runtime/runtime.jsx';
+import { injectEfCss, styleRef, labelsFor } from '../runtime/runtime.jsx';
 const CSS = `
 .ef-loader{display:inline-flex;align-items:baseline;font-family:var(--font-sans);font-size:var(--text-md);color:var(--text-muted)}
 .ef-loader--pulse{animation:ef-loader-pulse var(--ef-loader-dur,1.4s) ease-in-out infinite both}
@@ -15,11 +15,17 @@ const CSS = `
 .ef-loader__dots span:nth-child(3){animation-delay:calc(var(--ef-loader-dur,1.4s)*.28)}
 @keyframes ef-loader-dot{0%,80%,100%{opacity:0}40%{opacity:1}}
 `;
-export function Loader({ variant = 'pulse', dots, duration, children = 'Thinking', style, className, ...rest }) {
+const LABELS = {
+  en: { thinking: 'Thinking', loading: 'Loading' },
+  id: { thinking: 'Berpikir', loading: 'Memuat' },
+};
+export function Loader({ variant = 'pulse', dots, duration, lang = 'en', labels, children, style, className, ...rest }) {
   injectEfCss('ef-css-loader', CSS);
+  const text = labelsFor(LABELS, lang, labels);
+  const shown = children ?? text.thinking;
   return (
-    <span {...rest} role="status" aria-label={typeof children === 'string' ? children : 'Loading'} className={`ef-loader ef-loader--${variant}${className ? ' ' + className : ''}`} ref={styleRef({ '--ef-loader-dur': duration ? duration + 's' : undefined })} style={style}>
-      {children}
+    <span {...rest} role="status" aria-label={typeof shown === 'string' ? shown : text.loading} className={`ef-loader ef-loader--${variant}${className ? ' ' + className : ''}`} ref={styleRef({ '--ef-loader-dur': duration ? duration + 's' : undefined })} style={style}>
+      {shown}
       {dots ? <span className="ef-loader__dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span> : null}
     </span>
   );

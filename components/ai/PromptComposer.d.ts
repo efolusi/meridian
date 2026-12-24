@@ -1,3 +1,4 @@
+export type PromptComposerLabel = 'attach' | 'voice' | 'stop' | 'send';
 export interface PromptComposerProps {
   /** Controlled text */
   value?: string;
@@ -13,7 +14,7 @@ export interface PromptComposerProps {
   busy?: boolean;
   /** Called by the stop button when `busy` */
   onStop?: (e: React.MouseEvent) => void;
-  /** @default 'Ask the agent anything…' */
+  /** @default 'Ask the agent anything…' ('Tanyakan apa saja kepada agen…' with `lang="id"`) */
   placeholder?: string;
   /** Accessible name for the textarea (not the wrapper). @default placeholder */
   'aria-label'?: string;
@@ -28,5 +29,9 @@ export interface PromptComposerProps {
   hint?: React.ReactNode;
   style?: React.CSSProperties;
   className?: string;
+  /** Language of the built-in words: `en` or `id` (`id-ID` reads `id`); another language uses the English words. @default 'en' */
+  lang?: string;
+  /** Replace built-in words by key; a key left out keeps the word of `lang`. */
+  labels?: Partial<Record<PromptComposerLabel, string>>;
 }
 export declare const PromptComposer: React.ForwardRefExoticComponent<PromptComposerProps & React.RefAttributes<HTMLDivElement>>;

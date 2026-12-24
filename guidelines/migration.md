@@ -23,6 +23,43 @@ Meridian keeps no legacy code. A rename or removal lands in one release, with no
 
 Guard reads imports, so it does not see components used as CDN globals (`window.Drawer`) or props passed through a spread (`<Drawer {...props}>`). Search for those by hand; the development warning still catches them at runtime.
 
+## v2.20.0
+
+### CodeBlock `lang` is `language`
+
+`lang` now means the language of a part's words on every part ([languages.md](languages.md)). CodeBlock used `lang` for the code's language, so that prop is `language`. A `lang="bash"` left in place gives English words and no header: rename it.
+
+```jsx
+// before
+<CodeBlock lang="bash">npm install @efolusi/meridian</CodeBlock>
+// after
+<CodeBlock language="bash">npm install @efolusi/meridian</CodeBlock>
+```
+
+### BarChart `labels` is `categories`
+
+`labels` now means a part's words on every part. BarChart used `labels` for the names under the bars, so that prop is `categories`.
+
+```jsx
+// before
+<BarChart data={requests} labels={['Jun', 'Jul', 'Aug']} />
+// after
+<BarChart data={requests} categories={['Jun', 'Jul', 'Aug']} />
+```
+
+### QuestionnaireTitle takes no `lang` or `labels`
+
+The words of a questionnaire, the required mark among them, are set once on `Questionnaire`. Move `lang` and `labels={{ required }}` from `QuestionnaireTitle` to `Questionnaire`.
+
+```jsx
+// before
+<Questionnaire items={items}><QuestionnaireItem name="tools" required><QuestionnaireTitle lang="id">Alat apa yang Anda pakai?</QuestionnaireTitle>…
+// after
+<Questionnaire items={items} lang="id"><QuestionnaireItem name="tools" required><QuestionnaireTitle>Alat apa yang Anda pakai?</QuestionnaireTitle>…
+```
+
+None of the three is a deprecated prop, so Guard does not report them: search your source for `<CodeBlock`, `<BarChart` and `<QuestionnaireTitle`.
+
 ## v2.18.0
 
 ### An icon name draws only under IconNames (npm package)

@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss, styleRef } from '../runtime/runtime.jsx';
+import { injectEfCss, styleRef, labelsFor } from '../runtime/runtime.jsx';
 const CSS = `
 .ef-term__body{overflow-y:auto}
 .ef-term{background:var(--surface-code);color:var(--code-ink);border:1px solid var(--border-code);border-radius:var(--radius-md);overflow:hidden}
@@ -34,8 +34,14 @@ const CSS = `
 .ef-term--display .ef-term__body{padding:var(--space-4);line-height:var(--leading-relaxed)}
 @media (min-width:768px){.ef-term--display .ef-term__body{padding:var(--space-6);font-size:var(--text-md)}.ef-term--display .ef-term__head{padding:var(--space-3) var(--space-6)}}
 `;
+const LABELS = {
+  en: { label: 'Terminal' },
+  id: { label: 'Terminal' },
+};
 export function Terminal({
   host,
+  lang = 'en',
+  labels,
   lines = [],
   live,
   variant = 'default',
@@ -65,7 +71,7 @@ export function Terminal({
         role="log"
         aria-live="polite"
         tabIndex={0}
-        aria-label={host || 'Terminal'}
+        aria-label={host || labelsFor(LABELS, lang, labels).label}
         ref={styleRef({ 'max-height': maxHeight })}
       >
         {items.map((item, i) => (

@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss } from '../runtime/runtime.jsx';
+import { injectEfCss, labelsFor, fillLabel } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { brainGlyph, chevronDownGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
@@ -15,15 +15,20 @@ const CSS = `
 .ef-reasoning__body{padding:var(--space-0-5) var(--space-4) var(--space-3);font-size:var(--text-md);line-height:1.65;color:var(--text-secondary);white-space:pre-wrap;border-top:1px dashed var(--border-default);padding-top:var(--space-3);margin:0 0}
 .ef-reasoning__head:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 `;
-export function Reasoning({ streaming, duration, defaultOpen, open, onOpenChange, label, children, style, className, ...rest }) {
+const LABELS = {
+  en: { thinking: 'Thinking…', thought: 'Thought for {duration}', reasoning: 'Reasoning' },
+  id: { thinking: 'Berpikir…', thought: 'Berpikir selama {duration}', reasoning: 'Penalaran' },
+};
+export function Reasoning({ streaming, duration, defaultOpen, open, onOpenChange, label, lang = 'en', labels, children, style, className, ...rest }) {
   injectEfCss('ef-css-reasoning', CSS);
+  const text = labelsFor(LABELS, lang, labels);
   const [un, setUn] = React.useState(!!defaultOpen);
   const isOpen = open !== undefined ? open : un;
   const flip = () => {
     if (open === undefined) setUn(!isOpen);
     if (onOpenChange) onOpenChange(!isOpen);
   };
-  const head = label || (streaming ? 'Thinking…' : duration ? 'Thought for ' + duration : 'Reasoning');
+  const head = label || (streaming ? text.thinking : duration ? fillLabel(text.thought, { duration }) : text.reasoning);
   return (
     <div {...rest} className={`ef-reasoning${isOpen ? ' ef-reasoning--open' : ''}${streaming ? ' ef-reasoning--streaming' : ''}${className ? ' ' + className : ''}`} style={style}>
       <button type="button" className="ef-reasoning__head" aria-expanded={isOpen} onClick={flip}>

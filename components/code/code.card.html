@@ -11,7 +11,7 @@ const { CodeBlock, Terminal, CopyField, Diff, Console, Exception, EnvList } = wi
 function Demo() {
   return (
     <div style={{ padding: 20, display: 'flex', flexDirection: 'column', gap: 16, maxWidth: 620 }}>
-      <CodeBlock lang="bash">npm install @efolusi/sdk</CodeBlock>
+      <CodeBlock language="bash">npm install @efolusi/sdk</CodeBlock>
       <Terminal host="deploy@efolusi-prod" live lines={[
         { type: 'cmd', text: 'efolusi infra connect aws' },
         { type: 'success', text: '✓ Connected · 14 resources found', time: '09:41:04' },
