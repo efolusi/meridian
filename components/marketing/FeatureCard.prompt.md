@@ -6,7 +6,7 @@ On a product's marketing page, use the card tones `cocoa`, `copper`, `sand` and 
 
 A `CodeBlock` or a `Terminal` inside a card of any tone keeps its own dark surface and inks, in light and dark. Such a card takes no `href`: a link around the copy button is not valid. A `Badge` in a card keeps its own width.
 
-A card for a part that is not built yet keeps its place and says so: pass `badge={<Badge variant="soon" size="page" />}` (or `variant="soon-accent"` for the filled mark). The mark sits in a row with the icon, at the end, above the title, and takes the edge and ink of the card tone, or of the `Section` band that holds a plain card. Without `badge` the card draws as before.
+A card for a part that is not built yet keeps its place and says so: pass `badge={<Badge variant="soon" size="page" />}` (or `variant="soon-accent"` for the filled mark, `variant="soon-quiet"` for the dashed mark of a dense grid). The mark sits in a row with the icon, at the end, above the title, and takes the edge and ink of the card tone, or of the `Section` band that holds a plain card. Without `badge` the card draws as before.
 
 ```jsx
 <FeatureCard icon="smartphone" title="Approve from your phone" body="Your phone shows the command; you allow it once." badge={<Badge variant="soon" />} />

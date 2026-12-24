@@ -5,8 +5,10 @@
  * `accent` is the soft copper tint (`--accent-subtle`). `warning` is the amber status tint (Degraded, Needs attention).
  * `soon` marks a part that is not built yet; it says "Coming soon" when it has no children ("Segera hadir" with `lang="id"`), and takes the ink of the
  * toned card or band that holds it. `soon-accent` is the same mark filled: the accent tint (`--accent-subtle`), its edge and its ink.
+ * `soon-quiet` is the same mark for dense cards and grids: a dashed edge and the secondary ink, medium weight; on a toned card or band it
+ * takes that tone's edge and ink, as `soon` does.
  */
-export type BadgeVariant = 'default' | 'secondary' | 'danger' | 'outline' | 'ghost' | 'link' | 'solid' | 'success' | 'brand' | 'accent' | 'warning' | 'soon' | 'soon-accent';
+export type BadgeVariant = 'default' | 'secondary' | 'danger' | 'outline' | 'ghost' | 'link' | 'solid' | 'success' | 'brand' | 'accent' | 'warning' | 'soon' | 'soon-accent' | 'soon-quiet';
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   /** @default 'default' */

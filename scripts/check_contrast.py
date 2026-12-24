@@ -209,11 +209,14 @@ BADGE_PAIRS = [
     ("--accent-subtle-fg", ["--accent-subtle"], 4.5, "Badge soon-accent, Badge accent and Badge brand (dark)"),
     # Badge soon is an outline: its words are the ink of whatever holds it, measured on each of those grounds.
     ("--text-primary", SURFACES, 4.5, "Badge soon"),
-    *[(f"--tone-{t}-on-fill", [f"--tone-{t}-fill"], 4.5, f"Badge soon on a {t} card")
+    # Badge soon-quiet is the dashed mark of dense cards and grids: the secondary ink on a plain surface. On a toned card
+    # or band it takes the same ink as Badge soon, measured below.
+    ("--text-secondary", SURFACES, 4.5, "Badge soon-quiet"),
+    *[(f"--tone-{t}-on-fill", [f"--tone-{t}-fill"], 4.5, f"Badge soon and soon-quiet on a {t} card")
       for t in ("cocoa", "copper", "sand", "olive", "peach", "band", "amber")],
-    ("--tone-band-strong-on-fill", ["--tone-band-strong-fill"], 4.5, "Badge soon on the strong band"),
-    ("--tone-band-dark-on-fill", ["--tone-band-dark-fill"], 4.5, "Badge soon on the dark band"),
-    ("--text-on-brand", ["--surface-brand"], 4.5, "Badge soon on the band"),
+    ("--tone-band-strong-on-fill", ["--tone-band-strong-fill"], 4.5, "Badge soon and soon-quiet on the strong band"),
+    ("--tone-band-dark-on-fill", ["--tone-band-dark-fill"], 4.5, "Badge soon and soon-quiet on the dark band"),
+    ("--text-on-brand", ["--surface-brand"], 4.5, "Badge soon and soon-quiet on the band"),
 ]
 
 # Terminal variant="quiet" is a command line on the page: the sunken page ground and the page inks, so it follows the
