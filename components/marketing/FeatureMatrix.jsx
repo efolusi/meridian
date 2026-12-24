@@ -15,7 +15,8 @@ import { checkGlyph, minusGlyph } from '../runtime/glyphs.jsx';
 // The CSS is read as text by the npm build (one stylesheet per component), so the eight narrow rules are written out.
 const MAX_SWITCH = 8;
 const CSS = `
-.ef-matrix{container:ef-matrix / inline-size;display:flex;flex-direction:column;gap:var(--space-4);min-width:0;color:var(--text-primary)}
+/* A size container takes no width from its content, so it sets its own: in a centred flex row it would be 0 px. */
+.ef-matrix{container:ef-matrix / inline-size;inline-size:100%;display:flex;flex-direction:column;gap:var(--space-4);min-width:0;color:var(--text-primary)}
 .ef-matrix__sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .ef-matrix__switch{display:none;min-width:0;margin:0;padding:0;border:0}
 .ef-matrix__legend{margin-block-end:var(--space-2);padding:0;font-size:var(--text-sm);font-weight:var(--weight-semibold);color:var(--text-primary)}
