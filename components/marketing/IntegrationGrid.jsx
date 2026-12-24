@@ -81,6 +81,9 @@ a.ef-integrations__tile:focus-visible{outline:2px solid transparent;box-shadow:v
   .ef-integrations[data-arrange="side"] .ef-integrations__group[hidden]{display:none}
   .ef-integrations[data-columns] .ef-integrations__item{grid-column:span var(--ef-ig-item,1)}
 }
+/* Under 64rem a wide item (itemSpan 2 or more) takes two of the flowing tracks, and the whole row under 40rem. */
+@container (max-width:63.99rem){.ef-integrations__item[data-item-span]:not([data-item-span="1"]){grid-column:span 2}}
+@container (max-width:40rem){.ef-integrations__item[data-item-span]:not([data-item-span="1"]){grid-column:1/-1}}
 /* A vertical tile (tile="stack"): the mark on top, then the name, the badge and the note. */
 .ef-integrations[data-tile="stack"] .ef-integrations__list{grid-template-columns:repeat(auto-fill,minmax(min(100%,8.5rem),1fr))}
 .ef-integrations[data-tile="stack"] .ef-integrations__item{contain-intrinsic-block-size:auto 12rem}
