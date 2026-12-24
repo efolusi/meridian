@@ -50,7 +50,7 @@
 </header>
 <main id="main" tabIndex="-1" class="pad-sm" style="flex:1;max-width:1160px;margin:0 auto;width:100%;padding:40px 28px 90px">
 <h1 class="ef-page-title" data-lang-id="Blok">Blocks</h1>
-<p style="font-size:16.5px;line-height:1.6;color:var(--text-secondary);margin:12px 0 0;max-width:640px" data-lang-id="Halaman dan bagian siap-pakai yang bisa Anda salin sebagai titik awal. Tiap blok adalah satu berkas mandiri. Periksa di lebar desktop, tablet, dan mobile, lalu salin sumbernya.">Pre-composed pages and sections you can copy as a starting point. Each block is one self-contained file. Check it at desktop, tablet, and mobile widths, then copy the source.</p>
+<p style="font-size:16.5px;line-height:1.6;color:var(--text-secondary);margin:12px 0 0;max-width:640px" data-lang-id="Halaman dan bagian siap-pakai yang bisa Anda salin sebagai titik awal. Tiap blok adalah satu file mandiri. Periksa di lebar desktop, tablet, dan mobile, lalu salin sumbernya.">Pre-composed pages and sections you can copy as a starting point. Each block is one self-contained file. Check it at desktop, tablet, and mobile widths, then copy the source.</p>
 <sc-for list="{{ blocks }}" as="b" hint-placeholder-count="3">
 <section style="margin-top:48px">
 <div style="display:flex;align-items:baseline;gap:12px"><h2 id="{{ b.anchor }}" style="font-size:22px;font-weight:600;font-family:var(--font-display);letter-spacing:-0.02em;margin:0">{{ b.title }}</h2><span style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">{{ b.path }}</span></div>
@@ -91,7 +91,7 @@ class Component extends DCLogic {
       'Pricing': 'Harga tiga tingkat dengan paket unggulan dan daftar fitur bercentang.',
       'FAQ': 'FAQ akordeon dengan lebar baca teks.',
       '404 page': 'Status halaman-tidak-ditemukan satu halaman penuh dengan jalan pulang.',
-      '500 page': 'Halaman galat server dengan ID permintaan untuk dikutip dan tombol coba lagi.',
+      '500 page': 'Halaman error server dengan ID permintaan untuk dikutip dan tombol coba lagi.',
       'Offline state': 'Halaman koneksi terputus yang menjanjikan pekerjaan belum tersimpan tetap aman.',
       'Empty state': 'Daftar kosong pertama kali dengan aksi utama dan contoh.',
       'Activity feed': 'Linimasa kejadian workspace dengan ikon kejadian dan badge status.',

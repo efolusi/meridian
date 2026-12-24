@@ -395,7 +395,7 @@ class Component extends DCLogic {
     // Group labels are the only prose here to localise; component names and their
     // per-component descriptions stay English (names are proper nouns).
     const lang = (window.EfLang && window.EfLang.get()) || 'en';
-    const GROUP_ID = { Forms: 'Formulir', Display: 'Tampilan', Navigation: 'Navigasi', Feedback: 'Umpan balik', Data: 'Data', Overlay: 'Overlay', AI: 'AI', Code: 'Kode', Files: 'Berkas', Dates: 'Tanggal', Finance: 'Keuangan', Icons: 'Ikon' };
+    const GROUP_ID = { Forms: 'Formulir', Display: 'Tampilan', Navigation: 'Navigasi', Feedback: 'Umpan balik', Data: 'Data', Overlay: 'Overlay', AI: 'AI', Code: 'Kode', Files: 'File', Dates: 'Tanggal', Finance: 'Keuangan', Icons: 'Ikon' };
     const tG = (l) => (lang === 'id' && GROUP_ID[l]) || l;
     const navGroups = gs.map((g, gi) => ({
       label: tG(g.label),
