@@ -95,6 +95,7 @@ function renderDemo(d) {
 // under an IconNames whose map notes each name asked of it. The names a component asks for are names it should not pass.
 const ALONE = `
 import { createRequire } from 'node:module';
+import { launchOptions } from './chrome_launch.mjs';
 const require = createRequire(process.env.ROOT + '/package.json');
 const React = require('react');
 const { renderToString } = require('react-dom/server');
@@ -230,7 +231,7 @@ pages.set('/light/csp.html', {
 });
 
 const TYPES = { '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.js': 'text/javascript' };
-const browser = await chromium.launch({ executablePath: process.env.EXECUTABLE_PATH || undefined });
+const browser = await chromium.launch(launchOptions());
 const shoot = async (page, url, width, extra) => {
   await page.setViewportSize({ width, height: 900 });
   await page.goto(ORIGIN + url);

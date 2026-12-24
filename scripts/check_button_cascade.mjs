@@ -4,6 +4,7 @@ import { mkdir, readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { contrast } from './contrast.mjs';
+import { launchOptions } from './chrome_launch.mjs';
 const { chromium } = await import(process.argv[2] || 'playwright');
 const root = new URL('../', import.meta.url);
 const names = ['layers', 'colors', 'typography', 'spacing', 'effects', 'base'];
@@ -26,7 +27,7 @@ if (shots) await mkdir(shots, { recursive: true });
 // Equal anchor/native styles are insufficient: both can be unreadable.
 // Filled variants have opaque computed colors; reject an unexpected format
 // instead of silently treating a transparent background as white.
-const browser = await chromium.launch(process.env.EXECUTABLE_PATH ? {executablePath:process.env.EXECUTABLE_PATH} : {});
+const browser = await chromium.launch(launchOptions());
 try {
   let page;
   const variants=['primary','secondary','ghost','danger','brand','link'];

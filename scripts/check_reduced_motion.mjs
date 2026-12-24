@@ -11,6 +11,7 @@
 // Optional argv[2] is an installed playwright entrypoint; EXECUTABLE_PATH picks the browser. No server or network.
 import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
+import { launchOptions } from './chrome_launch.mjs';
 const { chromium } = await import(process.argv[2] || 'playwright');
 const root = new URL('../', import.meta.url);
 const read = (file) => readFile(new URL(file, root), 'utf8');
@@ -109,7 +110,7 @@ ${verifiable.map((p, i) => `<div data-i="${i}">${p.built.html}</div>`).join('\n'
 ${entranceVerifiable.map((p, i) => `<div data-e="${i}">${p.built.html}</div>`).join('\n')}
 ${travelVerifiable.map((p, i) => `<div data-t="${i}">${p.built.html}</div>`).join('\n')}</body></html>`;
 
-const browser = await chromium.launch(process.env.EXECUTABLE_PATH ? { executablePath: process.env.EXECUTABLE_PATH } : {});
+const browser = await chromium.launch(launchOptions());
 try {
   const run = async (reducedMotion) => {
     const page = await browser.newPage({ reducedMotion });
