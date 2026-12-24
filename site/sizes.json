@@ -13,12 +13,12 @@
       "gzip": 12967
     },
     "dist/components.css": {
-      "bytes": 339515,
-      "gzip": 47864
+      "bytes": 339648,
+      "gzip": 47921
     },
     "_ds_bundle.js": {
-      "bytes": 1130008,
-      "gzip": 211007
+      "bytes": 1130141,
+      "gzip": 211051
     }
   },
   "modules": [
@@ -1359,8 +1359,8 @@
       ],
       "bytes": 7792,
       "gzip": 2808,
-      "css": 10649,
-      "cssGzip": 2447
+      "css": 10782,
+      "cssGzip": 2508
     },
     {
       "module": "marketing/Hero.js",
