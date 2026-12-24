@@ -153,6 +153,26 @@ describe('FeatureMatrix plan switch', () => {
     expect(narrow).toMatch(/display:none/);
   });
 
+  it('more than eight plans keep the feature column at its width on a phone: the narrow sizing needs the switch', () => {
+    const css = cssOf();
+    const narrow = css.slice(css.indexOf('@container'));
+    const shrink = rulesOf(narrow).filter((r) => /min-width:0/.test(r.body));
+    expect(shrink.length).toBeGreaterThan(0);
+    const many = Array.from({ length: 9 }, (_, i) => ({ id: `e${i}`, name: `Edition ${i + 1}` }));
+    const features = [
+      { name: 'Single sign-on with SAML', values: { e0: false, e8: true } },
+      { name: 'Audit log retention', values: { e0: '7 days', e8: '1 year' } },
+    ];
+    const cellsOf = (container) => [...container.querySelectorAll('thead th, th[scope="row"]')];
+    const reached = (container) => cellsOf(container).filter((cell) => shrink.some((r) => cell.matches(r.selector)));
+    const nine = render(<FeatureMatrix label="Editions" plans={many} features={features} />);
+    expect(nine.container.querySelector('.ef-matrix__switch')).toBeNull();
+    expect(reached(nine.container)).toEqual([]);
+    nine.unmount();
+    const three = render(<FeatureMatrix label="Plans" plans={PLANS} features={FEATURES} />);
+    expect(reached(three.container).length).toBe(cellsOf(three.container).length);
+  });
+
   it('one plan draws no switch', () => {
     render(<FeatureMatrix label="Plan" plans={[PLANS[0]]} features={FEATURES} />);
     expect(screen.queryByRole('radiogroup')).toBeNull();

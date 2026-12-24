@@ -16,8 +16,8 @@ The CSS column is the component's stylesheet, `<group>/<Name>.css`, with the sty
 | `@efolusi/meridian` | 390.1 kB | 92.2 kB |
 | `icons/IconNames.js` | 44.7 kB | 6.9 kB |
 | `dist/base.css` | 51.9 kB | 12.7 kB |
-| `dist/components.css` | 331.3 kB | 46.7 kB |
-| `_ds_bundle.js` | 1103.3 kB | 206.0 kB |
+| `dist/components.css` | 331.6 kB | 46.7 kB |
+| `_ds_bundle.js` | 1103.5 kB | 206.1 kB |
 
 The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the zero-build CDN bundle, which also carries each component's CSS. `dist/base.css` is the tokens, the fonts and the base layer, with their imports. The JavaScript is minified; the CSS and the CDN bundle are measured as shipped.
 
@@ -131,7 +131,7 @@ The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the
 | `icons/Icon.js` | Icon | 1.6 kB | 0.9 kB | 0.0 kB | 0.1 kB |
 | `marketing/Counter.js` | Counter | 1.9 kB | 0.9 kB | 0.3 kB | 0.2 kB |
 | `marketing/FeatureCard.js` | FeatureGrid, FeatureCard | 3.3 kB | 1.5 kB | 4.8 kB | 1.2 kB |
-| `marketing/FeatureMatrix.js` | FeatureMatrix | 7.6 kB | 2.7 kB | 10.2 kB | 2.3 kB |
+| `marketing/FeatureMatrix.js` | FeatureMatrix | 7.6 kB | 2.7 kB | 10.4 kB | 2.4 kB |
 | `marketing/Hero.js` | Hero, HeroAccent | 1.6 kB | 0.7 kB | 3.2 kB | 1.1 kB |
 | `marketing/IntegrationGrid.js` | IntegrationGrid | 20.2 kB | 6.5 kB | 30.1 kB | 6.1 kB |
 | `marketing/LanguageSwitch.js` | LanguageSwitch | 1.4 kB | 0.7 kB | 1.4 kB | 0.5 kB |

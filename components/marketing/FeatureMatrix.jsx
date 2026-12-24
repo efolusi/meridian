@@ -56,8 +56,10 @@ const CSS = `
 @container ef-matrix (max-width:40rem){
 .ef-matrix__switch{display:block}
 .ef-matrix__scroll{max-height:none}
-.ef-matrix__table thead th{min-width:0}
-.ef-matrix__table th[scope="row"]{min-width:0;max-width:none;inline-size:55%}
+/* One plan beside the first column only when the switch is there; with more than eight plans the table keeps its
+   column widths and scrolls sideways. */
+.ef-matrix:has(.ef-matrix__switch) .ef-matrix__table thead th{min-width:0}
+.ef-matrix:has(.ef-matrix__switch) .ef-matrix__table th[scope="row"]{min-width:0;max-width:none;inline-size:55%}
 .ef-matrix:has(.ef-matrix__switch input[value="0"]:checked) .ef-matrix__table [data-plan]:not([data-plan="0"]){display:none}
 .ef-matrix:has(.ef-matrix__switch input[value="1"]:checked) .ef-matrix__table [data-plan]:not([data-plan="1"]){display:none}
 .ef-matrix:has(.ef-matrix__switch input[value="2"]:checked) .ef-matrix__table [data-plan]:not([data-plan="2"]){display:none}
