@@ -216,3 +216,35 @@ describe('FeatureMatrix layout', () => {
     expect(screen.getByText('Nothing to compare yet.')).toBeTruthy();
   });
 });
+
+// Channels or integrations side by side are many columns: compact sizes each to its words, so 11 fit a 75rem page.
+describe('FeatureMatrix size="compact"', () => {
+  const plans = Array.from({ length: 11 }, (_, i) => ({ id: `c${i}`, name: `C${i}` }));
+  const features = [{ name: 'Post', values: Object.fromEntries(plans.map((p, i) => [p.id, i < 4 ? true : 'soon'])) }];
+
+  it('marks the root and draws a Coming soon cell as a clock with its words for screen readers', () => {
+    const { container } = render(<FeatureMatrix label="Channels" size="compact" plans={plans} features={features} />);
+    expect(container.querySelector('[data-slot="feature-matrix"]').dataset.size).toBe('compact');
+    const soon = container.querySelector('td[data-value="soon"]');
+    expect(soon.querySelector('.ef-badge')).toBeNull();
+    expect(soon.querySelector('[data-slot="icon"]')).not.toBeNull();
+    expect(soon.querySelector('.ef-matrix__sr').textContent).toBe('Coming soon');
+    render(<FeatureMatrix label="Kanal" lang="id" size="compact" plans={plans} features={features} />);
+    expect(screen.getAllByText('Segera hadir').length).toBeGreaterThan(0);
+  });
+
+  it('the default keeps the 8rem columns and the Coming soon badge', () => {
+    const { container } = render(<FeatureMatrix label="Channels" plans={plans} features={features} />);
+    expect(container.querySelector('[data-slot="feature-matrix"]').dataset.size).toBeUndefined();
+    expect(container.querySelector('td[data-value="soon"] .ef-badge')).not.toBeNull();
+  });
+
+  // 8rem row header + 11 columns of 4.5rem is 57.5rem, under the 75rem content of a 1440px page; at 8rem it is 98rem.
+  it('the compact columns are 4.5rem at least, with an 8rem row header', () => {
+    const css = cssOf();
+    const head = rulesOf(css).find((r) => r.selector === '.ef-matrix[data-size="compact"] .ef-matrix__table thead th');
+    expect(head.body).toContain('min-width:4.5rem');
+    const row = rulesOf(css).find((r) => r.selector === '.ef-matrix[data-size="compact"] .ef-matrix__table th[scope="row"]');
+    expect(row.body).toContain('min-width:8rem');
+  });
+});

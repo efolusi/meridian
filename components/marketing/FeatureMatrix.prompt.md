@@ -23,4 +23,10 @@ Where the matrix is narrower than 40rem it shows one plan at a time beside the f
 <FeatureMatrix label="Bandingkan paket" lang="id" plans={plans} groups={groups} features={features} />
 ```
 
-Highlight no plan as "most popular": the table compares, the page around it recommends. `labels` changes any built-in word (`feature`, `plan`, `yes`, `no`, `empty`).
+Highlight no plan as "most popular": the table compares, the page around it recommends. `labels` changes any built-in word (`feature`, `plan`, `yes`, `no`, `soon`, `empty`).
+
+With many plans, such as channels or integrations side by side, pass `size="compact"`: each column takes the width of its words (4.5rem at least) in smaller type, so 11 plans fit a 75rem page where the default 8rem columns fit 8. A Coming soon cell is then a clock, with "Coming soon" for screen readers; show a legend beside the table for sighted readers (a check, a clock and a dash, with their words).
+
+```jsx
+<FeatureMatrix label="Capabilities by channel" size="compact" plans={channels} features={capabilities} />
+```
