@@ -2048,6 +2048,7 @@ Compact status or category label.
 <Badge variant="warning">Degraded</Badge>
 <Badge variant="soon" />
 <Badge variant="soon-accent" size="page" />
+<Badge variant="soon-quiet" />
 <Badge variant="success" size="page">Free</Badge>
 <Badge asChild variant="link"><a href="/updates">Updates</a></Badge>
 ```
@@ -2064,7 +2065,10 @@ increased-contrast tables. A part of a product that is not built yet keeps its
 place with `variant="soon"`: it says "Coming soon" when it has no children and
 "Segera hadir" with `lang="id"`; a page writes neither itself, and on a toned `FeatureCard`,
 `PostCard` or `Section` band it takes the edge and ink of that tone. `soon-accent` is the same mark filled: the accent tint (`--accent-subtle`), its
-edge and its ink; it keeps that ground and ink on any card or band. Beside a card title, pass either one as the `badge` of a `FeatureCard`.
+edge and its ink; it keeps that ground and ink on any card or band. `soon-quiet` is the same mark for dense cards and
+grids, where many marks sit in one view: a dashed edge, the secondary ink and medium weight, also at `size="page"`; on a
+toned card or band it takes the edge and ink of that tone, as `soon` does. Its words hold 4.5:1 on every surface in
+light, dark and both increased-contrast tables. Beside a card title, pass any of the three as the `badge` of a `FeatureCard`.
 
 On a product page, pass `size="page"` to every badge: 24px tall with semibold words, 10px at the sides
 (`--space-2-5`) and an icon 6px from the words (`--space-1-5`), the badge of the approved product pages. A filled
@@ -2086,8 +2090,10 @@ Compose icons as children with `data-icon="inline-start"` or
  * `accent` is the soft copper tint (`--accent-subtle`). `warning` is the amber status tint (Degraded, Needs attention).
  * `soon` marks a part that is not built yet; it says "Coming soon" when it has no children ("Segera hadir" with `lang="id"`), and takes the ink of the
  * toned card or band that holds it. `soon-accent` is the same mark filled: the accent tint (`--accent-subtle`), its edge and its ink.
+ * `soon-quiet` is the same mark for dense cards and grids: a dashed edge and the secondary ink, medium weight; on a toned card or band it
+ * takes that tone's edge and ink, as `soon` does.
  */
-export type BadgeVariant = 'default' | 'secondary' | 'danger' | 'outline' | 'ghost' | 'link' | 'solid' | 'success' | 'brand' | 'accent' | 'warning' | 'soon' | 'soon-accent';
+export type BadgeVariant = 'default' | 'secondary' | 'danger' | 'outline' | 'ghost' | 'link' | 'solid' | 'success' | 'brand' | 'accent' | 'warning' | 'soon' | 'soon-accent' | 'soon-quiet';
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   /** @default 'default' */
@@ -4260,7 +4266,7 @@ On a product's marketing page, use the card tones `cocoa`, `copper`, `sand` and 
 
 A `CodeBlock` or a `Terminal` inside a card of any tone keeps its own dark surface and inks, in light and dark. Such a card takes no `href`: a link around the copy button is not valid. A `Badge` in a card keeps its own width.
 
-A card for a part that is not built yet keeps its place and says so: pass `badge={<Badge variant="soon" size="page" />}` (or `variant="soon-accent"` for the filled mark). The mark sits in a row with the icon, at the end, above the title, and takes the edge and ink of the card tone, or of the `Section` band that holds a plain card. Without `badge` the card draws as before.
+A card for a part that is not built yet keeps its place and says so: pass `badge={<Badge variant="soon" size="page" />}` (or `variant="soon-accent"` for the filled mark, `variant="soon-quiet"` for the dashed mark of a dense grid). The mark sits in a row with the icon, at the end, above the title, and takes the edge and ink of the card tone, or of the `Section` band that holds a plain card. Without `badge` the card draws as before.
 
 ```jsx
 <FeatureCard icon="smartphone" title="Approve from your phone" body="Your phone shows the command; you allow it once." badge={<Badge variant="soon" />} />

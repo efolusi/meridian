@@ -135,7 +135,11 @@ describe('Badge variant="soon-quiet"', () => {
 
   it('takes the edge and ink of each toned card and band, as the outline mark does', () => {
     const rules = [
-      ['components/marketing/FeatureCard.jsx', '.ef-feature-card', ['cocoa', 'copper', 'sand', 'olive', 'peach', 'band', 'amber']],
+      [
+        'components/marketing/FeatureCard.jsx',
+        '.ef-feature-card',
+        ['cocoa', 'copper', 'sand', 'olive', 'peach', 'band', 'amber'],
+      ],
       ['components/marketing/PostCard.jsx', '.ef-postcard', ['cocoa', 'copper', 'sand', 'olive']],
       ['components/marketing/Section.jsx', '.ef-section', ['band-dark', 'band-strong', 'band']],
     ];
