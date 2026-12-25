@@ -13,10 +13,13 @@ describe('docs site theme', () => {
     }
   });
 
-  it('marks its header button as a theme toggle and keeps no theme logic of its own', () => {
+  it('draws its header tools with the shared SiteHeaderTools and keeps no theme logic of its own', () => {
+    const tools = readFileSync('site/HeaderTools.jsx', 'utf8');
+    expect(tools).toMatch(/SiteHeaderTools/);
     for (const page of pages) {
       const src = readFileSync(`site/${page}`, 'utf8');
-      expect(src, page).toMatch(/data-slot="theme-toggle" class="site-theme"/);
+      expect(src, page).toContain('<x-import component="HeaderTools" from="./HeaderTools.jsx"');
+      expect(src, page).not.toMatch(/class="site-(theme|lang|gh)/);
       expect(src, page).not.toMatch(/EfSiteTheme|efolusi-site-theme|toggleTheme/);
     }
   });

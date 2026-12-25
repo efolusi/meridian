@@ -7,40 +7,18 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { act, fireEvent, render } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { SiteHeader } from '../components/marketing/SiteHeader.jsx';
-import { LanguageSwitch } from '../components/marketing/LanguageSwitch.jsx';
 import { init } from '../browser/marketing.js';
 
 const links = [
   { label: 'Docs', href: '#docs', current: true },
   { label: 'Pricing', href: '#pricing' },
 ];
-const languages = [
-  { code: 'id', label: 'ID', href: '#id', name: 'Bahasa Indonesia' },
-  { code: 'en', label: 'EN', href: '#en', name: 'English' },
-];
-const header = (extra = {}) => (
-  <SiteHeader
-    brand="Komando"
-    links={links}
-    languageSwitch={<LanguageSwitch current="en" languages={languages} />}
-    themeToggle={
-      <button type="button" data-slot="theme-toggle">
-        Dark
-      </button>
-    }
-    actions={
-      <>
-        <button type="button" className="ef-btn">
-          Sign in
-        </button>
-        <a className="ef-btn" href="#start">
-          Start free
-        </a>
-      </>
-    }
-    {...extra}
-  />
-);
+const tools = {
+  language: { code: 'id', href: '#id' },
+  github: '#github',
+  primary: { label: 'Start free', href: '#start' },
+};
+const header = (extra = {}) => <SiteHeader brand="Komando" links={links} tools={tools} {...extra} />;
 const css = () => document.getElementById('ef-css-site-header').textContent;
 // the CSS of the phone width (the media block) and what is outside it
 const narrow = () => {
@@ -66,23 +44,22 @@ afterEach(() => {
 });
 
 describe('the panel is a labelled navigation over the page, not a dialog', () => {
-  it('holds the links in a nav named Menu, then the actions, then a labelled settings group', () => {
+  it('holds the links in a nav named Menu, then the primary action, then the header tools without the primary', () => {
     const { container } = render(header());
     const panel = container.querySelector('.ef-site-header__panel');
     expect([...panel.children].map((c) => c.className)).toEqual([
       'ef-site-header__panel-nav',
       'ef-site-header__panel-actions',
-      'ef-site-header__panel-settings',
+      'ef-header-tools',
     ]);
     expect(panel.querySelector('nav').getAttribute('aria-label')).toBe('Menu');
-    const group = panel.querySelector('[role="group"]');
-    expect(group.getAttribute('aria-label')).toBe('Settings');
-    expect([...group.querySelectorAll('.ef-site-header__setting-label')].map((l) => l.textContent)).toEqual([
-      'Language',
-      'Theme',
+    expect(panel.querySelector('.ef-site-header__panel-actions a').textContent).toBe('Start free');
+    const row = panel.querySelector('.ef-header-tools');
+    expect([...row.children].map((c) => c.getAttribute('data-slot') || c.className)).toEqual([
+      'header-language',
+      'theme-toggle',
+      'ef-header-tools__button ef-header-tools__github',
     ]);
-    expect(group.querySelector('[data-slot="language-switch"]')).toBeTruthy();
-    expect(group.querySelector('[data-slot="theme-toggle"]')).toBeTruthy();
     expect(panel.hasAttribute('role')).toBe(false);
     expect(panel.hasAttribute('aria-modal')).toBe(false);
   });
@@ -94,36 +71,28 @@ describe('the panel is a labelled navigation over the page, not a dialog', () =>
     expect(panel.nextElementSibling.getAttribute('aria-hidden')).toBe('true');
   });
 
-  it('shows the theme slot in the bar and in the settings group, and draws no settings group when there is nothing for it', () => {
-    const { container, rerender } = render(header());
-    expect(container.querySelector('.ef-site-header__actions [data-slot="theme-toggle"]')).toBeTruthy();
-    rerender(<SiteHeader brand="Komando" links={links} />);
-    expect(container.querySelector('.ef-site-header__panel-settings')).toBeNull();
+  it('draws the theme button in the bar and in the menu even with no tools, and no primary row without a primary', () => {
+    const { container } = render(<SiteHeader brand="Komando" links={links} />);
+    expect(container.querySelectorAll('[data-slot="theme-toggle"]')).toHaveLength(2);
     expect(container.querySelector('.ef-site-header__panel-actions')).toBeNull();
+    expect(container.querySelector('[data-slot="header-language"]')).toBeNull();
+    expect(container.querySelector('.ef-header-tools__github')).toBeNull();
   });
 
-  it('names the settings group and the close button in Indonesian', () => {
+  it('names the menu, its close button and the theme button in Indonesian', () => {
     const { container, getByRole } = render(header({ lang: 'id' }));
-    expect(container.querySelector('[role="group"]').getAttribute('aria-label')).toBe('Pengaturan');
-    expect([...container.querySelectorAll('.ef-site-header__setting-label')].map((l) => l.textContent)).toEqual([
-      'Bahasa',
-      'Tema',
-    ]);
+    expect(container.querySelector('.ef-site-header__panel nav').getAttribute('aria-label')).toBe('Menu');
+    expect(
+      container.querySelector('.ef-site-header__panel [data-slot="theme-toggle"]').getAttribute('aria-label'),
+    ).toMatch(/^Ganti ke tema /);
     fireEvent.click(getByRole('button', { name: 'Menu' }));
     expect(getByRole('button', { name: 'Tutup menu' }).getAttribute('aria-expanded')).toBe('true');
   });
 
-  it('lets labels override the new names', () => {
-    const { container, getByRole } = render(
-      header({ labels: { close: 'Sluit', settings: 'Instellingen', language: 'Taal', theme: 'Thema' } }),
-    );
-    fireEvent.click(getByRole('button', { name: 'Menu' }));
+  it('lets labels override the names', () => {
+    const { getByRole } = render(header({ labels: { menu: 'Navigatie', close: 'Sluit' } }));
+    fireEvent.click(getByRole('button', { name: 'Navigatie' }));
     expect(getByRole('button', { name: 'Sluit' })).toBeTruthy();
-    expect(container.querySelector('[role="group"]').getAttribute('aria-label')).toBe('Instellingen');
-    expect([...container.querySelectorAll('.ef-site-header__setting-label')].map((l) => l.textContent)).toEqual([
-      'Taal',
-      'Thema',
-    ]);
   });
 });
 
@@ -149,21 +118,20 @@ describe('the CSS: over the page on a phone, nothing changes on a desktop', () =
     expect(outside).toContain('.ef-site-header__panel{display:none}');
     expect(outside).toContain('.ef-site-header__scrim{display:none}');
     expect(outside).not.toMatch(/position:absolute/);
-    expect(outside).not.toContain('.ef-site-header__setting');
     expect(outside).not.toContain('.ef-site-header__panel-actions');
     render(header());
     const { inside } = narrow();
-    expect(inside).toContain('.ef-site-header__nav,.ef-site-header__actions{display:none}');
+    expect(inside).toContain('.ef-site-header__nav,.ef-site-header__inner>.ef-header-tools{display:none}');
   });
 
-  it('lays the links out as 44px rows, the actions as full-width large buttons with the primary on top, the settings as 56px rows', () => {
+  it('lays the links out as 44px rows, the primary as a full-width large button, the tools as a row that may wrap', () => {
     const { inside } = narrow();
     expect(inside).toMatch(/\.ef-site-header__panel \.ef-site-header__link\{min-height:var\(--tap-min\)/);
-    expect(inside).toMatch(/\.ef-site-header__panel-actions\{[^}]*flex-direction:column-reverse/);
     expect(inside).toMatch(
-      /\.ef-site-header__panel-actions \.ef-btn:not\(\.ef-btn--link\)\{width:100%;[^}]*min-height:var\(--control-h-lg\)/,
+      /\.ef-site-header__panel-actions \.ef-btn\{width:100%;[^}]*min-height:var\(--control-h-lg\)/,
     );
-    expect(inside).toMatch(/\.ef-site-header__setting\{[^}]*min-height:calc\(var\(--tap-min\) \+ var\(--space-3\)\)/);
+    expect(inside).toContain('.ef-site-header__panel .ef-header-tools{flex-wrap:wrap}');
+    expect(inside).toMatch(/\.ef-site-header__menu\{display:inline-flex;margin-inline-start:auto\}/);
   });
 
   it('opens and closes at once: the panel and the scrim have no animation, so reduced motion has nothing to stop', () => {
@@ -189,8 +157,9 @@ const steps = {
   scrim: (root) => fireEvent.click(root.querySelector('.ef-site-header__scrim')),
   link: (root) => fireEvent.click(root.querySelector('.ef-site-header__panel-nav a:nth-child(2)')),
   action: (root) => fireEvent.click(root.querySelector('.ef-site-header__panel-actions a')),
-  switch: (root) => fireEvent.click(root.querySelector('.ef-site-header__panel-settings button')),
-  language: (root) => fireEvent.click(root.querySelector('.ef-site-header__panel-settings a[hreflang]')),
+  switch: (root) => fireEvent.click(root.querySelector('.ef-site-header__panel [data-slot="theme-toggle"]')),
+  language: (root) => fireEvent.click(root.querySelector('.ef-site-header__panel [data-slot="header-language"]')),
+  github: (root) => fireEvent.click(root.querySelector('.ef-site-header__panel .ef-header-tools__github')),
   tabOut: (root) => {
     const outside = document.createElement('button');
     document.body.append(outside);
@@ -224,7 +193,7 @@ const run = (mode, sequence) => {
 };
 
 describe('opening and closing', () => {
-  const closes = ['escape', 'scrim', 'link', 'action', 'language'];
+  const closes = ['escape', 'scrim', 'link', 'action', 'language', 'github'];
   it.each(closes)('closes with %s, gives focus back to the menu button and puts the menu name back', (how) => {
     const log = run('react', ['open', how]);
     expect(log[0]).toEqual({ expanded: 'false', name: 'Menu', open: false, focus: 'BODY' });
@@ -243,7 +212,7 @@ describe('opening and closing', () => {
     expect(run('react', ['open'])[1].focus).toBe('panel:Docs');
   });
 
-  it('keeps the menu open when a switch of the settings group is used', () => {
+  it('keeps the menu open when the theme button is used', () => {
     const log = run('react', ['open', 'switch']);
     expect(log[2].expanded).toBe('true');
     expect(log[2].open).toBe(true);
@@ -268,6 +237,7 @@ describe('browser/marketing.js gives the same states as the React component', ()
     ['open', 'link'],
     ['open', 'action'],
     ['open', 'language'],
+    ['open', 'github'],
     ['open', 'open'],
     ['open', 'switch'],
     ['open', 'tabOut'],

@@ -1,28 +1,28 @@
 'use client';
 import React from 'react';
-import { injectEfCss, isElementOfType, renderLink, safeHref } from '../runtime/runtime.jsx';
-import { LanguageSwitch } from './LanguageSwitch.jsx';
-import { ThemeToggle } from './ThemeToggle.jsx';
+import { injectEfCss, renderLink, safeHref } from '../runtime/runtime.jsx';
+import { SiteHeaderTools } from './SiteHeaderTools.jsx';
+import { Button } from '../forms/Button.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { SkipLink } from '../navigation/SkipLink.jsx';
 import { menuGlyph, xGlyph } from '../runtime/glyphs.jsx';
 
-// The header of a marketing site. Products put their own account entry, theme
-// control and main call to action in `actions`; Meridian fetches nothing.
+// The header of a marketing site: the brand, the links, the header tools (language, theme, GitHub, the one primary
+// action, given as data in `tools`) and a phone menu. Meridian fetches nothing.
 const CSS = `
 .ef-site-header{position:sticky;inset-block-start:0;z-index:var(--z-sticky);background:var(--surface-page);border-bottom:1px solid transparent;transition:border-color var(--dur-fast) var(--ease-enter)}
 .ef-site-header[data-scrolled]{border-bottom-color:var(--border-default)}
 .ef-site-header__inner{display:flex;align-items:center;gap:var(--space-6);width:100%;max-width:var(--container-max);min-height:calc(var(--control-h-lg) + var(--space-4));margin-inline:auto;padding-inline:var(--space-6)}
 .ef-site-header__brand{display:inline-flex;align-items:center;gap:var(--space-2);min-height:var(--tap-min);color:var(--text-primary);font-family:var(--font-display);font-size:var(--text-lg);font-weight:var(--weight-bold);text-decoration:none}
-.ef-site-header__nav{display:flex;align-items:center;gap:var(--space-1);margin-inline-end:auto}
+.ef-site-header__nav{display:flex;align-items:center;gap:var(--space-1)}
+.ef-site-header__inner>.ef-header-tools{margin-inline-start:auto}
 /* The wordmark stands 32px (--space-8) clear of what follows it; the bar's own gap is 24px. */
 .ef-site-header__inner>.ef-site-header__brand{margin-inline-end:calc(var(--space-8) - var(--space-6))}
 .ef-site-header__link{display:inline-flex;align-items:center;min-height:var(--tap-min);padding-inline:var(--space-3);border-radius:var(--radius-full);color:var(--text-secondary);font-size:var(--text-md);font-weight:var(--weight-medium);text-decoration:none;transition:background var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter)}
 @media (hover:hover){.ef-site-header__link:hover{background:var(--surface-sunken);color:var(--text-primary)}}
 .ef-site-header__link[aria-current="page"]{color:var(--text-primary);background:var(--surface-sunken)}
 .ef-site-header__brand:focus-visible,.ef-site-header__link:focus-visible,.ef-site-header__menu:focus-visible{outline:none;box-shadow:var(--focus-ring)}
-.ef-site-header__actions{display:flex;align-items:center;gap:var(--space-2)}
-.ef-site-header__menu{display:none;align-items:center;justify-content:center;width:var(--control-h-md);height:var(--control-h-md);padding:0;border:0;border-radius:var(--radius-full);background:transparent;color:var(--text-primary);cursor:pointer}
+.ef-site-header__menu{display:none;align-items:center;justify-content:center;flex:none;box-sizing:border-box;width:var(--tap-min);height:var(--tap-min);padding:0;border:1px solid var(--border-strong);border-radius:var(--radius-md);background:transparent;color:var(--text-primary);cursor:pointer}
 @media (hover:hover){.ef-site-header__menu:hover{background:var(--surface-sunken)}}
 .ef-site-header__menu:active{background:var(--state-pressed)}
 .ef-site-header__menu [data-icon="x"]{display:none}
@@ -31,7 +31,9 @@ const CSS = `
 .ef-site-header__panel{display:none}
 .ef-site-header__scrim{display:none}
 @media (max-width:860px){
-  .ef-site-header__nav,.ef-site-header__actions{display:none}
+  /* The bar keeps the brand and the menu button: four 44px tools beside a wordmark do not fit a 320px screen. The tools move into
+     the menu: the links, the primary action as a full-width button, then the same boxed buttons in one row. */
+  .ef-site-header__nav,.ef-site-header__inner>.ef-header-tools{display:none}
   .ef-site-header__menu{display:inline-flex;margin-inline-start:auto}
   /* The open menu lies over the page under the bar and moves nothing: the panel is out of the flow, a scrim dims the page below it,
      and the page behind it does not scroll (its scroll position stays). Above 860px none of this applies, so a window widened while
@@ -41,13 +43,9 @@ const CSS = `
   .ef-site-header__panel[data-open]~.ef-site-header__scrim{display:block;position:absolute;z-index:0;inset-inline:0;inset-block-start:100%;block-size:100vh;block-size:100dvh;background:var(--overlay-scrim)}
   .ef-site-header__panel-nav{display:flex;flex-direction:column;gap:var(--space-1)}
   .ef-site-header__panel .ef-site-header__link{min-height:var(--tap-min);padding-inline:var(--space-2);border-radius:var(--radius-sm)}
-  /* The actions are full-width buttons, large; the primary one comes first, as in the footer of a Dialog on a phone. */
-  .ef-site-header__panel-actions{display:flex;flex-direction:column-reverse;gap:var(--space-3)}
-  .ef-site-header__panel-actions .ef-btn:not(.ef-btn--link){width:100%;height:auto;min-height:var(--control-h-lg);padding-inline:var(--space-5);font-size:var(--text-lg)}
-  .ef-site-header__panel-settings{display:flex;flex-direction:column;border-block-start:1px solid var(--border-default)}
-  .ef-site-header__setting{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);min-height:calc(var(--tap-min) + var(--space-3));border-block-end:1px solid var(--border-default)}
-  .ef-site-header__setting:last-child{border-block-end:0}
-  .ef-site-header__setting-label{color:var(--text-primary);font-size:var(--text-md);font-weight:var(--weight-medium)}
+  .ef-site-header__panel .ef-header-tools{flex-wrap:wrap}
+  .ef-site-header__panel-actions{display:flex;flex-direction:column}
+  .ef-site-header__panel-actions .ef-btn{width:100%;height:auto;min-height:var(--control-h-lg);padding-inline:var(--space-5);font-size:var(--text-lg)}
 }
 @media (prefers-reduced-motion:reduce){.ef-site-header,.ef-site-header__link{transition:none}}
 `;
@@ -58,42 +56,14 @@ const LABELS = {
     close: 'Close menu',
     skip: 'Skip to content',
     nav: 'Main',
-    settings: 'Settings',
-    language: 'Language',
-    theme: 'Theme',
   },
   id: {
     menu: 'Menu',
     close: 'Tutup menu',
     skip: 'Lewati ke konten',
     nav: 'Utama',
-    settings: 'Pengaturan',
-    language: 'Bahasa',
-    theme: 'Tema',
   },
 };
-// A ThemeToggle or a LanguageSwitch passed in `actions` (how the docs told consumers to do it) is a setting: it is drawn in the settings
-// group like the same element passed in its own slot, not among the buttons. The slot given wins; any other element stays in `actions`.
-function takeSettings(actions, { languageSwitch, themeToggle }) {
-  const taken = {};
-  const rest = [];
-  const walk = (node) =>
-    React.Children.toArray(node).forEach((child) => {
-      if (React.isValidElement(child) && child.type === React.Fragment) return walk(child.props.children);
-      if (!themeToggle && !taken.themeToggle && isElementOfType(child, ThemeToggle)) taken.themeToggle = child;
-      else if (!languageSwitch && !taken.languageSwitch && isElementOfType(child, LanguageSwitch))
-        taken.languageSwitch = child;
-      else rest.push(React.isValidElement(child) ? React.cloneElement(child, { key: `a${rest.length}` }) : child);
-      return undefined;
-    });
-  walk(actions);
-  if (!taken.themeToggle && !taken.languageSwitch) return { actions, languageSwitch, themeToggle };
-  return {
-    actions: rest.length ? rest : null,
-    languageSwitch: languageSwitch ?? taken.languageSwitch,
-    themeToggle: themeToggle ?? taken.themeToggle,
-  };
-}
 const FOCUSABLE = 'a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])';
 
 export const SiteHeader = React.forwardRef(function SiteHeader(
@@ -102,9 +72,7 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
     brandHref,
     brandLabel,
     links = [],
-    actions: actionsProp,
-    languageSwitch: languageSwitchProp,
-    themeToggle: themeToggleProp,
+    tools = {},
     linkComponent,
     lang = 'en',
     labels,
@@ -116,10 +84,6 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
 ) {
   injectEfCss('ef-css-site-header', CSS);
   const text = { ...(LABELS[lang] || LABELS.en), ...labels };
-  const { actions, languageSwitch, themeToggle } = takeSettings(actionsProp, {
-    languageSwitch: languageSwitchProp,
-    themeToggle: themeToggleProp,
-  });
   const [open, setOpen] = React.useState(false);
   const [scrolled, setScrolled] = React.useState(false);
   const panelId = React.useId();
@@ -171,11 +135,11 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
     rest.onBlur?.(e);
     if (open && e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) close(false);
   };
-  // Choosing a link or an action closes the menu; a switch of the settings group, or any theme toggle, keeps it open.
+  // Choosing a link, the language or the primary action closes the menu; the theme button keeps it open.
   const onPanelClick = (e) => {
     const el = e.target instanceof Element ? e.target : null;
     if (!el || el.closest('[data-slot="theme-toggle"]')) return;
-    if (el.closest('a[href]') || (el.closest('button') && !el.closest('.ef-site-header__panel-settings'))) close();
+    if (el.closest('a[href]') || el.closest('button')) close();
   };
   const navLinks = () =>
     links.map((l) =>
@@ -190,7 +154,7 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
         l.label,
       ),
     );
-  const hasSettings = Boolean(languageSwitch || themeToggle);
+  const primaryHref = tools.primary ? safeHref(tools.primary.href, { tel: true }) : undefined;
 
   return (
     <>
@@ -212,11 +176,13 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
           <nav className="ef-site-header__nav" aria-label={text.nav}>
             {navLinks()}
           </nav>
-          <div className="ef-site-header__actions" data-wrap-buttons="">
-            {languageSwitch}
-            {themeToggle}
-            {actions}
-          </div>
+          <SiteHeaderTools
+            language={tools.language}
+            github={tools.github}
+            primary={tools.primary}
+            lang={lang}
+            linkComponent={linkComponent}
+          />
           <button
             ref={menuRef}
             type="button"
@@ -243,27 +209,20 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
               {navLinks()}
             </nav>
           ) : null}
-          {actions ? (
+          {tools.primary ? (
             <div className="ef-site-header__panel-actions" data-wrap-buttons="">
-              {actions}
+              {linkComponent && primaryHref !== undefined ? (
+                <Button asChild size="lg">
+                  {renderLink(linkComponent, { href: primaryHref }, tools.primary.label)}
+                </Button>
+              ) : (
+                <Button href={primaryHref} size="lg">
+                  {tools.primary.label}
+                </Button>
+              )}
             </div>
           ) : null}
-          {hasSettings ? (
-            <div className="ef-site-header__panel-settings" role="group" aria-label={text.settings}>
-              {languageSwitch ? (
-                <div className="ef-site-header__setting">
-                  <span className="ef-site-header__setting-label">{text.language}</span>
-                  {languageSwitch}
-                </div>
-              ) : null}
-              {themeToggle ? (
-                <div className="ef-site-header__setting">
-                  <span className="ef-site-header__setting-label">{text.theme}</span>
-                  {themeToggle}
-                </div>
-              ) : null}
-            </div>
-          ) : null}
+          <SiteHeaderTools language={tools.language} github={tools.github} lang={lang} />
         </div>
         <div
           className="ef-site-header__scrim"

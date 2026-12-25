@@ -98,10 +98,12 @@ describe('the Card header action', () => {
   });
 });
 
-describe('the SiteHeader actions', () => {
-  it('the header row and the menu panel both opt in', () => {
-    const { container } = render(<SiteHeader brand="Efolusi" actions={<Button>Ok</Button>} />);
-    expect(container.querySelector('.ef-site-header__actions').hasAttribute('data-wrap-buttons')).toBe(true);
+describe('the SiteHeader primary action', () => {
+  it('the header tools and the menu panel both opt in', () => {
+    const { container } = render(<SiteHeader brand="Efolusi" tools={{ primary: { label: 'Ok', href: '#ok' } }} />);
+    expect(container.querySelector('.ef-site-header__inner > .ef-header-tools').hasAttribute('data-wrap-buttons')).toBe(
+      true,
+    );
     expect(container.querySelector('.ef-site-header__panel-actions').hasAttribute('data-wrap-buttons')).toBe(true);
   });
 });

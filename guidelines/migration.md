@@ -23,6 +23,45 @@ Meridian keeps no legacy code. A rename or removal lands in one release, with no
 
 Guard reads imports, so it does not see components used as CDN globals (`window.Drawer`) or props passed through a spread (`<Drawer {...props}>`). Search for those by hand; the development warning still catches them at runtime.
 
+## v2.21.0
+
+### SiteHeader takes its tools as data
+
+Every site drew its own header controls in its own order and size: a text link or a pill for the language, a bordered or bare theme button, GitHub with or without a label, 36, 40 or 44 px. `SiteHeader` now draws one set from data, `tools`, in one order (language, theme, GitHub, the primary action), boxed and 44 px. The free slots are removed: `actions`, `languageSwitch` and `themeToggle`, and the phone menu's settings group with its labels `settings`, `language` and `theme`.
+
+**Before.**
+
+```jsx
+<SiteHeader
+  brand={brand}
+  links={links}
+  languageSwitch={<LanguageSwitch current="en" languages={[{ code: 'id', label: 'ID', href: '/id/' }, { code: 'en', label: 'EN', href: '/en/' }]} />}
+  themeToggle={<ThemeToggle />}
+  actions={<Button shape="pill" size="sm" href="/download">Download</Button>}
+/>
+```
+
+**After.**
+
+```jsx
+<SiteHeader
+  lang="en"
+  brand={brand}
+  links={links}
+  tools={{
+    language: { code: 'id', href: '/id/' }, // the language the button switches to
+    github: 'https://github.com/efolusi/<repository>', // leave out when there is none
+    primary: { label: 'Download', href: '/download' },
+  }}
+/>
+```
+
+The theme button needs no data: it is always drawn, with the labels of `lang`. The language button shows the code it switches to, so an English page passes `id`. A site that had more than one action keeps its one primary action; a second action such as a sign-in link moves into the page or the `links`.
+
+The phone menu changes with it: it shows the links, then the primary action as a full-width button, then the language, theme and GitHub buttons in one row. A page that styled `.ef-site-header__actions`, `.ef-site-header__panel-settings` or `.ef-site-header__setting` drops those rules. `ThemeToggle` used on its own keeps its look; its tooltip now names the action ("Switch to dark theme"), as its accessible name did.
+
+**Mechanical fix.** No Guard rule. TypeScript flags the removed props. In plain JavaScript, search for `languageSwitch=`, `themeToggle=` and `actions=` on `SiteHeader`.
+
 ## v2.18.0
 
 ### An icon name draws only under IconNames (npm package)

@@ -1503,6 +1503,10 @@
       "sourcePath": "components/marketing/SiteHeader.jsx"
     },
     {
+      "name": "SiteHeaderTools",
+      "sourcePath": "components/marketing/SiteHeaderTools.jsx"
+    },
+    {
       "name": "Skeleton",
       "sourcePath": "components/data/Skeleton.jsx"
     },

@@ -2,7 +2,7 @@
 
 The entire design system in one file, generated from llms.txt, components/*/, and tokens/*.css by scripts/build_llms.py. Do not edit by hand. The short map of the repository is /llms.txt.
 
-> Meridian is a general-purpose open-source design system by Efolusi: 142 accessible React components, 398 design tokens (light, dark, compact), blocks, charts, and full example apps, served browser-native with zero build step. Apache-2.0 licensed.
+> Meridian is a general-purpose open-source design system by Efolusi: 143 accessible React components, 398 design tokens (light, dark, compact), blocks, charts, and full example apps, served browser-native with zero build step. Apache-2.0 licensed.
 
 Live docs: https://meridian.efolusi.com · Source: https://github.com/efolusi/meridian · License: Apache-2.0
 
@@ -34,7 +34,7 @@ Dark mode: set data-theme="dark" on any subtree. Compact density: data-density="
 
 ## Components
 
-142 components across 13 groups: ai, code, data, dates, display, feedback, files, finance, forms, icons, marketing, navigation, overlay. Each entry lists the component's public exports, its usage guidance (.prompt.md), and its typed props interface (.d.ts).
+143 components across 13 groups: ai, code, data, dates, display, feedback, files, finance, forms, icons, marketing, navigation, overlay. Each entry lists the component's public exports, its usage guidance (.prompt.md), and its typed props interface (.d.ts).
 
 ### ai
 
@@ -3301,7 +3301,7 @@ A band is the brand-colour section (`Section tone="band"`): cream in light, dark
 </Section>
 ```
 
-A Button stays on one line everywhere by default. A container that holds actions can set `data-wrap-buttons` on itself: a Button inside then wraps a label wider than the row, keeping its size height as the minimum, and a short label does not move. `AlertAction`, `CardFooter`, `CardAction`, `ItemActions`, `AlertDialogFooter`, `DialogFooter` (so `DrawerFooter` and `SheetFooter` too), the actions of `Hero` and the actions of `SiteHeader` set it; set it on your own action row for the same behaviour.
+A Button stays on one line everywhere by default. A container that holds actions can set `data-wrap-buttons` on itself: a Button inside then wraps a label wider than the row, keeping its size height as the minimum, and a short label does not move. `AlertAction`, `CardFooter`, `CardAction`, `ItemActions`, `AlertDialogFooter`, `DialogFooter` (so `DrawerFooter` and `SheetFooter` too), the actions of `Hero` and the primary action in the `SiteHeader` phone menu set it; set it on your own action row for the same behaviour.
 
 ```ts
 import type { IconSource } from '../icons/Icon.jsx';
@@ -4560,7 +4560,7 @@ Group: marketing · Source: /components/marketing/LanguageSwitch.jsx · Exports:
 
 The language switch of every Efolusi site: one short code per language (ID, EN), each a link to the same page in that language.
 
-Put it in the `languageSwitch` slot of `SiteHeader` (the theme button goes in its `themeToggle` slot), or in the language slot of `SiteFooter`. It lives in the marketing group with the header and footer that hold it. Use it where a page can be read in more than one language.
+Put it in the language slot of `SiteFooter`. The header does not take it: `SiteHeader` draws one language button from `tools.language` (`SiteHeaderTools`). It lives in the marketing group with the header and footer that hold it. Use it where a page can be read in more than one language.
 
 Give every language its own `href` (the product knows the other URL; Meridian fetches and stores nothing). Each link carries `hreflang` and `lang` with the language's code, and an accessible name that spells the language in itself and ends with the visible code: `Bahasa Indonesia (ID)`, `English (EN)`, so a voice user can say "click ID". The language in use is marked `aria-current="true"` and is not a link: a link to the page you are on does nothing. Pass `name` for any code other than `en` and `id`.
 
@@ -4577,7 +4577,7 @@ Each target is 44px at a coarse pointer. At a fine pointer `size="md"` (default)
 />
 ```
 
-It renders plain `<a>` elements, as `SiteHeader` and `SiteFooter` do: a language change loads the page in the other language, so a full navigation is right. With Next.js, build each `href` from the locale route; `next/link` is not needed (and `SiteHeader`'s `linkComponent` does not draw it). `SiteHeader` renders `languageSwitch` twice (the bar and the phone menu), so the switch uses no `id`.
+It renders plain `<a>` elements, as `SiteFooter` does: a language change loads the page in the other language, so a full navigation is right. With Next.js, build each `href` from the locale route; `next/link` is not needed.
 
 On a site without React, copy the markup: `<nav class="ef-language-switch" data-size="md" aria-label="Language"><ul class="ef-language-switch__list"><li><span class="ef-language-switch__item" role="link" aria-disabled="true" aria-current="true" lang="id" aria-label="Bahasa Indonesia (ID)">ID</span></li><li><a class="ef-language-switch__item" href="/en/" hreflang="en" lang="en" aria-label="English (EN)">EN</a></li></ul></nav>`.
 
@@ -4891,31 +4891,37 @@ Group: marketing · Source: /components/marketing/SiteHeader.jsx · Exports: Sit
 
 # SiteHeader
 
-The header of every Efolusi product page. It brings the skip link, the brand, the primary links, the `languageSwitch`, `themeToggle` and `actions` slots, and a phone menu below 860px.
+The header of every Efolusi product page. It brings the skip link, the brand, the primary links, the header tools (`tools`) and a phone menu below 860px.
 
-On a phone the bar holds the brand and the menu button. The open menu lies over the page under the bar and moves nothing: a scrim (`--overlay-scrim`) dims the page below it, the page behind it does not scroll and keeps its scroll position, and a tap on the scrim, Escape, the close button (the menu button turns into an X and is named "Close menu") or choosing a link or an action closes it. Focus goes into the menu when it opens and back to the menu button when it closes. The menu is a navigation named "Menu" (`labels.menu`), not a dialog: Tab can leave it, and tabbing into the page closes it.
+`tools` is data, not markup, so every site draws the same controls in the same order at the same size: a boxed language button (a globe and the code of the language it switches to, ID or EN; the language's full name is its tooltip and, with the code after it, its accessible name), a boxed theme button (its tooltip names the action, such as "Switch to dark theme"), GitHub as an icon-only boxed button (name and tooltip "GitHub"), then the site's one primary action. Each control is 44px high. The theme button is always there; leave out `language` on a site in one language and `github` on a site without a repository. The wordmark stands 32px clear of the links beside it.
 
-The menu has three parts, top to bottom: the `links` as 44px rows; the `actions` as full-width large buttons, the one that comes last in `actions` (the primary) on top, as in the footer of a Dialog on a phone; and a group named "Settings" with a labelled row for the `languageSwitch` ("Language") and one for the `themeToggle` ("Theme"), each row 56px high. A switch in that group, such as the theme button, keeps the menu open. Set `lang="id"` for the Indonesian labels; `labels` overrides `menu`, `close`, `skip`, `nav`, `settings`, `language` and `theme`.
+On a phone (860px and below) the bar holds the brand and the menu button. The open menu lies over the page under the bar and moves nothing: a scrim (`--overlay-scrim`) dims the page below it, the page behind it does not scroll and keeps its scroll position, and a tap on the scrim, Escape, the close button (the menu button turns into an X and is named "Close menu") or choosing a link closes it. Focus goes into the menu when it opens and back to the menu button when it closes. The menu is a navigation named "Menu" (`labels.menu`), not a dialog: Tab can leave it, and tabbing into the page closes it.
 
-Meridian fetches nothing: the account entry and the main call to action go in `actions`, the `ThemeToggle` in `themeToggle` and a `LanguageSwitch` in `languageSwitch` (the same component the `SiteFooter` takes). Each slot renders twice, once in the bar and once in the menu (only one shows at a time), so put no `id` inside them and keep any state they need outside. A `ThemeToggle` or a `LanguageSwitch` you still pass in `actions` is found and drawn in the settings group as its own slot would be (the slot wins when both are given); an element of your own that is not one of them stays among the buttons, and one marked `data-slot="theme-toggle"` keeps the menu open when used. Mark the page you are on with `current`, give every link a real destination, and point `skipHref` at the page's `<main id>`.
+The menu shows, top to bottom: the `links` as 44px rows; the primary action as a full-width large button; then the language, theme and GitHub buttons in one row, the same boxed buttons as in the bar. The theme button keeps the menu open; the language button, GitHub and the primary action close it. Set `lang="id"` for the Indonesian labels; `labels` overrides `menu`, `close`, `skip` and `nav`.
 
-A client-routed site (Next.js, React Router) passes its router's link as `linkComponent`, so the brand link and the navigation links, in the bar and in the phone menu, keep client navigation: `<SiteHeader linkComponent={Link} … />` with `import Link from 'next/link'`. It receives the props of an `<a>` (`href`, `className`, `aria-current`, `aria-label`, `children`) and renders the `<a>`. Without it every link is a plain `<a>`, as before. The skip link, the `languageSwitch` and the `actions` are not drawn by it: the skip link is a hash jump, a language change loads the page in the other language, and the `actions` are yours. Choosing a link made by the component closes the phone menu like any link.
+Meridian fetches nothing. Mark the page you are on with `current`, give every link a real destination, and point `skipHref` at the page's `<main id>`.
+
+A client-routed site (Next.js, React Router) passes its router's link as `linkComponent`, so the brand link, the navigation links and the primary action, in the bar and in the phone menu, keep client navigation: `<SiteHeader linkComponent={Link} … />` with `import Link from 'next/link'`. It receives the props of an `<a>` (`href`, `className`, `aria-current`, `aria-label`, `children`) and renders the `<a>`. Without it every link is a plain `<a>`. The skip link, the language button and GitHub are not drawn by it: the skip link is a hash jump, a language change loads the page in the other language, and GitHub is another site.
 
 ```jsx
 <SiteHeader
+  lang="en"
   brand={<><img src="/logo.png" alt="" width="28" height="28" />Komando</>}
   links={[{ label: 'Docs', href: '/en/docs', current: true }, { label: 'Pricing', href: '/en/pricing' }]}
-  languageSwitch={<LanguageSwitch current="en" languages={[{ code: 'id', label: 'ID', href: '/id/docs', name: 'Bahasa Indonesia' }, { code: 'en', label: 'EN', href: '/en/docs', name: 'English' }]} />}
-  themeToggle={<ThemeToggle />}
-  actions={<Button shape="pill" size="sm">Get in touch</Button>}
+  tools={{
+    language: { code: 'id', href: '/id/docs' },
+    github: 'https://github.com/efolusi/komando',
+    primary: { label: 'Download', href: '/en/download' },
+  }}
 />
 ```
 
-On a site without React, render the same markup (the React component's server output, `renderToStaticMarkup(<SiteHeader … />)`, is exactly it) and load `browser/marketing.js` for the menu: it does what the component does, with the same states (`aria-expanded`, the button's name, `data-open` on the panel, focus). The scrim and the scroll lock are CSS and need nothing. The X needs nothing from the page: the button holds both glyphs and CSS shows the one that matches `aria-expanded`; a page that swaps the icon itself drops that swap. The close name comes from `data-label-close` on the button (`labels.close`). The page lock is CSS `html:has(...)`: a browser without `:has` (Safari before 15.4, Firefox before 121) still opens and closes the menu but does not lock the page, and on iOS before 16 `overflow:hidden` on `html` does not stop touch scroll over the scrim. See [theming § Plain HTML sites](../../guidelines/theming.md#plain-html-sites).
+The header renders on the server: `renderToStaticMarkup(<SiteHeader … />)` gives the whole bar and menu, so a site built to static HTML at build time needs nothing else. On a site without React, render that markup and load `browser/marketing.js` for the menu and the theme button: it does what the component does, with the same states (`aria-expanded`, the button's name, `data-open` on the panel, focus). The scrim and the scroll lock are CSS and need nothing. The X needs nothing from the page: the button holds both glyphs and CSS shows the one that matches `aria-expanded`. The close name comes from `data-label-close` on the button (`labels.close`). The page lock is CSS `html:has(...)`: a browser without `:has` (Safari before 15.4, Firefox before 121) still opens and closes the menu but does not lock the page, and on iOS before 16 `overflow:hidden` on `html` does not stop touch scroll over the scrim. See [theming § Plain HTML sites](../../guidelines/theming.md#plain-html-sites).
 
-The Buttons in `actions`, in the bar and in the menu, wrap a long label inside the button instead of widening the page.
+A long primary label wraps inside the button instead of widening the page.
 
 ```ts
+import type { SiteHeaderToolsData } from './SiteHeaderTools.jsx';
 /** What a header or footer passes to a `linkComponent`: the props of an `<a>`. A router's `Link` (Next.js `next/link`, React Router `Link`) takes them and renders the `<a>`. */
 export interface SiteLinkProps {
   href: string;
@@ -4941,23 +4947,81 @@ export interface SiteHeaderProps extends React.HTMLAttributes<HTMLElement> {
   brandLabel?: string;
   /** Primary links. Each needs a real destination. */
   links?: SiteHeaderLink[];
-  /** The product's own controls: account entry and the main call to action. In the bar they sit as given; a `ThemeToggle` or a `LanguageSwitch` found here is drawn in the settings group of the phone menu as its own slot would be (the slot wins when both are given); in the phone menu the buttons are full width and large, and the one that comes last here (the primary) is on top. Rendered twice (the bar and the phone menu; one is hidden), so put no `id` inside and keep any state outside. */
-  actions?: React.ReactNode;
-  /** The language slot, before `themeToggle` and `actions`: give it a `LanguageSwitch`. In the phone menu it sits in the labelled settings group. Rendered twice like `actions`. */
-  languageSwitch?: React.ReactNode;
-  /** The theme slot, after `languageSwitch`: give it a `ThemeToggle`. In the phone menu it sits in the labelled settings group, beside its label. Rendered twice like `actions`. */
-  themeToggle?: React.ReactNode;
-  /** The component that draws the brand link and the navigation links, in the bar and in the phone menu: pass your router's `Link` so a client-routed site keeps client navigation. Without it they are plain `<a>` elements. The skip link and the `languageSwitch` stay plain `<a>`: a hash jump and a language change need no router. @default 'a' */
+  /** The header tools, as data: the language button, the theme button, GitHub and the one primary action, always in that order and at one size (`SiteHeaderTools`). The theme button is always drawn. Below 860px the tools leave the bar and the phone menu shows the links, then the primary action as a full-width button, then the language, theme and GitHub buttons in one row. @default {} */
+  tools?: SiteHeaderToolsData;
+  /** The component that draws the brand link and the navigation links, in the bar and in the phone menu: pass your router's `Link` so a client-routed site keeps client navigation. Without it they are plain `<a>` elements. It also draws the primary action of `tools`. The skip link, the language button and GitHub stay plain `<a>`: a hash jump, a language change and an outside address need no router. @default 'a' */
   linkComponent?: React.ElementType<SiteLinkProps>;
   /** Language of the built-in labels. @default 'en' */
   lang?: 'en' | 'id';
-  /** Built-in labels: the menu button (`menu`, and `close` while it is open), the skip link, the bar's nav name, and the phone menu's settings group (`settings`, `language`, `theme`). */
-  labels?: Partial<Record<'menu' | 'close' | 'skip' | 'nav' | 'settings' | 'language' | 'theme', string>>;
+  /** Built-in labels: the menu button (`menu`, and `close` while it is open), the skip link and the bar's nav name. */
+  labels?: Partial<Record<'menu' | 'close' | 'skip' | 'nav', string>>;
   /** Target of the skip link, the id of the page's <main>. @default '#main' */
   skipHref?: string;
 }
-/** A sticky marketing header with a skip link, primary links, language, theme and actions slots, and a phone menu that lies over the page (a tap on the scrim, Escape, the close button or choosing a link closes it). */
+/** A sticky marketing header with a skip link, primary links, the header tools (language, theme, GitHub, primary action) and a phone menu that lies over the page (a tap on the scrim, Escape, the close button or choosing a link closes it). */
 export declare const SiteHeader: React.ForwardRefExoticComponent<SiteHeaderProps & React.RefAttributes<HTMLElement>>;
+```
+
+#### SiteHeaderTools
+
+Group: marketing · Source: /components/marketing/SiteHeaderTools.jsx · Exports: SiteHeaderTools
+
+# SiteHeaderTools
+
+The tools of every Efolusi site header, in one order: the language button, the theme button, GitHub, the one primary action. `SiteHeader` draws it from its `tools`; use it alone only in a header that is not a `SiteHeader`, such as a docs site with its own bar.
+
+- **Language**: a link styled as a boxed button, with a globe and the code of the language it switches to (`ID` on an English page, `EN` on an Indonesian one). Its tooltip is the language's full name in that language ("Bahasa Indonesia", "English"), and its accessible name is that name with the visible code after it ("Bahasa Indonesia (ID)"), so a voice user can say "click ID". It carries `lang` and `hreflang`. It is never a plain text link.
+- **Theme**: a `ThemeToggle`, boxed. Its accessible name and its tooltip name the action ("Switch to dark theme"). It needs no data and is always drawn.
+- **GitHub**: an icon-only boxed link, the same size as the theme button, named "GitHub" with the tooltip "GitHub". Leave out `github` on a site without a repository.
+- **Primary**: the site's one primary action, a large `Button` link.
+
+Every control is 44px high (`--tap-min`) at any pointer and density; the theme and GitHub buttons are 44px square. Pass the words of `primary` from your own dictionary; `lang="id"` gives the theme button its Indonesian labels.
+
+```jsx
+<SiteHeaderTools
+  lang="id"
+  language={{ code: 'en', href: '/en/' }}
+  github="https://github.com/efolusi/komando"
+  primary={{ label: 'Unduh', href: '/id/unduh' }}
+/>
+```
+
+It holds no menu of its own: below 860px a `SiteHeader` moves these tools into its phone menu. A header of your own decides that itself.
+
+```ts
+import type { SiteLinkProps } from './SiteHeader.jsx';
+/** The language the button switches to. */
+export interface SiteHeaderLanguage {
+  /** The code of the language this button switches to (`id`, `en`). Shown in capitals beside the globe, and set as `lang` and `hreflang`. */
+  code: string;
+  /** The same page in that language. Only https, http, mailto and a relative path are used; any other scheme draws the button without an address. */
+  href: string;
+  /** The language spelled in itself: the tooltip, and the accessible name with the code after it (`Bahasa Indonesia (ID)`). Known for `en` (English) and `id` (Bahasa Indonesia); another code falls back to Intl, then to the code. */
+  name?: string;
+}
+/** The one primary action of the site. */
+export interface SiteHeaderPrimary {
+  label: React.ReactNode;
+  /** Only https, http, mailto, tel and a relative path are used. */
+  href: string;
+}
+/** The header tools as data. The theme button needs no data: it is always drawn. */
+export interface SiteHeaderToolsData {
+  /** The language button: a globe and the code of the language it switches to. Leave it out on a site in one language. */
+  language?: SiteHeaderLanguage;
+  /** The address of the site's repository: an icon-only GitHub button. Leave it out when the site has no repository. */
+  github?: string;
+  /** The site's one primary action, a large button. */
+  primary?: SiteHeaderPrimary;
+}
+export interface SiteHeaderToolsProps extends SiteHeaderToolsData, React.HTMLAttributes<HTMLDivElement> {
+  /** Language of the theme button's labels. @default 'en' */
+  lang?: 'en' | 'id';
+  /** Your router's `Link`, for the primary action. @default 'a' */
+  linkComponent?: React.ElementType<SiteLinkProps>;
+}
+/** The header tools of every Efolusi site, in one order: a boxed language button (globe and the code it switches to; the language's full name as tooltip and, with the code after it, as accessible name), a boxed theme button (its tooltip names the action), an icon-only boxed GitHub button (name and tooltip "GitHub") and the primary action. Every control is 44px high. `SiteHeader` draws it from its `tools`; use it alone only in a header that is not a `SiteHeader`. */
+export declare const SiteHeaderTools: React.ForwardRefExoticComponent<SiteHeaderToolsProps & React.RefAttributes<HTMLDivElement>>;
 ```
 
 #### Stage
@@ -4996,7 +5060,7 @@ Group: marketing · Source: /components/marketing/ThemeToggle.jsx · Exports: Th
 
 One theme control for every Efolusi site, following the [theme contract](../../guidelines/theming.md#theme-contract). `ThemeToggle` is a single button, 36px at a fine pointer (30px in compact density) and 44px at a coarse pointer, that shows the theme in use and flips to the other, Light or Dark; there is no system option. With no stored choice it follows the device live and stores nothing. It keeps `data-theme` on `<html>` at `light` or `dark`; Light never removes the attribute, so test `getAttribute('data-theme') === 'dark'`, not `hasAttribute`. The person's choice is saved in localStorage `efolusi-theme` when they switch; the `efolusi_theme` cookie on `.efolusi.com` carries it, so a first visit to another Efolusi site starts in the same theme. A `system` value stored by an earlier release is read as no choice and removed.
 
-Put the output of `themeInitScript()` (import it from `@efolusi/meridian/theme` in a server layout) in an inline `<script>` in `<head>`, before the page paints. Without it, a dark-mode visitor sees a light flash. Set `lang="id"` for the Indonesian labels; the label names the action, such as "Switch to dark theme".
+Put the output of `themeInitScript()` (import it from `@efolusi/meridian/theme` in a server layout) in an inline `<script>` in `<head>`, before the page paints. Without it, a dark-mode visitor sees a light flash. Set `lang="id"` for the Indonesian labels; the accessible name and the tooltip both name the action, such as "Switch to dark theme". In a `SiteHeader` the toggle is one of the header tools (`SiteHeaderTools`), boxed and 44px.
 
 ```jsx
 // app/layout.jsx: import { themeInitScript } from '@efolusi/meridian/theme';

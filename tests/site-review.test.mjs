@@ -199,14 +199,23 @@ describe('live language switching', () => {
     expect(seen).toEqual(['id', 'en'])
   })
 
-  it('marks the language button with the language its label is written in', () => {
-    document.body.innerHTML = '<button class="site-lang">ID</button>'
+  it('switches in place when the header language link is clicked, to the language that link names', () => {
+    document.body.innerHTML = '<a data-slot="header-language" href="?lang=id" hreflang="id" lang="id">ID</a>'
     new Function(read('site/i18n.js'))()
-    const btn = document.querySelector('.site-lang')
     window.EfLang.set('en')
-    expect(btn.getAttribute('lang')).toBe('id')
-    window.EfLang.set('id')
-    expect(btn.getAttribute('lang')).toBe('en')
+    const link = document.querySelector('[data-slot="header-language"]')
+    const click = new MouseEvent('click', { bubbles: true, cancelable: true })
+    link.dispatchEvent(click)
+    expect(click.defaultPrevented).toBe(true)
+    expect(document.documentElement.getAttribute('lang')).toBe('id')
+    window.EfLang.set('en')
+  })
+
+  it('opens in the language a ?lang= address asks for', () => {
+    window.history.replaceState(null, '', '?lang=id')
+    new Function(read('site/i18n.js'))()
+    expect(window.EfLang.get()).toBe('id')
+    window.history.replaceState(null, '', location.pathname)
     window.EfLang.set('en')
   })
 

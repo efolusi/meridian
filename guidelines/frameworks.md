@@ -92,7 +92,7 @@ import { IconNames } from '@efolusi/meridian/icons/IconNames.js';
 
 Measured on the package (`scripts/check_entry_size.mjs`, raw bytes): the stylesheet of a page with one component, `base.css` and `SkipLink.css`, is 54 kB (13.6 kB gzipped) against 380 kB (59 kB gzipped) for `styles.css`. `Button` imported alone is 6.8 kB of JavaScript, where it carried the whole icon map at 51.7 kB.
 
-`SiteHeader` and `SiteFooter` draw plain `<a>` elements, which load a page on each click. Pass Next's link as `linkComponent` (`import Link from 'next/link'`, then `<SiteHeader linkComponent={Link} … />`) to keep client navigation for the brand and the navigation links.
+`SiteHeader` and `SiteFooter` draw plain `<a>` elements, which load a page on each click. Pass Next's link as `linkComponent` (`import Link from 'next/link'`, then `<SiteHeader linkComponent={Link} … />`) to keep client navigation for the brand, the navigation links and the header's primary action.
 
 ### Next.js: set `optimizePackageImports` for the package
 

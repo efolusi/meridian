@@ -107,8 +107,8 @@ const measureHome = () => {
   return {
     menu: one('.site-menu > summary') ? box(one('.site-menu > summary')) : null,
     search: one('.site-search') ? box(one('.site-search')) : null,
-    lang: one('.site-lang') ? box(one('.site-lang')) : null,
-    theme: one('.site-theme') ? box(one('.site-theme')) : null,
+    lang: one('.site-top [data-slot="header-language"]') ? box(one('.site-top [data-slot="header-language"]')) : null,
+    theme: one('.site-top [data-slot="theme-toggle"]') ? box(one('.site-top [data-slot="theme-toggle"]')) : null,
     nav: one('.site-nav') ? box(one('.site-nav')) : null,
     hero,
   };
@@ -209,7 +209,7 @@ try {
     page.on('pageerror', (e) => problems.push(`page error: ${e.message}`));
     await page.route('**/*', serve);
     await page.goto(`${ORIGIN}/site/${name}.dc.html`, { waitUntil: 'load' });
-    await page.waitForSelector('header.site-top .site-theme', { timeout: 30000 });
+    await page.waitForSelector('header.site-top [data-slot="theme-toggle"]', { timeout: 30000 });
     await page.waitForSelector('main h1, main h2', { timeout: 30000 });
     if (wide)
       await page.evaluate(() => {
@@ -379,7 +379,7 @@ try {
     page.on('pageerror', (e) => problems.push(`page error: ${e.message}`));
     await page.route('**/*', serve);
     await page.goto(`${ORIGIN}/site/${name}.dc.html`, { waitUntil: 'load' });
-    await page.waitForSelector('header.site-top .site-theme', { timeout: 30000 });
+    await page.waitForSelector('header.site-top [data-slot="theme-toggle"]', { timeout: 30000 });
     await page.waitForSelector('main h1, main h2', { timeout: 30000 });
     if (item) {
       await page.evaluate(async (it) => {

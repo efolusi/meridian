@@ -160,7 +160,6 @@
     "components/marketing/Section.d.ts",
     "components/marketing/SiteFooter.jsx",
     "components/marketing/ThemeToggle.d.ts",
-    "components/marketing/ThemeToggle.jsx",
     "components/navigation/AccountCard.jsx",
     "components/navigation/Breadcrumbs.d.ts",
     "components/navigation/Breadcrumbs.jsx",

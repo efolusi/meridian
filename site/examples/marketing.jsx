@@ -406,19 +406,49 @@ export function LanguageSwitchDemo() {
   );
 }
 
-// @demo SiteHeader Links, language switch and actions
+// @demo SiteHeader Links and the header tools
 export function SiteHeaderDemo() {
-  const { SiteHeader, Button, ThemeToggle, LanguageSwitch } = window.EfolusiDesignSystem_4ffc3d;
+  const { SiteHeader } = window.EfolusiDesignSystem_4ffc3d;
   return (
     <SiteHeader
       style={{ position: 'relative' }}
       brand="Komando"
       brandHref="#"
       links={[{ label: 'Docs', href: '#docs', current: true }, { label: 'Pricing', href: '#pricing' }, { label: 'Changelog', href: '#changelog' }]}
-      languageSwitch={<LanguageSwitch current="en" languages={[{ code: 'id', label: 'ID', href: '#id', name: 'Bahasa Indonesia' }, { code: 'en', label: 'EN', href: '#en', name: 'English' }]} />}
-      themeToggle={<ThemeToggle />}
-      actions={<Button shape="pill" size="sm">Get in touch</Button>}
+      tools={{
+        language: { code: 'id', href: '#id' },
+        github: 'https://github.com/efolusi',
+        primary: { label: 'Download', href: '#download' },
+      }}
       skipHref="#docs"
+    />
+  );
+}
+
+// @demo SiteHeader In Indonesian, without a repository
+export function SiteHeaderIdDemo() {
+  const { SiteHeader } = window.EfolusiDesignSystem_4ffc3d;
+  return (
+    <SiteHeader
+      style={{ position: 'relative' }}
+      lang="id"
+      brand="Efolusi"
+      brandHref="#"
+      links={[{ label: 'Produk', href: '#produk', current: true }, { label: 'Tentang', href: '#tentang' }]}
+      tools={{ language: { code: 'en', href: '#en' }, primary: { label: 'Hubungi kami', href: '#kontak' } }}
+      skipHref="#produk"
+    />
+  );
+}
+
+// @demo SiteHeaderTools The four tools in their order
+export function SiteHeaderToolsDemo() {
+  const { SiteHeaderTools } = window.EfolusiDesignSystem_4ffc3d;
+  return (
+    <SiteHeaderTools
+      language={{ code: 'id', href: '#id' }}
+      github="https://github.com/efolusi"
+      primary={{ label: 'Download', href: '#download' }}
     />
   );
 }

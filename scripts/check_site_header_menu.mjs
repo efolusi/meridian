@@ -5,8 +5,9 @@
 //   - the page behind does not scroll while the menu is open, and its scroll position is the same after it closes;
 //   - focus goes into the panel on opening and back to the menu button on closing (Escape, the close button, the scrim, a link);
 //   - the button's name and aria-expanded follow the state; the panel is a labelled navigation, not a dialog;
-//   - layout: link rows 44px high and as wide as the panel, action buttons as wide as the panel and at least 44px high with the
-//     primary on top, then the labelled settings group with rows at least 56px high;
+//   - layout: link rows 44px high and as wide as the panel, then the primary action as wide as the panel and at least 44px high, then
+//     the header tools in one row (language, theme, GitHub), each 44px high, the theme and GitHub buttons 44px square; the bar shows
+//     no tools at a phone width;
 //   - a window widened to 1280px with the menu open lets go of the page and closes the menu; at 1280px the bar is a single row, the
 //     panel and the scrim are not shown, and the menu button is hidden;
 //   - motion: the panel and the scrim open and close at once (no animation, so reduced motion has nothing to stop).
@@ -32,14 +33,10 @@ const page0 =
 
 // Runs in the page: the header and a page long enough to scroll. `mode` "plain" copies the markup React made into a container React
 // does not own and lets browser/marketing.js wire it, as a site without React does.
-const render = async ({ mode, banner, themeIn }) => {
+const render = async ({ mode, banner }) => {
   const C = window.EfolusiDesignSystem_4ffc3d;
   const h = React.createElement;
   const host = document.getElementById('host');
-  const languages = [
-    { code: 'id', label: 'ID', href: '#id', name: 'Bahasa Indonesia' },
-    { code: 'en', label: 'EN', href: '#en', name: 'English' },
-  ];
   const tree = h(
     React.Fragment,
     null,
@@ -58,13 +55,11 @@ const render = async ({ mode, banner, themeIn }) => {
         { href: '#pricing', label: 'Pricing' },
         { href: '#security', label: 'Security' },
       ],
-      languageSwitch: h(C.LanguageSwitch, { current: 'en', languages }),
-      ...(themeIn === 'actions' ? {} : { themeToggle: h(C.ThemeToggle) }),
-      actions: [
-        ...(themeIn === 'actions' ? [h(C.ThemeToggle, { key: 't' })] : []),
-        h(C.Button, { key: 'a', size: 'sm', variant: 'secondary', shape: 'pill' }, 'Sign in'),
-        h(C.Button, { key: 'b', size: 'sm', variant: 'primary', shape: 'pill' }, 'Start free'),
-      ],
+      tools: {
+        language: { code: 'id', href: '#id' },
+        github: '#github',
+        primary: { label: 'Start free', href: '#start' },
+      },
     }),
     h(
       'main',
@@ -105,9 +100,9 @@ const measure = () => {
     ...rect(b),
     text: b.textContent,
   }));
-  const rows = [...panel.querySelectorAll('.ef-site-header__setting')].map((r) => ({
-    ...rect(r),
-    label: r.querySelector('.ef-site-header__setting-label')?.textContent,
+  const tools = [...panel.querySelectorAll('.ef-header-tools > *')].map((t) => ({
+    ...rect(t),
+    what: t.getAttribute('data-slot') || (t.classList.contains('ef-header-tools__github') ? 'github' : t.className),
   }));
   const active = document.activeElement;
   const x = Math.round(innerWidth / 2);
@@ -142,10 +137,6 @@ const measure = () => {
       what: `${active?.tagName}.${String(active?.className || '').slice(0, 40)}`,
     },
     icons: [...button.querySelectorAll('[data-slot="icon"]')].filter(shown).map((i) => i.getAttribute('data-icon')),
-    themeIn: {
-      settings: !!panel.querySelector('.ef-site-header__panel-settings [data-slot="theme-toggle"]'),
-      actions: !!panel.querySelector('.ef-site-header__panel-actions [data-slot="theme-toggle"]'),
-    },
     panelScroll: { scrollHeight: panel.scrollHeight, clientHeight: panel.clientHeight },
     layoutLeft: Math.round(rect(q('h1')).left),
     clientWidth: document.documentElement.clientWidth,
@@ -156,9 +147,8 @@ const measure = () => {
       !!panel.closest('[role="dialog"],[aria-modal]') || panel.hasAttribute('role') || panel.hasAttribute('aria-modal'),
     links,
     buttons,
-    rows,
-    settingsName: panel.querySelector('[role="group"]')?.getAttribute('aria-label'),
-    bar: ['.ef-site-header__brand', '.ef-site-header__nav', '.ef-site-header__actions'].map((s) => {
+    tools,
+    bar: ['.ef-site-header__brand', '.ef-site-header__nav', '.ef-site-header__inner > .ef-header-tools'].map((s) => {
       const el = q(s);
       return { s, shown: shown(el), ...(shown(el) ? rect(el) : {}) };
     }),
@@ -188,14 +178,7 @@ async function start(
   width,
   theme,
   mode,
-  {
-    reducedMotion = 'no-preference',
-    height = 760,
-    banner = false,
-    themeIn = 'slot',
-    touch = width < 860,
-    from = browser,
-  } = {},
+  { reducedMotion = 'no-preference', height = 760, banner = false, touch = width < 860, from = browser } = {},
 ) {
   const ctx = await from.newContext({
     viewport: { width, height },
@@ -225,7 +208,7 @@ async function start(
   });
   await page.goto(`${ORIGIN}/`, { waitUntil: 'load' });
   await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
-  await page.evaluate(render, { mode, banner, themeIn });
+  await page.evaluate(render, { mode, banner });
   // the ThemeToggle follows the device scheme when it mounts; the run wants the theme it asked for
   await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
   await page.evaluate(() => document.fonts.ready);
@@ -354,37 +337,32 @@ try {
             `${where}: link ${i + 1} is ${l.width.toFixed(0)}px wide in a panel ${innerW.toFixed(0)}px wide (a row spans the width)`,
           );
         });
-        check(o.buttons.length === 2, `${where}: the panel shows ${o.buttons.length} action buttons, expected 2`);
+        check(!o.bar[2].shown, `${where}: the bar still shows the header tools at a phone width`);
+        check(
+          o.buttons.length === 1,
+          `${where}: the panel shows ${o.buttons.length} action buttons, expected the one primary`,
+        );
         o.buttons.forEach((b) => {
           check(
             near(b.width, innerW, 1),
             `${where}: button "${b.text}" is ${b.width.toFixed(0)}px wide in a panel ${innerW.toFixed(0)}px wide`,
           );
           check(b.height >= 43.5, `${where}: button "${b.text}" is ${b.height.toFixed(0)}px high, under 44px`);
+          check(b.top >= (o.links[2]?.bottom ?? 0), `${where}: the primary action starts above the last link`);
         });
-        if (o.buttons.length === 2) {
-          const [top, bottom] = o.buttons[0].top < o.buttons[1].top ? o.buttons : [o.buttons[1], o.buttons[0]];
-          check(
-            top.text === 'Start free' && bottom.text === 'Sign in',
-            `${where}: the primary is not on top (order: ${top.text}, ${bottom.text})`,
-          );
-          check(top.top >= (o.links[2]?.bottom ?? 0), `${where}: the actions start above the last link`);
-        }
-        check(o.settingsName === 'Settings', `${where}: the settings group is named "${o.settingsName}"`);
         check(
-          o.rows.length === 2 && o.rows[0]?.label === 'Language' && o.rows[1]?.label === 'Theme',
-          `${where}: the settings rows are ${JSON.stringify(o.rows.map((r) => r.label))}`,
+          JSON.stringify(o.tools.map((t) => t.what)) === JSON.stringify(['header-language', 'theme-toggle', 'github']),
+          `${where}: the tools in the panel are ${JSON.stringify(o.tools.map((t) => t.what))}`,
         );
-        o.rows.forEach((r) =>
+        o.tools.forEach((t) => {
+          check(near(t.height, 44, 0.5), `${where}: the ${t.what} button is ${t.height.toFixed(1)}px high, not 44px`);
+          if (t.what !== 'header-language')
+            check(near(t.width, 44, 0.5), `${where}: the ${t.what} button is ${t.width.toFixed(1)}px wide, not 44px`);
+        });
+        if (o.buttons.length && o.tools.length)
           check(
-            r.height >= 55.5,
-            `${where}: the settings row "${r.label}" is ${r.height.toFixed(0)}px high, under 56px`,
-          ),
-        );
-        if (o.buttons.length && o.rows.length)
-          check(
-            o.rows[0].top >= Math.max(...o.buttons.map((b) => b.bottom)),
-            `${where}: the settings group does not come after the actions`,
+            o.tools[0].top >= o.buttons[0].bottom,
+            `${where}: the primary is not on top of the tools row (primary ends at y=${o.buttons[0].bottom.toFixed(0)}, tools start at y=${o.tools[0].top.toFixed(0)})`,
           );
 
         // a switch in the panel keeps the menu open
@@ -406,6 +384,8 @@ try {
           },
           'a link': () => tap(page, '.ef-site-header__panel-nav a:nth-child(2)'),
           'the call to action': () => tap(page, '.ef-site-header__panel-actions .ef-btn'),
+          'the language button': () => tap(page, '.ef-site-header__panel [data-slot="header-language"]'),
+          GitHub: () => tap(page, '.ef-site-header__panel .ef-header-tools__github'),
         };
         for (const [name, close] of Object.entries(closers)) {
           const before = await page.evaluate(measure);
@@ -424,7 +404,7 @@ try {
           check(c.focus.onButton, `${where}: after ${name}, focus is on ${c.focus.what}, not the menu button`);
           check(c.htmlOverflow !== 'hidden', `${where}: after ${name}, the page still cannot scroll`);
           // a link to a place on the page may move the page; every other way leaves it where it was
-          if (name !== 'a link' && name !== 'the call to action')
+          if (!['a link', 'the call to action', 'the language button', 'GitHub'].includes(name))
             check(c.scrollY === 300, `${where}: after ${name}, the page is at y=${c.scrollY}, was y=300`);
           check(
             c.scrollHeight === closed.scrollHeight,
@@ -469,7 +449,7 @@ try {
       const [brand, nav, actions] = m.bar;
       check(
         brand.shown && nav.shown && actions.shown,
-        `${where}: the bar shows brand ${brand.shown}, links ${nav.shown}, actions ${actions.shown}`,
+        `${where}: the bar shows brand ${brand.shown}, links ${nav.shown}, tools ${actions.shown}`,
       );
       const mid = (r) => (r.top + r.bottom) / 2;
       check(
@@ -500,39 +480,13 @@ try {
     const last = await page.evaluate(() => {
       const panel = document.querySelector('.ef-site-header__panel');
       panel.scrollTop = panel.scrollHeight;
-      const rows = [...panel.querySelectorAll('.ef-site-header__setting')];
-      return { bottom: rows[rows.length - 1].getBoundingClientRect().bottom, vh: innerHeight };
+      const tools = [...panel.querySelectorAll('.ef-header-tools > *')];
+      return { bottom: tools[tools.length - 1].getBoundingClientRect().bottom, vh: innerHeight };
     });
     check(
       last.bottom <= last.vh + 0.5,
-      `${where}: scrolled to its end the last row is at y=${last.bottom.toFixed(0)}, below the window (${last.vh}px)`,
+      `${where}: scrolled to its end the last tool is at y=${last.bottom.toFixed(0)}, below the window (${last.vh}px)`,
     );
-    check(problems.length === 0, `${where}: ${problems.join('; ')}`);
-    await ctx.close();
-  }
-
-  // a ThemeToggle passed the old way, in `actions`: drawn in the settings group, and using it does not close the menu
-  for (const mode of ['react', 'plain']) {
-    const where = `${mode}, 390px, the ThemeToggle in actions`;
-    const { ctx, page, problems } = await start(390, 'light', mode, { themeIn: 'actions' });
-    await tap(page, '.ef-site-header__menu');
-    await page.waitForTimeout(250);
-    const m = await page.evaluate(measure);
-    check(
-      m.themeIn.settings && !m.themeIn.actions,
-      `${where}: the toggle is in the settings group ${m.themeIn.settings}, among the actions ${m.themeIn.actions}`,
-    );
-    check(
-      m.rows.length === 2 && m.rows[1]?.label === 'Theme',
-      `${where}: the settings rows are ${JSON.stringify(m.rows.map((r) => r.label))}`,
-    );
-    check(m.buttons.length === 2, `${where}: the panel shows ${m.buttons.length} action buttons, expected 2`);
-    await tap(page, '.ef-site-header__panel [data-slot="theme-toggle"]');
-    await page.waitForTimeout(150);
-    const still = await page.evaluate(() =>
-      document.querySelector('.ef-site-header__menu').getAttribute('aria-expanded'),
-    );
-    check(still === 'true', `${where}: using the toggle closed the menu`);
     check(problems.length === 0, `${where}: ${problems.join('; ')}`);
     await ctx.close();
   }
