@@ -105,23 +105,28 @@ describe('site header menu', () => {
 });
 
 describe('marquee', () => {
-  const marquee = (extra = '') => `<div data-slot="marquee" class="ef-marquee"${extra}><button type="button" class="ef-marquee__pause" aria-pressed="false"></button></div>`;
+  const marquee = (extra = '') => `<div data-slot="marquee" class="ef-marquee"${extra}><ul class="ef-marquee__list"><li><a href="#a">A</a></li></ul></div>`;
 
-  it('pauses with its button and says so in the page language', () => {
-    document.body.innerHTML = marquee(' lang="id"');
+  it('runs again when the pointer comes onto it and when focus leaves its list, not with reduced motion', () => {
+    fakeMedia(false);
+    document.body.innerHTML = marquee();
     cleanup = init();
     const root = document.querySelector('[data-slot="marquee"]');
-    const button = root.querySelector('button');
-    expect(button.getAttribute('aria-label')).toBe('Jeda daftar berjalan');
-    button.click();
-    expect([root.hasAttribute('data-paused'), button.getAttribute('aria-pressed'), button.getAttribute('aria-label')]).toEqual([true, 'true', 'Putar daftar berjalan']);
+    root.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
+    expect(root.getAttribute('data-run')).toBe('a');
+    root.querySelector('a').dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: document.body }));
+    expect(root.getAttribute('data-run')).toBe('b');
+    fakeMedia(true);
+    root.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
+    expect(root.getAttribute('data-run')).toBe('b');
   });
 
-  it('sets the loop duration through the CSSOM, never a style attribute in the markup', () => {
-    document.body.innerHTML = marquee(' data-duration="20"') + marquee(' data-duration="20s;color:red"');
+  it('sets the run duration through the CSSOM, 5 seconds at most, never a style attribute in the markup', () => {
+    document.body.innerHTML = marquee(' data-duration="3"') + marquee(' data-duration="20"') + marquee(' data-duration="3s;color:red"');
     cleanup = init();
-    const [ok, bad] = document.querySelectorAll('[data-slot="marquee"]');
-    expect(ok.style.getPropertyValue('--ef-marquee-duration')).toBe('20s');
+    const [ok, long, bad] = document.querySelectorAll('[data-slot="marquee"]');
+    expect(ok.style.getPropertyValue('--ef-marquee-duration')).toBe('3s');
+    expect(long.style.getPropertyValue('--ef-marquee-duration')).toBe('5s');
     expect(bad.style.getPropertyValue('--ef-marquee-duration')).toBe('');
   });
 });
@@ -155,18 +160,10 @@ describe('the shipped files', () => {
 });
 
 describe('labels match the React components', () => {
-  it('uses the same marquee pause labels as Marquee, in both languages', async () => {
-    const { render } = await import('@testing-library/react');
+  it('a server-rendered Marquee has no button for this script to label', async () => {
+    const { renderToString } = await import('react-dom/server');
     const { Marquee } = await import('../components/marketing/Marquee.jsx');
-    for (const lang of ['en', 'id']) {
-      const { container, unmount } = render(<Marquee lang={lang} items={['a']} />);
-      const reactLabel = container.querySelector('.ef-marquee__pause').getAttribute('aria-label');
-      unmount();
-      document.body.innerHTML = `<div data-slot="marquee" lang="${lang}"><button class="ef-marquee__pause" aria-pressed="false"></button></div>`;
-      const undo = init();
-      expect(document.querySelector('.ef-marquee__pause').getAttribute('aria-label'), lang).toBe(reactLabel);
-      undo();
-    }
+    expect(renderToString(<Marquee items={['a']} />)).not.toMatch(/<button/);
   });
 });
 
@@ -175,11 +172,11 @@ describe('content rendered after init', () => {
     fakeMedia(false);
     localStorage.setItem('efolusi-theme', 'light');
     cleanup = init();
-    document.body.innerHTML = toggle() + '<div data-slot="marquee"><button class="ef-marquee__pause" aria-pressed="false"></button></div>';
+    document.body.innerHTML = toggle() + '<div data-slot="marquee" data-duration="2"></div>';
     await new Promise((r) => setTimeout(r, 0));
     const b = document.querySelector('[data-slot="theme-toggle"]');
     expect(b.getAttribute('aria-label')).toBe('Switch to dark theme');
-    expect(document.querySelector('.ef-marquee__pause').getAttribute('aria-label')).toBe('Pause the moving list');
+    expect(document.querySelector('[data-slot="marquee"]').style.getPropertyValue('--ef-marquee-duration')).toBe('2s');
     b.click();
     expect(b.dataset.themeShown).toBe('dark');
   });
@@ -189,17 +186,17 @@ describe('Marquee without a style attribute (part of MD18)', () => {
   it('server-renders the duration as data, not a style attribute', async () => {
     const { renderToString } = await import('react-dom/server');
     const { Marquee } = await import('../components/marketing/Marquee.jsx');
-    const html = renderToString(<Marquee items={['a']} duration={20} />);
+    const html = renderToString(<Marquee items={['a']} duration={3} />);
     const rootTag = html.match(/^<div[^>]*>/)[0];
     expect(rootTag).not.toMatch(/style="/);
-    expect(rootTag).toMatch(/data-duration="20"/);
+    expect(rootTag).toMatch(/data-duration="3"/);
   });
 
   it('applies the duration through the CSSOM after mount', async () => {
     const { render } = await import('@testing-library/react');
     const { Marquee } = await import('../components/marketing/Marquee.jsx');
-    const { container } = render(<Marquee items={['a']} duration={20} />);
-    expect(container.firstChild.style.getPropertyValue('--ef-marquee-duration')).toBe('20s');
+    const { container } = render(<Marquee items={['a']} duration={3} />);
+    expect(container.firstChild.style.getPropertyValue('--ef-marquee-duration')).toBe('3s');
   });
 });
 

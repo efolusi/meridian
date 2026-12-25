@@ -1,14 +1,12 @@
 export interface MarqueeProps extends React.HTMLAttributes<HTMLDivElement> {
-  /** Short labels that scroll past. Listed once for screen readers. */
+  /** Short labels that move past. Listed once for screen readers. */
   items: React.ReactNode[];
   /** Accessible name of the list. */
   label?: string;
-  /** Seconds for one full loop. @default 36 */
+  /** Seconds of one run, 5 at most: a longer value runs 5 seconds. @default 4.5 */
   duration?: number;
-  /** Language of the pause button labels. @default 'en' */
-  lang?: 'en' | 'id';
-  /** Override the pause button labels. */
-  labels?: Partial<Record<'pause' | 'play', string>>;
 }
-/** A slow strip of labels. Pauses on hover, on keyboard focus and with its pause button; still with reduced motion. */
+/** The longest run of a Marquee, in seconds. */
+export declare const MARQUEE_MAX_SECONDS: 5;
+/** A strip of labels that moves once, for 5 seconds at most, and rests on its finished frame. It runs again when the pointer comes onto it, when focus leaves its list and when it comes back into view; with reduced motion it stands still. */
 export declare const Marquee: React.ForwardRefExoticComponent<MarqueeProps & React.RefAttributes<HTMLDivElement>>;

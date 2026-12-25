@@ -350,7 +350,7 @@ export function FeatureMatrixIndonesian() {
   return <FeatureMatrix label="Bandingkan paket" lang="id" plans={plans} features={features} defaultPlan="team" />;
 }
 
-// @demo Marquee Labels with a pause button
+// @demo Marquee Labels that move once and rest
 export function MarqueeDemo() {
   const { Marquee } = window.EfolusiDesignSystem_4ffc3d;
   return <Marquee label="What we build" items={['Open source', 'Self-hosted', 'Private', 'Secure', 'Cloud', 'Commercial']} />;

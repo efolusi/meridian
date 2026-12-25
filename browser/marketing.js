@@ -1,5 +1,5 @@
 // Meridian's marketing behaviour for sites without React: the theme toggle, the site
-// header menu and the marquee pause. It reads the markup the React components render
+// header menu and the marquee runs. It reads the markup the React components render
 // (data-slot attributes), so a server-rendered page needs only this module.
 // Listeners sit on the root and new markup is labelled as it appears, so pages that
 // re-render or route on the client keep working.
@@ -16,10 +16,6 @@ import {
   writeThemePreference,
 } from './theme.js';
 
-const MARQUEE_LABELS = {
-  en: { pause: 'Pause the moving list', play: 'Play the moving list' },
-  id: { pause: 'Jeda daftar berjalan', play: 'Putar daftar berjalan' },
-};
 // A toggle React renders (data-ef-react) is React's; this script leaves it alone.
 const TOGGLE = '[data-slot="theme-toggle"]:not([data-ef-react])';
 const MENU = '[data-slot="site-header"] .ef-site-header__menu';
@@ -51,23 +47,27 @@ function labelToggles(root) {
   }
 }
 
-function setPaused(marquee, button, paused) {
-  const text = MARQUEE_LABELS[langOf(marquee)];
-  marquee.toggleAttribute('data-paused', paused);
-  button.setAttribute('aria-pressed', String(paused));
-  button.setAttribute('aria-label', paused ? text.play : text.pause);
+// A marquee runs once, at most 5 seconds, and rests on its finished frame. It runs again when the pointer comes onto
+// it, when focus leaves its list, and when it comes back into view: data-run swaps between two keyframes of the same
+// travel, which restarts the animation. With reduced motion it does not run.
+const MARQUEE_MAX_SECONDS = 5;
+function replayMarquee(marquee) {
+  const win = marquee.ownerDocument.defaultView;
+  if (win?.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+  marquee.setAttribute('data-run', marquee.getAttribute('data-run') === 'a' ? 'b' : 'a');
 }
 
-function prepareMarquees(root) {
+function prepareMarquees(root, seen) {
   for (const marquee of root.querySelectorAll(MARQUEE)) {
-    const seconds = Number(marquee.dataset.duration);
+    const seconds = Math.min(MARQUEE_MAX_SECONDS, Number(marquee.dataset.duration));
     const duration = marquee.dataset.duration && Number.isFinite(seconds) && seconds > 0 ? `${seconds}s` : '';
     if (duration && marquee.style.getPropertyValue('--ef-marquee-duration') !== duration) {
       marquee.style.setProperty('--ef-marquee-duration', duration);
     }
-    const button = marquee.querySelector('.ef-marquee__pause');
-    if (button && !button.hasAttribute('aria-label'))
-      setPaused(marquee, button, button.getAttribute('aria-pressed') === 'true');
+    if (seen && !seen.has(marquee)) {
+      seen.add(marquee);
+      seen.observer?.observe(marquee);
+    }
   }
 }
 
@@ -104,9 +104,18 @@ const menuOf = (el) => el.closest('[data-slot="site-header"]')?.querySelector('.
 export function init(root = document) {
   const doc = root.ownerDocument || root;
   const win = doc.defaultView || window;
+  // Each marquee runs once each time it comes into view.
+  // A second init on the same root only refreshes: the first init's observer already watches its marquees.
+  const seen = active.has(root) ? null : new Set();
+  if (seen) seen.observer =
+    typeof win.IntersectionObserver === 'function'
+      ? new win.IntersectionObserver((entries) => {
+          for (const e of entries) if (e.isIntersecting) replayMarquee(e.target);
+        })
+      : null;
   const refresh = () => {
     labelToggles(root);
-    prepareMarquees(root);
+    prepareMarquees(root, seen);
     for (const header of root.querySelectorAll('[data-slot="site-header"]'))
       header.toggleAttribute('data-scrolled', win.scrollY > 4);
   };
@@ -143,9 +152,11 @@ export function init(root = document) {
       setMenu(owner, false);
       return;
     }
-    const pause = target.closest('.ef-marquee__pause');
-    const marquee = pause?.closest(MARQUEE);
-    if (marquee) setPaused(marquee, pause, pause.getAttribute('aria-pressed') !== 'true');
+  };
+  // The pointer coming onto a marquee runs it again, once; moving inside it does not.
+  const onOver = (e) => {
+    const marquee = e.target instanceof Element ? e.target.closest(MARQUEE) : null;
+    if (marquee && !(e.relatedTarget instanceof Node && marquee.contains(e.relatedTarget))) replayMarquee(marquee);
   };
   const onKey = (e) => {
     if (e.key !== 'Escape') return;
@@ -155,6 +166,8 @@ export function init(root = document) {
   };
   // Focus tabbing out of the open menu into the page closes it. A tap on the scrim has no focus target, so it is the click above.
   const onFocusOut = (e) => {
+    const marquee = e.target instanceof Element ? e.target.closest(MARQUEE) : null;
+    if (marquee && !(e.relatedTarget instanceof Node && marquee.contains(e.relatedTarget))) replayMarquee(marquee);
     const header = e.target instanceof Element ? e.target.closest('[data-slot="site-header"]') : null;
     const open = header?.querySelector(`${MENU}[aria-expanded="true"]`);
     if (open && e.relatedTarget instanceof Element && !header.contains(e.relatedTarget)) setMenu(open, false, false);
@@ -186,6 +199,7 @@ export function init(root = document) {
   const observer = new win.MutationObserver(refresh);
 
   root.addEventListener('click', onClick);
+  root.addEventListener('mouseover', onOver);
   root.addEventListener('focusout', onFocusOut);
   win.addEventListener('resize', onResize);
   narrow?.addEventListener('change', onNarrow);
@@ -200,6 +214,8 @@ export function init(root = document) {
 
   const cleanup = () => {
     root.removeEventListener('click', onClick);
+    root.removeEventListener('mouseover', onOver);
+    seen?.observer?.disconnect();
     root.removeEventListener('focusout', onFocusOut);
     win.removeEventListener('resize', onResize);
     narrow?.removeEventListener('change', onNarrow);

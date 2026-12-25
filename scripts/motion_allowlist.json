@@ -53,7 +53,7 @@
   },
   "components/marketing/Marquee.jsx": {
     "count": 1,
-    "reason": "A looping animation: its period is not a transition duration, and the motion scale has no loop token."
+    "reason": "A run of up to 5 seconds that comes to rest: its length is a reading pace, and the motion scale holds transition durations only."
   },
   "site/support.js": {
     "count": 1,

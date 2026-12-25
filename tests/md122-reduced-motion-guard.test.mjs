@@ -25,7 +25,6 @@ const LOADING = [
 const NOT_LOADING = {
   '.ef-otp__caret': 'a blinking caret: the caret stays, it stops blinking',
   '.ef-msg__caret': 'a blinking caret',
-  '.ef-marquee__track': 'content scrolling by: travel',
   '.ef-player__bar--loading': 'a bar that scales: no scale under reduce',
   '.ef-status--pulse .ef-status__dot::after': 'a ring that grows: scale and travel',
 }

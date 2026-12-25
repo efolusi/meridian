@@ -23,6 +23,21 @@ Meridian keeps no legacy code. A rename or removal lands in one release, with no
 
 Guard reads imports, so it does not see components used as CDN globals (`window.Drawer`) or props passed through a spread (`<Drawer {...props}>`). Search for those by hand; the development warning still catches them at runtime.
 
+## v2.20.0
+
+### Marquee runs once and rests; it has no pause button
+
+The strip looped for good and offered a pause button (WCAG 2.2.2 asks for one on motion past 5 seconds). It now runs once, for 5 seconds at most, comes to rest on its finished frame, and runs again on hover, when focus leaves its list and when it comes back into view. The pause button, its words and the `lang` and `labels` props are gone, and `duration` is the length of one run (5 seconds at most, 4.5 by default), not of a loop.
+
+```jsx
+// before
+<Marquee items={items} duration={36} lang="id" labels={{ pause: 'Jeda' }} />
+// after
+<Marquee items={items} />
+```
+
+On a plain HTML page, drop the `.ef-marquee__pause` button from the markup; `browser/marketing.js` runs the strip.
+
 ## v2.18.0
 
 ### An icon name draws only under IconNames (npm package)
