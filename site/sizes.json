@@ -5,16 +5,16 @@
       "gzip": 94400
     },
     "icons/IconNames.js": {
-      "bytes": 45727,
-      "gzip": 7024
+      "bytes": 45493,
+      "gzip": 6813
     },
     "dist/base.css": {
       "bytes": 53114,
       "gzip": 12967
     },
     "dist/components.css": {
-      "bytes": 339648,
-      "gzip": 47921
+      "bytes": 339612,
+      "gzip": 47919
     },
     "_ds_bundle.js": {
       "bytes": 1130141,
@@ -1382,8 +1382,8 @@
       ],
       "bytes": 20717,
       "gzip": 6682,
-      "css": 30791,
-      "cssGzip": 6280
+      "css": 30755,
+      "cssGzip": 6281
     },
     {
       "module": "marketing/LanguageSwitch.js",
