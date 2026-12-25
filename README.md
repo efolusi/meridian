@@ -8,7 +8,7 @@
 
 **[Live docs](https://meridian.efolusi.com)** · [Components](https://meridian.efolusi.com/site/Components.dc.html) · [Blocks](https://meridian.efolusi.com/site/Blocks.dc.html) · [Example apps](https://meridian.efolusi.com/site/Examples.dc.html) · [Themes](https://meridian.efolusi.com/site/Themes.dc.html)
 
-Warm paper, espresso ink and hairline structure, in a light and a dark theme. It runs in the browser with React 18 or 19.
+Warm paper, espresso ink and hairline structure, in a light and a dark theme. It runs with React 18 or 19 and a bundler; the four-tag CDN page uses React 18.
 
 ## Ecosystem
 
@@ -188,7 +188,6 @@ import '@efolusi/meridian/not-found.css'
 - `guidelines/compatibility.md`: migrating from another registry-based component set, and how compatibility is proven
 - `guidelines/ecosystem.md`: how Meridian, Glamor and Design Tokens fit together
 - `guidelines/bundle-size.md`: what each component adds to an app that installs `@efolusi/meridian` from npm (generated)
-- `guidelines/quality-review.md`: where Meridian breaks its own design-system rules, and the fix for each
 - `guidelines/*.html`: the foundation specimen cards (colours, type, spacing, effects, theming, patterns, brand logo and voice), also on the [docs site](https://meridian.efolusi.com)
 
 ## Component library
