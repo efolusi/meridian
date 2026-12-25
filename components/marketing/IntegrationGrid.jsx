@@ -70,7 +70,7 @@ a.ef-integrations__tile:focus-visible{outline:2px solid transparent;box-shadow:v
 .ef-integrations__empty p{margin:0;max-width:var(--container-text);overflow-wrap:anywhere}
 /* Layout. The root is a size container; from 64rem across, a grid with the columns prop holds its tracks, groups side by side
    (arrange="side") take the span of a group and each item the itemSpan of its group. Narrower, groups stack and items flow. */
-.ef-integrations{container-type:inline-size}
+.ef-integrations{container-type:inline-size;inline-size:100%}
 .ef-integrations__groups{display:flex;flex-direction:column;gap:var(--space-6)}
 .ef-integrations__glabel{display:flex;align-items:center;gap:var(--space-2);margin:0;font-size:var(--text-md);font-weight:var(--weight-medium);line-height:var(--leading-snug);color:var(--text-secondary);overflow-wrap:anywhere}
 .ef-integrations__glabel>[data-slot="icon"]{flex:none}
