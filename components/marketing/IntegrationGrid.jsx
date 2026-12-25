@@ -106,8 +106,8 @@ a.ef-integrations__tile:focus-visible{outline:2px solid transparent;box-shadow:v
 .ef-integrations[data-tint] .ef-integrations__tile[data-state="available"]{border-color:var(--status-success-border);background:var(--status-success-bg)}
 .ef-integrations[data-tint] .ef-integrations__tile[data-state="available"] .ef-integrations__mark{background:var(--surface-card);box-shadow:inset 0 0 0 1px var(--border-default)}
 /* A badge with its glyph (badgeIcons): Coming soon on the sunken ground, Available in the success ink. */
-.ef-integrations__badge-soon{border-color:transparent;background:var(--surface-sunken);color:var(--text-secondary);font-weight:var(--weight-medium)}
-.ef-integrations__badge-on{background:transparent;padding-inline:0}
+.ef-integrations .ef-integrations__badge-soon{border-color:transparent;background:var(--surface-sunken);color:var(--text-secondary);font-weight:var(--weight-medium)}
+.ef-integrations .ef-integrations__badge-on{background:transparent;padding-inline:0}
 /* A group as a card (groupStyle="card"): its own surface or tone, its glyph on a disc, its count, a line on what it holds. */
 .ef-integrations__group--card{gap:var(--space-5);padding:var(--space-8);border:1px solid var(--border-default);border-radius:var(--radius-xl);background:var(--surface-card);color:var(--text-primary)}
 .ef-integrations__ghead{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-3)}

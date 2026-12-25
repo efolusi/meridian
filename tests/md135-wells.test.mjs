@@ -52,7 +52,7 @@ describe('a well inside an elevated card has an edge (MD135)', () => {
 // reason it needs none. A new component that fills a block with --surface-sunken fails here until it is placed.
 const STATE = /:hover|:focus|:active|:disabled|data-highlighted|data-state|data-selected|data-active|aria-current|--active|--on\b|--hi\b|--sel/
 const NEEDS_NO_EDGE = {
-  '.ef-integrations__badge-soon': 'a badge: its words and clock carry it, the sunken pill is only a ground',
+  '.ef-integrations .ef-integrations__badge-soon': 'a badge: its words and clock carry it, the sunken pill is only a ground',
   '.ef-genimg': 'own 1px --border-default edge',
   '.ef-toolcall__grid': 'own 1px --border-default edge',
   '.ef-toolcall__args': 'own 1px --border-default edge',

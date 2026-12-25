@@ -13,12 +13,12 @@
       "gzip": 12967
     },
     "dist/components.css": {
-      "bytes": 350204,
-      "gzip": 49568
+      "bytes": 350238,
+      "gzip": 49571
     },
     "_ds_bundle.js": {
-      "bytes": 1149680,
-      "gzip": 215547
+      "bytes": 1149714,
+      "gzip": 215554
     }
   },
   "modules": [
@@ -1382,8 +1382,8 @@
       ],
       "bytes": 26598,
       "gzip": 8030,
-      "css": 41347,
-      "cssGzip": 7849
+      "css": 41381,
+      "cssGzip": 7852
     },
     {
       "module": "marketing/LanguageSwitch.js",
