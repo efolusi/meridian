@@ -4083,7 +4083,7 @@
       "name": "siteheadertools",
       "type": "registry:ui",
       "title": "SiteHeaderTools",
-      "description": "The tools of every Efolusi site header, in one order: the language button, the theme button, GitHub, the one primary action. `SiteHeader` draws it from its `tools`; use it alone only in a header that is not a `SiteHeader`, such as a docs site with its own bar.",
+      "description": "The tools of every Efolusi site header, in one order: the language button, the theme button, GitHub, an account action, the one primary action. `SiteHeader` draws it from its `tools`; use it alone only in a header that is not a `SiteHeader`, such as a docs site with its own bar.",
       "dependencies": [
         "react"
       ],

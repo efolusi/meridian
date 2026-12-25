@@ -1,13 +1,14 @@
 import React from 'react';
 import { readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { render } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { act, fireEvent, render } from '@testing-library/react';
+import { afterEach, describe, expect, it } from 'vitest';
 import { SiteHeaderTools } from '../components/marketing/SiteHeaderTools.jsx';
 import { SiteHeader } from '../components/marketing/SiteHeader.jsx';
 import { rulesOf } from './helpers/component-css.mjs';
 
-// The header tools of every Efolusi site: language, theme, GitHub, the primary action, in that order, from data, all 44px high.
+// The header tools of every Efolusi site: language, theme, GitHub, an account action, the primary action, in that order, from
+// data, all 44px high.
 const cssOf = (file) => {
   const src = readFileSync(file, 'utf8');
   return src.slice(src.indexOf('const CSS = `') + 13, src.indexOf('`;'));
@@ -18,6 +19,7 @@ const rule = (css, selector) => rulesOf(css).find((r) => r.selector === selector
 const all = {
   language: { code: 'id', href: '/id/' },
   github: 'https://github.com/efolusi/meridian',
+  account: { label: 'Sign in', href: '/sign-in' },
   primary: { label: 'Download', href: '/download' },
 };
 const kinds = (root) =>
@@ -28,18 +30,20 @@ const kinds = (root) =>
         ? 'theme'
         : c.classList.contains('ef-header-tools__github')
           ? 'github'
-          : c.classList.contains('ef-header-tools__primary')
-            ? 'primary'
-            : c.className,
+          : c.classList.contains('ef-header-tools__account')
+            ? 'account'
+            : c.classList.contains('ef-header-tools__primary')
+              ? 'primary'
+              : c.className,
   );
 
 describe('SiteHeaderTools: order and data', () => {
-  it('draws language, theme, GitHub, primary in that order', () => {
+  it('draws language, theme, GitHub, account, primary in that order', () => {
     const { container } = render(<SiteHeaderTools {...all} />);
-    expect(kinds(container.firstChild)).toEqual(['language', 'theme', 'github', 'primary']);
+    expect(kinds(container.firstChild)).toEqual(['language', 'theme', 'github', 'account', 'primary']);
   });
 
-  it('always draws the theme button; the other three only when given', () => {
+  it('always draws the theme button; the other four only when given', () => {
     const { container } = render(<SiteHeaderTools />);
     expect(kinds(container.firstChild)).toEqual(['theme']);
     const { container: noRepo } = render(<SiteHeaderTools language={all.language} primary={all.primary} />);
@@ -52,7 +56,8 @@ describe('SiteHeaderTools: order and data', () => {
     expect(at('data-slot="header-language"')).toBeGreaterThan(-1);
     expect(at('data-slot="header-language"')).toBeLessThan(at('data-slot="theme-toggle"'));
     expect(at('data-slot="theme-toggle"')).toBeLessThan(at('ef-header-tools__github'));
-    expect(at('ef-header-tools__github')).toBeLessThan(at('ef-header-tools__primary'));
+    expect(at('ef-header-tools__github')).toBeLessThan(at('ef-header-tools__account'));
+    expect(at('ef-header-tools__account')).toBeLessThan(at('ef-header-tools__primary'));
   });
 });
 
@@ -145,7 +150,9 @@ describe('SiteHeaderTools: one size, boxed', () => {
   });
 
   it('holds the primary action to 44px at least, and shows a focus ring on every tool', () => {
-    expect(rule(toolsCss, '.ef-header-tools .ef-header-tools__primary')).toMatch(/min-height:var\(--tap-min\)/);
+    expect(rule(toolsCss, '.ef-header-tools :is(.ef-header-tools__account,.ef-header-tools__primary)')).toMatch(
+      /min-height:var\(--tap-min\)/,
+    );
     expect(rule(toolsCss, '.ef-header-tools .ef-header-tools__button:focus-visible')).toMatch(
       /box-shadow:var\(--focus-ring\)/,
     );
@@ -164,7 +171,13 @@ describe('SiteHeader draws the tools from data', () => {
       'ef-header-tools',
       'ef-site-header__menu',
     ]);
-    expect(kinds(inner.querySelector('.ef-header-tools'))).toEqual(['language', 'theme', 'github', 'primary']);
+    expect(kinds(inner.querySelector('.ef-header-tools'))).toEqual([
+      'language',
+      'theme',
+      'github',
+      'account',
+      'primary',
+    ]);
     expect(rule(headerCss, '.ef-site-header__inner>.ef-header-tools')).toBe('margin-inline-start:auto');
   });
 
@@ -184,5 +197,99 @@ describe('SiteHeader draws the tools from data', () => {
   it('takes no free markup for the tools: the old slots are gone', () => {
     const src = readFileSync('components/marketing/SiteHeader.jsx', 'utf8');
     expect(src).not.toMatch(/languageSwitch|themeToggle|actions:|takeSettings/);
+  });
+});
+
+describe('SiteHeaderTools: the account action', () => {
+  it('is a large secondary Button link just before the primary, which stays primary', () => {
+    const { container } = render(<SiteHeaderTools account={all.account} primary={all.primary} />);
+    const a = container.querySelector('.ef-header-tools__account');
+    expect([a.tagName, a.getAttribute('href'), a.textContent]).toEqual(['A', '/sign-in', 'Sign in']);
+    expect(a.className).toContain('ef-btn--secondary');
+    expect(a.className).toContain('ef-btn--lg');
+    expect(a.nextElementSibling.className).toContain('ef-btn--primary');
+    expect(rule(toolsCss, '.ef-header-tools :is(.ef-header-tools__account,.ef-header-tools__primary)')).toMatch(
+      /min-height:var\(--tap-min\)/,
+    );
+  });
+
+  it('may come without GitHub and without a primary, and is absent when not given', () => {
+    const { container } = render(<SiteHeaderTools language={all.language} account={all.account} />);
+    expect(kinds(container.firstChild)).toEqual(['language', 'theme', 'account']);
+    const { container: none } = render(<SiteHeaderTools github={all.github} primary={all.primary} />);
+    expect(none.querySelector('.ef-header-tools__account')).toBeNull();
+  });
+
+  it('carries the words it is given in English and Indonesian, beside the theme labels of lang', () => {
+    const { container: en } = render(<SiteHeaderTools lang="en" account={{ label: 'Sign in', href: '/en/sign-in' }} />);
+    expect(en.querySelector('.ef-header-tools__account').textContent).toBe('Sign in');
+    expect(en.querySelector('[data-slot="theme-toggle"]').getAttribute('title')).toMatch(/^Switch to /);
+    const { container: id } = render(<SiteHeaderTools lang="id" account={{ label: 'Masuk', href: '/id/masuk' }} />);
+    expect(id.querySelector('.ef-header-tools__account').textContent).toBe('Masuk');
+    expect(id.querySelector('[data-slot="theme-toggle"]').getAttribute('title')).toMatch(/^Ganti ke tema /);
+  });
+
+  it('goes through a router link when one is given, and drops an unsafe address', () => {
+    const Link = React.forwardRef((props, ref) => <a ref={ref} data-router="" {...props} />);
+    const { container } = render(<SiteHeaderTools account={all.account} linkComponent={Link} />);
+    expect(container.querySelector('.ef-header-tools__account').hasAttribute('data-router')).toBe(true);
+    const { container: bad } = render(<SiteHeaderTools account={{ label: 'Sign in', href: 'javascript:alert(1)' }} />);
+    expect(bad.querySelector('.ef-header-tools__account').hasAttribute('href')).toBe(false);
+  });
+
+  it('sits under the primary in the phone menu, both full width', () => {
+    const { container } = render(
+      <SiteHeader
+        brand="Efolusi"
+        lang="id"
+        tools={{ account: { label: 'Masuk', href: '/masuk' }, primary: { label: 'Hubungi kami', href: '/kontak' } }}
+      />,
+    );
+    const buttons = [...container.querySelectorAll('.ef-site-header__panel-actions .ef-btn')];
+    expect(buttons.map((b) => b.textContent)).toEqual(['Hubungi kami', 'Masuk']);
+    expect(buttons.map((b) => b.className.includes('ef-btn--secondary'))).toEqual([false, true]);
+    expect(headerCss).toContain(
+      '.ef-site-header__panel-actions{display:flex;flex-direction:column;gap:var(--space-3)}',
+    );
+  });
+});
+
+describe('the theme button on a first visit', () => {
+  const media = (dark) => {
+    const state = { dark };
+    const listeners = new Set();
+    window.matchMedia = () => ({
+      get matches() {
+        return state.dark;
+      },
+      addEventListener: (_, f) => listeners.add(f),
+      removeEventListener: (_, f) => listeners.delete(f),
+    });
+    return (v) => {
+      state.dark = v;
+      listeners.forEach((f) => f());
+    };
+  };
+  afterEach(() => {
+    delete window.matchMedia;
+    localStorage.clear();
+    document.cookie = 'efolusi_theme=; Path=/; Max-Age=0';
+    document.documentElement.removeAttribute('data-theme');
+  });
+
+  it('follows the device setting live and stores nothing until the visitor presses it', () => {
+    localStorage.clear();
+    const setDark = media(true);
+    const { container } = render(<SiteHeaderTools />);
+    const toggle = container.querySelector('[data-slot="theme-toggle"]');
+    expect(toggle.getAttribute('data-theme-shown')).toBe('dark');
+    expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+    act(() => setDark(false));
+    expect(toggle.getAttribute('data-theme-shown')).toBe('light');
+    expect(localStorage.getItem('efolusi-theme')).toBeNull();
+    act(() => fireEvent.click(toggle));
+    expect(localStorage.getItem('efolusi-theme')).toBe('dark');
+    act(() => setDark(false));
+    expect(toggle.getAttribute('data-theme-shown')).toBe('dark');
   });
 });

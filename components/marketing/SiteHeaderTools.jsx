@@ -6,8 +6,8 @@ import { Button } from '../forms/Button.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { githubGlyph, globeGlyph } from '../runtime/glyphs.jsx';
 
-// The tools of every Efolusi site header, always in this order: the language button, the theme button, GitHub, the
-// one primary action. Each is given as data, so every site draws the same controls at the same size: boxed, 44px high
+// The tools of every Efolusi site header, always in this order: the language button, the theme button, GitHub, an
+// account action (such as Sign in), the one primary action. Each is given as data, so every site draws the same controls at the same size: boxed, 44px high
 // (--tap-min) at any pointer and density. The language button shows the code of the language it switches to; its
 // full name is the tooltip, and the accessible name ends with the visible code (`Bahasa Indonesia (ID)`), as the
 // LanguageSwitch does, so a voice user can say "click ID".
@@ -18,7 +18,7 @@ const CSS = `
 @media (hover:hover){.ef-header-tools .ef-header-tools__button:hover{background:var(--surface-sunken);color:var(--text-primary)}}
 .ef-header-tools .ef-header-tools__button:active{background:var(--state-pressed);color:var(--text-primary)}
 .ef-header-tools .ef-header-tools__button:focus-visible{outline:2px solid transparent;box-shadow:var(--focus-ring)}
-.ef-header-tools .ef-header-tools__primary{flex:none;min-height:var(--tap-min)}
+.ef-header-tools :is(.ef-header-tools__account,.ef-header-tools__primary){flex:none;min-height:var(--tap-min)}
 @media (prefers-reduced-motion:reduce){.ef-header-tools .ef-header-tools__button{transition:none}}
 `;
 
@@ -35,14 +35,28 @@ function ownName(code) {
   return code.toUpperCase();
 }
 
+/** The account or the primary action as a large Button link: secondary for the account, primary for the main action. A router's
+ *  link draws it when one is given and the address is kept. */
+export function headerAction(action, { variant, className, linkComponent, key }) {
+  const href = safeHref(action.href, { tel: true });
+  return linkComponent && href !== undefined ? (
+    <Button key={key} asChild size="lg" variant={variant} className={className}>
+      {renderLink(linkComponent, { href }, action.label)}
+    </Button>
+  ) : (
+    <Button key={key} href={href} size="lg" variant={variant} className={className}>
+      {action.label}
+    </Button>
+  );
+}
+
 export const SiteHeaderTools = React.forwardRef(function SiteHeaderTools(
-  { language, github, primary, lang = 'en', linkComponent, className, ...rest },
+  { language, github, account, primary, lang = 'en', linkComponent, className, ...rest },
   ref,
 ) {
   injectEfCss('ef-css-header-tools', CSS);
   const languageHref = language ? safeHref(language.href) : undefined;
   const githubHref = safeHref(github);
-  const primaryHref = primary ? safeHref(primary.href, { tel: true }) : undefined;
   const name = language ? language.name || ownName(language.code) : null;
   return (
     <div
@@ -62,7 +76,7 @@ export const SiteHeaderTools = React.forwardRef(function SiteHeaderTools(
           aria-label={`${name} (${language.code.toUpperCase()})`}
           title={name}
         >
-          <Icon name={globeGlyph} size={18} aria-hidden="true" />
+          <Icon name={globeGlyph} size={20} aria-hidden="true" />
           <span aria-hidden="true">{language.code.toUpperCase()}</span>
         </a>
       ) : null}
@@ -74,20 +88,15 @@ export const SiteHeaderTools = React.forwardRef(function SiteHeaderTools(
           aria-label="GitHub"
           title="GitHub"
         >
-          <Icon name={githubGlyph} size={18} aria-hidden="true" />
+          <Icon name={githubGlyph} size={20} aria-hidden="true" />
         </a>
       ) : null}
-      {primary ? (
-        linkComponent && primaryHref !== undefined ? (
-          <Button asChild size="lg" className="ef-header-tools__primary">
-            {renderLink(linkComponent, { href: primaryHref }, primary.label)}
-          </Button>
-        ) : (
-          <Button href={primaryHref} size="lg" className="ef-header-tools__primary">
-            {primary.label}
-          </Button>
-        )
-      ) : null}
+      {account
+        ? headerAction(account, { variant: 'secondary', className: 'ef-header-tools__account', linkComponent })
+        : null}
+      {primary
+        ? headerAction(primary, { variant: 'primary', className: 'ef-header-tools__primary', linkComponent })
+        : null}
     </div>
   );
 });

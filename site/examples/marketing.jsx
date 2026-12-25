@@ -425,7 +425,7 @@ export function SiteHeaderDemo() {
   );
 }
 
-// @demo SiteHeader In Indonesian, without a repository
+// @demo SiteHeader In Indonesian, with Sign in and no repository
 export function SiteHeaderIdDemo() {
   const { SiteHeader } = window.EfolusiDesignSystem_4ffc3d;
   return (
@@ -435,7 +435,11 @@ export function SiteHeaderIdDemo() {
       brand="Efolusi"
       brandHref="#"
       links={[{ label: 'Produk', href: '#produk', current: true }, { label: 'Tentang', href: '#tentang' }]}
-      tools={{ language: { code: 'en', href: '#en' }, primary: { label: 'Hubungi kami', href: '#kontak' } }}
+      tools={{
+        language: { code: 'en', href: '#en' },
+        account: { label: 'Masuk', href: '#masuk' },
+        primary: { label: 'Hubungi kami', href: '#kontak' },
+      }}
       skipHref="#produk"
     />
   );

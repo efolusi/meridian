@@ -4893,15 +4893,15 @@ Group: marketing · Source: /components/marketing/SiteHeader.jsx · Exports: Sit
 
 The header of every Efolusi product page. It brings the skip link, the brand, the primary links, the header tools (`tools`) and a phone menu below 860px.
 
-`tools` is data, not markup, so every site draws the same controls in the same order at the same size: a boxed language button (a globe and the code of the language it switches to, ID or EN; the language's full name is its tooltip and, with the code after it, its accessible name), a boxed theme button (its tooltip names the action, such as "Switch to dark theme"), GitHub as an icon-only boxed button (name and tooltip "GitHub"), then the site's one primary action. Each control is 44px high. The theme button is always there; leave out `language` on a site in one language and `github` on a site without a repository. The wordmark stands 32px clear of the links beside it.
+`tools` is data, not markup, so every site draws the same controls in the same order at the same size: a boxed language button (a globe and the code of the language it switches to, ID or EN; the language's full name is its tooltip and, with the code after it, its accessible name), a boxed theme button (its tooltip names the action, such as "Switch to dark theme"), GitHub as an icon-only boxed button (name and tooltip "GitHub"), an optional account action such as Sign in (a secondary button), then the site's one primary action. Each control is 44px high. The theme button is always there; leave out `language` on a site in one language, `github` on a site without a repository and `account` on a site without accounts; `account` does not need `github`. On a first visit the theme button follows the device's setting (`prefers-color-scheme`) until the visitor presses it. The wordmark stands 32px clear of the links beside it.
 
 On a phone (860px and below) the bar holds the brand and the menu button. The open menu lies over the page under the bar and moves nothing: a scrim (`--overlay-scrim`) dims the page below it, the page behind it does not scroll and keeps its scroll position, and a tap on the scrim, Escape, the close button (the menu button turns into an X and is named "Close menu") or choosing a link closes it. Focus goes into the menu when it opens and back to the menu button when it closes. The menu is a navigation named "Menu" (`labels.menu`), not a dialog: Tab can leave it, and tabbing into the page closes it.
 
-The menu shows, top to bottom: the `links` as 44px rows; the primary action as a full-width large button; then the language, theme and GitHub buttons in one row, the same boxed buttons as in the bar. The theme button keeps the menu open; the language button, GitHub and the primary action close it. Set `lang="id"` for the Indonesian labels; `labels` overrides `menu`, `close`, `skip` and `nav`.
+The menu shows, top to bottom: the `links` as 44px rows; the primary action as a full-width large button, and the account action under it, also full width; then the language, theme and GitHub buttons in one row, the same boxed buttons as in the bar. The two actions are stacked, not side by side: at 320px two labels such as "Hubungi kami" and "Masuk" do not share a row at the 44px minimum without wrapping, and the primary comes first in reading order, as it is the main action. The theme button keeps the menu open; the language button, GitHub and the two actions close it. Set `lang="id"` for the Indonesian labels; `labels` overrides `menu`, `close`, `skip` and `nav`.
 
 Meridian fetches nothing. Mark the page you are on with `current`, give every link a real destination, and point `skipHref` at the page's `<main id>`.
 
-A client-routed site (Next.js, React Router) passes its router's link as `linkComponent`, so the brand link, the navigation links and the primary action, in the bar and in the phone menu, keep client navigation: `<SiteHeader linkComponent={Link} … />` with `import Link from 'next/link'`. It receives the props of an `<a>` (`href`, `className`, `aria-current`, `aria-label`, `children`) and renders the `<a>`. Without it every link is a plain `<a>`. The skip link, the language button and GitHub are not drawn by it: the skip link is a hash jump, a language change loads the page in the other language, and GitHub is another site.
+A client-routed site (Next.js, React Router) passes its router's link as `linkComponent`, so the brand link, the navigation links and the two actions, in the bar and in the phone menu, keep client navigation: `<SiteHeader linkComponent={Link} … />` with `import Link from 'next/link'`. It receives the props of an `<a>` (`href`, `className`, `aria-current`, `aria-label`, `children`) and renders the `<a>`. Without it every link is a plain `<a>`. The skip link, the language button and GitHub are not drawn by it: the skip link is a hash jump, a language change loads the page in the other language, and GitHub is another site.
 
 ```jsx
 <SiteHeader
@@ -4947,9 +4947,9 @@ export interface SiteHeaderProps extends React.HTMLAttributes<HTMLElement> {
   brandLabel?: string;
   /** Primary links. Each needs a real destination. */
   links?: SiteHeaderLink[];
-  /** The header tools, as data: the language button, the theme button, GitHub and the one primary action, always in that order and at one size (`SiteHeaderTools`). The theme button is always drawn. Below 860px the tools leave the bar and the phone menu shows the links, then the primary action as a full-width button, then the language, theme and GitHub buttons in one row. @default {} */
+  /** The header tools, as data: the language button, the theme button, GitHub, an account action and the one primary action, always in that order and at one size (`SiteHeaderTools`). The theme button is always drawn. Below 860px the tools leave the bar and the phone menu shows the links, then the primary action and under it the account action as full-width buttons, then the language, theme and GitHub buttons in one row. @default {} */
   tools?: SiteHeaderToolsData;
-  /** The component that draws the brand link and the navigation links, in the bar and in the phone menu: pass your router's `Link` so a client-routed site keeps client navigation. Without it they are plain `<a>` elements. It also draws the primary action of `tools`. The skip link, the language button and GitHub stay plain `<a>`: a hash jump, a language change and an outside address need no router. @default 'a' */
+  /** The component that draws the brand link and the navigation links, in the bar and in the phone menu: pass your router's `Link` so a client-routed site keeps client navigation. Without it they are plain `<a>` elements. It also draws the account and the primary action of `tools`. The skip link, the language button and GitHub stay plain `<a>`: a hash jump, a language change and an outside address need no router. @default 'a' */
   linkComponent?: React.ElementType<SiteLinkProps>;
   /** Language of the built-in labels. @default 'en' */
   lang?: 'en' | 'id';
@@ -4968,20 +4968,22 @@ Group: marketing · Source: /components/marketing/SiteHeaderTools.jsx · Exports
 
 # SiteHeaderTools
 
-The tools of every Efolusi site header, in one order: the language button, the theme button, GitHub, the one primary action. `SiteHeader` draws it from its `tools`; use it alone only in a header that is not a `SiteHeader`, such as a docs site with its own bar.
+The tools of every Efolusi site header, in one order: the language button, the theme button, GitHub, an account action, the one primary action. `SiteHeader` draws it from its `tools`; use it alone only in a header that is not a `SiteHeader`, such as a docs site with its own bar.
 
 - **Language**: a link styled as a boxed button, with a globe and the code of the language it switches to (`ID` on an English page, `EN` on an Indonesian one). Its tooltip is the language's full name in that language ("Bahasa Indonesia", "English"), and its accessible name is that name with the visible code after it ("Bahasa Indonesia (ID)"), so a voice user can say "click ID". It carries `lang` and `hreflang`. It is never a plain text link.
-- **Theme**: a `ThemeToggle`, boxed. Its accessible name and its tooltip name the action ("Switch to dark theme"). It needs no data and is always drawn.
+- **Theme**: a `ThemeToggle`, boxed, light or dark. Its accessible name and its tooltip name the action ("Switch to dark theme"). It needs no data and is always drawn. On a first visit it shows the device's setting (`prefers-color-scheme`) and follows it live, storing nothing, until the visitor presses it; from then on their choice holds.
 - **GitHub**: an icon-only boxed link, the same size as the theme button, named "GitHub" with the tooltip "GitHub". Leave out `github` on a site without a repository.
+- **Account**: an optional action such as Sign in, a large secondary `Button` link just before the primary. It does not depend on `github`: a site without a repository may still pass it.
 - **Primary**: the site's one primary action, a large `Button` link.
 
-Every control is 44px high (`--tap-min`) at any pointer and density; the theme and GitHub buttons are 44px square. Pass the words of `primary` from your own dictionary; `lang="id"` gives the theme button its Indonesian labels.
+Every control is 44px high (`--tap-min`) at any pointer and density; the theme and GitHub buttons are 44px square. Pass the words of `account` and `primary` from your own dictionary; `lang="id"` gives the theme button its Indonesian labels.
 
 ```jsx
 <SiteHeaderTools
   lang="id"
   language={{ code: 'en', href: '/en/' }}
   github="https://github.com/efolusi/komando"
+  account={{ label: 'Masuk', href: '/id/masuk' }}
   primary={{ label: 'Unduh', href: '/id/unduh' }}
 />
 ```
@@ -4999,8 +5001,8 @@ export interface SiteHeaderLanguage {
   /** The language spelled in itself: the tooltip, and the accessible name with the code after it (`Bahasa Indonesia (ID)`). Known for `en` (English) and `id` (Bahasa Indonesia); another code falls back to Intl, then to the code. */
   name?: string;
 }
-/** The one primary action of the site. */
-export interface SiteHeaderPrimary {
+/** An action of the header: the account action or the primary action. */
+export interface SiteHeaderAction {
   label: React.ReactNode;
   /** Only https, http, mailto, tel and a relative path are used. */
   href: string;
@@ -5011,17 +5013,21 @@ export interface SiteHeaderToolsData {
   language?: SiteHeaderLanguage;
   /** The address of the site's repository: an icon-only GitHub button. Leave it out when the site has no repository. */
   github?: string;
+  /** An account action, such as Sign in: a large secondary button just before the primary action. Optional, and independent of `github` (a site without a repository may still have one). */
+  account?: SiteHeaderAction;
   /** The site's one primary action, a large button. */
-  primary?: SiteHeaderPrimary;
+  primary?: SiteHeaderAction;
 }
 export interface SiteHeaderToolsProps extends SiteHeaderToolsData, React.HTMLAttributes<HTMLDivElement> {
   /** Language of the theme button's labels. @default 'en' */
   lang?: 'en' | 'id';
-  /** Your router's `Link`, for the primary action. @default 'a' */
+  /** Your router's `Link`, for the account and the primary action. @default 'a' */
   linkComponent?: React.ElementType<SiteLinkProps>;
 }
-/** The header tools of every Efolusi site, in one order: a boxed language button (globe and the code it switches to; the language's full name as tooltip and, with the code after it, as accessible name), a boxed theme button (its tooltip names the action), an icon-only boxed GitHub button (name and tooltip "GitHub") and the primary action. Every control is 44px high. `SiteHeader` draws it from its `tools`; use it alone only in a header that is not a `SiteHeader`. */
-export declare const SiteHeaderTools: React.ForwardRefExoticComponent<SiteHeaderToolsProps & React.RefAttributes<HTMLDivElement>>;
+/** The header tools of every Efolusi site, in one order: a boxed language button (globe and the code it switches to; the language's full name as tooltip and, with the code after it, as accessible name), a boxed theme button (its tooltip names the action), an icon-only boxed GitHub button (name and tooltip "GitHub"), an optional account action (secondary) and the primary action. Every control is 44px high. `SiteHeader` draws it from its `tools`; use it alone only in a header that is not a `SiteHeader`. */
+export declare const SiteHeaderTools: React.ForwardRefExoticComponent<
+  SiteHeaderToolsProps & React.RefAttributes<HTMLDivElement>
+>;
 ```
 
 #### Stage

@@ -5,7 +5,8 @@
 //   - the page behind does not scroll while the menu is open, and its scroll position is the same after it closes;
 //   - focus goes into the panel on opening and back to the menu button on closing (Escape, the close button, the scrim, a link);
 //   - the button's name and aria-expanded follow the state; the panel is a labelled navigation, not a dialog;
-//   - layout: link rows 44px high and as wide as the panel, then the primary action as wide as the panel and at least 44px high, then
+//   - layout: link rows 44px high and as wide as the panel, then the primary and under it the account action, as wide as the panel
+//     and at least 44px high, then
 //     the header tools in one row (language, theme, GitHub), each 44px high, the theme and GitHub buttons 44px square; the bar shows
 //     no tools at a phone width;
 //   - a window widened to 1280px with the menu open lets go of the page and closes the menu; at 1280px the bar is a single row, the
@@ -58,6 +59,7 @@ const render = async ({ mode, banner }) => {
       tools: {
         language: { code: 'id', href: '#id' },
         github: '#github',
+        account: { label: 'Sign in', href: '#sign-in' },
         primary: { label: 'Start free', href: '#start' },
       },
     }),
@@ -339,16 +341,23 @@ try {
         });
         check(!o.bar[2].shown, `${where}: the bar still shows the header tools at a phone width`);
         check(
-          o.buttons.length === 1,
-          `${where}: the panel shows ${o.buttons.length} action buttons, expected the one primary`,
+          o.buttons.length === 2,
+          `${where}: the panel shows ${o.buttons.length} action buttons, expected the primary and the account`,
         );
+        if (o.buttons.length === 2)
+          check(
+            o.buttons[0].text === 'Start free' &&
+              o.buttons[1].text === 'Sign in' &&
+              o.buttons[1].top >= o.buttons[0].bottom,
+            `${where}: the primary is not on top of the account action (order: ${o.buttons.map((b) => b.text).join(', ')})`,
+          );
         o.buttons.forEach((b) => {
           check(
             near(b.width, innerW, 1),
             `${where}: button "${b.text}" is ${b.width.toFixed(0)}px wide in a panel ${innerW.toFixed(0)}px wide`,
           );
           check(b.height >= 43.5, `${where}: button "${b.text}" is ${b.height.toFixed(0)}px high, under 44px`);
-          check(b.top >= (o.links[2]?.bottom ?? 0), `${where}: the primary action starts above the last link`);
+          check(b.top >= (o.links[2]?.bottom ?? 0), `${where}: button "${b.text}" starts above the last link`);
         });
         check(
           JSON.stringify(o.tools.map((t) => t.what)) === JSON.stringify(['header-language', 'theme-toggle', 'github']),
@@ -361,8 +370,8 @@ try {
         });
         if (o.buttons.length && o.tools.length)
           check(
-            o.tools[0].top >= o.buttons[0].bottom,
-            `${where}: the primary is not on top of the tools row (primary ends at y=${o.buttons[0].bottom.toFixed(0)}, tools start at y=${o.tools[0].top.toFixed(0)})`,
+            o.tools[0].top >= o.buttons[o.buttons.length - 1].bottom,
+            `${where}: the primary is not on top of the tools row (the actions end at y=${o.buttons[o.buttons.length - 1].bottom.toFixed(0)}, tools start at y=${o.tools[0].top.toFixed(0)})`,
           );
 
         // a switch in the panel keeps the menu open
