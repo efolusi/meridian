@@ -324,7 +324,15 @@ describe('IntegrationGrid layouts', () => {
 
   it('sets its tracks, the arrangement and the tile form as attributes, so the server markup is laid out and a strict CSP holds', () => {
     const html = renderToString(
-      <IntegrationGrid label="I" items={ITEMS} groups={SIDE_GROUPS} filter={false} columns={8} arrange="side" tile="stack" />,
+      <IntegrationGrid
+        label="I"
+        items={ITEMS}
+        groups={SIDE_GROUPS}
+        filter={false}
+        columns={8}
+        arrange="side"
+        tile="stack"
+      />,
     );
     expect(html).toMatch(/data-columns="8"/);
     expect(html).toMatch(/data-arrange="side"/);
@@ -377,7 +385,14 @@ describe('IntegrationGrid layouts', () => {
         tile="list"
         groupCount
         groups={[
-          { id: 'db', label: 'Databases', icon: 'database', description: 'Ask and back up.', tone: 'cocoa', more: true },
+          {
+            id: 'db',
+            label: 'Databases',
+            icon: 'database',
+            description: 'Ask and back up.',
+            tone: 'cocoa',
+            more: true,
+          },
           { id: 'queue', label: 'Message queues', more: true },
         ]}
         items={[
@@ -398,7 +413,15 @@ describe('IntegrationGrid layouts', () => {
 
   it('counts in Indonesian with one form', () => {
     render(
-      <IntegrationGrid label="Alat" lang="id" filter={false} groupStyle="card" groupCount groups={[{ id: 'db', label: 'Basis' }]} items={[{ name: 'A', group: 'db' }]} />,
+      <IntegrationGrid
+        label="Alat"
+        lang="id"
+        filter={false}
+        groupStyle="card"
+        groupCount
+        groups={[{ id: 'db', label: 'Basis' }]}
+        items={[{ name: 'A', group: 'db' }]}
+      />,
     );
     expect(screen.getByText('1 tersedia')).toBeTruthy();
   });
@@ -423,7 +446,9 @@ describe('IntegrationGrid layouts', () => {
     ]);
     expect(container.querySelector('.ef-integrations__count')).toBeNull();
     expect(container.querySelector('legend').className).toBe('ef-integrations__sr');
-    const more = () => [...container.querySelectorAll('[data-more]')].filter((li) => !li.hidden && !li.closest('section[hidden]')).length;
+    const more = () =>
+      [...container.querySelectorAll('[data-more]')].filter((li) => !li.hidden && !li.closest('section[hidden]'))
+        .length;
     expect(more()).toBe(3);
     await act(async () => fireEvent.click(screen.getByRole('radio', { name: 'Available now' })));
     expect(visibleNames(container)).toEqual(['PostgreSQL', 'MySQL', 'Redis']);

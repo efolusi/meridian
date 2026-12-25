@@ -258,14 +258,23 @@ function StateBadge({ soon, text, lang, icons }) {
 const Tile = React.memo(function Tile({ item, at, lang, look, text }) {
   const soon = item.state === 'soon';
   const Root = item.href ? 'a' : 'div';
-  const badge = soon || look.states === 'both' ? <StateBadge soon={soon} text={text} lang={lang} icons={look.badgeIcons} /> : null;
+  const badge =
+    soon || look.states === 'both' ? <StateBadge soon={soon} text={text} lang={lang} icons={look.badgeIcons} /> : null;
   const list = look.tile === 'list';
   return (
     <li className="ef-integrations__item" data-i={at} data-item-span={look.itemSpan}>
-      <Root className="ef-integrations__tile" href={item.href} data-state={soon ? 'soon' : 'available'} data-edge={item.edge}>
+      <Root
+        className="ef-integrations__tile"
+        href={item.href}
+        data-state={soon ? 'soon' : 'available'}
+        data-edge={item.edge}
+      >
         {list ? (
           <span className="ef-integrations__state" aria-hidden="true">
-            <Icon name={item.mark && typeof item.mark !== 'object' ? item.mark : soon ? clockGlyph : circleCheckGlyph} size={16} />
+            <Icon
+              name={item.mark && typeof item.mark !== 'object' ? item.mark : soon ? clockGlyph : circleCheckGlyph}
+              size={16}
+            />
           </span>
         ) : (
           <Mark mark={item.mark} />
@@ -316,7 +325,11 @@ function CountBadge({ items, indexes, text, lang, icons }) {
   } catch {
     // a tag the browser does not know: the other form
   }
-  return <Badge variant="success">{fill(text[`count.${rule}`] ?? text['count.other'], { count: numberFormat(lang)(on) })}</Badge>;
+  return (
+    <Badge variant="success">
+      {fill(text[`count.${rule}`] ?? text['count.other'], { count: numberFormat(lang)(on) })}
+    </Badge>
+  );
 }
 
 // The list is its own memoised part with no filter among its props: typing re-renders the field, the buttons and the
@@ -373,7 +386,9 @@ const ItemList = React.memo(function ItemList({ items, sections, indexed, lang, 
               ) : (
                 <span />
               )}
-              {look.groupCount ? <CountBadge items={items} indexes={indexes} text={text} lang={lang} icons={look.badgeIcons} /> : null}
+              {look.groupCount ? (
+                <CountBadge items={items} indexes={indexes} text={text} lang={lang} icons={look.badgeIcons} />
+              ) : null}
             </div>
             {heading}
             {g.description ? <p className="ef-integrations__gline">{g.description}</p> : null}
@@ -383,7 +398,9 @@ const ItemList = React.memo(function ItemList({ items, sections, indexed, lang, 
         )}
         <ul className="ef-integrations__list" aria-labelledby={id}>
           {tiles(indexes, g.itemSpan ?? look.itemSpan)}
-          {g.more ? <MoreRow text={text} lang={lang} look={{ ...look, itemSpan: g.itemSpan ?? look.itemSpan }} /> : null}
+          {g.more ? (
+            <MoreRow text={text} lang={lang} look={{ ...look, itemSpan: g.itemSpan ?? look.itemSpan }} />
+          ) : null}
         </ul>
       </section>
     );
@@ -471,7 +488,10 @@ export const IntegrationGrid = React.forwardRef(function IntegrationGrid(
       tally.set(id, tally.get(id) + 1);
       return true;
     });
-    const count = deferredGroup === ALL || deferredGroup === ON || deferredGroup === SOON ? stateCount : (tally.get(deferredGroup) ?? 0);
+    const count =
+      deferredGroup === ALL || deferredGroup === ON || deferredGroup === SOON
+        ? stateCount
+        : (tally.get(deferredGroup) ?? 0);
     // An "And many more" row shows with its group while nothing is typed and the choice is not Available.
     const more = !needle && deferredGroup !== ON;
     return { shown, tally, states, textCount, count, more };
@@ -479,7 +499,12 @@ export const IntegrationGrid = React.forwardRef(function IntegrationGrid(
   const choices = React.useMemo(
     () => [
       { id: ALL, label: text.all },
-      ...(bar?.states ? [{ id: ON, label: text.availableNow }, { id: SOON, label: text.soon }] : []),
+      ...(bar?.states
+        ? [
+            { id: ON, label: text.availableNow },
+            { id: SOON, label: text.soon },
+          ]
+        : []),
       ...(bar?.groups !== false && sections.length > 1 ? sections : []),
     ],
     [bar?.states, bar?.groups, sections, text.all, text.availableNow, text.soon],
@@ -612,7 +637,8 @@ export const IntegrationGrid = React.forwardRef(function IntegrationGrid(
   }
 
   const nothing = view.count === 0 && !(view.more && sections.some((g) => g.more));
-  const tallyOf = (id) => (id === ALL ? view.textCount : id === ON || id === SOON ? view.states[id] : view.tally.get(id));
+  const tallyOf = (id) =>
+    id === ALL ? view.textCount : id === ON || id === SOON ? view.states[id] : view.tally.get(id);
   const showChips = choices.length > 1;
   return (
     <div
@@ -626,7 +652,12 @@ export const IntegrationGrid = React.forwardRef(function IntegrationGrid(
       className={`ef-integrations${className ? ` ${className}` : ''}`}
     >
       {bar ? (
-        <div className="ef-integrations__bar" role="search" aria-label={label} data-inline={bar.states ? '' : undefined}>
+        <div
+          className="ef-integrations__bar"
+          role="search"
+          aria-label={label}
+          data-inline={bar.states ? '' : undefined}
+        >
           {bar.search !== false ? (
             <Input
               ref={searchRef}
@@ -643,7 +674,10 @@ export const IntegrationGrid = React.forwardRef(function IntegrationGrid(
           ) : null}
           {showChips ? (
             <fieldset className="ef-integrations__chips" role="radiogroup" aria-labelledby={`${uid}l`}>
-              <legend className={bar.legend === false ? 'ef-integrations__sr' : 'ef-integrations__legend'} id={`${uid}l`}>
+              <legend
+                className={bar.legend === false ? 'ef-integrations__sr' : 'ef-integrations__legend'}
+                id={`${uid}l`}
+              >
                 {text.groups}
               </legend>
               <div className="ef-integrations__row">
@@ -654,7 +688,9 @@ export const IntegrationGrid = React.forwardRef(function IntegrationGrid(
                       <input type="radio" name={radioName} value={at} checked={group === g.id} onChange={onGroup} />
                       <Icon name={checkGlyph} size={16} />
                       {g.label}
-                      {bar.tallies !== false ? <span className="ef-integrations__tally">{format(tallyOf(g.id))}</span> : null}
+                      {bar.tallies !== false ? (
+                        <span className="ef-integrations__tally">{format(tallyOf(g.id))}</span>
+                      ) : null}
                     </label>
                   </React.Fragment>
                 ))}
