@@ -23,6 +23,33 @@ Meridian keeps no legacy code. A rename or removal lands in one release, with no
 
 Guard reads imports, so it does not see components used as CDN globals (`window.Drawer`) or props passed through a spread (`<Drawer {...props}>`). Search for those by hand; the development warning still catches them at runtime.
 
+## v2.21.0
+
+### SectionHead align is placement
+
+A section heading now takes one of five named placements, and only the hero centres. `align="center"` centred any section heading, which the placement rule no longer allows outside a hero: a heading sits on its content's left edge, or shares a head row with one link, action or lead line, or sits in a text block beside a visual.
+
+**Before.** `<SectionHead align="center" title="…" />` or `align="start"`.
+
+**After.** Drop `align="start"`: `stacked` is the default and draws as before. For a hero or a short statement, `placement="hero"`. For any other section that was centred, choose the placement its content needs:
+
+```jsx
+// before
+<SectionHead align="center" title="Plans" lede="Free for one person." />
+// after: a heading over plans, cards or questions
+<SectionHead title="Plans" lede="Free for one person." />
+// after: a closing call, heading left and the action right
+<SectionHead placement="row" title="Ready when you are" aside={<Button>Install</Button>} />
+// after: text beside a picture, plain or mirrored
+<SectionHead placement="beside" title="It asks first" lede="Nothing runs until you say yes." visual={<Terminal lines={lines} />} />
+// after: a hero
+<SectionHead placement="hero" as="h1" title="Your servers, one command away" />
+```
+
+The element no longer carries `data-align`; it carries `data-placement` (`stacked`, `row`, `beside`, `beside-mirrored` or `hero`). A stylesheet that selected `.ef-section-head[data-align]` selects `data-placement`.
+
+**Mechanical fix.** No Guard rule. TypeScript flags `align` on `SectionHead` (it is not an attribute of a `div` in React's types). In plain JavaScript, search for `SectionHead` with `align=`: a left-over `align` reaches the DOM as the old HTML `align` attribute.
+
 ## v2.18.0
 
 ### An icon name draws only under IconNames (npm package)

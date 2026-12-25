@@ -1,18 +1,99 @@
 // Meridian docs demos — marketing.
 
-// @demo Section Section with a heading
+// @demo Section Stacked heading (the default)
 export function SectionDemo() {
-  const { Section, SectionHead, Button } = window.EfolusiDesignSystem_4ffc3d;
+  const { Section, SectionHead, FeatureGrid, FeatureCard } = window.EfolusiDesignSystem_4ffc3d;
   return (
     <Section ruled style={{ paddingBlock: 'var(--space-12)' }}>
       <SectionHead
         eyebrow="Products"
         title="Tools that run on your own machine"
         lede="Open source, self-hosted and private by default."
-        align="center"
+      />
+      <FeatureGrid style={{ marginTop: 'var(--space-8)' }}>
+        <FeatureCard icon="terminal" title="One command line" body="Servers, databases and secrets from one place." />
+        <FeatureCard icon="shield" title="Asks before it acts" body="A change waits for your yes." />
+        <FeatureCard icon="laptop" title="On your own device" body="Nothing leaves your machine unless you send it." />
+      </FeatureGrid>
+    </Section>
+  );
+}
+
+// @demo Section Head row for a closing call
+export function SectionHeadRowDemo() {
+  const { Section, SectionHead, Button } = window.EfolusiDesignSystem_4ffc3d;
+  return (
+    <Section ruled style={{ paddingBlock: 'var(--space-12)' }}>
+      <SectionHead
+        placement="row"
+        title="Ready when your servers are"
+        lede="Install it once, then every host is one command away."
+        aside={<Button shape="pill" size="lg" iconRight="arrow-right">Install the command line</Button>}
+      />
+    </Section>
+  );
+}
+
+// @demo Section Text beside a visual
+export function SectionHeadBesideDemo() {
+  const { Section, SectionHead, Terminal, Button } = window.EfolusiDesignSystem_4ffc3d;
+  return (
+    <Section ruled style={{ paddingBlock: 'var(--space-12)' }}>
+      <SectionHead
+        placement="beside"
+        title="It asks before it changes a host"
+        lede="A protected host waits for your answer. Nothing runs until you say yes."
+        visual={
+          <Terminal host="web1" lines={[
+            { text: 'meridian host exec web1 -- systemctl restart nginx', type: 'cmd' },
+            { text: 'web1 is protected: about to restart nginx, which can change it.', type: 'info' },
+            { text: 'Continue? [y/N]', type: 'question' },
+            { text: 'y', type: 'cmd' },
+            { text: 'nginx restarted', type: 'success' },
+          ]} />
+        }
       >
-        <div style={{ display: 'flex', gap: 'var(--space-3)', marginTop: 'var(--space-3)' }}>
-          <Button shape="pill" size="xl" iconRight="arrow-right">Start free</Button>
+        <div><Button variant="secondary">Read how approvals work</Button></div>
+      </SectionHead>
+    </Section>
+  );
+}
+
+// @demo Section Mirrored split, visual on the left
+export function SectionHeadMirroredDemo() {
+  const { Section, SectionHead, Terminal } = window.EfolusiDesignSystem_4ffc3d;
+  return (
+    <Section ruled style={{ paddingBlock: 'var(--space-12)' }}>
+      <SectionHead
+        placement="beside-mirrored"
+        title="Every command is written down"
+        lede="The log keeps who ran what, on which host, and when."
+        visual={
+          <Terminal host="acme-prod" lines={[
+            { text: 'meridian log --host acme-prod --today', type: 'cmd' },
+            { text: '10:02 deploy v2.14.0 by ops', type: 'out' },
+            { text: '10:05 restart nginx by ops', type: 'out' },
+            { text: '3 entries', type: 'success' },
+          ]} />
+        }
+      />
+    </Section>
+  );
+}
+
+// @demo Section Centred heading for a hero
+export function SectionHeadHeroDemo() {
+  const { Section, SectionHead, Button } = window.EfolusiDesignSystem_4ffc3d;
+  return (
+    <Section style={{ paddingBlock: 'var(--space-12)' }}>
+      <SectionHead
+        placement="hero"
+        as="h1"
+        title="Your servers, one command away"
+        lede="Open source, self-hosted and private by default."
+      >
+        <div style={{ display: 'flex', gap: 'var(--space-3)', flexWrap: 'wrap', justifyContent: 'center', marginTop: 'var(--space-3)' }}>
+          <Button shape="pill" size="xl" iconRight="arrow-right">Install</Button>
           <Button shape="pill" size="lg" variant="secondary">Read the docs</Button>
         </div>
       </SectionHead>
