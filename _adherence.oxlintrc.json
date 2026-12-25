@@ -1144,6 +1144,9 @@
       "SiteHeader": {
         "replaces": []
       },
+      "SiteHeaderTools": {
+        "replaces": []
+      },
       "Stage": {
         "replaces": []
       },

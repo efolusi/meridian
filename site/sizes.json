@@ -1,8 +1,8 @@
 {
   "totals": {
     "@efolusi/meridian": {
-      "bytes": 406069,
-      "gzip": 96098
+      "bytes": 407413,
+      "gzip": 96443
     },
     "icons/IconNames.js": {
       "bytes": 46042,
@@ -13,12 +13,12 @@
       "gzip": 13358
     },
     "dist/components.css": {
-      "bytes": 354396,
-      "gzip": 50349
+      "bytes": 355658,
+      "gzip": 50523
     },
     "_ds_bundle.js": {
-      "bytes": 1157157,
-      "gzip": 217391
+      "bytes": 1161401,
+      "gzip": 218263
     }
   },
   "modules": [
@@ -1469,10 +1469,21 @@
       "exports": [
         "SiteHeader"
       ],
-      "bytes": 13537,
-      "gzip": 4699,
-      "css": 8452,
-      "cssGzip": 1996
+      "bytes": 18132,
+      "gzip": 6004,
+      "css": 21171,
+      "cssGzip": 4928
+    },
+    {
+      "module": "marketing/SiteHeaderTools.js",
+      "group": "marketing",
+      "exports": [
+        "SiteHeaderTools"
+      ],
+      "bytes": 13064,
+      "gzip": 4731,
+      "css": 15324,
+      "cssGzip": 3698
     },
     {
       "module": "marketing/Stage.js",
@@ -1491,8 +1502,8 @@
       "exports": [
         "ThemeToggle"
       ],
-      "bytes": 6107,
-      "gzip": 2672,
+      "bytes": 6108,
+      "gzip": 2674,
       "css": 997,
       "cssGzip": 439
     },

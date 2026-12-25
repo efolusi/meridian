@@ -134,7 +134,9 @@ export function useThemeState(onChange) {
       setShown(applyTheme(choice));
     };
     // Another toggle on this page, or the same choice made in another tab.
-    const onStorage = (e) => { if (e.key === null || e.key === THEME_STORAGE_KEY) sync(); };
+    const onStorage = (e) => {
+      if (e.key === null || e.key === THEME_STORAGE_KEY) sync();
+    };
     sync();
     window.addEventListener(THEME_CHANGE_EVENT, sync);
     window.addEventListener('storage', onStorage);
@@ -162,14 +164,21 @@ export function useThemeState(onChange) {
     onChange?.(next);
   };
   const choose = () => apply(other);
-  const set = (next) => { if (valid(next) && next !== shown) apply(next); };
+  const set = (next) => {
+    if (valid(next) && next !== shown) apply(next);
+  };
   return { shown, other, choose, set };
 }
 
-export const ThemeToggle = React.forwardRef(function ThemeToggle({ lang = 'en', labels, className, onChange, ...rest }, ref) {
+export const ThemeToggle = React.forwardRef(function ThemeToggle(
+  { lang = 'en', labels, className, onChange, ...rest },
+  ref,
+) {
   injectEfCss('ef-css-theme-toggle', CSS);
   const text = { ...(LABELS[lang] || LABELS.en), ...labels };
   const { shown, other, choose } = useThemeState(onChange);
+  // The name and the tooltip both say what a press does.
+  const action = `${text.next} ${text[other].toLowerCase()}`;
 
   return (
     <button
@@ -180,8 +189,8 @@ export const ThemeToggle = React.forwardRef(function ThemeToggle({ lang = 'en', 
       data-ef-react=""
       data-theme-shown={shown}
       className={`ef-theme-toggle${className ? ` ${className}` : ''}`}
-      aria-label={`${text.next} ${text[other].toLowerCase()}`}
-      title={text[shown]}
+      aria-label={action}
+      title={action}
       onClick={choose}
     >
       <Icon name={ICONS[shown]} size={20} aria-hidden="true" />

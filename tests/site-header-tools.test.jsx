@@ -1,0 +1,188 @@
+import React from 'react';
+import { readFileSync } from 'node:fs';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { render } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import { SiteHeaderTools } from '../components/marketing/SiteHeaderTools.jsx';
+import { SiteHeader } from '../components/marketing/SiteHeader.jsx';
+import { rulesOf } from './helpers/component-css.mjs';
+
+// The header tools of every Efolusi site: language, theme, GitHub, the primary action, in that order, from data, all 44px high.
+const cssOf = (file) => {
+  const src = readFileSync(file, 'utf8');
+  return src.slice(src.indexOf('const CSS = `') + 13, src.indexOf('`;'));
+};
+const toolsCss = cssOf('components/marketing/SiteHeaderTools.jsx');
+const headerCss = cssOf('components/marketing/SiteHeader.jsx');
+const rule = (css, selector) => rulesOf(css).find((r) => r.selector === selector)?.body ?? '';
+const all = {
+  language: { code: 'id', href: '/id/' },
+  github: 'https://github.com/efolusi/meridian',
+  primary: { label: 'Download', href: '/download' },
+};
+const kinds = (root) =>
+  [...root.children].map((c) =>
+    c.getAttribute('data-slot') === 'header-language'
+      ? 'language'
+      : c.getAttribute('data-slot') === 'theme-toggle'
+        ? 'theme'
+        : c.classList.contains('ef-header-tools__github')
+          ? 'github'
+          : c.classList.contains('ef-header-tools__primary')
+            ? 'primary'
+            : c.className,
+  );
+
+describe('SiteHeaderTools: order and data', () => {
+  it('draws language, theme, GitHub, primary in that order', () => {
+    const { container } = render(<SiteHeaderTools {...all} />);
+    expect(kinds(container.firstChild)).toEqual(['language', 'theme', 'github', 'primary']);
+  });
+
+  it('always draws the theme button; the other three only when given', () => {
+    const { container } = render(<SiteHeaderTools />);
+    expect(kinds(container.firstChild)).toEqual(['theme']);
+    const { container: noRepo } = render(<SiteHeaderTools language={all.language} primary={all.primary} />);
+    expect(kinds(noRepo.firstChild)).toEqual(['language', 'theme', 'primary']);
+  });
+
+  it('renders on the server to the same order, with no browser API', () => {
+    const html = renderToStaticMarkup(<SiteHeaderTools {...all} lang="id" />);
+    const at = (s) => html.indexOf(s);
+    expect(at('data-slot="header-language"')).toBeGreaterThan(-1);
+    expect(at('data-slot="header-language"')).toBeLessThan(at('data-slot="theme-toggle"'));
+    expect(at('data-slot="theme-toggle"')).toBeLessThan(at('ef-header-tools__github'));
+    expect(at('ef-header-tools__github')).toBeLessThan(at('ef-header-tools__primary'));
+  });
+});
+
+describe('SiteHeaderTools: the language button', () => {
+  it('is a link with a globe and the code it switches to, the full name as tooltip and the name ending with the code', () => {
+    const { container } = render(<SiteHeaderTools language={{ code: 'id', href: '/id/' }} />);
+    const a = container.querySelector('[data-slot="header-language"]');
+    expect(a.tagName).toBe('A');
+    expect(a.getAttribute('href')).toBe('/id/');
+    expect([a.getAttribute('lang'), a.getAttribute('hreflang')]).toEqual(['id', 'id']);
+    expect(a.getAttribute('title')).toBe('Bahasa Indonesia');
+    expect(a.getAttribute('aria-label')).toBe('Bahasa Indonesia (ID)');
+    expect(a.textContent).toBe('ID');
+    expect(a.querySelector('[data-slot="icon"]').getAttribute('aria-hidden')).toBe('true');
+  });
+
+  it('names English in English, and takes a given name for any other code', () => {
+    const { container } = render(<SiteHeaderTools language={{ code: 'en', href: '/en/' }} />);
+    const a = container.querySelector('[data-slot="header-language"]');
+    expect([a.textContent, a.getAttribute('title'), a.getAttribute('aria-label')]).toEqual([
+      'EN',
+      'English',
+      'English (EN)',
+    ]);
+    const { container: jv } = render(<SiteHeaderTools language={{ code: 'jv', href: '/jv/', name: 'Basa Jawa' }} />);
+    expect(jv.querySelector('[data-slot="header-language"]').getAttribute('title')).toBe('Basa Jawa');
+  });
+
+  it('drops an address with an unsafe scheme', () => {
+    const { container } = render(
+      <SiteHeaderTools language={{ code: 'id', href: 'javascript:alert(1)' }} github="data:text/html,x" />,
+    );
+    expect(container.querySelector('[data-slot="header-language"]').hasAttribute('href')).toBe(false);
+    expect(container.querySelector('.ef-header-tools__github').hasAttribute('href')).toBe(false);
+  });
+});
+
+describe('SiteHeaderTools: the theme, GitHub and primary buttons', () => {
+  it('gives the theme button the action as its name and its tooltip, in English and Indonesian', () => {
+    const { container } = render(<SiteHeaderTools />);
+    const t = container.querySelector('[data-slot="theme-toggle"]');
+    expect(t.getAttribute('aria-label')).toMatch(/^Switch to (dark|light) theme$/);
+    expect(t.getAttribute('title')).toBe(t.getAttribute('aria-label'));
+    const { container: id } = render(<SiteHeaderTools lang="id" />);
+    expect(id.querySelector('[data-slot="theme-toggle"]').getAttribute('title')).toMatch(
+      /^Ganti ke tema (gelap|terang)$/,
+    );
+  });
+
+  it('draws GitHub as an icon-only link named and titled GitHub', () => {
+    const { container } = render(<SiteHeaderTools github={all.github} />);
+    const g = container.querySelector('.ef-header-tools__github');
+    expect([g.tagName, g.getAttribute('href'), g.getAttribute('aria-label'), g.getAttribute('title')]).toEqual([
+      'A',
+      all.github,
+      'GitHub',
+      'GitHub',
+    ]);
+    expect(g.textContent).toBe('');
+  });
+
+  it('draws the primary action as a large Button link, through a router link when one is given', () => {
+    const { container } = render(<SiteHeaderTools primary={all.primary} />);
+    const p = container.querySelector('.ef-header-tools__primary');
+    expect([p.tagName, p.getAttribute('href'), p.textContent]).toEqual(['A', '/download', 'Download']);
+    expect(p.className).toContain('ef-btn--lg');
+    const Link = React.forwardRef((props, ref) => <a ref={ref} data-router="" {...props} />);
+    const { container: routed } = render(<SiteHeaderTools primary={all.primary} linkComponent={Link} />);
+    expect(routed.querySelector('.ef-header-tools__primary').hasAttribute('data-router')).toBe(true);
+  });
+});
+
+describe('SiteHeaderTools: one size, boxed', () => {
+  const box = rule(toolsCss, '.ef-header-tools .ef-header-tools__button');
+  it('boxes every tool button and makes it 44px high at any pointer and density', () => {
+    expect(box).toMatch(/height:var\(--tap-min\)/);
+    expect(box).toMatch(/min-width:var\(--tap-min\)/);
+    expect(box).toMatch(/border:1px solid var\(--border-strong\)/);
+    expect(box).toMatch(/border-radius:var\(--radius-md\)/);
+  });
+
+  it('makes the theme and GitHub buttons 44px square, beating the ThemeToggle pill', () => {
+    expect(
+      rule(toolsCss, '.ef-header-tools .ef-header-tools__button:is(.ef-theme-toggle,.ef-header-tools__github)'),
+    ).toBe('width:var(--tap-min);padding:0');
+    const { container } = render(<SiteHeaderTools github={all.github} />);
+    expect(container.querySelector('[data-slot="theme-toggle"]').classList.contains('ef-header-tools__button')).toBe(
+      true,
+    );
+  });
+
+  it('holds the primary action to 44px at least, and shows a focus ring on every tool', () => {
+    expect(rule(toolsCss, '.ef-header-tools .ef-header-tools__primary')).toMatch(/min-height:var\(--tap-min\)/);
+    expect(rule(toolsCss, '.ef-header-tools .ef-header-tools__button:focus-visible')).toMatch(
+      /box-shadow:var\(--focus-ring\)/,
+    );
+  });
+});
+
+describe('SiteHeader draws the tools from data', () => {
+  it('puts the tools after the links, on the right of the bar', () => {
+    const { container } = render(
+      <SiteHeader brand="Meridian" links={[{ label: 'Docs', href: '/docs' }]} tools={all} />,
+    );
+    const inner = container.querySelector('.ef-site-header__inner');
+    expect([...inner.children].map((c) => c.className.split(' ')[0])).toEqual([
+      'ef-site-header__brand',
+      'ef-site-header__nav',
+      'ef-header-tools',
+      'ef-site-header__menu',
+    ]);
+    expect(kinds(inner.querySelector('.ef-header-tools'))).toEqual(['language', 'theme', 'github', 'primary']);
+    expect(rule(headerCss, '.ef-site-header__inner>.ef-header-tools')).toBe('margin-inline-start:auto');
+  });
+
+  it('gives the theme button its Indonesian labels from lang', () => {
+    const { container } = render(<SiteHeader brand="Efolusi" lang="id" tools={all} />);
+    for (const t of container.querySelectorAll('[data-slot="theme-toggle"]'))
+      expect(t.getAttribute('title')).toMatch(/^Ganti ke tema /);
+  });
+
+  it('boxes the menu button at the tools size', () => {
+    const menu = rule(headerCss, '.ef-site-header__menu');
+    expect(menu).toMatch(/width:var\(--tap-min\);height:var\(--tap-min\)/);
+    expect(menu).toMatch(/border:1px solid var\(--border-strong\)/);
+    expect(menu).toMatch(/border-radius:var\(--radius-md\)/);
+  });
+
+  it('takes no free markup for the tools: the old slots are gone', () => {
+    const src = readFileSync('components/marketing/SiteHeader.jsx', 'utf8');
+    expect(src).not.toMatch(/languageSwitch|themeToggle|actions:|takeSettings/);
+  });
+});

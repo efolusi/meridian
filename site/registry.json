@@ -4046,7 +4046,7 @@
       "name": "siteheader",
       "type": "registry:ui",
       "title": "SiteHeader",
-      "description": "The header of every Efolusi product page. It brings the skip link, the brand, the primary links, the `languageSwitch`, `themeToggle` and `actions` slots, and a phone menu below 860px.",
+      "description": "The header of every Efolusi product page. It brings the skip link, the brand, the primary links, the header tools (`tools`) and a phone menu below 860px.",
       "dependencies": [
         "react"
       ],
@@ -4054,10 +4054,9 @@
         "https://meridian.efolusi.com/site/registry/meridian-base.json",
         "https://meridian.efolusi.com/site/registry/button.json",
         "https://meridian.efolusi.com/site/registry/icon.json",
-        "https://meridian.efolusi.com/site/registry/languageswitch.json",
         "https://meridian.efolusi.com/site/registry/meridian-runtime.json",
-        "https://meridian.efolusi.com/site/registry/skiplink.json",
-        "https://meridian.efolusi.com/site/registry/themetoggle.json"
+        "https://meridian.efolusi.com/site/registry/siteheadertools.json",
+        "https://meridian.efolusi.com/site/registry/skiplink.json"
       ],
       "files": [
         {
@@ -4078,6 +4077,42 @@
       ],
       "meta": {
         "docsName": "SiteHeader"
+      }
+    },
+    {
+      "name": "siteheadertools",
+      "type": "registry:ui",
+      "title": "SiteHeaderTools",
+      "description": "The tools of every Efolusi site header, in one order: the language button, the theme button, GitHub, the one primary action. `SiteHeader` draws it from its `tools`; use it alone only in a header that is not a `SiteHeader`, such as a docs site with its own bar.",
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "https://meridian.efolusi.com/site/registry/meridian-base.json",
+        "https://meridian.efolusi.com/site/registry/button.json",
+        "https://meridian.efolusi.com/site/registry/icon.json",
+        "https://meridian.efolusi.com/site/registry/meridian-runtime.json",
+        "https://meridian.efolusi.com/site/registry/themetoggle.json"
+      ],
+      "files": [
+        {
+          "path": "components/marketing/SiteHeaderTools.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/marketing/SiteHeaderTools.d.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/marketing/SiteHeaderTools.prompt.md",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ],
+      "meta": {
+        "docsName": "SiteHeaderTools"
       }
     },
     {

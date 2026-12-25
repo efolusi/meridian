@@ -5,8 +5,9 @@ import { openingTags, rulesOf } from './helpers/component-css.mjs'
 
 // MD132 (owner, 2026-11-28): the theme toggle has no border at rest on any product; the hover fill is its only
 // resting-state styling, inside @media (hover: hover) so touch never keeps it. The three header controls (the
-// ThemeToggle, the LanguageSwitch and the SiteHeader menu button) share one size token, --control-h-md (36 px with a mouse, 44 px coarse),
-// one pill shape and the same hover and pressed fills.
+// ThemeToggle and the LanguageSwitch) share one size token, --control-h-md (36 px with a mouse, 44 px coarse), one pill shape and the
+// same hover and pressed fills. Inside a SiteHeader the header tools and the menu button are boxed and 44 px instead: that is pinned
+// in tests/site-header-tools.test.jsx.
 const cssOf = (file) => /const CSS = `([\s\S]*?)`;/.exec(readFileSync(file, 'utf8'))[1]
 const toggleSource = readFileSync('components/marketing/ThemeToggle.jsx', 'utf8')
 const toggleCss = cssOf('components/marketing/ThemeToggle.jsx')
@@ -46,19 +47,16 @@ describe('one size for the header controls: --control-h-md', () => {
     expect(spacing).toMatch(/@media \(pointer: coarse\)[\s\S]*--control-h-md:\s*var\(--tap-min\)/)
   })
 
-  it('sizes the toggle, the language item and the menu button', () => {
+  it('sizes the toggle and the language item', () => {
     expect(rule(toggleCss, '.ef-theme-toggle')).toMatch(/width:var\(--control-h-md\)/)
     expect(rule(toggleCss, '.ef-theme-toggle')).toMatch(/height:var\(--control-h-md\)/)
     expect(rule(langCss, '.ef-language-switch__item')).toMatch(/min-width:var\(--control-h-md\)/)
     expect(rule(langCss, '.ef-language-switch__item')).toMatch(/min-height:var\(--control-h-md\)/)
-    expect(rule(headerCss, '.ef-site-header__menu')).toMatch(/width:var\(--control-h-md\)/)
-    expect(rule(headerCss, '.ef-site-header__menu')).toMatch(/height:var\(--control-h-md\)/)
   })
 
-  it('gives all three the same pill shape, no border and a transparent background at rest', () => {
+  it('gives both the same pill shape, no border and a transparent background at rest', () => {
     const toggle = rule(toggleCss, '.ef-theme-toggle')
-    const menu = rule(headerCss, '.ef-site-header__menu')
-    for (const body of [toggle, menu]) {
+    for (const body of [toggle]) {
       expect(body).toContain('border-radius:var(--radius-full)')
       expect(body).toMatch(/(^|;)border:0(;|$)/)
       expect(body).toMatch(/background:transparent/)
