@@ -1,14 +1,13 @@
 'use client';
 import React from 'react';
 import { injectEfCss, renderLink, safeHref } from '../runtime/runtime.jsx';
-import { SiteHeaderTools } from './SiteHeaderTools.jsx';
-import { Button } from '../forms/Button.jsx';
+import { SiteHeaderTools, headerAction } from './SiteHeaderTools.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { SkipLink } from '../navigation/SkipLink.jsx';
 import { menuGlyph, xGlyph } from '../runtime/glyphs.jsx';
 
-// The header of a marketing site: the brand, the links, the header tools (language, theme, GitHub, the one primary
-// action, given as data in `tools`) and a phone menu. Meridian fetches nothing.
+// The header of a marketing site: the brand, the links, the header tools (language, theme, GitHub, an account action, the
+// one primary action, given as data in `tools`) and a phone menu. Meridian fetches nothing.
 const CSS = `
 .ef-site-header{position:sticky;inset-block-start:0;z-index:var(--z-sticky);background:var(--surface-page);border-bottom:1px solid transparent;transition:border-color var(--dur-fast) var(--ease-enter)}
 .ef-site-header[data-scrolled]{border-bottom-color:var(--border-default)}
@@ -32,7 +31,8 @@ const CSS = `
 .ef-site-header__scrim{display:none}
 @media (max-width:860px){
   /* The bar keeps the brand and the menu button: four 44px tools beside a wordmark do not fit a 320px screen. The tools move into
-     the menu: the links, the primary action as a full-width button, then the same boxed buttons in one row. */
+     the menu: the links, the primary action and under it the account action as full-width buttons, then the same boxed
+     buttons in one row. */
   .ef-site-header__nav,.ef-site-header__inner>.ef-header-tools{display:none}
   .ef-site-header__menu{display:inline-flex;margin-inline-start:auto}
   /* The open menu lies over the page under the bar and moves nothing: the panel is out of the flow, a scrim dims the page below it,
@@ -44,7 +44,7 @@ const CSS = `
   .ef-site-header__panel-nav{display:flex;flex-direction:column;gap:var(--space-1)}
   .ef-site-header__panel .ef-site-header__link{min-height:var(--tap-min);padding-inline:var(--space-2);border-radius:var(--radius-sm)}
   .ef-site-header__panel .ef-header-tools{flex-wrap:wrap}
-  .ef-site-header__panel-actions{display:flex;flex-direction:column}
+  .ef-site-header__panel-actions{display:flex;flex-direction:column;gap:var(--space-3)}
   .ef-site-header__panel-actions .ef-btn{width:100%;height:auto;min-height:var(--control-h-lg);padding-inline:var(--space-5);font-size:var(--text-lg)}
 }
 @media (prefers-reduced-motion:reduce){.ef-site-header,.ef-site-header__link{transition:none}}
@@ -154,7 +154,6 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
         l.label,
       ),
     );
-  const primaryHref = tools.primary ? safeHref(tools.primary.href, { tel: true }) : undefined;
 
   return (
     <>
@@ -179,6 +178,7 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
           <SiteHeaderTools
             language={tools.language}
             github={tools.github}
+            account={tools.account}
             primary={tools.primary}
             lang={lang}
             linkComponent={linkComponent}
@@ -209,17 +209,14 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
               {navLinks()}
             </nav>
           ) : null}
-          {tools.primary ? (
+          {tools.primary || tools.account ? (
             <div className="ef-site-header__panel-actions" data-wrap-buttons="">
-              {linkComponent && primaryHref !== undefined ? (
-                <Button asChild size="lg">
-                  {renderLink(linkComponent, { href: primaryHref }, tools.primary.label)}
-                </Button>
-              ) : (
-                <Button href={primaryHref} size="lg">
-                  {tools.primary.label}
-                </Button>
-              )}
+              {tools.primary
+                ? headerAction(tools.primary, { variant: 'primary', linkComponent, key: 'primary' })
+                : null}
+              {tools.account
+                ? headerAction(tools.account, { variant: 'secondary', linkComponent, key: 'account' })
+                : null}
             </div>
           ) : null}
           <SiteHeaderTools language={tools.language} github={tools.github} lang={lang} />
