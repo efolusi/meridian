@@ -61,6 +61,11 @@ concurrency:
 permissions:
   contents: read
 
+# npm takes only versions released 14 or more days ago; our own @efolusi packages are exempt (CONTRIBUTING.md).
+env:
+  NPM_CONFIG_MIN_RELEASE_AGE: 14
+  NPM_CONFIG_MIN_RELEASE_AGE_EXCLUDE: '@efolusi/*'
+
 jobs:
   # Fast gate so routine pushes don't spin up the whole publish machinery.
   decide:

@@ -27,6 +27,17 @@ npm run check        # what CI runs: every generator, then every gate
 npm run check:fix    # same, but regenerate stale generated files first
 ```
 
+### Dependencies are 14 days old or more
+
+npm takes only package versions released 14 or more days ago, so a release that is pulled within days of its publication never reaches this repository. Our own `@efolusi` packages are exempt. CI sets the rule in the `env` of every workflow; set the same two values when you add or update a dependency locally:
+
+```bash
+export NPM_CONFIG_MIN_RELEASE_AGE=14
+export NPM_CONFIG_MIN_RELEASE_AGE_EXCLUDE='@efolusi/*'
+```
+
+A security fix newer than 14 days is taken by hand: raise that one package to the fixed version in its own change, and say in that change why the version is younger than the rule.
+
 A green run proves that the committed bundle rebuilds byte for byte from source, that every generated file is fresh, that contrast, keyboard contracts, server rendering and types hold, that the npm packages build and import cleanly, and that the static checks pass: lint (oxlint, `.oxlintrc.json`), format (oxfmt, `.oxfmtrc.json`) and dead code.
 
 Format and dead code are ratchets, because the code was written before they existed. A file that is not in `scripts/format_baseline.json` must be formatted (`npm run format -- <file>`); a file that is in it and becomes formatted must leave it. Unused declarations are counted per file in `scripts/dead_code_baseline.json`, and a count only goes down. A new orphan script or unused devDependency fails at once.
