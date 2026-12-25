@@ -1,5 +1,5 @@
 // Real Chromium: LanguageSwitch size md renders 36px at a fine pointer, 30px in compact density and 44px at a coarse pointer;
-// size sm renders 28px, 24px and 44px (MD150). The d.ts, the prompt and the docs say exactly this; tests/md150-*.test.mjs reads
+// size sm renders 28px, 24px and 44px. The d.ts, the prompt and the docs say exactly this; tests/md150-*.test.mjs reads
 // their words, this reads the render, so the two cannot drift apart. The ThemeToggle is measured beside it: same size as md.
 // Components come from _ds_bundle.js with React from node_modules, served by a route handler: no server, no network.
 // Optional argv[2] is an installed playwright entrypoint; EXECUTABLE_PATH picks the browser.

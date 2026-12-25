@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { render } from '@testing-library/react';
 import { Attachment, AttachmentTitle } from '../components/files/Attachment.jsx';
 
-// MD201: the title of an Attachment that is uploading or processing sweeps a gradient across the text (background-position
-// over 1.5 s, linear). MD122 leaves loading loops running under reduced motion, and MD172 took the sweep out of the Skeleton,
+// the title of an Attachment that is uploading or processing sweeps a gradient across the text (background-position
+// over 1.5 s, linear). leaves loading loops running under reduced motion, and took the sweep out of the Skeleton,
 // the Table loading rows and the shimmer Loader; the Attachment had no reduce rule, so its sweep kept travelling. Under
 // reduce the title is plain text in the title colour that breathes its opacity in place, down to --ef-pulse-floor only:
 // nothing travels, nothing goes still, and the text keeps its contrast at the dimmest frame.

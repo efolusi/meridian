@@ -1,10 +1,10 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
-// MD144 and MD145: ContextMenu had the mark-over-text fault MD96 found in DropdownMenu. The browser check
+// ContextMenu had the mark-over-text fault found in DropdownMenu. The browser check
 // (scripts/check_menu_focus.mjs, in the smoke job) measures it in Chromium; this holds the three rules in the source,
 // so a rename of the selectors cannot go unnoticed between smoke runs. Menubar draws its panel and items through
-// DropdownMenu (MD145), so the same three rules for it live in DropdownMenu.jsx and tests/md96-sidenav-foot.test.jsx.
+// DropdownMenu, so the same three rules for it live in DropdownMenu.jsx and tests/md96-sidenav-foot.test.jsx.
 const css = /const CSS = `([\s\S]*?)`;/.exec(readFileSync('components/overlay/ContextMenu.jsx', 'utf8'))[1]
 const menubar = readFileSync('components/navigation/Menubar.jsx', 'utf8')
 const workflow = readFileSync('.github/workflows/checks.yml', 'utf8')
@@ -29,7 +29,7 @@ describe('the browser check for the menus', () => {
   })
 })
 
-describe('Menubar (MD145)', () => {
+describe('Menubar', () => {
   it('draws its panel and items through DropdownMenu, so the DropdownMenu fix is its fix', () => {
     expect(menubar).toMatch(/<DropdownMenuContent /)
     expect(menubar).toMatch(/<DropdownMenuCheckboxItem /)

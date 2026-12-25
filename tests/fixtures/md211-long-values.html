@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MD211 a long unbreakable value at 320px</title>
+<title> a long unbreakable value at 320px</title>
 <link rel="stylesheet" href="../../styles.css">
 <style>
   body{margin:0;font-family:var(--font-sans);background:var(--surface-page);color:var(--text-primary)}
@@ -16,7 +16,7 @@
 <script src="../../_ds_bundle.js"></script>
 </head>
 <body>
-<!-- MD211: every case holds one component with one long unbreakable value (a host name, no space, no hyphen, so the browser
+<!-- Every case holds one component with one long unbreakable value (a host name, no space, no hyphen, so the browser
      has no place to break it) in a 288px box, which is what a 320px page leaves inside a 16px gutter. The case fails when its box
      scrolls sideways (scrollWidth over clientWidth), when any element inside it sticks out of the box on either side, or
      when the page scrolls. Served by scripts/smoke_headless.mjs at a 320px
@@ -35,7 +35,7 @@
   const CASES = [
     ['BarChart', () => h(DS.BarChart, { data: series })],
     ['LineChart', () => h(DS.LineChart, { data: series })],
-    // The visible legend of a DonutChart still overflows with a long label: MD211 lists it as open, so this case hides it
+    // The visible legend of a DonutChart still overflows with a long label: lists it as open, so this case hides it
     // and tests the screen-reader table alone (the same label is in both).
     ['DonutChart', () => h(DS.DonutChart, { data: series, centerLabel: 'Total', centerValue: '59' }), '.ef-donut__legend{display:none}'],
     ['SourceCard', () => h(DS.SourceCard, { href: 'https://' + LONG, title: LONG, description: LONG, domain: LONG })],

@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { SideNav } from '../components/navigation/SideNav.jsx'
 
-// MD142 (owner, 2026-11-28): the rail head holds the brand and ONE icon button that collapses and expands the rail.
+// (owner, 2026-11-28): the rail head holds the brand and ONE icon button that collapses and expands the rail.
 // Collapsed shows tooltips on hover and focus, the width animates by house tokens (not under reduced motion), the
 // choice is stored per viewer and restored before the first paint, a phone never collapses, and the head has no tag.
 const sideCss = /const CSS = `([\s\S]*?)`;/.exec(readFileSync('components/navigation/SideNav.jsx', 'utf8'))[1]

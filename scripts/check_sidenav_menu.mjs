@@ -1,10 +1,10 @@
-// Real Chromium: the SideNav account menu (MD217). jsdom has no layout, so the width and the look of the choice rows are measured here.
+// Real Chromium: the SideNav account menu. jsdom has no layout, so the width and the look of the choice rows are measured here.
 //   - the menu is as wide as its longest row, at least as wide as the account card, never under 208px, never wider than the viewport minus 16px,
 //     and stays inside the viewport at 1280px and at 320px, in English and with long Indonesian labels, light and dark;
 //   - today's menu (no `account.items`) is no longer 128px wide;
 //   - a choice row has no ground at hover; the chosen pill is semibold and lifted, the other is not;
-//   - from the keyboard: Up and Down walk the pills in order, Left and Right move between the pills of one row (MD219), Space picks and the menu stays open, Escape closes and gives focus back to the card.
-//   - the theme is really the one the case names (MD217 follow-up: the first pictures called "dark" were light, because the page
+// - from the keyboard: Up and Down walk the pills in order, Left and Right move between the pills of one row, Space picks and the menu stays open, Escape closes and gives focus back to the card.
+// - the theme is really the one the case names (follow-up: the first pictures called "dark" were light, because the page
 //     only carried data-theme="dark" and the SideNav's theme state replaced it with the device's theme on mount). A visitor's theme
 //     is set the documented way, before the page runs: the stored choice (localStorage `efolusi-theme`), or the device scheme with no choice.
 //     In every case the root carries that theme, the menu panel is painted with that theme's token (and not the other's), the chosen
@@ -125,7 +125,7 @@ const render = ({ lang, legacy, scene }) => {
 };
 
 // A rail whose account menu is one choice row of THREE pills, under `dir`. In a row of two, +1 and -1 are the same pill, so only a row of
-// three shows which way Left and Right go and that dir=rtl swaps them (MD219).
+// three shows which way Left and Right go and that dir=rtl swaps them.
 const renderThree = ({ dir }) => {
   const C = window.EfolusiDesignSystem_4ffc3d,
     h = React.createElement;
@@ -497,7 +497,7 @@ try {
         [...(lang === 'id' ? ['Terang', 'Gelap'] : ['Light', 'Dark']), 'Indonesia', 'English'],
         `${where}: the arrows walk the pills in order (${names})`,
       );
-      // MD219: Left and Right move between the two pills of one row, wrap inside it, pick nothing, and leave the menu open.
+      // Left and Right move between the two pills of one row, wrap inside it, pick nothing, and leave the menu open.
       const sideways = async (key) => {
         await page.keyboard.press(key);
         return page.evaluate(() => {
@@ -591,7 +591,7 @@ try {
     ok(2);
     await ctx.close();
   }
-  // MD219: the direction of Left and Right in a row of three, left to right and under dir=rtl, and the modifier keys left to the browser.
+  // The direction of Left and Right in a row of three, left to right and under dir=rtl, and the modifier keys left to the browser.
   for (const dir of ['ltr', 'rtl']) {
     const where = `row of three, dir=${dir}`;
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 760 }, reducedMotion: 'reduce' });

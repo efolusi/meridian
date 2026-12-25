@@ -2,8 +2,8 @@
 //  - a token transition still runs the documented fade, 120 ms, not near zero;
 //  - every looping animation in the component CSS stops (no animation, or a run of one iteration with
 //    a near-zero duration, so animationend still fires), except the loops that signal loading (a spinner, a skeleton,
-//    the Table loading rows, a Loader, an indeterminate bar: MD122), which keep running at their own duration (the
-//    Skeleton, the Table rows and the shimmer Loader pulse their opacity in place, no sweep: MD172). The
+// the Table loading rows, a Loader, an indeterminate bar:), which keep running at their own duration (the
+// Skeleton, the Table rows and the shimmer Loader pulse their opacity in place, no sweep:). The
 //    exception list is the one the guard in tokens/base.css writes, read from there, so it cannot drift from the page;
 //  - nothing travels: a component transition that moves or resizes (transform, inset, top, left, width,
 //    flex-basis, ...) is instant under reduce, so a drawer or an indicator does not slide for 120 ms. A
@@ -51,7 +51,7 @@ function transitionRules(text) {
 }
 const travellers = transitionRules(css.replace(/\/\*[\s\S]*?\*\//g, '')).flatMap(([sel, list]) => sel.split(/,(?![^(]*\))/).map((x) => x.trim()).filter(Boolean).map((x) => ({ selector: x, group: sel, list })));
 const travelProbes = travellers.map((t) => ({ ...t, built: build(t.selector) }));
-// The loops the guard leaves running (MD122), read from the guard rule itself in tokens/base.css.
+// The loops the guard leaves running, read from the guard rule itself in tokens/base.css.
 const loadingSelector = css.match(/\*:not\(:where\((.*?)\)\),\*::before,\*::after\{--ef-motion-guard:\.01ms/)?.[1];
 assert.ok(loadingSelector, 'the --ef-motion-guard rule with its loading exclusion must be in tokens/base.css');
 for (const required of ['.ef-spinner', '.ef-btn__spin']) assert.ok(loadingSelector.split(',').includes(required), `the guard must leave ${required} running`);
@@ -77,7 +77,7 @@ function build(selector) {
 const entrances = [...new Set([...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/(?<![\w-])([^{}@;]+)\{([^{}]*\banimation:\s*(ef-[\w-]+)(?![^{};]*\binfinite\b)[^{}]*)\}/g)].flatMap((m) => m[1].split(/,(?![^(]*\))/).map((x) => x.trim()).filter(Boolean).map((x) => x + '\u0000' + m[3])))].map((x) => { const [selector, name] = x.split('\u0000'); return { selector, name, built: build(selector) }; });
 // Entrances that end on their final state at once, reviewed: the hero stroke draws itself, and reduce shows the finished stroke.
 // Overlays on glass appear at once under reduce: an opacity fade would show the text behind them.
-const GLASS_OVERLAY = 'the overlay sits on thick glass and never animates opacity, so the text behind it never reads through (MD54, design-tokens docs/glass.md)';
+const GLASS_OVERLAY = 'the overlay sits on thick glass and never animates opacity, so the text behind it never reads through (design-tokens docs/glass.md)';
 const ENTRANCE_SNAP = new Map([
   ['.ef-hero-accent path', 'the stroke is drawn in full, with no draw-in'],
   ['.ef-term__caret', 'the caret blinks five times and rests visible; under reduce it rests from the start (WCAG 2.2.2, proved below)'],
@@ -94,7 +94,7 @@ const ENTRANCE_SNAP = new Map([
   ['.ef-context-menu__content', GLASS_OVERLAY],
   ['.ef-hovercard__panel', GLASS_OVERLAY],
 ]);
-// Their exit is the same snap (MD121: under reduce a glass panel goes at once, a solid panel fades out), so the closed state of each is reviewed too.
+// Their exit is the same snap (under reduce a glass panel goes at once, a solid panel fades out), so the closed state of each is reviewed too.
 for (const key of [...ENTRANCE_SNAP.keys()]) if (ENTRANCE_SNAP.get(key) === GLASS_OVERLAY) ENTRANCE_SNAP.set(`${key}[data-state="closed"]`, GLASS_OVERLAY);
 const entranceVerifiable = entrances.filter((p) => p.built);
 const unbuiltEntrances = entrances.filter((p) => !p.built && !UNBUILDABLE_ENTRANCE.has(p.selector)).map((p) => p.selector);

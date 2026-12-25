@@ -1,4 +1,4 @@
-// MD84: the baselines workflow ran the smoke in LTR only while checks.yml also runs an RTL pass, so a case that fails in RTL
+// The baselines workflow ran the smoke in LTR only while checks.yml also runs an RTL pass, so a case that fails in RTL
 // (the Table fade, PR 284) showed up one run after the baselines run. Both workflows now call the same entry point
 // (scripts/smoke_headless.mjs) for the RTL pass; the baselines one takes no screenshots there.
 import { readFileSync } from 'node:fs';
@@ -9,7 +9,7 @@ const smokeLines = (file) => readFileSync(`.github/workflows/${file}`, 'utf8')
   .map((text, index) => ({ text, index }))
   .filter(({ text }) => /scripts\/smoke_headless\.mjs/.test(text) && !text.trim().startsWith('#'));
 
-describe('the RTL smoke pass runs in both workflows that run the smoke (MD84)', () => {
+describe('the RTL smoke pass runs in both workflows that run the smoke', () => {
   for (const file of ['checks.yml', 'update-visual-baselines.yml']) {
     it(`${file} calls scripts/smoke_headless.mjs with DIRECTION=rtl`, () => {
       expect(smokeLines(file).some(({ text }) => /DIRECTION=rtl\b/.test(text))).toBe(true);

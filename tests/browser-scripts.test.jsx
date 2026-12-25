@@ -5,7 +5,7 @@ import { init } from '../browser/marketing.js';
 import { themeInitScript } from '../components/marketing/ThemeToggle.jsx';
 import { buildBrowserFiles } from '../scripts/build_browser.mjs';
 
-// MD14 (#175): plain scripts for sites without React. The interface is the markup the
+// (#175): plain scripts for sites without React. The interface is the markup the
 // React components render; init() wires it.
 const cookie = () => (document.cookie.match(/(?:^|;\s*)efolusi_theme=([^;]*)/) || [])[1];
 const attr = () => document.documentElement.getAttribute('data-theme');
@@ -185,7 +185,7 @@ describe('content rendered after init', () => {
   });
 });
 
-describe('Marquee without a style attribute (part of MD18)', () => {
+describe('Marquee without a style attribute (part of)', () => {
   it('server-renders the duration as data, not a style attribute', async () => {
     const { renderToString } = await import('react-dom/server');
     const { Marquee } = await import('../components/marketing/Marquee.jsx');

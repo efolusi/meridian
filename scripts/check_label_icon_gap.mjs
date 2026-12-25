@@ -1,5 +1,5 @@
 // Real Chromium: the gap between a label and its icon, measured from the rendered boxes.
-// MD59 moved eight label-and-icon pairs onto --gap-label-icon (8px) and --gap-label-icon-sm (4px). The visual
+// Moved eight label-and-icon pairs onto --gap-label-icon (8px) and --gap-label-icon-sm (4px). The visual
 // baselines could not see it: no demo renders Button xs with an icon, and the navigation and agent-run shifts
 // stay under check_visual's pixel budget. This reads the distance in px between the label's box and the icon's
 // box, so a 1px change fails and no baseline is involved.

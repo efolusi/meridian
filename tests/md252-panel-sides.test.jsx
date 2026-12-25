@@ -1,4 +1,4 @@
-// MD252: the browser check (scripts/check_actions_wrap.mjs) measured only the default side of Drawer (bottom) and Sheet (right), and
+// The browser check (scripts/check_actions_wrap.mjs) measured only the default side of Drawer (bottom) and Sheet (right), and
 // stayed green when the Dialog footer stopped wrapping. jsdom has no layout; this file pins that the sides exist, that the scenes
 // the check runs are the ones that exist, and that the row-wrap assertion is in the script and in its CI step.
 import { readFileSync } from 'node:fs';
@@ -74,7 +74,7 @@ describe('the browser check fails a footer that stops wrapping', () => {
   it('the CI step names the containers the script runs, the donut included', () => {
     const step = workflow.split('\n').find((line) => line.includes('scripts/check_actions_wrap.mjs')) ?? '';
     expect(step).toContain('check_actions_wrap.mjs');
-    // The step's name and the comment lines right above it (MD259: the name is short, the list of containers is the comment).
+    // The step's name and the comment lines right above it (the name is short, the list of containers is the comment).
     const lines = workflow.split('\n');
     let from = lines.indexOf(step) - 1;
     while (lines[from - 1].trim().startsWith('#')) from -= 1;

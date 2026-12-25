@@ -1,4 +1,4 @@
-/* Meridian not-found layer (MD110, moved out of tokens/base.css by MD210) - OPT-IN: only the 404 page loads it.
+/* Meridian not-found layer (moved out of tokens/base.css by) - OPT-IN: only the 404 page loads it.
  *
  * The markup is the root 404.html, which products copy. Plain HTML, no script and no style attribute, so a strict
  * CSP lets it render. It needs two stylesheets, in this order: styles.css (the tokens and base rules), then this

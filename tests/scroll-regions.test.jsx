@@ -8,7 +8,7 @@ import { Table } from '../components/data/Table.jsx';
 import { Carousel, CarouselContent, CarouselItem } from '../components/display/Carousel.jsx';
 import { ScrollArea } from '../components/display/ScrollArea.jsx';
 
-// MD17: a part that scrolls must be reachable by keyboard (WCAG 2.1.1) and, being focusable,
+// A part that scrolls must be reachable by keyboard (WCAG 2.1.1) and, being focusable,
 // must say what it is (role) and what it is called (name, WCAG 4.1.2). axe calls the first
 // rule scrollable-region-focusable.
 //

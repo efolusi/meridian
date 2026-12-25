@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MD121 overlay exits</title>
+<title> overlay exits</title>
 <link rel="stylesheet" href="../../styles.css">
 <style>body{margin:16px;background:var(--surface-page);font-family:var(--font-sans)}pre{white-space:pre-wrap}</style>
 <script src="../../node_modules/react/umd/react.production.min.js"></script>
@@ -11,7 +11,7 @@
 <script src="../../_ds_bundle.js"></script>
 </head>
 <body>
-<!-- MD121: an overlay that closes stays mounted, data-state="closed", until its exit animation has ended. A Popover (thick
+<!-- An overlay that closes stays mounted, data-state="closed", until its exit animation has ended. A Popover (thick
      glass: transform only), a Dialog (a solid panel: opacity and transform, the scrim over its own, shorter exit) and a
      Toast are opened and closed from window.__exit(kind); the result lists, right after the close, every animation
      running under the closed node (name, duration, easing) and how long the node stayed mounted. Served by hand:

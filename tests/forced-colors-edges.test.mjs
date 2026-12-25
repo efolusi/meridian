@@ -1,4 +1,4 @@
-// MD74 review: the edge of an accent fill is an inset box-shadow in Switch, Toolbar, Player and the file-input
+// The edge of an accent fill is an inset box-shadow in Switch, Toolbar, Player and the file-input
 // button, and forced-colors mode drops box-shadow, so a checked Switch had no fill and no edge. Each gets an
 // outline in a system colour there: Highlight for a selected state, ButtonText for the edge of a button.
 import { readFileSync } from 'node:fs';
@@ -12,7 +12,7 @@ const forced = (file) => {
   return text.slice(start, text.indexOf('}}', start) + 2);
 };
 
-describe('accent edges survive forced-colors mode (MD74 review)', () => {
+describe('accent edges survive forced-colors mode (review)', () => {
   const CASES = [
     ['components/forms/Switch.jsx', '.ef-switch[data-state="checked"]{outline:1px solid Highlight}'],
     ['components/display/Toolbar.jsx', '.ef-toolbar__btn--active{outline:1px solid Highlight}'],
@@ -35,11 +35,11 @@ describe('accent edges survive forced-colors mode (MD74 review)', () => {
 });
 
 // The 2px focus outline is not restated here. Switch, Toolbar and Player set `outline:none` on :focus-visible and draw
-// the focus ring as a box-shadow, which forced colours drop; the one rule in tokens/base.css (MD78) draws a 2px Highlight
+// the focus ring as a box-shadow, which forced colours drop; the one rule in tokens/base.css draws a 2px Highlight
 // outline on every :focus-visible, !important, unlayered, so it beats those and the 1px edge outlines above. The
-// copies MD74 round 2 added to the three components were redundant and are gone (tests/md78-forced-colors-focus.test.mjs
+// copies round 2 added to the three components were redundant and are gone (tests/md78-forced-colors-focus.test.mjs
 // fails on any component that restates it).
-describe('the focus outline comes from the base rule only (MD78, replaces MD74 round 2)', () => {
+describe('the focus outline comes from the base rule only (replaces round 2)', () => {
   for (const file of ['components/forms/Switch.jsx', 'components/display/Toolbar.jsx', 'components/ai/Player.jsx']) {
     it(`${file} keeps its 1px edge outline in forced colours and no focus outline`, () => {
       const block = forced(file);

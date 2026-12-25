@@ -1,4 +1,4 @@
-// Real Chromium: a hero pair of buttons that stacks at phone width has ONE width, the wider one (MD147).
+// Real Chromium: a hero pair of buttons that stacks at phone width has ONE width, the wider one.
 // A wrapping flex row gives each stacked button its own width (komando site, 375 px: 164 and 194 px); jsdom has no layout,
 // so only a browser can tell. Each case renders a Hero with two pill buttons of different label lengths, English and
 // Indonesian, and measures the boxes: at 375 px the pair is stacked and both buttons are as wide as the wider one is at

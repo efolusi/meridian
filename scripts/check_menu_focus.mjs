@@ -1,5 +1,5 @@
 // Real Chromium: the menus move focus into themselves, answer the keyboard, and draw their marks clear of the text.
-// MD144 (ContextMenu) and MD145 (Menubar) had the two faults MD96 found in DropdownMenu, and jsdom hides both (MD153 puts DropdownMenu itself in this walk):
+// (ContextMenu) and (Menubar) had the two faults found in DropdownMenu, and jsdom hides both (puts DropdownMenu itself in this walk):
 //   1. A menu panel is not placed on the commit that opens it (it is visibility:hidden or still at the origin), and a hidden
 //      element cannot take focus. jsdom has no layout, so a test there passes while a browser leaves focus on the trigger and
 //      ArrowDown, ArrowUp and Escape do nothing.

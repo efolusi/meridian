@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
-// MD253: publish and production deploy wait for the exact-SHA checks run, so the wait must outlast the slowest
+// Publish and production deploy wait for the exact-SHA checks run, so the wait must outlast the slowest
 // checks job plus queue time, and the waiting job's own timeout must outlast the wait plus its own work.
 // Every number is read from the files, so changing one without the others fails here.
 
@@ -27,7 +27,7 @@ function waitMinutes() {
   return literals[0];
 }
 
-describe('checks wait (MD253)', () => {
+describe('checks wait', () => {
   const slowestChecksJob = Math.max(jobTimeout('checks.yml', 'gates'), jobTimeout('checks.yml', 'smoke'));
 
   it('waits longer than the slowest checks job plus queue time', () => {

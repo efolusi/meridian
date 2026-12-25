@@ -1,4 +1,4 @@
-// MD224: the wrap rules for a Button inside a container are written once, in Button, and a container opts in with data-wrap-buttons.
+// The wrap rules for a Button inside a container are written once, in Button, and a container opts in with data-wrap-buttons.
 // jsdom has no layout, so the geometry is measured in Chromium (scripts/check_alert_action.mjs, check_card_footer.mjs,
 // check_actions_wrap.mjs); this file pins where the rules live and which containers opt in.
 import { execFileSync } from 'node:child_process';

@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { Card, CardHeader, CardTitle } from '../components/display/Card.jsx';
 
-// MD83: sso, pay and efolusi.com each wrote their own page title (three sizes in sso alone) and sso forced its card
+// Sso, pay and efolusi.com each wrote their own page title (three sizes in sso alone) and sso forced its card
 // titles to the display face. Meridian now has one class for the app page title, `.ef-page-title` (display face,
 // --text-3xl to --text-4xl, the step SectionHead and the pay and sso billing titles already use), and CardTitle takes
 // size="display" for a section card that wants the display face.
@@ -45,7 +45,7 @@ describe('.ef-page-title (tokens/base.css)', () => {
   });
 });
 
-describe('CardTitle size="display" (MD83)', () => {
+describe('CardTitle size="display"', () => {
   it('adds the display modifier, and the default has none', () => {
     render(<Card><CardHeader><CardTitle size="display">Plan</CardTitle><CardTitle>Usage</CardTitle></CardHeader></Card>);
     expect(screen.getByRole('heading', { name: 'Plan' }).className).toBe('ef-card__title ef-card__title--display');

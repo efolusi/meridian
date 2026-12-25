@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { openingTags, rulesOf } from './helpers/component-css.mjs'
 
-// MD132 (owner, 2026-11-28): the theme toggle has no border at rest on any product; the hover fill is its only
+// (owner, 2026-11-28): the theme toggle has no border at rest on any product; the hover fill is its only
 // resting-state styling, inside @media (hover: hover) so touch never keeps it. The three header controls (the
 // ThemeToggle, the LanguageSwitch and the SiteHeader menu button) share one size token, --control-h-md (36 px with a mouse, 44 px coarse),
 // one pill shape and the same hover and pressed fills.
@@ -192,7 +192,7 @@ describe('no :hover rule of a component sits outside @media (hover: hover)', () 
   })
 })
 
-describe('the guideline and the CHANGELOG say it (MD132)', () => {
+describe('the guideline and the CHANGELOG say it', () => {
   const brand = readFileSync('guidelines/brand.md', 'utf8')
   const changelog = readFileSync('CHANGELOG.md', 'utf8')
   it('guidelines/brand.md: the theme toggle has no border at rest, hover fill only; hover fills sit in (hover: hover)', () => {

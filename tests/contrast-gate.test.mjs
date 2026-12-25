@@ -38,7 +38,7 @@ describe('contrast gate', () => {
     expect(out).toMatch(/FAIL\s+\w+\s+--text-on-brand\s+on --surface-brand-hover/)
   })
 
-  // MD74: every shape the components draw with the accent paints --accent-edge, which must hold 3:1 in four modes.
+  // Every shape the components draw with the accent paints --accent-edge, which must hold 3:1 in four modes.
   it('measures --accent-edge on the surfaces, the track and the border in light', () => {
     const { code, out } = gate(source.replace('--accent-edge:var(--brand-600)', '--accent-edge:var(--copper-300)'))
     expect(code).toBe(1)
@@ -67,7 +67,7 @@ describe('contrast gate', () => {
   })
 })
 
-// MD55: the gate also measures what Meridian paints on glass, over the worst backdrop.
+// The gate also measures what Meridian paints on glass, over the worst backdrop.
 function glassGate(effects) {
   const env = { ...process.env }
   const file = join(mkdtempSync(join(tmpdir(), 'contrast-')), 'effects.css')
@@ -77,7 +77,7 @@ function glassGate(effects) {
   return { code: run.status, out: run.stdout + run.stderr }
 }
 
-describe('contrast gate on glass (MD55)', () => {
+describe('contrast gate on glass', () => {
   it('measures bar, clear and thick glass over black and white content in both themes', () => {
     const { code, out } = gate()
     expect(code, out).toBe(0)

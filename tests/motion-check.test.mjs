@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { ALLOWLIST_FILE, SCAN, allowlist, findLiterals, scanRepo } from '../scripts/check_motion.mjs';
 
-// MD28 (#204): motion comes from the tokens (--dur-*, --ease-*), the way Glamor's check-motion.sh
+// (#204): motion comes from the tokens (--dur-*, --ease-*), the way Glamor's check-motion.sh
 // holds native views to G.Motion. A literal duration or curve in a motion declaration fails the check;
 // a value with no token goes in scripts/motion_allowlist.json with its reason, and that list only shrinks.
 
@@ -59,7 +59,7 @@ describe('findLiterals', () => {
     expect(bad('.a{animation-delay:30ms}')).toBe(0);
   });
 
-  it('fails the camelCase style props and a style assignment (MD34)', () => {
+  it('fails the camelCase style props and a style assignment', () => {
     expect(bad("const s = { transitionDuration: '200ms' };")).toBe(1);
     expect(bad("const s = { animationDuration: '.5s' };")).toBe(1);
     expect(bad("const s = { transitionTimingFunction: 'ease-in-out' };")).toBe(1);

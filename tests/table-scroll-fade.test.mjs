@@ -1,4 +1,4 @@
-// MD73: at 375px a table with many columns scrolls sideways and nothing says more columns exist. The scroll
+// At 375px a table with many columns scrolls sideways and nothing says more columns exist. The scroll
 // wrapper fades its inline-end edge while content is hidden there. CSS only: a scroll-driven animation
 // resizes the two layers of a mask (a solid one and a 28px fade at the end edge), so nothing listens to scroll
 // or measures layout in JS. A table that fits has an inactive timeline, and the base mask is a solid layer
@@ -19,7 +19,7 @@ const block = (open) => {
   throw new Error(`${open} is not closed`);
 };
 
-describe('Table scroll wrapper fades its end edge while content is hidden (MD73)', () => {
+describe('Table scroll wrapper fades its end edge while content is hidden', () => {
   const SUPPORTS = '@supports (animation-timeline:scroll(self inline)){';
 
   it('shrinks the fade from 28px to 0 over the last 40px of the scroll, so the end is not faded', () => {
@@ -64,10 +64,10 @@ describe('Table scroll wrapper fades its end edge while content is hidden (MD73)
   });
 });
 
-// MD74 round 3: the RTL smoke pass failed with the fade still 28px "at the end of the scroll". In right-to-left scrollLeft
+// Round 3: the RTL smoke pass failed with the fade still 28px "at the end of the scroll". In right-to-left scrollLeft
 // runs from 0 (the inline START, the right edge) down to -(scrollWidth - clientWidth) (the inline END), so assigning a large
 // positive scrollLeft clamps to 0, the start, and the fade is rightly still shown. The CSS was right and the case was wrong.
-describe('the fade sits at the inline end in both directions, and the smoke case scrolls to it in both (MD74 round 3)', () => {
+describe('the fade sits at the inline end in both directions, and the smoke case scrolls to it in both (round 3)', () => {
   const SUPPORTS = '@supports (animation-timeline:scroll(self inline)){';
   const wrap = block(SUPPORTS);
   const layers = (text) => text.split(/,(?![^(]*\))/).map((x) => x.trim());
@@ -100,12 +100,12 @@ describe('the fade sits at the inline end in both directions, and the smoke case
   });
 });
 
-// MD74 round 4: the RTL pass ended with the fade layer 0.0095px wide ('calc(100% - 0.00947806px) 100%, 0.00947806px 100%'): the
+// Round 4: the RTL pass ended with the fade layer 0.0095px wide ('calc(100% - 0.00947806px) 100%, 0.00947806px 100%'): the
 // scroll reached the inline end, but in RTL the maximum scroll is fractional and progress is 99.97%, so a sub-pixel remainder is left.
 // That is not a visible fade, and the case asked for exactly 0. The case reads the fade layer's width in px, from any of the
 // forms the computed size takes, calls it GONE under 0.5px and SHOWN over 27px (28px nominal), in both directions, and the poll
 // needs two readings one animation frame apart to agree, so a transient value cannot pass.
-describe('the smoke case reads the fade width with a tolerance (MD74 round 4)', () => {
+describe('the smoke case reads the fade width with a tolerance (round 4)', () => {
   const smoke = readFileSync('scripts/smoke_headless.mjs', 'utf8');
   const source = /\/\/ fadePx:start\n([\s\S]*?)\/\/ fadePx:end/.exec(smoke);
   const fadePx = source ? new Function(`${source[1]}; return fadePx;`)() : null;

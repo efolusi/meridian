@@ -116,7 +116,7 @@ def _registry_deps(jsx, name_of_source):
         dep = name_of_source.get(rel)
         if dep:
             deps.add(dep)
-    # A container that sets data-wrap-buttons relies on the wrap rules that live in Button's CSS (MD224), without importing Button.
+    # A container that sets data-wrap-buttons relies on the wrap rules that live in Button's CSS, without importing Button.
     if "data-wrap-buttons" in jsx.read_text():
         button = name_of_source.get(BUTTON_SOURCE)
         if button:

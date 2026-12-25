@@ -6,7 +6,7 @@ import { SideNav } from '../components/navigation/SideNav.jsx'
 import { AccountCard } from '../components/navigation/AccountCard.jsx'
 import { ThemeToggle } from '../components/marketing/ThemeToggle.jsx'
 
-// MD96 (owner, 2026-11-28): the rail's foot had two icon-only circles in two styles under the account card. The foot is
+// (owner, 2026-11-28): the rail's foot had two icon-only circles in two styles under the account card. The foot is
 // now ONE bordered account card and nothing else at rest. It is a button: pressing it opens the account menu above it
 // (the DropdownMenu): Theme (with its value, then Light and Dark), the product's own items, Sign out last.
 const cssOf = (file) => /const CSS = `([\s\S]*?)`;/.exec(readFileSync(file, 'utf8'))[1]

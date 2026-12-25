@@ -1,5 +1,5 @@
-// MD78: forced-colors mode drops box-shadow, and component files draw their focus ring as a box-shadow after
-// `outline:none`, so a focused control could show no ring at all (WCAG 2.4.7). MD74 fixed Switch, Toolbar and Player
+// forced-colors mode drops box-shadow, and component files draw their focus ring as a box-shadow after
+// `outline:none`, so a focused control could show no ring at all (WCAG 2.4.7). fixed Switch, Toolbar and Player
 // one by one. The systemic fix is one rule in tokens/base.css: a 2px Highlight outline on every :focus-visible,
 // declared !important. The base rule was already unlayered and already beat a component's `outline:none` (an
 // unlayered rule outranks every @layer rule); !important changes the outcome only against a product's own unlayered

@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { describe, expect, it } from 'vitest';
 import { BREAKPOINTS } from '../scripts/breakpoints.mjs';
 
-// MD167: the library tested twelve viewport widths with no scale and no page that says which is which. The four
+// The library tested twelve viewport widths with no scale and no page that says which is which. The four
 // steps of BREAKPOINTS (xs 480, sm 640, md 768, lg 1024) are the scale for new work: `min-width: W`, or
 // `max-width: W - 1` for the width just below it. A layout that already fits at another width keeps its edge, listed
 // in OWN_EDGE with the reason: moving it onto the scale changes the look between the two widths, and that is a look
@@ -22,7 +22,7 @@ export const OWN_EDGE = [
   { file: 'components/feedback/Alert.jsx', written: 'max-width: 559px', reason: 'the action drops under the text below 560px (a layout choice since 2.x, measured at 375, 768 and 1440)' },
   { file: 'components/feedback/AlertDialog.jsx', written: 'max-width: 520px', reason: 'the buttons stack at 520px and below, where the 512px panel fills the screen' },
   { file: 'components/feedback/Toast.jsx', written: 'max-width: 599px', reason: 'the toast stack spans the screen below 600px and keeps its corner above it' },
-  { file: 'components/marketing/Hero.jsx', written: 'max-width: 640px', reason: 'the hero actions stack at 640px and below, with one width for the pair (MD147, scripts/check_hero_pair.mjs)' },
+  { file: 'components/marketing/Hero.jsx', written: 'max-width: 640px', reason: 'the hero actions stack at 640px and below, with one width for the pair (scripts/check_hero_pair.mjs)' },
   { file: 'components/marketing/SiteFooter.jsx', written: 'max-width: 640px', reason: 'the footer columns stack at 640px and below, the same edge as the Hero actions' },
   { file: 'components/marketing/SiteHeader.jsx', written: 'max-width: 860px', reason: 'the menu button shows at 860px and below (SiteHeader.prompt.md), as shipped in 2.7.0, not measured' },
   { file: 'components/navigation/TabBar.jsx', written: 'max-width: 719px', reason: 'the tab bar shows below 720px and keeps its scroll space only while it shows' },
@@ -61,7 +61,7 @@ describe('viewportWidths', () => {
   });
 });
 
-describe('breakpoint scale (MD167)', () => {
+describe('breakpoint scale', () => {
   it('has four named steps, in ascending order', () => {
     expect(Object.keys(BREAKPOINTS)).toEqual(['xs', 'sm', 'md', 'lg']);
     expect(steps).toEqual([...steps].sort((a, b) => a - b));

@@ -43,7 +43,7 @@ function measure() {
   if (fs.existsSync(css)) out['dist/components.css'] = fs.statSync(css).size;
   const dist = path.join(ROOT, 'dist');
   if (fs.existsSync(dist)) out['dist/ (npm total)'] = dirSize(dist);
-  // The base stylesheet (MD210). Apps inline it as critical CSS in every page, so it carries the shared rules only;
+  // The base stylesheet. Apps inline it as critical CSS in every page, so it carries the shared rules only;
   // the 404 rules sit in not-found.css. It is a source file: no build noise, so the tolerance is only a margin.
   out['tokens/base.css'] = fs.statSync(path.join(ROOT, 'tokens', 'base.css')).size;
   const cli = path.join(ROOT, 'packages', 'cli', 'dist');

@@ -1,4 +1,4 @@
-// MD246: the other containers that hold actions, measured at 320px with long Indonesian labels (scripts/check_actions_wrap.mjs). Red on
+// The other containers that hold actions, measured at 320px with long Indonesian labels (scripts/check_actions_wrap.mjs). Red on
 // main: the Dialog, Drawer and Sheet footers, the Card header action, the SiteHeader actions and menu panel, the Banner action. Green on
 // main: the Toast action and the FeatureCard call to action (neither holds a Button). jsdom has no layout; this file pins the opt-ins and
 // the rules the browser check measures, and that every scene is in the check.

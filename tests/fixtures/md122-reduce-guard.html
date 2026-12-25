@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MD122 and MD127 reduced-motion guard</title>
+<title> reduced-motion guard</title>
 <link rel="stylesheet" href="../../styles.css">
 <style>body{margin:16px;background:var(--surface-page);font-family:var(--font-sans)}pre{white-space:pre-wrap}.row{display:flex;gap:16px;align-items:center;margin:0 0 12px}</style>
 <script src="../../node_modules/react/umd/react.production.min.js"></script>
@@ -11,7 +11,7 @@
 <script src="../../_ds_bundle.js"></script>
 </head>
 <body>
-<!-- MD122 and MD127: what the reduced-motion rules of tokens/base.css do. A browser pane that cannot switch
+<!-- What the reduced-motion rules of tokens/base.css do. A browser pane that cannot switch
      prefers-reduced-motion is measured by copying the rules without their media wrapper: window.__guard(true) reads
      tokens/base.css, takes the body of every @media (prefers-reduced-motion:reduce) block and adds it unwrapped, so the
      rules apply as they do under reduce; window.__guard(false) removes them. window.__measure() then reads the computed

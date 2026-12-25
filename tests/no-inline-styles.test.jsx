@@ -45,7 +45,7 @@ import { Slider } from '../components/forms/Slider.jsx';
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '../components/display/Resizable.jsx';
 import { SelectionQuote } from '../components/ai/SelectionQuote.jsx';
 
-// MD18 (#180): strict-CSP sites (style-src without 'unsafe-inline') drop style attributes,
+// (#180): strict-CSP sites (style-src without 'unsafe-inline') drop style attributes,
 // so components put fixed styles in their CSS and set runtime values through the CSSOM.
 // A style prop the caller passes is the caller's choice and is allowed through.
 

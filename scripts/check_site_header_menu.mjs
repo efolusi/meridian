@@ -1,4 +1,4 @@
-// Real Chromium: the phone menu of SiteHeader lies over the page (MD291). jsdom has no layout, so the geometry is measured here.
+// Real Chromium: the phone menu of SiteHeader lies over the page. jsdom has no layout, so the geometry is measured here.
 // At 360 and 390px (touch), light and dark, for the React component and for the same markup wired by browser/marketing.js:
 //   - opening the menu moves nothing: the document, the first heading and the bar keep their height and place;
 //   - the panel lies under the bar, inside the viewport, over a scrim from --overlay-scrim; the scrim is what a tap below the panel hits;

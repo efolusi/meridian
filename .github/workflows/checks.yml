@@ -34,7 +34,7 @@ jobs:
           node-version: '26.13.1'
       - name: Install build dependency
         run: npm ci --no-audit --no-fund
-      # The consumer-build gate tests (MD222) run the real pnpm in fourteen cases. Node 26 ships no corepack, so pnpm comes from
+      # The consumer-build gate tests run the real pnpm in fourteen cases. Node 26 ships no corepack, so pnpm comes from
       # an exact-version npm install: 11.24.0 is what sso pins, published 2026-08-24 (97 days old, past the 14-day rule).
       # publish.yml and deploy-production.yml do not install it: there those cases are skipped, counted in the test summary.
       - name: Install pnpm (exact version)
@@ -50,7 +50,7 @@ jobs:
 
   smoke:
     runs-on: ubuntu-24.04
-    # 45, not 30 (MD250): smoke took about 21 of 30 minutes with the 320px cases; the width sweep adds 14 page loads of 37 widths each,
+    # 45, not 30: smoke took about 21 of 30 minutes with the 320px cases; the width sweep adds 14 page loads of 37 widths each,
     # and the check also runs in a wide font stack, so the estimate is about 30. 45 leaves half again as headroom. The site check is a
     # step here, not a job of its own, because only gates and smoke are required status checks of protect-main.
     timeout-minutes: 45
@@ -109,7 +109,7 @@ jobs:
       # Card, SiteHeader, Banner, Toast, FeatureCard, and the DonutChart row.
       - name: Action buttons stay inside their container, the DonutChart row wraps, and a short label keeps its size
         run: '"$RUNNER_TEMP/pw-node" scripts/check_actions_wrap.mjs'
-      # The phone menu of SiteHeader (MD291): React and the plain markup of browser/marketing.js, at 360 and 390px, light and dark.
+      # The phone menu of SiteHeader: React and the plain markup of browser/marketing.js, at 360 and 390px, light and dark.
       - name: The SiteHeader phone menu lies over the page, moves nothing, takes and returns focus, and closes four ways
         run: '"$RUNNER_TEMP/pw-node" scripts/check_site_header_menu.mjs'
       - name: The component pages show their Indonesian guidance in Indonesian mode only

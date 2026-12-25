@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { componentRules } from './helpers/component-css.mjs'
 
-// MD123 and EF47: one press value, --motion-press (0.98), and one press timing, 120 ms on --ease-enter.
+// One press value, --motion-press (0.98), and one press timing, 120 ms on --ease-enter.
 // Button wrote .985, IconButton .96, Checkbox, Radio and the composer send button .95. A control that scales
 // down while it is pressed reads the token; a literal is a second house value. design-tokens v0.17.0 adds one more,
 // --motion-press-page (0.96), for the two buttons of a product page only (Button size="page" and "page-sm").

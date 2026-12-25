@@ -1,4 +1,4 @@
-// MD69: the Badge `default` variant is a quiet neutral badge, not the accent
+// The Badge `default` variant is a quiet neutral badge, not the accent
 // fill of the primary button. The `solid` variant keeps the loud look for a
 // consumer that wants it. Contrast is measured from the tokens the rules name.
 import { readTokenCss } from './helpers/token-css.mjs';
@@ -40,7 +40,7 @@ function resolve(table, value) {
 const source = readFileSync(join(process.cwd(), 'components/display/Badge.jsx'), 'utf8');
 const css = /const CSS = `([\s\S]*?)`;/.exec(source)[1];
 function declarations(selector) {
-  // A hover rule sits inside @media (hover:hover) since MD132: it follows `{` on the same line, not a newline.
+  // A hover rule sits inside @media (hover:hover) since: it follows `{` on the same line, not a newline.
   const query = selector.endsWith(':hover') ? css.indexOf(`@media (hover:hover){${selector}{`) : -1;
   const start = query > -1 ? query + '@media (hover:hover){'.length - 1 : css.indexOf(`\n${selector}{`);
   expect(start, `${selector} rule`).toBeGreaterThan(-1);
@@ -59,7 +59,7 @@ function paint(table, selector) {
   };
 }
 
-describe('Badge default is neutral (MD69)', () => {
+describe('Badge default is neutral', () => {
   it('no longer paints the accent fill', () => {
     const d = declarations('.ef-badge--default');
     expect(d.background).not.toMatch(/--accent/);
@@ -91,7 +91,7 @@ describe('Badge default is neutral (MD69)', () => {
       expect(rest.background).toBe(resolve(table, 'var(--accent)'));
       expect(rest.color).toBe(resolve(table, 'var(--accent-contrast)'));
       const hover = paint(table, '.ef-badge--solid:hover');
-      // MD74: the copper fill is under 3:1 on a light surface, so the badge carries the 1px accent edge (3:1 on the card).
+      // The copper fill is under 3:1 on a light surface, so the badge carries the 1px accent edge (3:1 on the card).
       expect(declarations('.ef-badge--solid:hover')['border-color']).toBe('var(--accent-edge)');
       expect(declarations('.ef-badge--solid')['border-color']).toBe('var(--accent-edge)');
       expect(contrast(resolve(table, 'var(--accent-edge)'), resolve(table, 'var(--surface-card)'))).toBeGreaterThanOrEqual(3);

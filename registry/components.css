@@ -1201,7 +1201,7 @@ a.ef-sourcecard:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])
 @media(max-width:520px){.ef-alertdialog__overlay{padding:var(--space-4)}.ef-alertdialog__content{padding:var(--space-5)}.ef-alertdialog__footer{flex-direction:column-reverse}.ef-alertdialog__footer .ef-btn{width:100%}}
 @keyframes ef-alertdialog-fade{from{opacity:0}}
 @keyframes ef-alertdialog-pop{from{opacity:0;transform:scale(var(--motion-enter-scale-lg)) translateY(6px)}}
-/* Exit (MD121): as the Dialog; the scrim animates its colour so the panel stays visible for its exit. */
+/* Exit: as the Dialog; the scrim animates its colour so the panel stays visible for its exit. */
 @keyframes ef-alertdialog-fade-out{to{background-color:transparent}}
 @keyframes ef-alertdialog-pop-out{to{opacity:0;transform:scale(var(--motion-enter-scale-lg)) translateY(6px)}}
 .ef-alertdialog__overlay[data-state="closed"],.ef-alertdialog__content[data-state="closed"]{animation:ef-reduce-fade-out var(--dur-fast) var(--ease-exit) forwards;pointer-events:none}
@@ -1232,7 +1232,7 @@ a.ef-sourcecard:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])
 .ef-dialog__body{padding:var(--space-4) var(--space-6) var(--space-6)}.ef-dialog__typed{margin-top:var(--space-4)}.ef-dialog__footer{display:flex;flex-direction:column-reverse;gap:var(--space-2);padding:var(--space-4) var(--space-6);border-top:1px solid var(--border-default);background:var(--surface-subtle)}
 @media(min-width:480px){.ef-dialog__footer{flex-direction:row;flex-wrap:wrap;justify-content:flex-end}}
 @keyframes ef-fade{from{opacity:0}}@keyframes ef-pop{from{opacity:0;transform:scale(var(--motion-enter-scale-lg)) translateY(6px)}}
-/* Exit (MD121): the panel leaves over --dur-slow, the scrim lets go over --dur-fast. The scrim animates its colour, not its opacity, so the panel inside it stays visible for its whole exit. */
+/* Exit: the panel leaves over --dur-slow, the scrim lets go over --dur-fast. The scrim animates its colour, not its opacity, so the panel inside it stays visible for its whole exit. */
 @keyframes ef-fade-out{to{background-color:transparent}}@keyframes ef-pop-out{to{opacity:0;transform:scale(var(--motion-enter-scale-lg)) translateY(6px)}}
 .ef-dialog__overlay[data-state="closed"],.ef-dialog__content[data-state="closed"]{animation:ef-reduce-fade-out var(--dur-fast) var(--ease-exit) forwards;pointer-events:none}
 @media (prefers-reduced-motion:no-preference){.ef-dialog__overlay[data-state="closed"]{animation:ef-fade-out var(--dur-fast) var(--ease-exit) forwards}.ef-dialog__content[data-state="closed"]{animation:ef-pop-out var(--dur-slow) var(--ease-exit) forwards}}
@@ -1410,8 +1410,8 @@ a.ef-sourcecard:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])
 @media (hover:hover){.ef-btn--secondary:is(.ef-btn--page,.ef-btn--page-sm):hover{background:var(--surface-card);border-color:var(--text-muted)}}
 .ef-btn--secondary:is(.ef-btn--page,.ef-btn--page-sm):active{background:var(--surface-card);border-color:var(--text-muted)}
 @media (prefers-contrast:more){.ef-btn--secondary:is(.ef-btn--page,.ef-btn--page-sm){border-color:var(--border-control)}}
-/* A container that sets data-wrap-buttons lets a long label wrap inside its Button instead of leaving the container (MD218, MD220, MD221,
-   MD224). The Button is nowrap with a fixed height, so a label wider than the row stuck out of it. Inside the container it may wrap,
+/* A container that sets data-wrap-buttons lets a long label wrap inside its Button instead of leaving the container (
+). The Button is nowrap with a fixed height, so a label wider than the row stuck out of it. Inside the container it may wrap,
    with its size's height as the minimum, so a short label looks as it always did. The sm padding is 1px: at compact density sm is 24px
    high and 2px would make a short label 25.5px. Button stays unwrapped everywhere else. */
 [data-wrap-buttons] .ef-btn{max-width:100%;white-space:normal}
@@ -1451,7 +1451,7 @@ a.ef-sourcecard:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])
 /* A button with no icon of its own takes the spinner's place from the moment it is busy: this slot is the spinner's size, hidden, until the spinner shows. */
 .ef-btn__slot{display:inline-flex;visibility:hidden}
 @media (prefers-reduced-motion:reduce){.ef-btn__spin [data-slot="icon"]{--ef-motion-guard:var(--dur-fast)}}
-/* The trailing arrow bubble (MD94, iconBubble). The bubble takes the button's label colour (--ef-btn-ink) and the arrow takes
+/* The trailing arrow bubble (iconBubble). The bubble takes the button's label colour (--ef-btn-ink) and the arrow takes
    the button's own fill (--ef-btn-fill), so the bubble reads on the button and the arrow reads on the bubble in light and
    dark (primary: ink on copper 6.37:1 both ways; copper on copper was 1.10:1). A bubble button is always a pill, and the circle
    sits concentric with the pill end: the inset is the same on the end and the top, and it grows with the size (md 5, lg 6,
@@ -1522,7 +1522,7 @@ a.ef-sourcecard:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])
 .ef-check__box[aria-invalid="true"]{border-color:var(--status-danger-solid)}
 .ef-check__label{font-size:var(--text-md);color:var(--text-primary);line-height:1.4;cursor:pointer}
 .ef-check__desc{display:block;font-size:var(--text-sm);color:var(--text-muted)}
-/* Fine pointer (MD115, WCAG 2.5.8): the row, the label and the hit area of the box are 24px at least. The label's line is 1.4em
+/* Fine pointer (WCAG 2.5.8): the row, the label and the hit area of the box are 24px at least. The label's line is 1.4em
    (19.6px at --text-md), so its block padding fills the rest; the 18px box keeps its size and sits centred in the 24px row. The hit
    area of the box is the coarse rule's centred ::before at 24px: 50% is half of the 15px padding box inside the 1.5px border. */
 @media (pointer:fine){.ef-check{min-height:24px}.ef-check__box{position:relative;margin-top:3px}.ef-check__box::before{content:"";position:absolute;inset:calc(50% - 12px)}.ef-check__label{min-height:24px;padding-block:max(0px,calc((24px - 1.4em) / 2))}}
@@ -2592,7 +2592,7 @@ a.ef-language-switch__item:active{background:var(--state-pressed);color:var(--te
 .ef-portal{display:contents}
 /* components/overlay/Sheet.jsx */
 .ef-sheet{position:fixed;margin:0;max-width:none;max-height:none;border-radius:0;display:flex;flex-direction:column}
-/* Thick glass (MD54): the attribute selector outranks the Dialog content background. */
+/* Thick glass: the attribute selector outranks the Dialog content background. */
 .ef-sheet[data-side]{background:color-mix(in srgb,var(--material-tint) calc(var(--material-thick) * 100%),transparent);-webkit-backdrop-filter:blur(var(--material-blur-thick)) saturate(var(--material-saturate));backdrop-filter:blur(var(--material-blur-thick)) saturate(var(--material-saturate))}
 .ef-sheet[data-side=right]{top:0;right:0;bottom:0;width:min(75vw,384px);border-width:0 0 0 1px;animation:ef-sheet-right var(--dur-modal) var(--ease-enter)}
 .ef-sheet[data-side=left]{top:0;left:0;bottom:0;width:min(75vw,384px);border-width:0 1px 0 0;animation:ef-sheet-left var(--dur-modal) var(--ease-enter)}

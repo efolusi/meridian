@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
-// MD120: guidelines/motion.md is the one page of the motion rule. The numbers on it are the numbers of the
+// Guidelines/motion.md is the one page of the motion rule. The numbers on it are the numbers of the
 // tokens: the page is read against tokens/effects.css, so a changed token fails here until the page says so.
 const page = readFileSync('guidelines/motion.md', 'utf8')
 const effects = readFileSync('tokens/effects.css', 'utf8')

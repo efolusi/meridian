@@ -12,7 +12,7 @@ import {
   waitForRegistry,
 } from '../scripts/wait_for_registry.mjs';
 
-// MD260: npm accepts a publish and the version can show on the registry minutes later (v2.9.6: the mcp package
+// Npm accepts a publish and the version can show on the registry minutes later (v2.9.6: the mcp package
 // took about 5 minutes). The release waits for every version to be readable, and a version that never shows
 // fails with a message that says the registry may be slow.
 
@@ -64,7 +64,7 @@ function run(clock, view, extra = {}) {
   });
 }
 
-describe('registry read-back (MD260)', () => {
+describe('registry read-back', () => {
   it('reads the tab-separated packages list written by the build job', () => {
     expect(parsePackages(TSV)).toEqual(ROWS.map(toPackage));
   });
@@ -146,7 +146,7 @@ describe('registry read-back (MD260)', () => {
   });
 });
 
-describe('publish.yml read-back job (MD260)', () => {
+describe('publish.yml read-back job', () => {
   const src = readFileSync('.github/workflows/publish.yml', 'utf8');
   // One job: from `  <id>:` to the next job id.
   function jobBlock(id) {
@@ -183,7 +183,7 @@ describe('publish.yml read-back job (MD260)', () => {
   });
 });
 
-describe('parsePackages checks the rows of packages.tsv (MD263)', () => {
+describe('parsePackages checks the rows of packages.tsv', () => {
   const parse = (rows) => () => parsePackages(tsv(rows));
   const replaceRow = (index, row) => ROWS.map((r, i) => (i === index ? row : r));
 
@@ -228,7 +228,7 @@ describe('parsePackages checks the rows of packages.tsv (MD263)', () => {
   });
 });
 
-describe('the six rows follow the workflow (MD263)', () => {
+describe('the six rows follow the workflow', () => {
   const src = readFileSync('.github/workflows/publish.yml', 'utf8');
   // The package directories a step loops over: `for d in a b c; do` inside the step of that name.
   const loopOf = (stepName) => {
@@ -250,9 +250,9 @@ describe('the six rows follow the workflow (MD263)', () => {
   });
 });
 
-// MD261: the step runs in the publish job, which holds no repository code, so its rule for the CLI package is
+// The step runs in the publish job, which holds no repository code, so its rule for the CLI package is
 // shell. It runs here against a fake npm on PATH.
-describe('publish.yml Publish step skips the CLI package only on E404 (MD261)', () => {
+describe('publish.yml Publish step skips the CLI package only on E404', () => {
   const src = readFileSync('.github/workflows/publish.yml', 'utf8');
   const stepScript = (text) => {
     const body = text.match(/ {6}- name: Publish\n {8}working-directory: .*\n {8}run: \|\n((?: {10}.*\n|\n)+)/)?.[1];
@@ -260,7 +260,7 @@ describe('publish.yml Publish step skips the CLI package only on E404 (MD261)', 
   };
   const script = stepScript(src);
 
-  // The step before MD261: any failure of `npm view NAME name` skips the CLI package.
+  // The step before: any failure of `npm view NAME name` skips the CLI package.
   const ANY_ERROR_SKIP = `while IFS="$(printf '\\t')" read -r file name ver; do
   if [ "$name" = @efolusi/meridian-cli ] && ! npm view "$name" name >/dev/null 2>&1; then
     echo "::warning::$name is not on npm yet, so it is skipped. Do the first publish in RELEASING.md."
@@ -385,7 +385,7 @@ const networkError = () =>
 const timedOut = () =>
   Object.assign(new Error('Command failed: npm view'), { killed: true, signal: 'SIGTERM', stderr: '' });
 
-describe('npm adapter (MD260)', () => {
+describe('npm adapter', () => {
   it('asks npm for the field of name@version, with a timeout so a hung npm cannot stall the job', async () => {
     const { exec, calls } = npmFake({ stdout: '2.9.7\n' });
     await registryReader(exec).view('@efolusi/meridian', '2.9.7');

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { componentFiles, rulesOf } from './helpers/component-css.mjs'
 
-// MD129: one spinner, one duration. .ef-spinner and .ef-btn__spin wrote a literal .7s, the glyph spinners of
+// One spinner, one duration. .ef-spinner and .ef-btn__spin wrote a literal .7s, the glyph spinners of
 // AgentRun, Sandbox, Todo and ToolCall .9s and 1s. Every rotating spinner reads --dur-spin (800 ms, defined once in
 // the vendored tokens/effects.css: 1.4 s was too slow for a loading indicator) and turns on a linear curve:
 // a loop has no ease. --dur-loop (1400 ms) stays for the Skeleton pulse, not for a spinner.
@@ -40,7 +40,7 @@ describe('every rotating spinner', () => {
     expect(defs).toEqual([{ file: 'tokens/effects.css', value: '800ms' }])
   })
 
-  it('the reduced-motion guard (MD122, MD127) leaves the spinners running', () => {
+  it('the reduced-motion guard leaves the spinners running', () => {
     const base = readFileSync('tokens/base.css', 'utf8')
     expect(base).not.toMatch(/ef-[\w-]*spin[\w-]*[^}]*animation\s*:\s*none/)
   })

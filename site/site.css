@@ -9,7 +9,7 @@
 [data-theme="dark"] .meridian-lockup--dark{display:block}
 .site-nav::-webkit-scrollbar{display:none}
 .site-search{width:220px;height:36px}
-/* A two-column page grid shrinks with its container at every width (MD250): without min-width:0 a `1fr` track never goes below its widest card (454px and 478px on Charts), so 901 to 977px scrolled sideways. */
+/* A two-column page grid shrinks with its container at every width: without min-width:0 a `1fr` track never goes below its widest card (454px and 478px on Charts), so 901 to 977px scrolled sideways. */
 .grid-2>*{min-width:0}
 @media (max-width:1080px){
 .site-toc{display:none!important}
@@ -53,9 +53,9 @@
 .side-drawer>summary::-webkit-details-marker{display:none}
 .side-drawer>summary:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .side-drawer__chev{flex:none}
-/* The chevron turns only where movement is welcome; under reduce the open panel is the cue (MD126). */
+/* The chevron turns only where movement is welcome; under reduce the open panel is the cue. */
 @media (prefers-reduced-motion:no-preference){.side-drawer__chev{transition:transform var(--dur-base) var(--ease-enter)}.side-drawer[open] .side-drawer__chev{transform:rotate(180deg)}}
-/* The Colors copy toast enters like the library Toast: from its enter scale and a short shift, over --dur-slow (MD128). */
+/* The Colors copy toast enters like the library Toast: from its enter scale and a short shift, over --dur-slow. */
 .site-copied{animation:site-copied-in var(--dur-slow) var(--ease-enter)}
 @keyframes site-copied-in{from{opacity:0;transform:translateX(-50%) translateY(var(--shift-md)) scale(var(--motion-enter-scale-sm))}}
 @media (prefers-reduced-motion:reduce){.site-copied{--ef-motion-guard:var(--dur-fast);animation-name:ef-reduce-fade}}
@@ -130,9 +130,9 @@
   footer .site-foot-row > span:first-child a { min-height: 0; padding-block: 14px; margin-block: -14px; }
 }
 
-/* 320px phones (MD243), last in the file so it wins over the earlier header rules at the same weight. At 400px and below the logo, the four header controls and the hero pair stop fitting a row: the page was 340px wide at 320.
+/* 320px phones, last in the file so it wins over the earlier header rules at the same weight. At 400px and below the logo, the four header controls and the hero pair stop fitting a row: the page was 340px wide at 320.
    The header keeps every control and tightens (logo 96px, 12px edges, 4px between controls: 316px of a 320px bar with 44px touch
-   targets) and the open menu hangs from the bar's right edge, not from its button; the hero pair stacks to one width, like the Hero block's pair (MD147). */
+   targets) and the open menu hangs from the bar's right edge, not from its button; the hero pair stacks to one width, like the Hero block's pair. */
 @media (max-width:400px){
 .site-top{padding:0 12px!important;gap:8px!important}
 .site-top>div:last-child{gap:var(--space-1)!important}

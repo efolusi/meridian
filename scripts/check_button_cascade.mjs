@@ -113,7 +113,7 @@ try {
     const loading=page.locator('#loading');
     assert.equal(await loading.getAttribute('aria-busy'),'true',`${theme}: loading semantics`);
     assert.equal(await loading.isDisabled(),true,`${theme}: loading button must be inoperable`);
-    // MD122: a loading spinner keeps turning under reduced motion (a frozen one reads as a hung page), at --dur-spin on a
+    // A loading spinner keeps turning under reduced motion (a frozen one reads as a hung page), at --dur-spin on a
     // linear curve. Everything else in the button collapses: its transitions are held to the 120 ms fade above.
     const spin=await loading.locator('.ef-btn__spin').evaluate(el=>{const s=getComputedStyle(el);return {name:s.animationName,duration:s.animationDuration,count:s.animationIterationCount,timing:s.animationTimingFunction,token:getComputedStyle(document.documentElement).getPropertyValue('--dur-spin').trim()};});
     assert.equal(spin.token,'800ms',`${theme}: --dur-spin is the one spinner duration`);

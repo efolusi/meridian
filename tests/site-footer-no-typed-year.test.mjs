@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
-// MD111: the copyright year is computed at render, never typed. No four-digit year in the SiteFooter component, its
+// The copyright year is computed at render, never typed. No four-digit year in the SiteFooter component, its
 // types, its prompt or its docs example (a typed year is what the komando site, efolusi.com and pay each have to edit
 // every January).
 const YEAR = /\b(19|20)\d{2}\b/
@@ -13,7 +13,7 @@ const example = (() => {
   return text.slice(start, next === -1 ? undefined : next)
 })()
 
-describe('SiteFooter has no typed year (MD111)', () => {
+describe('SiteFooter has no typed year', () => {
   it.each([
     ['components/marketing/SiteFooter.jsx', () => readFileSync('components/marketing/SiteFooter.jsx', 'utf8')],
     ['components/marketing/SiteFooter.d.ts', () => readFileSync('components/marketing/SiteFooter.d.ts', 'utf8')],

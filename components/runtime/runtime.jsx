@@ -175,7 +175,7 @@ export function prefersReducedMotion() {
   return typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 /**
- * Keep an overlay mounted while its exit animation runs (MD121).
+ * Keep an overlay mounted while its exit animation runs.
  *
  * `open` is the overlay's own state; `ref` is the outermost node it renders (a panel, or the dialog overlay that
  * holds the panel). Returns `present` (render the overlay) and `state` ("open" or "closed", for data-state). When

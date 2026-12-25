@@ -15,7 +15,7 @@ const CSS = `
 .ef-dialog__body{padding:var(--space-4) var(--space-6) var(--space-6)}.ef-dialog__typed{margin-top:var(--space-4)}.ef-dialog__footer{display:flex;flex-direction:column-reverse;gap:var(--space-2);padding:var(--space-4) var(--space-6);border-top:1px solid var(--border-default);background:var(--surface-subtle)}
 @media(min-width:480px){.ef-dialog__footer{flex-direction:row;flex-wrap:wrap;justify-content:flex-end}}
 @keyframes ef-fade{from{opacity:0}}@keyframes ef-pop{from{opacity:0;transform:scale(var(--motion-enter-scale-lg)) translateY(6px)}}
-/* Exit (MD121): the panel leaves over --dur-slow, the scrim lets go over --dur-fast. The scrim animates its colour, not its opacity, so the panel inside it stays visible for its whole exit. */
+/* Exit: the panel leaves over --dur-slow, the scrim lets go over --dur-fast. The scrim animates its colour, not its opacity, so the panel inside it stays visible for its whole exit. */
 @keyframes ef-fade-out{to{background-color:transparent}}@keyframes ef-pop-out{to{opacity:0;transform:scale(var(--motion-enter-scale-lg)) translateY(6px)}}
 .ef-dialog__overlay[data-state="closed"],.ef-dialog__content[data-state="closed"]{animation:ef-reduce-fade-out var(--dur-fast) var(--ease-exit) forwards;pointer-events:none}
 @media (prefers-reduced-motion:no-preference){.ef-dialog__overlay[data-state="closed"]{animation:ef-fade-out var(--dur-fast) var(--ease-exit) forwards}.ef-dialog__content[data-state="closed"]{animation:ef-pop-out var(--dur-slow) var(--ease-exit) forwards}}

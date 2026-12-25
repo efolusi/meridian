@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
-// MD150: LanguageSwitch size md renders --control-h-md, the size of the ThemeToggle and the burger: 36px at a fine pointer,
-// 30px in compact density, 44px (--tap-min) at a coarse pointer (MD132, measured on the komando site: 36 x 36 and 44 x 44).
+// LanguageSwitch size md renders --control-h-md, the size of the ThemeToggle and the burger: 36px at a fine pointer,
+// 30px in compact density, 44px (--tap-min) at a coarse pointer (measured on the komando site: 36 x 36 and 44 x 44).
 // The d.ts, the prompt and the docs said "44px at every pointer". The render is the intended value (the header controls are
 // one size), so the words follow it. This test reads the render from the tokens and the words from the files.
 const tokens = readFileSync('tokens/spacing.css', 'utf8')
@@ -14,7 +14,7 @@ const files = {
   'Docs.dc.html': readFileSync('site/Docs.dc.html', 'utf8'),
 }
 
-describe('LanguageSwitch size text says what the render does (MD150)', () => {
+describe('LanguageSwitch size text says what the render does', () => {
   it('the render is --control-h-md: 36px fine, 30px compact, --tap-min coarse', () => {
     expect(jsx).toContain('.ef-language-switch__item{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:var(--control-h-md);min-height:var(--control-h-md)')
     expect(tokens).toMatch(/:root[^}]*--control-h-md:\s*36px/)

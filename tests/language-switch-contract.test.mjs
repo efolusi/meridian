@@ -7,12 +7,12 @@ import React from 'react';
 import ReactDOM from 'react-dom';
 import { describe, expect, it } from 'vitest';
 
-// MD112: LanguageSwitch is a public export of the marketing group: in the bundle, the manifest, the registry, the
+// LanguageSwitch is a public export of the marketing group: in the bundle, the manifest, the registry, the
 // type file, the prompt and the Indonesian descriptions.
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 
-describe('LanguageSwitch is exported (MD112)', () => {
+describe('LanguageSwitch is exported', () => {
   it('the bundle puts it in the namespace', () => {
     const { window } = new JSDOM('<!doctype html><html><head></head><body></body></html>', { runScripts: 'outside-only' });
     window.React = React;

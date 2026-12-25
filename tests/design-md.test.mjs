@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { BREAKPOINTS } from '../scripts/breakpoints.mjs';
 import { readTokenCss } from './helpers/token-css.mjs';
 
-// MD164: DESIGN.md is the one page of decisions. It must stay true of the code: every token it names exists, every
+// DESIGN.md is the one page of decisions. It must stay true of the code: every token it names exists, every
 // measured ratio is a date-stamped number the tokens still give, every path it names exists, and the sections keep
 // the order of the design-references checklist.
 const design = readFileSync('DESIGN.md', 'utf8');
@@ -247,7 +247,7 @@ describe('DESIGN.md claims about the repo', () => {
 
   it('names the open rows it points to under Known gaps', () => {
     const gaps = design.slice(design.indexOf('## Known gaps'));
-    const ids = ['MD165', ...Array.from({ length: 14 }, (_, i) => `MD${174 + i}`)];
+    const ids = ['', ...Array.from({ length: 14 }, (_, i) => `MD${174 + i}`)];
     expect(ids.filter((id) => !gaps.includes(id))).toEqual([]);
   });
 });

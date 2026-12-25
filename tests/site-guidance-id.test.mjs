@@ -1,12 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
-// MD240: the Indonesian paragraphs MD223 moved out of five prompt files (site/guidance.id.json) are shown on the
+// The Indonesian paragraphs moved out of five prompt files (site/guidance.id.json) are shown on the
 // component page in Indonesian mode, like site/descriptions.id.json. scripts/check_site_guidance_id.mjs renders the
 // page in Chromium; this reads the page source, so a missing fetch or a guard that drops the language test fails in vitest too.
 const page = readFileSync('site/Components.dc.html', 'utf8');
 
-describe('Components page: Indonesian guidance (MD240)', () => {
+describe('Components page: Indonesian guidance', () => {
   it('fetches site/guidance.id.json next to descriptions.id.json', () => {
     expect(page).toMatch(/fetch\('\.\/guidance\.id\.json'/);
     expect(page).toMatch(/fetch\('\.\/descriptions\.id\.json'/);

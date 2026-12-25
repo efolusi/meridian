@@ -116,7 +116,7 @@ function fadePx(maskSize) {
 }
 // fadePx:end
 const GONE_PX = 0.5, SHOWN_PX = 27; // the fade is nominally 28px wide
-// MD74: a Table that scrolls sideways fades its end edge while content is hidden there (scroll-driven animation on a
+// A Table that scrolls sideways fades its end edge while content is hidden there (scroll-driven animation on a
 // mask). The fade must lift while any keyboard focus is inside the wrapper, so a focused row or a control in the last
 // column is never under it. The fixture is 375px wide with nine columns and a button in the last one; it is removed
 // again before any screenshot is taken.
@@ -225,7 +225,7 @@ if (await page.evaluate(() => CSS.supports('animation-timeline', 'scroll(self in
   console.log(`smoke: Table fade case skipped (${ENGINE} has no scroll-driven animations)`);
 }
 
-// MD81, MD82: the shape setting and the xl field size, read as computed styles (the unit tests only match CSS text).
+// The shape setting and the xl field size, read as computed styles (the unit tests only match CSS text).
 // data-shape="pill" on <html> makes a Button a full pill (the corner radius reaches half its height) and leaves it a
 // rounded rectangle (10px) without the attribute; Input size="xl" is 52px high. The fixture is removed again.
 {
@@ -268,7 +268,7 @@ if (await page.evaluate(() => CSS.supports('animation-timeline', 'scroll(self in
   console.log(`smoke: data-shape="pill" makes a Button a pill (${plain.buttonRadius}px to ${pill.buttonRadius}px) and Input size="xl" is ${plain.inputHeight}px`);
 }
 
-// MD97: a classless link is underlined in a p, a plain li and a td and plain inside nav, [role=navigation], [role=menu],
+// A classless link is underlined in a p, a plain li and a td and plain inside nav, [role=navigation], [role=menu],
 // [role=menubar], [role=tablist] and [role=toolbar]. jsdom cannot compute :not() with a complex selector, so the fixture
 // page measures text-decoration-line in the browser and leaves the cases in window.__MD97__.
 {
@@ -278,14 +278,14 @@ if (await page.evaluate(() => CSS.supports('animation-timeline', 'scroll(self in
   await fixture.close();
   const wrong = md97.cases.filter(c => c.got !== c.expect).map(c => `${c.name}: ${c.got} (want ${c.expect})`);
   if (wrong.length) {
-    console.error(`smoke: MD97 link case failed: ${wrong.join('; ')}`);
+    console.error(`smoke: link case failed: ${wrong.join('; ')}`);
     await browser.close();
     process.exit(1);
   }
   console.log(`smoke: classless links are underlined in text and plain in navigation (${md97.cases.length} cases)`);
 }
 
-// MD211: one long unbreakable value (a host name) in each component that shows user data, on a 320px viewport. The fixture
+// One long unbreakable value (a host name) in each component that shows user data, on a 320px viewport. The fixture
 // page measures every case and leaves the result in window.__MD211__: a case fails when its box scrolls sideways or an element
 // sticks out of it, and the page fails when it scrolls sideways (the screen-reader tables of the charts did, with nothing
 // visible). Both themes, because the fixture is one page and the theme is a query.
@@ -303,7 +303,7 @@ if (await page.evaluate(() => CSS.supports('animation-timeline', 'scroll(self in
   }
   await fixture.close();
   if (wrong.length) {
-    console.error(`smoke: MD211 long-value case failed:\n  ${wrong.join('\n  ')}`);
+    console.error(`smoke: long-value case failed:\n ${wrong.join('\n ')}`);
     await browser.close();
     process.exit(1);
   }

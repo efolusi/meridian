@@ -19,7 +19,7 @@ const CSS = `
 @media(max-width:520px){.ef-alertdialog__overlay{padding:var(--space-4)}.ef-alertdialog__content{padding:var(--space-5)}.ef-alertdialog__footer{flex-direction:column-reverse}.ef-alertdialog__footer .ef-btn{width:100%}}
 @keyframes ef-alertdialog-fade{from{opacity:0}}
 @keyframes ef-alertdialog-pop{from{opacity:0;transform:scale(var(--motion-enter-scale-lg)) translateY(6px)}}
-/* Exit (MD121): as the Dialog; the scrim animates its colour so the panel stays visible for its exit. */
+/* Exit: as the Dialog; the scrim animates its colour so the panel stays visible for its exit. */
 @keyframes ef-alertdialog-fade-out{to{background-color:transparent}}
 @keyframes ef-alertdialog-pop-out{to{opacity:0;transform:scale(var(--motion-enter-scale-lg)) translateY(6px)}}
 .ef-alertdialog__overlay[data-state="closed"],.ef-alertdialog__content[data-state="closed"]{animation:ef-reduce-fade-out var(--dur-fast) var(--ease-exit) forwards;pointer-events:none}

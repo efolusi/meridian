@@ -100,7 +100,7 @@ try {
     process.exit(1);
   }
 
-  // MD21: server layouts (a Next.js App Router layout, Astro) import the theme contract
+  // Server layouts (a Next.js App Router layout, Astro) import the theme contract
   // without React and without a client directive, through its own subpath.
   fs.writeFileSync(probe, `export * from ${JSON.stringify(`${NAME}/theme`)};\n`);
   const theme = await import(pathToFileURL(probe).href + '?u=theme');

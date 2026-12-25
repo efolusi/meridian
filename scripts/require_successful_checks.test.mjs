@@ -38,7 +38,7 @@ test('fails closed when exact-SHA checks are terminal red', async () => {
   }), /concluded failure/);
 });
 
-// MD254: without head_sha the lookup sees only the newest 100 main push runs, so a deploy of an older tag never finds its run.
+// Without head_sha the lookup sees only the newest 100 main push runs, so a deploy of an older tag never finds its run.
 // The fake answers like GitHub: 100 runs of other commits, unless the query filters by head_sha.
 test('asks GitHub for the exact SHA, so an old tag is found beyond the newest 100 runs', async () => {
   const urls = [];
@@ -64,7 +64,7 @@ test('asks GitHub for the exact SHA, so an old tag is found beyond the newest 10
   assert.equal(query.get('event'), 'push');
 });
 
-// MD258: the SHA check accepts upper case, so the lookup and the comparison must too.
+// The SHA check accepts upper case, so the lookup and the comparison must too.
 test('an upper-case SHA is lower-cased before the lookup and the comparison', async () => {
   const urls = [];
   const run = await requireSuccessfulChecks({

@@ -4,7 +4,7 @@ import { componentFiles, rulesOf } from './helpers/component-css.mjs'
 
 const cssOf = (file) => /const CSS = `([\s\S]*?)`;/.exec(readFileSync(file, 'utf8'))[1]
 
-// MD135: a well (a --surface-sunken fill with no edge of its own) vanishes on the dark elevated surface (1.01:1), so
+// A well (a --surface-sunken fill with no edge of its own) vanishes on the dark elevated surface (1.01:1), so
 // inside a raised card it gets a --border-default edge (1.17:1). The rule is scoped to the elevated card, never a
 // global border on every sunken element.
 const WELLS = [
@@ -17,7 +17,7 @@ const WELLS = [
 ]
 const FLOATING_WELLS = ['.ef-sidebar-menu-badge']
 
-describe('a well inside an elevated card has an edge (MD135)', () => {
+describe('a well inside an elevated card has an edge', () => {
   const card = rulesOf(cssOf('components/display/Card.jsx'))
   const edge = card.find((r) => r.selector.startsWith('.ef-card--elevated :is('))
 
@@ -81,7 +81,7 @@ const NEEDS_NO_EDGE = {
   '.ef-term--quiet': 'own 1px --border-default edge (the Terminal root border)',
 }
 
-describe('every resting --surface-sunken fill is placed (MD135)', () => {
+describe('every resting --surface-sunken fill is placed', () => {
   const fills = componentFiles().flatMap((f) => rulesOf(readFileSync(f, 'utf8'), f))
     .filter((r) => /(^|;)background:var\(--surface-sunken\)/.test(r.body) && !STATE.test(r.selector))
     .map((r) => r.selector)

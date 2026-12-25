@@ -95,7 +95,7 @@ for (const width of widths) {
   }
 }
 
-// MD211: a long unbreakable member address must not push the ConsoleSettings page past a 320px viewport. The page's own
+// A long unbreakable member address must not push the ConsoleSettings page past a 320px viewport. The page's own
 // text is reused (the third member's address is swapped for a 55-character host name, no hyphen, nothing to break at), so
 // the check follows the markup, not a class name. Light and dark share the layout, so one theme is enough.
 pageErrors = [];

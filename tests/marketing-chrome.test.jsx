@@ -35,7 +35,7 @@ describe('SiteHeader', () => {
     expect(getAllByRole('button', { name: 'Sign in' }).length).toBeGreaterThan(0);
   });
 
-  // MD131: one way to switch language. The slot takes a LanguageSwitch (as SiteFooter does); the old
+  // One way to switch language. The slot takes a LanguageSwitch (as SiteFooter does); the old
   // { label, href, hrefLang, ariaLabel } object, which drew one plain text link, is gone.
   it('takes a LanguageSwitch in the languageSwitch slot, in the bar and in the mobile panel', () => {
     const languages = [{ code: 'id', label: 'ID', href: '/id', name: 'Bahasa Indonesia' }, { code: 'en', label: 'EN', href: '/en', name: 'English' }];
@@ -95,7 +95,7 @@ describe('LegalDocument', () => {
   });
 });
 
-describe('Marquee with links (MD10)', () => {
+describe('Marquee with links', () => {
   it('makes the moving copies inert and shows the list when one of its links takes focus', () => {
     const items = [<a key="a" href="/komando">Komando</a>, 'Private'];
     const { container, getAllByRole } = render(<Marquee label="Products" items={items} />);
@@ -108,7 +108,7 @@ describe('Marquee with links (MD10)', () => {
   });
 });
 
-describe('Marquee before hydration (MD11)', () => {
+describe('Marquee before hydration', () => {
   it('server-renders the moving copies inert, so their links never take Tab focus', () => {
     const html = renderToString(<Marquee label="Products" items={[<a key="a" href="/komando">Komando</a>]} />);
     expect(html).toMatch(/class="ef-marquee__viewport" aria-hidden="true" inert=""/);

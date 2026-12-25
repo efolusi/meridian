@@ -10,12 +10,12 @@
    vendored from design-tokens, so these live here until design-tokens carries them.
    --gap-label-icon is an inline text and icon pair; --gap-label-icon-sm is the small controls (Badge, Button xs, Link). */
 :root{--gap-label-icon:var(--space-2);--gap-label-icon-sm:var(--space-1)}
-/* The accent coloured word of a heading or a script title (MD109). One alias of --accent-edge, so the dark and both
+/* The accent coloured word of a heading or a script title. One alias of --accent-edge, so the dark and both
    increased-contrast tables follow it. It sits on :root and on every [data-theme] element: a themed subtree
    resolves its own --accent-edge, not the root's. A product deletes its own --accent-word remap. */
 :root,[data-theme]{--accent-word:var(--accent-edge)}
 /* The dimmest opacity of a loading pulse (Loader pulse, GeneratedImage status, Task, Reasoning, ToolCall). A pulse keeps
-   running under reduce (MD122), so axe or a reader can land on its dimmest frame: the text must pass there too.
+   running under reduce, so axe or a reader can land on its dimmest frame: the text must pass there too.
    Measured from the tokens in light and dark, on every surface (page, card, subtle, sunken, elevated): the lowest opacity
    at which --text-muted still has 4.5:1 is .91 in light and .87 in dark (the Loader on --surface-sunken is the
    strictest); --text-secondary .82, --text-primary .61, the GeneratedImage status on its media backdrop .62, and the
@@ -43,10 +43,10 @@ p{margin:0}
 :where(a:hover){color:var(--text-link-hover);text-decoration:none}
 /* A link in running text is underlined: the link colour is 2.43:1 against the body ink in light and 1.88:1 in dark
    (WCAG 1.4.1). Classless anchors inside text blocks only; a component anchor has its own class and its own rule.
-   Text blocks (MD92): p, dd, blockquote, figcaption, li, td, caption, label (a consent line with a link in it) and the
+   Text blocks: p, dd, blockquote, figcaption, li, td, caption, label (a consent line with a link in it) and the
    Alert description. Not covered, on purpose: th (a header is a label, its link is a sort or a navigation control),
    summary (the disclosure control), dt (a term) and the list or nav containers themselves. Navigation is not covered
-   either (MD97): a classless link inside nav, [role=navigation], [role=menu], [role=menubar], [role=tablist] or
+   either: a classless link inside nav, [role=navigation], [role=menu], [role=menubar], [role=tablist] or
    [role=toolbar] stays plain, however deep, because its cue is its place, not the underline. The exclusion is
    :not(:is(...) *) inside the same :where(), so the specificity stays 0,0,1 and a layered component rule still wins
    (supported: Chrome 88, Firefox 84, Safari 9). A link with a class keeps the :not([class]) opt-out. This rule is
@@ -68,7 +68,7 @@ code,pre,kbd{font-family:var(--font-mono)}
    --ef-motion-guard is the animation duration: 0.01 ms for every element, so loops stop. Only an entrance
    or exit that fades under reduce (an overlay, the Thread messages) sets it, to --dur-fast, together with animation-name:ef-reduce-fade (opacity only), inside its
    own reduce media query; a consumer must not set it on a loop.
-   Loops that signal LOADING are the exception (MD122): a spinner, a skeleton, a shimmer, an indeterminate bar and a
+   Loops that signal LOADING are the exception: a spinner, a skeleton, a shimmer, an indeterminate bar and a
    stream pulse keep running at their own duration and curve, because a frozen spinner reads as a hung page. They are
    left out of the rule by name, and tests/md122-reduced-motion-guard.test.mjs fails an infinite animation that is
    neither listed there nor named as not loading (a caret, a marquee, a growing ring, a scaling bar: those stop).
@@ -78,21 +78,21 @@ code,pre,kbd{font-family:var(--font-mono)}
    A View Transition (document.startViewTransition) does not match `*`: its groups stop moving and its
    old and new snapshots cross-fade over --dur-fast. */
 @keyframes ef-reduce-fade{from{opacity:0}}
-/* The exit of an overlay (MD121) is the same fade backwards: the closed state of every overlay runs ef-reduce-fade-out
+/* The exit of an overlay is the same fade backwards: the closed state of every overlay runs ef-reduce-fade-out
    over --dur-fast. Under reduce a closed element takes --dur-fast for the guard, so the guard below does not
    shorten it to .01 ms; its movement exit is written by the component inside no-preference. */
 @keyframes ef-reduce-fade-out{to{opacity:0}}
 @media (prefers-reduced-motion:reduce){[data-state="closed"]{--ef-motion-guard:var(--dur-fast)}}
 @media (prefers-reduced-motion:reduce){*:not(:where(.ef-spinner,.ef-btn__spin,.ef-agentrun__spin,.ef-sandbox__spin,.ef-todo__spin,.ef-toolcall__spin,.ef-skel,.ef-table__skel,.ef-progress[data-state="indeterminate"] .ef-progress__indicator,.ef-loader--pulse,.ef-loader--shimmer,.ef-loader__dots span,.ef-attachment[data-state="uploading"] .ef-attachment__title,.ef-attachment[data-state="processing"] .ef-attachment__title,.ef-genimg__backdrop,.ef-genimg__status,.ef-reasoning--streaming .ef-reasoning__glyph,.ef-toolcall--pending .ef-toolcall__head,.ef-toolcall--streaming .ef-toolcall__row:last-child .ef-toolcall__val,.ef-task--streaming .ef-task__row:last-of-type)),*::before,*::after{--ef-motion-guard:.01ms;animation-duration:var(--ef-motion-guard)!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-delay:0s!important;scroll-behavior:auto!important}}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-image-pair(*){animation-duration:var(--ef-motion-guard)!important;animation-iteration-count:1!important}::view-transition-old(*),::view-transition-new(*){animation-duration:var(--dur-fast)!important;animation-iteration-count:1!important}}
-/* Movement is off and opacity stays (MD127). A transition that turns or scales something does not run under reduce:
+/* Movement is off and opacity stays. A transition that turns or scales something does not run under reduce:
    a chevron turns at once, a tick and a dot appear at full size while their opacity fades over --dur-fast. Layered
    !important so a component rule written after it, and a product rule, do not bring the movement back. The press
    scale stays (Button, IconButton, Checkbox, Radio, the composer send, the slider thumb): it is brief feedback, not
    travel. tests/md122-reduced-motion-guard.test.mjs fails a transform transition that is neither here, nor a press,
    nor given its own reduce rule by its component. */
 @media (prefers-reduced-motion:reduce){.ef-agentrun__toggle .ef-agentrun__tchev,.ef-reasoning__chev,.ef-sandbox__chev,.ef-todo__chev,.ef-toolcall__chev,.ef-console__stackchev,.ef-diff__filechev,.ef-exception__chev,.ef-acc__chev,.ef-tree__chev,.ef-navigation-menu__chevron,.ef-pagination__previous svg,.ef-pagination__next svg{transition:none!important}.ef-check__box svg,.ef-radio__dot::after,.ef-tile__check{transition-property:opacity!important}}
-/* Theme switch (MD118). A swap changes every colour at once, and each element with a colour transition starts one,
+/* Theme switch. A swap changes every colour at once, and each element with a colour transition starts one,
    so the page smears (46 transitionrun events on the docs Components page, 22 on sso web). While <html> carries
    data-theme-switching every transition is off. ThemeToggle (and browser/marketing.js) sets the attribute, swaps the
    theme, and removes the attribute after two animation frames. Inside the layer on purpose: a layered !important
@@ -112,7 +112,7 @@ code,pre,kbd{font-family:var(--font-mono)}
 .ef-glass--thick.ef-glass--blur{-webkit-backdrop-filter:blur(var(--material-blur-thick)) saturate(var(--material-saturate));backdrop-filter:blur(var(--material-blur-thick)) saturate(var(--material-saturate))}
 .ef-glass-field{position:relative;isolation:isolate;background-color:var(--field-0)}
 .ef-glass-field::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--field-strength);background:radial-gradient(60% 55% at 10% 6%,var(--field-1),transparent 70%),radial-gradient(55% 60% at 94% 16%,var(--field-3),transparent 72%),radial-gradient(70% 60% at 70% 96%,var(--field-2),transparent 70%)}
-/* Shape (MD81): one root setting for the corners of everything you press and everything you type into.
+/* Shape: one root setting for the corners of everything you press and everything you type into.
    data-shape="pill" on <html> or <body> sets two properties: --press-radius (Button, IconButton, Tag, Badge,
    ButtonGroup text) to a full pill and --field-radius (Input, Textarea, NumberInput, Select, InputGroup and the other
    text fields) to --radius-md (16px). A subtree does not reach the portalled overlays (Dialog, Popover, Toast and the rest
@@ -123,12 +123,12 @@ code,pre,kbd{font-family:var(--font-mono)}
    Input xl (52px) and Textarea are rounded rectangles. Toggle, ButtonTile, InputOTP slots and the Sidebar search input follow
    neither property. */
 [data-shape="pill"]{--press-radius:var(--radius-full);--field-radius:var(--radius-md)}
-/* Page title (MD83): the one title of a signed-in page or a plain page, written by sso, pay and efolusi.com each on
+/* Page title: the one title of a signed-in page or a plain page, written by sso, pay and efolusi.com each on
    its own. Display face at --text-3xl to --text-4xl, balanced, and a long word breaks instead of overflowing. Put it
    on the h1; marketing pages use Hero and sections use SectionHead. */
 .ef-page-title{margin:0;font-family:var(--font-display);font-size:clamp(var(--text-3xl),4vw,var(--text-4xl));font-weight:var(--weight-bold);line-height:var(--leading-tight);letter-spacing:var(--tracking-display);text-wrap:balance;overflow-wrap:break-word}
 }
-/* Phone control text (MD86): iOS Safari zooms the page when a text control takes focus while its text is under 16px,
+/* Phone control text: iOS Safari zooms the page when a text control takes focus while its text is under 16px,
    and Input md (14px), Input sm, Textarea, NumberInput, NativeSelect and the InputGroup control under Combobox are
    13 or 14px, as are the TimePicker, Command, Sidebar search, composer (PromptComposer, RichComposer), PromptSteps,
    WebPreview address, Questionnaire and InputOTP inputs. At phone widths every one of them is 16px, whatever its
@@ -140,7 +140,7 @@ code,pre,kbd{font-family:var(--font-mono)}
    every component draws --focus-ring after outline:none, so focus would vanish.
    Deliberately outside the layer: unlayered, it outranks the @layer meridian
    component rules, and !important makes it outrank a product's own `outline:none`
-   too (MD78). An important declaration in a layer beats an unlayered one, so no
+   too. An important declaration in a layer beats an unlayered one, so no
    component may carry an !important outline: tests/md78-forced-colors-focus.test.mjs
    scans them. Highlight is a system colour, so it survives the forced palette. */
 @media (forced-colors:active){:focus-visible{outline:2px solid Highlight!important;outline-offset:2px}.ef-glass{background:Canvas;border-color:CanvasText;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}.ef-glass-field::before{display:none}}

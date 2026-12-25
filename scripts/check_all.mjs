@@ -9,7 +9,7 @@
  * served repo. It is reported at the end rather than silently omitted, because
  * a check script that quietly skips something is worse than no script.
  *
- * The consumer build (MD155) runs only when MERIDIAN_CONSUMER_DIR names a
+ * The consumer build runs only when MERIDIAN_CONSUMER_DIR names a
  * checkout of a real consumer (RELEASING.md). Its result line is printed with
  * the gates, and when it is not set the end of the run says it did not run.
  *
@@ -99,6 +99,7 @@ const GATES = [
   ['Adherence metadata matches manifest', 'node', ['scripts/check_adherence_manifest.mjs']],
   ['Public facts match inventories', 'python3', ['scripts/check_public_facts.py']],
   ['No dead interactive controls', 'python3', ['scripts/check_dead_controls.py']],
+  ['No internal tracker numbers in the site, the changelog or source comments', 'node', ['scripts/check_tracker_numbers.mjs']],
   ['No new raw colour literals', 'python3', ['scripts/check_token_adherence.py']],
   ['Motion uses the duration and curve tokens', 'node', ['scripts/check_motion.mjs']],
   ['Logical CSS direction safety', 'python3', ['scripts/check_logical_css.py']],
@@ -203,7 +204,7 @@ if (failures.length > 0) {
 process.stdout.write('all checks passed\n')
 if (!CONSUMER_DIR) {
   process.stdout.write(
-    'note: the consumer build (MD155) was not run: set MERIDIAN_CONSUMER_DIR to a checkout of a ' +
+    'note: the consumer build was not run: set MERIDIAN_CONSUMER_DIR to a checkout of a ' +
       'consumer, as RELEASING.md says, before a release\n',
   )
 }

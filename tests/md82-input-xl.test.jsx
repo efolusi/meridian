@@ -6,14 +6,14 @@ import { Input } from '../components/forms/Input.jsx';
 import { NumberInput } from '../components/forms/NumberInput.jsx';
 import { NativeSelect } from '../components/forms/NativeSelect.jsx';
 
-// MD82: sso forced its sign-in fields to 52px in its own CSS because Meridian stopped at `lg` (44px) while Button has
+// Sso forced its sign-in fields to 52px in its own CSS because Meridian stopped at `lg` (44px) while Button has
 // `xl` (52px). The three fields that have a `size` prop get `xl` at the Button xl height, --control-h-xl, so a form
 // and its submit button line up without a CSS override. --control-h-xl is not part of the pointer:coarse block of
 // spacing.css (only xs to lg grow to --tap-min), so it stays 52px on touch, and 46px in compact density, both above 44.
 const read = (file) => readFileSync(file, 'utf8');
 const css = (file) => /const CSS = `([\s\S]*?)`;/.exec(read(file))[1];
 
-describe('Input, NumberInput and NativeSelect take size xl (MD82)', () => {
+describe('Input, NumberInput and NativeSelect take size xl', () => {
   it('Input size="xl" carries the xl class and no other size class', () => {
     const { container } = render(<Input aria-label="Email" size="xl" />);
     const el = container.querySelector('input');

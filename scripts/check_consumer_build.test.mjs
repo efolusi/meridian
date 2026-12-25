@@ -1,4 +1,4 @@
-// Tests for scripts/check_consumer_build.mjs (MD155).
+// Tests for scripts/check_consumer_build.mjs.
 //
 // They use a tiny fake workspace and a tiny fake consumer, installed with npm and
 // no network, so they run the same on every machine and in CI. What they prove is
@@ -212,7 +212,7 @@ function fakeNpmWorkspaceConsumer() {
 }
 
 // A pnpm workspace whose pnpm-workspace.yaml is `yaml`: apps/web and libs/ui pin an old local copy,
-// apps/ignored names no Meridian package. The layouts of MD222 finding 1 are all written here.
+// apps/ignored names no Meridian package. The layouts of finding 1 are all written here.
 function layoutConsumer(yaml) {
   const dir = fresh('layout');
   write(
@@ -262,7 +262,7 @@ function addStale(dir) {
   write(path.join(dir, 'vendor', 'stale', 'index.js'), 'export function Button() {}\n');
 }
 
-// MD222 finding 2: apps/web uses `depx`, and `depx` itself depends on an old Meridian (a registry
+// Finding 2: apps/web uses `depx`, and `depx` itself depends on an old Meridian (a registry
 // dependency of a consumer that pins ^2.9.0 does the same). The build fails when depx sees it.
 const DEPX_BUILD = `import { createRequire } from 'node:module';
 const seen = createRequire(createRequire(import.meta.url).resolve('depx'))('@efolusi/meridian/package.json').version;
@@ -304,7 +304,7 @@ function transitiveWorkspace(packageManager) {
   return dir;
 }
 
-// MD222 finding 3: a member that names Meridian only as a peer dependency. The package manager
+// Finding 3: a member that names Meridian only as a peer dependency. The package manager
 // would install a registry copy for it, so the tests make the registry unreachable.
 function peerWorkspace(packageManager) {
   const dir = fresh(`peer-${packageManager}`);
@@ -325,7 +325,7 @@ function peerWorkspace(packageManager) {
   return dir;
 }
 
-// MD226: an npm consumer where depx keeps the old Meridian by a nested override (`overrides: { depx: { ... } }`
+// An npm consumer where depx keeps the old Meridian by a nested override (`overrides: { depx: { ... } }`
 // is more specific than the root entry the gate writes). The root resolves the candidate and the build only
 // looks at the root's copy, so nothing but the lockfile scan can see the second, stale copy under depx.
 function nestedOverrideConsumer() {
@@ -346,7 +346,7 @@ function nestedOverrideConsumer() {
   return dir;
 }
 
-// MD226: a pnpm workspace with a member that names no Meridian package (apps/other) next to the one that pins it
+// A pnpm workspace with a member that names no Meridian package (apps/other) next to the one that pins it
 // (apps/web). Under the filter below pnpm lists only apps/web but still locks both, which is the case the
 // cross-check exists for: a member the listing missed. Both members build, because the filter also picks what
 // `pnpm run build` runs.
@@ -370,7 +370,7 @@ function unlistedMemberWorkspace() {
   return dir;
 }
 
-// MD225: a dependency whose tarball carries its own old Meridian in its node_modules and lists it as a
+// A dependency whose tarball carries its own old Meridian in its node_modules and lists it as a
 // bundled dependency. pnpm records that only as `bundledDependencies:` in the lockfile, so the copy never
 // shows as a lockfile package. The build here ignores it: only the lockfile reader can see it.
 function bundledCopyConsumer(bundled) {
@@ -539,7 +539,7 @@ describe('prepareConsumerCopy: optional and peer dependencies', () => {
   });
 });
 
-describe('findWorkspaceDirs: the package manager decides who the members are (MD222 finding 1)', () => {
+describe('findWorkspaceDirs: the package manager decides who the members are (finding 1)', () => {
   for (const [layout, { yaml, members }] of Object.entries(LAYOUTS)) {
     it(
       `finds apps/web and libs/ui when pnpm-workspace.yaml has ${layout}, pins both and counts both`,
@@ -575,7 +575,7 @@ describe('lockedWorkspaceDirs and workspaceLockProblems: the lockfile must not k
   });
 });
 
-describe('lockfileCopyProblems: every copy of the five packages in the lockfile is the packed tarball (MD222 finding 2)', () => {
+describe('lockfileCopyProblems: every copy of the five packages in the lockfile is the packed tarball (finding 2)', () => {
   const NAME = '@efolusi/meridian';
   const packed = () => {
     const copy = fresh('scan');
@@ -656,7 +656,7 @@ describe('lockfileCopyProblems: every copy of the five packages in the lockfile 
     ]);
   });
 
-  describe('bundledDependencies in a pnpm lockfile (MD225)', () => {
+  describe('bundledDependencies in a pnpm lockfile', () => {
     // The entry goes into `packages:`, before `snapshots:`, where pnpm writes it.
     const bundlingLock = (bundled, integrity) =>
       pnpmLock([
@@ -1120,7 +1120,7 @@ describe('runConsumerCheck: second copies, peers, unsupported managers, and a ca
     }
   });
 
-  // MD226: each of the three checks after the install has one case that only it can fail.
+  // Each of the three checks after the install has one case that only it can fail.
   it('npm: a nested override that keeps an old Meridian under a dependency fails on the lockfile scan alone', () => {
     const result = runConsumerCheck({ root: fakeRoot(), consumerDir: nestedOverrideConsumer(), log: quiet });
     assert.equal(result.ok, false, 'the second, stale copy under depx must not pass');
@@ -1156,7 +1156,6 @@ describe('runConsumerCheck: second copies, peers, unsupported managers, and a ca
     },
   );
 
-  // MD225
   it(
     'pnpm: a dependency that bundles an old Meridian in its tarball fails, naming the dependency and the package',
     needsPnpm,
@@ -1175,7 +1174,6 @@ describe('runConsumerCheck: second copies, peers, unsupported managers, and a ca
     },
   );
 
-  // MD227
   it('pnpm: sharedWorkspaceLockfile false is refused at prepare with a message that says why', needsPnpm, () => {
     const consumer = fakeWorkspaceConsumer();
     fs.appendFileSync(path.join(consumer, 'pnpm-workspace.yaml'), 'sharedWorkspaceLockfile: false\n');
@@ -1199,7 +1197,7 @@ describe('command line', () => {
   });
 });
 
-describe('the limit of the bundled-copy check (MD244)', () => {
+describe('the limit of the bundled-copy check', () => {
   // The pnpm lockfile names what a tarball bundles one level deep (`bundledDependencies`), not what the
   // bundled packages carry inside: A bundles `foo`, `foo` carries Meridian, the lockfile names `foo` only.
   // The gate does not read tarballs, so it passes that case ('ignores a dependency that bundles other

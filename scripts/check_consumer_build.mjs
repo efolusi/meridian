@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// MD155: build one real consumer against the packed release candidate.
+// Build one real consumer against the packed release candidate.
 //
 // The gates in check_all.mjs prove the packages import and resolve. They do not
 // prove that a real application still builds on them. This gate does that:
@@ -102,7 +102,7 @@ const DEPENDENCY_FIELDS = ['dependencies', 'devDependencies', 'optionalDependenc
 const posix = (p) => p.split(path.sep).join('/');
 
 // With `sharedWorkspaceLockfile: false` pnpm prints one list per package and keeps one lockfile per package.
-// The gate reads one lockfile, so that setting is refused here with its name rather than a parser error (MD227).
+// The gate reads one lockfile, so that setting is refused here with its name rather than a parser error.
 function listedProjects(stdout) {
   try {
     return JSON.parse(stdout);
@@ -119,7 +119,7 @@ function listedProjects(stdout) {
  * first. The members come from the package manager itself (`pnpm ls -r`, `npm exec
  * --workspaces`), so every layout it reads is found: flow lists, braces, comments, "!"
  * exclusions. A single-package consumer is just ["."]. Throws when the tool fails, because
- * a member that is not listed is neither pinned nor checked (MD222).
+ * a member that is not listed is neither pinned nor checked.
  */
 export function findWorkspaceDirs(dir, packageManager = detectPackageManager(dir)) {
   let run;
@@ -190,7 +190,7 @@ module.exports = {
 /**
  * Copy the consumer into workDir without its installed tree or secrets, and point
  * the packages at their tarballs: all five in the root package.json, and in every other
- * workspace package the ones it already names (MD222: sso web pins Meridian in
+ * workspace package the ones it already names (sso web pins Meridian in
  * apps/web, not in its root), a peer-only mention as a dev dependency. A copy of the five
  * packages deeper in the tree is replaced too: by npm `overrides` in the root package.json,
  * by a pnpmfile for pnpm. Returns the copy's path. The source stays untouched.
@@ -383,7 +383,7 @@ const integrityOf = (file) => `sha512-${crypto.createHash('sha512').update(fs.re
 /**
  * Every copy of the five packages the lockfile holds, not only the direct ones of a
  * package, must be the packed tarball: a dependency of the consumer that asks for its own
- * Meridian would otherwise put a second, older copy into the build (MD222). The tarball is
+ * Meridian would otherwise put a second, older copy into the build. The tarball is
  * recognised by its source, its version and the integrity of the packed file.
  */
 export function lockfileCopyProblems({ copy, packageManager, version, tarballs }) {
@@ -401,7 +401,7 @@ export function lockfileCopyProblems({ copy, packageManager, version, tarballs }
   const text = fs.readFileSync(lockFile, 'utf8');
   if (packageManager === 'pnpm') {
     for (const [key, entry] of parsePnpmLock(text).packages) {
-      // A bundled copy sits inside the dependency's tarball: the lockfile lists no package for it (MD225).
+      // A bundled copy sits inside the dependency's tarball: the lockfile lists no package for it.
       if (entry.bundled === true) {
         problems.push(
           `${lockName}: ${key} bundles all its dependencies, so the lockfile cannot say whether one is Meridian`,
@@ -553,7 +553,7 @@ export function runConsumerCheck({
     if (!installed.ok) return finish('install', false, tail(installed.output));
 
     // The registry version a package pins must not have been installed instead, in any
-    // workspace package: the root alone is not proof (MD222).
+    // workspace package: the root alone is not proof.
     const pinned = pinnedPackages(
       copy,
       result.packages.map((p) => p.name),

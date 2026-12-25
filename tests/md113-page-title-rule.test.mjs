@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
-// MD113: one page-title rule in the voice guideline. Before it, pay and efolusi.com wrote Title Case and the
+// One page-title rule in the voice guideline. Before it, pay and efolusi.com wrote Title Case and the
 // products used three separators (pipe, colon, middle dot). The rule is in guidelines/brand.md, "Content
 // fundamentals". This test pins its words, so a later edit cannot loosen it without changing the test.
 const brand = readFileSync('guidelines/brand.md', 'utf8')

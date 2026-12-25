@@ -1,4 +1,4 @@
-// MD291, the read of b801405e (F1, F2): the panel's height and moving focus.
+//, the read of b801405e (F1, F2): the panel's height and moving focus.
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { act, fireEvent, render } from '@testing-library/react';

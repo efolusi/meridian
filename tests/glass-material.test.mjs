@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
-// MD51 (warm glass, design-tokens docs/glass.md): the glass material and the field live in tokens/base.css,
+// (warm glass, design-tokens docs/glass.md): the glass material and the field live in tokens/base.css,
 // read only design-tokens' material.* and field.* tokens, and turn solid under every fallback.
 const css = readFileSync('tokens/base.css', 'utf8');
 const layer = css.slice(css.indexOf('@layer meridian{'), css.lastIndexOf('\n}', css.indexOf('/* Forced colours')) + 2);

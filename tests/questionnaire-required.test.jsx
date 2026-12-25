@@ -5,7 +5,7 @@ import {
   QuestionnaireItem, QuestionnaireNext, QuestionnaireTitle,
 } from '../components/forms/Questionnaire.jsx';
 
-// MD19 (#181): the fieldset may not carry aria-required, so a required item says so in its
+// (#181): the fieldset may not carry aria-required, so a required item says so in its
 // legend, which names the group for screen readers, and shows an error when left empty.
 const items = [
   { name: 'tools', required: true, multiple: true, choices: [{ value: 'git' }, { value: 'ci' }] },

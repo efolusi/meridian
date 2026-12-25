@@ -1,5 +1,5 @@
-// Real Chromium: the docs page of each component that has Indonesian guidance (site/guidance.id.json, MD223) shows those
-// paragraphs in Indonesian mode, in the order of the file, and none of them in English mode (MD240).
+// Real Chromium: the docs page of each component that has Indonesian guidance (site/guidance.id.json) shows those
+// paragraphs in Indonesian mode, in the order of the file, and none of them in English mode.
 // The pages come from the repo through a route handler, React and Babel from node_modules instead of unpkg: no server, no network.
 // Every failed case is collected and listed; the exit code is 1 when any failed.
 // Optional argv[2] is an installed playwright entrypoint; EXECUTABLE_PATH picks the browser.

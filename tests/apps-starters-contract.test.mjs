@@ -66,7 +66,7 @@ describe('starters', () => {
     expect(wrong).toEqual([])
   })
   // A bordered table row carries the divider on every cell: a cell without
-  // `border-bottom` leaves a gap in the line (MD249).
+  // `border-bottom` leaves a gap in the line.
   it('puts the row divider on every cell of a bordered table row', () => {
     const hits = []
     for (const { file, text } of pages) {

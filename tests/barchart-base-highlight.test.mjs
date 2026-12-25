@@ -1,4 +1,4 @@
-// MD74 review: the highlighted BarChart bars paint --accent-edge (bronze), and the base bars were --text-muted,
+// The highlighted BarChart bars paint --accent-edge (bronze), and the base bars were --text-muted,
 // 1.32:1 from the bronze in light and 1.03:1 from the copper in dark, so the highlight did not read. The base
 // bars are now --border-control: the form-control edge, which the gate already holds at 3:1 on every surface,
 // so a base bar holds 3:1 against the page and the card (WCAG 1.4.11) and sits quieter than the highlight.
@@ -14,7 +14,7 @@ import { THEMES, ratio } from './helpers/token-table.mjs';
 
 const css = /const CSS = `([\s\S]*?)`;/.exec(readFileSync('components/data/BarChart.jsx', 'utf8'))[1];
 
-describe('BarChart base bars are quieter than the highlight (MD74 review)', () => {
+describe('BarChart base bars are quieter than the highlight (review)', () => {
   it('paints the base with --border-control and no outline, the highlight copper with a 1px --accent-edge outline', () => {
     const base = css.slice(css.indexOf('.ef-bars__bar{'), css.indexOf('}', css.indexOf('.ef-bars__bar{')));
     expect(base).toContain('background:var(--border-control)');

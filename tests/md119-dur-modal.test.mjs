@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
-// design-tokens v0.9.0 (MD116, MD117, MD119): one long duration, --dur-modal 400 ms, for a modal, a drawer or a
+// design-tokens v0.9.0: one long duration, --dur-modal 400 ms, for a modal, a drawer or a
 // panel arriving; --dur-long (480 ms, web marketing only) is gone, with no alias. The enter scales, the 32 px
 // travel and the ease-out exit curve come with the same release.
 const effects = readFileSync('tokens/effects.css', 'utf8')

@@ -1,6 +1,6 @@
 // Real Chromium: Dialog, Drawer and Popover open from the keyboard, take or route focus, answer Tab and Escape, give focus back,
 // and (Dialog, Drawer) lock the page scroll while open and release it on close.
-// MD153: overlays were tested in jsdom only, and jsdom has no layout, so it hid the MD96 and MD144 faults (a panel that is
+// Overlays were tested in jsdom only, and jsdom has no layout, so it hid the faults (a panel that is
 // still hidden when focus is sent to it, so focus stays on the trigger). This walks each overlay in a real browser,
 // reads document.activeElement after every key, and scrolls the page with the mouse wheel to prove the lock.
 // DropdownMenu, ContextMenu and Menubar get the same walk in scripts/check_menu_focus.mjs (their keys are the arrow keys).

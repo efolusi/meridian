@@ -7,7 +7,7 @@ import { SideNav } from '../components/navigation/SideNav.jsx';
 import { DirectionProvider } from '../components/display/Direction.jsx';
 import { moonGlyph, sunGlyph } from '../components/runtime/glyphs.jsx';
 
-// MD217 (owner, 2026-11-29, from pictures): the account menu of the rail foot can show, in this order, a quiet first line
+// (owner, 2026-11-29, from pictures): the account menu of the rail foot can show, in this order, a quiet first line
 // (the email), a Theme row and a Language row (a label on the left, two pills on the right), link rows (Help, Terms,
 // Privacy), a divider, the product's own action rows and Sign out. A product declares them as data: `account.items`.
 // A product that passes today's props gets today's menu.
@@ -187,7 +187,7 @@ describe('a choice row (Theme, Language)', () => {
     expect(names).toEqual(['Light', 'Dark', 'Indonesia', 'English', 'Help', 'Terms', 'Admin console']);
   });
 
-  // MD219: radio-group practice. ArrowLeft and ArrowRight move between the pills of ONE row; ArrowUp and ArrowDown keep walking the whole menu.
+  // Radio-group practice. ArrowLeft and ArrowRight move between the pills of ONE row; ArrowUp and ArrowDown keep walking the whole menu.
   // Focus moves, nothing is picked (a pick is Space or Enter), and the menu stays open.
   const openAt = (name) => {
     card().focus();

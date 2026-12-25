@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Count the _headers rules the next deploy would write, from the real tags, and fail over 100
-// or under 20 rules of headroom (MD27). The deploy build stops at 100 only after the tag is cut;
+// or under 20 rules of headroom. The deploy build stops at 100 only after the tag is cut;
 // this puts the same count in the pull request.
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';

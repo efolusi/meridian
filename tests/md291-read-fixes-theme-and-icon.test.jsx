@@ -1,4 +1,4 @@
-// MD291, the read of b801405e (F3, F4): theme toggles passed the old way, and one icon.
+//, the read of b801405e (F3, F4): theme toggles passed the old way, and one icon.
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { act, fireEvent, render } from '@testing-library/react';

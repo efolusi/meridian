@@ -1,8 +1,8 @@
-// Real Chromium: the shared 404 page (404.html) follows the stored theme, and its languages sit centred (MD148, MD149).
-// MD148: the page loads browser/theme-init.js, so a saved `efolusi-theme` choice wins over the device: a saved dark choice on a
+// Real Chromium: the shared 404 page (404.html) follows the stored theme, and its languages sit centred.
+// The page loads browser/theme-init.js, so a saved `efolusi-theme` choice wins over the device: a saved dark choice on a
 //   light device shows dark, a saved light choice on a dark device shows light, and with nothing saved the page follows the
 //   device. The page is served under a strict CSP (default-src 'self'), as a static host would, and nothing may be blocked.
-// MD149: with one language kept (the other <section> deleted) the single section sits in the middle of the page from 880px,
+// With one language kept (the other <section> deleted) the single section sits in the middle of the page from 880px,
 //   not in the left half of a two-column grid; with both kept the two sit side by side, one each side of the middle.
 // The page is served from the repo by a route handler on a path that does not exist (/missing/page), as a host serves a 404:
 // no server, no network. Optional argv[2] is an installed playwright entrypoint; EXECUTABLE_PATH picks the browser.
@@ -57,7 +57,7 @@ async function open({ html, width, device, stored }) {
 }
 
 try {
-  // MD148: the stored choice wins, at phone and desktop width.
+  // The stored choice wins, at phone and desktop width.
   const cases = [
     { device: 'light', stored: null, expect: 'light' },
     { device: 'light', stored: 'dark', expect: 'dark' },
@@ -93,7 +93,7 @@ try {
     }
   }
 
-  // MD149: where the sections sit. Centre of each section's text block against the middle of the page.
+  // Where the sections sit. Centre of each section's text block against the middle of the page.
   const place = async (html, width) => {
     const { ctx, page, problems } = await open({ html, width, device: 'light', stored: null });
     const m = await page.evaluate(() => ({

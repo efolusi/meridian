@@ -4,6 +4,6 @@
 
 | Patch | Where | Why | Row |
 |---|---|---|---|
-| The placeholder shimmer `sc-shine` runs on `linear`, not `ease` | `BASE_CSS`, the rule `html.sc-dc-streaming .sc-placeholder::before`: `animation: sc-shine 1.4s linear infinite` | A loop has no ease (better-motion, `guidelines/motion.md`): `ease` slows the sweep at both ends and makes the shimmer pulse. The period stays 1.4 s, `--dur-loop`. | MD130, 2026-11-28 |
+| The placeholder shimmer `sc-shine` runs on `linear`, not `ease` | `BASE_CSS`, the rule `html.sc-dc-streaming .sc-placeholder::before`: `animation: sc-shine 1.4s linear infinite` | A loop has no ease (better-motion, `guidelines/motion.md`): `ease` slows the sweep at both ends and makes the shimmer pulse. The period stays 1.4 s, `--dur-loop`. |, 2026-11-28 |
 
 Upstream: make the same one-word change in `dc-runtime/src/boot.ts` (`animation:sc-shine 1.4s ease infinite`), rebuild with `cd dc-runtime && bun run build`, and delete the row above. Under reduced motion `tokens/base.css` stills the placeholder pseudo-element (it is not a loading loop of the library), so no query is added here.

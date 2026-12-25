@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { Toaster, toast } from '../components/feedback/Toast.jsx';
 
-// MD32 (#211): a toast follows the notice rules in design-tokens docs/motion.md (WCAG 2.2.1):
+// (#211): a toast follows the notice rules in design-tokens docs/motion.md (WCAG 2.2.1):
 // 1. what the user must act on never dismisses itself, 2. a self-dismissing toast pauses while hovered,
 // focused or hidden, and has a visible dismiss control, 3. it is announced politely, 4. the hold is the
 // --hold-notice token.

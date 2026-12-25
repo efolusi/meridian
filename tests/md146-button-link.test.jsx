@@ -3,7 +3,7 @@ import { act, fireEvent, render } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { Button, buttonVariants } from '../components/forms/Button.jsx';
 
-// MD146: Button renders a link. `href` draws an <a>; `asChild` gives the classes, the state and the inner markup to the
+// Button renders a link. `href` draws an <a>; `asChild` gives the classes, the state and the inner markup to the
 // consumer's own link (a router Link). One function draws the inner markup, so the <a>, the consumer's link and the <button>
 // cannot drift in the bubble, its data-turn, the spinner or the icon size.
 const inner = (el) => el.innerHTML;
@@ -25,7 +25,7 @@ const CASES = [
   { label: 'small', props: { size: 'sm', iconLeft: 'download' } },
 ];
 
-describe('Button as a link (MD146)', () => {
+describe('Button as a link', () => {
   it.each(CASES)('draws the same classes and inner markup on the <a>, the consumer link and the <button>: $label', ({ props }) => {
     const button = render(<Button {...props}>Start free</Button>).container.querySelector('button');
     const anchor = render(<Button href="/start" {...props}>Start free</Button>).container.querySelector('a');

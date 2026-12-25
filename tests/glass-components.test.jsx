@@ -7,8 +7,8 @@ import { SegmentedControl } from '../components/navigation/SegmentedControl.jsx'
 import { ThemeToggle } from '../components/marketing/ThemeToggle.jsx';
 import { Input } from '../components/forms/Input.jsx';
 
-// Warm glass (design-tokens docs/glass.md): bars are chrome glass that content scrolls under (MD52);
-// the theme switch, the segmented control and the search field are clear glass (MD53).
+// Warm glass (design-tokens docs/glass.md): bars are chrome glass that content scrolls under;
+// the theme switch, the segmented control and the search field are clear glass.
 const glass = (el, kind, blur) => {
   expect(el.className).toContain('ef-glass');
   expect(el.className).toContain(`ef-glass--${kind}`);
@@ -16,7 +16,7 @@ const glass = (el, kind, blur) => {
   else expect(el.className).not.toContain('ef-glass--blur');
 };
 
-describe('MD52: bars', () => {
+describe(': bars', () => {
   it('TopNav is chrome glass; floating and sticky are opt-in (see glass-audit.test.jsx)', () => {
     render(<TopNav title="Efolusi" floating sticky />);
     const bar = screen.getByRole('banner');
@@ -42,7 +42,7 @@ describe('MD52: bars', () => {
   });
 });
 
-describe('MD53: controls on clear glass', () => {
+describe(': controls on clear glass', () => {
   it('SegmentedControl track is clear glass and the chosen option is thick glass', () => {
     render(<SegmentedControl aria-label="Scope" value="you" options={[{ id: 'you', label: 'You' }, { id: 'team', label: 'Team' }]} />);
     glass(screen.getByRole('group', { name: 'Scope' }), 'clear', false);
@@ -50,9 +50,9 @@ describe('MD53: controls on clear glass', () => {
     expect(src).toMatch(/\.ef-seg__opt--active\{[^}]*calc\(var\(--material-thick\) \* 100%\)/);
   });
 
-  // MD132 (owner, 2026-11-28): the toggle was clear glass, whose 1px border and two inset edge lines were a
+  // (owner, 2026-11-28): the toggle was clear glass, whose 1px border and two inset edge lines were a
   // resting ring on every product. It is a plain control now: hover fill only.
-  it('ThemeToggle is not glass (MD132): no ef-glass class, so no border, fill or inset edge line at rest', () => {
+  it('ThemeToggle is not glass: no ef-glass class, so no border, fill or inset edge line at rest', () => {
     render(<ThemeToggle />);
     expect(screen.getByRole('button').className).not.toContain('ef-glass');
   });

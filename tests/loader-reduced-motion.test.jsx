@@ -3,9 +3,9 @@ import { render } from '@testing-library/react';
 import { Loader } from '../components/feedback/Loader.jsx';
 import { Table } from '../components/data/Table.jsx';
 
-// MD172: the shimmer stays (owner: decorations are made professional, not deleted). Under reduced motion the SWEEP (movement across
+// The shimmer stays (owner: decorations are made professional, not deleted). Under reduced motion the SWEEP (movement across
 // space) is replaced by a slow opacity pulse in place, about 1.6 s, with no travel, and nothing goes fully still: a still loader reads
-// as frozen, and a still Table loading row (1.10:1 on its surface) reads as an empty table (MD122, the review of 2.7.1). A spinner
+// as frozen, and a still Table loading row (1.10:1 on its surface) reads as an empty table (the review of 2.7.1). A spinner
 // and an indeterminate bar keep running as before. The shimmer Loader paints its label with -webkit-text-fill-color: transparent
 // over a clipped gradient; Windows High Contrast drops the background, so the label vanished: in forced colours it is plain text.
 const css = (id) => document.getElementById(id).textContent.replace(/\s+/g, '');

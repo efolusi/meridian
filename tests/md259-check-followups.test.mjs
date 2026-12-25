@@ -1,4 +1,4 @@
-// MD259: follow-ups of the MD252 and MD230 reads. The browser checks themselves need Chromium, so these tests read what they can
+// Follow-ups of the reads. The browser checks themselves need Chromium, so these tests read what they can
 // read without it: the exact form of the row-wrap assertion, the widths it runs at, the CI step name, the DonutChart wording, and
 // (against real git) the release rule for the MCP package.
 import { execFileSync } from 'node:child_process';
@@ -24,8 +24,8 @@ const rowWrapPinned = (src) => {
   return /check\(\s*rows > 1,/.test(block) && /check\(\s*rows === 1,/.test(block);
 };
 
-describe('the docs-site width sweep covers the band that scrolled on Charts (MD250, pinned in MD259)', () => {
-  // MD250 was fixed in 2.9.5 and the sweep went in with it: this pins the band so a later edit of the list cannot drop it.
+describe('the docs-site width sweep covers the band that scrolled on Charts (pinned in)', () => {
+  // Was fixed in 2.9.5 and the sweep went in with it: this pins the band so a later edit of the list cannot drop it.
   const widths = (() => {
     const m = site320.match(/const SWEEP_WIDTHS = \[([^\]]*)\]/);
     return m ? m[1].split(',').map((n) => Number(n.trim())) : [];
@@ -44,7 +44,7 @@ describe('the docs-site width sweep covers the band that scrolled on Charts (MD2
   });
 });
 
-describe('the row-wrap assertion of the browser check cannot be mutated quietly (MD259)', () => {
+describe('the row-wrap assertion of the browser check cannot be mutated quietly', () => {
   it('asks for more than one row when the buttons do not fit, and exactly one row when they do', () => {
     expect(rowWrapPinned(script)).toBe(true);
   });
@@ -63,7 +63,7 @@ describe('the row-wrap assertion of the browser check cannot be mutated quietly 
   });
 });
 
-describe('the row-wrap assertion runs between 480 and 559px as well (MD259)', () => {
+describe('the row-wrap assertion runs between 480 and 559px as well', () => {
   const widths = (() => {
     const m = script.match(/const ROW_WRAP_WIDTHS = \[([^\]]*)\]/);
     return m ? m[1].split(',').map((n) => Number(n.trim())) : [];
@@ -87,7 +87,7 @@ describe('the row-wrap assertion runs between 480 and 559px as well (MD259)', ()
   });
 });
 
-describe('the smoke step that runs the actions-wrap check has a short name (MD259)', () => {
+describe('the smoke step that runs the actions-wrap check has a short name', () => {
   const lines = workflow.split('\n');
   const at = lines.findIndex((line) => line.includes('scripts/check_actions_wrap.mjs'));
   const name = lines[at - 1].replace(/^\s*- name:\s*/, '');
@@ -121,7 +121,7 @@ describe('the smoke step that runs the actions-wrap check has a short name (MD25
   });
 });
 
-describe('the DonutChart prompt says where the legend wraps (MD259)', () => {
+describe('the DonutChart prompt says where the legend wraps', () => {
   const prompt = readFileSync('components/data/DonutChart.prompt.md', 'utf8');
 
   it('does not say 40 characters: measured in Chromium, a 400px column wraps the legend from about 29 characters', () => {
@@ -136,7 +136,7 @@ describe('the DonutChart prompt says where the legend wraps (MD259)', () => {
   });
 });
 
-describe('the MCP release rule sees edits that are not committed yet (MD259)', () => {
+describe('the MCP release rule sees edits that are not committed yet', () => {
   const roots = [];
   afterAll(() => roots.forEach((dir) => rmSync(dir, { recursive: true, force: true })));
   const run = (cwd, ...args) =>

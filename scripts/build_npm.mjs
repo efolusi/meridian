@@ -200,7 +200,7 @@ for (const f of fs.readdirSync(path.join(ROOT, 'tokens')).sort()) {
 // every product re-deriving its own clamp.
 files.set('landing.css', fs.readFileSync(path.join(ROOT, 'landing.css'), 'utf8'));
 
-// The opt-in not-found layer (MD210): the rules of the shared 404 page, which only that page loads.
+// The opt-in not-found layer: the rules of the shared 404 page, which only that page loads.
 // They sat in tokens/base.css, which apps inline as critical CSS.
 files.set('not-found.css', fs.readFileSync(path.join(ROOT, 'not-found.css'), 'utf8'));
 

@@ -1,4 +1,4 @@
-// MD291: the phone menu of SiteHeader lies over the page. jsdom has no layout, so what is pinned here is the markup, the CSS text, the
+// The phone menu of SiteHeader lies over the page. jsdom has no layout, so what is pinned here is the markup, the CSS text, the
 // states and the focus; the geometry (the document does not grow, the scrim is hit under the panel, nothing scrolls behind it) is measured
 // in Chromium by scripts/check_site_header_menu.mjs, and this file pins that the script and its CI step exist.
 import { readFileSync } from 'node:fs';

@@ -3,7 +3,7 @@ import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cssPct, injectEfCss, isElementOfType, mergeRefs, prefersReducedMotion, styleRef, styleRefUnder, useIsoLayoutEffect } from '../components/runtime/runtime.jsx';
 
-// MD24 (#195): the helpers every component shares. These tests pin their behaviour, so moving
+// (#195): the helpers every component shares. These tests pin their behaviour, so moving
 // them out of Button.jsx changes only where they are imported from.
 
 describe('cssPct', () => {

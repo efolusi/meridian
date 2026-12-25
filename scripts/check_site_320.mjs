@@ -1,4 +1,4 @@
-// Real Chromium: the docs site fits a 320px phone (MD243). jsdom has no layout, so the geometry is measured here.
+// Real Chromium: the docs site fits a 320px phone. jsdom has no layout, so the geometry is measured here.
 //   - every page of the site (home, docs, components, the Button page, blocks, examples, charts, themes, colors), light and dark,
 //     at 320px with a mouse and with a touch screen (44px controls), and at 1280px as the control: the page does not scroll
 //     sideways (scrollWidth equals innerWidth) and no element sticks out of the screen on either side unless a scroll container
@@ -13,7 +13,7 @@
 //   - with a touch screen the four header controls are 44px by 44px (and the page reports a coarse pointer, so the touch cases
 //     cannot quietly measure the mouse sizes);
 //   - the hero pair wraps (the row's own flex-wrap) when a long label leaves no room for both buttons in a row, at 480px;
-//   - the width sweep (MD250): every page and six component pages through 37 widths from 321 to 1280px, light only: the page does
+// - the width sweep: every page and six component pages through 37 widths from 321 to 1280px, light only: the page does
 //     not scroll sideways at any of them;
 //   - the Charts donut stays inside its card at 320px.
 // The pages come from the repo through a route handler, React and Babel from node_modules instead of unpkg: no server, no network.
@@ -367,7 +367,7 @@ try {
     await ctx.close();
   }
 
-  // The width sweep (MD250): one page load per page, then the window is resized through 37 widths, 321 to 1280, with the edges of
+  // The width sweep: one page load per page, then the window is resized through 37 widths, 321 to 1280, with the edges of
   // every breakpoint of site.css (400/401, 760/761, 900/901, 1080/1081) and the whole 901..977 band that scrolled on Charts.
   // Light only: dark changes colours, not the layout. Every width that scrolls sideways or has an element sticking out is listed.
   for (const { name, item } of SWEEP) {

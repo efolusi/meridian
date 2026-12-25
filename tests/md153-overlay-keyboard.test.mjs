@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
-// MD153: overlays and menus were tested in jsdom only, which has no layout and hid the MD96 and MD144 faults (focus never
+// Overlays and menus were tested in jsdom only, which has no layout and hid the faults (focus never
 // entering a menu). The real-browser walks run in the smoke job: scripts/check_menu_focus.mjs for the three menus, and
 // scripts/check_overlay_keyboard.mjs for Dialog, Drawer and Popover. This holds the map between the six components and the
 // walk that covers each, so a component dropped from a walk, or a walk dropped from the workflow, is caught between smoke runs.

@@ -1,12 +1,12 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
-// MD126, MD128, MD130: the motion of the docs site (site/).
-//   MD126  a page does not override the library's reduced-motion view transition (base.css keeps a 120 ms cross-fade
+// The motion of the docs site (site/).
+// A page does not override the library's reduced-motion view transition (base.css keeps a 120 ms cross-fade
 //          of old and new); the side drawer chevron turns only under no-preference.
 //   The library owns the number now (--dur-base, in tokens/base.css): the the root cross-fade of a page change ran over --dur-fast on --ease-enter, not the UA 250 ms ease, because
 //          a reader changes page many times a day; the Colors copy toast has an entrance.
-//   MD130  the vendored runtime's placeholder shimmer is linear, as every loop is.
+// The vendored runtime's placeholder shimmer is linear, as every loop is.
 const flat = (s) => s.replace(/\s/g, '')
 const pages = readdirSync('site').filter((f) => f.endsWith('.dc.html')).map((f) => `site/${f}`)
 const withTransition = pages.filter((p) => readFileSync(p, 'utf8').includes('@view-transition'))

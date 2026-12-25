@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-// MD74. The accent is the owl's copper. As a fill it is 2.47 to 2.72:1 on the light surfaces, under the 3:1
+// The accent is the owl's copper. As a fill it is 2.47 to 2.72:1 on the light surfaces, under the 3:1
 // a shape needs (WCAG 1.4.11), so a component paints a shape with --accent-edge: the 1px edge of a fill, the
 // colour of a mark, a border, a line or a thin fill. scripts/check_contrast.py gates --accent-edge on every
 // ground; this test keeps components from going back to the bare accent.
@@ -42,7 +42,7 @@ function bareAccentShapes(css, file = '') {
   return found;
 }
 
-describe('components draw accent shapes with --accent-edge (MD74)', () => {
+describe('components draw accent shapes with --accent-edge', () => {
   it('detects a bare accent border, a fill with no edge and an SVG stroke', () => {
     expect(bareAccentShapes('.a{border-color:var(--accent)}')).toHaveLength(1);
     expect(bareAccentShapes('.a{background:var(--accent);color:var(--accent-contrast)}')).toHaveLength(1);
@@ -66,7 +66,7 @@ describe('components draw accent shapes with --accent-edge (MD74)', () => {
   });
 });
 
-describe('--accent-warm and --accent-soft are decoration, never a shape (MD74)', () => {
+describe('--accent-warm and --accent-soft are decoration, never a shape', () => {
   const ROOTS = ['components', 'site', 'starters', 'showcases', 'blocks'];
   const files = ROOTS.flatMap(walk).filter((f) => /\.(jsx|html|css|js)$/.test(f) && !f.includes('/registry/'));
 

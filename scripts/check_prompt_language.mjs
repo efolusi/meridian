@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * A component prompt file is English, from the first line to the last (MD223).
+ * A component prompt file is English, from the first line to the last.
  *
  * Five `*.prompt.md` files shipped with Indonesian prose: four whole descriptions and five
  * closing paragraphs (nine lines). Because the registry description is the first prose line of the
@@ -150,7 +150,7 @@ function main() {
   const bad = [...promptViolations(files), ...guidanceViolations(guidance, names)];
   if (bad.length) {
     process.stderr.write(
-      `A prompt file is English and site/guidance.id.json is Indonesian (MD223):\n${bad.map((b) => `  ${b}`).join('\n')}\n` +
+      `A prompt file is English and site/guidance.id.json is Indonesian:\n${bad.map((b) => ` ${b}`).join('\n')}\n` +
         'Move the Indonesian paragraph to site/guidance.id.json under the component name and write the English in the prompt file.\n',
     );
     process.exit(1);

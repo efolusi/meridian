@@ -1,4 +1,4 @@
-// MD86: iOS Safari zooms the whole page when a text control takes focus while its text is under 16px. pay web
+// IOS Safari zooms the whole page when a text control takes focus while its text is under 16px. pay web
 // reported NativeSelect at 14px; Input md, Textarea, NumberInput and the InputGroup control Combobox is built on
 // are 13 or 14px too, and so are the text fields of the other families (TimePicker, Command, Sidebar search, the
 // composers, PromptSteps, WebPreview, Questionnaire, the real input behind InputOTP). One rule in tokens/base.css

@@ -1,4 +1,4 @@
-// MD218: a long AlertAction label wraps inside the card. jsdom has no layout, so the width itself is measured in Chromium by
+// A long AlertAction label wraps inside the card. jsdom has no layout, so the width itself is measured in Chromium by
 // scripts/check_alert_action.mjs. The wrap rules for the Button live in Button and are pinned in md224-button-wrap-hook.test.jsx;
 // this file pins that the Alert action opts in and that the browser check is wired into CI.
 import { readFileSync } from 'node:fs';

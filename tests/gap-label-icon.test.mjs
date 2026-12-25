@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
-// One token for the gap between a label and its icon (MD59). Two tokens, both
+// One token for the gap between a label and its icon. Two tokens, both
 // Meridian-level aliases in tokens/base.css, because tokens/spacing.css is vendored
 // from design-tokens:
 //   --gap-label-icon     8px, an inline text and icon pair

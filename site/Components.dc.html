@@ -339,7 +339,7 @@ class Component extends DCLogic {
     // Indonesian per-component descriptions, keyed by component name. English
     // stays canonical in the registry; this only supplies the id variant.
     fetch('./descriptions.id.json', { cache: 'no-store' }).then(r => r.json()).then(descId => this.setState({ descId })).catch(() => {});
-    // Longer Indonesian guidance (a list of paragraphs per component, MD223), shown
+    // Longer Indonesian guidance (a list of paragraphs per component), shown
     // under the description in Indonesian mode only.
     fetch('./guidance.id.json', { cache: 'no-store' }).then(r => r.json()).then(guideId => this.setState({ guideId })).catch(() => {});
     // Re-render the sidebar group labels when the language changes. renderVals

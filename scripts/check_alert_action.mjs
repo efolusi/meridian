@@ -1,4 +1,4 @@
-// Real Chromium: the Alert action keeps inside its card (MD218). jsdom has no layout, so the widths are measured here.
+// Real Chromium: the Alert action keeps inside its card. jsdom has no layout, so the widths are measured here.
 //   - a long action label (Indonesian "Saya sudah membaca dan menyetujui") in a 320px page wraps: the button stays inside the card,
 //     the page does not scroll sideways, the whole label is inside the button (no clipping, no ellipsis), and it takes more than one line;
 //   - the same holds with and without the status icon, light and dark;

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { componentFiles, componentKeyframes, keyframesOf } from './helpers/component-css.mjs'
 
-// MD121: every overlay that animates in animates out. An exit is one step shorter than its enter
+// Every overlay that animates in animates out. An exit is one step shorter than its enter
 // (fast 120 -> fast, base 200 -> fast, slow 250 -> base, modal 400 -> slow) and runs on --ease-exit. It is written
 // for no-preference only. Three kinds:
 //   fade   goes to opacity 0 and back to the value the enter started from (scale, shift); under reduce the closed

@@ -44,8 +44,8 @@ const CSS = `
 @media (hover:hover){.ef-btn--secondary:is(.ef-btn--page,.ef-btn--page-sm):hover{background:var(--surface-card);border-color:var(--text-muted)}}
 .ef-btn--secondary:is(.ef-btn--page,.ef-btn--page-sm):active{background:var(--surface-card);border-color:var(--text-muted)}
 @media (prefers-contrast:more){.ef-btn--secondary:is(.ef-btn--page,.ef-btn--page-sm){border-color:var(--border-control)}}
-/* A container that sets data-wrap-buttons lets a long label wrap inside its Button instead of leaving the container (MD218, MD220, MD221,
-   MD224). The Button is nowrap with a fixed height, so a label wider than the row stuck out of it. Inside the container it may wrap,
+/* A container that sets data-wrap-buttons lets a long label wrap inside its Button instead of leaving the container (
+). The Button is nowrap with a fixed height, so a label wider than the row stuck out of it. Inside the container it may wrap,
    with its size's height as the minimum, so a short label looks as it always did. The sm padding is 1px: at compact density sm is 24px
    high and 2px would make a short label 25.5px. Button stays unwrapped everywhere else. */
 [data-wrap-buttons] .ef-btn{max-width:100%;white-space:normal}
@@ -85,7 +85,7 @@ const CSS = `
 /* A button with no icon of its own takes the spinner's place from the moment it is busy: this slot is the spinner's size, hidden, until the spinner shows. */
 .ef-btn__slot{display:inline-flex;visibility:hidden}
 @media (prefers-reduced-motion:reduce){.ef-btn__spin [data-slot="icon"]{--ef-motion-guard:var(--dur-fast)}}
-/* The trailing arrow bubble (MD94, iconBubble). The bubble takes the button's label colour (--ef-btn-ink) and the arrow takes
+/* The trailing arrow bubble (iconBubble). The bubble takes the button's label colour (--ef-btn-ink) and the arrow takes
    the button's own fill (--ef-btn-fill), so the bubble reads on the button and the arrow reads on the bubble in light and
    dark (primary: ink on copper 6.37:1 both ways; copper on copper was 1.10:1). A bubble button is always a pill, and the circle
    sits concentric with the pill end: the inset is the same on the end and the top, and it grows with the size (md 5, lg 6,

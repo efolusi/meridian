@@ -1,4 +1,4 @@
-// MD272: the .d.ts file of a component is the one source of its props. The docs
+// The .d.ts file of a component is the one source of its props. The docs
 // catalogue (site/registry.js), the prompt file and the lint rules of
 // _adherence.oxlintrc.json all say something about those props; each is read here
 // against the type, never against a second written list.

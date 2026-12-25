@@ -4,9 +4,9 @@ import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { Card, CardHeader, CardTitle } from '../components/display/Card.jsx';
 
-// MD70: CardTitle was a div, so a page made of cards had no headings (WCAG 1.3.1). It is an h2 by default and
+// CardTitle was a div, so a page made of cards had no headings (WCAG 1.3.1). It is an h2 by default and
 // takes `as` for the level the page needs; the look comes from .ef-card__title, not from the element.
-describe('CardTitle is a heading (MD70)', () => {
+describe('CardTitle is a heading', () => {
   it('renders an h2 by default', () => {
     render(<Card><CardHeader><CardTitle>Usage</CardTitle></CardHeader></Card>);
     const heading = screen.getByRole('heading', { name: 'Usage' });

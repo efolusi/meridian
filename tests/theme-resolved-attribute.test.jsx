@@ -3,7 +3,7 @@ import { act, render } from '@testing-library/react';
 import { ThemeToggle, themeInitScript, applyTheme } from '../components/marketing/ThemeToggle.jsx';
 import { init } from '../browser/marketing.js';
 
-// MD23 (#192): data-theme is always light or dark. Light never removes the attribute,
+// (#192): data-theme is always light or dark. Light never removes the attribute,
 // so a dark device cannot turn a Light choice dark.
 const attr = () => document.documentElement.getAttribute('data-theme');
 const cookie = () => (document.cookie.match(/(?:^|;\s*)efolusi_theme=([^;]*)/) || [])[1];

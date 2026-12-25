@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
-// MD115: at a fine pointer the Checkbox row was 19.6 px tall (the label's 14 px at line-height 1.4; a bare box 19 px),
+// At a fine pointer the Checkbox row was 19.6 px tall (the label's 14 px at line-height 1.4; a bare box 19 px),
 // and WCAG 2.5.8 passed only by the spacing exception. At a fine pointer the row, the label and the hit area of the
 // box are 24 px at least. The 18 px box keeps its size, and the 44 px hit area at a coarse pointer stays. Measured
 // in a browser (tests/fixtures/md115-checkbox-row.html): row 19.59 -> 24 (labelled), 37.79 -> 42.19 (with a
@@ -25,7 +25,7 @@ function rule(block, selector) {
   return m[1]
 }
 
-describe('Checkbox row at a fine pointer (MD115)', () => {
+describe('Checkbox row at a fine pointer', () => {
   const fine = () => mediaBlock('pointer:fine')
 
   it('the row is 24px tall at least', () => {

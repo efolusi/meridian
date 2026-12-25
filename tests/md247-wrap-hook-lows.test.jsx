@@ -1,4 +1,4 @@
-// MD247: three lows of the MD221/MD224 read. (1) The browser check has a scene where only the data-wrap-buttons hook decides, so an
+// Three lows of the read. (1) The browser check has a scene where only the data-wrap-buttons hook decides, so an
 // Item that loses its opt-in turns it red (the label is wider than any row, so wrapping the row cannot save it). (2) A registry item
 // whose component sets the hook lists button.json, where the wrap rules live. (3) The CHANGELOG names the widths the short-label
 // parity check skips for Hero and AlertDialog.
@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 const registry = (name) => JSON.parse(readFileSync(`site/registry/${name}.json`, 'utf8'));
-// The v2.9.5 section, which holds the MD247 entry: the text between its "## v2.9.5" heading and the next "## v" heading.
+// The v2.9.5 section, which holds the entry: the text between its "## v2.9.5" heading and the next "## v" heading.
 const newest = readFileSync('CHANGELOG.md', 'utf8')
   .split(/^## v/m)
   .find((section) => section.startsWith('2.9.5 '));

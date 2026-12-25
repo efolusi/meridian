@@ -23,8 +23,8 @@ const alertCss = () => /const CSS = `([\s\S]*?)`;/.exec(readFileSync('components
 const rule = (css, selector) =>
   css.slice(css.indexOf(`\n${selector}{`) + 1, css.indexOf('}', css.indexOf(`\n${selector}{`)));
 
-// MD71: danger versus default differed only by colour, and an alert with no icon kept a 28px indent for nothing.
-describe('Alert default icons (MD71)', () => {
+// danger versus default differed only by colour, and an alert with no icon kept a 28px indent for nothing.
+describe('Alert default icons', () => {
   const NAMES = { default: 'info', success: 'circle-check', warning: 'triangle-alert', danger: 'circle-alert' };
 
   for (const [variant, name] of Object.entries(NAMES)) {
@@ -115,10 +115,10 @@ describe('Alert default icons (MD71)', () => {
 });
 
 // The icon is any [data-slot=icon] that is not inside the title, description or action; the parts are found by class and by
-// descendant, never as direct children (MD74 round 6, see the wrapper tests below).
+// descendant, never as direct children (round 6, see the wrapper tests below).
 const ICON = '[data-slot=icon]:not(:is(.ef-alert__title,.ef-alert__description,.ef-alert__action) *)';
 
-describe('Alert grid has no gap without an icon (MD71)', () => {
+describe('Alert grid has no gap without an icon', () => {
   it('is one column with no column gap by default, two columns with a 12px gap when it has an icon', () => {
     const css = alertCss();
     expect(rule(css, '.ef-alert')).toMatch(/grid-template-columns:minmax\(0,1fr\)/);
@@ -139,11 +139,11 @@ describe('Alert grid has no gap without an icon (MD71)', () => {
   });
 });
 
-// MD74 round 5: the starter smoke fetched info.svg on a page whose Alert already carries its own triangle-alert Icon, so the
+// Round 5: the starter smoke fetched info.svg on a page whose Alert already carries its own triangle-alert Icon, so the
 // default icon was rendered next to the caller's (the DC runtime that renders the starters builds the children outside the
 // element-type check). A caller icon must replace the default whatever built it, so the default icon is marked and the CSS
 // hides it as soon as the Alert has any other icon child.
-describe('the default icon steps aside for any other icon (MD74 round 5)', () => {
+describe('the default icon steps aside for any other icon (round 5)', () => {
   it('marks the default icon so the stylesheet can find it, and not a caller icon', () => {
     render(
       <Alert data-testid="alert">
@@ -170,12 +170,12 @@ describe('the default icon steps aside for any other icon (MD74 round 5)', () =>
   });
 });
 
-// MD74 round 6: the starters' DC runtime wraps every x-import in <div class="sc-host-x" style="display:contents">, so the Alert's
+// Round 6: the starters' DC runtime wraps every x-import in <div class="sc-host-x" style="display:contents">, so the Alert's
 // icon, title and description are NOT direct children. A child combinator (.ef-alert>.ef-alert__title) cannot see through such a
 // wrapper: the title and description fell into auto-placed cells, the icon column grew to the description's width and the
 // title sat in a 0px column, its words overflowing to the right (+1px of document scroll at 768px, +2px in CI). Measured in the
 // Orca browser on starters/docs-page/Authentication.dc.html: grid columns '642px 0px' before, '16px 626px' after.
-describe('the Alert layout survives wrapper elements around its parts (MD74 round 6)', () => {
+describe('the Alert layout survives wrapper elements around its parts (round 6)', () => {
   it('uses no child combinator for the parts or the icon, which a display:contents wrapper hides', () => {
     expect(alertCss()).not.toMatch(/\.ef-alert\s*>/);
     expect(alertCss()).not.toMatch(/:has\(\s*>/);

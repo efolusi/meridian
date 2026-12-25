@@ -1,14 +1,14 @@
 // Real Chromium: the action buttons of Confirmation, ToolCall, Item, AlertDialog, Questionnaire, Hero, Dialog, Drawer, Sheet, Card,
-// SiteHeader, Banner, Toast and FeatureCard stay inside their container when a label is long (MD221, MD224, MD246), and the DonutChart
-// row wraps (MD248). jsdom has no layout, so the geometry is measured here. For every container, at 320, 560 and 1280px (a scene may
-// name its own widths; the Dialog, Drawer and Sheet footers also run at 500px, MD259), in light and dark:
+// SiteHeader, Banner, Toast and FeatureCard stay inside their container when a label is long, and the DonutChart
+// row wraps. jsdom has no layout, so the geometry is measured here. For every container, at 320, 560 and 1280px (a scene may
+// name its own widths; the Dialog, Drawer and Sheet footers also run at 500px), in light and dark:
 //   - every button stays inside the container's inner box, and the page does not scroll sideways;
 //   - the whole label is inside its button (no clipping, no ellipsis, no line outside the box);
 //   - where a scene sets `rowWrap` (the Dialog, Drawer and Sheet footers), from that width up: buttons that do not fit one row sit in
 //     more than one row, and buttons that fit sit in one (a footer that stops wrapping squeezes them into one row instead);
 //   - a short label looks as before: one line, and the same width and height as the same button outside the container (not checked
 //     where a scene says its buttons are stretched to the container's width on purpose: `stretchedAt`).
-// Drawer and Sheet run on every side (MD252). A scene lists `min` (how many buttons it holds, default 2), `kinds` (which label sets it
+// Drawer and Sheet run on every side. A scene lists `min` (how many buttons it holds, default 2), `kinds` (which label sets it
 // runs, default long, mid, short) and `widths`.
 // The "xlong" label is wider than any row: only the Button's own wrapping (data-wrap-buttons) keeps it inside, so a container that lost
 // its opt-in turns red here even when its row already wraps. The donut scene measures its two parts (figure, legend) instead of buttons.
@@ -32,7 +32,7 @@ const page0 =
 <script src="/node_modules/react-dom/umd/react-dom.development.js"></script>
 <script src="/_ds_bundle.js"></script></head><body style="margin:0;background:var(--surface-page)"><div id="host" style="padding:16px"></div></body></html>`;
 
-// The same Indonesian labels as the Alert and CardFooter checks (MD218, MD220), plus a label of one very long word.
+// The same Indonesian labels as the Alert and CardFooter checks, plus a label of one very long word.
 const LONG = 'Saya sudah membaca dan menyetujui';
 const MID = ['Simpan semua perubahan', 'Batalkan perubahan'];
 const SHORT = ['Batal', 'Simpan'];
@@ -46,7 +46,7 @@ const LABELS = {
 // The buttons each container holds, as the page finds them. `box` is the element whose inner (content) box the buttons must stay in;
 // `frame` is the visible card around it, which must itself lie inside the viewport.
 const ALL_KINDS = ['long', 'mid', 'short', 'xlong'];
-// The widths of the scenes that set `rowWrap` (MD259): 500px sits between the column below 480px and the 560px run, where the row
+// The widths of the scenes that set `rowWrap`: 500px sits between the column below 480px and the 560px run, where the row
 // first wraps and a panel is still narrow.
 const ROW_WRAP_WIDTHS = [1280, 560, 500, 320];
 // A Drawer or Sheet footer: the Dialog footer's rules (a column below 480px, a wrapping row from 480px).
@@ -80,7 +80,7 @@ const SCENES = {
     buttons: '.ef-questionnaire__button:not([hidden])',
   },
   hero: { frame: '.ef-hero__inner', box: '.ef-hero__actions', buttons: '.ef-hero__actions .ef-btn', stretchedAt: 640 },
-  // MD246. Dialog, Drawer (bottom, its default) and Sheet (right, its default) footers: a column below 480px, so the buttons stretch.
+  // Dialog, Drawer (bottom, its default) and Sheet (right, its default) footers: a column below 480px, so the buttons stretch.
   dialog: {
     frame: '.ef-dialog__content',
     box: '.ef-dialog__footer',
@@ -92,7 +92,7 @@ const SCENES = {
   },
   drawer: panelFooter('drawer'),
   sheet: panelFooter('sheet'),
-  // MD252: the sides those two defaults do not reach. A left or right panel is min(75vw, 384px) wide: 240px at 320px, narrower than
+  // The sides those two defaults do not reach. A left or right panel is min(75vw, 384px) wide: 240px at 320px, narrower than
   // the Dialog.
   drawertop: panelFooter('drawer'),
   drawerleft: panelFooter('drawer'),
@@ -124,7 +124,7 @@ const SCENES = {
     buttons: '.ef-site-header__panel-actions .ef-btn',
     widths: [560, 320],
     open: '.ef-site-header__menu',
-    // the phone menu stretches its buttons to the panel's width and sets them large on purpose (MD291)
+    // the phone menu stretches its buttons to the panel's width and sets them large on purpose
     stretchedAt: 560,
     kinds: ALL_KINDS,
   },
@@ -141,7 +141,7 @@ const SCENES = {
     sameSizeOutside: false,
     kinds: ALL_KINDS,
   },
-  // MD248: the donut row (figure, legend) wraps instead of leaving its column.
+  // The donut row (figure, legend) wraps instead of leaving its column.
   donut: {
     frame: '.ef-donut',
     box: '.ef-donut',
@@ -511,7 +511,7 @@ try {
             }
           });
           if (spec.rowWrap && width >= spec.rowWrap) {
-            // A row that wraps (MD252): buttons that do not fit side by side go to a second row at their own width, and buttons that
+            // A row that wraps: buttons that do not fit side by side go to a second row at their own width, and buttons that
             // fit share one row. A footer that stopped wrapping squeezes them into one row instead; each label then wraps inside
             // its shrunk button and every check above stays green.
             const need = m.buttons.reduce((sum, b) => sum + b.freeWidth, 0) + m.gap * (m.buttons.length - 1);

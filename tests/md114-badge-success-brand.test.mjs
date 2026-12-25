@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { badgeVariants } from '../components/display/Badge.jsx'
 
-// MD114: Badge has typed `success` and `brand` variants. sso web wrote the shipped classes by hand on a
+// Badge has typed `success` and `brand` variants. sso web wrote the shipped classes by hand on a
 // default Badge; `variant="success"` and `variant="brand"` give the same look with no class by hand. The classes
 // already existed, so the contract is the type, the docs and the contrast gate: the pairs the two variants paint
 // are measured in four modes (light, dark and both prefers-contrast: more tables) by scripts/check_contrast.py.
@@ -14,7 +14,7 @@ const prompt = read('components/display/Badge.prompt.md')
 const css = /const CSS = `([\s\S]*?)`;/.exec(read('components/display/Badge.jsx'))[1]
 const MODES = ['light', 'dark', 'increased', 'increased-dark']
 
-describe('Badge success and brand variants (MD114)', () => {
+describe('Badge success and brand variants', () => {
   it('are in the BadgeVariant type, beside the variants it had', () => {
     const union = /export type BadgeVariant = ([^;]+);/.exec(types)[1]
     for (const name of ['default', 'secondary', 'danger', 'outline', 'ghost', 'link', 'solid', 'success', 'brand']) {
