@@ -11,7 +11,9 @@ describe('SiteHeader wordmark gap', () => {
     render(<SiteHeader brand="Meridian" links={[{ label: 'Docs', href: '/docs' }]} />);
     const css = cssText();
     expect(css).toContain('.ef-site-header__inner{display:flex;align-items:center;gap:var(--space-6)');
-    expect(css).toContain('.ef-site-header__inner>.ef-site-header__brand{margin-inline-end:calc(var(--space-8)-var(--space-6))}');
+    expect(css).toContain(
+      '.ef-site-header__inner>.ef-site-header__brand{margin-inline-end:calc(var(--space-8)-var(--space-6))}',
+    );
   });
 
   it('the brand is a direct child of the bar, so the rule reaches it', () => {

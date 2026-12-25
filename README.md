@@ -1,9 +1,9 @@
 # Meridian
 
-**A general-purpose open-source design system by [Efolusi](https://efolusi.com).** 142 accessible React components, 398 design tokens in light, dark and compact, 12 blocks, and 8 full example apps, served browser-native with **no build step**.
+**A general-purpose open-source design system by [Efolusi](https://efolusi.com).** 143 accessible React components, 398 design tokens in light, dark and compact, 12 blocks, and 8 full example apps, served browser-native with **no build step**.
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-7A4E2B.svg)](LICENSE)
-[![Components](https://img.shields.io/badge/components-142-A0693C.svg)](https://meridian.efolusi.com/site/Components.dc.html)
+[![Components](https://img.shields.io/badge/components-143-A0693C.svg)](https://meridian.efolusi.com/site/Components.dc.html)
 [![npm](https://img.shields.io/npm/v/@efolusi/meridian?color=A0693C&label=npm)](https://www.npmjs.com/package/@efolusi/meridian)
 
 **[Live docs](https://meridian.efolusi.com)** · [Components](https://meridian.efolusi.com/site/Components.dc.html) · [Blocks](https://meridian.efolusi.com/site/Blocks.dc.html) · [Example apps](https://meridian.efolusi.com/site/Examples.dc.html) · [Themes](https://meridian.efolusi.com/site/Themes.dc.html)

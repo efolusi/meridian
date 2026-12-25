@@ -13,11 +13,11 @@ The CSS column is the component's stylesheet, `<group>/<Name>.css`, with the sty
 
 | File | Size | Gzip |
 | --- | ---: | ---: |
-| `@efolusi/meridian` | 396.6 kB | 93.8 kB |
+| `@efolusi/meridian` | 397.9 kB | 94.2 kB |
 | `icons/IconNames.js` | 45.0 kB | 6.9 kB |
 | `dist/base.css` | 53.9 kB | 13.0 kB |
-| `dist/components.css` | 346.1 kB | 49.2 kB |
-| `_ds_bundle.js` | 1130.0 kB | 212.3 kB |
+| `dist/components.css` | 347.3 kB | 49.3 kB |
+| `_ds_bundle.js` | 1134.2 kB | 213.1 kB |
 
 The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the zero-build CDN bundle, which also carries each component's CSS. `dist/base.css` is the tokens, the fonts and the base layer, with their imports. The JavaScript is minified; the CSS and the CDN bundle are measured as shipped.
 
@@ -141,7 +141,8 @@ The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the
 | `marketing/Reveal.js` | Reveal | 1.4 kB | 0.8 kB | 0.5 kB | 0.2 kB |
 | `marketing/Section.js` | Section, SectionHead | 1.3 kB | 0.6 kB | 5.8 kB | 1.1 kB |
 | `marketing/SiteFooter.js` | SiteFooter | 3.4 kB | 1.3 kB | 3.0 kB | 0.8 kB |
-| `marketing/SiteHeader.js` | SiteHeader | 13.2 kB | 4.6 kB | 8.3 kB | 1.9 kB |
+| `marketing/SiteHeader.js` | SiteHeader | 17.7 kB | 5.9 kB | 20.7 kB | 4.8 kB |
+| `marketing/SiteHeaderTools.js` | SiteHeaderTools | 12.8 kB | 4.6 kB | 15.0 kB | 3.6 kB |
 | `marketing/Stage.js` | Stage | 0.6 kB | 0.4 kB | 0.5 kB | 0.3 kB |
 | `marketing/ThemeToggle.js` | ThemeToggle | 6.0 kB | 2.6 kB | 1.0 kB | 0.4 kB |
 | `marketing/Thread.js` | Thread, ThreadMessage | 3.5 kB | 1.5 kB | 2.1 kB | 0.8 kB |

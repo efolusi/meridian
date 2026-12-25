@@ -25,8 +25,8 @@ const TOGGLE = '[data-slot="theme-toggle"]:not([data-ef-react])';
 const MENU = '[data-slot="site-header"] .ef-site-header__menu';
 const PANEL_LINK = '[data-slot="site-header"] .ef-site-header__panel a[href]';
 const PANEL_BUTTON = '[data-slot="site-header"] .ef-site-header__panel button';
-// a switch of the settings group, or any theme toggle, keeps the menu open
-const PANEL_KEEPS_OPEN = '.ef-site-header__panel-settings, [data-slot="theme-toggle"]';
+// the theme button keeps the menu open
+const PANEL_KEEPS_OPEN = '[data-slot="theme-toggle"]';
 const SCRIM = '[data-slot="site-header-scrim"]';
 const FOCUSABLE = 'a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])';
 // The button's name while the menu is open when the markup carries no data-label-close (SiteHeader's `close` label). The name it had closed is put back on closing.
@@ -47,7 +47,7 @@ function labelToggles(root) {
     const label = `${text.next} ${text[otherOf(shown)].toLowerCase()}`;
     if (b.dataset.themeShown !== shown) b.dataset.themeShown = shown;
     if (b.getAttribute('aria-label') !== label) b.setAttribute('aria-label', label);
-    if (b.getAttribute('title') !== text[shown]) b.setAttribute('title', text[shown]);
+    if (b.getAttribute('title') !== label) b.setAttribute('title', label);
   }
 }
 

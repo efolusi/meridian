@@ -6,7 +6,6 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { SiteHeader } from '../components/marketing/SiteHeader.jsx';
 import { SiteFooter } from '../components/marketing/SiteFooter.jsx';
-import { LanguageSwitch } from '../components/marketing/LanguageSwitch.jsx';
 import { renderLink } from '../components/runtime/runtime.jsx';
 
 // A stand-in for a router's Link: it takes the props of an <a>, marks itself, and renders the <a>.
@@ -21,11 +20,6 @@ const links = [
   { label: 'Docs', href: '/docs', current: true },
   { label: 'Pricing', href: '/pricing' },
 ];
-const languages = [
-  { code: 'id', label: 'ID', href: '/id', name: 'Bahasa Indonesia' },
-  { code: 'en', label: 'EN', href: '/en', name: 'English' },
-];
-
 describe('renderLink', () => {
   it('draws a plain anchor, or the component given, with the props and the children', () => {
     expect(renderToStaticMarkup(renderLink(undefined, { href: '/a', className: 'x' }, 'Go'))).toBe(
@@ -44,12 +38,11 @@ describe('SiteHeader linkComponent', () => {
       brandHref="/home"
       brandLabel="Komando home"
       links={links}
-      languageSwitch={<LanguageSwitch current="en" languages={languages} />}
-      actions={
-        <a className="ef-btn" href="/start">
-          Start
-        </a>
-      }
+      tools={{
+        language: { code: 'id', href: '/id' },
+        github: 'https://github.com/efolusi',
+        primary: { label: 'Start', href: '/start' },
+      }}
       {...extra}
     />
   );
@@ -57,8 +50,12 @@ describe('SiteHeader linkComponent', () => {
   it('draws the brand and every link of the bar and of the phone menu through the component, with their props', () => {
     const { container } = render(header({ linkComponent: Link }));
     const routed = [...container.querySelectorAll('[data-router]')];
-    // the brand, two links in the bar, two links in the phone menu
-    expect(routed).toHaveLength(5);
+    // the brand, two links and the primary action in the bar, the same three in the phone menu
+    expect(routed).toHaveLength(7);
+    expect(routed.filter((a) => a.textContent === 'Start').map((a) => a.className.includes('ef-btn'))).toEqual([
+      true,
+      true,
+    ]);
     const brand = container.querySelector('.ef-site-header__brand');
     expect(brand.hasAttribute('data-router')).toBe(true);
     expect([brand.getAttribute('href'), brand.getAttribute('aria-label')]).toEqual(['/home', 'Komando home']);
@@ -71,11 +68,12 @@ describe('SiteHeader linkComponent', () => {
     }
   });
 
-  it('leaves the skip link, the language switch and the actions as they are', () => {
+  it('leaves the skip link, the language button and GitHub as plain anchors', () => {
     const { container } = render(header({ linkComponent: Link }));
     expect(container.querySelector('.ef-skip').hasAttribute('data-router')).toBe(false);
-    expect(container.querySelector('[data-slot="language-switch"] a').hasAttribute('data-router')).toBe(false);
-    expect(container.querySelector('.ef-btn').hasAttribute('data-router')).toBe(false);
+    for (const a of container.querySelectorAll('[data-slot="header-language"], .ef-header-tools__github')) {
+      expect(a.hasAttribute('data-router')).toBe(false);
+    }
   });
 
   it('still closes the phone menu when a link made by the component is chosen', () => {
