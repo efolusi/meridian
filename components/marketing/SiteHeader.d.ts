@@ -24,9 +24,9 @@ export interface SiteHeaderProps extends React.HTMLAttributes<HTMLElement> {
   brandLabel?: string;
   /** Primary links. Each needs a real destination. */
   links?: SiteHeaderLink[];
-  /** The header tools, as data: the language button, the theme button, GitHub and the one primary action, always in that order and at one size (`SiteHeaderTools`). The theme button is always drawn. Below 860px the tools leave the bar and the phone menu shows the links, then the primary action as a full-width button, then the language, theme and GitHub buttons in one row. @default {} */
+  /** The header tools, as data: the language button, the theme button, GitHub, an account action and the one primary action, always in that order and at one size (`SiteHeaderTools`). The theme button is always drawn. Below 860px the tools leave the bar and the phone menu shows the links, then the primary action and under it the account action as full-width buttons, then the language, theme and GitHub buttons in one row. @default {} */
   tools?: SiteHeaderToolsData;
-  /** The component that draws the brand link and the navigation links, in the bar and in the phone menu: pass your router's `Link` so a client-routed site keeps client navigation. Without it they are plain `<a>` elements. It also draws the primary action of `tools`. The skip link, the language button and GitHub stay plain `<a>`: a hash jump, a language change and an outside address need no router. @default 'a' */
+  /** The component that draws the brand link and the navigation links, in the bar and in the phone menu: pass your router's `Link` so a client-routed site keeps client navigation. Without it they are plain `<a>` elements. It also draws the account and the primary action of `tools`. The skip link, the language button and GitHub stay plain `<a>`: a hash jump, a language change and an outside address need no router. @default 'a' */
   linkComponent?: React.ElementType<SiteLinkProps>;
   /** Language of the built-in labels. @default 'en' */
   lang?: 'en' | 'id';
