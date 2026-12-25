@@ -8,14 +8,18 @@ const ALLOWED = new Map([
   ['min-release-age-exclude[]', '@efolusi/*'],
 ]);
 
-const lines = readFileSync('.npmrc', 'utf8')
+const raw = readFileSync('.npmrc', 'utf8')
   .split('\n')
   .map((line) => line.trim())
-  .filter((line) => line && !line.startsWith('#') && !line.startsWith(';'));
+  .filter(Boolean);
+// Comments count too: a commented-out credential is still published with every clone.
+const lines = raw.filter((line) => !line.startsWith('#') && !line.startsWith(';'));
 
 describe('.npmrc', () => {
-  it('holds no credential', () => {
-    for (const line of lines) expect(line).not.toMatch(/_auth|token|password/i);
+  it('holds no credential, also not in a comment', () => {
+    // Report the line number only: the public CI log must not print a credential.
+    const bad = raw.map((line, i) => (/_auth|token|password/i.test(line) ? i + 1 : 0)).filter(Boolean);
+    expect(bad, `entries that look like a credential (count among non-empty lines): ${bad.join(', ')}`).toEqual([]);
   });
 
   it('holds only the two release-age keys, with their values', () => {

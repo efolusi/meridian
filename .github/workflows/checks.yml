@@ -17,8 +17,6 @@ concurrency:
 # GitHub-hosted: Meridian is public, so every job runs on hosted runners, free
 # and unlimited, and a fork PR never reaches a self-hosted host.
 
-# npm takes only versions released 14 or more days ago; our own @efolusi packages are exempt (CONTRIBUTING.md).
-
 jobs:
   gates:
     runs-on: ubuntu-24.04

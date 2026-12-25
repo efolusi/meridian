@@ -16,8 +16,6 @@ concurrency:
   group: deploy-meridian-production
   cancel-in-progress: false
 
-# npm takes only versions released 14 or more days ago; our own @efolusi packages are exempt (CONTRIBUTING.md).
-
 jobs:
   deploy:
     if: github.repository == 'efolusi/meridian' && startsWith(github.ref, 'refs/tags/v')

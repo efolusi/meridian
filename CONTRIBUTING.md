@@ -29,9 +29,11 @@ npm run check:fix    # same, but regenerate stale generated files first
 
 ### Dependencies are 14 days old or more
 
-npm takes only package versions released 14 or more days ago, so a release that is pulled within days of its publication never reaches this repository. Our own `@efolusi` packages are exempt. The rule lives in the repository's npm config file, which npm reads for every install, local or in CI: `min-release-age=14` and `min-release-age-exclude[]=@efolusi/*`. That file holds only these two lines: a test fails the run if it gains any other key or anything that looks like a credential.
+npm takes only package versions released 14 or more days ago when it resolves a version (`npm install`, `npm update`), so a release that is pulled within days of its publication never reaches the lockfile. Our own `@efolusi` packages are exempt. The rule lives in the repository's npm config file (`min-release-age=14` and `min-release-age-exclude[]=@efolusi/*`); it holds only these two lines, and a test fails the run if it gains any other key or anything that looks like a credential, also in a comment.
 
-A security fix newer than 14 days is taken by hand: raise that one package to the fixed version in its own change, and say in that change why the version is younger than the rule.
+What the rule does not cover: `npm ci` installs exactly what the lockfile pins, whatever its age, and a global install or an install outside this folder does not read this file. Review the dates of new lockfile entries in the pull request.
+
+A security fix newer than 14 days is taken by hand in its own change: `npm install <package>@<fixed version> --min-release-age-exclude=<package>` (a plain install of that version fails with `ETARGET`), and the change says why the version is younger than the rule.
 
 A green run proves that the committed bundle rebuilds byte for byte from source, that every generated file is fresh, that contrast, keyboard contracts, server rendering and types hold, that the npm packages build and import cleanly, and that the static checks pass: lint (oxlint, `.oxlintrc.json`), format (oxfmt, `.oxfmtrc.json`) and dead code.
 
