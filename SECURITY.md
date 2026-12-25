@@ -5,7 +5,8 @@
 | Version | Supported |
 |---|---|
 | `main` (hosted at meridian.efolusi.com) | Yes. Fixes land here first |
-| Latest tagged release (1.x) | Yes, for security fixes |
+| The newest release ([releases](https://github.com/efolusi/meridian/releases/latest)) | Yes, for security fixes |
+| Older releases | No. Move to the newest release |
 | Untagged 1.0.0 to 1.3.0 milestones | No. They were never published (see CHANGELOG.md) |
 
 ## Reporting a vulnerability
