@@ -17,9 +17,6 @@ concurrency:
   cancel-in-progress: false
 
 # npm takes only versions released 14 or more days ago; our own @efolusi packages are exempt (CONTRIBUTING.md).
-env:
-  NPM_CONFIG_MIN_RELEASE_AGE: 14
-  NPM_CONFIG_MIN_RELEASE_AGE_EXCLUDE: '@efolusi/*'
 
 jobs:
   deploy:
