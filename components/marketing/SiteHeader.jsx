@@ -15,6 +15,8 @@ const CSS = `
 .ef-site-header__inner{display:flex;align-items:center;gap:var(--space-6);width:100%;max-width:var(--container-max);min-height:calc(var(--control-h-lg) + var(--space-4));margin-inline:auto;padding-inline:var(--space-6)}
 .ef-site-header__brand{display:inline-flex;align-items:center;gap:var(--space-2);min-height:var(--tap-min);color:var(--text-primary);font-family:var(--font-display);font-size:var(--text-lg);font-weight:var(--weight-bold);text-decoration:none}
 .ef-site-header__nav{display:flex;align-items:center;gap:var(--space-1);margin-inline-end:auto}
+/* The wordmark stands 32px (--space-8) clear of what follows it; the bar's own gap is 24px. */
+.ef-site-header__inner>.ef-site-header__brand{margin-inline-end:calc(var(--space-8) - var(--space-6))}
 .ef-site-header__link{display:inline-flex;align-items:center;min-height:var(--tap-min);padding-inline:var(--space-3);border-radius:var(--radius-full);color:var(--text-secondary);font-size:var(--text-md);font-weight:var(--weight-medium);text-decoration:none;transition:background var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter)}
 @media (hover:hover){.ef-site-header__link:hover{background:var(--surface-sunken);color:var(--text-primary)}}
 .ef-site-header__link[aria-current="page"]{color:var(--text-primary);background:var(--surface-sunken)}
