@@ -1,7 +1,7 @@
 ---
-name: RFC — API or system change
+name: RFC, API or system change
 about: Propose a change to component APIs, tokens, structure, or conventions before writing code
-labels: rfc
+labels: enhancement
 ---
 
 **Summary**
