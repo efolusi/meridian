@@ -92,6 +92,7 @@ const GATES = [
   ['Compatibility inventory', 'node', ['scripts/check_compatibility.mjs']],
   ['Vendored tokens match design-tokens', 'node', ['scripts/sync_tokens.mjs', '--check']],
   ['Contrast (WCAG AA token pairs)', 'python3', ['scripts/check_contrast.py']],
+  ['Fonts carry their OFL name records and licence text', 'node', ['scripts/check_font_licence.mjs']],
   ['Runtime copies', 'python3', ['scripts/check_runtime_copies.py']],
   ['Relative paths resolve', 'python3', ['scripts/check_paths.py']],
   ['Manifest inventories', 'python3', ['scripts/sync_manifest.py', '--check']],

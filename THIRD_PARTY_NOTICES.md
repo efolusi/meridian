@@ -10,7 +10,14 @@ Meridian's own source (components, tokens, blocks, showcases, starters, docs) is
 | Figtree | Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree) | [assets/fonts/OFL-Figtree.txt](assets/fonts/OFL-Figtree.txt) |
 | JetBrains Mono | Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono) | [assets/fonts/OFL-JetBrainsMono.txt](assets/fonts/OFL-JetBrainsMono.txt) |
 
-The five variable fonts in `assets/fonts/` are upstream builds obtained via [google/fonts](https://github.com/google/fonts), losslessly repackaged from TTF to WOFF2 (same glyphs, same variation axes). The OFL permits use, bundling, and redistribution (including commercial) provided the font files are not sold by themselves and these notices are retained.
+Five of the variable fonts in `assets/fonts/` are upstream builds obtained via [google/fonts](https://github.com/google/fonts), losslessly repackaged from TTF to WOFF2 (same glyphs, same variation axes). The sixth, `BricolageGrotesque-Latin-Variable.woff2`, is made from `BricolageGrotesque-Variable.woff2`: its width axis set to 100 and its characters cut to Latin, its outlines and name records (copyright, licence, licence URL) unchanged. The family declares no Reserved Font Name, so the modified file keeps it. It was made with fontTools 4.55.3 and brotli 1.1.0:
+
+```sh
+fonttools varLib.instancer assets/fonts/BricolageGrotesque-Variable.woff2 wdth=100 -o bricolage-wdth100.ttf
+pyftsubset bricolage-wdth100.ttf --output-file=assets/fonts/BricolageGrotesque-Latin-Variable.woff2 --flavor=woff2 \
+  --unicodes="U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD" \
+  --layout-features='*' --name-IDs='*' --name-languages='*' --notdef-outline
+``` The OFL permits use, bundling, and redistribution (including commercial) provided the font files are not sold by themselves and these notices are retained.
 
 ## Icons (ISC License)
 

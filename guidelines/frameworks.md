@@ -243,8 +243,15 @@ the URL at wherever your build serves `assets/fonts/`:
 
 ```html
 <link rel="preload" href="/assets/fonts/Figtree-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/BricolageGrotesque-Latin-Variable.woff2" as="font" type="font/woff2" crossorigin>
 ```
 
 `crossorigin` is required even on the same origin; without it the browser
 downloads the font twice.
+
+The heading face has two files. `BricolageGrotesque-Latin-Variable.woff2`
+(88 KB, Latin, width axis fixed at 100) is the one a Latin page loads, and the
+one to preload; `BricolageGrotesque-Variable.woff2` (200 KB, every character
+and the width axis) loads only for text in another script, through
+`unicode-range`. A page that sets `font-stretch` on headings needs the full
+file: give its own `@font-face` without a `unicode-range`.
