@@ -15,7 +15,7 @@ export interface IntegrationItem {
   note?: string;
   /** The `id` of its group. Items without one share a group named "Other". */
   group?: string;
-  /** A glyph or icon name drawn plain in the ink of the text on a neutral square, or an image with its alt text drawn as it is. With `tile="list"` a glyph replaces the state glyph. Pass a mark only where you may: Meridian ships no LinkedIn mark; give such an item a neutral glyph such as `briefcase`. */
+  /** A glyph or icon name drawn plain in the ink of the text on a neutral square, or an image with its alt text drawn as it is. With `tile="list"` a glyph replaces the state glyph. Brand glyphs such as `linkedin`, `x-brand` and `github-brand` are drawn plain like any glyph. */
   mark?: IconSource | IntegrationImageMark;
   /** A line of code under the name, in the monospace face, such as the command that runs it. Not searched. */
   code?: string;
