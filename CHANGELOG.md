@@ -1,5 +1,42 @@
 # Changelog
 
+## v2.20.0 - 2026-12-26
+
+**Meridian 2.20.0 lets IntegrationGrid and FeatureMatrix carry a real product page: grid layouts, plain marks, compact plan tables, and a quiet Coming soon mark.**
+
+Semver level: MINOR: nothing is removed. Tokens unchanged, vendored at v0.17.0.
+
+### New
+
+- **`Badge variant="soon-quiet"`: Coming soon with a dashed edge and secondary text,** for a quiet mark on a dense card.
+- **IntegrationGrid layouts.** `columns` sets the track count; `arrange="side"` puts groups side by side, each spanning its `span` of tracks; `groupStyle="card"` draws each group as a card with a description, a tone and a count; `tile` picks the form (`stack`, `row`, `list`). An item can carry `code`, a monospace line under its name, and `edge: 'dashed'` for a tile that stands for more than one thing. The grid is a size container with a width of its own.
+- **IntegrationGrid marks are drawn plain.** A glyph mark takes the text's ink on a neutral square; an image mark is drawn as it is.
+- **`FeatureMatrix size="compact"`** fits many plan columns (eleven at 1200 px). Plans can sit in groups, with a group cell over their names, and carry a state: an available plan's name is green; a Coming soon plan shows a clock.
+- **Every scripted Chromium launches off the macOS Keychain** (`--use-mock-keychain`, `--password-store=basic`), so a check run on a Mac opens no Keychain window. A test fails on a launch that skips the helper.
+
+### Changes an existing consumer sees
+
+| Change | What a consumer does |
+|---|---|
+| An IntegrationGrid glyph mark is drawn on a neutral square (was the accent square) | Nothing; re-record pictures that show it |
+| The dashed edge of a Coming soon tile is opt-in | Add `edge: 'dashed'` where the dashed edge is wanted |
+
+### Not in this release
+
+- FeatureMatrix: the Works mark as a check in a circle comes in 2.21.0 (#567).
+- A legend under a FeatureMatrix table is not a Meridian part: the page writes its own.
+
+### Checks that keep it
+
+- Unit tests for each part, in English and Indonesian, and contrast checks for the new colours.
+- `npm run check:fix` now rebuilds the bundle and records the size budget (#569).
+- Since 2.19.0 the CDN bundle grows by 24.9 kB raw, `components.css` by 13.4 kB and the npm package on disk by 43.8 kB; a page that imports none of the changed parts pays nothing for them. The budgets are recorded.
+- A development dependency is raised to its patched version.
+
+**What a consumer does.** Bump all five packages to 2.20.0.
+
+**Rollback.** Pin the five packages back to 2.19.0. The production site deploys from the tag, so rolling it back is running the production deploy workflow on the tag `v2.19.0`.
+
 ## v2.19.0 - 2026-12-24
 
 **Meridian 2.19.0 adds two parts that let a product page show its full scope: IntegrationGrid for every tool or integration, and FeatureMatrix for plans compared feature by feature.**
