@@ -24,7 +24,7 @@ Use Node.js 26.13.1 and npm 11.20.0, matching `.nvmrc`, `package.json`, and CI. 
 ```bash
 npm ci               # install the exact package-lock.json dependency tree
 npm run check        # what CI runs: every generator, then every gate
-npm run check:fix    # same, but regenerate stale generated files first
+npm run check:fix    # same, but first rebuild the bundle, regenerate generated files and record the size budget
 ```
 
 ### Dependencies are 14 days old or more

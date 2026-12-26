@@ -14,7 +14,7 @@
  * the gates, and when it is not set the end of the run says it did not run.
  *
  *   node scripts/check_all.mjs           run everything
- *   node scripts/check_all.mjs --fix     regenerate first, then verify
+ *   node scripts/check_all.mjs --fix     regenerate first (bundle, generated files, size budget), then verify
  */
 import { execFileSync } from 'node:child_process'
 import { relative } from 'node:path'
@@ -31,6 +31,8 @@ const CONSUMER_DIR = process.env.MERIDIAN_CONSUMER_DIR ?? ''
  * JSON file somewhere else also has to move.
  */
 const GENERATORS = [
+  // The bundle compiles every component source; the size table and budget below measure it.
+  ['node', ['scripts/build_bundle.mjs']],
   // First: the registry embeds the glyph module it writes.
   ['node', ['scripts/icon_glyphs.mjs']],
   ['python3', ['scripts/build_registry.py']],
@@ -56,6 +58,7 @@ const GENERATORS = [
  * script did exactly that and passed on a tree it should have rejected.
  */
 const GENERATED_PATHS = [
+  '_ds_bundle.js',
   'components/runtime/glyphs.jsx',
   'registry.json',
   'registry/icons/_svg.js',
@@ -161,6 +164,14 @@ for (const [cmd, args] of GENERATORS) {
   const result = run(cmd, args)
   process.stdout.write(`  ${result.ok ? 'ok  ' : 'FAIL'} ${label}\n`)
   if (!result.ok) failures.push([label, result.output])
+}
+
+// The size budget records what the bundle and packages weigh now; --fix records it so the
+// budget and the generated size table move together (tests/check-size.test.mjs). Review the diff.
+if (FIX) {
+  const result = run('node', ['scripts/check_size.mjs', '--update'])
+  process.stdout.write(`  ${result.ok ? 'ok  ' : 'FAIL'} check_size.mjs --update\n`)
+  if (!result.ok) failures.push(['check_size.mjs --update', result.output])
 }
 
 const stale = staleGeneratedFiles()
