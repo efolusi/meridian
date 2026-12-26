@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"EfolusiDesignSystem_4ffc3d","components":[{"name":"AgentRun","sourcePath":"components/ai/AgentRun.jsx"},{"name":"BubbleGroup","sourcePath":"components/ai/Bubble.jsx"},{"name":"Bubble","sourcePath":"components/ai/Bubble.jsx"},{"name":"BubbleContent","sourcePath":"components/ai/Bubble.jsx"},{"name":"BubbleReactions","sourcePath":"components/ai/Bubble.jsx"},{"name":"ChatMessage","sourcePath":"components/ai/ChatMessage.jsx"},{"name":"Citation","sourcePath":"components/ai/Citation.jsx"},{"name":"SourceList","sourcePath":"components/ai/Citation.jsx"},{"name":"Confirmation","sourcePath":"components/ai/Confirmation.jsx"},{"name":"Conversation","sourcePath":"components/ai/Conversation.jsx"},{"name":"DocumentCard","sourcePath":"components/ai/DocumentCard.jsx"},{"name":"FeedbackBar","sourcePath":"components/ai/FeedbackBar.jsx"},{"name":"GeneratedImage","sourcePath":"components/ai/GeneratedImage.jsx"},{"name":"Marker","sourcePath":"components/ai/Marker.jsx"},{"name":"MarkerIcon","sourcePath":"components/ai/Marker.jsx"},{"name":"MarkerContent","sourcePath":"components/ai/Marker.jsx"},{"name":"Message","sourcePath":"components/ai/Message.jsx"},{"name":"MessageGroup","sourcePath":"components/ai/Message.jsx"},{"name":"MessageAvatar","sourcePath":"components/ai/Message.jsx"},{"name":"MessageContent","sourcePath":"components/ai/Message.jsx"},{"name":"MessageHeader","sourcePath":"components/ai/Message.jsx"},{"name":"MessageFooter","sourcePath":"components/ai/Message.jsx"},{"name":"MessageScrollerProvider","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"MessageScroller","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"MessageScrollerViewport","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"MessageScrollerContent","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"MessageScrollerItem","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"MessageScrollerButton","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"ModelSelector","sourcePath":"components/ai/ModelSelector.jsx"},{"name":"Player","sourcePath":"components/ai/Player.jsx"},{"name":"PromptComposer","sourcePath":"components/ai/PromptComposer.jsx"},{"name":"PromptSteps","sourcePath":"components/ai/PromptSteps.jsx"},{"name":"Reasoning","sourcePath":"components/ai/Reasoning.jsx"},{"name":"RichComposer","sourcePath":"components/ai/RichComposer.jsx"},{"name":"Sandbox","sourcePath":"components/ai/Sandbox.jsx"},{"name":"SelectionQuote","sourcePath":"components/ai/SelectionQuote.jsx"},{"name":"SourceCard","sourcePath":"components/ai/SourceCard.jsx"},{"name":"Suggestions","sourcePath":"components/ai/Suggestions.jsx"},{"name":"Task","sourcePath":"components/ai/Task.jsx"},{"name":"Todo","sourcePath":"components/ai/Todo.jsx"},{"name":"ToolCall","sourcePath":"components/ai/ToolCall.jsx"},{"name":"Transcript","sourcePath":"components/ai/Transcript.jsx"},{"name":"UsageMeter","sourcePath":"components/ai/UsageMeter.jsx"},{"name":"WebPreview","sourcePath":"components/ai/WebPreview.jsx"},{"name":"CodeBlock","sourcePath":"components/code/CodeBlock.jsx"},{"name":"Console","sourcePath":"components/code/Console.jsx"},{"name":"CopyField","sourcePath":"components/code/CopyField.jsx"},{"name":"Diff","sourcePath":"components/code/Diff.jsx"},{"name":"EnvList","sourcePath":"components/code/EnvList.jsx"},{"name":"Exception","sourcePath":"components/code/Exception.jsx"},{"name":"Terminal","sourcePath":"components/code/Terminal.jsx"},{"name":"BarChart","sourcePath":"components/data/BarChart.jsx"},{"name":"ChartStyle","sourcePath":"components/data/Chart.jsx"},{"name":"ChartContainer","sourcePath":"components/data/Chart.jsx"},{"name":"ChartTooltip","sourcePath":"components/data/Chart.jsx"},{"name":"ChartTooltipContent","sourcePath":"components/data/Chart.jsx"},{"name":"ChartLegend","sourcePath":"components/data/Chart.jsx"},{"name":"ChartLegendContent","sourcePath":"components/data/Chart.jsx"},{"name":"DonutChart","sourcePath":"components/data/DonutChart.jsx"},{"name":"Empty","sourcePath":"components/data/EmptyState.jsx"},{"name":"EmptyHeader","sourcePath":"components/data/EmptyState.jsx"},{"name":"EmptyMedia","sourcePath":"components/data/EmptyState.jsx"},{"name":"EmptyTitle","sourcePath":"components/data/EmptyState.jsx"},{"name":"EmptyDescription","sourcePath":"components/data/EmptyState.jsx"},{"name":"EmptyContent","sourcePath":"components/data/EmptyState.jsx"},{"name":"KeyValueList","sourcePath":"components/data/KeyValueList.jsx"},{"name":"LineChart","sourcePath":"components/data/LineChart.jsx"},{"name":"Skeleton","sourcePath":"components/data/Skeleton.jsx"},{"name":"Sparkline","sourcePath":"components/data/Sparkline.jsx"},{"name":"Stat","sourcePath":"components/data/Stat.jsx"},{"name":"StatusDot","sourcePath":"components/data/StatusDot.jsx"},{"name":"Table","sourcePath":"components/data/Table.jsx"},{"name":"TableHeader","sourcePath":"components/data/Table.jsx"},{"name":"TableBody","sourcePath":"components/data/Table.jsx"},{"name":"TableFooter","sourcePath":"components/data/Table.jsx"},{"name":"TableRow","sourcePath":"components/data/Table.jsx"},{"name":"TableHead","sourcePath":"components/data/Table.jsx"},{"name":"TableCell","sourcePath":"components/data/Table.jsx"},{"name":"TableCaption","sourcePath":"components/data/Table.jsx"},{"name":"CalendarDayButton","sourcePath":"components/dates/Calendar.jsx"},{"name":"Calendar","sourcePath":"components/dates/Calendar.jsx"},{"name":"TimePicker","sourcePath":"components/dates/TimePicker.jsx"},{"name":"Accordion","sourcePath":"components/display/Accordion.jsx"},{"name":"AccordionItem","sourcePath":"components/display/Accordion.jsx"},{"name":"AccordionTrigger","sourcePath":"components/display/Accordion.jsx"},{"name":"AccordionContent","sourcePath":"components/display/Accordion.jsx"},{"name":"AspectRatio","sourcePath":"components/display/AspectRatio.jsx"},{"name":"Avatar","sourcePath":"components/display/Avatar.jsx"},{"name":"AvatarImage","sourcePath":"components/display/Avatar.jsx"},{"name":"AvatarFallback","sourcePath":"components/display/Avatar.jsx"},{"name":"AvatarBadge","sourcePath":"components/display/Avatar.jsx"},{"name":"AvatarGroup","sourcePath":"components/display/Avatar.jsx"},{"name":"AvatarGroupCount","sourcePath":"components/display/Avatar.jsx"},{"name":"Badge","sourcePath":"components/display/Badge.jsx"},{"name":"CardHeader","sourcePath":"components/display/Card.jsx"},{"name":"CardTitle","sourcePath":"components/display/Card.jsx"},{"name":"CardDescription","sourcePath":"components/display/Card.jsx"},{"name":"CardAction","sourcePath":"components/display/Card.jsx"},{"name":"CardContent","sourcePath":"components/display/Card.jsx"},{"name":"CardFooter","sourcePath":"components/display/Card.jsx"},{"name":"Card","sourcePath":"components/display/Card.jsx"},{"name":"Carousel","sourcePath":"components/display/Carousel.jsx"},{"name":"CarouselContent","sourcePath":"components/display/Carousel.jsx"},{"name":"CarouselItem","sourcePath":"components/display/Carousel.jsx"},{"name":"CarouselPrevious","sourcePath":"components/display/Carousel.jsx"},{"name":"CarouselNext","sourcePath":"components/display/Carousel.jsx"},{"name":"Collapsible","sourcePath":"components/display/Collapsible.jsx"},{"name":"CollapsibleTrigger","sourcePath":"components/display/Collapsible.jsx"},{"name":"CollapsibleContent","sourcePath":"components/display/Collapsible.jsx"},{"name":"Decor","sourcePath":"components/display/Decor.jsx"},{"name":"DirectionProvider","sourcePath":"components/display/Direction.jsx"},{"name":"Divider","sourcePath":"components/display/Divider.jsx"},{"name":"ItemGroup","sourcePath":"components/display/Item.jsx"},{"name":"ItemSeparator","sourcePath":"components/display/Item.jsx"},{"name":"Item","sourcePath":"components/display/Item.jsx"},{"name":"ItemMedia","sourcePath":"components/display/Item.jsx"},{"name":"ItemContent","sourcePath":"components/display/Item.jsx"},{"name":"ItemTitle","sourcePath":"components/display/Item.jsx"},{"name":"ItemDescription","sourcePath":"components/display/Item.jsx"},{"name":"ItemActions","sourcePath":"components/display/Item.jsx"},{"name":"ItemHeader","sourcePath":"components/display/Item.jsx"},{"name":"ItemFooter","sourcePath":"components/display/Item.jsx"},{"name":"Kbd","sourcePath":"components/display/Kbd.jsx"},{"name":"KbdGroup","sourcePath":"components/display/Kbd.jsx"},{"name":"Link","sourcePath":"components/display/Link.jsx"},{"name":"ResizablePanelGroup","sourcePath":"components/display/Resizable.jsx"},{"name":"ResizablePanel","sourcePath":"components/display/Resizable.jsx"},{"name":"ResizableHandle","sourcePath":"components/display/Resizable.jsx"},{"name":"ScrollArea","sourcePath":"components/display/ScrollArea.jsx"},{"name":"ScrollBar","sourcePath":"components/display/ScrollArea.jsx"},{"name":"Separator","sourcePath":"components/display/Separator.jsx"},{"name":"Tag","sourcePath":"components/display/Tag.jsx"},{"name":"Timeline","sourcePath":"components/display/Timeline.jsx"},{"name":"Toolbar","sourcePath":"components/display/Toolbar.jsx"},{"name":"TreeList","sourcePath":"components/display/TreeList.jsx"},{"name":"Alert","sourcePath":"components/feedback/Alert.jsx"},{"name":"AlertTitle","sourcePath":"components/feedback/Alert.jsx"},{"name":"AlertDescription","sourcePath":"components/feedback/Alert.jsx"},{"name":"AlertAction","sourcePath":"components/feedback/Alert.jsx"},{"name":"AlertDialog","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogTrigger","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogPortal","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogOverlay","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogContent","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogHeader","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogFooter","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogMedia","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogTitle","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogDescription","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogCancel","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogAction","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"Banner","sourcePath":"components/feedback/Banner.jsx"},{"name":"ConfirmDialog","sourcePath":"components/feedback/ConfirmDialog.jsx"},{"name":"Dialog","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogTrigger","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogPortal","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogOverlay","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogClose","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogContent","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogHeader","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogFooter","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogTitle","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogDescription","sourcePath":"components/feedback/Dialog.jsx"},{"name":"Loader","sourcePath":"components/feedback/Loader.jsx"},{"name":"Progress","sourcePath":"components/feedback/Progress.jsx"},{"name":"Spinner","sourcePath":"components/feedback/Spinner.jsx"},{"name":"Toaster","sourcePath":"components/feedback/Toast.jsx"},{"name":"Tooltip","sourcePath":"components/feedback/Tooltip.jsx"},{"name":"TooltipProvider","sourcePath":"components/feedback/Tooltip.jsx"},{"name":"TooltipTrigger","sourcePath":"components/feedback/Tooltip.jsx"},{"name":"TooltipContent","sourcePath":"components/feedback/Tooltip.jsx"},{"name":"Attachment","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentMedia","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentContent","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentTitle","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentDescription","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentActions","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentAction","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentTrigger","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentGroup","sourcePath":"components/files/Attachment.jsx"},{"name":"FileDrop","sourcePath":"components/files/FileDrop.jsx"},{"name":"FileTile","sourcePath":"components/files/FileTile.jsx"},{"name":"FileTypeIcon","sourcePath":"components/files/FileTypeIcon.jsx"},{"name":"PaymentCard","sourcePath":"components/finance/PaymentCard.jsx"},{"name":"Button","sourcePath":"components/forms/Button.jsx"},{"name":"ButtonGroup","sourcePath":"components/forms/ButtonGroup.jsx"},{"name":"ButtonGroupText","sourcePath":"components/forms/ButtonGroup.jsx"},{"name":"ButtonGroupSeparator","sourcePath":"components/forms/ButtonGroup.jsx"},{"name":"ButtonTile","sourcePath":"components/forms/ButtonTile.jsx"},{"name":"ButtonTileGroup","sourcePath":"components/forms/ButtonTile.jsx"},{"name":"Checkbox","sourcePath":"components/forms/Checkbox.jsx"},{"name":"Combobox","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxValue","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxTrigger","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxClear","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxInput","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxContent","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxList","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxItem","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxGroup","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxLabel","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxCollection","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxEmpty","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxSeparator","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxChips","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxChip","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxChipsInput","sourcePath":"components/forms/Combobox.jsx"},{"name":"Field","sourcePath":"components/forms/Field.jsx"},{"name":"FieldSet","sourcePath":"components/forms/Field.jsx"},{"name":"FieldGroup","sourcePath":"components/forms/Field.jsx"},{"name":"FieldContent","sourcePath":"components/forms/Field.jsx"},{"name":"FieldLabel","sourcePath":"components/forms/Field.jsx"},{"name":"FieldTitle","sourcePath":"components/forms/Field.jsx"},{"name":"FieldDescription","sourcePath":"components/forms/Field.jsx"},{"name":"FieldLegend","sourcePath":"components/forms/Field.jsx"},{"name":"FieldSeparator","sourcePath":"components/forms/Field.jsx"},{"name":"FieldError","sourcePath":"components/forms/Field.jsx"},{"name":"IconButton","sourcePath":"components/forms/IconButton.jsx"},{"name":"Input","sourcePath":"components/forms/Input.jsx"},{"name":"InputGroup","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputGroupAddon","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputGroupButton","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputGroupInput","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputGroupTextarea","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputGroupText","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputOTP","sourcePath":"components/forms/InputOTP.jsx"},{"name":"InputOTPGroup","sourcePath":"components/forms/InputOTP.jsx"},{"name":"InputOTPSlot","sourcePath":"components/forms/InputOTP.jsx"},{"name":"InputOTPSeparator","sourcePath":"components/forms/InputOTP.jsx"},{"name":"Label","sourcePath":"components/forms/Label.jsx"},{"name":"NativeSelect","sourcePath":"components/forms/NativeSelect.jsx"},{"name":"NativeSelectOption","sourcePath":"components/forms/NativeSelect.jsx"},{"name":"NativeSelectOptGroup","sourcePath":"components/forms/NativeSelect.jsx"},{"name":"NumberInput","sourcePath":"components/forms/NumberInput.jsx"},{"name":"Questionnaire","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireProgress","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireItem","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireTitle","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireDescription","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireChoices","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireChoice","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireInput","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireError","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireActions","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnairePrevious","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireSkip","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireNext","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireSubmit","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"RadioGroup","sourcePath":"components/forms/Radio.jsx"},{"name":"RadioGroupItem","sourcePath":"components/forms/Radio.jsx"},{"name":"Radio","sourcePath":"components/forms/Radio.jsx"},{"name":"Select","sourcePath":"components/forms/Select.jsx"},{"name":"SelectTrigger","sourcePath":"components/forms/Select.jsx"},{"name":"SelectValue","sourcePath":"components/forms/Select.jsx"},{"name":"SelectContent","sourcePath":"components/forms/Select.jsx"},{"name":"SelectGroup","sourcePath":"components/forms/Select.jsx"},{"name":"SelectLabel","sourcePath":"components/forms/Select.jsx"},{"name":"SelectSeparator","sourcePath":"components/forms/Select.jsx"},{"name":"SelectItem","sourcePath":"components/forms/Select.jsx"},{"name":"Slider","sourcePath":"components/forms/Slider.jsx"},{"name":"Switch","sourcePath":"components/forms/Switch.jsx"},{"name":"Textarea","sourcePath":"components/forms/Textarea.jsx"},{"name":"Toggle","sourcePath":"components/forms/Toggle.jsx"},{"name":"ToggleGroup","sourcePath":"components/forms/Toggle.jsx"},{"name":"ToggleGroupItem","sourcePath":"components/forms/Toggle.jsx"},{"name":"Icon","sourcePath":"components/icons/Icon.jsx"},{"name":"Counter","sourcePath":"components/marketing/Counter.jsx"},{"name":"FeatureGrid","sourcePath":"components/marketing/FeatureCard.jsx"},{"name":"FeatureCard","sourcePath":"components/marketing/FeatureCard.jsx"},{"name":"FeatureMatrix","sourcePath":"components/marketing/FeatureMatrix.jsx"},{"name":"Hero","sourcePath":"components/marketing/Hero.jsx"},{"name":"HeroAccent","sourcePath":"components/marketing/Hero.jsx"},{"name":"IntegrationGrid","sourcePath":"components/marketing/IntegrationGrid.jsx"},{"name":"LanguageSwitch","sourcePath":"components/marketing/LanguageSwitch.jsx"},{"name":"LegalDocument","sourcePath":"components/marketing/LegalDocument.jsx"},{"name":"Marquee","sourcePath":"components/marketing/Marquee.jsx"},{"name":"PostCard","sourcePath":"components/marketing/PostCard.jsx"},{"name":"Reveal","sourcePath":"components/marketing/Reveal.jsx"},{"name":"Section","sourcePath":"components/marketing/Section.jsx"},{"name":"SectionHead","sourcePath":"components/marketing/Section.jsx"},{"name":"SiteFooter","sourcePath":"components/marketing/SiteFooter.jsx"},{"name":"SiteHeader","sourcePath":"components/marketing/SiteHeader.jsx"},{"name":"Stage","sourcePath":"components/marketing/Stage.jsx"},{"name":"ThemeToggle","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"Thread","sourcePath":"components/marketing/Thread.jsx"},{"name":"ThreadMessage","sourcePath":"components/marketing/Thread.jsx"},{"name":"AccountCard","sourcePath":"components/navigation/AccountCard.jsx"},{"name":"Breadcrumb","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbList","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbItem","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbLink","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbPage","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbSeparator","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbEllipsis","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"Menubar","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarMenu","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarTrigger","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarContent","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarPortal","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarGroup","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarRadioGroup","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarLabel","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarSeparator","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarShortcut","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarItem","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarCheckboxItem","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarRadioItem","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarSub","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarSubTrigger","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarSubContent","sourcePath":"components/navigation/Menubar.jsx"},{"name":"NavigationMenu","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuList","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuItem","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuTrigger","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuContent","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuLink","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuIndicator","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuViewport","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"PageControl","sourcePath":"components/navigation/PageControl.jsx"},{"name":"Pagination","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationContent","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationItem","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationLink","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationPrevious","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationNext","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationEllipsis","sourcePath":"components/navigation/Pagination.jsx"},{"name":"SegmentedControl","sourcePath":"components/navigation/SegmentedControl.jsx"},{"name":"SideNav","sourcePath":"components/navigation/SideNav.jsx"},{"name":"SidebarProvider","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"Sidebar","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarTrigger","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarRail","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarInset","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarHeader","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarFooter","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarContent","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarGroup","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarGroupContent","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenu","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuItem","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuSub","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuSubItem","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarInput","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarSeparator","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarGroupLabel","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarGroupAction","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuButton","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuAction","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuBadge","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuSubButton","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuSkeleton","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SkipLink","sourcePath":"components/navigation/SkipLink.jsx"},{"name":"Steps","sourcePath":"components/navigation/Steps.jsx"},{"name":"TabBar","sourcePath":"components/navigation/TabBar.jsx"},{"name":"Tabs","sourcePath":"components/navigation/Tabs.jsx"},{"name":"TabsList","sourcePath":"components/navigation/Tabs.jsx"},{"name":"TabsTrigger","sourcePath":"components/navigation/Tabs.jsx"},{"name":"TabsContent","sourcePath":"components/navigation/Tabs.jsx"},{"name":"TopNav","sourcePath":"components/navigation/TopNav.jsx"},{"name":"Command","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandDialog","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandInput","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandList","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandEmpty","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandGroup","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandItem","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandShortcut","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandSeparator","sourcePath":"components/overlay/Command.jsx"},{"name":"ContextMenu","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuTrigger","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuPortal","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuContent","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuGroup","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuLabel","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuSeparator","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuShortcut","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuItem","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuCheckboxItem","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuRadioGroup","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuRadioItem","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuSub","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuSubTrigger","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuSubContent","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"Drawer","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerTrigger","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerPortal","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerClose","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerOverlay","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerContent","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerHeader","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerFooter","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerTitle","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerDescription","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DropdownMenu","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuTrigger","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuPortal","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuContent","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuGroup","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuLabel","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuSeparator","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuShortcut","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuItem","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuCheckboxItem","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuRadioGroup","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuRadioItem","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuSub","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuSubTrigger","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuSubContent","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"HoverCard","sourcePath":"components/overlay/HoverCard.jsx"},{"name":"HoverCardTrigger","sourcePath":"components/overlay/HoverCard.jsx"},{"name":"HoverCardContent","sourcePath":"components/overlay/HoverCard.jsx"},{"name":"Popover","sourcePath":"components/overlay/Popover.jsx"},{"name":"PopoverTrigger","sourcePath":"components/overlay/Popover.jsx"},{"name":"PopoverContent","sourcePath":"components/overlay/Popover.jsx"},{"name":"PopoverHeader","sourcePath":"components/overlay/Popover.jsx"},{"name":"PopoverTitle","sourcePath":"components/overlay/Popover.jsx"},{"name":"PopoverDescription","sourcePath":"components/overlay/Popover.jsx"},{"name":"Portal","sourcePath":"components/overlay/Portal.jsx"},{"name":"Sheet","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetTrigger","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetClose","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetContent","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetHeader","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetFooter","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetTitle","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetDescription","sourcePath":"components/overlay/Sheet.jsx"}],"publicHelpers":[{"name":"markerVariants","sourcePath":"components/ai/Marker.jsx"},{"name":"useMessageScroller","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"useMessageScrollerVisibility","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"useMessageScrollerScrollable","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"useChart","sourcePath":"components/data/Chart.jsx"},{"name":"badgeVariants","sourcePath":"components/display/Badge.jsx"},{"name":"useDirection","sourcePath":"components/display/Direction.jsx"},{"name":"toast","sourcePath":"components/feedback/Toast.jsx"},{"name":"buttonVariants","sourcePath":"components/forms/Button.jsx"},{"name":"buttonGroupVariants","sourcePath":"components/forms/ButtonGroup.jsx"},{"name":"useComboboxAnchor","sourcePath":"components/forms/Combobox.jsx"},{"name":"toggleVariants","sourcePath":"components/forms/Toggle.jsx"},{"name":"parseLegalInline","sourcePath":"components/marketing/LegalDocument.jsx"},{"name":"readThemePreference","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"resolveTheme","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"writeThemeCookie","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"writeThemePreference","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"applyTheme","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"swapTheme","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"themeInitScript","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"navigationMenuTriggerStyle","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"useSidebar","sourcePath":"components/navigation/Sidebar.jsx"}],"sourceHashes":{"components/ai/AgentRun.jsx":"dcf2a70e7f79","components/ai/Bubble.jsx":"9532259df4c5","components/ai/ChatMessage.jsx":"b0b44f712364","components/ai/Citation.jsx":"b27a20c955c9","components/ai/Confirmation.jsx":"5f46ccde3da7","components/ai/Conversation.jsx":"347599d5fb11","components/ai/DocumentCard.jsx":"f00d1fa49617","components/ai/FeedbackBar.jsx":"33cbf0e95af3","components/ai/GeneratedImage.jsx":"17fa70cb1f29","components/ai/Marker.jsx":"3ba9d3210f99","components/ai/Message.jsx":"7551262b2699","components/ai/MessageScroller.jsx":"21345f27eb55","components/ai/ModelSelector.jsx":"82173eab1568","components/ai/Player.jsx":"9d0d746d2eb2","components/ai/PromptComposer.jsx":"9c14a56b4c97","components/ai/PromptSteps.jsx":"85ea635763b6","components/ai/Reasoning.jsx":"2fdc1673e9d4","components/ai/RichComposer.jsx":"c0c940353d61","components/ai/Sandbox.jsx":"deb766730f67","components/ai/SelectionQuote.jsx":"00bf6c7bc4ac","components/ai/SourceCard.jsx":"3b65e1351fac","components/ai/Suggestions.jsx":"c1e40348bd47","components/ai/Task.jsx":"973820c75d78","components/ai/Todo.jsx":"6e1372c56881","components/ai/ToolCall.jsx":"013d1b3abb07","components/ai/Transcript.jsx":"4617057c4b14","components/ai/UsageMeter.jsx":"00fdc6404e5d","components/ai/WebPreview.jsx":"d235d33fb4a4","components/code/CodeBlock.jsx":"ed7e44032de7","components/code/Console.jsx":"10b3122a1259","components/code/CopyField.jsx":"4a5b25f71743","components/code/Diff.jsx":"2632a29e705b","components/code/EnvList.jsx":"7d0df022b37f","components/code/Exception.jsx":"51c5c4c2f300","components/code/Terminal.jsx":"81cb297b8ccf","components/data/BarChart.jsx":"cf4dfe0b8b26","components/data/Chart.jsx":"ef46f2a3ec9b","components/data/DonutChart.jsx":"cf6247f1087c","components/data/EmptyState.jsx":"619fd2d2abf4","components/data/KeyValueList.jsx":"7709582f927c","components/data/LineChart.jsx":"e8a80205f537","components/data/Skeleton.jsx":"4e6b3bb84387","components/data/Sparkline.jsx":"5f8f035c3536","components/data/Stat.jsx":"92b9c79825e6","components/data/StatusDot.jsx":"c27dfa6b00e6","components/data/Table.jsx":"4e6bab9bc7d2","components/dates/Calendar.jsx":"f1b923730d26","components/dates/TimePicker.jsx":"162a6cb8cac1","components/display/Accordion.jsx":"589e556b37f1","components/display/AspectRatio.jsx":"d0db5f008a16","components/display/Avatar.jsx":"37c0008a5a85","components/display/Badge.jsx":"c231a0983677","components/display/Card.jsx":"084c5d268d76","components/display/Carousel.jsx":"fa6a753aae11","components/display/Collapsible.jsx":"a17980e03445","components/display/Decor.jsx":"807df653c84d","components/display/Direction.jsx":"496b315ce934","components/display/Divider.jsx":"5e45b6ebf9a8","components/display/Item.jsx":"bffcc487f941","components/display/Kbd.jsx":"fe5bf3150fc5","components/display/Link.jsx":"f7b8f65162c7","components/display/Resizable.jsx":"835e6b198a23","components/display/ScrollArea.jsx":"2157e7e04c79","components/display/Separator.jsx":"f2a070d3dd77","components/display/Tag.jsx":"095915c15b87","components/display/Timeline.jsx":"48aaa4b35507","components/display/Toolbar.jsx":"4981f73aea57","components/display/TreeList.jsx":"92ba601cc6d0","components/feedback/Alert.jsx":"23a3a58b2897","components/feedback/AlertDialog.jsx":"a51e9c1023d4","components/feedback/Banner.jsx":"0211d4853a04","components/feedback/ConfirmDialog.jsx":"dd0042f6af61","components/feedback/Dialog.jsx":"98db3591df30","components/feedback/Loader.jsx":"4fc5ac8c3104","components/feedback/Progress.jsx":"7d111a9a19be","components/feedback/Spinner.jsx":"9a01865b321c","components/feedback/Toast.jsx":"b4e307759cb4","components/feedback/Tooltip.jsx":"a98ab6c33a05","components/files/Attachment.jsx":"99c7c0cb7534","components/files/FileDrop.jsx":"a6f9944b434a","components/files/FileTile.jsx":"9c0daf035340","components/files/FileTypeIcon.jsx":"51ad80d60327","components/finance/PaymentCard.jsx":"0f6e45d12319","components/forms/Button.jsx":"46bc3bacde93","components/forms/ButtonGroup.jsx":"07ca6624effb","components/forms/ButtonTile.jsx":"91aa78b7aaee","components/forms/Checkbox.jsx":"a3a2fd4120a7","components/forms/Combobox.jsx":"d35a9b71c73f","components/forms/Field.jsx":"d319ab2daa7c","components/forms/IconButton.jsx":"c63acd884c4e","components/forms/Input.jsx":"5ee5f9c14c86","components/forms/InputGroup.jsx":"c0bead64583f","components/forms/InputOTP.jsx":"5841fe4d0f6b","components/forms/Label.jsx":"e578f162c6ca","components/forms/NativeSelect.jsx":"16c5a5adcb18","components/forms/NumberInput.jsx":"81a4b2ad421c","components/forms/Questionnaire.jsx":"0f2db5d5be72","components/forms/Radio.jsx":"8f8ea67b2fd0","components/forms/Select.jsx":"e532db9f792f","components/forms/Slider.jsx":"a19e75869c62","components/forms/Switch.jsx":"2a49f58c460c","components/forms/Textarea.jsx":"f8797e7a0717","components/forms/Toggle.jsx":"91244ef71c83","components/icons/Icon.jsx":"b9669855def7","components/marketing/Counter.jsx":"75351126284e","components/marketing/FeatureCard.jsx":"dcc1fd41e7a9","components/marketing/FeatureMatrix.jsx":"e4c9b6ca0b8b","components/marketing/Hero.jsx":"ccc5b207ec8b","components/marketing/IntegrationGrid.jsx":"c0365dbfa6a9","components/marketing/LanguageSwitch.jsx":"a02c9ca71364","components/marketing/LegalDocument.jsx":"24baadf131aa","components/marketing/Marquee.jsx":"9941433248aa","components/marketing/PostCard.jsx":"eec72a61fd1f","components/marketing/Reveal.jsx":"3a0eed67379d","components/marketing/Section.jsx":"bb52831c9287","components/marketing/SiteFooter.jsx":"cf4695a2fa03","components/marketing/SiteHeader.jsx":"7696daaf8d0d","components/marketing/Stage.jsx":"da9ed101282a","components/marketing/ThemeToggle.jsx":"5875d7ecd9c7","components/marketing/Thread.jsx":"212759d332e5","components/navigation/AccountCard.jsx":"fd7f1562b57a","components/navigation/Breadcrumbs.jsx":"2172bb3cb789","components/navigation/Menubar.jsx":"8602029575d0","components/navigation/NavigationMenu.jsx":"82241c881db7","components/navigation/PageControl.jsx":"d4e5876596f6","components/navigation/Pagination.jsx":"659ea2103f52","components/navigation/SegmentedControl.jsx":"9b3b696dae01","components/navigation/SideNav.jsx":"a6babdca5339","components/navigation/Sidebar.jsx":"6c11dde8b54a","components/navigation/SkipLink.jsx":"bccd54bd3d38","components/navigation/Steps.jsx":"1b1452ca5310","components/navigation/TabBar.jsx":"f58b95a44ceb","components/navigation/Tabs.jsx":"832e3ba4a2ae","components/navigation/TopNav.jsx":"ffd9465ae123","components/overlay/Command.jsx":"3a46021ec555","components/overlay/ContextMenu.jsx":"cb8f270df4a4","components/overlay/Drawer.jsx":"144a23e8ff6f","components/overlay/DropdownMenu.jsx":"4a6e5e2380f9","components/overlay/HoverCard.jsx":"1cf9a5ec434a","components/overlay/Popover.jsx":"cea7646da99c","components/overlay/Portal.jsx":"0f1fdfed26e4","components/overlay/Sheet.jsx":"4984c7140078","components/runtime/glyphs.jsx":"bc5bf8929039","components/runtime/runtime.jsx":"e85534c81967"},"inlinedExternals":[],"unexposedExports":[{"name":"archiveGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"arrowRightGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"arrowUpRightGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"botGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"brainGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"bugGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"checkGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"chevronDownGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"chevronLeftGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"chevronRightGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"chevronUpGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"circleAlertGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"circleCheckGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"circleGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"clockGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"codeGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"computeDiff","sourcePath":"components/code/Diff.jsx"},{"name":"copyGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"cornerUpLeftGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"cssPct","sourcePath":"components/runtime/runtime.jsx"},{"name":"ellipsisGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"escapeLayerContext","sourcePath":"components/overlay/Portal.jsx"},{"name":"externalLinkGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"eyeGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"eyeOffGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"fileGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"fileTextGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"formatTime","sourcePath":"components/ai/Player.jsx"},{"name":"globeGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"holdMs","sourcePath":"components/runtime/runtime.jsx"},{"name":"imageGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"inertProp","sourcePath":"components/marketing/Marquee.jsx"},{"name":"infoGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"injectButtonCss","sourcePath":"components/forms/Button.jsx"},{"name":"injectEfCss","sourcePath":"components/runtime/runtime.jsx"},{"name":"isElementOfType","sourcePath":"components/runtime/runtime.jsx"},{"name":"keyGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"listTodoGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"loaderCircleGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"logOutGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"menuGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"mergeRefs","sourcePath":"components/runtime/runtime.jsx"},{"name":"micGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"minusGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"monitorGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"moonGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"musicGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"packageGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"panelLeftGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"paperclipGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"pauseGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"playGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"prefersReducedMotion","sourcePath":"components/runtime/runtime.jsx"},{"name":"refreshCwGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"renderLink","sourcePath":"components/runtime/runtime.jsx"},{"name":"safeHref","sourcePath":"components/runtime/runtime.jsx"},{"name":"searchGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"sendGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"shieldCheckGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"skipBackGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"skipForwardGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"smartphoneGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"sparklesGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"squareGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"styleRef","sourcePath":"components/runtime/runtime.jsx"},{"name":"styleRefUnder","sourcePath":"components/runtime/runtime.jsx"},{"name":"sunGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"tableGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"tabletGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"terminalGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"thumbsDownGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"thumbsUpGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"triangleAlertGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"uploadGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"useAnchoredStyle","sourcePath":"components/overlay/Portal.jsx"},{"name":"useBusyHold","sourcePath":"components/runtime/runtime.jsx"},{"name":"useEscapeLayer","sourcePath":"components/overlay/Portal.jsx"},{"name":"useFieldProps","sourcePath":"components/forms/Field.jsx"},{"name":"useHydrated","sourcePath":"components/overlay/Portal.jsx"},{"name":"useIsoLayoutEffect","sourcePath":"components/runtime/runtime.jsx"},{"name":"usePresence","sourcePath":"components/runtime/runtime.jsx"},{"name":"useScrollLock","sourcePath":"components/overlay/Portal.jsx"},{"name":"useThemeState","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"userGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"videoGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"volume2Glyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"volumeXGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"wrenchGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"xGlyph","sourcePath":"components/runtime/glyphs.jsx"}]} */
+/* @ds-bundle: {"format":4,"namespace":"EfolusiDesignSystem_4ffc3d","components":[{"name":"AgentRun","sourcePath":"components/ai/AgentRun.jsx"},{"name":"BubbleGroup","sourcePath":"components/ai/Bubble.jsx"},{"name":"Bubble","sourcePath":"components/ai/Bubble.jsx"},{"name":"BubbleContent","sourcePath":"components/ai/Bubble.jsx"},{"name":"BubbleReactions","sourcePath":"components/ai/Bubble.jsx"},{"name":"ChatMessage","sourcePath":"components/ai/ChatMessage.jsx"},{"name":"Citation","sourcePath":"components/ai/Citation.jsx"},{"name":"SourceList","sourcePath":"components/ai/Citation.jsx"},{"name":"Confirmation","sourcePath":"components/ai/Confirmation.jsx"},{"name":"Conversation","sourcePath":"components/ai/Conversation.jsx"},{"name":"DocumentCard","sourcePath":"components/ai/DocumentCard.jsx"},{"name":"FeedbackBar","sourcePath":"components/ai/FeedbackBar.jsx"},{"name":"GeneratedImage","sourcePath":"components/ai/GeneratedImage.jsx"},{"name":"Marker","sourcePath":"components/ai/Marker.jsx"},{"name":"MarkerIcon","sourcePath":"components/ai/Marker.jsx"},{"name":"MarkerContent","sourcePath":"components/ai/Marker.jsx"},{"name":"Message","sourcePath":"components/ai/Message.jsx"},{"name":"MessageGroup","sourcePath":"components/ai/Message.jsx"},{"name":"MessageAvatar","sourcePath":"components/ai/Message.jsx"},{"name":"MessageContent","sourcePath":"components/ai/Message.jsx"},{"name":"MessageHeader","sourcePath":"components/ai/Message.jsx"},{"name":"MessageFooter","sourcePath":"components/ai/Message.jsx"},{"name":"MessageScrollerProvider","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"MessageScroller","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"MessageScrollerViewport","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"MessageScrollerContent","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"MessageScrollerItem","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"MessageScrollerButton","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"ModelSelector","sourcePath":"components/ai/ModelSelector.jsx"},{"name":"Player","sourcePath":"components/ai/Player.jsx"},{"name":"PromptComposer","sourcePath":"components/ai/PromptComposer.jsx"},{"name":"PromptSteps","sourcePath":"components/ai/PromptSteps.jsx"},{"name":"Reasoning","sourcePath":"components/ai/Reasoning.jsx"},{"name":"RichComposer","sourcePath":"components/ai/RichComposer.jsx"},{"name":"Sandbox","sourcePath":"components/ai/Sandbox.jsx"},{"name":"SelectionQuote","sourcePath":"components/ai/SelectionQuote.jsx"},{"name":"SourceCard","sourcePath":"components/ai/SourceCard.jsx"},{"name":"Suggestions","sourcePath":"components/ai/Suggestions.jsx"},{"name":"Task","sourcePath":"components/ai/Task.jsx"},{"name":"Todo","sourcePath":"components/ai/Todo.jsx"},{"name":"ToolCall","sourcePath":"components/ai/ToolCall.jsx"},{"name":"Transcript","sourcePath":"components/ai/Transcript.jsx"},{"name":"UsageMeter","sourcePath":"components/ai/UsageMeter.jsx"},{"name":"WebPreview","sourcePath":"components/ai/WebPreview.jsx"},{"name":"CodeBlock","sourcePath":"components/code/CodeBlock.jsx"},{"name":"Console","sourcePath":"components/code/Console.jsx"},{"name":"CopyField","sourcePath":"components/code/CopyField.jsx"},{"name":"Diff","sourcePath":"components/code/Diff.jsx"},{"name":"EnvList","sourcePath":"components/code/EnvList.jsx"},{"name":"Exception","sourcePath":"components/code/Exception.jsx"},{"name":"Terminal","sourcePath":"components/code/Terminal.jsx"},{"name":"BarChart","sourcePath":"components/data/BarChart.jsx"},{"name":"ChartStyle","sourcePath":"components/data/Chart.jsx"},{"name":"ChartContainer","sourcePath":"components/data/Chart.jsx"},{"name":"ChartTooltip","sourcePath":"components/data/Chart.jsx"},{"name":"ChartTooltipContent","sourcePath":"components/data/Chart.jsx"},{"name":"ChartLegend","sourcePath":"components/data/Chart.jsx"},{"name":"ChartLegendContent","sourcePath":"components/data/Chart.jsx"},{"name":"DonutChart","sourcePath":"components/data/DonutChart.jsx"},{"name":"Empty","sourcePath":"components/data/EmptyState.jsx"},{"name":"EmptyHeader","sourcePath":"components/data/EmptyState.jsx"},{"name":"EmptyMedia","sourcePath":"components/data/EmptyState.jsx"},{"name":"EmptyTitle","sourcePath":"components/data/EmptyState.jsx"},{"name":"EmptyDescription","sourcePath":"components/data/EmptyState.jsx"},{"name":"EmptyContent","sourcePath":"components/data/EmptyState.jsx"},{"name":"KeyValueList","sourcePath":"components/data/KeyValueList.jsx"},{"name":"LineChart","sourcePath":"components/data/LineChart.jsx"},{"name":"Skeleton","sourcePath":"components/data/Skeleton.jsx"},{"name":"Sparkline","sourcePath":"components/data/Sparkline.jsx"},{"name":"Stat","sourcePath":"components/data/Stat.jsx"},{"name":"StatusDot","sourcePath":"components/data/StatusDot.jsx"},{"name":"Table","sourcePath":"components/data/Table.jsx"},{"name":"TableHeader","sourcePath":"components/data/Table.jsx"},{"name":"TableBody","sourcePath":"components/data/Table.jsx"},{"name":"TableFooter","sourcePath":"components/data/Table.jsx"},{"name":"TableRow","sourcePath":"components/data/Table.jsx"},{"name":"TableHead","sourcePath":"components/data/Table.jsx"},{"name":"TableCell","sourcePath":"components/data/Table.jsx"},{"name":"TableCaption","sourcePath":"components/data/Table.jsx"},{"name":"CalendarDayButton","sourcePath":"components/dates/Calendar.jsx"},{"name":"Calendar","sourcePath":"components/dates/Calendar.jsx"},{"name":"TimePicker","sourcePath":"components/dates/TimePicker.jsx"},{"name":"Accordion","sourcePath":"components/display/Accordion.jsx"},{"name":"AccordionItem","sourcePath":"components/display/Accordion.jsx"},{"name":"AccordionTrigger","sourcePath":"components/display/Accordion.jsx"},{"name":"AccordionContent","sourcePath":"components/display/Accordion.jsx"},{"name":"AspectRatio","sourcePath":"components/display/AspectRatio.jsx"},{"name":"Avatar","sourcePath":"components/display/Avatar.jsx"},{"name":"AvatarImage","sourcePath":"components/display/Avatar.jsx"},{"name":"AvatarFallback","sourcePath":"components/display/Avatar.jsx"},{"name":"AvatarBadge","sourcePath":"components/display/Avatar.jsx"},{"name":"AvatarGroup","sourcePath":"components/display/Avatar.jsx"},{"name":"AvatarGroupCount","sourcePath":"components/display/Avatar.jsx"},{"name":"Badge","sourcePath":"components/display/Badge.jsx"},{"name":"CardHeader","sourcePath":"components/display/Card.jsx"},{"name":"CardTitle","sourcePath":"components/display/Card.jsx"},{"name":"CardDescription","sourcePath":"components/display/Card.jsx"},{"name":"CardAction","sourcePath":"components/display/Card.jsx"},{"name":"CardContent","sourcePath":"components/display/Card.jsx"},{"name":"CardFooter","sourcePath":"components/display/Card.jsx"},{"name":"Card","sourcePath":"components/display/Card.jsx"},{"name":"Carousel","sourcePath":"components/display/Carousel.jsx"},{"name":"CarouselContent","sourcePath":"components/display/Carousel.jsx"},{"name":"CarouselItem","sourcePath":"components/display/Carousel.jsx"},{"name":"CarouselPrevious","sourcePath":"components/display/Carousel.jsx"},{"name":"CarouselNext","sourcePath":"components/display/Carousel.jsx"},{"name":"Collapsible","sourcePath":"components/display/Collapsible.jsx"},{"name":"CollapsibleTrigger","sourcePath":"components/display/Collapsible.jsx"},{"name":"CollapsibleContent","sourcePath":"components/display/Collapsible.jsx"},{"name":"Decor","sourcePath":"components/display/Decor.jsx"},{"name":"DirectionProvider","sourcePath":"components/display/Direction.jsx"},{"name":"Divider","sourcePath":"components/display/Divider.jsx"},{"name":"ItemGroup","sourcePath":"components/display/Item.jsx"},{"name":"ItemSeparator","sourcePath":"components/display/Item.jsx"},{"name":"Item","sourcePath":"components/display/Item.jsx"},{"name":"ItemMedia","sourcePath":"components/display/Item.jsx"},{"name":"ItemContent","sourcePath":"components/display/Item.jsx"},{"name":"ItemTitle","sourcePath":"components/display/Item.jsx"},{"name":"ItemDescription","sourcePath":"components/display/Item.jsx"},{"name":"ItemActions","sourcePath":"components/display/Item.jsx"},{"name":"ItemHeader","sourcePath":"components/display/Item.jsx"},{"name":"ItemFooter","sourcePath":"components/display/Item.jsx"},{"name":"Kbd","sourcePath":"components/display/Kbd.jsx"},{"name":"KbdGroup","sourcePath":"components/display/Kbd.jsx"},{"name":"Link","sourcePath":"components/display/Link.jsx"},{"name":"ResizablePanelGroup","sourcePath":"components/display/Resizable.jsx"},{"name":"ResizablePanel","sourcePath":"components/display/Resizable.jsx"},{"name":"ResizableHandle","sourcePath":"components/display/Resizable.jsx"},{"name":"ScrollArea","sourcePath":"components/display/ScrollArea.jsx"},{"name":"ScrollBar","sourcePath":"components/display/ScrollArea.jsx"},{"name":"Separator","sourcePath":"components/display/Separator.jsx"},{"name":"Tag","sourcePath":"components/display/Tag.jsx"},{"name":"Timeline","sourcePath":"components/display/Timeline.jsx"},{"name":"Toolbar","sourcePath":"components/display/Toolbar.jsx"},{"name":"TreeList","sourcePath":"components/display/TreeList.jsx"},{"name":"Alert","sourcePath":"components/feedback/Alert.jsx"},{"name":"AlertTitle","sourcePath":"components/feedback/Alert.jsx"},{"name":"AlertDescription","sourcePath":"components/feedback/Alert.jsx"},{"name":"AlertAction","sourcePath":"components/feedback/Alert.jsx"},{"name":"AlertDialog","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogTrigger","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogPortal","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogOverlay","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogContent","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogHeader","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogFooter","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogMedia","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogTitle","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogDescription","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogCancel","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogAction","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"Banner","sourcePath":"components/feedback/Banner.jsx"},{"name":"ConfirmDialog","sourcePath":"components/feedback/ConfirmDialog.jsx"},{"name":"Dialog","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogTrigger","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogPortal","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogOverlay","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogClose","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogContent","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogHeader","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogFooter","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogTitle","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogDescription","sourcePath":"components/feedback/Dialog.jsx"},{"name":"Loader","sourcePath":"components/feedback/Loader.jsx"},{"name":"Progress","sourcePath":"components/feedback/Progress.jsx"},{"name":"Spinner","sourcePath":"components/feedback/Spinner.jsx"},{"name":"Toaster","sourcePath":"components/feedback/Toast.jsx"},{"name":"Tooltip","sourcePath":"components/feedback/Tooltip.jsx"},{"name":"TooltipProvider","sourcePath":"components/feedback/Tooltip.jsx"},{"name":"TooltipTrigger","sourcePath":"components/feedback/Tooltip.jsx"},{"name":"TooltipContent","sourcePath":"components/feedback/Tooltip.jsx"},{"name":"Attachment","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentMedia","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentContent","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentTitle","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentDescription","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentActions","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentAction","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentTrigger","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentGroup","sourcePath":"components/files/Attachment.jsx"},{"name":"FileDrop","sourcePath":"components/files/FileDrop.jsx"},{"name":"FileTile","sourcePath":"components/files/FileTile.jsx"},{"name":"FileTypeIcon","sourcePath":"components/files/FileTypeIcon.jsx"},{"name":"PaymentCard","sourcePath":"components/finance/PaymentCard.jsx"},{"name":"Button","sourcePath":"components/forms/Button.jsx"},{"name":"ButtonGroup","sourcePath":"components/forms/ButtonGroup.jsx"},{"name":"ButtonGroupText","sourcePath":"components/forms/ButtonGroup.jsx"},{"name":"ButtonGroupSeparator","sourcePath":"components/forms/ButtonGroup.jsx"},{"name":"ButtonTile","sourcePath":"components/forms/ButtonTile.jsx"},{"name":"ButtonTileGroup","sourcePath":"components/forms/ButtonTile.jsx"},{"name":"Checkbox","sourcePath":"components/forms/Checkbox.jsx"},{"name":"Combobox","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxValue","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxTrigger","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxClear","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxInput","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxContent","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxList","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxItem","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxGroup","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxLabel","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxCollection","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxEmpty","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxSeparator","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxChips","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxChip","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxChipsInput","sourcePath":"components/forms/Combobox.jsx"},{"name":"Field","sourcePath":"components/forms/Field.jsx"},{"name":"FieldSet","sourcePath":"components/forms/Field.jsx"},{"name":"FieldGroup","sourcePath":"components/forms/Field.jsx"},{"name":"FieldContent","sourcePath":"components/forms/Field.jsx"},{"name":"FieldLabel","sourcePath":"components/forms/Field.jsx"},{"name":"FieldTitle","sourcePath":"components/forms/Field.jsx"},{"name":"FieldDescription","sourcePath":"components/forms/Field.jsx"},{"name":"FieldLegend","sourcePath":"components/forms/Field.jsx"},{"name":"FieldSeparator","sourcePath":"components/forms/Field.jsx"},{"name":"FieldError","sourcePath":"components/forms/Field.jsx"},{"name":"IconButton","sourcePath":"components/forms/IconButton.jsx"},{"name":"Input","sourcePath":"components/forms/Input.jsx"},{"name":"InputGroup","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputGroupAddon","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputGroupButton","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputGroupInput","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputGroupTextarea","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputGroupText","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputOTP","sourcePath":"components/forms/InputOTP.jsx"},{"name":"InputOTPGroup","sourcePath":"components/forms/InputOTP.jsx"},{"name":"InputOTPSlot","sourcePath":"components/forms/InputOTP.jsx"},{"name":"InputOTPSeparator","sourcePath":"components/forms/InputOTP.jsx"},{"name":"Label","sourcePath":"components/forms/Label.jsx"},{"name":"NativeSelect","sourcePath":"components/forms/NativeSelect.jsx"},{"name":"NativeSelectOption","sourcePath":"components/forms/NativeSelect.jsx"},{"name":"NativeSelectOptGroup","sourcePath":"components/forms/NativeSelect.jsx"},{"name":"NumberInput","sourcePath":"components/forms/NumberInput.jsx"},{"name":"Questionnaire","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireProgress","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireItem","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireTitle","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireDescription","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireChoices","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireChoice","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireInput","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireError","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireActions","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnairePrevious","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireSkip","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireNext","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireSubmit","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"RadioGroup","sourcePath":"components/forms/Radio.jsx"},{"name":"RadioGroupItem","sourcePath":"components/forms/Radio.jsx"},{"name":"Radio","sourcePath":"components/forms/Radio.jsx"},{"name":"Select","sourcePath":"components/forms/Select.jsx"},{"name":"SelectTrigger","sourcePath":"components/forms/Select.jsx"},{"name":"SelectValue","sourcePath":"components/forms/Select.jsx"},{"name":"SelectContent","sourcePath":"components/forms/Select.jsx"},{"name":"SelectGroup","sourcePath":"components/forms/Select.jsx"},{"name":"SelectLabel","sourcePath":"components/forms/Select.jsx"},{"name":"SelectSeparator","sourcePath":"components/forms/Select.jsx"},{"name":"SelectItem","sourcePath":"components/forms/Select.jsx"},{"name":"Slider","sourcePath":"components/forms/Slider.jsx"},{"name":"Switch","sourcePath":"components/forms/Switch.jsx"},{"name":"Textarea","sourcePath":"components/forms/Textarea.jsx"},{"name":"Toggle","sourcePath":"components/forms/Toggle.jsx"},{"name":"ToggleGroup","sourcePath":"components/forms/Toggle.jsx"},{"name":"ToggleGroupItem","sourcePath":"components/forms/Toggle.jsx"},{"name":"Icon","sourcePath":"components/icons/Icon.jsx"},{"name":"Counter","sourcePath":"components/marketing/Counter.jsx"},{"name":"FeatureGrid","sourcePath":"components/marketing/FeatureCard.jsx"},{"name":"FeatureCard","sourcePath":"components/marketing/FeatureCard.jsx"},{"name":"FeatureMatrix","sourcePath":"components/marketing/FeatureMatrix.jsx"},{"name":"Hero","sourcePath":"components/marketing/Hero.jsx"},{"name":"HeroAccent","sourcePath":"components/marketing/Hero.jsx"},{"name":"IntegrationGrid","sourcePath":"components/marketing/IntegrationGrid.jsx"},{"name":"LanguageSwitch","sourcePath":"components/marketing/LanguageSwitch.jsx"},{"name":"LegalDocument","sourcePath":"components/marketing/LegalDocument.jsx"},{"name":"Marquee","sourcePath":"components/marketing/Marquee.jsx"},{"name":"PostCard","sourcePath":"components/marketing/PostCard.jsx"},{"name":"Reveal","sourcePath":"components/marketing/Reveal.jsx"},{"name":"Section","sourcePath":"components/marketing/Section.jsx"},{"name":"SectionHead","sourcePath":"components/marketing/Section.jsx"},{"name":"SiteFooter","sourcePath":"components/marketing/SiteFooter.jsx"},{"name":"SiteHeader","sourcePath":"components/marketing/SiteHeader.jsx"},{"name":"Stage","sourcePath":"components/marketing/Stage.jsx"},{"name":"ThemeToggle","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"Thread","sourcePath":"components/marketing/Thread.jsx"},{"name":"ThreadMessage","sourcePath":"components/marketing/Thread.jsx"},{"name":"AccountCard","sourcePath":"components/navigation/AccountCard.jsx"},{"name":"Breadcrumb","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbList","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbItem","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbLink","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbPage","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbSeparator","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbEllipsis","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"Menubar","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarMenu","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarTrigger","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarContent","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarPortal","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarGroup","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarRadioGroup","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarLabel","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarSeparator","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarShortcut","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarItem","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarCheckboxItem","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarRadioItem","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarSub","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarSubTrigger","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarSubContent","sourcePath":"components/navigation/Menubar.jsx"},{"name":"NavigationMenu","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuList","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuItem","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuTrigger","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuContent","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuLink","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuIndicator","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuViewport","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"PageControl","sourcePath":"components/navigation/PageControl.jsx"},{"name":"Pagination","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationContent","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationItem","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationLink","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationPrevious","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationNext","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationEllipsis","sourcePath":"components/navigation/Pagination.jsx"},{"name":"SegmentedControl","sourcePath":"components/navigation/SegmentedControl.jsx"},{"name":"SideNav","sourcePath":"components/navigation/SideNav.jsx"},{"name":"SidebarProvider","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"Sidebar","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarTrigger","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarRail","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarInset","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarHeader","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarFooter","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarContent","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarGroup","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarGroupContent","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenu","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuItem","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuSub","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuSubItem","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarInput","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarSeparator","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarGroupLabel","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarGroupAction","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuButton","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuAction","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuBadge","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuSubButton","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuSkeleton","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SkipLink","sourcePath":"components/navigation/SkipLink.jsx"},{"name":"Steps","sourcePath":"components/navigation/Steps.jsx"},{"name":"TabBar","sourcePath":"components/navigation/TabBar.jsx"},{"name":"Tabs","sourcePath":"components/navigation/Tabs.jsx"},{"name":"TabsList","sourcePath":"components/navigation/Tabs.jsx"},{"name":"TabsTrigger","sourcePath":"components/navigation/Tabs.jsx"},{"name":"TabsContent","sourcePath":"components/navigation/Tabs.jsx"},{"name":"TopNav","sourcePath":"components/navigation/TopNav.jsx"},{"name":"Command","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandDialog","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandInput","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandList","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandEmpty","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandGroup","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandItem","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandShortcut","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandSeparator","sourcePath":"components/overlay/Command.jsx"},{"name":"ContextMenu","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuTrigger","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuPortal","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuContent","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuGroup","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuLabel","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuSeparator","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuShortcut","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuItem","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuCheckboxItem","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuRadioGroup","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuRadioItem","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuSub","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuSubTrigger","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuSubContent","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"Drawer","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerTrigger","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerPortal","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerClose","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerOverlay","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerContent","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerHeader","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerFooter","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerTitle","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerDescription","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DropdownMenu","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuTrigger","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuPortal","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuContent","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuGroup","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuLabel","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuSeparator","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuShortcut","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuItem","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuCheckboxItem","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuRadioGroup","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuRadioItem","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuSub","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuSubTrigger","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuSubContent","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"HoverCard","sourcePath":"components/overlay/HoverCard.jsx"},{"name":"HoverCardTrigger","sourcePath":"components/overlay/HoverCard.jsx"},{"name":"HoverCardContent","sourcePath":"components/overlay/HoverCard.jsx"},{"name":"Popover","sourcePath":"components/overlay/Popover.jsx"},{"name":"PopoverTrigger","sourcePath":"components/overlay/Popover.jsx"},{"name":"PopoverContent","sourcePath":"components/overlay/Popover.jsx"},{"name":"PopoverHeader","sourcePath":"components/overlay/Popover.jsx"},{"name":"PopoverTitle","sourcePath":"components/overlay/Popover.jsx"},{"name":"PopoverDescription","sourcePath":"components/overlay/Popover.jsx"},{"name":"Portal","sourcePath":"components/overlay/Portal.jsx"},{"name":"Sheet","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetTrigger","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetClose","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetContent","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetHeader","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetFooter","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetTitle","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetDescription","sourcePath":"components/overlay/Sheet.jsx"}],"publicHelpers":[{"name":"markerVariants","sourcePath":"components/ai/Marker.jsx"},{"name":"useMessageScroller","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"useMessageScrollerVisibility","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"useMessageScrollerScrollable","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"useChart","sourcePath":"components/data/Chart.jsx"},{"name":"badgeVariants","sourcePath":"components/display/Badge.jsx"},{"name":"useDirection","sourcePath":"components/display/Direction.jsx"},{"name":"toast","sourcePath":"components/feedback/Toast.jsx"},{"name":"buttonVariants","sourcePath":"components/forms/Button.jsx"},{"name":"buttonGroupVariants","sourcePath":"components/forms/ButtonGroup.jsx"},{"name":"useComboboxAnchor","sourcePath":"components/forms/Combobox.jsx"},{"name":"toggleVariants","sourcePath":"components/forms/Toggle.jsx"},{"name":"parseLegalInline","sourcePath":"components/marketing/LegalDocument.jsx"},{"name":"readThemePreference","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"resolveTheme","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"writeThemeCookie","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"writeThemePreference","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"applyTheme","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"swapTheme","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"themeInitScript","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"navigationMenuTriggerStyle","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"useSidebar","sourcePath":"components/navigation/Sidebar.jsx"}],"sourceHashes":{"components/ai/AgentRun.jsx":"dcf2a70e7f79","components/ai/Bubble.jsx":"9532259df4c5","components/ai/ChatMessage.jsx":"b0b44f712364","components/ai/Citation.jsx":"b27a20c955c9","components/ai/Confirmation.jsx":"5f46ccde3da7","components/ai/Conversation.jsx":"347599d5fb11","components/ai/DocumentCard.jsx":"f00d1fa49617","components/ai/FeedbackBar.jsx":"33cbf0e95af3","components/ai/GeneratedImage.jsx":"17fa70cb1f29","components/ai/Marker.jsx":"3ba9d3210f99","components/ai/Message.jsx":"7551262b2699","components/ai/MessageScroller.jsx":"21345f27eb55","components/ai/ModelSelector.jsx":"82173eab1568","components/ai/Player.jsx":"9d0d746d2eb2","components/ai/PromptComposer.jsx":"9c14a56b4c97","components/ai/PromptSteps.jsx":"85ea635763b6","components/ai/Reasoning.jsx":"2fdc1673e9d4","components/ai/RichComposer.jsx":"c0c940353d61","components/ai/Sandbox.jsx":"deb766730f67","components/ai/SelectionQuote.jsx":"00bf6c7bc4ac","components/ai/SourceCard.jsx":"3b65e1351fac","components/ai/Suggestions.jsx":"c1e40348bd47","components/ai/Task.jsx":"973820c75d78","components/ai/Todo.jsx":"6e1372c56881","components/ai/ToolCall.jsx":"013d1b3abb07","components/ai/Transcript.jsx":"4617057c4b14","components/ai/UsageMeter.jsx":"00fdc6404e5d","components/ai/WebPreview.jsx":"d235d33fb4a4","components/code/CodeBlock.jsx":"ed7e44032de7","components/code/Console.jsx":"10b3122a1259","components/code/CopyField.jsx":"4a5b25f71743","components/code/Diff.jsx":"2632a29e705b","components/code/EnvList.jsx":"7d0df022b37f","components/code/Exception.jsx":"51c5c4c2f300","components/code/Terminal.jsx":"81cb297b8ccf","components/data/BarChart.jsx":"cf4dfe0b8b26","components/data/Chart.jsx":"ef46f2a3ec9b","components/data/DonutChart.jsx":"cf6247f1087c","components/data/EmptyState.jsx":"619fd2d2abf4","components/data/KeyValueList.jsx":"7709582f927c","components/data/LineChart.jsx":"e8a80205f537","components/data/Skeleton.jsx":"4e6b3bb84387","components/data/Sparkline.jsx":"5f8f035c3536","components/data/Stat.jsx":"92b9c79825e6","components/data/StatusDot.jsx":"c27dfa6b00e6","components/data/Table.jsx":"4e6bab9bc7d2","components/dates/Calendar.jsx":"f1b923730d26","components/dates/TimePicker.jsx":"162a6cb8cac1","components/display/Accordion.jsx":"589e556b37f1","components/display/AspectRatio.jsx":"d0db5f008a16","components/display/Avatar.jsx":"37c0008a5a85","components/display/Badge.jsx":"e1daa6861c40","components/display/Card.jsx":"084c5d268d76","components/display/Carousel.jsx":"fa6a753aae11","components/display/Collapsible.jsx":"a17980e03445","components/display/Decor.jsx":"807df653c84d","components/display/Direction.jsx":"496b315ce934","components/display/Divider.jsx":"5e45b6ebf9a8","components/display/Item.jsx":"bffcc487f941","components/display/Kbd.jsx":"fe5bf3150fc5","components/display/Link.jsx":"f7b8f65162c7","components/display/Resizable.jsx":"835e6b198a23","components/display/ScrollArea.jsx":"2157e7e04c79","components/display/Separator.jsx":"f2a070d3dd77","components/display/Tag.jsx":"095915c15b87","components/display/Timeline.jsx":"48aaa4b35507","components/display/Toolbar.jsx":"4981f73aea57","components/display/TreeList.jsx":"92ba601cc6d0","components/feedback/Alert.jsx":"23a3a58b2897","components/feedback/AlertDialog.jsx":"a51e9c1023d4","components/feedback/Banner.jsx":"0211d4853a04","components/feedback/ConfirmDialog.jsx":"dd0042f6af61","components/feedback/Dialog.jsx":"98db3591df30","components/feedback/Loader.jsx":"4fc5ac8c3104","components/feedback/Progress.jsx":"7d111a9a19be","components/feedback/Spinner.jsx":"9a01865b321c","components/feedback/Toast.jsx":"b4e307759cb4","components/feedback/Tooltip.jsx":"a98ab6c33a05","components/files/Attachment.jsx":"99c7c0cb7534","components/files/FileDrop.jsx":"a6f9944b434a","components/files/FileTile.jsx":"9c0daf035340","components/files/FileTypeIcon.jsx":"51ad80d60327","components/finance/PaymentCard.jsx":"0f6e45d12319","components/forms/Button.jsx":"46bc3bacde93","components/forms/ButtonGroup.jsx":"07ca6624effb","components/forms/ButtonTile.jsx":"91aa78b7aaee","components/forms/Checkbox.jsx":"a3a2fd4120a7","components/forms/Combobox.jsx":"d35a9b71c73f","components/forms/Field.jsx":"d319ab2daa7c","components/forms/IconButton.jsx":"c63acd884c4e","components/forms/Input.jsx":"5ee5f9c14c86","components/forms/InputGroup.jsx":"c0bead64583f","components/forms/InputOTP.jsx":"5841fe4d0f6b","components/forms/Label.jsx":"e578f162c6ca","components/forms/NativeSelect.jsx":"16c5a5adcb18","components/forms/NumberInput.jsx":"81a4b2ad421c","components/forms/Questionnaire.jsx":"0f2db5d5be72","components/forms/Radio.jsx":"8f8ea67b2fd0","components/forms/Select.jsx":"e532db9f792f","components/forms/Slider.jsx":"a19e75869c62","components/forms/Switch.jsx":"2a49f58c460c","components/forms/Textarea.jsx":"f8797e7a0717","components/forms/Toggle.jsx":"91244ef71c83","components/icons/Icon.jsx":"b9669855def7","components/marketing/Counter.jsx":"75351126284e","components/marketing/FeatureCard.jsx":"4c0ab9e95ee0","components/marketing/FeatureMatrix.jsx":"4277083f346d","components/marketing/Hero.jsx":"ccc5b207ec8b","components/marketing/IntegrationGrid.jsx":"f3003976a160","components/marketing/LanguageSwitch.jsx":"a02c9ca71364","components/marketing/LegalDocument.jsx":"24baadf131aa","components/marketing/Marquee.jsx":"9941433248aa","components/marketing/PostCard.jsx":"69aee89d59cb","components/marketing/Reveal.jsx":"3a0eed67379d","components/marketing/Section.jsx":"60188ed51ed5","components/marketing/SiteFooter.jsx":"cf4695a2fa03","components/marketing/SiteHeader.jsx":"7696daaf8d0d","components/marketing/Stage.jsx":"da9ed101282a","components/marketing/ThemeToggle.jsx":"5875d7ecd9c7","components/marketing/Thread.jsx":"212759d332e5","components/navigation/AccountCard.jsx":"fd7f1562b57a","components/navigation/Breadcrumbs.jsx":"2172bb3cb789","components/navigation/Menubar.jsx":"8602029575d0","components/navigation/NavigationMenu.jsx":"82241c881db7","components/navigation/PageControl.jsx":"d4e5876596f6","components/navigation/Pagination.jsx":"659ea2103f52","components/navigation/SegmentedControl.jsx":"9b3b696dae01","components/navigation/SideNav.jsx":"a6babdca5339","components/navigation/Sidebar.jsx":"6c11dde8b54a","components/navigation/SkipLink.jsx":"bccd54bd3d38","components/navigation/Steps.jsx":"1b1452ca5310","components/navigation/TabBar.jsx":"f58b95a44ceb","components/navigation/Tabs.jsx":"832e3ba4a2ae","components/navigation/TopNav.jsx":"ffd9465ae123","components/overlay/Command.jsx":"3a46021ec555","components/overlay/ContextMenu.jsx":"cb8f270df4a4","components/overlay/Drawer.jsx":"144a23e8ff6f","components/overlay/DropdownMenu.jsx":"4a6e5e2380f9","components/overlay/HoverCard.jsx":"1cf9a5ec434a","components/overlay/Popover.jsx":"cea7646da99c","components/overlay/Portal.jsx":"0f1fdfed26e4","components/overlay/Sheet.jsx":"4984c7140078","components/runtime/glyphs.jsx":"56c54a6accba","components/runtime/runtime.jsx":"e85534c81967"},"inlinedExternals":[],"unexposedExports":[{"name":"archiveGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"arrowRightGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"arrowUpRightGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"botGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"brainGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"bugGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"checkGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"chevronDownGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"chevronLeftGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"chevronRightGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"chevronUpGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"circleAlertGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"circleCheckGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"circleGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"clockGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"codeGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"computeDiff","sourcePath":"components/code/Diff.jsx"},{"name":"copyGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"cornerUpLeftGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"cssPct","sourcePath":"components/runtime/runtime.jsx"},{"name":"ellipsisGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"escapeLayerContext","sourcePath":"components/overlay/Portal.jsx"},{"name":"externalLinkGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"eyeGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"eyeOffGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"fileGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"fileTextGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"formatTime","sourcePath":"components/ai/Player.jsx"},{"name":"globeGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"holdMs","sourcePath":"components/runtime/runtime.jsx"},{"name":"imageGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"inertProp","sourcePath":"components/marketing/Marquee.jsx"},{"name":"infoGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"injectButtonCss","sourcePath":"components/forms/Button.jsx"},{"name":"injectEfCss","sourcePath":"components/runtime/runtime.jsx"},{"name":"isElementOfType","sourcePath":"components/runtime/runtime.jsx"},{"name":"keyGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"listTodoGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"loaderCircleGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"logOutGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"menuGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"mergeRefs","sourcePath":"components/runtime/runtime.jsx"},{"name":"micGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"minusGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"monitorGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"moonGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"musicGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"packageGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"panelLeftGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"paperclipGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"pauseGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"playGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"plusGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"prefersReducedMotion","sourcePath":"components/runtime/runtime.jsx"},{"name":"refreshCwGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"renderLink","sourcePath":"components/runtime/runtime.jsx"},{"name":"safeHref","sourcePath":"components/runtime/runtime.jsx"},{"name":"searchGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"sendGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"shieldCheckGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"skipBackGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"skipForwardGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"smartphoneGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"sparklesGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"squareGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"styleRef","sourcePath":"components/runtime/runtime.jsx"},{"name":"styleRefUnder","sourcePath":"components/runtime/runtime.jsx"},{"name":"sunGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"tableGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"tabletGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"terminalGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"thumbsDownGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"thumbsUpGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"triangleAlertGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"uploadGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"useAnchoredStyle","sourcePath":"components/overlay/Portal.jsx"},{"name":"useBusyHold","sourcePath":"components/runtime/runtime.jsx"},{"name":"useEscapeLayer","sourcePath":"components/overlay/Portal.jsx"},{"name":"useFieldProps","sourcePath":"components/forms/Field.jsx"},{"name":"useHydrated","sourcePath":"components/overlay/Portal.jsx"},{"name":"useIsoLayoutEffect","sourcePath":"components/runtime/runtime.jsx"},{"name":"usePresence","sourcePath":"components/runtime/runtime.jsx"},{"name":"useScrollLock","sourcePath":"components/overlay/Portal.jsx"},{"name":"useThemeState","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"userGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"videoGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"volume2Glyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"volumeXGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"wrenchGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"xGlyph","sourcePath":"components/runtime/glyphs.jsx"}]} */
 
 (() => {
 
@@ -420,6 +420,11 @@ const playGlyph = /*#__PURE__*/Object.freeze({
   svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\"></path></svg>",
   [Symbol.for('@efolusi/meridian:glyph')]: true
 });
+const plusGlyph = /*#__PURE__*/Object.freeze({
+  name: "plus",
+  svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg>",
+  [Symbol.for('@efolusi/meridian:glyph')]: true
+});
 const refreshCwGlyph = /*#__PURE__*/Object.freeze({
   name: "refresh-cw",
   svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"></path><path d=\"M21 3v5h-5\"></path><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"></path><path d=\"M8 16H3v5\"></path></svg>",
@@ -535,7 +540,7 @@ const xGlyph = /*#__PURE__*/Object.freeze({
   svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg>",
   [Symbol.for('@efolusi/meridian:glyph')]: true
 });
-Object.assign(__ds_scope, { archiveGlyph, arrowRightGlyph, arrowUpRightGlyph, botGlyph, brainGlyph, bugGlyph, checkGlyph, chevronDownGlyph, chevronLeftGlyph, chevronRightGlyph, chevronUpGlyph, circleGlyph, circleAlertGlyph, circleCheckGlyph, clockGlyph, codeGlyph, copyGlyph, cornerUpLeftGlyph, ellipsisGlyph, externalLinkGlyph, eyeGlyph, eyeOffGlyph, fileGlyph, fileTextGlyph, globeGlyph, imageGlyph, infoGlyph, keyGlyph, listTodoGlyph, loaderCircleGlyph, logOutGlyph, menuGlyph, micGlyph, minusGlyph, monitorGlyph, moonGlyph, musicGlyph, packageGlyph, panelLeftGlyph, paperclipGlyph, pauseGlyph, playGlyph, refreshCwGlyph, searchGlyph, sendGlyph, shieldCheckGlyph, skipBackGlyph, skipForwardGlyph, smartphoneGlyph, sparklesGlyph, squareGlyph, sunGlyph, tableGlyph, tabletGlyph, terminalGlyph, thumbsDownGlyph, thumbsUpGlyph, triangleAlertGlyph, uploadGlyph, userGlyph, videoGlyph, volume2Glyph, volumeXGlyph, wrenchGlyph, xGlyph });
+Object.assign(__ds_scope, { archiveGlyph, arrowRightGlyph, arrowUpRightGlyph, botGlyph, brainGlyph, bugGlyph, checkGlyph, chevronDownGlyph, chevronLeftGlyph, chevronRightGlyph, chevronUpGlyph, circleGlyph, circleAlertGlyph, circleCheckGlyph, clockGlyph, codeGlyph, copyGlyph, cornerUpLeftGlyph, ellipsisGlyph, externalLinkGlyph, eyeGlyph, eyeOffGlyph, fileGlyph, fileTextGlyph, globeGlyph, imageGlyph, infoGlyph, keyGlyph, listTodoGlyph, loaderCircleGlyph, logOutGlyph, menuGlyph, micGlyph, minusGlyph, monitorGlyph, moonGlyph, musicGlyph, packageGlyph, panelLeftGlyph, paperclipGlyph, pauseGlyph, playGlyph, plusGlyph, refreshCwGlyph, searchGlyph, sendGlyph, shieldCheckGlyph, skipBackGlyph, skipForwardGlyph, smartphoneGlyph, sparklesGlyph, squareGlyph, sunGlyph, tableGlyph, tabletGlyph, terminalGlyph, thumbsDownGlyph, thumbsUpGlyph, triangleAlertGlyph, uploadGlyph, userGlyph, videoGlyph, volume2Glyph, volumeXGlyph, wrenchGlyph, xGlyph });
 })(); } catch (e) { __ds_ns.__errors.push({ path: "components/runtime/glyphs.jsx", error: String((e && e.message) || e) }); }
 
 // components/runtime/runtime.jsx
@@ -5985,9 +5990,11 @@ const CSS = `
 .ef-badge--solid{background:var(--accent);border-color:var(--accent-edge);color:var(--accent-contrast)}
 .ef-badge--soon{background:transparent;border-color:var(--border-strong);color:var(--text-primary);font-weight:var(--weight-semibold)}
 .ef-badge--soon-accent{background:var(--accent-subtle);border-color:var(--accent-subtle-border);color:var(--accent-subtle-fg);font-weight:var(--weight-semibold)}
+.ef-badge--soon-quiet{background:transparent;border-style:dashed;border-color:var(--border-strong);color:var(--text-secondary);font-weight:var(--weight-medium)}
 /* The badge of a product page: 24px, semibold, padded 10px, an icon 6px from the words (design-tokens v0.17.0). */
 .ef-badge[data-size="page"]{height:var(--space-6);padding:0 var(--space-2-5);gap:var(--space-1-5);font-size:var(--text-xs);font-weight:var(--weight-semibold);line-height:1}
 .ef-badge--link[data-size="page"]{height:auto}
+.ef-badge--soon-quiet[data-size="page"]{font-weight:var(--weight-medium)}
 /* A filled page badge takes no room for an edge, as the pages draw it: its forced-colours edge is an inset outline. */
 .ef-badge--secondary[data-size="page"],.ef-badge--ghost[data-size="page"],.ef-badge--accent[data-size="page"],.ef-badge--success[data-size="page"],.ef-badge--warning[data-size="page"],.ef-badge--danger[data-size="page"],.ef-badge--brand[data-size="page"]{border-width:0;outline:1px solid transparent;outline-offset:-1px}
 @media (hover:hover){.ef-badge--default:hover{border-color:var(--border-hover)}}
@@ -6007,7 +6014,7 @@ function badgeVariants({
 } = {}) {
   return `ef-badge ef-badge--${variant}${className ? ' ' + className : ''}`;
 }
-const SAYS_SOON = ['soon', 'soon-accent'];
+const SAYS_SOON = ['soon', 'soon-accent', 'soon-quiet'];
 
 // One form per language on every product page; another language falls back to the English words, marked as English.
 const SOON = {
@@ -11929,13 +11936,13 @@ a.ef-feature-card:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-feature-card:not([data-tone]) .ef-feature-card__body{color:var(--text-secondary)}
 .ef-feature-card>.ef-badge{align-self:flex-start}
 .ef-feature-card__head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3)}
-.ef-feature-card[data-tone="cocoa"] .ef-badge--soon{border-color:var(--tone-cocoa-edge);color:var(--tone-cocoa-on-fill)}
-.ef-feature-card[data-tone="copper"] .ef-badge--soon{border-color:var(--tone-copper-edge);color:var(--tone-copper-on-fill)}
-.ef-feature-card[data-tone="sand"] .ef-badge--soon{border-color:var(--tone-sand-edge);color:var(--tone-sand-on-fill)}
-.ef-feature-card[data-tone="olive"] .ef-badge--soon{border-color:var(--tone-olive-edge);color:var(--tone-olive-on-fill)}
-.ef-feature-card[data-tone="peach"] .ef-badge--soon{color:var(--tone-peach-on-fill)}
-.ef-feature-card[data-tone="band"] .ef-badge--soon{color:var(--tone-band-on-fill)}
-.ef-feature-card[data-tone="amber"] .ef-badge--soon{color:var(--tone-amber-on-fill)}
+.ef-feature-card[data-tone="cocoa"] .ef-badge--soon,.ef-feature-card[data-tone="cocoa"] .ef-badge--soon-quiet{border-color:var(--tone-cocoa-edge);color:var(--tone-cocoa-on-fill)}
+.ef-feature-card[data-tone="copper"] .ef-badge--soon,.ef-feature-card[data-tone="copper"] .ef-badge--soon-quiet{border-color:var(--tone-copper-edge);color:var(--tone-copper-on-fill)}
+.ef-feature-card[data-tone="sand"] .ef-badge--soon,.ef-feature-card[data-tone="sand"] .ef-badge--soon-quiet{border-color:var(--tone-sand-edge);color:var(--tone-sand-on-fill)}
+.ef-feature-card[data-tone="olive"] .ef-badge--soon,.ef-feature-card[data-tone="olive"] .ef-badge--soon-quiet{border-color:var(--tone-olive-edge);color:var(--tone-olive-on-fill)}
+.ef-feature-card[data-tone="peach"] .ef-badge--soon,.ef-feature-card[data-tone="peach"] .ef-badge--soon-quiet{color:var(--tone-peach-on-fill)}
+.ef-feature-card[data-tone="band"] .ef-badge--soon,.ef-feature-card[data-tone="band"] .ef-badge--soon-quiet{color:var(--tone-band-on-fill)}
+.ef-feature-card[data-tone="amber"] .ef-badge--soon,.ef-feature-card[data-tone="amber"] .ef-badge--soon-quiet{color:var(--tone-amber-on-fill)}
 .ef-feature-card__cta{display:inline-flex;align-items:center;gap:var(--space-1);margin-top:auto;padding-top:var(--space-3);font-weight:var(--weight-semibold)}
 @media (prefers-reduced-motion:reduce){.ef-feature-card{transition:none}@media (hover:hover){a.ef-feature-card:hover{transform:none}}}
 `;
@@ -12045,6 +12052,21 @@ const CSS = `
 .ef-matrix__table td[data-value="no"] .ef-matrix__mark{color:var(--text-muted)}
 .ef-matrix__table td[data-value="text"]{font-weight:var(--weight-medium);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .ef-matrix__empty{margin:0;padding:var(--space-8) var(--space-6);border:1px dashed var(--border-strong);border-radius:var(--radius-md);text-align:center;color:var(--text-secondary)}
+/* Plan groups: a header row over the plan columns. It does not stick (the plan names do), and the narrow one-plan view
+   hides it: the shown plan's column carries its own name. An available group or plan is told by the success ink and,
+   on the group, an edge under it. */
+.ef-matrix__table .ef-matrix__groups>*{position:static;padding-block:var(--space-2);border-block-end-color:var(--border-default);font-family:var(--font-sans);font-size:var(--text-sm);font-weight:var(--weight-medium);color:var(--text-secondary)}
+.ef-matrix__table .ef-matrix__groups>:first-child{position:sticky;inset-inline-start:0;z-index:3;border-inline-end:1px solid var(--border-default)}
+.ef-matrix__table .ef-matrix__groups th[data-state="available"]{color:var(--status-success-text);box-shadow:inset 0 -2px 0 var(--status-success-text)}
+.ef-matrix__table thead th[data-state="available"] .ef-matrix__name{color:var(--status-success-text)}
+.ef-matrix:has(.ef-matrix__switch) .ef-matrix__groups{display:none}
+/* size="compact": columns sized to their words, so eleven plans fit 75rem; a Coming soon cell is a clock. */
+.ef-matrix[data-size="compact"] .ef-matrix__table{font-size:var(--text-sm)}
+.ef-matrix[data-size="compact"] .ef-matrix__table :is(th,td){padding:var(--space-2-5) var(--space-2)}
+.ef-matrix[data-size="compact"] .ef-matrix__table thead th{min-width:4.5rem;font-family:var(--font-sans);font-size:var(--text-sm)}
+.ef-matrix[data-size="compact"] .ef-matrix__table th[scope="row"]{min-width:8rem;max-width:12rem;padding-inline:var(--space-4)}
+.ef-matrix[data-size="compact"] .ef-matrix__note{font-size:var(--text-xs)}
+.ef-matrix[data-size="compact"] .ef-matrix__table td[data-value="soon"] .ef-matrix__mark{color:var(--text-secondary)}
 @media (prefers-reduced-motion:reduce){.ef-matrix__chip{transition:none}}
 @container ef-matrix (max-width:40rem){
 .ef-matrix__switch{display:block}
@@ -12069,6 +12091,7 @@ const LABELS = {
     plan: 'Show plan',
     yes: 'Included',
     no: 'Not included',
+    soon: 'Coming soon',
     empty: 'Nothing to compare yet.'
   },
   id: {
@@ -12076,6 +12099,7 @@ const LABELS = {
     plan: 'Tampilkan paket',
     yes: 'Termasuk',
     no: 'Tidak termasuk',
+    soon: 'Segera hadir',
     empty: 'Belum ada yang dibandingkan.'
   }
 };
@@ -12108,7 +12132,8 @@ function Cell({
   value,
   plan,
   text,
-  lang
+  lang,
+  compact
 }) {
   if (value === true || value === false || value == null) {
     const yes = value === true;
@@ -12123,6 +12148,20 @@ function Cell({
     })), /*#__PURE__*/React.createElement("span", {
       className: "ef-matrix__sr"
     }, yes ? text.yes : text.no));
+  }
+  if (value === 'soon' && compact) {
+    // A compact column is too narrow for the words: a clock says Coming soon, the words stay for screen readers.
+    return /*#__PURE__*/React.createElement("td", {
+      "data-plan": plan,
+      "data-value": "soon"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "ef-matrix__mark"
+    }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
+      name: __ds_scope.clockGlyph,
+      size: 20
+    })), /*#__PURE__*/React.createElement("span", {
+      className: "ef-matrix__sr"
+    }, text.soon));
   }
   if (value === 'soon') {
     return /*#__PURE__*/React.createElement("td", {
@@ -12142,7 +12181,9 @@ const FeatureMatrix = React.forwardRef(function FeatureMatrix({
   plans = [],
   features = [],
   groups,
+  planGroups,
   label,
+  size = 'default',
   lang = 'en',
   labels,
   defaultPlan,
@@ -12159,6 +12200,25 @@ const FeatureMatrix = React.forwardRef(function FeatureMatrix({
   const scrollRef = React.useRef(null);
   const [scrolls, setScrolls] = React.useState(false);
   const sections = React.useMemo(() => sectionsOf(features, groups), [features, groups]);
+  // Plan groups: each run of neighbouring plans with the same group is one header cell over them (scope="colgroup").
+  const runs = React.useMemo(() => {
+    if (!planGroups?.length) return null;
+    const byId = new Map(planGroups.map(g => [g.id, g]));
+    const out = [];
+    for (const p of plans) {
+      const last = out[out.length - 1];
+      if (last && last.id === (p.group ?? null)) last.span += 1;else {
+        const g = byId.get(p.group);
+        out.push({
+          id: p.group ?? null,
+          label: g ? g.label ?? g.id : null,
+          state: g?.state,
+          span: 1
+        });
+      }
+    }
+    return out;
+  }, [plans, planGroups]);
 
   // The box takes keyboard focus only when it scrolls, so a keyboard can move it; a box that fits is no tab stop.
   React.useEffect(() => {
@@ -12177,6 +12237,7 @@ const FeatureMatrix = React.forwardRef(function FeatureMatrix({
     return /*#__PURE__*/React.createElement("div", _extends({}, rest, {
       ref: ref,
       "data-slot": "feature-matrix",
+      "data-size": size === 'compact' ? 'compact' : undefined,
       className: root
     }), /*#__PURE__*/React.createElement("p", {
       className: "ef-matrix__empty"
@@ -12187,6 +12248,7 @@ const FeatureMatrix = React.forwardRef(function FeatureMatrix({
   return /*#__PURE__*/React.createElement("div", _extends({}, rest, {
     ref: ref,
     "data-slot": "feature-matrix",
+    "data-size": size === 'compact' ? 'compact' : undefined,
     className: root
   }), switchable ? /*#__PURE__*/React.createElement("fieldset", {
     className: "ef-matrix__switch",
@@ -12219,14 +12281,28 @@ const FeatureMatrix = React.forwardRef(function FeatureMatrix({
     className: "ef-matrix__table"
   }, /*#__PURE__*/React.createElement("caption", {
     className: "ef-matrix__sr"
-  }, label), /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", {
+  }, label), runs ? /*#__PURE__*/React.createElement("colgroup", null, /*#__PURE__*/React.createElement("col", null)) : null, runs ? runs.map((r, n) => /*#__PURE__*/React.createElement("colgroup", {
+    key: n,
+    span: r.span
+  })) : null, /*#__PURE__*/React.createElement("thead", null, runs ? /*#__PURE__*/React.createElement("tr", {
+    className: "ef-matrix__groups"
+  }, /*#__PURE__*/React.createElement("td", null), runs.map((r, n) => r.label != null ? /*#__PURE__*/React.createElement("th", {
+    key: n,
+    scope: "colgroup",
+    colSpan: r.span,
+    "data-state": r.state
+  }, r.label) : /*#__PURE__*/React.createElement("td", {
+    key: n,
+    colSpan: r.span
+  }))) : null, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", {
     scope: "col"
   }, /*#__PURE__*/React.createElement("span", {
     className: "ef-matrix__sr"
   }, text.feature)), plans.map((p, i) => /*#__PURE__*/React.createElement("th", {
     scope: "col",
     key: p.id ?? i,
-    "data-plan": i
+    "data-plan": i,
+    "data-state": p.state
   }, /*#__PURE__*/React.createElement("span", {
     className: "ef-matrix__name"
   }, p.name), p.note ? /*#__PURE__*/React.createElement("span", {
@@ -12251,7 +12327,8 @@ const FeatureMatrix = React.forwardRef(function FeatureMatrix({
     value: f.values?.[p.id],
     plan: i,
     text: text,
-    lang: lang
+    lang: lang,
+    compact: size === 'compact'
   })))))))));
 });
 Object.assign(__ds_scope, { FeatureMatrix });
@@ -12357,7 +12434,10 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 // Each group and each item skips its own style, layout and paint while it is off screen (content-visibility:auto). A
 // group's placeholder height is its rows (--ef-integrations-rows, from its item count and the column count) times the
 // height of a row measured on a group already drawn (--ef-integrations-row), and is replaced by the real size once drawn.
-// A Coming soon item says so in words (Badge variant="soon") and takes a dashed edge; it is never faded.
+// A Coming soon item says so in words (Badge variant="soon"); it is never faded. A dashed edge is the consumer's call
+// (`edge: 'dashed'` on the item), for a tile that stands for more than one thing.
+// A group card is drawn whole (content-visibility:visible): its head, line and padding are not in the row estimate a
+// skipped group takes, so an estimated card would end above its last row. Cards are few; the skip matters for long lists.
 const CSS = `
 .ef-integrations{display:flex;flex-direction:column;gap:var(--space-6);color:var(--text-primary)}
 .ef-integrations__bar{display:flex;flex-direction:column;gap:var(--space-4)}
@@ -12380,6 +12460,10 @@ const CSS = `
 @media (forced-colors:active){.ef-integrations__chip:has(input:checked){border-color:Highlight;outline:2px solid Highlight}}
 /* The focused radio cannot be seen, so its ring is on the label; the clear outline is the ring forced colours draw. */
 .ef-integrations__chip:has(input:focus-visible){outline:2px solid transparent;box-shadow:var(--focus-ring)}
+.ef-integrations__bar[data-inline]{flex-direction:row;flex-wrap:wrap;align-items:flex-end;gap:var(--space-3) var(--space-4)}
+.ef-integrations__bar[data-inline]>.ef-field{flex:0 1 20rem}
+.ef-integrations__bar[data-inline]>.ef-integrations__chips{flex:1 1 20rem}
+.ef-integrations__break{flex-basis:100%;height:0}
 .ef-integrations__count{margin:0;font-size:var(--text-sm);color:var(--text-secondary);font-variant-numeric:tabular-nums}
 .ef-integrations__sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .ef-integrations__group{display:flex;flex-direction:column;gap:var(--space-3);content-visibility:auto;contain-intrinsic-block-size:auto calc(var(--ef-integrations-rows,6) * var(--ef-integrations-row,5.5rem) + 3rem)}
@@ -12391,12 +12475,12 @@ const CSS = `
    does not restyle every item in it. The negative margin takes back the gap the empty box would leave. */
 .ef-integrations__group[hidden]{display:flex;content-visibility:hidden;contain-intrinsic-block-size:0;block-size:0;margin-block-start:calc(-1 * var(--space-6));overflow:hidden}
 .ef-integrations__tile{display:flex;align-items:flex-start;gap:var(--space-3);width:100%;min-width:0;padding:var(--space-3) var(--space-4);border:1px solid var(--border-default);border-radius:var(--radius-md-minus);background:var(--surface-card);color:var(--text-primary);text-decoration:none;transition:border-color var(--dur-fast) var(--ease-enter),background-color var(--dur-fast) var(--ease-enter)}
-.ef-integrations__tile[data-state="soon"]{border-style:dashed;border-color:var(--border-strong);background:transparent}
+.ef-integrations__tile[data-edge="dashed"]{border-style:dashed;border-color:var(--border-strong);background:transparent}
 @media (hover:hover){a.ef-integrations__tile:hover{border-color:var(--border-hover);background:var(--surface-subtle);color:var(--text-primary)}}
 a.ef-integrations__tile:active{background:var(--state-pressed)}
 a.ef-integrations__tile:focus-visible{outline:2px solid transparent;box-shadow:var(--focus-ring)}
 .ef-integrations__mark{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--control-h-md-plus);height:var(--control-h-md-plus);border-radius:var(--radius-sm);background:var(--surface-subtle);color:var(--text-secondary)}
-.ef-integrations__mark[data-mark="glyph"]{background:var(--accent-subtle);color:var(--accent-subtle-fg)}
+.ef-integrations__mark[data-mark="glyph"]{color:var(--text-primary)}
 .ef-integrations__mark img{display:block;width:28px;height:28px;object-fit:contain}
 .ef-integrations__text{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-1);min-width:0;padding-block:var(--space-0-5)}
 .ef-integrations__name{font-size:var(--text-md);font-weight:var(--weight-semibold);line-height:var(--leading-snug);overflow-wrap:anywhere}
@@ -12405,6 +12489,77 @@ a.ef-integrations__tile:focus-visible{outline:2px solid transparent;box-shadow:v
 .ef-integrations__empty{display:flex;flex-direction:column;align-items:center;gap:var(--space-3);padding:var(--space-10) var(--space-6);border:1px dashed var(--border-strong);border-radius:var(--radius-md);text-align:center;color:var(--text-secondary)}
 .ef-integrations__empty>[data-slot="icon"]{color:var(--text-muted)}
 .ef-integrations__empty p{margin:0;max-width:var(--container-text);overflow-wrap:anywhere}
+/* Layout. The root is a size container; from 64rem across, a grid with the columns prop holds its tracks, groups side by side
+   (arrange="side") take the span of a group and each item the itemSpan of its group. Narrower, groups stack and items flow. */
+.ef-integrations{container-type:inline-size;inline-size:100%}
+.ef-integrations__groups{display:flex;flex-direction:column;gap:var(--space-6)}
+.ef-integrations__glabel{display:flex;align-items:center;gap:var(--space-2);margin:0;font-size:var(--text-md);font-weight:var(--weight-medium);line-height:var(--leading-snug);color:var(--text-secondary);overflow-wrap:anywhere}
+.ef-integrations__glabel>[data-slot="icon"]{flex:none}
+@container (min-width:64rem){
+  .ef-integrations[data-columns] .ef-integrations__list{grid-template-columns:repeat(var(--ef-ig-span,var(--ef-ig-cols)),minmax(0,1fr))}
+  .ef-integrations[data-arrange="side"] .ef-integrations__groups{display:grid;grid-template-columns:repeat(var(--ef-ig-cols),minmax(0,1fr));gap:var(--space-8) var(--space-3);align-items:stretch}
+  .ef-integrations[data-arrange="side"] .ef-integrations__group{grid-column:span var(--ef-ig-span,var(--ef-ig-cols))}
+  .ef-integrations[data-arrange="side"] .ef-integrations__group[hidden]{display:none}
+  .ef-integrations[data-columns] .ef-integrations__item{grid-column:span var(--ef-ig-item,1)}
+}
+/* Under 64rem a wide item (itemSpan 2 or more) takes two of the flowing tracks, and the whole row under 40rem. */
+@container (max-width:63.99rem){.ef-integrations__item[data-item-span]:not([data-item-span="1"]){grid-column:span 2}}
+@container (max-width:40rem){.ef-integrations__item[data-item-span]:not([data-item-span="1"]){grid-column:1/-1}}
+/* A vertical tile (tile="stack"): the mark on top, then the name, the badge and the note. */
+.ef-integrations[data-tile="stack"] .ef-integrations__list{grid-template-columns:repeat(auto-fill,minmax(min(100%,8.5rem),1fr))}
+.ef-integrations[data-tile="stack"] .ef-integrations__item{contain-intrinsic-block-size:auto 12rem}
+.ef-integrations[data-tile="stack"] .ef-integrations__tile{flex-direction:column;gap:var(--space-3);height:100%;padding:var(--space-4);border-radius:var(--radius-lg)}
+.ef-integrations[data-tile="stack"] .ef-integrations__mark{width:var(--control-h-lg);height:var(--control-h-lg);border-radius:var(--radius-full)}
+.ef-integrations[data-tile="stack"] .ef-integrations__text{gap:var(--space-2);padding:0}
+.ef-integrations[data-tile="stack"] .ef-integrations__text>.ef-badge{margin:0}
+/* A list row (tile="list"): the state glyph, the name and its code line, the badge at the end; no box. */
+.ef-integrations[data-tile="list"] .ef-integrations__list{grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:var(--space-5) var(--space-6)}
+.ef-integrations[data-tile="list"] .ef-integrations__item{contain-intrinsic-block-size:auto 2.75rem}
+.ef-integrations[data-tile="list"] .ef-integrations__tile{flex-wrap:wrap;gap:var(--space-1) var(--space-2-5);padding:0;border:0;border-radius:0;background:transparent;color:inherit}
+.ef-integrations[data-tile="list"] .ef-integrations__state{display:inline-flex;flex:none;margin-block-start:var(--space-0-5)}
+.ef-integrations[data-tile="list"] .ef-integrations__tile[data-state="available"] .ef-integrations__state{color:var(--status-success-text)}
+.ef-integrations[data-tile="list"] .ef-integrations__text{flex:1 1 8rem;gap:var(--space-0-5);padding:0}
+.ef-integrations[data-tile="list"] .ef-integrations__name{font-size:var(--text-sm)}
+.ef-integrations[data-tile="list"] .ef-integrations__tile>.ef-badge{margin-inline-start:auto}
+.ef-integrations__code{font-family:var(--font-mono);font-size:var(--text-xs);line-height:var(--leading-normal);color:var(--text-secondary);overflow-wrap:anywhere}
+.ef-integrations__item--more .ef-integrations__state{color:inherit}
+/* An available item tinted (tint): the success ground and edge, its mark on the card surface. */
+.ef-integrations[data-tint] .ef-integrations__tile[data-state="available"]{border-color:var(--status-success-border);background:var(--status-success-bg)}
+.ef-integrations[data-tint] .ef-integrations__tile[data-state="available"] .ef-integrations__mark{background:var(--surface-card);box-shadow:inset 0 0 0 1px var(--border-default)}
+/* A badge with its glyph (badgeIcons): Coming soon on the sunken ground, Available in the success ink. */
+.ef-integrations .ef-integrations__badge-soon{border-color:transparent;background:var(--surface-sunken);color:var(--text-secondary);font-weight:var(--weight-medium)}
+.ef-integrations .ef-integrations__badge-on{background:transparent;padding-inline:0}
+/* A group as a card (groupStyle="card"): its own surface or tone, its glyph on a disc, its count, a line on what it holds. */
+.ef-integrations__group--card{content-visibility:visible;contain-intrinsic-block-size:none;gap:var(--space-5);padding:var(--space-8);border:1px solid var(--border-default);border-radius:var(--radius-xl);background:var(--surface-card);color:var(--text-primary)}
+.ef-integrations__ghead{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-3)}
+.ef-integrations__disc{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--control-h-xl);height:var(--control-h-xl);border-radius:var(--radius-full);background:var(--surface-subtle);color:var(--text-secondary)}
+.ef-integrations__gtitle{display:flex;flex-direction:column;gap:var(--space-2)}
+.ef-integrations__group--card .ef-integrations__heading{font-size:var(--text-xl)}
+.ef-integrations__gline{margin:0;font-size:var(--text-sm);line-height:var(--leading-normal);color:var(--text-secondary);overflow-wrap:anywhere}
+.ef-integrations__group--card .ef-integrations__list{align-content:start}
+.ef-integrations__group[data-tone="cocoa"]{border-color:var(--tone-cocoa-outline);background:var(--tone-cocoa-fill);color:var(--tone-cocoa-on-fill)}
+.ef-integrations__group[data-tone="cocoa"] .ef-integrations__disc{background:var(--tone-cocoa-disc);color:var(--tone-cocoa-on-disc)}
+.ef-integrations__group[data-tone="cocoa"] :is(.ef-integrations__gline,.ef-integrations__code){color:var(--tone-cocoa-muted)}
+.ef-integrations__group[data-tone="cocoa"] .ef-integrations__tile[data-state="available"] .ef-integrations__state{color:inherit}
+.ef-integrations__group[data-tone="cocoa"] .ef-badge--soon{border-color:var(--tone-cocoa-edge);color:var(--tone-cocoa-on-fill)}
+.ef-integrations__group[data-tone="copper"]{border-color:var(--tone-copper-outline);background:var(--tone-copper-fill);color:var(--tone-copper-on-fill)}
+.ef-integrations__group[data-tone="copper"] .ef-integrations__disc{background:var(--tone-copper-disc);color:var(--tone-copper-on-disc)}
+.ef-integrations__group[data-tone="copper"] :is(.ef-integrations__gline,.ef-integrations__code){color:var(--tone-copper-muted)}
+.ef-integrations__group[data-tone="copper"] .ef-integrations__tile[data-state="available"] .ef-integrations__state{color:inherit}
+.ef-integrations__group[data-tone="copper"] .ef-badge--soon{border-color:var(--tone-copper-edge);color:var(--tone-copper-on-fill)}
+.ef-integrations__group[data-tone="sand"]{border-color:var(--tone-sand-outline);background:var(--tone-sand-fill);color:var(--tone-sand-on-fill)}
+.ef-integrations__group[data-tone="sand"] .ef-integrations__disc{background:var(--tone-sand-disc);color:var(--tone-sand-on-disc)}
+.ef-integrations__group[data-tone="sand"] :is(.ef-integrations__gline,.ef-integrations__code){color:var(--tone-sand-muted)}
+.ef-integrations__group[data-tone="sand"] .ef-integrations__tile[data-state="available"] .ef-integrations__state{color:inherit}
+.ef-integrations__group[data-tone="sand"] .ef-badge--soon{border-color:var(--tone-sand-edge);color:var(--tone-sand-on-fill)}
+.ef-integrations__group[data-tone="olive"]{border-color:var(--tone-olive-outline);background:var(--tone-olive-fill);color:var(--tone-olive-on-fill)}
+.ef-integrations__group[data-tone="olive"] .ef-integrations__disc{background:var(--tone-olive-disc);color:var(--tone-olive-on-disc)}
+.ef-integrations__group[data-tone="olive"] :is(.ef-integrations__gline,.ef-integrations__code){color:var(--tone-olive-muted)}
+.ef-integrations__group[data-tone="olive"] .ef-integrations__tile[data-state="available"] .ef-integrations__state{color:inherit}
+.ef-integrations__group[data-tone="olive"] .ef-badge--soon{border-color:var(--tone-olive-edge);color:var(--tone-olive-on-fill)}
+.ef-integrations[data-columns="1"]{--ef-ig-cols:1}.ef-integrations[data-columns="2"]{--ef-ig-cols:2}.ef-integrations[data-columns="3"]{--ef-ig-cols:3}.ef-integrations[data-columns="4"]{--ef-ig-cols:4}.ef-integrations[data-columns="5"]{--ef-ig-cols:5}.ef-integrations[data-columns="6"]{--ef-ig-cols:6}.ef-integrations[data-columns="7"]{--ef-ig-cols:7}.ef-integrations[data-columns="8"]{--ef-ig-cols:8}.ef-integrations[data-columns="9"]{--ef-ig-cols:9}.ef-integrations[data-columns="10"]{--ef-ig-cols:10}.ef-integrations[data-columns="11"]{--ef-ig-cols:11}.ef-integrations[data-columns="12"]{--ef-ig-cols:12}
+.ef-integrations__group[data-span="1"]{--ef-ig-span:1}.ef-integrations__group[data-span="2"]{--ef-ig-span:2}.ef-integrations__group[data-span="3"]{--ef-ig-span:3}.ef-integrations__group[data-span="4"]{--ef-ig-span:4}.ef-integrations__group[data-span="5"]{--ef-ig-span:5}.ef-integrations__group[data-span="6"]{--ef-ig-span:6}.ef-integrations__group[data-span="7"]{--ef-ig-span:7}.ef-integrations__group[data-span="8"]{--ef-ig-span:8}.ef-integrations__group[data-span="9"]{--ef-ig-span:9}.ef-integrations__group[data-span="10"]{--ef-ig-span:10}.ef-integrations__group[data-span="11"]{--ef-ig-span:11}.ef-integrations__group[data-span="12"]{--ef-ig-span:12}
+.ef-integrations__item[data-item-span="1"]{--ef-ig-item:1}.ef-integrations__item[data-item-span="2"]{--ef-ig-item:2}.ef-integrations__item[data-item-span="3"]{--ef-ig-item:3}.ef-integrations__item[data-item-span="4"]{--ef-ig-item:4}.ef-integrations__item[data-item-span="5"]{--ef-ig-item:5}.ef-integrations__item[data-item-span="6"]{--ef-ig-item:6}.ef-integrations__item[data-item-span="7"]{--ef-ig-item:7}.ef-integrations__item[data-item-span="8"]{--ef-ig-item:8}.ef-integrations__item[data-item-span="9"]{--ef-ig-item:9}.ef-integrations__item[data-item-span="10"]{--ef-ig-item:10}.ef-integrations__item[data-item-span="11"]{--ef-ig-item:11}.ef-integrations__item[data-item-span="12"]{--ef-ig-item:12}
 @media (prefers-reduced-motion:reduce){.ef-integrations__chip,.ef-integrations__tile{transition:none}}
 `;
 const LABELS = {
@@ -12417,7 +12572,14 @@ const LABELS = {
     noneInGroup: 'Nothing in this group matches.',
     reset: 'Show all',
     empty: 'Nothing to show yet.',
-    other: 'Other'
+    other: 'Other',
+    available: 'Available',
+    availableNow: 'Available now',
+    soon: 'Coming soon',
+    'count.one': '{count} available',
+    'count.other': '{count} available',
+    more: 'And many more',
+    placeholder: ''
   },
   id: {
     search: 'Saring menurut nama',
@@ -12428,11 +12590,20 @@ const LABELS = {
     noneInGroup: 'Tidak ada yang cocok di kelompok ini.',
     reset: 'Tampilkan semua',
     empty: 'Belum ada yang ditampilkan.',
-    other: 'Lainnya'
+    other: 'Lainnya',
+    available: 'Tersedia',
+    availableNow: 'Tersedia sekarang',
+    soon: 'Segera hadir',
+    'count.other': '{count} tersedia',
+    more: 'Dan masih banyak lagi',
+    placeholder: ''
   }
 };
 // The All choice: a value no group id can equal. The radio buttons carry their position, never this value.
 const ALL = Symbol('all');
+// The two state choices (filter.states): only the available items, or only the Coming soon ones.
+const ON = Symbol('available');
+const SOON = Symbol('soon');
 // How long the count waits after the last keystroke before it is announced, so a screen reader hears one number.
 const ANNOUNCE_MS = 500;
 
@@ -12488,34 +12659,150 @@ function Mark({
   }));
 }
 
+// The badge of a state. `badgeIcons` draws the glyph inside it: Coming soon on the sunken ground, Available in the
+// success ink. Without it Coming soon is the outline mark of Badge variant="soon" and Available is the success tint.
+function StateBadge({
+  soon,
+  text,
+  lang,
+  icons
+}) {
+  if (soon) {
+    if (!icons) return /*#__PURE__*/React.createElement(__ds_scope.Badge, {
+      variant: "soon",
+      lang: lang
+    });
+    return /*#__PURE__*/React.createElement(__ds_scope.Badge, {
+      variant: "soon",
+      lang: lang,
+      className: "ef-integrations__badge-soon"
+    }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
+      name: __ds_scope.clockGlyph,
+      size: 12,
+      "data-icon": "inline-start"
+    }), text.soon);
+  }
+  return /*#__PURE__*/React.createElement(__ds_scope.Badge, {
+    variant: "success",
+    className: icons ? 'ef-integrations__badge-on' : undefined
+  }, icons ? /*#__PURE__*/React.createElement(__ds_scope.Icon, {
+    name: __ds_scope.checkGlyph,
+    size: 12,
+    "data-icon": "inline-start"
+  }) : null, text.available);
+}
+
 // `data-i` is the item's place in `items`: the filter finds the item's element by it. React never sets `hidden`.
 const Tile = React.memo(function Tile({
   item,
   at,
-  lang
+  lang,
+  look,
+  text
 }) {
   const soon = item.state === 'soon';
   const Root = item.href ? 'a' : 'div';
+  const badge = soon || look.states === 'both' ? /*#__PURE__*/React.createElement(StateBadge, {
+    soon: soon,
+    text: text,
+    lang: lang,
+    icons: look.badgeIcons
+  }) : null;
+  const list = look.tile === 'list';
   return /*#__PURE__*/React.createElement("li", {
     className: "ef-integrations__item",
-    "data-i": at
+    "data-i": at,
+    "data-item-span": look.itemSpan
   }, /*#__PURE__*/React.createElement(Root, {
     className: "ef-integrations__tile",
     href: item.href,
-    "data-state": soon ? 'soon' : 'available'
-  }, /*#__PURE__*/React.createElement(Mark, {
+    "data-state": soon ? 'soon' : 'available',
+    "data-edge": item.edge
+  }, list ? /*#__PURE__*/React.createElement("span", {
+    className: "ef-integrations__state",
+    "aria-hidden": "true"
+  }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
+    name: item.mark && typeof item.mark !== 'object' ? item.mark : soon ? __ds_scope.clockGlyph : __ds_scope.circleCheckGlyph,
+    size: 16
+  })) : /*#__PURE__*/React.createElement(Mark, {
     mark: item.mark
   }), /*#__PURE__*/React.createElement("span", {
     className: "ef-integrations__text"
   }, /*#__PURE__*/React.createElement("span", {
     className: "ef-integrations__name"
-  }, item.name), item.note ? /*#__PURE__*/React.createElement("span", {
+  }, item.name), item.code ? /*#__PURE__*/React.createElement("code", {
+    className: "ef-integrations__code"
+  }, item.code) : null, !list && look.tile === 'stack' ? badge : null, item.note ? /*#__PURE__*/React.createElement("span", {
     className: "ef-integrations__note"
-  }, item.note) : null, soon ? /*#__PURE__*/React.createElement(__ds_scope.Badge, {
-    variant: "soon",
-    lang: lang
-  }) : null)));
+  }, item.note) : null, !list && look.tile !== 'stack' ? badge : null), list ? badge : null));
 });
+
+// The last row of a group that says more of its kind is on the way: one line, a plus and Coming soon. It is no item:
+// the filter shows it with its group and hides it only when the choice is Available.
+function MoreRow({
+  text,
+  lang,
+  look
+}) {
+  return /*#__PURE__*/React.createElement("li", {
+    className: "ef-integrations__item ef-integrations__item--more",
+    "data-more": "",
+    "data-item-span": look.itemSpan
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "ef-integrations__tile",
+    "data-state": "soon"
+  }, look.tile === 'list' ? /*#__PURE__*/React.createElement("span", {
+    className: "ef-integrations__state",
+    "aria-hidden": "true"
+  }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
+    name: __ds_scope.plusGlyph,
+    size: 16
+  })) : /*#__PURE__*/React.createElement(Mark, {
+    mark: __ds_scope.plusGlyph
+  }), /*#__PURE__*/React.createElement("span", {
+    className: "ef-integrations__text"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "ef-integrations__name"
+  }, text.more), look.tile === 'list' ? null : /*#__PURE__*/React.createElement(StateBadge, {
+    soon: true,
+    text: text,
+    lang: lang,
+    icons: look.badgeIcons
+  })), look.tile === 'list' ? /*#__PURE__*/React.createElement(StateBadge, {
+    soon: true,
+    text: text,
+    lang: lang,
+    icons: look.badgeIcons
+  }) : null));
+}
+
+/** The count badge of a card: how many of its items are available, or Coming soon when none is. */
+function CountBadge({
+  items,
+  indexes,
+  text,
+  lang,
+  icons
+}) {
+  const on = indexes.filter(i => items[i].state !== 'soon').length;
+  if (on === 0) return /*#__PURE__*/React.createElement(StateBadge, {
+    soon: true,
+    text: text,
+    lang: lang,
+    icons: icons
+  });
+  let rule = 'other';
+  try {
+    rule = new Intl.PluralRules(lang).select(on);
+  } catch {
+    // a tag the browser does not know: the other form
+  }
+  return /*#__PURE__*/React.createElement(__ds_scope.Badge, {
+    variant: "success"
+  }, fill(text[`count.${rule}`] ?? text['count.other'], {
+    count: numberFormat(lang)(on)
+  }));
+}
 
 // The list is its own memoised part with no filter among its props: typing re-renders the field, the buttons and the
 // count, never the items.
@@ -12526,38 +12813,84 @@ const ItemList = React.memo(function ItemList({
   lang,
   uid,
   label,
-  Heading
+  Heading,
+  look,
+  text
 }) {
-  const tiles = indexes => indexes.map(i => /*#__PURE__*/React.createElement(Tile, {
+  const tiles = (indexes, itemSpan) => indexes.map(i => /*#__PURE__*/React.createElement(Tile, {
     key: items[i].id ?? `${items[i].group ?? ''}\u0000${items[i].name}\u0000${i}`,
     item: items[i],
     at: i,
-    lang: lang
+    lang: lang,
+    look: itemSpan === look.itemSpan ? look : {
+      ...look,
+      itemSpan
+    },
+    text: text
   }));
   if (!sections) {
     return /*#__PURE__*/React.createElement("ul", {
       className: "ef-integrations__list",
       "aria-label": label
-    }, tiles(indexed.get('')));
+    }, tiles(indexed.get(''), look.itemSpan));
   }
-  return sections.map((g, n) => {
+  const card = look.groupStyle === 'card';
+  const groups = sections.map((g, n) => {
     const indexes = indexed.get(g.id);
-    return /*#__PURE__*/React.createElement("section", {
-      className: "ef-integrations__group",
-      key: g.id,
-      "data-count": indexes.length
-    }, /*#__PURE__*/React.createElement(Heading, {
+    const id = `${uid}h${n}`;
+    const heading = look.groupStyle === 'label' ? /*#__PURE__*/React.createElement(Heading, {
+      className: "ef-integrations__glabel",
+      id: id
+    }, g.icon ? /*#__PURE__*/React.createElement(__ds_scope.Icon, {
+      name: g.icon,
+      size: 16
+    }) : null, g.label) : /*#__PURE__*/React.createElement(Heading, {
       className: "ef-integrations__heading",
-      id: `${uid}h${n}`
-    }, g.label), /*#__PURE__*/React.createElement("ul", {
+      id: id
+    }, g.label);
+    return /*#__PURE__*/React.createElement("section", {
+      className: `ef-integrations__group${card ? ' ef-integrations__group--card' : ''}`,
+      key: g.id,
+      "data-count": indexes.length,
+      "data-span": g.span,
+      "data-tone": card ? g.tone : undefined
+    }, card ? /*#__PURE__*/React.createElement("div", {
+      className: "ef-integrations__gtitle"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "ef-integrations__ghead"
+    }, g.icon ? /*#__PURE__*/React.createElement("span", {
+      className: "ef-integrations__disc",
+      "aria-hidden": "true"
+    }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
+      name: g.icon,
+      size: 20
+    })) : /*#__PURE__*/React.createElement("span", null), look.groupCount ? /*#__PURE__*/React.createElement(CountBadge, {
+      items: items,
+      indexes: indexes,
+      text: text,
+      lang: lang,
+      icons: look.badgeIcons
+    }) : null), heading, g.description ? /*#__PURE__*/React.createElement("p", {
+      className: "ef-integrations__gline"
+    }, g.description) : null) : heading, /*#__PURE__*/React.createElement("ul", {
       className: "ef-integrations__list",
-      "aria-labelledby": `${uid}h${n}`
-    }, tiles(indexes)));
+      "aria-labelledby": id
+    }, tiles(indexes, g.itemSpan ?? look.itemSpan), g.more ? /*#__PURE__*/React.createElement(MoreRow, {
+      text: text,
+      lang: lang,
+      look: {
+        ...look,
+        itemSpan: g.itemSpan ?? look.itemSpan
+      }
+    }) : null));
   });
+  return /*#__PURE__*/React.createElement("div", {
+    className: "ef-integrations__groups"
+  }, groups);
 });
 function groupsOf(items, groups, other) {
   const out = (groups || []).map(g => ({
-    id: g.id,
+    ...g,
     label: g.label ?? g.id
   }));
   const known = new Set(out.map(g => g.id));
@@ -12578,6 +12911,15 @@ const IntegrationGrid = React.forwardRef(function IntegrationGrid({
   groups,
   label,
   filter = true,
+  columns,
+  arrange = 'stack',
+  groupStyle = 'heading',
+  tile = 'row',
+  itemSpan,
+  states = 'soon',
+  tint = false,
+  badgeIcons = false,
+  groupCount = false,
   lang = 'en',
   labels,
   as: Heading = 'h3',
@@ -12585,16 +12927,32 @@ const IntegrationGrid = React.forwardRef(function IntegrationGrid({
   ...rest
 }, ref) {
   __ds_scope.injectEfCss('ef-css-integration-grid', CSS);
-  const text = {
+  // One object per language and labels: ItemList is memoized on it, so a new object on every keystroke would draw every
+  // tile again.
+  const text = React.useMemo(() => ({
     ...(LABELS[String(lang).split('-')[0].toLowerCase()] || LABELS.en),
     ...labels
-  };
+  }), [lang, labels]);
   const uid = React.useId();
   const searchRef = React.useRef(null);
   const rootRef = React.useRef(null);
   const radioName = `${uid}g`;
   const [query, setQuery] = React.useState('');
   const [group, setGroup] = React.useState(ALL);
+  const bar = filter === true ? {
+    search: true,
+    groups: true,
+    tallies: true,
+    count: true
+  } : filter || null;
+  const look = React.useMemo(() => ({
+    tile,
+    itemSpan,
+    states,
+    badgeIcons,
+    groupStyle,
+    groupCount
+  }), [tile, itemSpan, states, badgeIcons, groupStyle, groupCount]);
   const deferredQuery = React.useDeferredValue(query);
   const deferredGroup = React.useDeferredValue(group);
   const format = React.useMemo(() => numberFormat(lang), [lang]);
@@ -12607,21 +12965,45 @@ const IntegrationGrid = React.forwardRef(function IntegrationGrid({
     const needle = foldText(deferredQuery).trim();
     const inText = folded.map(f => !needle || f.includes(needle));
     const tally = new Map(sections.map(g => [g.id, 0]));
+    const states = {
+      [ON]: 0,
+      [SOON]: 0
+    };
     let textCount = 0;
-    items.forEach((item, i) => {
-      if (!inText[i]) return;
+    let stateCount = 0;
+    const shown = items.map((item, i) => {
+      if (!inText[i]) return false;
       textCount += 1;
+      const soon = item.state === 'soon';
+      states[soon ? SOON : ON] += 1;
+      if (deferredGroup === ON && soon || deferredGroup === SOON && !soon) return false;
+      stateCount += 1;
       const id = item.group ?? '';
       tally.set(id, tally.get(id) + 1);
+      return true;
     });
-    const count = deferredGroup === ALL ? textCount : tally.get(deferredGroup) ?? 0;
+    const count = deferredGroup === ALL || deferredGroup === ON || deferredGroup === SOON ? stateCount : tally.get(deferredGroup) ?? 0;
+    // An "And many more" row shows with its group while nothing is typed and the choice is not Available.
+    const more = !needle && deferredGroup !== ON;
     return {
-      shown: inText,
+      shown,
       tally,
+      states,
       textCount,
-      count
+      count,
+      more
     };
   }, [items, folded, sections, deferredQuery, deferredGroup]);
+  const choices = React.useMemo(() => [{
+    id: ALL,
+    label: text.all
+  }, ...(bar?.states ? [{
+    id: ON,
+    label: text.availableNow
+  }, {
+    id: SOON,
+    label: text.soon
+  }] : []), ...(bar?.groups !== false && sections.length > 1 ? sections : [])], [bar?.states, bar?.groups, sections, text.all, text.availableNow, text.soon]);
   const countText = fill(text.shown, {
     shown: format(view.count),
     total: format(items.length)
@@ -12676,12 +13058,13 @@ const IntegrationGrid = React.forwardRef(function IntegrationGrid({
     if (!root) return undefined;
     root.querySelectorAll('.ef-integrations__group').forEach((section, n) => {
       const g = sections[n];
-      const hide = deferredGroup !== ALL && deferredGroup !== g.id || view.tally.get(g.id) === 0;
+      const picked = deferredGroup === ALL || deferredGroup === ON || deferredGroup === SOON || deferredGroup === g.id;
+      const hide = !picked || view.tally.get(g.id) === 0 && !(g.more && view.more);
       if (section.hidden !== hide) section.hidden = hide;
     });
     const todo = [];
     for (const li of root.querySelectorAll('.ef-integrations__item')) {
-      const hide = !view.shown[Number(li.dataset.i)];
+      const hide = li.dataset.i === undefined ? !view.more : !view.shown[Number(li.dataset.i)];
       if (li.hidden !== hide) todo.push(li);
     }
     let at = 0;
@@ -12714,8 +13097,7 @@ const IntegrationGrid = React.forwardRef(function IntegrationGrid({
   };
   const onGroup = event => {
     touched.current = true;
-    const at = Number(event.target.value);
-    setGroup(at === 0 ? ALL : sections[at - 1].id);
+    setGroup(choices[Number(event.target.value)].id);
   };
   const reset = () => {
     touched.current = true;
@@ -12741,40 +13123,49 @@ const IntegrationGrid = React.forwardRef(function IntegrationGrid({
       size: 24
     }), /*#__PURE__*/React.createElement("p", null, text.empty)));
   }
-  const nothing = view.count === 0;
+  const nothing = view.count === 0 && !(view.more && sections.some(g => g.more));
+  const tallyOf = id => id === ALL ? view.textCount : id === ON || id === SOON ? view.states[id] : view.tally.get(id);
+  const showChips = choices.length > 1;
   return /*#__PURE__*/React.createElement("div", _extends({}, rest, {
     ref: __ds_scope.mergeRefs(ref, rootRef),
     "data-slot": "integration-grid",
+    "data-columns": columns,
+    "data-arrange": grouped && arrange === 'side' ? 'side' : undefined,
+    "data-tile": tile === 'row' ? undefined : tile,
+    "data-tint": tint ? '' : undefined,
     className: `ef-integrations${className ? ` ${className}` : ''}`
-  }), filter ? /*#__PURE__*/React.createElement("div", {
+  }), bar ? /*#__PURE__*/React.createElement("div", {
     className: "ef-integrations__bar",
     role: "search",
-    "aria-label": label
-  }, /*#__PURE__*/React.createElement(__ds_scope.Input, {
+    "aria-label": label,
+    "data-inline": bar.states ? '' : undefined
+  }, bar.search !== false ? /*#__PURE__*/React.createElement(__ds_scope.Input, {
     ref: searchRef,
     className: "ef-integrations__input",
     type: "search",
     label: text.search,
+    placeholder: text.placeholder || undefined,
     iconLeft: __ds_scope.searchGlyph,
     value: query,
     onChange: onQuery,
     autoComplete: "off",
     spellCheck: false
-  }), grouped && sections.length > 1 ? /*#__PURE__*/React.createElement("fieldset", {
+  }) : null, showChips ? /*#__PURE__*/React.createElement("fieldset", {
     className: "ef-integrations__chips",
     role: "radiogroup",
     "aria-labelledby": `${uid}l`
   }, /*#__PURE__*/React.createElement("legend", {
-    className: "ef-integrations__legend",
+    className: bar.legend === false ? 'ef-integrations__sr' : 'ef-integrations__legend',
     id: `${uid}l`
   }, text.groups), /*#__PURE__*/React.createElement("div", {
     className: "ef-integrations__row"
-  }, [{
-    id: ALL,
-    label: text.all
-  }, ...sections].map((g, at) => /*#__PURE__*/React.createElement("label", {
-    className: "ef-integrations__chip",
+  }, choices.map((g, at) => /*#__PURE__*/React.createElement(React.Fragment, {
     key: at
+  }, bar.states && at === 3 ? /*#__PURE__*/React.createElement("span", {
+    className: "ef-integrations__break",
+    "aria-hidden": "true"
+  }) : null, /*#__PURE__*/React.createElement("label", {
+    className: "ef-integrations__chip"
   }, /*#__PURE__*/React.createElement("input", {
     type: "radio",
     name: radioName,
@@ -12784,12 +13175,12 @@ const IntegrationGrid = React.forwardRef(function IntegrationGrid({
   }), /*#__PURE__*/React.createElement(__ds_scope.Icon, {
     name: __ds_scope.checkGlyph,
     size: 16
-  }), g.label, /*#__PURE__*/React.createElement("span", {
+  }), g.label, bar.tallies !== false ? /*#__PURE__*/React.createElement("span", {
     className: "ef-integrations__tally"
-  }, format(g.id === ALL ? view.textCount : view.tally.get(g.id))))))) : null, /*#__PURE__*/React.createElement("p", {
+  }, format(tallyOf(g.id))) : null))))) : null, bar.count !== false ? /*#__PURE__*/React.createElement("p", {
     className: "ef-integrations__count",
     "aria-hidden": "true"
-  }, countText), /*#__PURE__*/React.createElement("p", {
+  }, countText) : null, /*#__PURE__*/React.createElement("p", {
     className: "ef-integrations__sr",
     role: "status",
     "aria-live": "polite"
@@ -12800,7 +13191,9 @@ const IntegrationGrid = React.forwardRef(function IntegrationGrid({
     lang: lang,
     uid: uid,
     label: label,
-    Heading: Heading
+    Heading: Heading,
+    look: look,
+    text: text
   }), nothing ? /*#__PURE__*/React.createElement("div", {
     className: "ef-integrations__empty"
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
@@ -13176,10 +13569,10 @@ const CSS = `
 .ef-postcard[data-tone="copper"]{padding:var(--space-5);border-radius:var(--radius-lg);background:var(--tone-copper-fill);color:var(--tone-copper-on-fill);border-color:var(--tone-copper-outline);--ef-pc-muted:var(--tone-copper-muted);--ef-pc-disc:var(--tone-copper-disc);--ef-pc-on-disc:var(--tone-copper-on-disc)}
 .ef-postcard[data-tone="sand"]{padding:var(--space-5);border-radius:var(--radius-lg);background:var(--tone-sand-fill);color:var(--tone-sand-on-fill);border-color:var(--tone-sand-outline);--ef-pc-muted:var(--tone-sand-muted);--ef-pc-disc:var(--tone-sand-disc);--ef-pc-on-disc:var(--tone-sand-on-disc)}
 .ef-postcard[data-tone="olive"]{padding:var(--space-5);border-radius:var(--radius-lg);background:var(--tone-olive-fill);color:var(--tone-olive-on-fill);border-color:var(--tone-olive-outline);--ef-pc-muted:var(--tone-olive-muted);--ef-pc-disc:var(--tone-olive-disc);--ef-pc-on-disc:var(--tone-olive-on-disc)}
-.ef-postcard[data-tone="cocoa"] .ef-badge--soon{border-color:var(--tone-cocoa-edge);color:var(--tone-cocoa-on-fill)}
-.ef-postcard[data-tone="copper"] .ef-badge--soon{border-color:var(--tone-copper-edge);color:var(--tone-copper-on-fill)}
-.ef-postcard[data-tone="sand"] .ef-badge--soon{border-color:var(--tone-sand-edge);color:var(--tone-sand-on-fill)}
-.ef-postcard[data-tone="olive"] .ef-badge--soon{border-color:var(--tone-olive-edge);color:var(--tone-olive-on-fill)}
+.ef-postcard[data-tone="cocoa"] .ef-badge--soon,.ef-postcard[data-tone="cocoa"] .ef-badge--soon-quiet{border-color:var(--tone-cocoa-edge);color:var(--tone-cocoa-on-fill)}
+.ef-postcard[data-tone="copper"] .ef-badge--soon,.ef-postcard[data-tone="copper"] .ef-badge--soon-quiet{border-color:var(--tone-copper-edge);color:var(--tone-copper-on-fill)}
+.ef-postcard[data-tone="sand"] .ef-badge--soon,.ef-postcard[data-tone="sand"] .ef-badge--soon-quiet{border-color:var(--tone-sand-edge);color:var(--tone-sand-on-fill)}
+.ef-postcard[data-tone="olive"] .ef-badge--soon,.ef-postcard[data-tone="olive"] .ef-badge--soon-quiet{border-color:var(--tone-olive-edge);color:var(--tone-olive-on-fill)}
 .ef-postcard__head{display:flex;align-items:center;gap:var(--space-2);min-width:0}
 .ef-postcard__disc{display:inline-grid;place-items:center;flex:none;width:var(--control-h-md);height:var(--control-h-md);border-radius:var(--radius-full);background:var(--ef-pc-disc);color:var(--ef-pc-on-disc)}
 .ef-postcard__label{min-width:0;font-weight:var(--weight-semibold);overflow-wrap:anywhere}
@@ -13409,9 +13802,9 @@ const CSS = `
 .ef-section[data-tone="band-dark"] .ef-feature-card:not([data-tone]) .ef-feature-card__icon{border-radius:var(--radius-full);background:color-mix(in oklch,var(--tone-band-dark-muted) 18%,transparent);color:var(--tone-band-dark-muted)}
 .ef-section[data-tone="band-dark"] .ef-feature-card:not([data-tone]) .ef-feature-card__body{color:inherit}
 .ef-section[data-tone="band-dark"] .ef-badge--outline{border-color:var(--tone-band-dark-edge);color:var(--tone-band-dark-on-fill)}
-.ef-section[data-tone="band-dark"] .ef-badge--soon{border-color:var(--tone-band-dark-edge);color:var(--tone-band-dark-on-fill)}
-.ef-section[data-tone="band-strong"] .ef-badge--soon{border-color:var(--tone-band-strong-edge);color:var(--tone-band-strong-on-fill)}
-.ef-section[data-tone="band"] .ef-badge--soon{border-color:var(--text-on-brand-muted);color:var(--text-on-brand)}
+.ef-section[data-tone="band-dark"] .ef-badge--soon,.ef-section[data-tone="band-dark"] .ef-badge--soon-quiet{border-color:var(--tone-band-dark-edge);color:var(--tone-band-dark-on-fill)}
+.ef-section[data-tone="band-strong"] .ef-badge--soon,.ef-section[data-tone="band-strong"] .ef-badge--soon-quiet{border-color:var(--tone-band-strong-edge);color:var(--tone-band-strong-on-fill)}
+.ef-section[data-tone="band"] .ef-badge--soon,.ef-section[data-tone="band"] .ef-badge--soon-quiet{border-color:var(--text-on-brand-muted);color:var(--text-on-brand)}
 .ef-section__inner{width:100%;max-width:var(--container-max);margin-inline:auto;padding-inline:var(--space-6)}
 .ef-section-head{display:flex;flex-direction:column;gap:var(--space-3);overflow-wrap:break-word;max-width:var(--container-text)}
 .ef-section-head[data-align="center"]{margin-inline:auto;text-align:center;align-items:center}

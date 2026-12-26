@@ -209,11 +209,26 @@ BADGE_PAIRS = [
     ("--accent-subtle-fg", ["--accent-subtle"], 4.5, "Badge soon-accent, Badge accent and Badge brand (dark)"),
     # Badge soon is an outline: its words are the ink of whatever holds it, measured on each of those grounds.
     ("--text-primary", SURFACES, 4.5, "Badge soon"),
-    *[(f"--tone-{t}-on-fill", [f"--tone-{t}-fill"], 4.5, f"Badge soon on a {t} card")
+    # Badge soon-quiet is the dashed mark of dense cards and grids: the secondary ink on a plain surface. On a toned card
+    # or band it takes the same ink as Badge soon, measured below.
+    ("--text-secondary", SURFACES, 4.5, "Badge soon-quiet"),
+    *[(f"--tone-{t}-on-fill", [f"--tone-{t}-fill"], 4.5, f"Badge soon and soon-quiet on a {t} card")
       for t in ("cocoa", "copper", "sand", "olive", "peach", "band", "amber")],
-    ("--tone-band-strong-on-fill", ["--tone-band-strong-fill"], 4.5, "Badge soon on the strong band"),
-    ("--tone-band-dark-on-fill", ["--tone-band-dark-fill"], 4.5, "Badge soon on the dark band"),
-    ("--text-on-brand", ["--surface-brand"], 4.5, "Badge soon on the band"),
+    ("--tone-band-strong-on-fill", ["--tone-band-strong-fill"], 4.5, "Badge soon and soon-quiet on the strong band"),
+    ("--tone-band-dark-on-fill", ["--tone-band-dark-fill"], 4.5, "Badge soon and soon-quiet on the dark band"),
+    ("--text-on-brand", ["--surface-brand"], 4.5, "Badge soon and soon-quiet on the band"),
+]
+
+# IntegrationGrid (groupStyle="card", tint): the description and code line of a toned card in its muted ink, the note and
+# the code of a tinted available tile in the secondary ink on the success ground, and a badge glyph pill on the sunken
+# ground. Measured in all four modes; the label starts "IntegrationGrid" (tests/integration-grid.test.jsx).
+INTEGRATION_PAIRS = [
+    *[(f"--tone-{t}-muted", [f"--tone-{t}-fill"], 4.5, f"IntegrationGrid {t} card line and code") for t in ("cocoa", "copper", "sand", "olive")],
+    *[(f"--tone-{t}-on-fill", [f"--tone-{t}-fill"], 4.5, f"IntegrationGrid {t} card words") for t in ("cocoa", "copper", "sand", "olive")],
+    ("--text-secondary", ["--status-success-bg"], 4.5, "IntegrationGrid tinted tile note"),
+    ("--text-primary", ["--status-success-bg"], 4.5, "IntegrationGrid tinted tile name"),
+    ("--status-success-text", ["--status-success-bg", "--surface-card"], 4.5, "IntegrationGrid Available badge"),
+    ("--text-secondary", ["--surface-sunken"], 4.5, "IntegrationGrid Coming soon glyph badge"),
 ]
 
 # Terminal variant="quiet" is a command line on the page: the sunken page ground and the page inks, so it follows the
@@ -276,10 +291,10 @@ failures, unresolved, stale, tolerated, checked = [], [], [], [], 0
 increased_light = {**light, **increased("light")}
 increased_dark = {**dark, **increased("dark")}
 for theme, table, fallback, pairs in (
-    ("light", light, None, PAIRS + EDGE_PAIRS + BADGE_PAIRS + TERMINAL_QUIET_PAIRS),
-    ("dark", dark, light, PAIRS + EDGE_PAIRS + BADGE_PAIRS + TERMINAL_QUIET_PAIRS),
-    ("increased", increased_light, None, EDGE_PAIRS + BADGE_PAIRS + TERMINAL_QUIET_PAIRS),
-    ("increased-dark", increased_dark, light, EDGE_PAIRS + BADGE_PAIRS + TERMINAL_QUIET_PAIRS),
+    ("light", light, None, PAIRS + EDGE_PAIRS + BADGE_PAIRS + TERMINAL_QUIET_PAIRS + INTEGRATION_PAIRS),
+    ("dark", dark, light, PAIRS + EDGE_PAIRS + BADGE_PAIRS + TERMINAL_QUIET_PAIRS + INTEGRATION_PAIRS),
+    ("increased", increased_light, None, EDGE_PAIRS + BADGE_PAIRS + TERMINAL_QUIET_PAIRS + INTEGRATION_PAIRS),
+    ("increased-dark", increased_dark, light, EDGE_PAIRS + BADGE_PAIRS + TERMINAL_QUIET_PAIRS + INTEGRATION_PAIRS),
 ):
     for fg_tok, bg_toks, minimum, label in pairs:
         fg_raw = resolve(fg_tok, table, fallback)

@@ -87,6 +87,7 @@ export function BadgeDemo() {
         <Badge variant="solid">Solid</Badge>
         <Badge variant="brand">Brand</Badge>
         <Badge variant="soon" />
+        <Badge variant="soon-quiet" />
       </div>
       <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
         <Badge variant="success"><Icon name="circle" size={8} strokeWidth={4} data-icon="inline-start" />Live</Badge>
@@ -105,6 +106,7 @@ export function BadgePageDemo() {
       <Badge variant="soon" size="page" />
       <Badge variant="soon-accent" size="page" />
       <Badge variant="soon-accent" size="page" lang="id" />
+      <Badge variant="soon-quiet" size="page" />
       <Badge variant="success" size="page"><Icon name="check" size={12} data-icon="inline-start" />Free</Badge>
       <Badge variant="secondary" size="page">v1.0.0</Badge>
     </div>

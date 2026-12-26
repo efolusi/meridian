@@ -89,7 +89,10 @@ describe('the row-wrap assertion runs between 480 and 559px as well (MD259)', ()
 
 describe('the smoke step that runs the actions-wrap check has a short name (MD259)', () => {
   const lines = workflow.split('\n');
-  const at = lines.findIndex((line) => line.includes('scripts/check_actions_wrap.mjs'));
+  // The step by its run line, then up past its own keys (if, id) to its name, so a new key cannot shift what is read.
+  const run = lines.findIndex((line) => line.includes('scripts/check_actions_wrap.mjs'));
+  let at = run;
+  while (!lines[at - 1].trim().startsWith('- name:')) at -= 1;
   const name = lines[at - 1].replace(/^\s*- name:\s*/, '');
 
   it('is under 130 characters (it was 272)', () => {

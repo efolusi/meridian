@@ -39,13 +39,13 @@ a.ef-feature-card:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-feature-card:not([data-tone]) .ef-feature-card__body{color:var(--text-secondary)}
 .ef-feature-card>.ef-badge{align-self:flex-start}
 .ef-feature-card__head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3)}
-.ef-feature-card[data-tone="cocoa"] .ef-badge--soon{border-color:var(--tone-cocoa-edge);color:var(--tone-cocoa-on-fill)}
-.ef-feature-card[data-tone="copper"] .ef-badge--soon{border-color:var(--tone-copper-edge);color:var(--tone-copper-on-fill)}
-.ef-feature-card[data-tone="sand"] .ef-badge--soon{border-color:var(--tone-sand-edge);color:var(--tone-sand-on-fill)}
-.ef-feature-card[data-tone="olive"] .ef-badge--soon{border-color:var(--tone-olive-edge);color:var(--tone-olive-on-fill)}
-.ef-feature-card[data-tone="peach"] .ef-badge--soon{color:var(--tone-peach-on-fill)}
-.ef-feature-card[data-tone="band"] .ef-badge--soon{color:var(--tone-band-on-fill)}
-.ef-feature-card[data-tone="amber"] .ef-badge--soon{color:var(--tone-amber-on-fill)}
+.ef-feature-card[data-tone="cocoa"] .ef-badge--soon,.ef-feature-card[data-tone="cocoa"] .ef-badge--soon-quiet{border-color:var(--tone-cocoa-edge);color:var(--tone-cocoa-on-fill)}
+.ef-feature-card[data-tone="copper"] .ef-badge--soon,.ef-feature-card[data-tone="copper"] .ef-badge--soon-quiet{border-color:var(--tone-copper-edge);color:var(--tone-copper-on-fill)}
+.ef-feature-card[data-tone="sand"] .ef-badge--soon,.ef-feature-card[data-tone="sand"] .ef-badge--soon-quiet{border-color:var(--tone-sand-edge);color:var(--tone-sand-on-fill)}
+.ef-feature-card[data-tone="olive"] .ef-badge--soon,.ef-feature-card[data-tone="olive"] .ef-badge--soon-quiet{border-color:var(--tone-olive-edge);color:var(--tone-olive-on-fill)}
+.ef-feature-card[data-tone="peach"] .ef-badge--soon,.ef-feature-card[data-tone="peach"] .ef-badge--soon-quiet{color:var(--tone-peach-on-fill)}
+.ef-feature-card[data-tone="band"] .ef-badge--soon,.ef-feature-card[data-tone="band"] .ef-badge--soon-quiet{color:var(--tone-band-on-fill)}
+.ef-feature-card[data-tone="amber"] .ef-badge--soon,.ef-feature-card[data-tone="amber"] .ef-badge--soon-quiet{color:var(--tone-amber-on-fill)}
 .ef-feature-card__cta{display:inline-flex;align-items:center;gap:var(--space-1);margin-top:auto;padding-top:var(--space-3);font-weight:var(--weight-semibold)}
 @media (prefers-reduced-motion:reduce){.ef-feature-card{transition:none}@media (hover:hover){a.ef-feature-card:hover{transform:none}}}
 `;

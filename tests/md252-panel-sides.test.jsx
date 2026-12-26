@@ -76,9 +76,12 @@ describe('the browser check fails a footer that stops wrapping', () => {
     expect(step).toContain('check_actions_wrap.mjs');
     // The step's name and the comment lines right above it (MD259: the name is short, the list of containers is the comment).
     const lines = workflow.split('\n');
-    let from = lines.indexOf(step) - 1;
+    // Walk up from the run line past the step's own keys (name, if) to the comment block above it.
+    let from = lines.indexOf(step);
+    while (!lines[from].trim().startsWith('- name:')) from -= 1;
+    const nameLine = from;
     while (lines[from - 1].trim().startsWith('#')) from -= 1;
-    const name = lines.slice(from, lines.indexOf(step)).join(' ');
+    const name = lines.slice(from, nameLine + 1).join(' ');
     for (const word of [
       'Dialog',
       'Drawer',

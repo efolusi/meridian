@@ -1,6 +1,6 @@
 // Build @efolusi/meridian-icons into packages/icons/dist/.
 //
-// The Lucide-derived icons (plus three brand marks) as a standalone package, for anyone who wants the
+// The Lucide-derived icons (plus two brand marks) as a standalone package, for anyone who wants the
 // raw SVGs without the React components: the SVG files themselves (for design
 // tools and build pipelines), plus a JS index mapping name -> svg string (for
 // programmatic use). Assembled from the same assets/icons/ the umbrella inlines,

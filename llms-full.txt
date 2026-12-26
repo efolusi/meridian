@@ -2048,6 +2048,7 @@ Compact status or category label.
 <Badge variant="warning">Degraded</Badge>
 <Badge variant="soon" />
 <Badge variant="soon-accent" size="page" />
+<Badge variant="soon-quiet" />
 <Badge variant="success" size="page">Free</Badge>
 <Badge asChild variant="link"><a href="/updates">Updates</a></Badge>
 ```
@@ -2064,7 +2065,10 @@ increased-contrast tables. A part of a product that is not built yet keeps its
 place with `variant="soon"`: it says "Coming soon" when it has no children and
 "Segera hadir" with `lang="id"`; a page writes neither itself, and on a toned `FeatureCard`,
 `PostCard` or `Section` band it takes the edge and ink of that tone. `soon-accent` is the same mark filled: the accent tint (`--accent-subtle`), its
-edge and its ink; it keeps that ground and ink on any card or band. Beside a card title, pass either one as the `badge` of a `FeatureCard`.
+edge and its ink; it keeps that ground and ink on any card or band. `soon-quiet` is the same mark for dense cards and
+grids, where many marks sit in one view: a dashed edge, the secondary ink and medium weight, also at `size="page"`; on a
+toned card or band it takes the edge and ink of that tone, as `soon` does. Its words hold 4.5:1 on every surface in
+light, dark and both increased-contrast tables. Beside a card title, pass any of the three as the `badge` of a `FeatureCard`.
 
 On a product page, pass `size="page"` to every badge: 24px tall with semibold words, 10px at the sides
 (`--space-2-5`) and an icon 6px from the words (`--space-1-5`), the badge of the approved product pages. A filled
@@ -2086,8 +2090,10 @@ Compose icons as children with `data-icon="inline-start"` or
  * `accent` is the soft copper tint (`--accent-subtle`). `warning` is the amber status tint (Degraded, Needs attention).
  * `soon` marks a part that is not built yet; it says "Coming soon" when it has no children ("Segera hadir" with `lang="id"`), and takes the ink of the
  * toned card or band that holds it. `soon-accent` is the same mark filled: the accent tint (`--accent-subtle`), its edge and its ink.
+ * `soon-quiet` is the same mark for dense cards and grids: a dashed edge and the secondary ink, medium weight; on a toned card or band it
+ * takes that tone's edge and ink, as `soon` does.
  */
-export type BadgeVariant = 'default' | 'secondary' | 'danger' | 'outline' | 'ghost' | 'link' | 'solid' | 'success' | 'brand' | 'accent' | 'warning' | 'soon' | 'soon-accent';
+export type BadgeVariant = 'default' | 'secondary' | 'danger' | 'outline' | 'ghost' | 'link' | 'solid' | 'success' | 'brand' | 'accent' | 'warning' | 'soon' | 'soon-accent' | 'soon-quiet';
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   /** @default 'default' */
@@ -4037,7 +4043,7 @@ export declare const ToggleGroupItem: React.ForwardRefExoticComponent<ToggleGrou
 
 Group: icons · Source: /components/icons/Icon.jsx · Exports: Icon
 
-Renders one of the 117 glyphs shipped in `assets/icons/` (114 curated Lucide icons plus the `linkedin`, `x-brand` and `github-brand` marks), inheriting `currentColor`. Naming rule: when a Lucide name is taken, the filled brand mark gets a `-brand` suffix: `x` is the close mark and `github` the outline, so the logos are `x-brand` and `github-brand`.
+Renders one of the 117 glyphs shipped in `assets/icons/` (115 curated Lucide icons plus the `x-brand` and `github-brand` marks), inheriting `currentColor`. Naming rule: when a Lucide name is taken, the filled brand mark gets a `-brand` suffix: `x` is the close mark and `github` the outline, so the logos are `x-brand` and `github-brand`.
 
 ```jsx
 <Icon name="arrow-right" />
@@ -4085,6 +4091,7 @@ export type IconName =
   | 'book-open'
   | 'bot'
   | 'brain'
+  | 'briefcase'
   | 'bug'
   | 'calendar'
   | 'chart-candlestick'
@@ -4134,7 +4141,6 @@ export type IconName =
   | 'layout-dashboard'
   | 'life-buoy'
   | 'link'
-  | 'linkedin'
   | 'list-todo'
   | 'loader-circle'
   | 'lock'
@@ -4260,7 +4266,7 @@ On a product's marketing page, use the card tones `cocoa`, `copper`, `sand` and 
 
 A `CodeBlock` or a `Terminal` inside a card of any tone keeps its own dark surface and inks, in light and dark. Such a card takes no `href`: a link around the copy button is not valid. A `Badge` in a card keeps its own width.
 
-A card for a part that is not built yet keeps its place and says so: pass `badge={<Badge variant="soon" size="page" />}` (or `variant="soon-accent"` for the filled mark). The mark sits in a row with the icon, at the end, above the title, and takes the edge and ink of the card tone, or of the `Section` band that holds a plain card. Without `badge` the card draws as before.
+A card for a part that is not built yet keeps its place and says so: pass `badge={<Badge variant="soon" size="page" />}` (or `variant="soon-accent"` for the filled mark, `variant="soon-quiet"` for the dashed mark of a dense grid). The mark sits in a row with the icon, at the end, above the title, and takes the edge and ink of the card tone, or of the `Section` band that holds a plain card. Without `badge` the card draws as before.
 
 ```jsx
 <FeatureCard icon="smartphone" title="Approve from your phone" body="Your phone shows the command; you allow it once." badge={<Badge variant="soon" />} />
@@ -4338,7 +4344,23 @@ Where the matrix is narrower than 40rem it shows one plan at a time beside the f
 <FeatureMatrix label="Bandingkan paket" lang="id" plans={plans} groups={groups} features={features} />
 ```
 
-Highlight no plan as "most popular": the table compares, the page around it recommends. `labels` changes any built-in word (`feature`, `plan`, `yes`, `no`, `empty`).
+Highlight no plan as "most popular": the table compares, the page around it recommends. `labels` changes any built-in word (`feature`, `plan`, `yes`, `no`, `soon`, `empty`).
+
+With many plans, such as channels or integrations side by side, pass `size="compact"`: each column takes the width of its words (4.5rem at least) in smaller type, so 11 plans fit a 75rem page where the default 8rem columns fit 8. A Coming soon cell is then a clock, with "Coming soon" for screen readers; show a legend beside the table for sighted readers (a check, a clock and a dash, with their words).
+
+Group the plans with `planGroups`: give each plan a `group`, and each run of neighbouring plans of one group gets one header cell above their names (a real `th` with `scope="colgroup"`). `state: 'available'` on a plan or a group draws it in the success ink, so what works today stands apart from what is coming; the words still say it, the colour only adds to them.
+
+```jsx
+<FeatureMatrix
+  label="Capabilities by channel" size="compact"
+  planGroups={[{ id: 'on', label: 'Available', state: 'available' }, { id: 'social', label: 'Coming soon: social networks' }]}
+  plans={[
+    { id: 'tg', name: 'Telegram', group: 'on', state: 'available' },
+    { id: 'fb', name: 'Facebook', group: 'social' },
+  ]}
+  features={capabilities}
+/>
+```
 
 ```ts
 export interface FeatureMatrixPlan {
@@ -4348,6 +4370,18 @@ export interface FeatureMatrixPlan {
   name: React.ReactNode;
   /** One short line under the name, such as who it is for. */
   note?: React.ReactNode;
+  /** The `id` of its plan group. Neighbouring plans of one group share a header cell above them. */
+  group?: string;
+  /** `available` draws the name in the success ink, so a page can tell what works today from what is coming. */
+  state?: 'available' | 'soon';
+}
+
+export interface FeatureMatrixPlanGroup {
+  id: string;
+  /** The header over its plans, a real `th scope="colgroup"`. @default id */
+  label?: string;
+  /** `available` draws the header in the success ink with an edge under it. */
+  state?: 'available' | 'soon';
 }
 
 /** `true` is included, `false` or no value is not included, `'soon'` is Coming soon, anything else is a short value shown as it is. */
@@ -4372,7 +4406,7 @@ export interface FeatureMatrixGroup {
   label?: string;
 }
 
-export type FeatureMatrixLabel = 'feature' | 'plan' | 'yes' | 'no' | 'empty';
+export type FeatureMatrixLabel = 'feature' | 'plan' | 'yes' | 'no' | 'soon' | 'empty';
 
 export interface FeatureMatrixProps extends React.HTMLAttributes<HTMLDivElement> {
   /** The columns, in order. Up to eight get the phone switch; more scroll sideways on a phone. */
@@ -4383,6 +4417,10 @@ export interface FeatureMatrixProps extends React.HTMLAttributes<HTMLDivElement>
   groups?: FeatureMatrixGroup[];
   /** The table's caption, read by screen readers; the page shows its own heading. */
   label: string;
+  /** Groups of plans, in a header row above the plan names: each run of neighbouring plans with the same `group` gets one cell. Hidden in the narrow one-plan view. */
+  planGroups?: FeatureMatrixPlanGroup[];
+  /** `compact` sizes each plan column to its words (4.5rem at least, smaller type, tighter padding), so 11 plans fit a 75rem page, and draws a Coming soon cell as a clock with the words for screen readers. `default` gives each plan 8rem at least and a Coming soon badge. @default 'default' */
+  size?: 'default' | 'compact';
   /** Language of the built-in words. `en` and `id` have words; another language uses the English words. @default 'en' */
   lang?: string;
   /** Override the built-in words: `feature` (the first column's header), `plan` (the switch), `yes`, `no`, `empty`. */
@@ -4462,13 +4500,13 @@ Group: marketing · Source: /components/marketing/IntegrationGrid.jsx · Exports
 
 # IntegrationGrid
 
-Use `IntegrationGrid` to show the full scope of a product: every tool, service or integration it works with, built or not, each with its mark, its name, an optional one-line note and its state. An item that is not built yet keeps its place with `state: 'soon'`: it says "Coming soon" in words (in the grid's `lang`) and takes a dashed edge, and is never faded or hidden. For three to six headline features use `FeatureGrid` instead.
+Use `IntegrationGrid` to show the full scope of a product: every tool, service or integration it works with, built or not, each with its mark, its name, an optional one-line note and its state. An item that is not built yet keeps its place with `state: 'soon'`: it says "Coming soon" in words (in the grid's `lang`), and is never faded or hidden. Give an item `edge: 'dashed'` when its tile stands for more than one thing, such as "More job boards". For three to six headline features use `FeatureGrid` instead.
 
 Items sit under a heading per group (`groups` sets the order and the names; `as` sets the heading level). Above them a filter narrows the list: a search field that matches the name, the note and the group, ignoring case and accents, and a row of group buttons (native radio buttons in a fieldset) with the count of each. The number shown is visible and is announced politely once typing settles. When nothing matches, the grid says so with the words typed and offers one button that shows everything again and puts focus back in the field.
 
 The server renders every item. Without JavaScript the filter is hidden (`@media (scripting:none)`) and the whole list shows, so no control is dead. React draws the items once. A filter sets `hidden` on the items already in the page, only on those whose state changes, top of the list first, one batch per frame sized by how fast the last frame drew; a group choice hides whole groups and keeps their drawn state, so showing them again is quick; groups and items off screen skip their layout. `scripts/check_integration_grid_speed.mjs` holds 1000 items to no task over 50 ms on a quiet machine with the CPU slowed six times; on a busy machine it raises the limit by how much slower a fixed calibration runs. At 5000 items, one run on a quiet machine on 2026-12-24 with the CPU slowed six times ran no task over 50 ms either; it is measured by hand (`SIZES=5000`), not held in CI. Product pages list 30 to 100 items.
 
-A mark is a glyph or an icon name, drawn on a tinted square and hidden from screen readers, or an image `{ src, alt }`, drawn at 28 by 28 and loaded lazily. Use the product's own logo files only where you have the right to; pass `alt: ''` when the name beside the logo says the same. Give an item `href` to make the whole tile a link to its docs page.
+A mark is a glyph or an icon name, drawn plain in the ink of the text on a neutral square (a brand glyph such as `x-brand` keeps no product tint) and hidden from screen readers, or an image `{ src, alt }`, drawn at 28 by 28 and loaded lazily. Use the product's own logo files only where you have the right to; Meridian ships no LinkedIn mark, because its brand terms do not allow one in a shared set, so give such an item a neutral glyph such as `briefcase`; pass `alt: ''` when the name beside the logo says the same. Give an item `href` to make the whole tile a link to its docs page.
 
 ```jsx
 <IntegrationGrid
@@ -4486,6 +4524,48 @@ A mark is a glyph or an icon name, drawn on a tinted square and hidden from scre
 ```
 
 Pass `filter={false}` for a short list that needs no filter, and `labels` to change any of the built-in words (`shown` takes `{shown}` and `{total}`, `none` takes `{query}`).
+
+## Layouts
+
+Four props set the look; the defaults are the look above.
+
+| Prop | Values |
+|---|---|
+| `columns` | Tracks across from 64rem of width (1 to 12). Narrower, items flow at their least width. |
+| `arrange` | `stack` (each group under the last) or `side`: groups share the `columns` grid, each taking its `span`, and each item its `itemSpan`. |
+| `groupStyle` | `heading`, `label` (a small label with the group's `icon`) or `card` (its icon on a disc, its `description`, its `tone`, and with `groupCount` "13 available"). |
+| `tile` | `row` (mark beside the words), `stack` (mark on top, then name, badge and note) or `list` (no box: the state glyph, the name, the item's `code` line in mono, the badge at the end). |
+
+`states="both"` gives an available item an "Available" badge, `badgeIcons` draws a clock or a check in each badge, and `tint` gives an available tile the success ground. A group with `more: true` ends with an "And many more" row marked Coming soon. `filter` takes an object to pick the parts of the bar: `states: true` adds "Available now" and "Coming soon" after All, in the same row of choices as the groups; `tallies`, `count` and `legend` hide the numbers, the visible count and the visible legend (the announcement and the legend for screen readers stay).
+
+A short list on eight tracks, groups side by side, vertical tiles, no filter:
+
+```jsx
+<IntegrationGrid
+  label="Where your posts go" filter={false} columns={8} arrange="side" groupStyle="label" tile="stack"
+  states="both" tint badgeIcons
+  groups={[
+    { id: 'social', label: 'Social networks', icon: messageSquareGlyph, span: 8 },
+    { id: 'jobs', label: 'Job boards', icon: listTodoGlyph, span: 6, itemSpan: 2 },
+    { id: 'files', label: 'Files', icon: folderGlyph, span: 2, itemSpan: 2 },
+  ]}
+  items={items}
+/>
+```
+
+Group cards on three tracks, one spanning two, with list rows and a state filter:
+
+```jsx
+<IntegrationGrid
+  label="Find a tool" columns={3} arrange="side" groupStyle="card" tile="list" groupCount
+  filter={{ states: true, tallies: false, count: false, legend: false }}
+  labels={{ search: 'Find a tool', placeholder: 'merge, resize, qr, dns' }}
+  groups={[{ id: 'pdf', label: 'Documents and PDFs', icon: fileTextGlyph, description: 'Merge, split and lock PDFs.', tone: 'cocoa', span: 2, more: true }]}
+  items={[{ name: 'Merge PDFs into one', code: 'document pdf merge', group: 'pdf' }]}
+/>
+```
+
+A card `tone` is one of the marketing card tones (`cocoa`, `copper`, `sand`, `olive`); a product that wants its own colours sets those tone tokens in its theme.
 
 ```ts
 import type { IconSource } from '../icons/Icon.jsx';
@@ -4505,10 +4585,14 @@ export interface IntegrationItem {
   note?: string;
   /** The `id` of its group. Items without one share a group named "Other". */
   group?: string;
-  /** A glyph or icon name drawn on a tinted square, or an image with its alt text. */
+  /** A glyph or icon name drawn plain in the ink of the text on a neutral square, or an image with its alt text drawn as it is. With `tile="list"` a glyph replaces the state glyph. Pass a mark only where you may: Meridian ships no LinkedIn mark; give such an item a neutral glyph such as `briefcase`. */
   mark?: IconSource | IntegrationImageMark;
-  /** `soon` shows "Coming soon" in words (in the grid's `lang`) and a dashed edge; the item keeps its place. @default 'available' */
+  /** A line of code under the name, in the monospace face, such as the command that runs it. Not searched. */
+  code?: string;
+  /** `soon` shows "Coming soon" in words (in the grid's `lang`); the item keeps its place and is never faded. @default 'available' */
   state?: 'available' | 'soon';
+  /** `dashed` draws the tile's edge dashed: for a tile that stands for more than one thing, such as "More job boards". */
+  edge?: 'dashed';
   /** Makes the whole item one link, such as its docs page. */
   href?: string;
 }
@@ -4517,6 +4601,34 @@ export interface IntegrationGroup {
   id: string;
   /** The heading and the filter label of the group. @default id */
   label?: string;
+  /** A glyph beside the heading (`groupStyle="label"`) or on the card's disc (`groupStyle="card"`). */
+  icon?: IconSource;
+  /** One line on what the group holds, under the card's heading (`groupStyle="card"`). */
+  description?: React.ReactNode;
+  /** Tracks of the grid the group takes with `arrange="side"`, and the columns of its own list. @default columns */
+  span?: number;
+  /** Tracks each item of this group takes. @default the grid's itemSpan, 1 */
+  itemSpan?: number;
+  /** The card's fill, from the `--tone-*` tokens (`groupStyle="card"`): `cocoa` and `copper` are dark, `sand` and `olive` light. Without it the card is the card surface. */
+  tone?: 'cocoa' | 'copper' | 'sand' | 'olive';
+  /** Ends the group with an "And many more" row marked Coming soon. */
+  more?: boolean;
+}
+
+/** The parts of the filter bar. `filter={true}` is the search field, the group buttons with their tallies, and the count. */
+export interface IntegrationFilter {
+  /** @default true */
+  search?: boolean;
+  /** One button per group. @default true */
+  groups?: boolean;
+  /** "Available now" and "Coming soon" buttons after All. @default false */
+  states?: boolean;
+  /** The number of matches on each button. @default true */
+  tallies?: boolean;
+  /** The visible "Showing x of y" line; the polite announcement stays. @default true */
+  count?: boolean;
+  /** The visible legend of the buttons; `false` keeps it for screen readers only. @default true */
+  legend?: boolean;
 }
 
 export type IntegrationGridLabel =
@@ -4528,7 +4640,14 @@ export type IntegrationGridLabel =
   | 'noneInGroup'
   | 'reset'
   | 'empty'
-  | 'other';
+  | 'other'
+  | 'available'
+  | 'availableNow'
+  | 'soon'
+  | 'count.one'
+  | 'count.other'
+  | 'more'
+  | 'placeholder';
 
 export interface IntegrationGridProps extends React.HTMLAttributes<HTMLDivElement> {
   items: IntegrationItem[];
@@ -4536,8 +4655,26 @@ export interface IntegrationGridProps extends React.HTMLAttributes<HTMLDivElemen
   groups?: IntegrationGroup[];
   /** Accessible name of the filter (a search landmark), and of the list when there are no groups. */
   label: string;
-  /** Draws the filter: a search field, the group buttons when there are two groups or more, and the count. Without JavaScript the filter is hidden and every item shows. @default true */
-  filter?: boolean;
+  /** Draws the filter: a search field, the group buttons when there are two groups or more, and the count; an object picks the parts. Without JavaScript the filter is hidden and every item shows. @default true */
+  filter?: boolean | IntegrationFilter;
+  /** Tracks across from 64rem of width: the list's columns, or with `arrange="side"` the grid the groups share. Narrower, items flow at their least width. Without it the list fills 15rem tracks. 1 to 12. */
+  columns?: number;
+  /** `side` sets groups side by side on the `columns` grid, each taking its `span`; `stack` sets each under the last. @default 'stack' */
+  arrange?: 'stack' | 'side';
+  /** `heading` is a display heading over each group; `label` a small label with the group's icon; `card` a card with its icon, its count and its description. @default 'heading' */
+  groupStyle?: 'heading' | 'label' | 'card';
+  /** `row` puts the mark beside the words; `stack` puts it on top (name, badge, note under it); `list` is a row with no box: the state glyph, the name, the code line and the badge at the end. @default 'row' */
+  tile?: 'row' | 'stack' | 'list';
+  /** Tracks each item takes, for every group that sets none. @default 1 */
+  itemSpan?: number;
+  /** `both` gives an available item an "Available" badge too. @default 'soon' */
+  states?: 'soon' | 'both';
+  /** Gives an available tile the success ground and edge. @default false */
+  tint?: boolean;
+  /** Draws a glyph in each state badge: a clock in Coming soon on the sunken ground, a check in Available. @default false */
+  badgeIcons?: boolean;
+  /** Shows on each card how many of its items are available ("13 available"), or Coming soon when none is. @default false */
+  groupCount?: boolean;
   /** Language of the built-in words and the number format. `en` and `id` have words; another language uses the English words. @default 'en' */
   lang?: string;
   /** Override the built-in words. `shown` takes `{shown}` and `{total}`, `none` takes `{query}`. */

@@ -16,6 +16,7 @@
 // Optional argv[2] is an installed playwright entrypoint; EXECUTABLE_PATH picks the browser.
 import { readFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
+import { launchOptions } from './chrome_launch.mjs';
 const { chromium } = await import(process.argv[2] || 'playwright');
 const root = new URL('../', import.meta.url).pathname;
 const ORIGIN = 'http://meridian.test';
@@ -172,9 +173,7 @@ const types = {
   '.svg': 'image/svg+xml',
   '.woff2': 'font/woff2',
 };
-const browser = await chromium.launch(
-  process.env.EXECUTABLE_PATH ? { executablePath: process.env.EXECUTABLE_PATH } : {},
-);
+const browser = await chromium.launch(launchOptions());
 let checked = 0;
 const failures = [];
 const skipped = [];
@@ -539,10 +538,7 @@ try {
 
   // a narrowed desktop window with a scrollbar that takes room: the page behind does not shift when the menu opens and locks the scroll.
   // Only where the system draws classic scrollbars (Linux, as in CI); a Mac with overlay scrollbars skips it, and the run says so.
-  const classic = await chromium.launch({
-    ...(process.env.EXECUTABLE_PATH ? { executablePath: process.env.EXECUTABLE_PATH } : {}),
-    ignoreDefaultArgs: ['--hide-scrollbars'],
-  });
+  const classic = await chromium.launch(launchOptions({ ignoreDefaultArgs: ['--hide-scrollbars'] }));
   for (const mode of ['react', 'plain']) {
     const where = `${mode}, 700px desktop window with scrollbars`;
     const { ctx, page, problems } = await start(700, 'light', mode, { touch: false, from: classic });

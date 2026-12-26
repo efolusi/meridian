@@ -1,24 +1,24 @@
 {
   "totals": {
     "@efolusi/meridian": {
-      "bytes": 399427,
-      "gzip": 94400
+      "bytes": 405888,
+      "gzip": 96054
     },
     "icons/IconNames.js": {
-      "bytes": 45727,
-      "gzip": 7024
+      "bytes": 45493,
+      "gzip": 6813
     },
     "dist/base.css": {
       "bytes": 53114,
       "gzip": 12967
     },
     "dist/components.css": {
-      "bytes": 339648,
-      "gzip": 47921
+      "bytes": 353034,
+      "gzip": 50040
     },
     "_ds_bundle.js": {
-      "bytes": 1130141,
-      "gzip": 211051
+      "bytes": 1155068,
+      "gzip": 216781
     }
   },
   "modules": [
@@ -631,10 +631,10 @@
       "exports": [
         "Badge"
       ],
-      "bytes": 1251,
-      "gzip": 691,
-      "css": 4170,
-      "cssGzip": 1073
+      "bytes": 1264,
+      "gzip": 697,
+      "css": 4405,
+      "cssGzip": 1101
     },
     {
       "module": "display/Card.js",
@@ -1348,8 +1348,8 @@
       ],
       "bytes": 3351,
       "gzip": 1542,
-      "css": 4922,
-      "cssGzip": 1189
+      "css": 5327,
+      "cssGzip": 1223
     },
     {
       "module": "marketing/FeatureMatrix.js",
@@ -1357,10 +1357,10 @@
       "exports": [
         "FeatureMatrix"
       ],
-      "bytes": 7792,
-      "gzip": 2808,
-      "css": 10782,
-      "cssGzip": 2508
+      "bytes": 9406,
+      "gzip": 3137,
+      "css": 12747,
+      "cssGzip": 2906
     },
     {
       "module": "marketing/Hero.js",
@@ -1380,10 +1380,10 @@
       "exports": [
         "IntegrationGrid"
       ],
-      "bytes": 20717,
-      "gzip": 6682,
-      "css": 30791,
-      "cssGzip": 6280
+      "bytes": 26634,
+      "gzip": 8041,
+      "css": 41658,
+      "cssGzip": 7893
     },
     {
       "module": "marketing/LanguageSwitch.js",
@@ -1426,8 +1426,8 @@
       ],
       "bytes": 3942,
       "gzip": 1596,
-      "css": 4967,
-      "cssGzip": 1128
+      "css": 5183,
+      "cssGzip": 1151
     },
     {
       "module": "marketing/Reveal.js",
@@ -1449,8 +1449,8 @@
       ],
       "bytes": 1309,
       "gzip": 579,
-      "css": 5816,
-      "cssGzip": 1118
+      "css": 5984,
+      "cssGzip": 1131
     },
     {
       "module": "marketing/SiteFooter.js",
@@ -1625,10 +1625,10 @@
       "exports": [
         "SideNav"
       ],
-      "bytes": 32534,
-      "gzip": 10006,
-      "css": 24551,
-      "cssGzip": 4648
+      "bytes": 32547,
+      "gzip": 10012,
+      "css": 24786,
+      "cssGzip": 4681
     },
     {
       "module": "navigation/Sidebar.js",

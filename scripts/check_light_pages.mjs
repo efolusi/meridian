@@ -29,6 +29,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { PNG } from 'pngjs';
 import pixelmatch from 'pixelmatch';
 import { CAPTURE_CSS, settleForCapture } from './capture_settle.mjs';
+import { launchOptions } from './chrome_launch.mjs';
 
 const require = createRequire(import.meta.url);
 const Babel = require('@babel/standalone');
@@ -230,7 +231,7 @@ pages.set('/light/csp.html', {
 });
 
 const TYPES = { '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.js': 'text/javascript' };
-const browser = await chromium.launch({ executablePath: process.env.EXECUTABLE_PATH || undefined });
+const browser = await chromium.launch(launchOptions());
 const shoot = async (page, url, width, extra) => {
   await page.setViewportSize({ width, height: 900 });
   await page.goto(ORIGIN + url);

@@ -18,11 +18,11 @@
 import * as playwright from 'playwright';
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
+import { launchOptions } from './chrome_launch.mjs';
 
 const require = createRequire(import.meta.url);
 const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const BASE = process.env.BASE || 'http://localhost:8000';
-const EXECUTABLE_PATH = process.env.EXECUTABLE_PATH || '';
 const GROUPS = (process.env.A11Y_GROUPS || 'marketing').split(',').map((g) => g.trim()).filter(Boolean);
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 const BLOCKING = new Set(['serious', 'critical']);
@@ -32,7 +32,7 @@ const VIEWPORTS = [
 ];
 
 const started = Date.now();
-const browser = await playwright.chromium.launch(EXECUTABLE_PATH ? { executablePath: EXECUTABLE_PATH } : {});
+const browser = await playwright.chromium.launch(launchOptions());
 const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
 await page.goto(`${BASE}/site/_smoke.html`, { waitUntil: 'load', timeout: 60000 });
 await page.waitForFunction(() => document.documentElement.getAttribute('data-smoke') !== null, { timeout: 60000 });
