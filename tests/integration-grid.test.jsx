@@ -292,7 +292,9 @@ describe('IntegrationGrid CSS', () => {
       .join(';');
     expect(glyph).toContain('color:var(--text-primary)');
     expect(glyph).not.toMatch(/accent/);
-    expect(rulesOf(css).find((r) => r.selector === '.ef-integrations__mark').body).toContain('background:var(--surface-subtle)');
+    expect(rulesOf(css).find((r) => r.selector === '.ef-integrations__mark').body).toContain(
+      'background:var(--surface-subtle)',
+    );
   });
 
   const rules = rulesOf(cssOf());
