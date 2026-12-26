@@ -59,6 +59,7 @@ const GENERATORS = [
  */
 const GENERATED_PATHS = [
   '_ds_bundle.js',
+  'scripts/size_budget.json',
   'components/runtime/glyphs.jsx',
   'registry.json',
   'registry/icons/_svg.js',
@@ -169,6 +170,10 @@ for (const [cmd, args] of GENERATORS) {
 // The size budget records what the bundle and packages weigh now; --fix records it so the
 // budget and the generated size table move together (tests/check-size.test.mjs). Review the diff.
 if (FIX) {
+  // The budget also measures packages/cli/dist, which no generator above builds.
+  const cli = run('node', ['scripts/build_pkg_cli.mjs'])
+  process.stdout.write(`  ${cli.ok ? 'ok  ' : 'FAIL'} build_pkg_cli.mjs\n`)
+  if (!cli.ok) failures.push(['build_pkg_cli.mjs', cli.output])
   const result = run('node', ['scripts/check_size.mjs', '--update'])
   process.stdout.write(`  ${result.ok ? 'ok  ' : 'FAIL'} check_size.mjs --update\n`)
   if (!result.ok) failures.push(['check_size.mjs --update', result.output])
