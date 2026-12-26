@@ -4043,7 +4043,7 @@ export declare const ToggleGroupItem: React.ForwardRefExoticComponent<ToggleGrou
 
 Group: icons · Source: /components/icons/Icon.jsx · Exports: Icon
 
-Renders one of the 117 glyphs shipped in `assets/icons/` (115 curated Lucide icons plus the `x-brand` and `github-brand` marks), inheriting `currentColor`. Naming rule: when a Lucide name is taken, the filled brand mark gets a `-brand` suffix: `x` is the close mark and `github` the outline, so the logos are `x-brand` and `github-brand`.
+Renders one of the 126 glyphs shipped in `assets/icons/` (123 curated Lucide icons plus the `linkedin`, `x-brand` and `github-brand` marks), inheriting `currentColor`. Naming rule: when a Lucide name is taken, the filled brand mark gets a `-brand` suffix: `x` is the close mark and `github` the outline, so the logos are `x-brand` and `github-brand`.
 
 ```jsx
 <Icon name="arrow-right" />
@@ -4141,6 +4141,7 @@ export type IconName =
   | 'layout-dashboard'
   | 'life-buoy'
   | 'link'
+  | 'linkedin'
   | 'list-todo'
   | 'loader-circle'
   | 'lock'
@@ -4506,7 +4507,7 @@ Items sit under a heading per group (`groups` sets the order and the names; `as`
 
 The server renders every item. Without JavaScript the filter is hidden (`@media (scripting:none)`) and the whole list shows, so no control is dead. React draws the items once. A filter sets `hidden` on the items already in the page, only on those whose state changes, top of the list first, one batch per frame sized by how fast the last frame drew; a group choice hides whole groups and keeps their drawn state, so showing them again is quick; groups and items off screen skip their layout. `scripts/check_integration_grid_speed.mjs` holds 1000 items to no task over 50 ms on a quiet machine with the CPU slowed six times; on a busy machine it raises the limit by how much slower a fixed calibration runs. At 5000 items, one run on a quiet machine on 2026-12-24 with the CPU slowed six times ran no task over 50 ms either; it is measured by hand (`SIZES=5000`), not held in CI. Product pages list 30 to 100 items.
 
-A mark is a glyph or an icon name, drawn plain in the ink of the text on a neutral square (a brand glyph such as `x-brand` keeps no product tint) and hidden from screen readers, or an image `{ src, alt }`, drawn at 28 by 28 and loaded lazily. Use the product's own logo files only where you have the right to; Meridian ships no LinkedIn mark, because its brand terms do not allow one in a shared set, so give such an item a neutral glyph such as `briefcase`; pass `alt: ''` when the name beside the logo says the same. Give an item `href` to make the whole tile a link to its docs page.
+A mark is a glyph or an icon name, drawn plain in the ink of the text on a neutral square (a brand glyph such as `x-brand` keeps no product tint) and hidden from screen readers, or an image `{ src, alt }`, drawn at 28 by 28 and loaded lazily. Use the product's own logo files only where you have the right to; pass `alt: ''` when the name beside the logo says the same. Give an item `href` to make the whole tile a link to its docs page.
 
 ```jsx
 <IntegrationGrid
@@ -4585,7 +4586,7 @@ export interface IntegrationItem {
   note?: string;
   /** The `id` of its group. Items without one share a group named "Other". */
   group?: string;
-  /** A glyph or icon name drawn plain in the ink of the text on a neutral square, or an image with its alt text drawn as it is. With `tile="list"` a glyph replaces the state glyph. Pass a mark only where you may: Meridian ships no LinkedIn mark; give such an item a neutral glyph such as `briefcase`. */
+  /** A glyph or icon name drawn plain in the ink of the text on a neutral square, or an image with its alt text drawn as it is. With `tile="list"` a glyph replaces the state glyph. Brand glyphs such as `linkedin`, `x-brand` and `github-brand` are drawn plain like any glyph. */
   mark?: IconSource | IntegrationImageMark;
   /** A line of code under the name, in the monospace face, such as the command that runs it. Not searched. */
   code?: string;
