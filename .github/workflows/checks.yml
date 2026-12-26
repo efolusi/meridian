@@ -77,6 +77,7 @@ jobs:
       # does not put X on the module search path, which is why this job failed
       # silently for weeks while the gates job stayed green. Install it for real.
       - name: Install Playwright package (browsers come from the image)
+        id: playwright
         run: |
           npm install --no-save --no-audit --no-fund playwright@1.48.0
           docker pull -q "$PW_IMAGE"
@@ -88,52 +89,75 @@ jobs:
           } > "$RUNNER_TEMP/pw-node"
           chmod +x "$RUNNER_TEMP/pw-node"
       - name: Button anchor cascade and state parity
+        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
         run: BUTTON_SHOTS="$RUNNER_TEMP/button-shots" "$RUNNER_TEMP/pw-node" scripts/check_button_cascade.mjs
       - name: Label and icon gap measured in the rendered controls
+        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
         run: '"$RUNNER_TEMP/pw-node" scripts/check_label_icon_gap.mjs'
       - name: Reduced motion keeps the token fade and the loading loops, and stops the other loops
+        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
         run: '"$RUNNER_TEMP/pw-node" scripts/check_reduced_motion.mjs'
       - name: Menus take focus, answer the keyboard and keep text clear of the mark
+        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
         run: '"$RUNNER_TEMP/pw-node" scripts/check_menu_focus.mjs'
       - name: Every focusable element draws the brand ring, never the browser ring, in light, dark, more contrast and forced colours
+        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
         run: '"$RUNNER_TEMP/pw-node" scripts/check_focus_ring.mjs'
       - name: The SideNav account menu is as wide as its card and its rows, stays on screen, and its choice rows have no ground
+        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
         run: '"$RUNNER_TEMP/pw-node" scripts/check_sidenav_menu.mjs'
       - name: A long Alert action label wraps inside the card, and a short one keeps the Button's size
+        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
         run: '"$RUNNER_TEMP/pw-node" scripts/check_alert_action.mjs'
       - name: A CardFooter wraps its buttons and a long label inside the card, and a short label keeps the Button's size
+        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
         run: '"$RUNNER_TEMP/pw-node" scripts/check_card_footer.mjs'
       - name: The docs site fits a 320px phone, keeps its 1280px row, and does not scroll sideways at any of 37 widths
+        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
         run: '"$RUNNER_TEMP/pw-node" scripts/check_site_320.mjs'
       # Containers it runs: Confirmation, ToolCall, Item, AlertDialog, Questionnaire, Hero, Dialog, Drawer and Sheet (every side),
       # Card, SiteHeader, Banner, Toast, FeatureCard, and the DonutChart row.
       - name: Action buttons stay inside their container, the DonutChart row wraps, and a short label keeps its size
+        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
         run: '"$RUNNER_TEMP/pw-node" scripts/check_actions_wrap.mjs'
       # The phone menu of SiteHeader (MD291): React and the plain markup of browser/marketing.js, at 360 and 390px, light and dark.
       - name: The SiteHeader phone menu lies over the page, moves nothing, takes and returns focus, and closes four ways
+        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
         run: '"$RUNNER_TEMP/pw-node" scripts/check_site_header_menu.mjs'
       - name: The component pages show their Indonesian guidance in Indonesian mode only
+        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
         run: '"$RUNNER_TEMP/pw-node" scripts/check_site_guidance_id.mjs'
       - name: Dialog, Drawer and Popover open from the keyboard, trap or route Tab, close on Escape and lock the page scroll
+        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
         run: '"$RUNNER_TEMP/pw-node" scripts/check_overlay_keyboard.mjs'
       - name: A stacked hero pair of buttons has one width
+        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
         run: '"$RUNNER_TEMP/pw-node" scripts/check_hero_pair.mjs'
       - name: The shared 404 page follows the stored theme and centres its languages
+        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
         run: '"$RUNNER_TEMP/pw-node" scripts/check_not_found.mjs'
       - name: LanguageSwitch renders the sizes its types and docs say
+        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
         run: '"$RUNNER_TEMP/pw-node" scripts/check_language_switch_size.mjs'
       - name: The secondary Button edge is 3:1 against its surface, light and dark
+        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
         run: '"$RUNNER_TEMP/pw-node" scripts/check_button_secondary_edge.mjs'
       - name: Button renders a link with the button's look and link semantics
+        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
         run: '"$RUNNER_TEMP/pw-node" scripts/check_button_link.mjs'
       - name: A loading Button never changes its width or moves its neighbour
+        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
         run: '"$RUNNER_TEMP/pw-node" scripts/check_button_loading_width.mjs'
       # The npm package, built on the host: the next check renders every demo from dist/.
       - name: Build the npm package
+        id: npm-package
+        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
         run: node scripts/build_npm.mjs
       - name: A page on base.css and the CSS files of its components looks like the page on styles.css, with no script, under a strict CSP and after a later import
+        if: ${{ !cancelled() && steps.npm-package.outcome == 'success' }}
         run: '"$RUNNER_TEMP/pw-node" scripts/check_light_pages.mjs'
       - name: Typing in the IntegrationGrid filter with 1000 items on a CPU slowed six times runs no task over 50 ms and shifts nothing
+        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
         run: '"$RUNNER_TEMP/pw-node" scripts/check_integration_grid_speed.mjs'
       - name: Upload button interaction receipts
         if: always()
@@ -143,6 +167,7 @@ jobs:
           path: ${{ runner.temp }}/button-shots
           if-no-files-found: error
       - name: Serve repo and run headless smoke
+        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
         run: |
           python3 scripts/serve_static.py 8000 127.0.0.1 &
           SERVER=$!
@@ -174,6 +199,7 @@ jobs:
       # exist. Baselines are made by the update-visual-baselines workflow so
       # they always come from this same runner platform.
       - name: Visual regression (group screenshots vs baselines)
+        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
         run: SHOTS="$RUNNER_TEMP/shots" "$RUNNER_TEMP/pw-node" scripts/check_visual.mjs
 
       - name: Upload shots and diffs on failure
