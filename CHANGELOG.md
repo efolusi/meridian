@@ -30,7 +30,7 @@ Semver level: MINOR: nothing is removed. Tokens unchanged, vendored at v0.17.0.
 
 - Unit tests for each part, in English and Indonesian, and contrast checks for the new colours.
 - `npm run check:fix` now rebuilds the bundle and records the size budget (#569).
-- Since 2.19.0 the CDN bundle grows by 24.9 kB raw, `components.css` by 13.4 kB and the npm package on disk by 42.3 kB; a page that imports none of the changed parts pays nothing for them. The budgets are recorded.
+- Since 2.19.0 the CDN bundle grows by 24.9 kB raw, `components.css` by 13.4 kB and the npm package on disk by 43.8 kB; a page that imports none of the changed parts pays nothing for them. The budgets are recorded.
 - A development dependency is raised to its patched version.
 
 **What a consumer does.** Bump all five packages to 2.20.0.
