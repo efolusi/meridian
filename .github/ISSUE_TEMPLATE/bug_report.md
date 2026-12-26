@@ -14,7 +14,7 @@ What you saw, ideally with a screenshot.
 What should happen instead.
 
 **Reproduction**
-Smallest snippet that shows it — or steps on the docs site.
+The smallest snippet that shows it, or the steps on the docs site.
 
 **Environment**
-Browser + version · theme (light/dark) · density (comfortable/compact)
+Meridian version · browser and version · theme (light/dark) · density (comfortable/compact)
