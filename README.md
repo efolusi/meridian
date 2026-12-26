@@ -3,18 +3,16 @@
 **A general-purpose open-source design system by [Efolusi](https://efolusi.com).** 142 accessible React components, 398 design tokens in light, dark and compact, 12 blocks, and 8 full example apps, served browser-native with **no build step**.
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-7A4E2B.svg)](LICENSE)
-[![Docs](https://img.shields.io/badge/docs-meridian.efolusi.com-2C1709.svg)](https://meridian.efolusi.com)
 [![Components](https://img.shields.io/badge/components-142-A0693C.svg)](https://meridian.efolusi.com/site/Components.dc.html)
 [![npm](https://img.shields.io/npm/v/@efolusi/meridian?color=A0693C&label=npm)](https://www.npmjs.com/package/@efolusi/meridian)
-[![Zero dependencies](https://img.shields.io/badge/runtime%20deps-react%20only-5C3A1F.svg)](#quickstart)
 
 **[Live docs](https://meridian.efolusi.com)** · [Components](https://meridian.efolusi.com/site/Components.dc.html) · [Blocks](https://meridian.efolusi.com/site/Blocks.dc.html) · [Example apps](https://meridian.efolusi.com/site/Examples.dc.html) · [Themes](https://meridian.efolusi.com/site/Themes.dc.html)
 
-Warm paper, espresso ink, hairline structure. Copy it, theme it, ship it.
+Warm paper, espresso ink and hairline structure, in a light and a dark theme. It runs with React 18 or 19 and a bundler; the four-tag CDN page uses React 18.
 
 ## Ecosystem
 
-Shared tokens: [design-tokens](https://github.com/efolusi/design-tokens). Native twin: [Glamor](https://github.com/efolusi/glamor). Short map: [guidelines/ecosystem.md](guidelines/ecosystem.md).
+Shared tokens: [Design Tokens](https://github.com/efolusi/design-tokens). The SwiftUI design system for Mac, iPhone and iPad: [Glamor](https://github.com/efolusi/glamor). Short map: [guidelines/ecosystem.md](guidelines/ecosystem.md).
 
 ## Principles
 
@@ -158,7 +156,7 @@ import '@efolusi/meridian/landing.css'
 
 ## Not-found page (opt-in)
 
-`not-found.css` holds the rules of the shared 404 page (`404.html`, the `.ef-notfound` classes). Only that page loads it, after `styles.css`. Until 2.7.x these rules sat in `tokens/base.css`, which apps inline as critical CSS; now they do not weigh on any other page. See [frameworks.md](guidelines/frameworks.md#a-404-page-on-a-static-site).
+`not-found.css` holds the rules of the shared 404 page (`404.html`, the `.ef-notfound` classes). Only that page loads it, after `styles.css`. Apps that inline `tokens/base.css` as critical CSS do not carry them. See [frameworks.md](guidelines/frameworks.md#a-404-page-on-a-static-site).
 
 ```html
 <link rel="stylesheet" href="/styles.css">
@@ -188,13 +186,16 @@ import '@efolusi/meridian/not-found.css'
 - `guidelines/governance.md`: scope, semver rules, when a component belongs, do/don't, breaking-change policy
 - `guidelines/migration.md`: what to change before the next major, with before and after code and Guard's `--fix`
 - `guidelines/compatibility.md`: migrating from another registry-based component set, and how compatibility is proven
+- `guidelines/ecosystem.md`: how Meridian, Glamor and Design Tokens fit together
+- `guidelines/bundle-size.md`: what each component adds to an app that installs `@efolusi/meridian` from npm (generated)
+- `guidelines/*.html`: the foundation specimen cards (colours, type, spacing, effects, theming, patterns, brand logo and voice), also on the [docs site](https://meridian.efolusi.com)
 
 ## Component library
 
 Namespace: `window.EfolusiDesignSystem_4ffc3d`.
 
-- `components/forms/`: Button, IconButton, Input, Textarea, Select (+Trigger, +Value, +Content, +Group, +Label, +Item, +Separator), NativeSelect (+Option, +OptGroup), Checkbox, RadioGroup (+Item), Switch, Slider, Combobox (+Value, +Trigger, +Clear, +Input, +Content, +List, +Item, +Group, +Label, +Collection, +Empty, +Separator, +Chips, +Chip, +ChipsInput), NumberInput, InputOTP (+Group, +Slot, +Separator), ButtonTile (+Group), Toggle (+Group), ButtonGroup, InputGroup, Field (+Set, +Legend, +Group, +Content, +Label, +Title, +Description, +Separator, +Error), Label
-- `components/display/`: Card, Badge, Tag, Avatar (+AvatarGroup), Kbd, Divider, Separator, Accordion, Link, Toolbar, TreeList, Item (+Group, +Separator, +Media, +Content, +Title, +Description, +Actions, +Header, +Footer), Collapsible, AspectRatio, ScrollArea, Carousel, Resizable
+- `components/forms/`: Button, IconButton, Input, Textarea, Select (+Trigger, +Value, +Content, +Group, +Label, +Item, +Separator), NativeSelect (+Option, +OptGroup), Checkbox, RadioGroup (+Item), Switch, Slider, Combobox (+Value, +Trigger, +Clear, +Input, +Content, +List, +Item, +Group, +Label, +Collection, +Empty, +Separator, +Chips, +Chip, +ChipsInput), Radio, Questionnaire (+Progress, +Item, +Title, +Description, +Choices), NumberInput, InputOTP (+Group, +Slot, +Separator), ButtonTile (+Group), Toggle (+Group), ButtonGroup, InputGroup, Field (+Set, +Legend, +Group, +Content, +Label, +Title, +Description, +Separator, +Error), Label
+- `components/display/`: Card, Badge, Tag, Avatar (+AvatarGroup), Kbd, Divider, Separator, Accordion, Link, Toolbar, TreeList, Item (+Group, +Separator, +Media, +Content, +Title, +Description, +Actions, +Header, +Footer), Collapsible, AspectRatio, ScrollArea, Carousel, Resizable, Timeline, Decor, DirectionProvider
 - `components/navigation/`: AccountCard, Tabs, Breadcrumb (composable), Pagination, SegmentedControl, PageControl, Sidebar, SideNav, TopNav, TabBar, Steps, Menubar, NavigationMenu, SkipLink
 - `components/feedback/`: Dialog, AlertDialog, ConfirmDialog, Toast (`Toaster` + `toast`), Tooltip, Alert, Banner, Progress, Spinner, Loader
 - `components/data/`: composable Chart (Recharts 3), Table, Stat, Empty, Skeleton, BarChart, LineChart, DonutChart, Sparkline, KeyValueList, StatusDot
@@ -204,6 +205,7 @@ Namespace: `window.EfolusiDesignSystem_4ffc3d`.
 - `components/files/`: Attachment (compound family), FileDrop, FileTile, FileTypeIcon
 - `components/dates/`: Calendar (+DayButton), TimePicker; date pickers compose Calendar with Popover and Field
 - `components/finance/`: PaymentCard
+- `components/marketing/`: Hero, Section, Stage, FeatureCard, FeatureMatrix, IntegrationGrid, Counter, Marquee, Reveal, PostCard, Thread, LegalDocument, LanguageSwitch, ThemeToggle, SiteHeader, SiteFooter
 - `components/icons/`: Icon (Lucide loader)
 
 **Intentional additions** beyond the classic starter set: `Icon` (required wrapper for the copied Lucide SVGs), plus the data/overlay tier (Table, Stat, Drawer, …) sized to what the console, docs, and marketing kits actually use, and nothing speculative.
