@@ -470,3 +470,25 @@ describe('IntegrationGrid layouts', () => {
     expect(visibleNames(container).filter((n) => n !== 'And many more')).toEqual(['NATS JetStream', 'Kafka']);
   });
 });
+
+describe('IntegrationGrid render cost', () => {
+  it('typing in the filter draws no tile again: the tiles take props that keep their identity', async () => {
+    // Each tile reads its item's name when it draws; the filter reads it once, in a memo. A prop that is a new object on
+    // every render (such as the labels) would draw every tile on every keystroke.
+    let reads = 0;
+    const item = (id) => ({
+      id,
+      group: 'g',
+      get name() {
+        reads += 1;
+        return id;
+      },
+    });
+    render(<IntegrationGrid label="Tools" items={[item('alpha'), item('beta'), item('gamma')]} />);
+    const before = reads;
+    const box = screen.getByRole('searchbox');
+    await act(async () => fireEvent.change(box, { target: { value: 'al' } }));
+    await act(async () => fireEvent.change(box, { target: { value: 'alp' } }));
+    expect(reads - before).toBe(0);
+  });
+});
