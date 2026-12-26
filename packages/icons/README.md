@@ -19,4 +19,4 @@ Or reference a file directly (bundlers, `<img>`, build tools):
 import checkUrl from '@efolusi/meridian-icons/svg/check.svg';
 ```
 
-Apache-2.0 for the packaging; the icons are Lucide-derived and carry the ISC/MIT Lucide licence (`LICENSE-Lucide.txt`). The three brand marks depict trademarks of GitHub, LinkedIn and X; use them only to link to those services.
+Apache-2.0 for the packaging; the icons are Lucide-derived and carry the ISC/MIT Lucide licence (`LICENSE-Lucide.txt`). The two brand marks depict trademarks of GitHub and X; use them only to link to those services. There is no LinkedIn mark: its brand terms do not allow it in a set like this one, so link to LinkedIn with a neutral icon or the mark LinkedIn gives you.

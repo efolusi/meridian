@@ -3,7 +3,7 @@ import React from 'react';
 import { injectEfCss } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { Badge } from '../display/Badge.jsx';
-import { checkGlyph, minusGlyph } from '../runtime/glyphs.jsx';
+import { checkGlyph, clockGlyph, minusGlyph } from '../runtime/glyphs.jsx';
 
 // Plans or editions across, features down, in grouped rows: a real table (caption, column and row headers with scope),
 // so a screen reader reads each cell with its plan and its feature. Every cell says its meaning in words: the included
@@ -53,6 +53,21 @@ const CSS = `
 .ef-matrix__table td[data-value="no"] .ef-matrix__mark{color:var(--text-muted)}
 .ef-matrix__table td[data-value="text"]{font-weight:var(--weight-medium);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .ef-matrix__empty{margin:0;padding:var(--space-8) var(--space-6);border:1px dashed var(--border-strong);border-radius:var(--radius-md);text-align:center;color:var(--text-secondary)}
+/* Plan groups: a header row over the plan columns. It does not stick (the plan names do), and the narrow one-plan view
+   hides it: the shown plan's column carries its own name. An available group or plan is told by the success ink and,
+   on the group, an edge under it. */
+.ef-matrix__table .ef-matrix__groups>*{position:static;padding-block:var(--space-2);border-block-end-color:var(--border-default);font-family:var(--font-sans);font-size:var(--text-sm);font-weight:var(--weight-medium);color:var(--text-secondary)}
+.ef-matrix__table .ef-matrix__groups>:first-child{position:sticky;inset-inline-start:0;z-index:3;border-inline-end:1px solid var(--border-default)}
+.ef-matrix__table .ef-matrix__groups th[data-state="available"]{color:var(--status-success-text);box-shadow:inset 0 -2px 0 var(--status-success-text)}
+.ef-matrix__table thead th[data-state="available"] .ef-matrix__name{color:var(--status-success-text)}
+.ef-matrix:has(.ef-matrix__switch) .ef-matrix__groups{display:none}
+/* size="compact": columns sized to their words, so eleven plans fit 75rem; a Coming soon cell is a clock. */
+.ef-matrix[data-size="compact"] .ef-matrix__table{font-size:var(--text-sm)}
+.ef-matrix[data-size="compact"] .ef-matrix__table :is(th,td){padding:var(--space-2-5) var(--space-2)}
+.ef-matrix[data-size="compact"] .ef-matrix__table thead th{min-width:4.5rem;font-family:var(--font-sans);font-size:var(--text-sm)}
+.ef-matrix[data-size="compact"] .ef-matrix__table th[scope="row"]{min-width:8rem;max-width:12rem;padding-inline:var(--space-4)}
+.ef-matrix[data-size="compact"] .ef-matrix__note{font-size:var(--text-xs)}
+.ef-matrix[data-size="compact"] .ef-matrix__table td[data-value="soon"] .ef-matrix__mark{color:var(--text-secondary)}
 @media (prefers-reduced-motion:reduce){.ef-matrix__chip{transition:none}}
 @container ef-matrix (max-width:40rem){
 .ef-matrix__switch{display:block}
@@ -73,12 +88,20 @@ const CSS = `
 `;
 
 const LABELS = {
-  en: { feature: 'Feature', plan: 'Show plan', yes: 'Included', no: 'Not included', empty: 'Nothing to compare yet.' },
+  en: {
+    feature: 'Feature',
+    plan: 'Show plan',
+    yes: 'Included',
+    no: 'Not included',
+    soon: 'Coming soon',
+    empty: 'Nothing to compare yet.',
+  },
   id: {
     feature: 'Fitur',
     plan: 'Tampilkan paket',
     yes: 'Termasuk',
     no: 'Tidak termasuk',
+    soon: 'Segera hadir',
     empty: 'Belum ada yang dibandingkan.',
   },
 };
@@ -99,7 +122,7 @@ function sectionsOf(features, groups) {
     .filter((g) => g.rows.length > 0);
 }
 
-function Cell({ value, plan, text, lang }) {
+function Cell({ value, plan, text, lang, compact }) {
   if (value === true || value === false || value == null) {
     const yes = value === true;
     return (
@@ -108,6 +131,17 @@ function Cell({ value, plan, text, lang }) {
           <Icon name={yes ? checkGlyph : minusGlyph} size={20} />
         </span>
         <span className="ef-matrix__sr">{yes ? text.yes : text.no}</span>
+      </td>
+    );
+  }
+  if (value === 'soon' && compact) {
+    // A compact column is too narrow for the words: a clock says Coming soon, the words stay for screen readers.
+    return (
+      <td data-plan={plan} data-value="soon">
+        <span className="ef-matrix__mark">
+          <Icon name={clockGlyph} size={20} />
+        </span>
+        <span className="ef-matrix__sr">{text.soon}</span>
       </td>
     );
   }
@@ -126,7 +160,19 @@ function Cell({ value, plan, text, lang }) {
 }
 
 export const FeatureMatrix = React.forwardRef(function FeatureMatrix(
-  { plans = [], features = [], groups, label, lang = 'en', labels, defaultPlan, className, ...rest },
+  {
+    plans = [],
+    features = [],
+    groups,
+    planGroups,
+    label,
+    size = 'default',
+    lang = 'en',
+    labels,
+    defaultPlan,
+    className,
+    ...rest
+  },
   ref,
 ) {
   injectEfCss('ef-css-feature-matrix', CSS);
@@ -136,6 +182,21 @@ export const FeatureMatrix = React.forwardRef(function FeatureMatrix(
   const scrollRef = React.useRef(null);
   const [scrolls, setScrolls] = React.useState(false);
   const sections = React.useMemo(() => sectionsOf(features, groups), [features, groups]);
+  // Plan groups: each run of neighbouring plans with the same group is one header cell over them (scope="colgroup").
+  const runs = React.useMemo(() => {
+    if (!planGroups?.length) return null;
+    const byId = new Map(planGroups.map((g) => [g.id, g]));
+    const out = [];
+    for (const p of plans) {
+      const last = out[out.length - 1];
+      if (last && last.id === (p.group ?? null)) last.span += 1;
+      else {
+        const g = byId.get(p.group);
+        out.push({ id: p.group ?? null, label: g ? (g.label ?? g.id) : null, state: g?.state, span: 1 });
+      }
+    }
+    return out;
+  }, [plans, planGroups]);
 
   // The box takes keyboard focus only when it scrolls, so a keyboard can move it; a box that fits is no tab stop.
   React.useEffect(() => {
@@ -153,7 +214,13 @@ export const FeatureMatrix = React.forwardRef(function FeatureMatrix(
   const root = `ef-matrix${className ? ` ${className}` : ''}`;
   if (plans.length === 0 || features.length === 0) {
     return (
-      <div {...rest} ref={ref} data-slot="feature-matrix" className={root}>
+      <div
+        {...rest}
+        ref={ref}
+        data-slot="feature-matrix"
+        data-size={size === 'compact' ? 'compact' : undefined}
+        className={root}
+      >
         <p className="ef-matrix__empty">{text.empty}</p>
       </div>
     );
@@ -165,7 +232,13 @@ export const FeatureMatrix = React.forwardRef(function FeatureMatrix(
   );
   const switchable = plans.length > 1 && plans.length <= MAX_SWITCH;
   return (
-    <div {...rest} ref={ref} data-slot="feature-matrix" className={root}>
+    <div
+      {...rest}
+      ref={ref}
+      data-slot="feature-matrix"
+      data-size={size === 'compact' ? 'compact' : undefined}
+      className={root}
+    >
       {switchable ? (
         <fieldset className="ef-matrix__switch" role="radiogroup" aria-labelledby={`${uid}l`}>
           <legend className="ef-matrix__legend" id={`${uid}l`}>
@@ -189,13 +262,33 @@ export const FeatureMatrix = React.forwardRef(function FeatureMatrix(
       >
         <table className="ef-matrix__table">
           <caption className="ef-matrix__sr">{label}</caption>
+          {runs ? (
+            <colgroup>
+              <col />
+            </colgroup>
+          ) : null}
+          {runs ? runs.map((r, n) => <colgroup key={n} span={r.span} />) : null}
           <thead>
+            {runs ? (
+              <tr className="ef-matrix__groups">
+                <td />
+                {runs.map((r, n) =>
+                  r.label != null ? (
+                    <th key={n} scope="colgroup" colSpan={r.span} data-state={r.state}>
+                      {r.label}
+                    </th>
+                  ) : (
+                    <td key={n} colSpan={r.span} />
+                  ),
+                )}
+              </tr>
+            ) : null}
             <tr>
               <th scope="col">
                 <span className="ef-matrix__sr">{text.feature}</span>
               </th>
               {plans.map((p, i) => (
-                <th scope="col" key={p.id ?? i} data-plan={i}>
+                <th scope="col" key={p.id ?? i} data-plan={i} data-state={p.state}>
                   <span className="ef-matrix__name">{p.name}</span>
                   {p.note ? <span className="ef-matrix__note">{p.note}</span> : null}
                 </th>
@@ -218,7 +311,14 @@ export const FeatureMatrix = React.forwardRef(function FeatureMatrix(
                     {f.note ? <span className="ef-matrix__note">{f.note}</span> : null}
                   </th>
                   {plans.map((p, i) => (
-                    <Cell key={p.id ?? i} value={f.values?.[p.id]} plan={i} text={text} lang={lang} />
+                    <Cell
+                      key={p.id ?? i}
+                      value={f.values?.[p.id]}
+                      plan={i}
+                      text={text}
+                      lang={lang}
+                      compact={size === 'compact'}
+                    />
                   ))}
                 </tr>
               ))}

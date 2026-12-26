@@ -19,10 +19,10 @@ import * as playwright from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
 import { CAPTURE_CSS, settleForCapture } from './capture_settle.mjs';
+import { launchOptions } from './chrome_launch.mjs';
 
 const BASE = process.env.BASE || 'http://localhost:8000';
 const SHOTS = process.env.SHOTS || '';
-const EXECUTABLE_PATH = process.env.EXECUTABLE_PATH || '';
 const DIRECTION = process.env.DIRECTION === 'rtl' ? 'rtl' : 'ltr';
 const ENGINE = process.env.SMOKE_BROWSER || 'chromium';
 if (!['chromium', 'firefox', 'webkit'].includes(ENGINE)) {
@@ -58,7 +58,7 @@ async function shootGroup(p, group, file) {
   await p.setViewportSize(size);
 }
 
-const browser = await playwright[ENGINE].launch(EXECUTABLE_PATH ? { executablePath: EXECUTABLE_PATH } : {});
+const browser = await playwright[ENGINE].launch(launchOptions({}, ENGINE));
 const page = await browser.newPage({
   viewport: { width: 1280, height: 900 },
   deviceScaleFactor: 1,

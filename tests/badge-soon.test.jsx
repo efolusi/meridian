@@ -109,6 +109,61 @@ describe('Badge variant="soon"', () => {
   });
 });
 
+// The quiet mark for dense cards and grids: the same words, a dashed edge and the secondary ink, so many of them in a row
+// do not outshout the cards that hold them.
+describe('Badge variant="soon-quiet"', () => {
+  it('says the same words as the other Coming soon marks, in English and Indonesian', () => {
+    render(<Badge variant="soon-quiet" />);
+    expect(screen.getByText('Coming soon').className).toBe('ef-badge ef-badge--soon-quiet');
+    render(<Badge variant="soon-quiet" lang="id" />);
+    expect(screen.getByText('Segera hadir').getAttribute('lang')).toBe('id');
+    const { container } = render(<Badge variant="soon-quiet" lang="fr" />);
+    expect(container.querySelector('[lang="fr"] [lang="en"]').textContent).toBe('Coming soon');
+  });
+
+  it('is a dashed outline in the secondary ink, medium weight, also at the page size', () => {
+    const body = bodyOf('components/display/Badge.jsx', '.ef-badge--soon-quiet');
+    expect(body).toMatch(/background:transparent/);
+    expect(body).toMatch(/border-style:dashed/);
+    expect(body).toMatch(/border-color:var\(--border-strong\)/);
+    expect(body).toMatch(/(^|;)color:var\(--text-secondary\)/);
+    expect(body).toMatch(/font-weight:var\(--weight-medium\)/);
+    expect(bodyOf('components/display/Badge.jsx', '.ef-badge--soon-quiet[data-size="page"]')).toMatch(
+      /font-weight:var\(--weight-medium\)/,
+    );
+  });
+
+  it('takes the edge and ink of each toned card and band, as the outline mark does', () => {
+    const rules = [
+      [
+        'components/marketing/FeatureCard.jsx',
+        '.ef-feature-card',
+        ['cocoa', 'copper', 'sand', 'olive', 'peach', 'band', 'amber'],
+      ],
+      ['components/marketing/PostCard.jsx', '.ef-postcard', ['cocoa', 'copper', 'sand', 'olive']],
+      ['components/marketing/Section.jsx', '.ef-section', ['band-dark', 'band-strong', 'band']],
+    ];
+    for (const [file, root, tones] of rules) {
+      for (const tone of tones) {
+        const soon = bodyOf(file, `${root}[data-tone="${tone}"] .ef-badge--soon`);
+        expect(soon, `${file} ${tone}`).not.toBe('');
+        expect(bodyOf(file, `${root}[data-tone="${tone}"] .ef-badge--soon-quiet`), `${file} ${tone}`).toBe(soon);
+      }
+    }
+  });
+
+  it('the contrast gate measures its words on every surface in all four modes', () => {
+    const report = spawnSync('python3', ['scripts/check_contrast.py'], { encoding: 'utf8' }).stdout;
+    for (const mode of MODES) {
+      for (const s of SURFACES) {
+        expect(report, `${mode} on ${s}`).toMatch(
+          new RegExp(`ok\\s+${mode}\\s+--text-secondary\\s+on ${s}\\s+[\\d.]+:1\\s+\\(min 4\\.5, Badge soon-quiet`),
+        );
+      }
+    }
+  });
+});
+
 describe('FeatureCard badge', () => {
   it('puts the badge in a row with the icon, at the end, above the title', () => {
     const { container } = render(

@@ -23,6 +23,7 @@
 // Optional argv[2] is an installed playwright entrypoint; EXECUTABLE_PATH picks the browser.
 import { readFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
+import { launchOptions } from './chrome_launch.mjs';
 const { chromium } = await import(process.argv[2] || 'playwright');
 const root = new URL('../', import.meta.url).pathname;
 const ORIGIN = 'http://meridian.test';
@@ -123,9 +124,7 @@ const measureDonut = () => {
   return { left: a.left, right: a.right, cardLeft: c.left, cardRight: c.right };
 };
 
-const browser = await chromium.launch(
-  process.env.EXECUTABLE_PATH ? { executablePath: process.env.EXECUTABLE_PATH } : {},
-);
+const browser = await chromium.launch(launchOptions());
 let checked = 0;
 const failures = [];
 const check = (cond, msg) => {

@@ -20,6 +20,7 @@
 // so on a quiet machine the limit is exactly 50 ms. The calibration's own tasks are not counted.
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
+import { launchOptions } from './chrome_launch.mjs';
 const { chromium } = await import(process.argv[2] || 'playwright');
 const root = new URL('../', import.meta.url).pathname;
 const ORIGIN = 'http://meridian.test';
@@ -93,7 +94,7 @@ const shownCount = () =>
   [...document.querySelectorAll('.ef-integrations__item:not([hidden])')].filter((li) => !li.closest('section[hidden]'))
     .length;
 
-const browser = await chromium.launch({ executablePath: process.env.EXECUTABLE_PATH || undefined });
+const browser = await chromium.launch(launchOptions());
 const failures = [];
 try {
   for (const n of SIZES) {

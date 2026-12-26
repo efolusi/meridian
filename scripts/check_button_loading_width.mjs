@@ -11,6 +11,7 @@
 import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import path from 'node:path';
+import { launchOptions } from './chrome_launch.mjs';
 const { chromium } = await import(process.argv[2] || 'playwright');
 const root = new URL('../', import.meta.url).pathname;
 const ORIGIN = 'http://meridian.test';
@@ -41,9 +42,7 @@ const types = {
   '.svg': 'image/svg+xml',
   '.woff2': 'font/woff2',
 };
-const browser = await chromium.launch(
-  process.env.EXECUTABLE_PATH ? { executablePath: process.env.EXECUTABLE_PATH } : {},
-);
+const browser = await chromium.launch(launchOptions());
 let checked = 0;
 
 async function open(dir, reducedMotion) {

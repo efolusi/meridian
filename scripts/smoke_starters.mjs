@@ -6,9 +6,9 @@ import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
 import { overflowCulprits } from './overflow_culprits.mjs';
+import { launchOptions } from './chrome_launch.mjs';
 
 const BASE = process.env.BASE || 'http://127.0.0.1:8000';
-const EXECUTABLE_PATH = process.env.EXECUTABLE_PATH || '';
 const ROOT = new URL('..', import.meta.url).pathname;
 const widths = [320, 375, 414, 768, 1280];
 
@@ -24,7 +24,7 @@ const starterPages = walk(path.join(ROOT, 'starters'))
   .map(file => path.relative(ROOT, file).split(path.sep).join('/'))
   .sort();
 
-const browser = await chromium.launch(EXECUTABLE_PATH ? { executablePath: EXECUTABLE_PATH } : {});
+const browser = await chromium.launch(launchOptions());
 const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
 let pageErrors = [];
 page.on('console', message => {

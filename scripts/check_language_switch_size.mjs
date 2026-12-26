@@ -6,6 +6,7 @@
 import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import path from 'node:path';
+import { launchOptions } from './chrome_launch.mjs';
 const { chromium } = await import(process.argv[2] || 'playwright');
 const root = new URL('../', import.meta.url).pathname;
 const ORIGIN = 'http://meridian.test';
@@ -22,7 +23,7 @@ const CASES = [
   { name: 'fine pointer, compact density', context: { viewport: { width: 1280, height: 800 } }, density: 'compact', md: 30, sm: 24 },
   { name: 'coarse pointer', context: { viewport: { width: 375, height: 800 }, hasTouch: true, isMobile: true }, density: null, md: 44, sm: 44 },
 ];
-const browser = await chromium.launch(process.env.EXECUTABLE_PATH ? { executablePath: process.env.EXECUTABLE_PATH } : {});
+const browser = await chromium.launch(launchOptions());
 let checked = 0;
 try {
   for (const theme of ['light', 'dark']) {
