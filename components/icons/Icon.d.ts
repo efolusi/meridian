@@ -72,6 +72,7 @@ export type IconName =
   | 'layout-dashboard'
   | 'life-buoy'
   | 'link'
+  | 'linkedin'
   | 'list-todo'
   | 'loader-circle'
   | 'lock'

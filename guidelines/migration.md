@@ -25,17 +25,6 @@ Guard reads imports, so it does not see components used as CDN globals (`window.
 
 ## v2.20.0
 
-### The `linkedin` icon is removed
-
-LinkedIn's brand terms do not allow its mark in a shared icon set, so `linkedin` is gone from `assets/icons/`, `IconNames` and the icons package, with no alias. A page that drew it gets nothing (and the development warning names the icon). Link to LinkedIn with a neutral glyph, such as the new `briefcase`, or with the mark LinkedIn gives you, under its terms.
-
-```jsx
-// before
-<Icon name="linkedin" />
-// after
-<Icon name="briefcase" />
-```
-
 ### An IntegrationGrid glyph mark is drawn plain
 
 A glyph mark sat on the copper accent square in the accent ink. It now sits on the neutral square in the ink of the text, so a brand glyph such as `x-brand` is the plain mark. An image mark is drawn as it is, as before. Nothing to change in code.
