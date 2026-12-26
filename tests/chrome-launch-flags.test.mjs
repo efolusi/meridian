@@ -26,6 +26,19 @@ describe('scripted browser launches', () => {
     expect(bare).toEqual([]);
   });
 
+  it('a file that calls launchOptions() imports it among the top imports, not inside a template string', () => {
+    const missing = [];
+    for (const file of [...files('scripts'), ...files('tests')]) {
+      if (file.endsWith('chrome_launch.mjs') || file.endsWith('chrome-launch-flags.test.mjs')) continue;
+      const source = readFileSync(file, 'utf8');
+      if (!source.includes('launchOptions(')) continue;
+      const code = source.search(/^(const|let|var|function|class|await|export) /m);
+      const head = code === -1 ? source : source.slice(0, code);
+      if (!/^import \{[^}]*\blaunchOptions\b[^}]*\} from '[^']*chrome_launch\.mjs';$/m.test(head)) missing.push(file);
+    }
+    expect(missing).toEqual([]);
+  });
+
   describe('launchOptions', () => {
     const saved = process.env.EXECUTABLE_PATH;
     afterEach(() => {

@@ -29,6 +29,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { PNG } from 'pngjs';
 import pixelmatch from 'pixelmatch';
 import { CAPTURE_CSS, settleForCapture } from './capture_settle.mjs';
+import { launchOptions } from './chrome_launch.mjs';
 
 const require = createRequire(import.meta.url);
 const Babel = require('@babel/standalone');
@@ -95,7 +96,6 @@ function renderDemo(d) {
 // under an IconNames whose map notes each name asked of it. The names a component asks for are names it should not pass.
 const ALONE = `
 import { createRequire } from 'node:module';
-import { launchOptions } from './chrome_launch.mjs';
 const require = createRequire(process.env.ROOT + '/package.json');
 const React = require('react');
 const { renderToString } = require('react-dom/server');
