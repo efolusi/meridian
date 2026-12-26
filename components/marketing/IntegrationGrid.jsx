@@ -445,7 +445,12 @@ export const IntegrationGrid = React.forwardRef(function IntegrationGrid(
   ref,
 ) {
   injectEfCss('ef-css-integration-grid', CSS);
-  const text = { ...(LABELS[String(lang).split('-')[0].toLowerCase()] || LABELS.en), ...labels };
+  // One object per language and labels: ItemList is memoized on it, so a new object on every keystroke would draw every
+  // tile again.
+  const text = React.useMemo(
+    () => ({ ...(LABELS[String(lang).split('-')[0].toLowerCase()] || LABELS.en), ...labels }),
+    [lang, labels],
+  );
   const uid = React.useId();
   const searchRef = React.useRef(null);
   const rootRef = React.useRef(null);
