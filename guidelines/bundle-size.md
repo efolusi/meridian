@@ -13,11 +13,11 @@ The CSS column is the component's stylesheet, `<group>/<Name>.css`, with the sty
 
 | File | Size | Gzip |
 | --- | ---: | ---: |
-| `@efolusi/meridian` | 395.1 kB | 93.6 kB |
-| `icons/IconNames.js` | 44.7 kB | 6.9 kB |
+| `@efolusi/meridian` | 396.4 kB | 93.8 kB |
+| `icons/IconNames.js` | 44.4 kB | 6.7 kB |
 | `dist/base.css` | 51.9 kB | 12.7 kB |
-| `dist/components.css` | 342.0 kB | 48.4 kB |
-| `_ds_bundle.js` | 1122.8 kB | 210.5 kB |
+| `dist/components.css` | 344.7 kB | 48.9 kB |
+| `_ds_bundle.js` | 1127.5 kB | 211.5 kB |
 
 The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the zero-build CDN bundle, which also carries each component's CSS. `dist/base.css` is the tokens, the fonts and the base layer, with their imports. The JavaScript is minified; the CSS and the CDN bundle are measured as shipped.
 
@@ -76,7 +76,7 @@ The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the
 | `display/Accordion.js` | Accordion, AccordionItem, AccordionTrigger, AccordionContent | 7.2 kB | 2.6 kB | 1.5 kB | 0.7 kB |
 | `display/AspectRatio.js` | AspectRatio | 0.9 kB | 0.5 kB | 0.2 kB | 0.1 kB |
 | `display/Avatar.js` | Avatar, AvatarImage, AvatarFallback, AvatarBadge, AvatarGroup, AvatarGroupCount | 1.8 kB | 0.6 kB | 2.1 kB | 0.6 kB |
-| `display/Badge.js` | Badge | 1.2 kB | 0.7 kB | 4.1 kB | 1.0 kB |
+| `display/Badge.js` | Badge | 1.2 kB | 0.7 kB | 4.3 kB | 1.1 kB |
 | `display/Card.js` | CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardFooter, Card | 1.9 kB | 0.6 kB | 4.9 kB | 1.4 kB |
 | `display/Carousel.js` | Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext | 8.6 kB | 3.2 kB | 2.6 kB | 0.8 kB |
 | `display/Collapsible.js` | Collapsible, CollapsibleTrigger, CollapsibleContent | 2.8 kB | 1.0 kB | 0.8 kB | 0.4 kB |
@@ -130,16 +130,16 @@ The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the
 | `forms/Toggle.js` | Toggle, ToggleGroup, ToggleGroupItem | 3.3 kB | 1.6 kB | 1.7 kB | 0.7 kB |
 | `icons/Icon.js` | Icon | 1.6 kB | 0.9 kB | 0.0 kB | 0.1 kB |
 | `marketing/Counter.js` | Counter | 1.9 kB | 0.9 kB | 0.3 kB | 0.2 kB |
-| `marketing/FeatureCard.js` | FeatureGrid, FeatureCard | 3.3 kB | 1.5 kB | 4.8 kB | 1.2 kB |
-| `marketing/FeatureMatrix.js` | FeatureMatrix | 7.6 kB | 2.7 kB | 10.5 kB | 2.4 kB |
+| `marketing/FeatureCard.js` | FeatureGrid, FeatureCard | 3.3 kB | 1.5 kB | 5.2 kB | 1.2 kB |
+| `marketing/FeatureMatrix.js` | FeatureMatrix | 9.2 kB | 3.1 kB | 12.4 kB | 2.8 kB |
 | `marketing/Hero.js` | Hero, HeroAccent | 1.6 kB | 0.7 kB | 3.2 kB | 1.1 kB |
-| `marketing/IntegrationGrid.js` | IntegrationGrid | 26.0 kB | 7.8 kB | 40.4 kB | 7.7 kB |
+| `marketing/IntegrationGrid.js` | IntegrationGrid | 26.0 kB | 7.8 kB | 40.6 kB | 7.7 kB |
 | `marketing/LanguageSwitch.js` | LanguageSwitch | 1.4 kB | 0.7 kB | 1.4 kB | 0.5 kB |
 | `marketing/LegalDocument.js` | LegalDocument | 2.5 kB | 1.0 kB | 1.9 kB | 0.7 kB |
 | `marketing/Marquee.js` | Marquee | 3.9 kB | 1.7 kB | 2.8 kB | 1.0 kB |
-| `marketing/PostCard.js` | PostCard | 3.8 kB | 1.6 kB | 4.9 kB | 1.1 kB |
+| `marketing/PostCard.js` | PostCard | 3.8 kB | 1.6 kB | 5.1 kB | 1.1 kB |
 | `marketing/Reveal.js` | Reveal | 1.4 kB | 0.8 kB | 0.5 kB | 0.2 kB |
-| `marketing/Section.js` | Section, SectionHead | 1.3 kB | 0.6 kB | 5.7 kB | 1.1 kB |
+| `marketing/Section.js` | Section, SectionHead | 1.3 kB | 0.6 kB | 5.8 kB | 1.1 kB |
 | `marketing/SiteFooter.js` | SiteFooter | 3.4 kB | 1.3 kB | 3.0 kB | 0.8 kB |
 | `marketing/SiteHeader.js` | SiteHeader | 13.2 kB | 4.6 kB | 8.3 kB | 1.9 kB |
 | `marketing/Stage.js` | Stage | 0.6 kB | 0.4 kB | 0.5 kB | 0.3 kB |
@@ -152,7 +152,7 @@ The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the
 | `navigation/PageControl.js` | PageControl | 0.7 kB | 0.4 kB | 1.3 kB | 0.6 kB |
 | `navigation/Pagination.js` | Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis | 4.9 kB | 1.6 kB | 2.0 kB | 0.8 kB |
 | `navigation/SegmentedControl.js` | SegmentedControl | 2.4 kB | 1.2 kB | 1.5 kB | 0.6 kB |
-| `navigation/SideNav.js` | SideNav | 31.8 kB | 9.8 kB | 24.0 kB | 4.5 kB |
+| `navigation/SideNav.js` | SideNav | 31.8 kB | 9.8 kB | 24.2 kB | 4.6 kB |
 | `navigation/Sidebar.js` | SidebarProvider, Sidebar, SidebarTrigger, SidebarRail, SidebarInset, SidebarHeader, SidebarFooter, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarMenu, SidebarMenuItem, SidebarMenuSub, SidebarMenuSubItem, SidebarInput, SidebarSeparator, SidebarGroupLabel, SidebarGroupAction, SidebarMenuButton, SidebarMenuAction, SidebarMenuBadge, SidebarMenuSubButton, SidebarMenuSkeleton | 11.0 kB | 3.9 kB | 10.5 kB | 2.0 kB |
 | `navigation/SkipLink.js` | SkipLink | 0.7 kB | 0.5 kB | 1.1 kB | 0.6 kB |
 | `navigation/Steps.js` | Steps | 3.1 kB | 1.4 kB | 2.2 kB | 0.7 kB |
