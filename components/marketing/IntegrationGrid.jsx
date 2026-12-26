@@ -17,6 +17,8 @@ import { checkGlyph, circleCheckGlyph, clockGlyph, plusGlyph, searchGlyph } from
 // height of a row measured on a group already drawn (--ef-integrations-row), and is replaced by the real size once drawn.
 // A Coming soon item says so in words (Badge variant="soon"); it is never faded. A dashed edge is the consumer's call
 // (`edge: 'dashed'` on the item), for a tile that stands for more than one thing.
+// A group card is drawn whole (content-visibility:visible): its head, line and padding are not in the row estimate a
+// skipped group takes, so an estimated card would end above its last row. Cards are few; the skip matters for long lists.
 const CSS = `
 .ef-integrations{display:flex;flex-direction:column;gap:var(--space-6);color:var(--text-primary)}
 .ef-integrations__bar{display:flex;flex-direction:column;gap:var(--space-4)}
@@ -109,8 +111,6 @@ a.ef-integrations__tile:focus-visible{outline:2px solid transparent;box-shadow:v
 .ef-integrations .ef-integrations__badge-soon{border-color:transparent;background:var(--surface-sunken);color:var(--text-secondary);font-weight:var(--weight-medium)}
 .ef-integrations .ef-integrations__badge-on{background:transparent;padding-inline:0}
 /* A group as a card (groupStyle="card"): its own surface or tone, its glyph on a disc, its count, a line on what it holds. */
-/* A card is drawn whole: its head, line and padding are not in the row estimate a skipped group takes, so an estimated
-   card would end above its last rows. Cards are few; the skipping matters for long plain lists. */
 .ef-integrations__group--card{content-visibility:visible;contain-intrinsic-block-size:none;gap:var(--space-5);padding:var(--space-8);border:1px solid var(--border-default);border-radius:var(--radius-xl);background:var(--surface-card);color:var(--text-primary)}
 .ef-integrations__ghead{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-3)}
 .ef-integrations__disc{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--control-h-xl);height:var(--control-h-xl);border-radius:var(--radius-full);background:var(--surface-subtle);color:var(--text-secondary)}
