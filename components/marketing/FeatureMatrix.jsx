@@ -88,7 +88,14 @@ const CSS = `
 `;
 
 const LABELS = {
-  en: { feature: 'Feature', plan: 'Show plan', yes: 'Included', no: 'Not included', soon: 'Coming soon', empty: 'Nothing to compare yet.' },
+  en: {
+    feature: 'Feature',
+    plan: 'Show plan',
+    yes: 'Included',
+    no: 'Not included',
+    soon: 'Coming soon',
+    empty: 'Nothing to compare yet.',
+  },
   id: {
     feature: 'Fitur',
     plan: 'Tampilkan paket',
@@ -153,7 +160,19 @@ function Cell({ value, plan, text, lang, compact }) {
 }
 
 export const FeatureMatrix = React.forwardRef(function FeatureMatrix(
-  { plans = [], features = [], groups, planGroups, label, size = 'default', lang = 'en', labels, defaultPlan, className, ...rest },
+  {
+    plans = [],
+    features = [],
+    groups,
+    planGroups,
+    label,
+    size = 'default',
+    lang = 'en',
+    labels,
+    defaultPlan,
+    className,
+    ...rest
+  },
   ref,
 ) {
   injectEfCss('ef-css-feature-matrix', CSS);
@@ -195,7 +214,13 @@ export const FeatureMatrix = React.forwardRef(function FeatureMatrix(
   const root = `ef-matrix${className ? ` ${className}` : ''}`;
   if (plans.length === 0 || features.length === 0) {
     return (
-      <div {...rest} ref={ref} data-slot="feature-matrix" data-size={size === 'compact' ? 'compact' : undefined} className={root}>
+      <div
+        {...rest}
+        ref={ref}
+        data-slot="feature-matrix"
+        data-size={size === 'compact' ? 'compact' : undefined}
+        className={root}
+      >
         <p className="ef-matrix__empty">{text.empty}</p>
       </div>
     );
@@ -207,7 +232,13 @@ export const FeatureMatrix = React.forwardRef(function FeatureMatrix(
   );
   const switchable = plans.length > 1 && plans.length <= MAX_SWITCH;
   return (
-    <div {...rest} ref={ref} data-slot="feature-matrix" data-size={size === 'compact' ? 'compact' : undefined} className={root}>
+    <div
+      {...rest}
+      ref={ref}
+      data-slot="feature-matrix"
+      data-size={size === 'compact' ? 'compact' : undefined}
+      className={root}
+    >
       {switchable ? (
         <fieldset className="ef-matrix__switch" role="radiogroup" aria-labelledby={`${uid}l`}>
           <legend className="ef-matrix__legend" id={`${uid}l`}>
@@ -236,11 +267,7 @@ export const FeatureMatrix = React.forwardRef(function FeatureMatrix(
               <col />
             </colgroup>
           ) : null}
-          {runs
-            ? runs.map((r, n) => (
-                <colgroup key={n} span={r.span} />
-              ))
-            : null}
+          {runs ? runs.map((r, n) => <colgroup key={n} span={r.span} />) : null}
           <thead>
             {runs ? (
               <tr className="ef-matrix__groups">
@@ -284,7 +311,14 @@ export const FeatureMatrix = React.forwardRef(function FeatureMatrix(
                     {f.note ? <span className="ef-matrix__note">{f.note}</span> : null}
                   </th>
                   {plans.map((p, i) => (
-                    <Cell key={p.id ?? i} value={f.values?.[p.id]} plan={i} text={text} lang={lang} compact={size === 'compact'} />
+                    <Cell
+                      key={p.id ?? i}
+                      value={f.values?.[p.id]}
+                      plan={i}
+                      text={text}
+                      lang={lang}
+                      compact={size === 'compact'}
+                    />
                   ))}
                 </tr>
               ))}

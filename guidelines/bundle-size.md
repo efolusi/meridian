@@ -17,7 +17,7 @@ The CSS column is the component's stylesheet, `<group>/<Name>.css`, with the sty
 | `icons/IconNames.js` | 44.7 kB | 6.9 kB |
 | `dist/base.css` | 51.9 kB | 12.7 kB |
 | `dist/components.css` | 333.4 kB | 47.2 kB |
-| `_ds_bundle.js` | 1103.7 kB | 206.1 kB |
+| `_ds_bundle.js` | 1107.4 kB | 207.0 kB |
 
 The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the zero-build CDN bundle, which also carries each component's CSS. `dist/base.css` is the tokens, the fonts and the base layer, with their imports. The JavaScript is minified; the CSS and the CDN bundle are measured as shipped.
 

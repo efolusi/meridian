@@ -244,7 +244,9 @@ describe('FeatureMatrix size="compact"', () => {
     const css = cssOf();
     const head = rulesOf(css).find((r) => r.selector === '.ef-matrix[data-size="compact"] .ef-matrix__table thead th');
     expect(head.body).toContain('min-width:4.5rem');
-    const row = rulesOf(css).find((r) => r.selector === '.ef-matrix[data-size="compact"] .ef-matrix__table th[scope="row"]');
+    const row = rulesOf(css).find(
+      (r) => r.selector === '.ef-matrix[data-size="compact"] .ef-matrix__table th[scope="row"]',
+    );
     expect(row.body).toContain('min-width:8rem');
   });
 });
@@ -257,14 +259,23 @@ describe('FeatureMatrix planGroups and plan state', () => {
     { id: 'c', name: 'Gamma', group: 'soon' },
     { id: 'd', name: 'Delta' },
   ];
-  const planGroups = [{ id: 'on', label: 'Available', state: 'available' }, { id: 'soon', label: 'Coming soon' }];
+  const planGroups = [
+    { id: 'on', label: 'Available', state: 'available' },
+    { id: 'soon', label: 'Coming soon' },
+  ];
   const features = [{ name: 'Post', values: { a: true, b: true, c: 'soon', d: false } }];
 
   it('heads each run of plans with a colgroup header cell spanning them, over the plan names', () => {
-    const { container } = render(<FeatureMatrix label="Channels" plans={plans} planGroups={planGroups} features={features} />);
+    const { container } = render(
+      <FeatureMatrix label="Channels" plans={plans} planGroups={planGroups} features={features} />,
+    );
     const rows = container.querySelectorAll('thead tr');
     expect(rows).toHaveLength(2);
-    const heads = [...rows[0].querySelectorAll('th')].map((th) => [th.textContent, th.getAttribute('scope'), th.colSpan]);
+    const heads = [...rows[0].querySelectorAll('th')].map((th) => [
+      th.textContent,
+      th.getAttribute('scope'),
+      th.colSpan,
+    ]);
     expect(heads).toEqual([
       ['Available', 'colgroup', 2],
       ['Coming soon', 'colgroup', 1],
@@ -275,12 +286,17 @@ describe('FeatureMatrix planGroups and plan state', () => {
   });
 
   it('marks the state of a plan and a group, and colours available names in the success ink', () => {
-    const { container } = render(<FeatureMatrix label="Channels" plans={plans} planGroups={planGroups} features={features} />);
-    const head = (name) => [...container.querySelectorAll('thead th[scope="col"]')].find((th) => th.textContent === name);
+    const { container } = render(
+      <FeatureMatrix label="Channels" plans={plans} planGroups={planGroups} features={features} />,
+    );
+    const head = (name) =>
+      [...container.querySelectorAll('thead th[scope="col"]')].find((th) => th.textContent === name);
     expect(head('Alpha').dataset.state).toBe('available');
     expect(head('Gamma').dataset.state).toBeUndefined();
     const css = cssOf();
-    expect(rulesOf(css).find((r) => r.selector.includes('thead th[data-state="available"] .ef-matrix__name')).body).toContain('--status-success-text');
+    expect(
+      rulesOf(css).find((r) => r.selector.includes('thead th[data-state="available"] .ef-matrix__name')).body,
+    ).toContain('--status-success-text');
     expect(container.querySelector('.ef-matrix__groups th[data-state="available"]')).not.toBeNull();
   });
 
