@@ -22,6 +22,7 @@ export type IconName =
   | 'book-open'
   | 'bot'
   | 'brain'
+  | 'briefcase'
   | 'bug'
   | 'calendar'
   | 'chart-candlestick'
