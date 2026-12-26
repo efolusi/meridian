@@ -1,7 +1,7 @@
 ---
 name: Docs or site issue
 about: Something in the docs, guidelines, or docs site is wrong, stale, or missing
-labels: docs
+labels: documentation
 ---
 
 **Where**
