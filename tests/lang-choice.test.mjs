@@ -80,3 +80,11 @@ describe('plain header objects', () => {
     expect(chooseLanguage({ headers: { Cookie: 'lang=id' } }).lang).toBe('id');
   });
 });
+
+describe('the case measured on efolusi.com, 2026-12-27', () => {
+  it('an English browser in Indonesia, no cookie, gets English, not the country guess', () => {
+    const r = req({ 'accept-language': 'en-US,en;q=0.9', 'cf-ipcountry': 'ID' });
+    expect(chooseLanguage(r)).toEqual({ lang: 'en', source: 'browser' });
+    expect(guessRedirectHeaders()['Cache-Control']).toBe('private, no-store');
+  });
+});
