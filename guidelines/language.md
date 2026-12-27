@@ -37,6 +37,8 @@ export function middleware(request) {
     url.pathname = pathname.slice(3) || '/';
     // The switch to English links to /en/<page>: this answer stores the choice, so / stops sending the reader to /id.
     const res = NextResponse.redirect(url, 308);
+    // A 308 without cache headers is cached for good; the browser would then skip this answer and never store en again.
+    res.headers.set('Cache-Control', 'private, no-store');
     res.headers.append('Set-Cookie', languageCookie('en'));
     return res;
   }
@@ -54,12 +56,16 @@ export function middleware(request) {
     return res;
   }
   const res = NextResponse.next();
+  // The English page at / depends on the cookie and the browser language: keep a shared cache from serving it to an id reader.
+  res.headers.set('Vary', 'Cookie, Accept-Language');
   if (source !== 'cookie') res.headers.append('Set-Cookie', languageCookie('en'));
   return res;
 }
 
 export const config = { matcher: ['/((?!_next|api|.*\\..*).*)'] };
 ```
+
+Next.js 16 calls this file `proxy.js` and the function `proxy`; `middleware.js` still works there but is deprecated.
 
 ## Pattern B: `/en` and `/id`
 
