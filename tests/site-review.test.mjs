@@ -82,6 +82,12 @@ describe('public copy stays current', () => {
     }
   })
 
+  it('the Colors page prints a drawn hex, not a relative colour formula, for a swatch', () => {
+    const colors = read('site/Colors.dc.html')
+    expect(colors).toMatch(/const probe = names => names\.map\(n => \(\{ name: '--' \+ n, v: drawn\(val\(n\)\) \}\)\)/)
+    expect(colors).toMatch(/\/\^oklch\\\(from \//)
+  })
+
   it('the Docs changelog shows an Unreleased section only when CHANGELOG.md has unreleased entries', () => {
     const changelog = read('CHANGELOG.md')
     const start = changelog.indexOf('## Unreleased') + '## Unreleased'.length

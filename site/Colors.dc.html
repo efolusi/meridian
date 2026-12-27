@@ -111,7 +111,16 @@ class Component extends DCLogic {
     const val = n => cs.getPropertyValue('--' + n).trim();
     const steps = [25, 50, 75, 100, 150, 200, 250, 300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800, 900, 950];
     const ramp = name => steps.map(s => ({ name: '--' + name + '-' + s, v: val(name + '-' + s) })).filter(x => x.v);
-    const probe = names => names.map(n => ({ name: '--' + n, v: val(n) })).filter(x => x.v);
+    // A relative colour (oklch(from ...)) is shown as the hex the browser draws: a canvas
+    // reads back a parsed colour as #rrggbb. Combined values such as --focus-ring stay as written.
+    const ctx = document.createElement('canvas').getContext('2d');
+    const drawn = v => {
+      if (!ctx || !/^oklch\(from /.test(v)) return v;
+      ctx.fillStyle = '#000';
+      ctx.fillStyle = v;
+      return ctx.fillStyle;
+    };
+    const probe = names => names.map(n => ({ name: '--' + n, v: drawn(val(n)) })).filter(x => x.v);
     this.setState({ sections: [
       { title: 'Brand ramp', note: 'Cream → peach → caramel → cocoa, sampled from the Efolusi mark. Fixed across themes.', tokens: ramp('brand') },
       { title: 'Sand neutrals', note: 'Warm paper surfaces and ink. Fixed across themes.', tokens: ramp('sand') },
