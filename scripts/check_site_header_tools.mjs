@@ -10,7 +10,7 @@
 // In the phone menu at 320px the language tooltip on focus stays inside the viewport.
 // The brand, at 320, 390, 430, 860 and 1440px, light and dark, with a product's mark as the live sites draw it: the mark's box and the
 // ink box of the word lie inside the brand box, inside every ancestor that clips, and inside the viewport, and the element painted at
-// each ink edge is the brand itself (nothing lies over it); the mark's glyph draws a shape inside its tile.
+// each ink edge is the brand itself (nothing lies over it); the mark's glyph draws a shape inside its tile; the word reads in the case it was given.
 // Components come from _ds_bundle.js with React from node_modules, served to the page by a route handler: no server, no network.
 // Every failed case is collected and listed; the exit code is 1 when any failed.
 // REPORT=1 prints the measured numbers. Optional argv[2] is an installed playwright entrypoint; EXECUTABLE_PATH picks the browser.
@@ -297,9 +297,9 @@ try {
             { className: 'mark', 'aria-hidden': 'true' },
             h('svg', { viewBox: '0 0 64 64' }, h('path', { fill: 'currentColor', d })),
           );
-          const brand = h(React.Fragment, null, mark, 'komando');
+          const brand = h(React.Fragment, null, mark, 'Komando');
           ReactDOM.createRoot(document.getElementById('host')).render(
-            h(window.EfolusiDesignSystem_4ffc3d.SiteHeader, { ...p, brand, brandLabel: 'komando home' }),
+            h(window.EfolusiDesignSystem_4ffc3d.SiteHeader, { ...p, brand, brandLabel: 'Komando home' }),
           );
         },
         { p: props('en', LINKS.en), t: theme, d: MARK_PATH },
@@ -345,6 +345,8 @@ try {
           if (!inside(mark, c))
             out.push(`the mark (${mark.left.toFixed(1)}..${mark.right.toFixed(1)}) passes the ${name}`);
         }
+        // The word keeps the case it is given: rendered text (innerText applies any text-transform) reads as written.
+        if (brand.innerText.trim() !== 'Komando') out.push(`the brand reads "${brand.innerText.trim()}", expected "Komando"`);
         // The glyph inside the tile draws a shape: an empty or broken path leaves a blank tile.
         const glyph = brand.querySelector('.mark path').getBoundingClientRect();
         if (!(glyph.width > 8 && glyph.height > 8) || !inside(glyph, mark))
