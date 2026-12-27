@@ -15,7 +15,7 @@ const CSS = `
 .ef-site-header__inner{display:flex;align-items:center;gap:var(--space-6);width:100%;max-width:var(--container-max);min-height:calc(var(--tap-min) + var(--space-8));margin-inline:auto;padding-inline:var(--space-6)}
 .ef-site-header__brand{display:inline-flex;align-items:center;gap:var(--space-2);min-height:var(--tap-min);color:var(--text-primary);font-family:var(--font-display);font-size:var(--text-lg);font-weight:var(--weight-bold);text-decoration:none}
 .ef-site-header__nav{display:flex;align-items:center;gap:var(--space-1)}
-.ef-site-header__inner>.ef-header-tools{margin-inline-start:auto}
+.ef-site-header__inner>.ef-header-tools{flex:0 1 auto;margin-inline-start:auto}
 /* The bar is 76px high above the fold (the 44px tools and 16px above and below), as the header standard says. */
 /* The wordmark stands 32px (--space-8) clear of what follows it; the bar's own gap is 24px. */
 .ef-site-header__inner>.ef-site-header__brand{margin-inline-end:calc(var(--space-8) - var(--space-6))}
