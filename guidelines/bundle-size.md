@@ -13,11 +13,11 @@ The CSS column is the component's stylesheet, `<group>/<Name>.css`, with the sty
 
 | File | Size | Gzip |
 | --- | ---: | ---: |
-| `@efolusi/meridian` | 398.1 kB | 94.2 kB |
+| `@efolusi/meridian` | 399.0 kB | 94.5 kB |
 | `icons/IconNames.js` | 45.0 kB | 6.9 kB |
 | `dist/base.css` | 53.9 kB | 13.0 kB |
-| `dist/components.css` | 347.4 kB | 49.4 kB |
-| `_ds_bundle.js` | 1134.8 kB | 213.4 kB |
+| `dist/components.css` | 349.3 kB | 49.6 kB |
+| `_ds_bundle.js` | 1138.4 kB | 214.2 kB |
 
 The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the zero-build CDN bundle, which also carries each component's CSS. `dist/base.css` is the tokens, the fonts and the base layer, with their imports. The JavaScript is minified; the CSS and the CDN bundle are measured as shipped.
 
@@ -141,10 +141,10 @@ The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the
 | `marketing/Reveal.js` | Reveal | 1.4 kB | 0.8 kB | 0.5 kB | 0.2 kB |
 | `marketing/Section.js` | Section, SectionHead | 1.3 kB | 0.6 kB | 5.8 kB | 1.1 kB |
 | `marketing/SiteFooter.js` | SiteFooter | 3.4 kB | 1.3 kB | 3.0 kB | 0.8 kB |
-| `marketing/SiteHeader.js` | SiteHeader | 17.9 kB | 5.9 kB | 20.8 kB | 4.8 kB |
-| `marketing/SiteHeaderTools.js` | SiteHeaderTools | 13.0 kB | 4.7 kB | 15.0 kB | 3.6 kB |
+| `marketing/SiteHeader.js` | SiteHeader | 18.8 kB | 6.2 kB | 22.6 kB | 5.1 kB |
+| `marketing/SiteHeaderTools.js` | SiteHeaderTools | 13.4 kB | 4.7 kB | 16.6 kB | 3.9 kB |
 | `marketing/Stage.js` | Stage | 0.6 kB | 0.4 kB | 0.5 kB | 0.3 kB |
-| `marketing/ThemeToggle.js` | ThemeToggle | 6.0 kB | 2.6 kB | 1.0 kB | 0.4 kB |
+| `marketing/ThemeToggle.js` | ThemeToggle | 6.1 kB | 2.7 kB | 1.9 kB | 0.7 kB |
 | `marketing/Thread.js` | Thread, ThreadMessage | 3.5 kB | 1.5 kB | 2.1 kB | 0.8 kB |
 | `navigation/AccountCard.js` | AccountCard | 4.2 kB | 1.7 kB | 3.9 kB | 1.0 kB |
 | `navigation/Breadcrumbs.js` | Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis | 4.7 kB | 1.7 kB | 1.2 kB | 0.5 kB |
@@ -153,7 +153,7 @@ The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the
 | `navigation/PageControl.js` | PageControl | 0.7 kB | 0.4 kB | 1.3 kB | 0.6 kB |
 | `navigation/Pagination.js` | Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis | 4.9 kB | 1.6 kB | 2.0 kB | 0.8 kB |
 | `navigation/SegmentedControl.js` | SegmentedControl | 2.4 kB | 1.2 kB | 1.5 kB | 0.6 kB |
-| `navigation/SideNav.js` | SideNav | 31.8 kB | 9.8 kB | 24.2 kB | 4.6 kB |
+| `navigation/SideNav.js` | SideNav | 31.8 kB | 9.8 kB | 25.1 kB | 4.7 kB |
 | `navigation/Sidebar.js` | SidebarProvider, Sidebar, SidebarTrigger, SidebarRail, SidebarInset, SidebarHeader, SidebarFooter, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarMenu, SidebarMenuItem, SidebarMenuSub, SidebarMenuSubItem, SidebarInput, SidebarSeparator, SidebarGroupLabel, SidebarGroupAction, SidebarMenuButton, SidebarMenuAction, SidebarMenuBadge, SidebarMenuSubButton, SidebarMenuSkeleton | 11.0 kB | 3.9 kB | 10.6 kB | 2.0 kB |
 | `navigation/SkipLink.js` | SkipLink | 0.7 kB | 0.5 kB | 1.1 kB | 0.6 kB |
 | `navigation/Steps.js` | Steps | 3.1 kB | 1.4 kB | 2.2 kB | 0.7 kB |

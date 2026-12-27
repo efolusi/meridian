@@ -4046,7 +4046,7 @@
       "name": "siteheader",
       "type": "registry:ui",
       "title": "SiteHeader",
-      "description": "The header of every Efolusi product page. It brings the skip link, the brand, the primary links, the header tools (`tools`) and a phone menu below 860px.",
+      "description": "The header of every Efolusi product page. It brings the skip link, the brand, the primary links, the header tools (`tools`) and a phone menu at the fold (860px by default) and below.",
       "dependencies": [
         "react"
       ],

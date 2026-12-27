@@ -21,7 +21,7 @@ const CSS = `
 @media (hover:hover){.ef-site-header__link:hover{background:var(--surface-sunken);color:var(--text-primary)}}
 .ef-site-header__link[aria-current="page"]{color:var(--text-primary);background:var(--surface-sunken)}
 .ef-site-header__brand:focus-visible,.ef-site-header__link:focus-visible,.ef-site-header__menu:focus-visible{outline:none;box-shadow:var(--focus-ring)}
-.ef-site-header__menu{display:none;align-items:center;justify-content:center;flex:none;box-sizing:border-box;width:var(--tap-min);height:var(--tap-min);padding:0;border:1px solid var(--border-strong);border-radius:var(--radius-md);background:transparent;color:var(--text-primary);cursor:pointer}
+.ef-site-header__menu{display:none;align-items:center;justify-content:center;flex:none;box-sizing:border-box;width:var(--tap-min);height:var(--tap-min);padding:0;border:1px solid var(--border-control);border-radius:var(--radius-md);background:transparent;color:var(--text-primary);cursor:pointer}
 @media (hover:hover){.ef-site-header__menu:hover{background:var(--surface-sunken)}}
 .ef-site-header__menu:active{background:var(--state-pressed)}
 .ef-site-header__menu [data-icon="x"]{display:none}
@@ -30,40 +30,49 @@ const CSS = `
 .ef-site-header__panel{display:none}
 .ef-site-header__scrim{display:none}
 @media (max-width:860px){
-  /* The bar keeps the brand and the menu button: four 44px tools beside a wordmark do not fit a 320px screen. The tools move into
-     the menu: the links, the primary action and under it the account action as full-width buttons, then the same boxed
-     buttons in one row. */
-  .ef-site-header__nav,.ef-site-header__inner>.ef-header-tools{display:none}
-  .ef-site-header__menu{display:inline-flex;margin-inline-start:auto}
-  /* The open menu lies over the page under the bar and moves nothing: the panel is out of the flow, a scrim dims the page below it,
-     and the page behind it does not scroll (its scroll position stays). Above 860px none of this applies, so a window widened while
-     the menu is open lets go of the page again. */
-  html:has(.ef-site-header__panel[data-open]){overflow:hidden;scrollbar-gutter:stable}
-  .ef-site-header__panel[data-open]{display:flex;flex-direction:column;gap:var(--space-5);position:absolute;z-index:1;inset-inline:0;inset-block-start:100%;max-block-size:calc(100vh - var(--ef-site-header-bottom,100%));max-block-size:calc(100dvh - var(--ef-site-header-bottom,100%));overflow-y:auto;overscroll-behavior:contain;padding:var(--space-3) var(--space-6) var(--space-6);background:var(--surface-page);border-block:1px solid var(--border-default);box-shadow:var(--shadow-md)}
-  .ef-site-header__panel[data-open]~.ef-site-header__scrim{display:block;position:absolute;z-index:0;inset-inline:0;inset-block-start:100%;block-size:100vh;block-size:100dvh;background:var(--overlay-scrim)}
-  .ef-site-header__panel-nav{display:flex;flex-direction:column;gap:var(--space-1)}
-  .ef-site-header__panel .ef-site-header__link{min-height:var(--tap-min);padding-inline:var(--space-2);border-radius:var(--radius-sm)}
-  .ef-site-header__panel .ef-header-tools{flex-wrap:wrap}
-  .ef-site-header__panel-actions{display:flex;flex-direction:column;gap:var(--space-3)}
-  .ef-site-header__panel-actions .ef-btn{width:100%;height:auto;min-height:var(--control-h-lg);padding-inline:var(--space-5);font-size:var(--text-lg)}
+  /* Below the fold the bar keeps the brand and the menu button; the tools move into the menu: the links as rows, the primary
+     action and under it the account action as full-width buttons, then the boxed tools in one row. Every selector here starts
+     with ".ef-site-header " so a header with a wider fold (the fold prop) can draw the same block scoped to itself. The open menu
+     lies over the page under the bar and moves nothing; the page behind it does not scroll. */
+  .ef-site-header .ef-site-header__nav,.ef-site-header .ef-site-header__inner>.ef-header-tools{display:none}
+  .ef-site-header .ef-site-header__menu{display:inline-flex;margin-inline-start:auto}
+  html:has(.ef-site-header .ef-site-header__panel[data-open]){overflow:hidden;scrollbar-gutter:stable}
+  .ef-site-header .ef-site-header__panel[data-open]{display:flex;flex-direction:column;gap:var(--space-5);position:absolute;z-index:1;inset-inline:0;inset-block-start:100%;max-block-size:calc(100vh - var(--ef-site-header-bottom,100%));max-block-size:calc(100dvh - var(--ef-site-header-bottom,100%));overflow-y:auto;overscroll-behavior:contain;padding:var(--space-1) var(--space-6) var(--space-6);background:var(--surface-page);border-block:1px solid var(--border-default);box-shadow:var(--shadow-md)}
+  .ef-site-header .ef-site-header__panel[data-open]~.ef-site-header__scrim{display:block;position:absolute;z-index:0;inset-inline:0;inset-block-start:100%;block-size:100vh;block-size:100dvh;background:var(--overlay-scrim)}
+  .ef-site-header .ef-site-header__panel-nav{display:flex;flex-direction:column}
+  .ef-site-header .ef-site-header__panel .ef-site-header__link{min-height:52px;padding:14px 4px;border-radius:0;border-bottom:1px solid var(--border-default);background:none;color:var(--text-primary);font-size:17px;font-weight:var(--weight-regular)}
+  .ef-site-header .ef-site-header__panel .ef-site-header__link[aria-current="page"]{background:none;font-weight:var(--weight-semibold)}
+  .ef-site-header .ef-site-header__panel .ef-header-tools{flex-wrap:wrap}
+  .ef-site-header .ef-site-header__panel-actions{display:flex;flex-direction:column;gap:var(--space-3)}
+  .ef-site-header .ef-site-header__panel-actions .ef-btn{width:100%;height:auto;min-height:var(--control-h-lg);padding-inline:var(--space-5);font-size:var(--text-lg)}
 }
 @media (prefers-reduced-motion:reduce){.ef-site-header,.ef-site-header__link{transition:none}}
 `;
 
 const LABELS = {
   en: {
-    menu: 'Menu',
+    menu: 'Open menu',
     close: 'Close menu',
+    on: 'on',
+    panel: 'Menu',
     skip: 'Skip to content',
     nav: 'Main',
   },
   id: {
-    menu: 'Menu',
+    menu: 'Buka menu',
     close: 'Tutup menu',
+    on: 'di',
+    panel: 'Menu',
     skip: 'Lewati ke konten',
     nav: 'Utama',
   },
 };
+// The fold: below it the phone bar shows. 860px is the floor; a site whose open bar needs more room passes its own width.
+const FOLD_FLOOR = 860;
+const PHONE_BLOCK = CSS.slice(CSS.indexOf('@media (max-width:860px){'), CSS.indexOf('@media (prefers-reduced-motion:reduce){.ef-site-header,'));
+const foldOf = (fold) => Math.max(FOLD_FLOOR, Math.round(Number(fold)) || FOLD_FLOOR);
+const foldCss = (fold) =>
+  `@layer meridian{${PHONE_BLOCK.replace('(max-width:860px)', `(max-width:${fold}px)`).replaceAll('.ef-site-header ', `.ef-site-header[data-fold="${fold}"] `)}}`;
 const FOCUSABLE = 'a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])';
 
 export const SiteHeader = React.forwardRef(function SiteHeader(
@@ -73,6 +82,7 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
     brandLabel,
     links = [],
     tools = {},
+    fold,
     linkComponent,
     lang = 'en',
     labels,
@@ -84,6 +94,7 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
 ) {
   injectEfCss('ef-css-site-header', CSS);
   const text = { ...(LABELS[lang] || LABELS.en), ...labels };
+  const foldPx = foldOf(fold);
   const [open, setOpen] = React.useState(false);
   const [scrolled, setScrolled] = React.useState(false);
   const panelId = React.useId();
@@ -116,7 +127,7 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
     const onKey = (e) => {
       if (e.key === 'Escape') close();
     };
-    const wide = window.matchMedia?.('(max-width: 860px)');
+    const wide = window.matchMedia?.(`(max-width: ${foldPx}px)`);
     const onWide = () => {
       if (!wide.matches) close(false);
     };
@@ -128,7 +139,7 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
       window.removeEventListener('resize', measureBar);
       wide?.removeEventListener('change', onWide);
     };
-  }, [open]);
+  }, [open, foldPx]);
 
   // Tabbing out of the open menu into the page closes it. A click on the scrim has no focus target, so it is the scrim's own handler.
   const onBlur = (e) => {
@@ -150,6 +161,8 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
           className: 'ef-site-header__link',
           href: safeHref(l.href, { tel: true }),
           'aria-current': l.current ? 'page' : undefined,
+          // A link that leaves the site names where it goes, after its visible text: "Docs, on GitHub".
+          'aria-label': l.offsite ? `${l.label}, ${text.on} ${l.offsite}` : undefined,
         },
         l.label,
       ),
@@ -164,8 +177,10 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
         onBlur={onBlur}
         data-slot="site-header"
         data-scrolled={scrolled ? '' : undefined}
+        data-fold={foldPx}
         className={`ef-site-header${className ? ` ${className}` : ''}`}
       >
+        {foldPx > FOLD_FLOOR ? <style dangerouslySetInnerHTML={{ __html: foldCss(foldPx) }} /> : null}
         <div className="ef-site-header__inner">
           {renderLink(
             linkComponent,
@@ -205,7 +220,7 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
           onClick={onPanelClick}
         >
           {links.length ? (
-            <nav className="ef-site-header__panel-nav" aria-label={text.menu}>
+            <nav className="ef-site-header__panel-nav" aria-label={text.panel}>
               {navLinks()}
             </nav>
           ) : null}

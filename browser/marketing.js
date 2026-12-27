@@ -5,7 +5,6 @@
 // re-render or route on the client keep working.
 // CSP: no eval, no HTML strings, no style attributes; values go through the CSSOM.
 import {
-  LABELS,
   THEME_CHANGE_EVENT,
   THEME_PREFERENCES,
   THEME_STORAGE_KEY,
@@ -40,15 +39,10 @@ const langOf = (el) =>
   (el.closest('[lang]')?.getAttribute('lang') || '').toLowerCase().startsWith('id') ? 'id' : 'en';
 const otherOf = (shown) => THEME_PREFERENCES.find((t) => t !== shown);
 
+// The toggle's icon and name are both faces in the markup, picked by CSS on <html data-theme>; this only records the theme in use.
 function labelToggles(root) {
   const shown = resolveTheme(readThemePreference());
-  for (const b of root.querySelectorAll(TOGGLE)) {
-    const text = LABELS[langOf(b)];
-    const label = `${text.next} ${text[otherOf(shown)].toLowerCase()}`;
-    if (b.dataset.themeShown !== shown) b.dataset.themeShown = shown;
-    if (b.getAttribute('aria-label') !== label) b.setAttribute('aria-label', label);
-    if (b.getAttribute('title') !== label) b.setAttribute('title', label);
-  }
+  for (const b of root.querySelectorAll(TOGGLE)) if (b.dataset.themeShown !== shown) b.dataset.themeShown = shown;
 }
 
 function setPaused(marquee, button, paused) {
@@ -159,8 +153,13 @@ export function init(root = document) {
     const open = header?.querySelector(`${MENU}[aria-expanded="true"]`);
     if (open && e.relatedTarget instanceof Element && !header.contains(e.relatedTarget)) setMenu(open, false, false);
   };
+  // A header with a wider fold (data-fold) closes its menu once the window is wider than that fold.
   const onResize = () => {
-    for (const open of root.querySelectorAll(`${MENU}[aria-expanded="true"]`)) setBarBottom(open);
+    for (const open of root.querySelectorAll(`${MENU}[aria-expanded="true"]`)) {
+      const fold = Number(open.closest('[data-slot="site-header"]')?.dataset.fold) || 860;
+      if (win.innerWidth > fold) setMenu(open, false, false);
+      else setBarBottom(open);
+    }
   };
   const narrow = win.matchMedia?.(NARROW);
   // A window widened with the menu open: the panel is gone, so the state goes with it.

@@ -489,7 +489,13 @@ export function SiteHeaderDemo() {
       style={{ position: 'relative' }}
       brand="Komando"
       brandHref="#"
-      links={[{ label: 'Docs', href: '#docs', current: true }, { label: 'Pricing', href: '#pricing' }, { label: 'Changelog', href: '#changelog' }]}
+      links={[
+        { label: 'Product', href: '#product', current: true },
+        { label: 'Pricing', href: '#pricing' },
+        { label: 'Compare', href: '#compare' },
+        { label: 'Docs', href: 'https://github.com/efolusi', offsite: 'GitHub' },
+      ]}
+      fold={900}
       tools={{
         language: { code: 'id', href: '#id' },
         github: 'https://github.com/efolusi',

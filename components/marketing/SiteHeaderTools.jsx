@@ -9,16 +9,19 @@ import { githubGlyph, globeGlyph } from '../runtime/glyphs.jsx';
 // The tools of every Efolusi site header, always in this order: the language button, the theme button, GitHub, an
 // account action (such as Sign in), the one primary action. Each is given as data, so every site draws the same controls at the same size: boxed, 44px high
 // (--tap-min) at any pointer and density. The language button shows the code of the language it switches to; its
-// full name is the tooltip, and the accessible name ends with the visible code (`Bahasa Indonesia (ID)`), as the
+// full name is the tooltip (shown on hover and on keyboard focus, which title is not), and the accessible name ends with the visible code (`Bahasa Indonesia (ID)`), as the
 // LanguageSwitch does, so a voice user can say "click ID".
 const CSS = `
 .ef-header-tools{display:flex;align-items:center;gap:var(--space-2)}
-.ef-header-tools .ef-header-tools__button{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-1-5);flex:none;box-sizing:border-box;width:auto;min-width:var(--tap-min);height:var(--tap-min);padding:0 var(--space-2-5);border:1px solid var(--border-strong);border-radius:var(--radius-md);background:transparent;color:var(--text-secondary);font-family:var(--font-sans);font-size:var(--text-sm);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-wide);line-height:1;text-decoration:none;cursor:pointer;transition:background var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter)}
+.ef-header-tools .ef-header-tools__button{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-1-5);flex:none;position:relative;box-sizing:border-box;width:auto;min-width:var(--tap-min);height:var(--tap-min);padding:0 var(--space-2-5);border:1px solid var(--border-control);border-radius:var(--radius-md);background:transparent;color:var(--text-secondary);font-family:var(--font-sans);font-size:var(--text-sm);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-wide);line-height:1;text-decoration:none;cursor:pointer;transition:background var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter)}
 .ef-header-tools .ef-header-tools__button:is(.ef-theme-toggle,.ef-header-tools__github){width:var(--tap-min);padding:0}
 @media (hover:hover){.ef-header-tools .ef-header-tools__button:hover{background:var(--surface-sunken);color:var(--text-primary)}}
 .ef-header-tools .ef-header-tools__button:active{background:var(--state-pressed);color:var(--text-primary)}
 .ef-header-tools .ef-header-tools__button:focus-visible{outline:2px solid transparent;box-shadow:var(--focus-ring)}
 .ef-header-tools :is(.ef-header-tools__account,.ef-header-tools__primary){flex:none;min-height:var(--tap-min)}
+.ef-header-tools .ef-header-tools__tip{position:absolute;inset-block-start:calc(100% + var(--space-1-5));inset-inline-start:50%;z-index:var(--z-tooltip);translate:-50% 0;padding:var(--space-1) var(--space-2);border-radius:var(--radius-sm);background:var(--surface-inverse);color:var(--text-inverse);font-size:var(--text-xs);font-weight:var(--weight-medium);letter-spacing:normal;line-height:var(--leading-tight);white-space:nowrap;pointer-events:none;opacity:0;visibility:hidden}
+@media (hover:hover){.ef-header-tools .ef-header-tools__button:hover>.ef-header-tools__tip{opacity:1;visibility:visible}}
+.ef-header-tools .ef-header-tools__button:focus-visible>.ef-header-tools__tip{opacity:1;visibility:visible}
 @media (prefers-reduced-motion:reduce){.ef-header-tools .ef-header-tools__button{transition:none}}
 `;
 
@@ -74,10 +77,12 @@ export const SiteHeaderTools = React.forwardRef(function SiteHeaderTools(
           hrefLang={language.code}
           lang={language.code}
           aria-label={`${name} (${language.code.toUpperCase()})`}
-          title={name}
         >
           <Icon name={globeGlyph} size={20} aria-hidden="true" />
-          <span aria-hidden="true">{language.code.toUpperCase()}</span>
+          <span className="ef-header-tools__code" aria-hidden="true">{language.code.toUpperCase()}</span>
+          <span className="ef-header-tools__tip" aria-hidden="true">
+            {name}
+          </span>
         </a>
       ) : null}
       <ThemeToggle lang={lang} className="ef-header-tools__button" />
@@ -86,9 +91,11 @@ export const SiteHeaderTools = React.forwardRef(function SiteHeaderTools(
           className="ef-header-tools__button ef-header-tools__github"
           href={githubHref}
           aria-label="GitHub"
-          title="GitHub"
         >
           <Icon name={githubGlyph} size={20} aria-hidden="true" />
+          <span className="ef-header-tools__tip" aria-hidden="true">
+            GitHub
+          </span>
         </a>
       ) : null}
       {account

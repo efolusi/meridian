@@ -48,6 +48,6 @@ describe('F4: one icon in React and in marketing.js', () => {
     act(() => fireEvent.click(button));
     expect(button.getAttribute('aria-label')).toBe('Sluit');
     act(() => fireEvent.click(button));
-    expect(button.getAttribute('aria-label')).toBe('Menu');
+    expect(button.getAttribute('aria-label')).toBe('Buka menu');
   });
 });
