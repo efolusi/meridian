@@ -13,7 +13,7 @@ const CSS = `
 @media (hover:hover){.ef-number:hover:not(.ef-number--disabled){border-color:var(--border-control-hover)}}
 .ef-number:focus-within{border-color:var(--focus-ring-color);box-shadow:var(--focus-ring-field)}.ef-number:focus-within .ef-number__steps,.ef-number:focus-within .ef-number__step+.ef-number__step{border-color:var(--focus-ring-color)}
 .ef-number.ef-number--invalid{border-color:var(--status-danger-solid)}
-.ef-number.ef-number--invalid:focus-within{border-color:var(--danger-600);box-shadow:var(--focus-ring-field-danger)}
+.ef-number.ef-number--invalid:focus-within{border-color:var(--status-danger-solid);box-shadow:var(--focus-ring-field-danger)}
 .ef-number--disabled{background:var(--surface-subtle)}
 .ef-number__el{flex:1;min-width:0;border:none;background:transparent;color:var(--text-primary);font-family:var(--font-sans);font-variant-numeric:tabular-nums}
 .ef-number__el:focus{outline:none}

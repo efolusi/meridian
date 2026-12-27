@@ -16,7 +16,7 @@ const CSS = `
 .ef-textarea:focus{outline:none;border-color:var(--focus-ring-color);box-shadow:var(--focus-ring-field)}
 .ef-textarea:disabled{background:var(--surface-subtle);color:var(--text-muted);cursor:not-allowed}
 .ef-textarea--invalid{border-color:var(--status-danger-solid)}
-.ef-textarea--invalid:focus{border-color:var(--danger-600);box-shadow:var(--focus-ring-field-danger)}
+.ef-textarea--invalid:focus{border-color:var(--status-danger-solid);box-shadow:var(--focus-ring-field-danger)}
 `;
 
 export const Textarea = React.forwardRef(function Textarea(

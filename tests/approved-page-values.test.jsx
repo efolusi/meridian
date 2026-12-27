@@ -260,7 +260,7 @@ describe('FeatureCard takes the approved card', () => {
   it('a linked card lifts 2px with the medium shadow; a plain one also takes the strong edge', () => {
     const css = cssOf(FEATURE);
     expect(css).toContain(
-      '@media (hover:hover){a.ef-feature-card:hover{transform:translateY(calc(-1 * var(--space-0-5)));box-shadow:var(--shadow-md);color:inherit}}',
+      '@media (hover:hover){a.ef-feature-card:hover{transform:translateY(calc(-1 * var(--space-0-5)));box-shadow:var(--shadow-md)}}',
     );
     expect(css).toContain(
       '@media (hover:hover){a.ef-feature-card:not([data-tone]):hover{border-color:var(--border-strong)}}',

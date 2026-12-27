@@ -68,7 +68,13 @@ export function Terminal({
     return () => ro.disconnect();
   }, [live, lines, maxHeight]);
   const sizeRef = React.useMemo(() => styleRef({ 'max-height': maxHeight }), [maxHeight]);
-  const setBody = React.useCallback((node) => { bodyRef.current = node; sizeRef(node); }, [sizeRef]);
+  const setBody = React.useCallback(
+    (node) => {
+      bodyRef.current = node;
+      sizeRef(node);
+    },
+    [sizeRef],
+  );
   const classes = `ef-term${quiet ? ' ef-term--quiet' : ''}${size === 'display' ? ' ef-term--display' : ''}${className ? ' ' + className : ''}`;
   return (
     <div {...rest} className={classes} style={style}>

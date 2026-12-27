@@ -22,11 +22,25 @@ describe('Hero without a visual stays as it was', () => {
 describe('Hero with a visual', () => {
   it('keeps the reading order in the DOM, so Tab reaches the actions before the visual on every width', () => {
     render(
-      <Hero data-testid="h" align="start" title="T" sub="S" actions={actions} proof="P" visual={<button type="button">Toggle</button>} />,
+      <Hero
+        data-testid="h"
+        align="start"
+        title="T"
+        sub="S"
+        actions={actions}
+        proof="P"
+        visual={<button type="button">Toggle</button>}
+      />,
     );
     const h = screen.getByTestId('h');
     expect(h.hasAttribute('data-visual')).toBe(true);
-    expect(parts(h)).toEqual(['ef-hero__title', 'ef-hero__sub', 'ef-hero__actions', 'ef-hero__proof', 'ef-hero__visual']);
+    expect(parts(h)).toEqual([
+      'ef-hero__title',
+      'ef-hero__sub',
+      'ef-hero__actions',
+      'ef-hero__proof',
+      'ef-hero__visual',
+    ]);
     const buttons = [...h.querySelectorAll('button')].map((x) => x.textContent);
     expect(buttons).toEqual(['Install', 'Toggle']);
   });

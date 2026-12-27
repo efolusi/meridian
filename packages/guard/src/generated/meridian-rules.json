@@ -1951,6 +1951,8 @@
     "focus-ring",
     "focus-ring-color",
     "focus-ring-danger",
+    "focus-ring-field",
+    "focus-ring-field-danger",
     "focus-ring-offset",
     "font-display",
     "font-mono",

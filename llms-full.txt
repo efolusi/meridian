@@ -1357,7 +1357,7 @@ A line of `type: 'question'` is a prompt waiting for an answer, such as `Continu
 ]} />
 ```
 
-`variant="quiet"` is a command line on the page itself, such as the install line under a hero: no window head (a `host` still names the log for screen readers), the sunken page ground and the page inks, so it follows the theme. `size="display"` is the larger body of a terminal that is the picture of a section: more padding, and 14 px text from 768 px. The two combine. A long line scrolls inside the body, which takes focus, so a keyboard can read it.
+`variant="quiet"` is a command line on the page itself, such as the install line under a hero: no window head (a `host` still names the terminal for screen readers), the sunken page ground and the page inks, so it follows the theme. `size="display"` is the larger body of a terminal that is the picture of a section: more padding, and 14 px text from 768 px. The two combine. Lines never wrap: a long line scrolls sideways inside the body. Without `live` the body is static output, a named group with no live region, and it takes focus only while it scrolls, so a keyboard can read the rest; with `live` it is a polite log, always in the tab order.
 
 ```jsx
 <Terminal variant="quiet" lines={[{ type: 'cmd', text: 'curl -fsSL https://example.com/install.sh | sh' }]} />
@@ -1382,11 +1382,11 @@ export interface TerminalProps extends React.HTMLAttributes<HTMLDivElement> {
   host?: string;
   /** Strings or line objects */
   lines?: Array<string | TerminalLine>;
-  /** Blinking caret after the last line */
+  /** Output that is still coming: the body is a polite log (`role="log"`, `aria-live`) in the tab order, with a caret. Without it the body is a static named group. */
   live?: boolean;
   /**
    * `quiet` is a command line on the page itself, such as the install line under a hero: no window head
-   * (a `host` still names the log), the sunken page ground and the page inks, so it follows the theme.
+   * (a `host` still names the terminal), the sunken page ground and the page inks, so it follows the theme.
    * @default 'default'
    */
   variant?: 'default' | 'quiet';
@@ -3563,6 +3563,8 @@ Native text input with ref forwarding, file-input styling, disabled and invalid 
 
 `error` implies invalid styling and an accessible alert. `iconLeft` takes a Meridian icon name. Under `data-shape="pill"` on `<html>` or `<body>` the corners follow `--field-radius` (`--radius-md`, 16px, not a full pill, so a multi-line Textarea reads the same; sm is a stadium, md a near-stadium, lg and xl rounded rectangles); see `guidelines/theming.md`, section Shape. Visual sizes `sm|md|lg|xl` are additive (28, 36, 44 and 52px; `md` is the default). `xl` is the Button `xl` height, 52px, for the main form of a page such as sign-in, so the field and its submit button line up; on touch the sizes up to `lg` grow to 44px and `xl` stays 52px. A numeric `size` is forwarded as the native input width.
 
+Focus draws one line: the border turns `--focus-ring-color` and `--focus-ring-field` (a flush 1px ring, no gap) thickens it; invalid uses `--danger-600` and `--focus-ring-field-danger`.
+
 ```ts
 import type { IconSource } from '../icons/Icon.jsx';
 export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'> {
@@ -3600,6 +3602,8 @@ Compose `InputGroup`, `InputGroupInput` or `InputGroupTextarea`, `InputGroupAddo
 `<InputGroup><InputGroupInput placeholder="Search…" /><InputGroupAddon align="inline-end"><InputGroupText>12 results</InputGroupText></InputGroupAddon></InputGroup>`
 
 Compose labels, descriptions, and validation messages with the `Field` family. Use plain `Input` when there are no addons.
+
+Focus draws one line: the border turns `--focus-ring-color` and `--focus-ring-field` (a flush 1px ring, no gap) thickens it; invalid uses `--danger-600` and `--focus-ring-field-danger`.
 
 ```ts
 export declare const InputGroup: React.ForwardRefExoticComponent<React.HTMLAttributes<HTMLDivElement> & React.RefAttributes<HTMLDivElement>>;
@@ -3687,6 +3691,8 @@ low interaction cost matter most. Compose `NativeSelectOption` directly, or
 group related choices with `NativeSelectOptGroup`. Use `aria-invalid` for an
 invalid control and provide its visible label through `FieldLabel` or `Label`.
 
+Focus draws one line: the border turns `--focus-ring-color` and `--focus-ring-field` (a flush 1px ring, no gap) thickens it; invalid uses `--danger-600` and `--focus-ring-field-danger`.
+
 ```ts
 export type NativeSelectProps = Omit<React.ComponentPropsWithoutRef<'select'>, 'size'> & {
   /** Meridian control height. @default 'md' */
@@ -3734,6 +3740,8 @@ For locale-aware grouping and decimals, pass `locale` (a BCP 47 tag) instead of 
 ```
 
 Use when the value is a number a user tunes in small moves (quantities, limits, thresholds). Not for phone numbers, codes or IDs (use `Input` or `InputOTP`, since those are strings, not quantities), and not for coarse picks along a visual range (use `Slider`).
+
+Focus draws one line: the border turns `--focus-ring-color` and `--focus-ring-field` (a flush 1px ring, no gap) thickens it; invalid uses `--danger-600` and `--focus-ring-field-danger`.
 
 ```ts
 export interface NumberInputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size' | 'value' | 'defaultValue' | 'onChange' | 'min' | 'max' | 'step'> {
@@ -3895,6 +3903,8 @@ Use the composed Select for a custom popup list. Use `NativeSelect` when native 
 </Select>
 ```
 
+Focus draws one line: the border turns `--focus-ring-color` and `--focus-ring-field` (a flush 1px ring, no gap) thickens it; invalid uses `--danger-600` and `--focus-ring-field-danger`.
+
 ```ts
 export interface SelectProps { value?: string; defaultValue?: string; onValueChange?: (value: string) => void; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void; disabled?: boolean; name?: string; required?: boolean; children?: React.ReactNode }
 export declare function Select(props: SelectProps): React.JSX.Element;
@@ -3976,6 +3986,8 @@ Native multiline input. It accepts textarea attributes and forwards its ref.
 ```
 
 Meridian's `label`, `hint`, `error`, and `invalid` props remain additive field helpers.
+
+Focus draws one line: the border turns `--focus-ring-color` and `--focus-ring-field` (a flush 1px ring, no gap) thickens it; invalid uses `--danger-600` and `--focus-ring-field-danger`.
 
 ```ts
 export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
@@ -4261,7 +4273,7 @@ Group: marketing · Source: /components/marketing/FeatureCard.jsx · Exports: Fe
 
 # FeatureCard
 
-Use `FeatureGrid` with three `FeatureCard`s to say what a product is about at a glance. Give a card an `href` and the whole card is the link; `cta` adds the link label with an arrow. The `tone` fills (`peach`, `band`, `amber`) are the same for every product, from the `--tone-*` tokens; use each once per grid. Every card keeps a 1px hairline, so it reads as a shape on the page in every theme. A card is the card of the approved product pages: 22px corners, the small shadow, 32px padding (24px below 768px), 16px between its parts and the body 8px under the title, and the icon on a 48px disc in the accent tint with 14px corners (`--radius-disc`) and a 22px glyph (`--icon-disc`). A linked card lifts 2px on hover with the medium shadow, and a plain one also takes the strong edge; under reduced motion it does not move.
+Use `FeatureGrid` with three `FeatureCard`s to say what a product is about at a glance. Give a card an `href` and the whole card is the link; `cta` adds the link label with an arrow. The `tone` fills (`peach`, `band`, `amber`) are the same for every product, from the `--tone-*` tokens; use each once per grid. Every card keeps a 1px hairline, so it reads as a shape on the page in every theme. A card is the card of the approved product pages: 22px corners, the small shadow, 32px padding (24px below 768px), 16px between its parts and the body 8px under the title, and the icon on a 48px disc in the accent tint with 14px corners (`--radius-disc`) and a 22px glyph (`--icon-disc`). A linked card lifts 2px on hover with the medium shadow and keeps its ink (a toned card its tone's text colour), and a plain one also takes the strong edge; under reduced motion it does not move.
 
 On a product's marketing page, use the card tones `cocoa`, `copper`, `sand` and `olive`: the same colours in light and dark, so a row of cards shows as many colours in both themes. The icon sits on a round disc in the card's own tone. Give each card in a row its own tone; `cocoa` and `olive` are both dark, so a row with both gives them different icons and titles.
 
@@ -4458,7 +4470,7 @@ Wrap one word of the title in `HeroAccent` for the hand-drawn underline. It draw
 
 A long label on a button in `actions` (for example "Saya sudah membaca dan menyetujui") wraps inside its button on a narrow screen and does not leave it; a short label does not change.
 
-Give `visual` a picture of the product, such as a `Thread` of the product's own story, for a hero with the picture beside the title. From 1024px the picture sits beside the text; on a phone it comes right after the title, the actions follow, and the `sub` moves below the actions, so the first screen shows the title, the picture and the action. Use it with `align="start"` and, for a product page, with `actionsWidth="full"` so the stacked actions fill the column on a phone.
+Give `visual` a picture of the product, such as a `Thread` of the product's own story, for a hero with the picture beside the title. From 1024px the picture sits beside the text; on a phone it comes right after the title, the actions follow, and the `sub` moves below the actions, so the first screen shows the title, the picture and the action. The markup keeps the reading order (title, sub, actions, proof, picture), so Tab reaches the actions before a control inside the picture, such as a ToolCall toggle, on every width. Use it with `align="start"` and, for a product page, with `actionsWidth="full"` so the stacked actions fill the column on a phone.
 
 ```jsx
 <Section tone="band-strong">
@@ -4477,7 +4489,7 @@ export interface HeroProps extends Omit<React.HTMLAttributes<HTMLElement>, 'titl
   sub?: React.ReactNode;
   /** Calls to action, usually `Button shape="pill"`. At 640px and below they stack in one column as wide as the widest button (every set of actions, short pairs included; a child that is not a button is stretched to that width). */
   actions?: React.ReactNode;
-  /** A picture of the product beside the title, such as a `Thread`. From 1024px it sits beside the text; between a phone and 1024px under it; on a phone between the title and the actions, with the `sub` moved below the actions. Use it with `align="start"`. Without it the hero is as before. */
+  /** A picture of the product beside the title, such as a `Thread`. From 1024px it sits beside the text; between a phone and 1024px under it; on a phone between the title and the actions, with the `sub` moved below the actions. The markup keeps the reading order, so Tab reaches the actions before a control in the visual. Use it with `align="start"`. Without it the hero is as before. */
   visual?: React.ReactNode;
   /** `full` makes the stacked actions as wide as the column on a phone (640px and below), each on its own line. @default 'content' */
   actionsWidth?: 'content' | 'full';
@@ -4503,7 +4515,7 @@ Group: marketing · Source: /components/marketing/IntegrationGrid.jsx · Exports
 
 Use `IntegrationGrid` to show the full scope of a product: every tool, service or integration it works with, built or not, each with its mark, its name, an optional one-line note and its state. An item that is not built yet keeps its place with `state: 'soon'`: it says "Coming soon" in words (in the grid's `lang`), and is never faded or hidden. Give an item `edge: 'dashed'` when its tile stands for more than one thing, such as "More job boards". For three to six headline features use `FeatureGrid` instead.
 
-Items sit under a heading per group (`groups` sets the order and the names; `as` sets the heading level). Above them a filter narrows the list: a search field that matches the name, the note and the group, ignoring case and accents, and a row of group buttons (native radio buttons in a fieldset) with the count of each. The number shown is visible and is announced politely once typing settles. When nothing matches, the grid says so with the words typed and offers one button that shows everything again and puts focus back in the field.
+Items sit under a heading per group (`groups` sets the order and the names; `as` sets the heading level). Above them a filter narrows the list: a search field that matches the name, the code line, the note and the group, ignoring case and accents, and a row of group buttons (native radio buttons in a fieldset) with the count of each. The number shown is visible and is announced politely once typing settles. When nothing matches, the grid says so with the words typed and offers one button that shows everything again and puts focus back in the field.
 
 The server renders every item. Without JavaScript the filter is hidden (`@media (scripting:none)`) and the whole list shows, so no control is dead. React draws the items once. A filter sets `hidden` on the items already in the page, only on those whose state changes, top of the list first, one batch per frame sized by how fast the last frame drew; a group choice hides whole groups and keeps their drawn state, so showing them again is quick; groups and items off screen skip their layout. `scripts/check_integration_grid_speed.mjs` holds 1000 items to no task over 50 ms on a quiet machine with the CPU slowed six times; on a busy machine it raises the limit by how much slower a fixed calibration runs. At 5000 items, one run on a quiet machine on 2026-12-24 with the CPU slowed six times ran no task over 50 ms either; it is measured by hand (`SIZES=5000`), not held in CI. Product pages list 30 to 100 items.
 
@@ -4588,7 +4600,7 @@ export interface IntegrationItem {
   group?: string;
   /** A glyph or icon name drawn plain in the ink of the text on a neutral square, or an image with its alt text drawn as it is. With `tile="list"` a glyph replaces the state glyph. Brand glyphs such as `linkedin`, `x-brand` and `github-brand` are drawn plain like any glyph. */
   mark?: IconSource | IntegrationImageMark;
-  /** A line of code under the name, in the monospace face, such as the command that runs it. Not searched. */
+  /** A line of code under the name, in the monospace face, such as the command that runs it. The search reads it too, folded like the name. */
   code?: string;
   /** `soon` shows "Coming soon" in words (in the grid's `lang`); the item keeps its place and is never faded. @default 'available' */
   state?: 'available' | 'soon';
@@ -5185,7 +5197,7 @@ Group: marketing · Source: /components/marketing/Thread.jsx · Exports: Thread,
 
 Use `Thread` on a marketing page to show the work a person and an agent do together: the person asks, the agent drafts, a protected step waits for the person's yes, and the result comes back. It is a picture of the product, not a chat: nothing in it is typed or sent. Fill each `ThreadMessage` with the AI components that already exist (`Bubble`, `Confirmation`, `ToolCall`) and `PostCard` for the thing that was made. Every word comes from the product's own story, in each language it ships.
 
-Put it on `Section tone="band-strong"` beside the hero text. The messages deal in once on load; under reduced motion they fade in together and do not move. Show only what the product does today in the thread, or mark the rest in words.
+Put it on `Section tone="band-strong"` beside the hero text. The messages deal in once on load, in their order (from the stylesheet, no style attribute, so it works under `style-src 'self'`; from the twelfth message on they come in together); under reduced motion they fade in together and do not move. Show only what the product does today in the thread, or mark the rest in words.
 
 ```jsx
 <Thread label="The agent asks first">
@@ -6314,7 +6326,7 @@ export declare const SheetDescription: React.ForwardRefExoticComponent<DialogSlo
 
 ## Design tokens
 
-407 custom property names by file (names only; resolve current values from /styles.css, which imports these files, or /tokens.json):
+409 custom property names by file (names only; resolve current values from /styles.css, which imports these files, or /tokens.json):
 
 ### /tokens/base.css
 
@@ -6324,6 +6336,8 @@ export declare const SheetDescription: React.ForwardRefExoticComponent<DialogSlo
 --ef-press-brightness
 --ef-pulse-floor
 --field-radius
+--focus-ring-field
+--focus-ring-field-danger
 --gap-label-icon
 --gap-label-icon-sm
 --press-radius
