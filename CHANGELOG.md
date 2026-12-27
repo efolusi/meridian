@@ -1,5 +1,44 @@
 # Changelog
 
+## v2.20.1 - 2026-12-27
+
+**Meridian 2.20.1 fixes focus, keyboard and screen reader details on forms and marketing parts, and makes Thread safe under a strict style policy.**
+
+Semver level: PATCH: nothing is removed. Two new tokens in `tokens/base.css`; tokens unchanged, vendored at v0.17.0.
+
+### Fixed
+
+- **A focused field draws one line.** Input, Textarea, Select, NativeSelect, InputGroup, NumberInput, Combobox, Questionnaire and the Sidebar search take a border in the ring colour plus a flush 1px ring, with no page-coloured gap. An invalid field uses the danger colour for both. The inner dividers of InputGroup addons and NumberInput steps take the ring colour while focused. Two new tokens carry it, per theme: `--focus-ring-field` and `--focus-ring-field-danger`.
+- **Thread writes no `style` attribute.** The deal order of the messages comes from `:nth-child` rules, so a page with `style-src 'self'` shows it. From the 12th message on, messages come in together.
+- **A static Terminal is a named group, not a live log.** It has `role="group"` with its name and no live region, takes a tab stop only while its body scrolls, and keeps long lines on one line (`white-space: pre`, no wrap). `live` stays a polite log in the tab order.
+- **Hero puts the actions before the visual in the tab order.** The DOM order is the reading order: title, sub, actions, proof, visual. A phone still shows the visual above the actions.
+- **A linked toned FeatureCard keeps its tone's ink on hover.**
+- **IntegrationGrid search reads an item's `code` line,** next to its name, note and group label.
+
+### Changes an existing consumer sees
+
+| Change | What a consumer does |
+|---|---|
+| A focused Meridian field shows one line instead of border, gap and ring | Nothing; re-record pictures that show a focused field |
+| A static Terminal is no longer announced as a log and has no tab stop when it fits | Nothing; a page that relied on the old live region passes `live` |
+| Long Terminal lines scroll instead of wrapping | Nothing |
+| Hero tab order reaches the actions before the visual | Nothing |
+
+### Not in this release
+
+- Plain `<input>`, `<select>` and `<textarea>` outside Meridian components keep the base ring with its gap.
+- Hero on a phone: the visual shows above the actions while Tab reaches the actions first, so focus moves up the screen once.
+
+### Checks that keep it
+
+- New tests for each fix, each failing before it: one field focus line, Thread without an inline style, Terminal static semantics, Hero tab order, FeatureCard hover ink, IntegrationGrid code-line search.
+- The browser focus ring check reads a wrapped field as one 1px band with a border of the same colour.
+- Size: since 2.20.0 the CDN bundle grows by 2.1 kB raw, `components.css` by 1.4 kB and the npm package on disk by 4.0 kB. The budgets are recorded.
+
+**What a consumer does.** Bump all five packages to 2.20.1.
+
+**Rollback.** Pin the five packages back to 2.20.0. The production site deploys from the tag, so rolling it back is running the production deploy workflow on the tag `v2.20.0`.
+
 ## v2.20.0 - 2026-12-26
 
 **Meridian 2.20.0 lets IntegrationGrid and FeatureMatrix carry a real product page: grid layouts, plain marks, compact plan tables, and a quiet Coming soon mark.**
