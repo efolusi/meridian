@@ -16,3 +16,8 @@ test('unresolved, transparent and invalid colors cannot pass', () => {
     assert.throws(() => luminance(color));
   }
 });
+test('an opaque oklch() colour is read; a translucent one is not', () => {
+  assert.ok(Math.abs(contrast('oklch(1 0 0)', 'rgb(255, 255, 255)') - 1) < 1e-9);
+  assert.ok(Math.abs(contrast('oklch(0 0 0)', 'rgb(255, 255, 255)') - 21) < 1e-9);
+  assert.throws(() => luminance('oklch(0.5 0.1 50 / 0.5)'));
+});

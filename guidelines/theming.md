@@ -62,6 +62,12 @@ Copy this block and swap in your values. The example is a deep teal; every pair 
 
 `--focus-ring` itself is a composite (a surface-colored offset layer under the color band) and re-resolves through the pair; `--focus-ring-danger` does the same with `--danger-600` in the band. Set the pair; never rebuild the composites by hand.
 
+## Setting only `--accent`
+
+Since design-tokens v0.18.0 the accent family (`--accent-hover`, `--accent-active`, `--accent-edge`, `--accent-subtle`, `--accent-subtle-border`, `--accent-subtle-fg`, `--accent-warm`, `--accent-soft`, `--focus-ring-color` and the illustration faces) is derived from `--accent` in browsers with relative colour (Chrome 119, Safari 18, Firefox 128). A brand that sets only `--accent`, in light and in dark, gets the whole family in its own hue. Set the others, as in the block above, only to tune a value by hand: a value you set replaces the derived one. Older browsers draw the Efolusi copper fallback for every token you did not set.
+
+Increased contrast is the exception: there the tokens keep fixed values (`--accent-edge` is `--sand-800` in light and `--brand-200` in dark), so a brand also sets its `--brand-*` ramp, or those modes show copper edges.
+
 ## The accent word
 
 `--accent-word` colours the one accent word of a heading or a script title ("Tagihan yang *jelas*"). Meridian sets it to `var(--accent-edge)` on `:root` and on every `[data-theme]` element, so it follows the dark theme and both increased-contrast tables with no value of its own. Use `color: var(--accent-word)` and nothing else: do not remap it in a product and do not point it at a `--brand-*` stop (`--brand-400` is `#CE9C66`, a few hue steps off the dark `--accent-edge` `#CD8F69`). A product that defined its own `--accent-word` deletes that definition.

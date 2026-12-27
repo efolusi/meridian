@@ -17,6 +17,7 @@ import { readFile, mkdir } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { launchOptions } from './chrome_launch.mjs';
+import { oklchToRgb } from './oklch.mjs';
 const { chromium } = await import(process.argv[2] || 'playwright');
 const root = new URL('../', import.meta.url).pathname;
 const ORIGIN = 'http://meridian.test';
@@ -163,8 +164,11 @@ const renderThree = ({ dir }) => {
 
 // Runs in the page. Measures the theme the menu really shows: the root attribute, the panel and page grounds against the
 // token of the case's theme and of the other theme, every text against the ground behind it, and the focus ring.
-const measureTheme = (theme) => {
+const measureTheme = ({ theme, oklchSource }) => {
+  const oklchToRgb = window.eval(`(${oklchSource})`);
   const parse = (s) => {
+    const ok = oklchToRgb(s);
+    if (ok) return [ok.r / 255, ok.g / 255, ok.b / 255, ok.a];
     const m = s.match(/^rgba?\(([^)]+)\)$/) || s.match(/^color\(srgb ([^)]+)\)$/);
     if (!m) throw new Error(`colour not understood: ${s}`);
     const p = m[1]
@@ -238,7 +242,9 @@ const measureTheme = (theme) => {
   if (f && f.closest('.ef-sidenav__choice')) {
     const shadow = getComputedStyle(f).boxShadow;
     const layers = [
-      ...shadow.matchAll(/((?:rgba?|color)\([^)]*\))\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+(-?[\d.]+)px/g),
+      ...shadow.matchAll(
+        /((?:rgba?|color|oklch)\([^)]*\))\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+(-?[\d.]+)px/g,
+      ),
     ].map((m) => ({ c: parse(m[1]), spread: Number(m[5]) }));
     const band = layers.sort((a, b) => b.spread - a.spread)[0];
     const g = ground(f.closest('.ef-sidenav__choice'));
@@ -357,7 +363,7 @@ try {
     }
 
     // 0. The theme is the one the case names, and it is really painted.
-    const look = await page.evaluate(measureTheme, theme);
+    const look = await page.evaluate(measureTheme, { theme, oklchSource: oklchToRgb.toString() });
     assert.equal(
       look.rootTheme,
       theme,

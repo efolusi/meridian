@@ -243,7 +243,7 @@ class Component extends DCLogic {
         ]),
         h2('override', 'Override tokens', 'Override token'),
         p('Redefine semantic tokens after the stylesheet to rebrand without touching a component:', 'Definisikan ulang token semantik setelah stylesheet untuk rebranding tanpa menyentuh komponen:'),
-        code('css', 'theme-override.css', ':root {\n  --accent: #1F6F54;\n  --accent-subtle: #E9F2EE;\n  --brand-700: #1F6F54;\n}'),
+        code('css', 'theme-override.css', ':root {\n  --accent: #1F6F54;\n  --brand-700: #1F6F54;\n}'),
         p('Scope overrides to a subtree to theme one area only (a marketing page, an embedded widget) while the rest of the app keeps the default look.', 'Batasi override ke subtree untuk menata satu area saja (halaman marketing, widget tersemat) sementara sisa aplikasi mempertahankan tampilan default.'),
         h2('rebrand', 'Bring your own brand', 'Bawa brand Anda sendiri'),
         p('The brand rides on a small token set: the accent group, the focus ring pair, and the link color, all resolving through the --brand-* ramp. Replace the ramp and those aliases in one override file and every component follows, with no component code changes.', 'Brand bertumpu pada set token kecil: grup accent, pasangan focus ring, dan warna tautan, semuanya teresolusi lewat ramp --brand-*. Ganti ramp dan alias itu dalam satu berkas override dan setiap komponen mengikuti, tanpa mengubah kode komponen.'),
@@ -310,6 +310,10 @@ class Component extends DCLogic {
         p('Open an issue describing the gap, agree on the API in the thread, then submit the three files plus a specimen entry. Versioning and release policy live in guidelines/governance.md; the full contribution guide is CONTRIBUTING.md at the repo root.', 'Buka issue yang menjelaskan celahnya, sepakati API di thread, lalu kirim ketiga berkas plus entri spesimen. Kebijakan versioning dan rilis ada di guidelines/governance.md; panduan kontribusi lengkap ada di CONTRIBUTING.md di root repo.'),
       ] },
       { group: 'Reference', id: 'changelog', title: 'Changelog', lede: 'Notable changes, newest first. Full history in CHANGELOG.md.', blocks: [
+        h2('unreleased', 'Unreleased', 'Belum dirilis'),
+        list([
+          ['The accent family follows --accent.', 'With design-tokens v0.18.0 the hover, pressed, subtle, edge and focus colours are derived from --accent, so a brand that sets only --accent gets the whole family in its own hue. Older browsers draw the copper fallback.', 'Keluarga warna aksen mengikuti --accent.', 'Dengan design-tokens v0.18.0, warna hover, tekan, lembut, tepi, dan fokus diturunkan dari --accent, sehingga merek yang hanya mengatur --accent mendapat seluruh keluarganya dalam warnanya sendiri. Peramban lama menggambar warna tembaga cadangan.'],
+        ]),
         h2('v2201', '2.20.1 (December 2026)', '2.20.1 (December 2026)'),
         list([
           ['One focus line on fields.', 'A focused field draws a border in the ring colour and a flush ring, with no gap. New tokens --focus-ring-field and --focus-ring-field-danger.', 'Satu garis fokus pada isian.', 'Isian yang terfokus menggambar tepi berwarna cincin dan cincin rapat, tanpa celah. Token baru --focus-ring-field dan --focus-ring-field-danger.'],
