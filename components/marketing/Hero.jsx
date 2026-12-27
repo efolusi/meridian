@@ -13,11 +13,12 @@ const CSS = `
 .ef-hero__actions{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-2)}
 .ef-hero[data-align="center"] .ef-hero__actions{justify-content:center}
 @media (max-width:640px){.ef-hero__actions{display:grid;grid-template-columns:minmax(0,max-content);justify-content:center}.ef-hero[data-align="start"] .ef-hero__actions{justify-content:start}.ef-hero__actions[data-width="full"]{grid-template-columns:minmax(0,1fr);justify-content:stretch}}
-/* With a visual the DOM order is the phone order: title, visual, actions, sub, proof. Between the phone and 1024px the visual
-   goes under the text; from 1024px it sits beside it, and the text column is centred on its height. */
+/* With a visual the DOM keeps the reading order, title, sub, actions, proof, visual, so Tab reaches the actions before any
+   control in the visual on every width. A phone shows title, visual, actions, sub, proof through order. Between the phone
+   and 1024px the visual goes under the text; from 1024px it sits beside it, and the text column is centred on its height. */
 .ef-hero__visual{min-width:0}
-.ef-hero[data-visual] .ef-hero__sub{order:1}.ef-hero[data-visual] .ef-hero__actions{order:2}.ef-hero[data-visual] .ef-hero__proof{order:3}.ef-hero[data-visual] .ef-hero__visual{order:4;margin-top:var(--space-5)}
-@media (max-width:640px){.ef-hero[data-visual] :is(.ef-hero__sub,.ef-hero__actions,.ef-hero__proof,.ef-hero__visual){order:0;margin-top:0}}
+.ef-hero[data-visual] .ef-hero__visual{margin-top:var(--space-5)}
+@media (max-width:640px){.ef-hero[data-visual] .ef-hero__visual{order:1;margin-top:0}.ef-hero[data-visual] .ef-hero__actions{order:2}.ef-hero[data-visual] .ef-hero__sub{order:3}.ef-hero[data-visual] .ef-hero__proof{order:4}}
 @media (min-width:1024px){.ef-hero[data-visual] .ef-hero__inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr repeat(4,auto) 1fr;column-gap:var(--space-12);row-gap:0;align-items:start;text-align:start}.ef-hero[data-visual] .ef-hero__title{grid-column:1;grid-row:2}.ef-hero[data-visual] .ef-hero__sub{grid-column:1;grid-row:3;margin-top:var(--space-6)}.ef-hero[data-visual] .ef-hero__actions{grid-column:1;grid-row:4;margin-top:var(--space-8);justify-content:start}.ef-hero[data-visual] .ef-hero__proof{grid-column:1;grid-row:5;margin-top:var(--space-5)}.ef-hero[data-visual] .ef-hero__visual{grid-column:2;grid-row:1 / -1;align-self:center;margin-top:0}}
 .ef-hero__proof{display:flex;align-items:center;gap:var(--space-2);font-size:var(--text-sm);color:var(--text-muted)}
 .ef-hero-accent{position:relative;display:inline-block}
@@ -55,8 +56,7 @@ export const Hero = React.forwardRef(function Hero(
     >
       <div className="ef-hero__inner">
         <Heading className="ef-hero__title">{title}</Heading>
-        {visual ? <div className="ef-hero__visual">{visual}</div> : null}
-        {sub && !visual ? <p className="ef-hero__sub">{sub}</p> : null}
+        {sub ? <p className="ef-hero__sub">{sub}</p> : null}
         {actions ? (
           <div
             className="ef-hero__actions"
@@ -66,8 +66,8 @@ export const Hero = React.forwardRef(function Hero(
             {actions}
           </div>
         ) : null}
-        {sub && visual ? <p className="ef-hero__sub">{sub}</p> : null}
         {proof ? <div className="ef-hero__proof">{proof}</div> : null}
+        {visual ? <div className="ef-hero__visual">{visual}</div> : null}
         {children}
       </div>
     </section>

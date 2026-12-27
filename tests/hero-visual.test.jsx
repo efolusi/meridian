@@ -20,19 +20,23 @@ describe('Hero without a visual stays as it was', () => {
 });
 
 describe('Hero with a visual', () => {
-  it('puts the visual after the title and the sub after the actions, the phone order', () => {
+  it('keeps the reading order in the DOM, so Tab reaches the actions before the visual on every width', () => {
     render(
-      <Hero data-testid="h" align="start" title="T" sub="S" actions={actions} proof="P" visual={<div>thread</div>} />,
+      <Hero data-testid="h" align="start" title="T" sub="S" actions={actions} proof="P" visual={<button type="button">Toggle</button>} />,
     );
     const h = screen.getByTestId('h');
     expect(h.hasAttribute('data-visual')).toBe(true);
-    expect(parts(h)).toEqual([
-      'ef-hero__title',
-      'ef-hero__visual',
-      'ef-hero__actions',
-      'ef-hero__sub',
-      'ef-hero__proof',
-    ]);
+    expect(parts(h)).toEqual(['ef-hero__title', 'ef-hero__sub', 'ef-hero__actions', 'ef-hero__proof', 'ef-hero__visual']);
+    const buttons = [...h.querySelectorAll('button')].map((x) => x.textContent);
+    expect(buttons).toEqual(['Install', 'Toggle']);
+  });
+
+  it('shows the phone order title, visual, actions, sub, proof with order only on a phone', () => {
+    const start = css.lastIndexOf('@media (max-width:640px){');
+    const phone = css.slice(start, css.indexOf('}}', start) + 2);
+    expect(phone).toContain(
+      '.ef-hero[data-visual] .ef-hero__visual{order:1;margin-top:0}.ef-hero[data-visual] .ef-hero__actions{order:2}.ef-hero[data-visual] .ef-hero__sub{order:3}.ef-hero[data-visual] .ef-hero__proof{order:4}',
+    );
   });
 
   it('sets the visual beside the text from 1024 px and under the text between phone and 1024 px', () => {
@@ -42,12 +46,7 @@ describe('Hero with a visual', () => {
     expect(css).toMatch(/\.ef-hero\[data-visual\] \.ef-hero__visual\{grid-column:2;grid-row:1 \/ -1/);
     // Between a phone and 1024px the visual goes under the text (the base rule); the phone block, the existing 640px edge, resets it.
     expect(css).not.toContain('641px');
-    expect(css).toMatch(/\.ef-hero\[data-visual\] \.ef-hero__visual\{order:4/);
-    const start = css.lastIndexOf('@media (max-width:640px){');
-    const phone = css.slice(start, css.indexOf('}}', start) + 2);
-    expect(phone).toContain(
-      '.ef-hero[data-visual] :is(.ef-hero__sub,.ef-hero__actions,.ef-hero__proof,.ef-hero__visual){order:0;margin-top:0}',
-    );
+    expect(css).toMatch(/\.ef-hero\[data-visual\] \.ef-hero__visual\{margin-top:var\(--space-5\)\}/);
   });
 });
 
