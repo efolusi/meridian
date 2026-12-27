@@ -10,7 +10,7 @@
 // In the phone menu at 320px the language tooltip on focus stays inside the viewport.
 // The brand, at 320, 390, 430, 860 and 1440px, light and dark, with a product's mark as the live sites draw it: the mark's box and the
 // ink box of the word lie inside the brand box, inside every ancestor that clips, and inside the viewport, and the element painted at
-// each ink edge is the brand itself (nothing lies over it); the mark's glyph draws a shape inside its tile; the word reads in the case it was given; the word is 22px, weight 600, line height 22px, letter spacing -0.02em and 10px from the mark, as on the live Komando header, at every width.
+// each ink edge is the brand itself (nothing lies over it); the mark's glyph draws a shape inside its tile; the word reads in the case it was given; the word is 22px, weight 600, line height 22px, letter spacing -0.02em and 10px from the mark, as on the live Komando header, at every width; the brand starts where the live container puts it, and the header is 65px high below the fold and 77px above it, as the live headers measure.
 // Components come from _ds_bundle.js with React from node_modules, served to the page by a route handler: no server, no network.
 // Every failed case is collected and listed; the exit code is 1 when any failed.
 // REPORT=1 prints the measured numbers. Optional argv[2] is an installed playwright entrypoint; EXECUTABLE_PATH picks the browser.
@@ -224,7 +224,11 @@ try {
           console.log(
             `${where}: bar ${m.bar}, heights ${m.heights.join('/')}, widths ${m.widths.map(Math.round).join('/')}, gaps ${m.gaps.join('/')}, download icon ${m.primaryIcon} pad ${m.primaryPad}, edge ${m.edge.toFixed(2)}:1, tooltip ${m.tip.toFixed(2)}:1`,
           );
-        if (width === 1440) check(near(m.bar, 76, 0.5), `${where}: the bar is ${m.bar}px high, expected 76`);
+        if (width === 1440)
+          check(
+            near(m.bar, 77, 0.5),
+            `${where}: the header is ${m.bar}px high, expected 77 (the 76px bar and its 1px edge, as the live headers measure)`,
+          );
         check(
           m.heights.length === 4,
           `${where}: ${m.heights.length} tools in the bar, expected 4 (${m.kinds.join(' | ')})`,
@@ -389,6 +393,20 @@ try {
               `at the ${what} (${x.toFixed(1)}, ${y.toFixed(1)}) the page paints ${hit ? hit.className || hit.tagName : 'nothing'}, not the brand`,
             );
         }
+        // The bar keeps the live headers' container and height: the content is min(1200px, the viewport less 32px), centred, so the
+        // brand's left edge is max(16, (width - 1200) / 2); the bar is 64px below the fold and 76px above it, plus a 1px bottom edge
+        // (measured as the live headers measure it: 65 and 77).
+        const header = document.querySelector('.ef-site-header');
+        const below = getComputedStyle(document.querySelector('.ef-site-header__menu')).display !== 'none';
+        const wantLeft = Math.max(16, (innerWidth - 1200) / 2);
+        const left = brand.getBoundingClientRect().left;
+        if (Math.abs(left - wantLeft) > 1)
+          out.push(`the brand starts at ${left}px, expected ${wantLeft} (the live container)`);
+        const h = header.getBoundingClientRect().height;
+        if (Math.abs(h - (below ? 65 : 77)) > 0.5)
+          out.push(
+            `the header is ${h}px high, expected ${below ? 65 : 77} (the live bar, ${below ? 'below' : 'above'} the fold)`,
+          );
         return { out, inkLeft: ink.left, boxLeft: brand.getBoundingClientRect().left };
       });
       if (process.env.REPORT)
