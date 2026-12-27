@@ -1,8 +1,8 @@
 {
   "totals": {
     "@efolusi/meridian": {
-      "bytes": 408544,
-      "gzip": 96783
+      "bytes": 409086,
+      "gzip": 96871
     },
     "icons/IconNames.js": {
       "bytes": 46042,
@@ -13,12 +13,12 @@
       "gzip": 13358
     },
     "dist/components.css": {
-      "bytes": 357981,
-      "gzip": 50856
+      "bytes": 358790,
+      "gzip": 51024
     },
     "_ds_bundle.js": {
-      "bytes": 1166077,
-      "gzip": 219438
+      "bytes": 1167795,
+      "gzip": 219770
     }
   },
   "modules": [
@@ -1469,10 +1469,10 @@
       "exports": [
         "SiteHeader"
       ],
-      "bytes": 19260,
-      "gzip": 6345,
-      "css": 23494,
-      "cssGzip": 5297
+      "bytes": 19802,
+      "gzip": 6425,
+      "css": 24303,
+      "cssGzip": 5461
     },
     {
       "module": "marketing/SiteHeaderTools.js",
@@ -1480,10 +1480,10 @@
       "exports": [
         "SiteHeaderTools"
       ],
-      "bytes": 13672,
-      "gzip": 4845,
-      "css": 17007,
-      "cssGzip": 3957
+      "bytes": 14214,
+      "gzip": 4919,
+      "css": 17802,
+      "cssGzip": 4155
     },
     {
       "module": "marketing/Stage.js",
@@ -1504,8 +1504,8 @@
       ],
       "bytes": 6269,
       "gzip": 2719,
-      "css": 1920,
-      "cssGzip": 701
+      "css": 2347,
+      "cssGzip": 717
     },
     {
       "module": "marketing/Thread.js",
@@ -1638,8 +1638,8 @@
       ],
       "bytes": 32547,
       "gzip": 10012,
-      "css": 25709,
-      "cssGzip": 4794
+      "css": 26136,
+      "cssGzip": 4806
     },
     {
       "module": "navigation/Sidebar.js",

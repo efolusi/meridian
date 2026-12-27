@@ -115,9 +115,9 @@ const CSS = `
 :root[data-theme="light"] .ef-theme-toggle [data-theme-for="light"],:root[data-theme="dark"] .ef-theme-toggle [data-theme-for="dark"]{display:inline-flex}
 @media (prefers-color-scheme:light){:root:not([data-theme]) .ef-theme-toggle [data-theme-for="light"]{display:inline-flex}}
 @media (prefers-color-scheme:dark){:root:not([data-theme]) .ef-theme-toggle [data-theme-for="dark"]{display:inline-flex}}
-.ef-theme-toggle .ef-theme-toggle__tip{position:absolute;inset-block-start:calc(100% + var(--space-1-5));inset-inline-start:50%;z-index:var(--z-tooltip);translate:-50% 0;padding:var(--space-1) var(--space-2);border-radius:var(--radius-sm);background:var(--surface-inverse);color:var(--text-inverse);font-family:var(--font-sans);font-size:var(--text-xs);font-weight:var(--weight-medium);line-height:var(--leading-tight);white-space:nowrap;pointer-events:none;opacity:0;clip-path:inset(50%)}
-@media (hover:hover){.ef-theme-toggle:hover .ef-theme-toggle__tip{opacity:1;clip-path:none}}
-.ef-theme-toggle:focus-visible .ef-theme-toggle__tip{opacity:1;clip-path:none}
+.ef-theme-toggle .ef-theme-toggle__tip{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (hover:hover){.ef-theme-toggle:hover .ef-theme-toggle__tip{width:auto;height:auto;overflow:visible;clip-path:none;inset-block-start:calc(100% + var(--space-1-5));inset-inline-end:0;z-index:var(--z-tooltip);padding:var(--space-1) var(--space-2);border-radius:var(--radius-sm);background:var(--surface-inverse);color:var(--text-inverse);font-family:var(--font-sans);font-size:var(--text-xs);font-weight:var(--weight-medium);line-height:var(--leading-tight);pointer-events:none}}
+.ef-theme-toggle:focus-visible .ef-theme-toggle__tip{width:auto;height:auto;overflow:visible;clip-path:none;inset-block-start:calc(100% + var(--space-1-5));inset-inline-end:0;z-index:var(--z-tooltip);padding:var(--space-1) var(--space-2);border-radius:var(--radius-sm);background:var(--surface-inverse);color:var(--text-inverse);font-family:var(--font-sans);font-size:var(--text-xs);font-weight:var(--weight-medium);line-height:var(--leading-tight);pointer-events:none}
 @media (prefers-reduced-motion:reduce){.ef-theme-toggle{transition:none}}
 `;
 
