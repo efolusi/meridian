@@ -167,7 +167,7 @@ try {
           },
           [contrast.toString()],
         );
-        if (width === 1440) check(near(m.bar, 76), `${where}: the bar is ${m.bar}px high, expected 76`);
+        if (width === 1440) check(near(m.bar, 76, 0.5), `${where}: the bar is ${m.bar}px high, expected 76`);
         check(m.heights.length === 4, `${where}: ${m.heights.length} tools in the bar, expected 4 (${m.kinds.join(' | ')})`);
         m.heights.forEach((h, i) => check(near(h, 44), `${where}: tool ${i + 1} is ${h}px high, expected 44`));
         check(near(m.widths[1], m.widths[2]) && near(m.widths[1], 44), `${where}: theme ${m.widths[1]}px and GitHub ${m.widths[2]}px wide, expected 44 and equal`);
