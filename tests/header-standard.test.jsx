@@ -23,7 +23,9 @@ const rule = (css, selector) => rulesOf(css).find((r) => r.selector === selector
 
 describe('header tools: boxes and tooltips', () => {
   it('draws every boxed tool with the control edge, not the faint strong border', () => {
-    expect(rule(toolsCss, '.ef-header-tools .ef-header-tools__button')).toContain('border:1px solid var(--border-control)');
+    expect(rule(toolsCss, '.ef-header-tools .ef-header-tools__button')).toContain(
+      'border:1px solid var(--border-control)',
+    );
     expect(toolsCss).not.toContain('--border-strong');
     expect(rule(headerCss, '.ef-site-header__menu')).toContain('border:1px solid var(--border-control)');
   });
@@ -40,7 +42,9 @@ describe('header tools: boxes and tooltips', () => {
     const shown = (state) => rulesOf(toolsCss).find((r) => r.selector.endsWith(`${state}>.ef-header-tools__tip`))?.body;
     expect(shown(':focus-visible')).toContain('display:block');
     expect(shown(':hover')).toContain('display:block');
-    expect(toolsCss).toContain('@media (hover:hover){.ef-header-tools .ef-header-tools__button:hover>.ef-header-tools__tip');
+    expect(toolsCss).toContain(
+      '@media (hover:hover){.ef-header-tools .ef-header-tools__button:hover>.ef-header-tools__tip',
+    );
   });
 });
 
@@ -69,10 +73,16 @@ describe('ThemeToggle: the icon of the theme a click switches to, right without 
 
   it('picks the face from data-theme in CSS, with the device theme as the no-script fallback', () => {
     expect(rule(themeCss, '.ef-theme-toggle [data-theme-for]')).toContain('display:none');
-    const pick = rulesOf(themeCss).find((r) => r.selector.includes(':root[data-theme="dark"] .ef-theme-toggle [data-theme-for="dark"]'));
+    const pick = rulesOf(themeCss).find((r) =>
+      r.selector.includes(':root[data-theme="dark"] .ef-theme-toggle [data-theme-for="dark"]'),
+    );
     expect(pick?.selector).toContain(':root[data-theme="light"] .ef-theme-toggle [data-theme-for="light"]');
-    expect(themeCss).toMatch(/@media \(prefers-color-scheme:dark\)\{:root:not\(\[data-theme\]\) \.ef-theme-toggle \[data-theme-for="dark"\]/);
-    expect(themeCss).toMatch(/@media \(prefers-color-scheme:light\)\{:root:not\(\[data-theme\]\) \.ef-theme-toggle \[data-theme-for="light"\]/);
+    expect(themeCss).toMatch(
+      /@media \(prefers-color-scheme:dark\)\{:root:not\(\[data-theme\]\) \.ef-theme-toggle \[data-theme-for="dark"\]/,
+    );
+    expect(themeCss).toMatch(
+      /@media \(prefers-color-scheme:light\)\{:root:not\(\[data-theme\]\) \.ef-theme-toggle \[data-theme-for="light"\]/,
+    );
   });
 
   it('keeps the name inside the face, so the name swaps with the icon', () => {
@@ -105,7 +115,9 @@ describe('SiteHeader: the menu button and the phone rows', () => {
     const { container } = render(<SiteHeader brand="X" links={links} />);
     const a = container.querySelector('.ef-site-header__nav a[href^="https://github.com"]');
     expect([a.textContent, a.getAttribute('aria-label')]).toEqual(['Docs', 'Docs, on GitHub']);
-    const { container: id } = render(<SiteHeader brand="X" lang="id" links={[{ label: 'Dokumentasi', href: '/d', offsite: 'GitHub' }]} />);
+    const { container: id } = render(
+      <SiteHeader brand="X" lang="id" links={[{ label: 'Dokumentasi', href: '/d', offsite: 'GitHub' }]} />,
+    );
     expect(id.querySelector('.ef-site-header__nav a').getAttribute('aria-label')).toBe('Dokumentasi, di GitHub');
   });
 
@@ -144,14 +156,38 @@ describe('SiteHeader: the fold per site', () => {
 
 describe('header tools: the one download action', () => {
   it('draws the primary action with a download icon before its label, in the bar and in the phone menu', () => {
-    const { container } = render(<SiteHeader brand="X" tools={{ primary: { label: 'Unduh', href: '/unduh' } }} lang="id" />);
+    const { container } = render(
+      <SiteHeader brand="X" tools={{ primary: { label: 'Unduh', href: '/unduh' } }} lang="id" />,
+    );
     const actions = container.querySelectorAll('a[href="/unduh"]');
     expect(actions.length).toBe(2);
     for (const a of actions) {
       expect(a.textContent).toBe('Unduh');
       const icon = a.querySelector('svg');
       expect(icon).not.toBeNull();
-      expect(icon.compareDocumentPosition(a.querySelector('.ef-btn__label') ?? a.lastChild) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(
+        icon.compareDocumentPosition(a.querySelector('.ef-btn__label') ?? a.lastChild) &
+          Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
     }
+  });
+});
+
+describe('SiteHeader: a wider fold draws the same phone rules as the 860px block', () => {
+  it('renders, for fold 900, exactly the static 860px rules scoped to that header', () => {
+    const block = headerCss.slice(
+      headerCss.indexOf('@media (max-width:860px){'),
+      headerCss.indexOf('@media (prefers-reduced-motion'),
+    );
+    const rules = (text) =>
+      rulesOf(text)
+        .map((r) => `${r.selector.replace(/^@media[^{]*\{\s*/, '')}{${r.body}}`)
+        .filter((r) => r.includes('ef-site-header'));
+    const html = renderToStaticMarkup(<SiteHeader brand="X" fold={900} />);
+    const style = html.slice(html.indexOf('<style>') + 7, html.indexOf('</style>'));
+    expect(style.startsWith('@layer meridian{@media (max-width:900px){')).toBe(true);
+    const scoped = rules(style).map((r) => r.replaceAll('.ef-site-header[data-fold="900"] ', '.ef-site-header '));
+    expect(scoped).toEqual(rules(block));
+    expect(scoped.length).toBeGreaterThan(10);
   });
 });

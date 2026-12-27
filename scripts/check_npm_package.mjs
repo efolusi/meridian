@@ -40,6 +40,20 @@ if (!barrel.toast || typeof barrel.toast.add !== 'function' || typeof barrel.toa
   process.exit(1);
 }
 
+// A component must not read its CSS string at runtime: the npm build moves that string into the static stylesheet. SiteHeader
+// once did (for its fold) and threw on import. Render it from the built module, with the default fold and a wider one.
+{
+  const { renderToStaticMarkup } = await import('react-dom/server');
+  const { createElement } = await import('react');
+  const { SiteHeader } = await import(dist('marketing/SiteHeader.js'));
+  const plain = renderToStaticMarkup(createElement(SiteHeader, { brand: 'K' }));
+  const wide = renderToStaticMarkup(createElement(SiteHeader, { brand: 'K', fold: 900 }));
+  if (!plain.includes('data-fold="860"') || !wide.includes('data-fold="900"') || !wide.includes('@media (max-width:900px){')) {
+    console.error('dist/marketing/SiteHeader.js does not render its fold (860 by default, 900 when asked)');
+    process.exit(1);
+  }
+}
+
 // Deep imports must be checked THROUGH the package name, not by file path.
 // Importing dist/forms/Button.js directly bypasses the "exports" map entirely,
 // which is how a broken map shipped: './*' appended .js, so the documented
