@@ -242,7 +242,9 @@ const measureTheme = ({ theme, oklchSource }) => {
   if (f && f.closest('.ef-sidenav__choice')) {
     const shadow = getComputedStyle(f).boxShadow;
     const layers = [
-      ...shadow.matchAll(/((?:rgba?|color|oklch)\([^)]*\))\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+(-?[\d.]+)px/g),
+      ...shadow.matchAll(
+        /((?:rgba?|color|oklch)\([^)]*\))\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+(-?[\d.]+)px/g,
+      ),
     ].map((m) => ({ c: parse(m[1]), spread: Number(m[5]) }));
     const band = layers.sort((a, b) => b.spread - a.spread)[0];
     const g = ground(f.closest('.ef-sidenav__choice'));
