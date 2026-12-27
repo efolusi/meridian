@@ -11,7 +11,11 @@ const COUNTRY_LANGUAGE = { ID: 'id' };
 function header(request, name) {
   const h = request && request.headers;
   if (!h) return '';
-  const v = typeof h.get === 'function' ? h.get(name) : h[name];
+  let v = typeof h.get === 'function' ? h.get(name) : h[name];
+  if (v === undefined && typeof h.get !== 'function') {
+    const key = Object.keys(h).find((k) => k.toLowerCase() === name);
+    v = key === undefined ? undefined : h[key];
+  }
   return typeof v === 'string' ? v : '';
 }
 

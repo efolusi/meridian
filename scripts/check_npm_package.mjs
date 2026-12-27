@@ -113,6 +113,14 @@ try {
     console.error(`${NAME}/theme must stay server-safe: no "use client" and no React import`);
     process.exit(1);
   }
+
+  // Middleware and Workers import the language rule through its own subpath.
+  fs.writeFileSync(probe, `export * from ${JSON.stringify(`${NAME}/lang`)};\n`);
+  const lang = await import(pathToFileURL(probe).href + '?u=lang');
+  if (typeof lang.chooseLanguage !== 'function' || typeof lang.languageCookie !== 'function' || typeof lang.guessRedirectHeaders !== 'function') {
+    console.error(`${NAME}/lang must export chooseLanguage, languageCookie and guessRedirectHeaders`);
+    process.exit(1);
+  }
 } finally {
   fs.rmSync(sandbox, { recursive: true, force: true });
 }

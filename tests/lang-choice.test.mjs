@@ -74,3 +74,9 @@ describe('guessRedirectHeaders', () => {
     expect(guessRedirectHeaders().Vary).toBe('Cookie, Accept-Language');
   });
 });
+
+describe('plain header objects', () => {
+  it('reads header names in any case', () => {
+    expect(chooseLanguage({ headers: { Cookie: 'lang=id' } }).lang).toBe('id');
+  });
+});
