@@ -104,20 +104,18 @@ describe('SiteHeaderTools: the theme, GitHub and primary buttons', () => {
     expect(themeName(t)).toMatch(/^Switch to (dark|light) theme$/);
     expect(t.querySelector('.ef-theme-toggle__tip')).not.toBeNull();
     const { container: id } = render(<SiteHeaderTools lang="id" />);
-    expect(themeName(id.querySelector('[data-slot="theme-toggle"]'))).toMatch(
-      /^Ganti ke tema (gelap|terang)$/,
-    );
+    expect(themeName(id.querySelector('[data-slot="theme-toggle"]'))).toMatch(/^Ganti ke tema (gelap|terang)$/);
   });
 
   it('draws GitHub as an icon-only link named GitHub, with the tooltip GitHub', () => {
     const { container } = render(<SiteHeaderTools github={all.github} />);
     const g = container.querySelector('.ef-header-tools__github');
-    expect([g.tagName, g.getAttribute('href'), g.getAttribute('aria-label'), g.querySelector('.ef-header-tools__tip').textContent]).toEqual([
-      'A',
-      all.github,
-      'GitHub',
-      'GitHub',
-    ]);
+    expect([
+      g.tagName,
+      g.getAttribute('href'),
+      g.getAttribute('aria-label'),
+      g.querySelector('.ef-header-tools__tip').textContent,
+    ]).toEqual(['A', all.github, 'GitHub', 'GitHub']);
     expect(g.textContent).toBe('GitHub'); // the tooltip only: no visible label
   });
 

@@ -93,7 +93,9 @@ export const SiteHeaderTools = React.forwardRef(function SiteHeaderTools(
           aria-label={`${name} (${language.code.toUpperCase()})`}
         >
           <Icon name={globeGlyph} size={20} aria-hidden="true" />
-          <span className="ef-header-tools__code" aria-hidden="true">{language.code.toUpperCase()}</span>
+          <span className="ef-header-tools__code" aria-hidden="true">
+            {language.code.toUpperCase()}
+          </span>
           <span className="ef-header-tools__tip" aria-hidden="true">
             {name}
           </span>
@@ -101,11 +103,7 @@ export const SiteHeaderTools = React.forwardRef(function SiteHeaderTools(
       ) : null}
       <ThemeToggle lang={lang} className="ef-header-tools__button" />
       {github ? (
-        <a
-          className="ef-header-tools__button ef-header-tools__github"
-          href={githubHref}
-          aria-label="GitHub"
-        >
+        <a className="ef-header-tools__button ef-header-tools__github" href={githubHref} aria-label="GitHub">
           <Icon name={githubGlyph} size={20} aria-hidden="true" />
           <span className="ef-header-tools__tip" aria-hidden="true">
             GitHub
