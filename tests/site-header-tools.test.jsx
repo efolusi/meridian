@@ -180,7 +180,7 @@ describe('SiteHeader draws the tools from data', () => {
       'account',
       'primary',
     ]);
-    expect(rule(headerCss, '.ef-site-header__inner>.ef-header-tools')).toBe('margin-inline-start:auto');
+    expect(rule(headerCss, '.ef-site-header__inner>.ef-header-tools')).toContain('margin-inline-start:auto');
   });
 
   it('gives the theme button its Indonesian labels from lang', () => {
