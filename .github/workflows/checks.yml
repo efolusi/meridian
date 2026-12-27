@@ -133,6 +133,9 @@ jobs:
       - name: A stacked hero pair of buttons has one width
         run: '"$RUNNER_TEMP/pw-node" scripts/check_hero_pair.mjs'
         if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
+      - name: Joining lines end at their parts, text-to-control gaps, tinted dividers and the Thread edge are measured
+        run: '"$RUNNER_TEMP/pw-node" scripts/check_measured_rules.mjs'
+        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
       - name: The shared 404 page follows the stored theme and centres its languages
         run: '"$RUNNER_TEMP/pw-node" scripts/check_not_found.mjs'
         if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}

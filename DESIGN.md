@@ -90,6 +90,8 @@ Ratios against `--surface-page`, computed 2026-12-01.
 
 A border that carries state alone (an error outline, a selected row) uses a colour of 3:1 or more: `--danger-600` or `--accent-edge`.
 
+A divider on a tinted ground (a group row, a hovered or selected row) keeps at least the plain divider's contrast against a plain cell: `--border-strong` on `--surface-subtle`, `--accent-subtle-border` on `--accent-subtle`. A card drawn in the page colour (Thread) takes a `--border-default` edge, so it shows in dark where the shadow does not. Check: `scripts/check_measured_rules.mjs`, run in CI.
+
 ### Status
 
 Each family has a tint (`--success-100`), a border (`-300`), a text and solid colour (`-600`; danger text is `-700`), a label colour on the solid (`-contrast`) and a text colour for dark grounds (`-on-dark`). Components also read the role names `--status-success-bg`, `-border`, `-text`, `-solid` and `-on-solid`, the same for warning, danger and info. The tokens carry four families; components use three (`Alert` takes default, success, warning and danger). brand.md says three trios (MD186, open). Meaning is fixed: success is done or healthy, warning needs attention, danger is failed or destructive. Status is never colour alone: Badge has text, Alert an icon, Progress a value.
@@ -132,6 +134,8 @@ Sentence case everywhere. Weight before size for emphasis. Components still set 
 - **Container:** `--container-max` 1200px, `--container-text` 720px (the widest running text).
 - **Controls:** `--control-h-xs` 24px, `--control-h-sm` 28px, `--control-h-sm-plus` 32px, `--control-h-md` 36px, `--control-h-md-plus` 40px, `--control-h-lg` 44px, `--control-h-xl` 52px. `data-density="compact"` lowers each. On a coarse pointer every control up to `--control-h-lg` is `--tap-min` (44px), compact or not.
 - **Label and icon:** the gap is `--gap-label-icon` (8px), or `--gap-label-icon-sm` (4px) in Badge, Button `xs` and Link (both in `tokens/base.css`; check: `scripts/check_label_icon_gap.mjs`, run in CI).
+- **Lines that join parts:** a rail, spine or step line runs from the first part's edge to the last part's edge, meeting each within 1px, with no stub above the first or below the last, in both themes (Steps, Timeline).
+- **Text to a control:** a chip, badge or button after running text stands at least `--space-4` (16px) below its last line, `--space-3` (12px) on a phone; a chip or badge above a heading at least `--space-3`. These are minimums. Check for both: `scripts/check_measured_rules.mjs`, run in CI.
 - **Rhythm:** `--space-4` (16px) to `--space-6` (24px) inside a card, `--space-6` (24px) between blocks in an app, `--space-24` (96px) or more between marketing bands (stated in brand.md, held by review).
 - **Sidebar:** `--sidebar-width` 256px, `--sidebar-width-icon` 48px.
 - **Columns and gutters:** none. The library has no grid component; pages place their own (MD167, open).

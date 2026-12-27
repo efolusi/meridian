@@ -13,6 +13,13 @@ Tokens vendored at v0.18.0 (design-tokens).
 - **The accent family follows `--accent`.** `--accent-hover`, `--accent-active`, `--accent-subtle`, `--accent-subtle-border`, `--accent-subtle-fg`, `--accent-edge`, `--accent-warm`, `--accent-soft`, `--focus-ring-color` and the illustration accents are relative `oklch(from var(--accent) …)` colours where the browser supports them, with a resolved hex before them for browsers that do not. A page that sets only `--accent` now gets a matching family.
 - **Two copper values move slightly.** Light `--accent-subtle` is `#F9E7D2` (was `#F4E9D2`); dark `--accent-subtle-border` is `#5D3925` (was `#5A3622`).
 
+### Fixed
+
+- **Lines that join parts end at the parts.** Steps (vertical and horizontal) and Timeline draw each line from one marker's edge to the next marker's edge, with no gap and no stub after the last marker. The last horizontal step is as wide as its marker, and its words hang towards the start.
+- **Dividers keep their contrast on a tinted ground.** In FeatureMatrix a group row and a hovered row draw their divider in `--border-strong`; in Table a hovered row uses `--border-strong` and a selected row uses `--accent-subtle-border`. Each divider now has at least the plain divider's contrast against its ground, in light and dark.
+- **Thread shows its edge in dark.** The Thread card, alone or as a Hero picture, draws a 1px `--border-default` edge, so it reads against the page where the shadow does not.
+- **A browser check for these rules.** `scripts/check_measured_rules.mjs` measures line ends, text-to-control gaps, tinted dividers and the Thread edge in light and dark, at 1280 and 390 px.
+
 ## v2.20.1 - 2026-12-27
 
 **Meridian 2.20.1 fixes focus, keyboard and screen reader details on forms and marketing parts, and makes Thread safe under a strict style policy.**
