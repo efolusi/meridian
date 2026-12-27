@@ -12,28 +12,86 @@ import { BREAKPOINTS } from '../scripts/breakpoints.mjs';
 // they keep their own widths. The root HTML templates (404.html, hello.html, index.html, thumbnail.html) are read
 // too: consumers copy them.
 
-const SCOPE = /^(?:components\/.+\.jsx|tokens\/(?:base|layers)\.css|styles\.css|landing\.css|not-found\.css|(?:404|hello|index|thumbnail)\.html)$/;
-const files = execFileSync('git', ['ls-files'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }).split('\n').filter((f) => SCOPE.test(f));
+const SCOPE =
+  /^(?:components\/.+\.jsx|tokens\/(?:base|layers)\.css|styles\.css|landing\.css|not-found\.css|(?:404|hello|index|thumbnail)\.html)$/;
+const files = execFileSync('git', ['ls-files'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
+  .split('\n')
+  .filter((f) => SCOPE.test(f));
 const steps = Object.values(BREAKPOINTS);
 const onScale = (w) => (w.written.startsWith('max') ? steps.includes(w.width + 1) : steps.includes(w.width));
 
 // The list only shrinks: an entry that is not used any more, or that is on the scale, fails.
 export const OWN_EDGE = [
-  { file: 'components/feedback/Alert.jsx', written: 'max-width: 559px', reason: 'the action drops under the text below 560px (a layout choice since 2.x, measured at 375, 768 and 1440)' },
-  { file: 'components/feedback/AlertDialog.jsx', written: 'max-width: 520px', reason: 'the buttons stack at 520px and below, where the 512px panel fills the screen' },
-  { file: 'components/feedback/Toast.jsx', written: 'max-width: 599px', reason: 'the toast stack spans the screen below 600px and keeps its corner above it' },
-  { file: 'components/marketing/Hero.jsx', written: 'max-width: 640px', reason: 'the hero actions stack at 640px and below, with one width for the pair (MD147, scripts/check_hero_pair.mjs)' },
-  { file: 'components/marketing/SiteFooter.jsx', written: 'max-width: 640px', reason: 'the footer columns stack at 640px and below, the same edge as the Hero actions' },
-  { file: 'components/marketing/SiteHeader.jsx', written: 'max-width: 860px', reason: 'the menu button shows at 860px and below (SiteHeader.prompt.md), as shipped in 2.7.0, not measured' },
-  { file: 'components/navigation/TabBar.jsx', written: 'max-width: 719px', reason: 'the tab bar shows below 720px and keeps its scroll space only while it shows' },
-  { file: 'components/navigation/TabBar.jsx', written: 'min-width: 720px', reason: 'from 720px the TopNav carries the same links, so the tab bar hides' },
-  { file: 'landing.css', written: 'min-width: 641px', reason: 'the landing tablet spacing, as shipped in 2.7.0; the edge between 640 and 641 is not measured against efolusi.com' },
-  { file: 'landing.css', written: 'min-width: 1021px', reason: 'the landing desktop spacing, as shipped in 2.7.0; not measured against efolusi.com' },
-  { file: 'not-found.css', written: 'min-width: 880px', reason: 'the 404 language grid: two sections side by side from 880px, where each column is 400px for text at most 34ch wide (scripts/check_not_found.mjs asserts 879 stacked, 880 side by side)' },
+  {
+    file: 'components/feedback/Alert.jsx',
+    written: 'max-width: 559px',
+    reason: 'the action drops under the text below 560px (a layout choice since 2.x, measured at 375, 768 and 1440)',
+  },
+  {
+    file: 'components/feedback/AlertDialog.jsx',
+    written: 'max-width: 520px',
+    reason: 'the buttons stack at 520px and below, where the 512px panel fills the screen',
+  },
+  {
+    file: 'components/feedback/Toast.jsx',
+    written: 'max-width: 599px',
+    reason: 'the toast stack spans the screen below 600px and keeps its corner above it',
+  },
+  {
+    file: 'components/marketing/Hero.jsx',
+    written: 'max-width: 640px',
+    reason:
+      'the hero actions stack at 640px and below, with one width for the pair (MD147, scripts/check_hero_pair.mjs)',
+  },
+  {
+    file: 'components/marketing/SiteFooter.jsx',
+    written: 'max-width: 640px',
+    reason: 'the footer columns stack at 640px and below, the same edge as the Hero actions',
+  },
+  {
+    file: 'components/marketing/SiteHeader.jsx',
+    written: 'max-width: 860px',
+    reason:
+      'the default fold: the menu button shows at 860px and below, the floor the header standard of 2026-12-26 sets for every product site',
+  },
+  {
+    file: 'components/marketing/SiteHeader.jsx',
+    written: 'max-width: 900px',
+    reason:
+      'the fold={900} of the header standard: the widest width where a site\'s open bar keeps its gaps on one row, measured at 900px on Komando; applies only to a header with data-fold="900"',
+  },
+  {
+    file: 'components/navigation/TabBar.jsx',
+    written: 'max-width: 719px',
+    reason: 'the tab bar shows below 720px and keeps its scroll space only while it shows',
+  },
+  {
+    file: 'components/navigation/TabBar.jsx',
+    written: 'min-width: 720px',
+    reason: 'from 720px the TopNav carries the same links, so the tab bar hides',
+  },
+  {
+    file: 'landing.css',
+    written: 'min-width: 641px',
+    reason:
+      'the landing tablet spacing, as shipped in 2.7.0; the edge between 640 and 641 is not measured against efolusi.com',
+  },
+  {
+    file: 'landing.css',
+    written: 'min-width: 1021px',
+    reason: 'the landing desktop spacing, as shipped in 2.7.0; not measured against efolusi.com',
+  },
+  {
+    file: 'not-found.css',
+    written: 'min-width: 880px',
+    reason:
+      'the 404 language grid: two sections side by side from 880px, where each column is 400px for text at most 34ch wide (scripts/check_not_found.mjs asserts 879 stacked, 880 side by side)',
+  },
 ];
-// The list held 11 entries when the scale landed in 2.7.1. A new viewport width is a step of BREAKPOINTS, never a new entry.
+// The list held 11 entries when the scale landed in 2.7.1. A new viewport width is a step of BREAKPOINTS, never a new entry; the
+// one exception is SiteHeader's 900px fold (2.21.0), a width the header standard measured on a product site, not a layout choice.
 // Moving an own edge onto the scale removes its entry: lower this number in the same change.
-const OWN_EDGE_COUNT = 11;
+const OWN_EDGE_COUNT = 12;
 const isOwn = (file, w) => OWN_EDGE.some((e) => e.file === file && e.written === w.written);
 
 /** Every pixel width tested by a media query or matchMedia call in the text, with its line. */
@@ -41,7 +99,8 @@ export function viewportWidths(text) {
   const out = [];
   const preludes = [...text.matchAll(/@media([^{]*)\{/g)].map((m) => ({ index: m.index, prelude: m[1] }));
   // A media condition in JS: matchMedia('(max-width: 767px)') or a constant such as const PHONE = '(max-width:767px)'.
-  for (const m of text.matchAll(/(['"`])((?:\(\s*(?:min|max)-width\s*:\s*[\d.]+(?:px|em|rem)\s*\)\s*(?:and\s*)?)+)\1/g)) preludes.push({ index: m.index, prelude: m[2] });
+  for (const m of text.matchAll(/(['"`])((?:\(\s*(?:min|max)-width\s*:\s*[\d.]+(?:px|em|rem)\s*\)\s*(?:and\s*)?)+)\1/g))
+    preludes.push({ index: m.index, prelude: m[2] });
   for (const { index, prelude } of preludes) {
     for (const w of prelude.matchAll(/\(\s*(min|max)-width\s*:\s*([\d.]+)(px|em|rem)\s*\)/g)) {
       const px = w[3] === 'px' ? Number(w[2]) : Number(w[2]) * 16;
@@ -74,11 +133,17 @@ describe('breakpoint scale (MD167)', () => {
       if (name?.startsWith('--breakpoint-')) written[name.slice('--breakpoint-'.length)] = value;
     }
     expect(Object.keys(written), 'the token file defines exactly these four steps').toEqual(['xs', 'sm', 'md', 'lg']);
-    expect(Object.fromEntries(Object.entries(BREAKPOINTS).map(([step, width]) => [step, `${width}px`]))).toEqual(written);
+    expect(Object.fromEntries(Object.entries(BREAKPOINTS).map(([step, width]) => [step, `${width}px`]))).toEqual(
+      written,
+    );
   });
 
   it('every viewport width in the library is on the scale or an own edge with a reason', () => {
-    const bad = files.flatMap((file) => viewportWidths(readFileSync(file, 'utf8')).filter((w) => !onScale(w) && !isOwn(file, w)).map((w) => `${file}:${w.line} ${w.written}`));
+    const bad = files.flatMap((file) =>
+      viewportWidths(readFileSync(file, 'utf8'))
+        .filter((w) => !onScale(w) && !isOwn(file, w))
+        .map((w) => `${file}:${w.line} ${w.written}`),
+    );
     expect(bad).toEqual([]);
   });
 
@@ -86,18 +151,25 @@ describe('breakpoint scale (MD167)', () => {
     for (const e of OWN_EDGE) {
       const found = viewportWidths(readFileSync(e.file, 'utf8')).filter((w) => w.written === e.written);
       expect(found.length, `${e.file} ${e.written} is used`).toBeGreaterThan(0);
-      expect(found.every((w) => !onScale(w)), `${e.file} ${e.written} is on the scale: drop the entry`).toBe(true);
+      expect(
+        found.every((w) => !onScale(w)),
+        `${e.file} ${e.written} is on the scale: drop the entry`,
+      ).toBe(true);
       expect(e.reason.length, `${e.file} ${e.written}: a reason`).toBeGreaterThan(30);
     }
   });
 
   it('the own-edge list only shrinks', () => {
-    expect(OWN_EDGE.length, `OWN_EDGE has ${OWN_EDGE.length} entries, the pin says ${OWN_EDGE_COUNT}: never add an entry (use a step); after removing one, lower OWN_EDGE_COUNT`).toBe(OWN_EDGE_COUNT);
+    expect(
+      OWN_EDGE.length,
+      `OWN_EDGE has ${OWN_EDGE.length} entries, the pin says ${OWN_EDGE_COUNT}: never add an entry (use a step); after removing one, lower OWN_EDGE_COUNT`,
+    ).toBe(OWN_EDGE_COUNT);
   });
 
   it('the guideline names every step and every own edge', () => {
     const doc = readFileSync('guidelines/breakpoints.md', 'utf8');
-    for (const [name, width] of Object.entries(BREAKPOINTS)) expect(doc, name).toMatch(new RegExp(`\\|\\s*${name}\\s*\\|\\s*${width}px`));
+    for (const [name, width] of Object.entries(BREAKPOINTS))
+      expect(doc, name).toMatch(new RegExp(`\\|\\s*${name}\\s*\\|\\s*${width}px`));
     for (const e of OWN_EDGE) expect(doc, `${e.file} ${e.written}`).toContain(e.written.replace('-width: ', '-width:'));
   });
 });

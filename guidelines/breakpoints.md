@@ -24,7 +24,7 @@ A layout that already fits at a width between two steps keeps that width. Moving
 | `AlertDialog` | `max-width:520px` | The buttons stack |
 | `Hero` | `max-width:640px` | The actions stack, one width for the pair (MD147) |
 | `SiteFooter` | `max-width:640px` | The footer columns stack |
-| `SiteHeader` | `max-width:860px` | The links and the header tools give way to the menu button |
+| `SiteHeader` | `max-width:860px`, and `max-width:900px` with `fold={900}` | The links and the header tools give way to the menu button. 860 is the header standard's floor; 900 is the fold it measured on Komando, scoped to a header with `data-fold="900"` |
 | `TabBar` | `max-width:719px` and `min-width:720px` | The tab bar shows below 720px; from 720px the `TopNav` carries the links |
 | `landing.css` | `min-width:641px` and `min-width:1021px` | The landing tablet and desktop spacing |
 | Shared 404 page (`not-found.css`) | `min-width:880px` | Two languages side by side (each column is 400px; `scripts/check_not_found.mjs` asserts 879px stacked, 880px side by side) |

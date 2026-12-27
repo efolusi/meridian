@@ -56,13 +56,12 @@ export function headerAction(action, { variant, className, linkComponent, key })
     ) : (
       action.label
     );
-  return linkComponent && href !== undefined ? (
-    <Button key={key} asChild size="lg" variant={variant} className={className}>
-      {renderLink(linkComponent, { href }, label)}
-    </Button>
-  ) : (
-    <Button key={key} href={href} size="lg" variant={variant} className={className}>
-      {label}
+  // A router's link draws the anchor (asChild); otherwise the Button is the anchor itself.
+  const routed = Boolean(linkComponent) && href !== undefined;
+  const link = routed ? { asChild: true } : { href };
+  return (
+    <Button key={key} size="lg" variant={variant} className={className} {...link}>
+      {routed ? renderLink(linkComponent, { href }, label) : label}
     </Button>
   );
 }

@@ -327,7 +327,6 @@
     "tests/badge-default-neutral.test.mjs",
     "tests/barchart-base-highlight.test.mjs",
     "tests/breadcrumb-compatibility.test.jsx",
-    "tests/breakpoints-named.test.mjs",
     "tests/browser-scripts.test.jsx",
     "tests/bubble-compatibility.test.jsx",
     "tests/build-bundle.test.mjs",
