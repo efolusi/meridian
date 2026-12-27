@@ -25,9 +25,9 @@ const CSS = `
 .ef-feature-card[data-tone="sand"] .ef-feature-card__icon{border-radius:var(--radius-full);background:var(--tone-sand-disc);color:var(--tone-sand-on-disc)}
 .ef-feature-card[data-tone="olive"]{background:var(--tone-olive-fill);color:var(--tone-olive-on-fill);border-color:var(--tone-olive-outline)}
 .ef-feature-card[data-tone="olive"] .ef-feature-card__icon{border-radius:var(--radius-full);background:var(--tone-olive-disc);color:var(--tone-olive-on-disc)}
-@media (hover:hover){a.ef-feature-card:hover{transform:translateY(calc(-1 * var(--space-0-5)));box-shadow:var(--shadow-md);color:inherit}}
+@media (hover:hover){a.ef-feature-card:hover{transform:translateY(calc(-1 * var(--space-0-5)));box-shadow:var(--shadow-md)}}
 @media (hover:hover){a.ef-feature-card:not([data-tone]):hover{border-color:var(--border-strong)}}
-@media (hover:hover){a.ef-feature-card[data-tone]:hover{color:inherit}}
+/* No hover rule sets a colour: the card and tone rules already beat the :where(a:hover) link colour, so a card keeps its ink. */
 a.ef-feature-card:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-feature-card__icon{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--space-12);height:var(--space-12);border-radius:var(--radius-disc);background:var(--accent-subtle);color:var(--accent-subtle-fg)}
 .ef-feature-card[data-tone="peach"] .ef-feature-card__icon,.ef-feature-card[data-tone="amber"] .ef-feature-card__icon{background:var(--surface-card);color:var(--text-primary)}
