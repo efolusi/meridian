@@ -8,6 +8,9 @@
 //   - the theme face is right before any script runs: the server markup is put in the page and a parser-blocking script right after
 //     it reads the computed display of both faces before React loads; and with script off the shown face is the same.
 // In the phone menu at 320px the language tooltip on focus stays inside the viewport.
+// The brand, at 320, 390, 430, 860 and 1440px, light and dark, with a product's mark as the live sites draw it: the mark's box and the
+// ink box of the word lie inside the brand box, inside every ancestor that clips, and inside the viewport, and the element painted at
+// each ink edge is the brand itself (nothing lies over it).
 // Components come from _ds_bundle.js with React from node_modules, served to the page by a route handler: no server, no network.
 // Every failed case is collected and listed; the exit code is 1 when any failed.
 // REPORT=1 prints the measured numbers. Optional argv[2] is an installed playwright entrypoint; EXECUTABLE_PATH picks the browser.
@@ -23,9 +26,13 @@ const scripts = `<script src="/node_modules/react/umd/react.development.js"></sc
 <script src="/node_modules/react-dom/umd/react-dom.development.js"></script>
 <script src="/node_modules/react-dom/umd/react-dom-server-legacy.browser.development.js"></script>
 <script src="/_ds_bundle.js"></script>`;
+// The mark of the Komando site's live header, and its tile as that site draws it: a 32px tile in its brand ink with a 22px glyph.
+const MARK_PATH =
+  'M9.48 13.63L26.48 28.63C27.45 29.48 28 30.71 28 32C28 33.29 27.45 34.52 26.48 35.37L9.48 50.37C7.61 52.02 4.77 51.84 3.13 49.98C1.48 48.11 1.66 45.27 3.52 43.63L16.7 32L3.52 20.37C1.66 18.73 1.48 15.89 3.13 14.02C4.77 12.16 7.61 11.98 9.48 13.63ZM26.48 13.63L43.48 28.63C44.45 29.48 45 30.71 45 32C45 33.29 44.45 34.52 43.48 35.37L26.48 50.37C24.61 52.02 21.77 51.84 20.13 49.98C18.48 48.11 18.66 45.27 20.52 43.63L33.7 32L20.52 20.37C18.66 18.73 18.48 15.89 20.13 14.02C21.77 12.16 24.61 11.98 26.48 13.63ZM43.48 13.63L60.48 28.63C61.45 29.48 62 30.71 62 32C62 33.29 61.45 34.52 60.48 35.37L43.48 50.37C41.61 52.02 38.77 51.84 37.13 49.98C35.48 48.11 35.66 45.27 37.52 43.63L50.7 32L37.52 20.37C35.66 18.73 35.48 15.89 37.13 14.02C38.77 12.16 41.61 11.98 43.48 13.63Z';
+const markCss = `<style>.mark{display:inline-flex;align-items:center;justify-content:center;flex:none;width:32px;height:32px;border-radius:8px;background:#2c1709;color:#fff}.mark svg{width:22px;height:22px}:root[data-theme="dark"] .mark{background:#f3efe7;color:#2c1709}</style>`;
 const pages = {
   '/': () =>
-    `<!doctype html><html lang="en"><head>${head}${scripts}</head><body style="margin:0;background:var(--surface-page)"><div id="host"></div></body></html>`,
+    `<!doctype html><html lang="en"><head>${head}${markCss}${scripts}</head><body style="margin:0;background:var(--surface-page)"><div id="host"></div></body></html>`,
 };
 
 const LINKS = {
@@ -275,7 +282,91 @@ try {
     }
   }
 
-  // 3. In the phone menu at 320px, the language tooltip on keyboard focus stays inside the viewport.
+  // 3. The brand: no clipped or covered ink, at every width, light and dark.
+  for (const width of [320, 390, 430, 860, 1440]) {
+    for (const theme of ['light', 'dark']) {
+      const where = `brand ${theme} ${width}px`;
+      const { ctx, page } = await open(width, theme);
+      await page.goto(`${ORIGIN}/`, { waitUntil: 'load' });
+      await page.evaluate(
+        ({ p, t, d }) => {
+          document.documentElement.setAttribute('data-theme', t);
+          const h = React.createElement;
+          const mark = h(
+            'span',
+            { className: 'mark', 'aria-hidden': 'true' },
+            h('svg', { viewBox: '0 0 64 64' }, h('path', { fill: 'currentColor', d })),
+          );
+          const brand = h(React.Fragment, null, mark, 'komando');
+          ReactDOM.createRoot(document.getElementById('host')).render(
+            h(window.EfolusiDesignSystem_4ffc3d.SiteHeader, { ...p, brand, brandLabel: 'komando home' }),
+          );
+        },
+        { p: props('en', LINKS.en), t: theme, d: MARK_PATH },
+      );
+      await page.waitForSelector('.ef-site-header__brand .mark');
+      await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
+      await page.evaluate(() => document.fonts.ready);
+      const b = await page.evaluate(() => {
+        const brand = document.querySelector('.ef-site-header__brand');
+        const text = [...brand.childNodes].find((n) => n.nodeType === 3);
+        const range = document.createRange();
+        range.selectNodeContents(text);
+        const r = range.getBoundingClientRect();
+        const cs = getComputedStyle(brand);
+        const ctx2 = document.createElement('canvas').getContext('2d');
+        ctx2.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+        const mt = ctx2.measureText(text.textContent);
+        // The ink box of the word: the glyphs' own extent from the text's start, which can reach left of its layout box.
+        const ink = {
+          left: r.left - mt.actualBoundingBoxLeft,
+          right: r.left + mt.actualBoundingBoxRight,
+          top: r.top,
+          bottom: r.bottom,
+        };
+        const mark = brand.querySelector('.mark').getBoundingClientRect();
+        const boxes = [
+          ['brand box', brand.getBoundingClientRect()],
+          ['viewport', { left: 0, top: 0, right: innerWidth, bottom: innerHeight }],
+        ];
+        for (let el = brand.parentElement; el; el = el.parentElement) {
+          const s = getComputedStyle(el);
+          if (s.overflowX !== 'visible' || s.overflowY !== 'visible' || s.clipPath !== 'none')
+            boxes.push([el.className || el.tagName, el.getBoundingClientRect()]);
+        }
+        const inside = (a, c) =>
+          a.left >= c.left - 0.5 && a.right <= c.right + 0.5 && a.top >= c.top - 0.5 && a.bottom <= c.bottom + 0.5;
+        const out = [];
+        for (const [name, c] of boxes) {
+          if (!inside(ink, c))
+            out.push(
+              `the word's ink (${ink.left.toFixed(1)}..${ink.right.toFixed(1)}) passes the ${name} (${c.left.toFixed(1)}..${c.right.toFixed(1)})`,
+            );
+          if (!inside(mark, c))
+            out.push(`the mark (${mark.left.toFixed(1)}..${mark.right.toFixed(1)}) passes the ${name}`);
+        }
+        const midY = (ink.top + ink.bottom) / 2;
+        for (const [x, y, what] of [
+          [ink.left + 1, midY, "word's left ink edge"],
+          [ink.right - 1, midY, "word's right ink edge"],
+          [mark.left + 1, (mark.top + mark.bottom) / 2, "mark's left edge"],
+        ]) {
+          const hit = document.elementFromPoint(x, y);
+          if (!hit || !brand.contains(hit))
+            out.push(
+              `at the ${what} (${x.toFixed(1)}, ${y.toFixed(1)}) the page paints ${hit ? hit.className || hit.tagName : 'nothing'}, not the brand`,
+            );
+        }
+        return { out, inkLeft: ink.left, boxLeft: brand.getBoundingClientRect().left };
+      });
+      if (process.env.REPORT)
+        console.log(`${where}: ink from ${b.inkLeft.toFixed(1)}, box from ${b.boxLeft.toFixed(1)}`);
+      check(b.out.length === 0, `${where}: ${b.out.join('; ')}`);
+      await ctx.close();
+    }
+  }
+
+  // 4. In the phone menu at 320px, the language tooltip on keyboard focus stays inside the viewport.
   {
     const { ctx, page } = await open(320, 'light');
     await page.goto(`${ORIGIN}/`, { waitUntil: 'load' });
