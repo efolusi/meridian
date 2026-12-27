@@ -4,7 +4,7 @@
 
 **Meridian 2.20.1 fixes focus, keyboard and screen reader details on forms and marketing parts, and makes Thread safe under a strict style policy.**
 
-Semver level: PATCH: nothing is removed. Two new tokens in `tokens/base.css`; the vendored tokens stay at v0.17.0.
+Semver level: PATCH: nothing is removed. Two new tokens in `tokens/base.css`; tokens unchanged, vendored at v0.17.0.
 
 ### Fixed
 
@@ -33,7 +33,7 @@ Semver level: PATCH: nothing is removed. Two new tokens in `tokens/base.css`; th
 
 - New tests for each fix, each failing before it: one field focus line, Thread without an inline style, Terminal static semantics, Hero tab order, FeatureCard hover ink, IntegrationGrid code-line search.
 - The browser focus ring check reads a wrapped field as one 1px band with a border of the same colour.
-- Size: <filled after check>
+- Size: since 2.20.0 the CDN bundle grows by 2.1 kB raw, `components.css` by 1.4 kB and the npm package on disk by 4.0 kB. The budgets are recorded.
 
 **What a consumer does.** Bump all five packages to 2.20.1.
 
