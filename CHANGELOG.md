@@ -4,6 +4,10 @@
 
 Tokens vendored at v0.18.0 (design-tokens).
 
+### Added
+
+- **`@efolusi/meridian/lang`: one language choice for every site.** `chooseLanguage(request, { languages, fallback, cookie })` picks the language in this order: the `lang` cookie, the browser's `Accept-Language` with its q-values, the visitor's country (`cf-ipcountry` or `request.cf.country`), then the fallback. `languageCookie(lang)` writes the one-year cookie; `guessRedirectHeaders()` gives `Cache-Control: private, no-store` and `Vary: Cookie, Accept-Language` for a guessed redirect. No React, so it runs in Next.js middleware or a Worker. Guide: `guidelines/language.md`.
+
 ### Changed
 
 - **The accent family follows `--accent`.** `--accent-hover`, `--accent-active`, `--accent-subtle`, `--accent-subtle-border`, `--accent-subtle-fg`, `--accent-edge`, `--accent-warm`, `--accent-soft`, `--focus-ring-color` and the illustration accents are relative `oklch(from var(--accent) …)` colours where the browser supports them, with a resolved hex before them for browsers that do not. A page that sets only `--accent` now gets a matching family.

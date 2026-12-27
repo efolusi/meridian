@@ -125,6 +125,9 @@ files.set('icons/_svg.js', fs.readFileSync(path.join(ROOT, 'registry', 'icons', 
 files.set('icons/Icon.js', fs.readFileSync(path.join(ROOT, 'scripts', 'npm', 'Icon.js'), 'utf8'));
 files.set('icons/IconNames.js', fs.readFileSync(path.join(ROOT, 'scripts', 'npm', 'IconNames.js'), 'utf8'));
 files.set('icons/IconNames.d.ts', fs.readFileSync(path.join(ROOT, 'scripts', 'npm', 'IconNames.d.ts'), 'utf8'));
+// The language choice for site middleware (scripts/npm/lang.js): no React, no "use client", safe on the edge.
+files.set('lang.js', fs.readFileSync(path.join(ROOT, 'scripts', 'npm', 'lang.js'), 'utf8'));
+files.set('lang.d.ts', fs.readFileSync(path.join(ROOT, 'scripts', 'npm', 'lang.d.ts'), 'utf8'));
 for (const [rel, text] of glyphFiles(SVGS)) files.set(rel, text);
 // The icons are Lucide-derived, so their licence has to travel with them.
 files.set('assets/icons/LICENSE-Lucide.txt', fs.readFileSync(path.join(ICON_DIR, 'LICENSE-Lucide.txt'), 'utf8'));
@@ -263,6 +266,8 @@ files.set('package.json', JSON.stringify({
     './assets/*': './assets/*',
     // The theme contract alone, safe to import in server code: no React, no "use client".
     './theme': { types: './browser/theme.d.ts', default: './browser/theme.js' },
+    // The language choice for site middleware: no React, safe in server and edge code.
+    './lang': { types: './lang.d.ts', default: './lang.js' },
     // Plain scripts: no extension rewrite, so the files resolve as published.
     './browser/*': './browser/*',
     // Both spellings of a deep import must work. './*' alone appends the
