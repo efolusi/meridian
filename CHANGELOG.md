@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-Tokens vendored at design-tokens v0.18.0.
+Tokens vendored at v0.18.0 (design-tokens).
 
 ### Changed
 
