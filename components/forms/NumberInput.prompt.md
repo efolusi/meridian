@@ -22,3 +22,5 @@ For locale-aware grouping and decimals, pass `locale` (a BCP 47 tag) instead of 
 ```
 
 Use when the value is a number a user tunes in small moves (quantities, limits, thresholds). Not for phone numbers, codes or IDs (use `Input` or `InputOTP`, since those are strings, not quantities), and not for coarse picks along a visual range (use `Slider`).
+
+Focus draws one line: the border turns `--focus-ring-color` and `--focus-ring-field` (a flush 1px ring, no gap) thickens it; invalid uses `--danger-600` and `--focus-ring-field-danger`.

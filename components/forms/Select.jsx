@@ -8,7 +8,7 @@ import { checkGlyph, chevronDownGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
 .ef-select-trigger{display:flex;width:100%;height:var(--control-h-md);align-items:center;justify-content:space-between;gap:var(--gap-label-icon);padding:0 var(--space-3);border:1px solid var(--border-control,var(--border-strong));border-radius:var(--field-radius,var(--radius-sm));background:var(--surface-sunken);color:var(--text-primary);font:inherit;font-size:var(--text-sm);text-align:start;cursor:pointer;transition:border-color var(--dur-fast) var(--ease-enter),background-color var(--dur-fast) var(--ease-enter)}
 @media (hover:hover){.ef-select-trigger:hover:not(:disabled){border-color:var(--border-control-hover)}}
-.ef-select-trigger:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.ef-select-trigger:focus-visible{outline:none;border-color:var(--focus-ring-color);box-shadow:var(--focus-ring-field)}
 .ef-select-trigger:disabled{cursor:not-allowed;opacity:.5}
 .ef-select-trigger[aria-invalid="true"]{border-color:var(--status-danger-solid)}
 .ef-select-value[data-placeholder]{color:var(--text-muted)}

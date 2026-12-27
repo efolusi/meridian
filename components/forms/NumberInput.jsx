@@ -11,9 +11,9 @@ const CSS = `
 .ef-field__error{font-size:var(--text-xs);color:var(--status-danger-text);display:flex;align-items:center;gap:var(--space-1)}
 .ef-number{display:flex;align-items:stretch;overflow:hidden;border:1px solid var(--border-control,var(--border-strong));border-radius:var(--field-radius,var(--radius-sm));background:var(--surface-sunken);transition:border-color var(--dur-fast) var(--ease-enter),box-shadow var(--dur-fast) var(--ease-enter)}
 @media (hover:hover){.ef-number:hover:not(.ef-number--disabled){border-color:var(--border-control-hover)}}
-.ef-number:focus-within{border-color:var(--accent-edge);box-shadow:var(--focus-ring)}
+.ef-number:focus-within{border-color:var(--focus-ring-color);box-shadow:var(--focus-ring-field)}.ef-number:focus-within .ef-number__steps,.ef-number:focus-within .ef-number__step+.ef-number__step{border-color:var(--focus-ring-color)}
 .ef-number.ef-number--invalid{border-color:var(--status-danger-solid)}
-.ef-number.ef-number--invalid:focus-within{box-shadow:var(--focus-ring-danger)}
+.ef-number.ef-number--invalid:focus-within{border-color:var(--danger-600);box-shadow:var(--focus-ring-field-danger)}
 .ef-number--disabled{background:var(--surface-subtle)}
 .ef-number__el{flex:1;min-width:0;border:none;background:transparent;color:var(--text-primary);font-family:var(--font-sans);font-variant-numeric:tabular-nums}
 .ef-number__el:focus{outline:none}

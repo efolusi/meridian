@@ -14,3 +14,5 @@ Use the composed Select for a custom popup list. Use `NativeSelect` when native 
   </SelectContent>
 </Select>
 ```
+
+Focus draws one line: the border turns `--focus-ring-color` and `--focus-ring-field` (a flush 1px ring, no gap) thickens it; invalid uses `--danger-600` and `--focus-ring-field-danger`.
