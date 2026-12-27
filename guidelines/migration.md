@@ -69,6 +69,7 @@ The phone menu changes with it: it shows the links, then the primary action and 
 - The header tools' edge is `--border-control` (was `--border-strong`), and the language and GitHub buttons show their tooltip as a styled element on hover and keyboard focus instead of `title`.
 - `SiteHeader`'s menu button is named "Open menu" / "Buka menu" when closed (was "Menu"). The phone menu's nav keeps the name "Menu", now from `labels.panel`.
 - Phone menu rows are plain rows at least 52px high with a divider under each; the current page is semibold with no ground.
+- The brand is 22px, weight 600, line height 1, letter spacing -0.02em, 10px from its mark (was 16px bold, 8px), the look of the live product headers. A site with another look sets `--ef-site-header-brand-size`, `--ef-site-header-brand-weight`, `--ef-site-header-brand-tracking` and `--ef-site-header-brand-gap` on `.ef-site-header`.
 - New: `fold` (860 or 900) sets the width at and below which the phone bar shows; both folds are in the static stylesheet, and a link's `offsite` adds the place to its name ("Docs, on GitHub").
 
 **Mechanical fix.** No Guard rule. Search tests and page scripts for `aria-label` or `title` read from a `[data-slot="theme-toggle"]`, and for the name "Menu" on the menu button.

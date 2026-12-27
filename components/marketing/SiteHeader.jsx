@@ -13,7 +13,9 @@ const CSS = `
 .ef-site-header{position:sticky;inset-block-start:0;z-index:var(--z-sticky);background:var(--surface-page);box-shadow:0 1px 0 transparent;transition:box-shadow var(--dur-fast) var(--ease-enter)}
 .ef-site-header[data-scrolled]{box-shadow:0 1px 0 var(--border-default)}
 .ef-site-header__inner{display:flex;align-items:center;gap:var(--space-6);width:100%;max-width:var(--container-max);min-height:calc(var(--tap-min) + var(--space-8));margin-inline:auto;padding-inline:var(--space-6)}
-.ef-site-header__brand{display:inline-flex;align-items:center;gap:var(--space-2);min-height:var(--tap-min);color:var(--text-primary);font-family:var(--font-display);font-size:var(--text-lg);font-weight:var(--weight-bold);text-decoration:none}
+/* The brand keeps the look of the live product headers: by default the Komando header's (22px, weight 600, line height 1,
+   -0.02em, 10px from the mark). A site sets its own on .ef-site-header in its stylesheet (Cops: 23px, 650, -0.03em). */
+.ef-site-header__brand{display:inline-flex;align-items:center;gap:var(--ef-site-header-brand-gap,10px);min-height:var(--tap-min);color:var(--text-primary);font-family:var(--font-display);font-size:var(--ef-site-header-brand-size,22px);font-weight:var(--ef-site-header-brand-weight,600);line-height:1;letter-spacing:var(--ef-site-header-brand-tracking,-0.02em);text-decoration:none}
 .ef-site-header__nav{display:flex;align-items:center;gap:var(--space-1)}
 .ef-site-header__inner>.ef-header-tools{flex:0 1 auto;margin-inline-start:auto}
 /* The bar is 76px high above the fold (the 44px tools and 16px above and below), as the header standard says. */
