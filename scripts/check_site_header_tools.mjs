@@ -10,7 +10,7 @@
 // In the phone menu at 320px the language tooltip on focus stays inside the viewport.
 // Components come from _ds_bundle.js with React from node_modules, served to the page by a route handler: no server, no network.
 // Every failed case is collected and listed; the exit code is 1 when any failed.
-// Optional argv[2] is an installed playwright entrypoint; EXECUTABLE_PATH picks the browser.
+// REPORT=1 prints the measured numbers. Optional argv[2] is an installed playwright entrypoint; EXECUTABLE_PATH picks the browser.
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { launchOptions } from './chrome_launch.mjs';
@@ -162,16 +162,22 @@ try {
               widths: boxes.map((b) => b.width),
               gaps: boxes.slice(1).map((b, i) => b.left - boxes[i].right),
               edge: ratio(getComputedStyle(lang).borderTopColor, pageBg),
+              primaryIcon: tools[3]?.querySelector('svg')?.getBoundingClientRect().width ?? 0,
+              primaryPad: parseFloat(getComputedStyle(tools[3]).paddingInlineStart),
               tip: ratio(tipStyle.color, tipStyle.backgroundColor),
             };
           },
           [contrast.toString()],
         );
+        // REPORT=1 prints the measured numbers of each case, for a release report.
+        if (process.env.REPORT) console.log(`${where}: bar ${m.bar}, heights ${m.heights.join('/')}, widths ${m.widths.map(Math.round).join('/')}, gaps ${m.gaps.join('/')}, download icon ${m.primaryIcon} pad ${m.primaryPad}, edge ${m.edge.toFixed(2)}:1, tooltip ${m.tip.toFixed(2)}:1`);
         if (width === 1440) check(near(m.bar, 76, 0.5), `${where}: the bar is ${m.bar}px high, expected 76`);
         check(m.heights.length === 4, `${where}: ${m.heights.length} tools in the bar, expected 4 (${m.kinds.join(' | ')})`);
         m.heights.forEach((h, i) => check(near(h, 44), `${where}: tool ${i + 1} is ${h}px high, expected 44`));
         check(near(m.widths[1], m.widths[2]) && near(m.widths[1], 44), `${where}: theme ${m.widths[1]}px and GitHub ${m.widths[2]}px wide, expected 44 and equal`);
         check(m.gaps.every((g) => near(g, m.gaps[0])), `${where}: tool gaps ${m.gaps.join(', ')}px, expected equal`);
+        check(near(m.primaryIcon, 20), `${where}: the Download icon is ${m.primaryIcon}px, expected 20`);
+        check(m.primaryPad >= 16 && m.primaryPad <= 18, `${where}: the Download side padding is ${m.primaryPad}px, expected 16 to 18`);
         check(m.edge >= 3, `${where}: the tool edge is ${m.edge.toFixed(2)}:1 against the page, expected 3:1`);
         check(m.tip >= 4.5, `${where}: the tooltip text is ${m.tip.toFixed(2)}:1 against its ground, expected 4.5:1`);
 

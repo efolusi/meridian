@@ -38,8 +38,8 @@ describe('header tools: boxes and tooltips', () => {
     expect([gh?.textContent, gh?.getAttribute('aria-hidden')]).toEqual(['GitHub', 'true']);
     expect(container.querySelector('[title]')).toBeNull();
     const shown = (state) => rulesOf(toolsCss).find((r) => r.selector.endsWith(`${state}>.ef-header-tools__tip`))?.body;
-    expect(shown(':focus-visible')).toContain('visibility:visible');
-    expect(shown(':hover')).toContain('visibility:visible');
+    expect(shown(':focus-visible')).toContain('display:block');
+    expect(shown(':hover')).toContain('display:block');
     expect(toolsCss).toContain('@media (hover:hover){.ef-header-tools .ef-header-tools__button:hover>.ef-header-tools__tip');
   });
 });
@@ -139,5 +139,19 @@ describe('SiteHeader: the fold per site', () => {
 
   it('never folds below the 860px floor', () => {
     expect(renderToStaticMarkup(<SiteHeader brand="X" fold={600} />)).toContain('data-fold="860"');
+  });
+});
+
+describe('header tools: the one download action', () => {
+  it('draws the primary action with a download icon before its label, in the bar and in the phone menu', () => {
+    const { container } = render(<SiteHeader brand="X" tools={{ primary: { label: 'Unduh', href: '/unduh' } }} lang="id" />);
+    const actions = container.querySelectorAll('a[href="/unduh"]');
+    expect(actions.length).toBe(2);
+    for (const a of actions) {
+      expect(a.textContent).toBe('Unduh');
+      const icon = a.querySelector('svg');
+      expect(icon).not.toBeNull();
+      expect(icon.compareDocumentPosition(a.querySelector('.ef-btn__label') ?? a.lastChild) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    }
   });
 });
