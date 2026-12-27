@@ -9,8 +9,9 @@ import { menuGlyph, xGlyph } from '../runtime/glyphs.jsx';
 // The header of a marketing site: the brand, the links, the header tools (language, theme, GitHub, an account action, the
 // one primary action, given as data in `tools`) and a phone menu. Meridian fetches nothing.
 const CSS = `
-.ef-site-header{position:sticky;inset-block-start:0;z-index:var(--z-sticky);background:var(--surface-page);border-bottom:1px solid transparent;transition:border-color var(--dur-fast) var(--ease-enter)}
-.ef-site-header[data-scrolled]{border-bottom-color:var(--border-default)}
+/* The scrolled edge is a 1px shadow line under the bar, not a border, so the bar stays the standard's 76px. */
+.ef-site-header{position:sticky;inset-block-start:0;z-index:var(--z-sticky);background:var(--surface-page);box-shadow:0 1px 0 transparent;transition:box-shadow var(--dur-fast) var(--ease-enter)}
+.ef-site-header[data-scrolled]{box-shadow:0 1px 0 var(--border-default)}
 .ef-site-header__inner{display:flex;align-items:center;gap:var(--space-6);width:100%;max-width:var(--container-max);min-height:calc(var(--tap-min) + var(--space-8));margin-inline:auto;padding-inline:var(--space-6)}
 .ef-site-header__brand{display:inline-flex;align-items:center;gap:var(--space-2);min-height:var(--tap-min);color:var(--text-primary);font-family:var(--font-display);font-size:var(--text-lg);font-weight:var(--weight-bold);text-decoration:none}
 .ef-site-header__nav{display:flex;align-items:center;gap:var(--space-1)}
