@@ -13,11 +13,11 @@ export interface TerminalProps extends React.HTMLAttributes<HTMLDivElement> {
   host?: string;
   /** Strings or line objects */
   lines?: Array<string | TerminalLine>;
-  /** Blinking caret after the last line */
+  /** Output that is still coming: the body is a polite log (`role="log"`, `aria-live`) in the tab order, with a caret. Without it the body is a static named group. */
   live?: boolean;
   /**
    * `quiet` is a command line on the page itself, such as the install line under a hero: no window head
-   * (a `host` still names the log), the sunken page ground and the page inks, so it follows the theme.
+   * (a `host` still names the terminal), the sunken page ground and the page inks, so it follows the theme.
    * @default 'default'
    */
   variant?: 'default' | 'quiet';

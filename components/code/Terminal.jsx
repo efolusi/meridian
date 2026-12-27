@@ -1,6 +1,10 @@
 'use client';
 import React from 'react';
 import { injectEfCss, styleRef } from '../runtime/runtime.jsx';
+// Static output is a named group with no live region; it takes a tab stop only while its body scrolls, so a
+// keyboard can read a long line. A live terminal is a polite log, always in the tab order. Lines never wrap:
+// a long one scrolls sideways.
+const useIsoLayoutEffect = typeof window === 'undefined' ? React.useEffect : React.useLayoutEffect;
 const CSS = `
 .ef-term__body{overflow-y:auto}
 .ef-term{background:var(--surface-code);color:var(--code-ink);border:1px solid var(--border-code);border-radius:var(--radius-md);overflow:hidden}
@@ -9,7 +13,7 @@ const CSS = `
 .ef-term__dot{width:7px;height:7px;border-radius:var(--radius-full);background:var(--success-on-dark)}
 .ef-term__body{padding:var(--space-3) var(--space-4);font-family:var(--font-mono);font-size:var(--text-sm);line-height:1.7;overflow-x:auto}
 .ef-term__body:focus-visible{outline:2px solid var(--code-ink-strong);outline-offset:-2px}
-.ef-term__line{white-space:pre-wrap;color:var(--code-ink)}
+.ef-term__line{white-space:pre;color:var(--code-ink)}
 .ef-term__line--cmd{color:var(--cream-50)}
 .ef-term__line--cmd::before{content:'$ ';color:var(--caramel-500)}
 .ef-term__line--success{color:var(--success-on-dark)}
@@ -51,6 +55,20 @@ export function Terminal({
   // A question waits for an answer: on a live terminal the caret waits on its line, after the text.
   const waiting = live && items.length > 0 && items[items.length - 1].type === 'question';
   const caret = <span className="ef-term__caret" aria-hidden="true"></span>;
+  const bodyRef = React.useRef(null);
+  const [scrolls, setScrolls] = React.useState(false);
+  useIsoLayoutEffect(() => {
+    const node = bodyRef.current;
+    if (!node || live) return undefined;
+    const measure = () => setScrolls(node.scrollWidth > node.clientWidth || node.scrollHeight > node.clientHeight);
+    measure();
+    if (typeof ResizeObserver === 'undefined') return undefined;
+    const ro = new ResizeObserver(measure);
+    ro.observe(node);
+    return () => ro.disconnect();
+  }, [live, lines, maxHeight]);
+  const sizeRef = React.useMemo(() => styleRef({ 'max-height': maxHeight }), [maxHeight]);
+  const setBody = React.useCallback((node) => { bodyRef.current = node; sizeRef(node); }, [sizeRef]);
   const classes = `ef-term${quiet ? ' ef-term--quiet' : ''}${size === 'display' ? ' ef-term--display' : ''}${className ? ' ' + className : ''}`;
   return (
     <div {...rest} className={classes} style={style}>
@@ -62,11 +80,11 @@ export function Terminal({
       ) : null}
       <div
         className="ef-term__body"
-        role="log"
-        aria-live="polite"
-        tabIndex={0}
+        role={live ? 'log' : 'group'}
+        aria-live={live ? 'polite' : undefined}
+        tabIndex={live || scrolls ? 0 : undefined}
         aria-label={host || 'Terminal'}
-        ref={styleRef({ 'max-height': maxHeight })}
+        ref={setBody}
       >
         {items.map((item, i) => (
           <div key={i} className={`ef-term__line${item.type ? ' ef-term__line--' + item.type : ''}`}>
