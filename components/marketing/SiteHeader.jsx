@@ -9,10 +9,10 @@ import { menuGlyph, xGlyph } from '../runtime/glyphs.jsx';
 // The header of a marketing site: the brand, the links, the header tools (language, theme, GitHub, an account action, the
 // one primary action, given as data in `tools`) and a phone menu. Meridian fetches nothing.
 const CSS = `
-/* The scrolled edge is a 1px shadow line under the bar, not a border, so the bar stays the standard's 76px. */
-.ef-site-header{position:sticky;inset-block-start:0;z-index:var(--z-sticky);background:var(--surface-page);box-shadow:0 1px 0 transparent;transition:box-shadow var(--dur-fast) var(--ease-enter)}
-.ef-site-header[data-scrolled]{box-shadow:0 1px 0 var(--border-default)}
-.ef-site-header__inner{display:flex;align-items:center;gap:var(--space-6);width:100%;max-width:var(--container-max);min-height:calc(var(--tap-min) + var(--space-8));margin-inline:auto;padding-inline:var(--space-6)}
+/* The bar keeps the live product headers' container and edge: a 1px bottom edge always shown, the content min(1200px, the viewport
+   less two 16px gutters), centred. A site sets its own on .ef-site-header: --ef-site-header-gutter and --ef-site-header-max. */
+.ef-site-header{position:sticky;inset-block-start:0;z-index:var(--z-sticky);background:var(--surface-page);border-bottom:1px solid var(--border-default)}
+.ef-site-header__inner{display:flex;align-items:center;gap:var(--space-6);box-sizing:border-box;width:100%;max-width:calc(var(--ef-site-header-max,1200px) + 2 * var(--ef-site-header-gutter,16px));min-height:calc(var(--tap-min) + var(--space-8));margin-inline:auto;padding-inline:var(--ef-site-header-gutter,16px)}
 /* The brand keeps the look of the live product headers: by default the Komando header's (22px, weight 600, line height 1,
    -0.02em, 10px from the mark). A site sets its own on .ef-site-header in its stylesheet (Cops: 23px, 650, -0.03em). */
 .ef-site-header__brand{display:inline-flex;align-items:center;gap:var(--ef-site-header-brand-gap,10px);min-height:var(--tap-min);color:var(--text-primary);font-family:var(--font-display);font-size:var(--ef-site-header-brand-size,22px);font-weight:var(--ef-site-header-brand-weight,600);line-height:1;letter-spacing:var(--ef-site-header-brand-tracking,-0.02em);text-decoration:none}
@@ -39,7 +39,7 @@ const CSS = `
      draws the same rules for a header with the 900px fold. The open menu
      lies over the page under the bar and moves nothing; the page behind it does not scroll. */
   .ef-site-header .ef-site-header__nav,.ef-site-header .ef-site-header__inner>.ef-header-tools{display:none}
-  .ef-site-header .ef-site-header__inner{min-height:calc(var(--control-h-lg) + var(--space-4))}
+  .ef-site-header .ef-site-header__inner{min-height:calc(var(--tap-min) + var(--space-5))}
   .ef-site-header .ef-site-header__menu{display:inline-flex;margin-inline-start:auto}
   html:has(.ef-site-header__panel[data-open]){overflow:hidden;scrollbar-gutter:stable}
   .ef-site-header .ef-site-header__panel[data-open]{display:flex;flex-direction:column;gap:var(--space-5);position:absolute;z-index:1;inset-inline:0;inset-block-start:100%;max-block-size:calc(100vh - var(--ef-site-header-bottom,100%));max-block-size:calc(100dvh - var(--ef-site-header-bottom,100%));overflow-y:auto;overscroll-behavior:contain;padding:var(--space-1) var(--space-6) var(--space-6);background:var(--surface-page);border-block:1px solid var(--border-default);box-shadow:var(--shadow-md)}
@@ -55,7 +55,7 @@ const CSS = `
   /* The 900px fold (the fold prop): the same rules as the 860px block above, for that header only. tests/header-standard.test.jsx
      keeps the two equal. */
   .ef-site-header[data-fold="900"] .ef-site-header__nav,.ef-site-header[data-fold="900"] .ef-site-header__inner>.ef-header-tools{display:none}
-  .ef-site-header[data-fold="900"] .ef-site-header__inner{min-height:calc(var(--control-h-lg) + var(--space-4))}
+  .ef-site-header[data-fold="900"] .ef-site-header__inner{min-height:calc(var(--tap-min) + var(--space-5))}
   .ef-site-header[data-fold="900"] .ef-site-header__menu{display:inline-flex;margin-inline-start:auto}
   html:has(.ef-site-header__panel[data-open]){overflow:hidden;scrollbar-gutter:stable}
   .ef-site-header[data-fold="900"] .ef-site-header__panel[data-open]{display:flex;flex-direction:column;gap:var(--space-5);position:absolute;z-index:1;inset-inline:0;inset-block-start:100%;max-block-size:calc(100vh - var(--ef-site-header-bottom,100%));max-block-size:calc(100dvh - var(--ef-site-header-bottom,100%));overflow-y:auto;overscroll-behavior:contain;padding:var(--space-1) var(--space-6) var(--space-6);background:var(--surface-page);border-block:1px solid var(--border-default);box-shadow:var(--shadow-md)}
@@ -67,7 +67,7 @@ const CSS = `
   .ef-site-header[data-fold="900"] .ef-site-header__panel-actions{display:flex;flex-direction:column;gap:var(--space-3)}
   .ef-site-header[data-fold="900"] .ef-site-header__panel-actions .ef-btn{width:100%;height:auto;min-height:var(--control-h-lg);padding-inline:var(--space-5);font-size:var(--text-lg)}
 }
-@media (prefers-reduced-motion:reduce){.ef-site-header,.ef-site-header__link{transition:none}}
+@media (prefers-reduced-motion:reduce){.ef-site-header__link{transition:none}}
 `;
 
 const LABELS = {
@@ -127,17 +127,9 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
   const text = { ...(LABELS[lang] || LABELS.en), ...labels };
   const foldPx = foldOf(fold);
   const [open, setOpen] = React.useState(false);
-  const [scrolled, setScrolled] = React.useState(false);
   const panelId = React.useId();
   const menuRef = React.useRef(null);
   const panelRef = React.useRef(null);
-
-  React.useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 4);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   // Closing hands focus back to the menu button, except when focus already left for the page or the window got wide. Focus never scrolls
   // the page (a page with scroll-padding-top would jump).
@@ -207,7 +199,6 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
         ref={ref}
         onBlur={onBlur}
         data-slot="site-header"
-        data-scrolled={scrolled ? '' : undefined}
         data-fold={foldPx}
         className={`ef-site-header${className ? ` ${className}` : ''}`}
       >

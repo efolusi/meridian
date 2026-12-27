@@ -101,8 +101,6 @@ export function init(root = document) {
   const refresh = () => {
     labelToggles(root);
     prepareMarquees(root);
-    for (const header of root.querySelectorAll('[data-slot="site-header"]'))
-      header.toggleAttribute('data-scrolled', win.scrollY > 4);
   };
   const sync = () => {
     applyTheme(readThemePreference());
@@ -172,10 +170,6 @@ export function init(root = document) {
   const onStorage = (e) => {
     if (e.key === null || e.key === THEME_STORAGE_KEY) sync();
   };
-  const onScroll = () => {
-    for (const h of root.querySelectorAll('[data-slot="site-header"]'))
-      h.toggleAttribute('data-scrolled', win.scrollY > 4);
-  };
   // With no choice yet, follow the device. Nothing is stored.
   const media = win.matchMedia?.('(prefers-color-scheme: dark)');
   const onMedia = () => {
@@ -193,7 +187,6 @@ export function init(root = document) {
   doc.addEventListener('keydown', onKey);
   win.addEventListener(THEME_CHANGE_EVENT, sync);
   win.addEventListener('storage', onStorage);
-  win.addEventListener('scroll', onScroll, { passive: true });
   media?.addEventListener('change', onMedia);
   observer.observe(root, { childList: true, subtree: true });
   sync();
@@ -207,7 +200,6 @@ export function init(root = document) {
     doc.removeEventListener('keydown', onKey);
     win.removeEventListener(THEME_CHANGE_EVENT, sync);
     win.removeEventListener('storage', onStorage);
-    win.removeEventListener('scroll', onScroll);
     media?.removeEventListener('change', onMedia);
     observer.disconnect();
     active.delete(root);
