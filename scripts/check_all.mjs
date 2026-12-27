@@ -83,7 +83,7 @@ const GENERATED_PATHS = [
 ]
 
 const GATES = [
-  ['Computed contrast helper', 'node', ['--test', 'scripts/contrast.test.mjs']],
+  ['Computed contrast helper', 'node', ['--test', 'scripts/contrast.test.mjs', 'scripts/oklch.test.mjs']],
   ['Exact-SHA release gate', 'node', ['--test', 'scripts/require_successful_checks.test.mjs']],
   ['CDN SRI gate', 'node', ['--test', 'scripts/check_cdn_sri.test.mjs']],
   ['Consumer build gate', 'node', ['--test', 'scripts/check_consumer_build.test.mjs']],
