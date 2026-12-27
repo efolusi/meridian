@@ -6,6 +6,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { SiteHeaderTools } from '../components/marketing/SiteHeaderTools.jsx';
 import { SiteHeader } from '../components/marketing/SiteHeader.jsx';
 import { rulesOf } from './helpers/component-css.mjs';
+import { themeName } from './helpers/theme-name.mjs';
 
 // The header tools of every Efolusi site: language, theme, GitHub, an account action, the primary action, in that order, from
 // data, all 44px high.
@@ -68,22 +69,23 @@ describe('SiteHeaderTools: the language button', () => {
     expect(a.tagName).toBe('A');
     expect(a.getAttribute('href')).toBe('/id/');
     expect([a.getAttribute('lang'), a.getAttribute('hreflang')]).toEqual(['id', 'id']);
-    expect(a.getAttribute('title')).toBe('Bahasa Indonesia');
+    expect(a.querySelector('.ef-header-tools__tip').textContent).toBe('Bahasa Indonesia');
     expect(a.getAttribute('aria-label')).toBe('Bahasa Indonesia (ID)');
-    expect(a.textContent).toBe('ID');
+    expect(a.querySelector('.ef-header-tools__code').textContent).toBe('ID');
     expect(a.querySelector('[data-slot="icon"]').getAttribute('aria-hidden')).toBe('true');
   });
 
   it('names English in English, and takes a given name for any other code', () => {
     const { container } = render(<SiteHeaderTools language={{ code: 'en', href: '/en/' }} />);
     const a = container.querySelector('[data-slot="header-language"]');
-    expect([a.textContent, a.getAttribute('title'), a.getAttribute('aria-label')]).toEqual([
+    const tip = (el) => el.querySelector('.ef-header-tools__tip').textContent;
+    expect([a.querySelector('.ef-header-tools__code').textContent, tip(a), a.getAttribute('aria-label')]).toEqual([
       'EN',
       'English',
       'English (EN)',
     ]);
     const { container: jv } = render(<SiteHeaderTools language={{ code: 'jv', href: '/jv/', name: 'Basa Jawa' }} />);
-    expect(jv.querySelector('[data-slot="header-language"]').getAttribute('title')).toBe('Basa Jawa');
+    expect(tip(jv.querySelector('[data-slot="header-language"]'))).toBe('Basa Jawa');
   });
 
   it('drops an address with an unsafe scheme', () => {
@@ -99,24 +101,24 @@ describe('SiteHeaderTools: the theme, GitHub and primary buttons', () => {
   it('gives the theme button the action as its name and its tooltip, in English and Indonesian', () => {
     const { container } = render(<SiteHeaderTools />);
     const t = container.querySelector('[data-slot="theme-toggle"]');
-    expect(t.getAttribute('aria-label')).toMatch(/^Switch to (dark|light) theme$/);
-    expect(t.getAttribute('title')).toBe(t.getAttribute('aria-label'));
+    expect(themeName(t)).toMatch(/^Switch to (dark|light) theme$/);
+    expect(t.querySelector('.ef-theme-toggle__tip')).not.toBeNull();
     const { container: id } = render(<SiteHeaderTools lang="id" />);
-    expect(id.querySelector('[data-slot="theme-toggle"]').getAttribute('title')).toMatch(
+    expect(themeName(id.querySelector('[data-slot="theme-toggle"]'))).toMatch(
       /^Ganti ke tema (gelap|terang)$/,
     );
   });
 
-  it('draws GitHub as an icon-only link named and titled GitHub', () => {
+  it('draws GitHub as an icon-only link named GitHub, with the tooltip GitHub', () => {
     const { container } = render(<SiteHeaderTools github={all.github} />);
     const g = container.querySelector('.ef-header-tools__github');
-    expect([g.tagName, g.getAttribute('href'), g.getAttribute('aria-label'), g.getAttribute('title')]).toEqual([
+    expect([g.tagName, g.getAttribute('href'), g.getAttribute('aria-label'), g.querySelector('.ef-header-tools__tip').textContent]).toEqual([
       'A',
       all.github,
       'GitHub',
       'GitHub',
     ]);
-    expect(g.textContent).toBe('');
+    expect(g.textContent).toBe('GitHub'); // the tooltip only: no visible label
   });
 
   it('draws the primary action as a large Button link, through a router link when one is given', () => {
@@ -135,7 +137,7 @@ describe('SiteHeaderTools: one size, boxed', () => {
   it('boxes every tool button and makes it 44px high at any pointer and density', () => {
     expect(box).toMatch(/height:var\(--tap-min\)/);
     expect(box).toMatch(/min-width:var\(--tap-min\)/);
-    expect(box).toMatch(/border:1px solid var\(--border-strong\)/);
+    expect(box).toMatch(/border:1px solid var\(--border-control\)/);
     expect(box).toMatch(/border-radius:var\(--radius-md\)/);
   });
 
@@ -184,13 +186,13 @@ describe('SiteHeader draws the tools from data', () => {
   it('gives the theme button its Indonesian labels from lang', () => {
     const { container } = render(<SiteHeader brand="Efolusi" lang="id" tools={all} />);
     for (const t of container.querySelectorAll('[data-slot="theme-toggle"]'))
-      expect(t.getAttribute('title')).toMatch(/^Ganti ke tema /);
+      expect(themeName(t)).toMatch(/^Ganti ke tema /);
   });
 
   it('boxes the menu button at the tools size', () => {
     const menu = rule(headerCss, '.ef-site-header__menu');
     expect(menu).toMatch(/width:var\(--tap-min\);height:var\(--tap-min\)/);
-    expect(menu).toMatch(/border:1px solid var\(--border-strong\)/);
+    expect(menu).toMatch(/border:1px solid var\(--border-control\)/);
     expect(menu).toMatch(/border-radius:var\(--radius-md\)/);
   });
 
@@ -223,10 +225,10 @@ describe('SiteHeaderTools: the account action', () => {
   it('carries the words it is given in English and Indonesian, beside the theme labels of lang', () => {
     const { container: en } = render(<SiteHeaderTools lang="en" account={{ label: 'Sign in', href: '/en/sign-in' }} />);
     expect(en.querySelector('.ef-header-tools__account').textContent).toBe('Sign in');
-    expect(en.querySelector('[data-slot="theme-toggle"]').getAttribute('title')).toMatch(/^Switch to /);
+    expect(themeName(en.querySelector('[data-slot="theme-toggle"]'))).toMatch(/^Switch to /);
     const { container: id } = render(<SiteHeaderTools lang="id" account={{ label: 'Masuk', href: '/id/masuk' }} />);
     expect(id.querySelector('.ef-header-tools__account').textContent).toBe('Masuk');
-    expect(id.querySelector('[data-slot="theme-toggle"]').getAttribute('title')).toMatch(/^Ganti ke tema /);
+    expect(themeName(id.querySelector('[data-slot="theme-toggle"]'))).toMatch(/^Ganti ke tema /);
   });
 
   it('goes through a router link when one is given, and drops an unsafe address', () => {

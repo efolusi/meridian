@@ -103,15 +103,21 @@ export function themeInitScript() {
 }
 // theme-contract:end
 
-const ICONS = { light: sunGlyph, dark: moonGlyph };
+// The face on a page of each theme: its icon is the theme a click switches TO.
+const FACES = { light: { icon: moonGlyph, to: 'dark' }, dark: { icon: sunGlyph, to: 'light' } };
 
 const CSS = `
-.ef-theme-toggle{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--control-h-md);height:var(--control-h-md);padding:0;border:0;border-radius:var(--radius-full);background:transparent;color:var(--text-secondary);cursor:pointer;transition:background var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter)}
+.ef-theme-toggle{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--control-h-md);height:var(--control-h-md);padding:0;border:0;border-radius:var(--radius-full);background:transparent;color:var(--text-secondary);cursor:pointer;transition:background var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter)}
 @media (hover:hover){.ef-theme-toggle:hover{background:var(--surface-sunken);color:var(--text-primary)}}
 .ef-theme-toggle:active{background:var(--state-pressed);color:var(--text-primary)}
 .ef-theme-toggle:focus-visible{outline:2px solid transparent;box-shadow:var(--focus-ring)}
-.ef-theme-toggle [data-theme-icon]{display:none}
-.ef-theme-toggle[data-theme-shown="light"] [data-theme-icon="light"],.ef-theme-toggle[data-theme-shown="dark"] [data-theme-icon="dark"]{display:inline-flex}
+.ef-theme-toggle [data-theme-for]{display:none}
+:root[data-theme="light"] .ef-theme-toggle [data-theme-for="light"],:root[data-theme="dark"] .ef-theme-toggle [data-theme-for="dark"]{display:inline-flex}
+@media (prefers-color-scheme:light){:root:not([data-theme]) .ef-theme-toggle [data-theme-for="light"]{display:inline-flex}}
+@media (prefers-color-scheme:dark){:root:not([data-theme]) .ef-theme-toggle [data-theme-for="dark"]{display:inline-flex}}
+.ef-theme-toggle .ef-theme-toggle__tip{position:absolute;inset-block-start:calc(100% + var(--space-1-5));inset-inline-start:50%;z-index:var(--z-tooltip);translate:-50% 0;padding:var(--space-1) var(--space-2);border-radius:var(--radius-sm);background:var(--surface-inverse);color:var(--text-inverse);font-family:var(--font-sans);font-size:var(--text-xs);font-weight:var(--weight-medium);line-height:var(--leading-tight);white-space:nowrap;pointer-events:none;opacity:0;clip-path:inset(50%)}
+@media (hover:hover){.ef-theme-toggle:hover .ef-theme-toggle__tip{opacity:1;clip-path:none}}
+.ef-theme-toggle:focus-visible .ef-theme-toggle__tip{opacity:1;clip-path:none}
 @media (prefers-reduced-motion:reduce){.ef-theme-toggle{transition:none}}
 `;
 
@@ -176,10 +182,9 @@ export const ThemeToggle = React.forwardRef(function ThemeToggle(
 ) {
   injectEfCss('ef-css-theme-toggle', CSS);
   const text = { ...(LABELS[lang] || LABELS.en), ...labels };
-  const { shown, other, choose } = useThemeState(onChange);
-  // The name and the tooltip both say what a press does.
-  const action = `${text.next} ${text[other].toLowerCase()}`;
-
+  const { shown, choose } = useThemeState(onChange);
+  // Both faces are in the markup and CSS on <html data-theme> shows the matching one, so the icon and the name are right in the
+  // first painted frame and with script off. The name is the tooltip's text, so it swaps with the icon.
   return (
     <button
       {...rest}
@@ -189,11 +194,14 @@ export const ThemeToggle = React.forwardRef(function ThemeToggle(
       data-ef-react=""
       data-theme-shown={shown}
       className={`ef-theme-toggle${className ? ` ${className}` : ''}`}
-      aria-label={action}
-      title={action}
       onClick={choose}
     >
-      <Icon name={ICONS[shown]} size={20} aria-hidden="true" />
+      {THEME_PREFERENCES.map((theme) => (
+        <span key={theme} data-theme-for={theme}>
+          <Icon name={FACES[theme].icon} size={20} aria-hidden="true" />
+          <span className="ef-theme-toggle__tip">{`${text.next} ${text[FACES[theme].to].toLowerCase()}`}</span>
+        </span>
+      ))}
     </button>
   );
 });

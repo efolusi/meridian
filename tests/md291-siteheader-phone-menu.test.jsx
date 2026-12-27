@@ -1,6 +1,7 @@
 // MD291: the phone menu of SiteHeader lies over the page. jsdom has no layout, so what is pinned here is the markup, the CSS text, the
 // states and the focus; the geometry (the document does not grow, the scrim is hit under the panel, nothing scrolls behind it) is measured
 // in Chromium by scripts/check_site_header_menu.mjs, and this file pins that the script and its CI step exist.
+import { themeName } from './helpers/theme-name.mjs';
 import { readFileSync } from 'node:fs';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -82,10 +83,8 @@ describe('the panel is a labelled navigation over the page, not a dialog', () =>
   it('names the menu, its close button and the theme button in Indonesian', () => {
     const { container, getByRole } = render(header({ lang: 'id' }));
     expect(container.querySelector('.ef-site-header__panel nav').getAttribute('aria-label')).toBe('Menu');
-    expect(
-      container.querySelector('.ef-site-header__panel [data-slot="theme-toggle"]').getAttribute('aria-label'),
-    ).toMatch(/^Ganti ke tema /);
-    fireEvent.click(getByRole('button', { name: 'Menu' }));
+    expect(themeName(container.querySelector('.ef-site-header__panel [data-slot="theme-toggle"]'))).toMatch(/^Ganti ke tema /);
+    fireEvent.click(getByRole('button', { name: 'Buka menu' }));
     expect(getByRole('button', { name: 'Tutup menu' }).getAttribute('aria-expanded')).toBe('true');
   });
 
@@ -109,7 +108,7 @@ describe('the CSS: over the page on a phone, nothing changes on a desktop', () =
 
   it('keeps the page behind from scrolling while the menu is open, and lets go above 860px', () => {
     const { inside, outside } = narrow();
-    expect(inside).toContain('html:has(.ef-site-header__panel[data-open]){overflow:hidden;scrollbar-gutter:stable}');
+    expect(inside).toContain('html:has(.ef-site-header .ef-site-header__panel[data-open]){overflow:hidden;scrollbar-gutter:stable}');
     expect(outside).not.toContain('overflow:hidden');
   });
 
@@ -121,12 +120,12 @@ describe('the CSS: over the page on a phone, nothing changes on a desktop', () =
     expect(outside).not.toContain('.ef-site-header__panel-actions');
     render(header());
     const { inside } = narrow();
-    expect(inside).toContain('.ef-site-header__nav,.ef-site-header__inner>.ef-header-tools{display:none}');
+    expect(inside).toContain('.ef-site-header .ef-site-header__nav,.ef-site-header .ef-site-header__inner>.ef-header-tools{display:none}');
   });
 
-  it('lays the links out as 44px rows, the primary as a full-width large button, the tools as a row that may wrap', () => {
+  it('lays the links out as 52px rows, the primary as a full-width large button, the tools as a row that may wrap', () => {
     const { inside } = narrow();
-    expect(inside).toMatch(/\.ef-site-header__panel \.ef-site-header__link\{min-height:var\(--tap-min\)/);
+    expect(inside).toMatch(/\.ef-site-header__panel \.ef-site-header__link\{min-height:52px/);
     expect(inside).toMatch(
       /\.ef-site-header__panel-actions \.ef-btn\{width:100%;[^}]*min-height:var\(--control-h-lg\)/,
     );
@@ -196,16 +195,16 @@ describe('opening and closing', () => {
   const closes = ['escape', 'scrim', 'link', 'action', 'language', 'github'];
   it.each(closes)('closes with %s, gives focus back to the menu button and puts the menu name back', (how) => {
     const log = run('react', ['open', how]);
-    expect(log[0]).toEqual({ expanded: 'false', name: 'Menu', open: false, focus: 'BODY' });
+    expect(log[0]).toEqual({ expanded: 'false', name: 'Open menu', open: false, focus: 'BODY' });
     expect(log[1].expanded).toBe('true');
     expect(log[1].name).toBe('Close menu');
     expect(log[1].open).toBe(true);
-    expect(log[2]).toEqual({ expanded: 'false', name: 'Menu', open: false, focus: 'button' });
+    expect(log[2]).toEqual({ expanded: 'false', name: 'Open menu', open: false, focus: 'button' });
   });
 
   it('closes with the close button (the same button) and returns focus to it', () => {
     const log = run('react', ['open', 'open']);
-    expect(log[2]).toEqual({ expanded: 'false', name: 'Menu', open: false, focus: 'button' });
+    expect(log[2]).toEqual({ expanded: 'false', name: 'Open menu', open: false, focus: 'button' });
   });
 
   it('moves focus into the panel when it opens, on the first link', () => {
@@ -286,7 +285,7 @@ describe('browser/marketing.js gives the same states as the React component', ()
     matches = false;
     act(() => listeners['(max-width: 860px)']());
     expect(button.getAttribute('aria-expanded')).toBe('false');
-    expect(button.getAttribute('aria-label')).toBe('Menu');
+    expect(button.getAttribute('aria-label')).toBe('Open menu');
     expect(document.getElementById(button.getAttribute('aria-controls')).hasAttribute('data-open')).toBe(false);
   });
 });

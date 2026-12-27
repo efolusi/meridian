@@ -254,7 +254,7 @@ try {
         await page.waitForTimeout(100);
         const closed = await page.evaluate(measure);
         check(
-          closed.expanded === 'false' && closed.name === 'Menu',
+          closed.expanded === 'false' && closed.name === 'Open menu',
           `${where}: closed, the button reads expanded=${closed.expanded} name="${closed.name}"`,
         );
         check(
@@ -408,7 +408,7 @@ try {
             c.expanded === 'false' && !c.panelOpen && !c.panelShown && !c.scrimShown,
             `${where}: after ${name}, expanded=${c.expanded}, panel shown ${c.panelShown}, scrim shown ${c.scrimShown}`,
           );
-          check(c.name === 'Menu', `${where}: after ${name}, the button is named "${c.name}"`);
+          check(c.name === 'Open menu', `${where}: after ${name}, the button is named "${c.name}"`);
           check(c.focus.onButton, `${where}: after ${name}, focus is on ${c.focus.what}, not the menu button`);
           check(c.htmlOverflow !== 'hidden', `${where}: after ${name}, the page still cannot scroll`);
           // a link to a place on the page may move the page; every other way leaves it where it was

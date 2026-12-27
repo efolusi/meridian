@@ -63,6 +63,16 @@ The phone menu changes with it: it shows the links, then the primary action and 
 
 **Mechanical fix.** No Guard rule. TypeScript flags the removed props. In plain JavaScript, search for `languageSwitch=`, `themeToggle=` and `actions=` on `SiteHeader`.
 
+### The header standard: theme face, menu names, phone rows, fold
+
+- `ThemeToggle` draws the icon of the theme a press switches TO (a moon on a light page, a sun on a dark one). It renders both faces, each with its icon and its name, and CSS on `<html data-theme>` (or the device theme when it is unset) shows one, so the control is right in the first frame and with script off. The button has no `aria-label` and no `title` now: its name is the shown face's text, which is also its tooltip on hover and keyboard focus. A test that read `aria-label` or `title` reads the face `[data-theme-for="light|dark"]` instead. `browser/marketing.js` no longer writes a name or title on a toggle; render the component's markup.
+- The header tools' edge is `--border-control` (was `--border-strong`), and the language and GitHub buttons show their tooltip as a styled element on hover and keyboard focus instead of `title`.
+- `SiteHeader`'s menu button is named "Open menu" / "Buka menu" when closed (was "Menu"). The phone menu's nav keeps the name "Menu", now from `labels.panel`.
+- Phone menu rows are plain rows at least 52px high with a divider under each; the current page is semibold with no ground.
+- New: `fold` (px, at least 860) sets the width at and below which the phone bar shows, and a link's `offsite` adds the place to its name ("Docs, on GitHub").
+
+**Mechanical fix.** No Guard rule. Search tests and page scripts for `aria-label` or `title` read from a `[data-slot="theme-toggle"]`, and for the name "Menu" on the menu button.
+
 ## v2.20.0
 
 ### An IntegrationGrid glyph mark is drawn plain

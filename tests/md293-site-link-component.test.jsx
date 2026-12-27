@@ -78,7 +78,7 @@ describe('SiteHeader linkComponent', () => {
 
   it('still closes the phone menu when a link made by the component is chosen', () => {
     const { container, getByRole } = render(header({ linkComponent: Link }));
-    const button = getByRole('button', { name: 'Menu' });
+    const button = getByRole('button', { name: 'Open menu' });
     fireEvent.click(button);
     expect(button.getAttribute('aria-expanded')).toBe('true');
     // a router's Link handles the click itself (and stops the page load); the click still reaches the panel
