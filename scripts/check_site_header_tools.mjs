@@ -26,10 +26,16 @@ const scripts = `<script src="/node_modules/react/umd/react.development.js"></sc
 <script src="/node_modules/react-dom/umd/react-dom.development.js"></script>
 <script src="/node_modules/react-dom/umd/react-dom-server-legacy.browser.development.js"></script>
 <script src="/_ds_bundle.js"></script>`;
-// The mark of the Komando site's live header, and its tile as that site draws it: a 32px tile in its brand ink with a 22px glyph.
-const MARK_PATH =
-  'M9.48 13.63L26.48 28.63C27.45 29.48 28 30.71 28 32C28 33.29 27.45 34.52 26.48 35.37L9.48 50.37C7.61 52.02 4.77 51.84 3.13 49.98C1.48 48.11 1.66 45.27 3.52 43.63L16.7 32L3.52 20.37C1.66 18.73 1.48 15.89 3.13 14.02C4.77 12.16 7.61 11.98 9.48 13.63ZM26.48 13.63L43.48 28.63C44.45 29.48 45 30.71 45 32C45 33.29 44.45 34.52 43.48 35.37L26.48 50.37C24.61 52.02 21.77 51.84 20.13 49.98C18.48 48.11 18.66 45.27 20.52 43.63L33.7 32L20.52 20.37C18.66 18.73 18.48 15.89 20.13 14.02C21.77 12.16 24.61 11.98 26.48 13.63ZM43.48 13.63L60.48 28.63C61.45 29.48 62 30.71 62 32C62 33.29 61.45 34.52 60.48 35.37L43.48 50.37C41.61 52.02 38.77 51.84 37.13 49.98C35.48 48.11 35.66 45.27 37.52 43.63L50.7 32L37.52 20.37C35.66 18.73 35.48 15.89 37.13 14.02C38.77 12.16 41.61 11.98 43.48 13.63Z';
-const markCss = `<style>.mark{display:inline-flex;align-items:center;justify-content:center;flex:none;width:32px;height:32px;border-radius:8px;background:#2c1709;color:#fff}.mark svg{width:22px;height:22px}:root[data-theme="dark"] .mark{background:#f3efe7;color:#2c1709}</style>`;
+// The mark of the live Komando header (komando.efolusi.com, read 2026-12-28): one 32px SVG, a tile and a chevron with their own fills.
+const MARK_TILE = {
+  fill: '#CD8F69',
+  d: 'M15.36 0H48.64C57.12 0 64 6.88 64 15.36V48.64C64 57.12 57.12 64 48.64 64H15.36C6.88 64 0 57.12 0 48.64V15.36C0 6.88 6.88 0 15.36 0Z',
+};
+const MARK_GLYPH = {
+  fill: '#1E1A14',
+  d: 'M16.24 19.14L28.14 29.64C28.81 30.24 29.2 31.1 29.2 32C29.2 32.9 28.81 33.76 28.14 34.36L16.24 44.86C14.93 46.01 12.94 45.89 11.79 44.59C10.64 43.28 10.76 41.29 12.06 40.14L21.29 32L12.06 23.86C10.76 22.71 10.64 20.72 11.79 19.41C12.94 18.11 14.93 17.99 16.24 19.14ZM28.14 19.14L40.04 29.64C40.72 30.24 41.1 31.1 41.1 32C41.1 32.9 40.72 33.76 40.04 34.36L28.14 44.86C26.83 46.01 24.84 45.89 23.69 44.59C22.54 43.28 22.66 41.29 23.96 40.14L33.19 32L23.96 23.86C22.66 22.71 22.54 20.72 23.69 19.41C24.84 18.11 26.83 17.99 28.14 19.14ZM40.04 19.14L51.94 29.64C52.62 30.24 53 31.1 53 32C53 32.9 52.62 33.76 51.94 34.36L40.04 44.86C38.73 46.01 36.74 45.89 35.59 44.59C34.44 43.28 34.56 41.29 35.86 40.14L45.09 32L35.86 23.86C34.56 22.71 34.44 20.72 35.59 19.41C36.74 18.11 38.73 17.99 40.04 19.14Z',
+};
+const markCss = `<style>.mark{display:inline-flex;flex:none;width:32px;height:32px}.mark svg{width:32px;height:32px}</style>`;
 const pages = {
   '/': () =>
     `<!doctype html><html lang="en"><head>${head}${markCss}${scripts}</head><body style="margin:0;background:var(--surface-page)"><div id="host"></div></body></html>`,
@@ -289,20 +295,20 @@ try {
       const { ctx, page } = await open(width, theme);
       await page.goto(`${ORIGIN}/`, { waitUntil: 'load' });
       await page.evaluate(
-        ({ p, t, d }) => {
+        ({ p, t, tile, glyph }) => {
           document.documentElement.setAttribute('data-theme', t);
           const h = React.createElement;
           const mark = h(
             'span',
             { className: 'mark', 'aria-hidden': 'true' },
-            h('svg', { viewBox: '0 0 64 64' }, h('path', { fill: 'currentColor', d })),
+            h('svg', { viewBox: '0 0 64 64' }, h('path', tile), h('path', { ...glyph, 'data-glyph': '' })),
           );
           const brand = h(React.Fragment, null, mark, 'Komando');
           ReactDOM.createRoot(document.getElementById('host')).render(
             h(window.EfolusiDesignSystem_4ffc3d.SiteHeader, { ...p, brand, brandLabel: 'Komando home' }),
           );
         },
-        { p: props('en', LINKS.en), t: theme, d: MARK_PATH },
+        { p: props('en', LINKS.en), t: theme, tile: MARK_TILE, glyph: MARK_GLYPH },
       );
       await page.waitForSelector('.ef-site-header__brand .mark');
       await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
@@ -365,8 +371,8 @@ try {
         // The word keeps the case it is given: rendered text (innerText applies any text-transform) reads as written.
         if (brand.innerText.trim() !== 'Komando')
           out.push(`the brand reads "${brand.innerText.trim()}", expected "Komando"`);
-        // The glyph inside the tile draws a shape: an empty or broken path leaves a blank tile.
-        const glyph = brand.querySelector('.mark path').getBoundingClientRect();
+        // The chevron inside the tile draws a shape: an empty or broken path leaves a blank tile.
+        const glyph = brand.querySelector('.mark [data-glyph]').getBoundingClientRect();
         if (!(glyph.width > 8 && glyph.height > 8) || !inside(glyph, mark))
           out.push(
             `the mark's glyph is ${glyph.width.toFixed(1)} x ${glyph.height.toFixed(1)}px, expected a shape inside its tile`,
