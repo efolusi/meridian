@@ -11,10 +11,11 @@ import { menuGlyph, xGlyph } from '../runtime/glyphs.jsx';
 const CSS = `
 .ef-site-header{position:sticky;inset-block-start:0;z-index:var(--z-sticky);background:var(--surface-page);border-bottom:1px solid transparent;transition:border-color var(--dur-fast) var(--ease-enter)}
 .ef-site-header[data-scrolled]{border-bottom-color:var(--border-default)}
-.ef-site-header__inner{display:flex;align-items:center;gap:var(--space-6);width:100%;max-width:var(--container-max);min-height:calc(var(--control-h-lg) + var(--space-4));margin-inline:auto;padding-inline:var(--space-6)}
+.ef-site-header__inner{display:flex;align-items:center;gap:var(--space-6);width:100%;max-width:var(--container-max);min-height:calc(var(--tap-min) + var(--space-8));margin-inline:auto;padding-inline:var(--space-6)}
 .ef-site-header__brand{display:inline-flex;align-items:center;gap:var(--space-2);min-height:var(--tap-min);color:var(--text-primary);font-family:var(--font-display);font-size:var(--text-lg);font-weight:var(--weight-bold);text-decoration:none}
 .ef-site-header__nav{display:flex;align-items:center;gap:var(--space-1)}
 .ef-site-header__inner>.ef-header-tools{margin-inline-start:auto}
+/* The bar is 76px high above the fold (the 44px tools and 16px above and below), as the header standard says. */
 /* The wordmark stands 32px (--space-8) clear of what follows it; the bar's own gap is 24px. */
 .ef-site-header__inner>.ef-site-header__brand{margin-inline-end:calc(var(--space-8) - var(--space-6))}
 .ef-site-header__link{display:inline-flex;align-items:center;min-height:var(--tap-min);padding-inline:var(--space-3);border-radius:var(--radius-full);color:var(--text-secondary);font-size:var(--text-md);font-weight:var(--weight-medium);text-decoration:none;transition:background var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter)}
@@ -35,6 +36,7 @@ const CSS = `
      with ".ef-site-header " so a header with a wider fold (the fold prop) can draw the same block scoped to itself. The open menu
      lies over the page under the bar and moves nothing; the page behind it does not scroll. */
   .ef-site-header .ef-site-header__nav,.ef-site-header .ef-site-header__inner>.ef-header-tools{display:none}
+  .ef-site-header .ef-site-header__inner{min-height:calc(var(--control-h-lg) + var(--space-4))}
   .ef-site-header .ef-site-header__menu{display:inline-flex;margin-inline-start:auto}
   html:has(.ef-site-header .ef-site-header__panel[data-open]){overflow:hidden;scrollbar-gutter:stable}
   .ef-site-header .ef-site-header__panel[data-open]{display:flex;flex-direction:column;gap:var(--space-5);position:absolute;z-index:1;inset-inline:0;inset-block-start:100%;max-block-size:calc(100vh - var(--ef-site-header-bottom,100%));max-block-size:calc(100dvh - var(--ef-site-header-bottom,100%));overflow-y:auto;overscroll-behavior:contain;padding:var(--space-1) var(--space-6) var(--space-6);background:var(--surface-page);border-block:1px solid var(--border-default);box-shadow:var(--shadow-md)}
