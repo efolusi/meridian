@@ -42,31 +42,33 @@ function browserLanguages(value) {
     }
     if (q > 0) out.push({ primary, q, index });
   });
-  return out.sort((a, b) => b.q - a.q || a.index - b.index).map(e => e.primary);
+  return out.sort((a, b) => b.q - a.q || a.index - b.index).map((e) => e.primary);
 }
 
 function checkTag(lang, what) {
-  if (typeof lang !== 'string' || !TAG.test(lang)) throw new TypeError(`${what} must be a two or three letter language code`);
+  if (typeof lang !== 'string' || !TAG.test(lang))
+    throw new TypeError(`${what} must be a two or three letter language code`);
   return lang;
 }
 
 function checkCookieName(name) {
-  if (typeof name !== 'string' || !COOKIE_NAME.test(name)) throw new TypeError('cookie must be letters, digits, _ or -');
+  if (typeof name !== 'string' || !COOKIE_NAME.test(name))
+    throw new TypeError('cookie must be letters, digits, _ or -');
   return name;
 }
 
 export function chooseLanguage(request, { languages = ['en', 'id'], fallback = 'en', cookie = 'lang' } = {}) {
-  const offered = languages.map(l => checkTag(l, 'each language'));
+  const offered = languages.map((l) => checkTag(l, 'each language'));
   if (!offered.includes(checkTag(fallback, 'fallback'))) throw new TypeError('fallback must be one of languages');
   checkCookieName(cookie);
 
   const stored = readCookie(request, cookie);
   if (offered.includes(stored)) return { lang: stored, source: 'cookie' };
 
-  const browser = browserLanguages(header(request, 'accept-language')).find(l => offered.includes(l));
+  const browser = browserLanguages(header(request, 'accept-language')).find((l) => offered.includes(l));
   if (browser) return { lang: browser, source: 'browser' };
 
-  const country = (header(request, 'cf-ipcountry') || (request && request.cf && request.cf.country) || '');
+  const country = header(request, 'cf-ipcountry') || (request && request.cf && request.cf.country) || '';
   const byCountry = typeof country === 'string' ? COUNTRY_LANGUAGE[country.toUpperCase()] : undefined;
   if (byCountry && offered.includes(byCountry)) return { lang: byCountry, source: 'country' };
 
