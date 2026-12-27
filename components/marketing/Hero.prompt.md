@@ -16,7 +16,7 @@ Wrap one word of the title in `HeroAccent` for the hand-drawn underline. It draw
 
 A long label on a button in `actions` (for example "Saya sudah membaca dan menyetujui") wraps inside its button on a narrow screen and does not leave it; a short label does not change.
 
-Give `visual` a picture of the product, such as a `Thread` of the product's own story, for a hero with the picture beside the title. From 1024px the picture sits beside the text; on a phone it comes right after the title, the actions follow, and the `sub` moves below the actions, so the first screen shows the title, the picture and the action. Use it with `align="start"` and, for a product page, with `actionsWidth="full"` so the stacked actions fill the column on a phone.
+Give `visual` a picture of the product, such as a `Thread` of the product's own story, for a hero with the picture beside the title. From 1024px the picture sits beside the text; on a phone it comes right after the title, the actions follow, and the `sub` moves below the actions, so the first screen shows the title, the picture and the action. The markup keeps the reading order (title, sub, actions, proof, picture), so Tab reaches the actions before a control inside the picture, such as a ToolCall toggle, on every width. Use it with `align="start"` and, for a product page, with `actionsWidth="full"` so the stacked actions fill the column on a phone.
 
 ```jsx
 <Section tone="band-strong">

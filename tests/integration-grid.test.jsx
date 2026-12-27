@@ -140,6 +140,14 @@ describe('IntegrationGrid filter', () => {
     expect(visibleNames(container)).toHaveLength(5);
   });
 
+  it('typing also reads the code line of each item, folded like the name', async () => {
+    const items = [...ITEMS, { id: 'ps', name: 'Split', code: 'document PDF split', group: 'db', mark: fileGlyph }];
+    const { container } = render(<IntegrationGrid items={items} groups={GROUPS} filter />);
+    const box = screen.getByRole('searchbox');
+    await act(async () => fireEvent.change(box, { target: { value: 'pdf split' } }));
+    expect(visibleNames(container)).toEqual(['Split']);
+  });
+
   it('a group hides the other groups with their headings, and counts only what the text leaves', async () => {
     const { container } = setup();
     await act(async () => fireEvent.click(screen.getByRole('radio', { name: /Databases/ })));

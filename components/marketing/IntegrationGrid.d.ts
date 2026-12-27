@@ -17,7 +17,7 @@ export interface IntegrationItem {
   group?: string;
   /** A glyph or icon name drawn plain in the ink of the text on a neutral square, or an image with its alt text drawn as it is. With `tile="list"` a glyph replaces the state glyph. Brand glyphs such as `linkedin`, `x-brand` and `github-brand` are drawn plain like any glyph. */
   mark?: IconSource | IntegrationImageMark;
-  /** A line of code under the name, in the monospace face, such as the command that runs it. Not searched. */
+  /** A line of code under the name, in the monospace face, such as the command that runs it. The search reads it too, folded like the name. */
   code?: string;
   /** `soon` shows "Coming soon" in words (in the grid's `lang`); the item keeps its place and is never faded. @default 'available' */
   state?: 'available' | 'soon';

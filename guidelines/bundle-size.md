@@ -13,11 +13,11 @@ The CSS column is the component's stylesheet, `<group>/<Name>.css`, with the sty
 
 | File | Size | Gzip |
 | --- | ---: | ---: |
-| `@efolusi/meridian` | 396.4 kB | 93.8 kB |
+| `@efolusi/meridian` | 396.6 kB | 93.8 kB |
 | `icons/IconNames.js` | 45.0 kB | 6.9 kB |
-| `dist/base.css` | 51.9 kB | 12.7 kB |
-| `dist/components.css` | 344.8 kB | 48.9 kB |
-| `_ds_bundle.js` | 1128.0 kB | 211.7 kB |
+| `dist/base.css` | 52.2 kB | 12.8 kB |
+| `dist/components.css` | 346.1 kB | 49.2 kB |
+| `_ds_bundle.js` | 1130.0 kB | 212.3 kB |
 
 The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the zero-build CDN bundle, which also carries each component's CSS. `dist/base.css` is the tokens, the fonts and the base layer, with their imports. The JavaScript is minified; the CSS and the CDN bundle are measured as shipped.
 
@@ -59,7 +59,7 @@ The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the
 | `code/Diff.js` | Diff | 6.9 kB | 2.7 kB | 3.1 kB | 0.9 kB |
 | `code/EnvList.js` | EnvList | 5.4 kB | 2.0 kB | 2.3 kB | 0.8 kB |
 | `code/Exception.js` | Exception | 4.5 kB | 1.7 kB | 3.7 kB | 1.0 kB |
-| `code/Terminal.js` | Terminal | 1.5 kB | 0.7 kB | 2.6 kB | 0.8 kB |
+| `code/Terminal.js` | Terminal | 2.0 kB | 0.9 kB | 2.6 kB | 0.8 kB |
 | `data/BarChart.js` | BarChart | 2.0 kB | 0.9 kB | 1.0 kB | 0.6 kB |
 | `data/Chart.js` | ChartStyle, ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent | 4.3 kB | 1.7 kB | 2.2 kB | 0.8 kB |
 | `data/DonutChart.js` | DonutChart | 3.0 kB | 1.2 kB | 1.6 kB | 0.6 kB |
@@ -96,7 +96,7 @@ The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the
 | `feedback/Alert.js` | Alert, AlertTitle, AlertDescription, AlertAction | 4.6 kB | 1.7 kB | 3.2 kB | 0.9 kB |
 | `feedback/AlertDialog.js` | AlertDialog, AlertDialogTrigger, AlertDialogPortal, AlertDialogOverlay, AlertDialogContent, AlertDialogHeader, AlertDialogFooter, AlertDialogMedia, AlertDialogTitle, AlertDialogDescription, AlertDialogCancel, AlertDialogAction | 7.6 kB | 2.7 kB | 15.7 kB | 4.0 kB |
 | `feedback/Banner.js` | Banner | 3.2 kB | 1.5 kB | 3.7 kB | 1.0 kB |
-| `feedback/ConfirmDialog.js` | ConfirmDialog | 18.7 kB | 6.1 kB | 25.0 kB | 5.3 kB |
+| `feedback/ConfirmDialog.js` | ConfirmDialog | 18.7 kB | 6.1 kB | 25.1 kB | 5.3 kB |
 | `feedback/Dialog.js` | Dialog, DialogTrigger, DialogPortal, DialogOverlay, DialogClose, DialogContent, DialogHeader, DialogFooter, DialogTitle, DialogDescription | 9.8 kB | 3.6 kB | 5.0 kB | 1.4 kB |
 | `feedback/Loader.js` | Loader | 1.0 kB | 0.5 kB | 1.7 kB | 0.6 kB |
 | `feedback/Progress.js` | Progress | 1.5 kB | 0.8 kB | 1.4 kB | 0.6 kB |
@@ -112,27 +112,27 @@ The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the
 | `forms/ButtonGroup.js` | ButtonGroup, ButtonGroupText, ButtonGroupSeparator | 2.1 kB | 0.8 kB | 1.9 kB | 0.6 kB |
 | `forms/ButtonTile.js` | ButtonTile, ButtonTileGroup | 3.2 kB | 1.5 kB | 1.8 kB | 0.7 kB |
 | `forms/Checkbox.js` | Checkbox | 4.6 kB | 2.0 kB | 4.3 kB | 1.4 kB |
-| `forms/Combobox.js` | Combobox, ComboboxValue, ComboboxTrigger, ComboboxClear, ComboboxInput, ComboboxContent, ComboboxList, ComboboxItem, ComboboxGroup, ComboboxLabel, ComboboxCollection, ComboboxEmpty, ComboboxSeparator, ComboboxChips, ComboboxChip, ComboboxChipsInput | 17.0 kB | 5.6 kB | 10.0 kB | 2.1 kB |
+| `forms/Combobox.js` | Combobox, ComboboxValue, ComboboxTrigger, ComboboxClear, ComboboxInput, ComboboxContent, ComboboxList, ComboboxItem, ComboboxGroup, ComboboxLabel, ComboboxCollection, ComboboxEmpty, ComboboxSeparator, ComboboxChips, ComboboxChip, ComboboxChipsInput | 17.0 kB | 5.6 kB | 10.1 kB | 2.1 kB |
 | `forms/Field.js` | Field, FieldSet, FieldGroup, FieldContent, FieldLabel, FieldTitle, FieldDescription, FieldLegend, FieldSeparator, FieldError | 2.6 kB | 1.0 kB | 1.8 kB | 0.6 kB |
 | `forms/IconButton.js` | IconButton | 2.2 kB | 1.2 kB | 2.1 kB | 0.6 kB |
-| `forms/Input.js` | Input | 6.3 kB | 2.4 kB | 7.3 kB | 1.7 kB |
-| `forms/InputGroup.js` | InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupTextarea, InputGroupText | 2.2 kB | 0.8 kB | 4.8 kB | 1.3 kB |
+| `forms/Input.js` | Input | 6.3 kB | 2.4 kB | 7.4 kB | 1.7 kB |
+| `forms/InputGroup.js` | InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupTextarea, InputGroupText | 2.2 kB | 0.8 kB | 4.9 kB | 1.3 kB |
 | `forms/InputOTP.js` | InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator | 2.5 kB | 1.1 kB | 1.6 kB | 0.7 kB |
 | `forms/Label.js` | Label | 0.7 kB | 0.4 kB | 0.4 kB | 0.2 kB |
 | `forms/NativeSelect.js` | NativeSelect, NativeSelectOption, NativeSelectOptGroup | 2.8 kB | 1.3 kB | 1.1 kB | 0.5 kB |
-| `forms/NumberInput.js` | NumberInput | 6.9 kB | 2.8 kB | 5.0 kB | 1.3 kB |
+| `forms/NumberInput.js` | NumberInput | 6.9 kB | 2.8 kB | 5.2 kB | 1.3 kB |
 | `forms/Questionnaire.js` | Questionnaire, QuestionnaireProgress, QuestionnaireItem, QuestionnaireTitle, QuestionnaireDescription, QuestionnaireChoices, QuestionnaireChoice, QuestionnaireInput, QuestionnaireError, QuestionnaireActions, QuestionnairePrevious, QuestionnaireSkip, QuestionnaireNext, QuestionnaireSubmit | 7.4 kB | 2.5 kB | 3.1 kB | 0.8 kB |
 | `forms/Radio.js` | RadioGroup, RadioGroupItem, Radio | 2.3 kB | 1.0 kB | 3.6 kB | 1.1 kB |
-| `forms/Select.js` | Select, SelectTrigger, SelectValue, SelectContent, SelectGroup, SelectLabel, SelectSeparator, SelectItem | 10.9 kB | 4.2 kB | 3.4 kB | 1.1 kB |
+| `forms/Select.js` | Select, SelectTrigger, SelectValue, SelectContent, SelectGroup, SelectLabel, SelectSeparator, SelectItem | 10.9 kB | 4.2 kB | 3.5 kB | 1.1 kB |
 | `forms/Slider.js` | Slider | 3.1 kB | 1.5 kB | 4.0 kB | 1.1 kB |
 | `forms/Switch.js` | Switch | 2.0 kB | 0.9 kB | 4.1 kB | 1.3 kB |
-| `forms/Textarea.js` | Textarea | 3.6 kB | 1.7 kB | 3.1 kB | 0.9 kB |
+| `forms/Textarea.js` | Textarea | 3.6 kB | 1.7 kB | 3.2 kB | 0.9 kB |
 | `forms/Toggle.js` | Toggle, ToggleGroup, ToggleGroupItem | 3.3 kB | 1.6 kB | 1.7 kB | 0.7 kB |
 | `icons/Icon.js` | Icon | 1.6 kB | 0.9 kB | 0.0 kB | 0.1 kB |
 | `marketing/Counter.js` | Counter | 1.9 kB | 0.9 kB | 0.3 kB | 0.2 kB |
-| `marketing/FeatureCard.js` | FeatureGrid, FeatureCard | 3.3 kB | 1.5 kB | 5.2 kB | 1.2 kB |
+| `marketing/FeatureCard.js` | FeatureGrid, FeatureCard | 3.3 kB | 1.5 kB | 5.2 kB | 1.3 kB |
 | `marketing/FeatureMatrix.js` | FeatureMatrix | 9.2 kB | 3.1 kB | 12.4 kB | 2.8 kB |
-| `marketing/Hero.js` | Hero, HeroAccent | 1.6 kB | 0.7 kB | 3.2 kB | 1.1 kB |
+| `marketing/Hero.js` | Hero, HeroAccent | 1.5 kB | 0.7 kB | 3.3 kB | 1.1 kB |
 | `marketing/IntegrationGrid.js` | IntegrationGrid | 26.0 kB | 7.9 kB | 40.7 kB | 7.7 kB |
 | `marketing/LanguageSwitch.js` | LanguageSwitch | 1.4 kB | 0.7 kB | 1.4 kB | 0.5 kB |
 | `marketing/LegalDocument.js` | LegalDocument | 2.5 kB | 1.0 kB | 1.9 kB | 0.7 kB |
@@ -144,7 +144,7 @@ The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the
 | `marketing/SiteHeader.js` | SiteHeader | 13.2 kB | 4.6 kB | 8.3 kB | 1.9 kB |
 | `marketing/Stage.js` | Stage | 0.6 kB | 0.4 kB | 0.5 kB | 0.3 kB |
 | `marketing/ThemeToggle.js` | ThemeToggle | 6.0 kB | 2.6 kB | 1.0 kB | 0.4 kB |
-| `marketing/Thread.js` | Thread, ThreadMessage | 3.7 kB | 1.6 kB | 1.5 kB | 0.6 kB |
+| `marketing/Thread.js` | Thread, ThreadMessage | 3.5 kB | 1.5 kB | 2.1 kB | 0.8 kB |
 | `navigation/AccountCard.js` | AccountCard | 4.2 kB | 1.7 kB | 3.9 kB | 1.0 kB |
 | `navigation/Breadcrumbs.js` | Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis | 4.7 kB | 1.7 kB | 1.2 kB | 0.5 kB |
 | `navigation/Menubar.js` | Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarPortal, MenubarGroup, MenubarRadioGroup, MenubarLabel, MenubarSeparator, MenubarShortcut, MenubarItem, MenubarCheckboxItem, MenubarRadioItem, MenubarSub, MenubarSubTrigger, MenubarSubContent | 19.4 kB | 6.0 kB | 6.1 kB | 1.7 kB |
@@ -153,7 +153,7 @@ The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the
 | `navigation/Pagination.js` | Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis | 4.9 kB | 1.6 kB | 2.0 kB | 0.8 kB |
 | `navigation/SegmentedControl.js` | SegmentedControl | 2.4 kB | 1.2 kB | 1.5 kB | 0.6 kB |
 | `navigation/SideNav.js` | SideNav | 31.8 kB | 9.8 kB | 24.2 kB | 4.6 kB |
-| `navigation/Sidebar.js` | SidebarProvider, Sidebar, SidebarTrigger, SidebarRail, SidebarInset, SidebarHeader, SidebarFooter, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarMenu, SidebarMenuItem, SidebarMenuSub, SidebarMenuSubItem, SidebarInput, SidebarSeparator, SidebarGroupLabel, SidebarGroupAction, SidebarMenuButton, SidebarMenuAction, SidebarMenuBadge, SidebarMenuSubButton, SidebarMenuSkeleton | 11.0 kB | 3.9 kB | 10.5 kB | 2.0 kB |
+| `navigation/Sidebar.js` | SidebarProvider, Sidebar, SidebarTrigger, SidebarRail, SidebarInset, SidebarHeader, SidebarFooter, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarMenu, SidebarMenuItem, SidebarMenuSub, SidebarMenuSubItem, SidebarInput, SidebarSeparator, SidebarGroupLabel, SidebarGroupAction, SidebarMenuButton, SidebarMenuAction, SidebarMenuBadge, SidebarMenuSubButton, SidebarMenuSkeleton | 11.0 kB | 3.9 kB | 10.6 kB | 2.0 kB |
 | `navigation/SkipLink.js` | SkipLink | 0.7 kB | 0.5 kB | 1.1 kB | 0.6 kB |
 | `navigation/Steps.js` | Steps | 3.1 kB | 1.4 kB | 2.2 kB | 0.7 kB |
 | `navigation/TabBar.js` | TabBar | 2.7 kB | 1.4 kB | 1.5 kB | 0.7 kB |

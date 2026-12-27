@@ -472,7 +472,9 @@ export const IntegrationGrid = React.forwardRef(function IntegrationGrid(
   const labelOf = React.useMemo(() => new Map(sections.map((g) => [g.id, g.label])), [sections]);
   const folded = React.useMemo(
     () =>
-      items.map((item) => foldText([item.name, item.note, labelOf.get(item.group ?? '')].filter(Boolean).join(' '))),
+      items.map((item) =>
+        foldText([item.name, item.code, item.note, labelOf.get(item.group ?? '')].filter(Boolean).join(' ')),
+      ),
     [items, labelOf],
   );
 

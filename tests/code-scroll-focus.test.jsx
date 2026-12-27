@@ -43,8 +43,8 @@ describe('scrolling code regions take focus', () => {
     expect(pre.getAttribute('aria-label')).toBe('bash');
   });
 
-  it('Terminal: the body is in the tab order and named by its host', () => {
-    const { container } = render(<Terminal host="build-01" lines={['$ make', 'ok']} />);
+  it('Terminal: a live body is a log in the tab order, named by its host', () => {
+    const { container } = render(<Terminal live host="build-01" lines={['$ make', 'ok']} />);
     const body = container.querySelector('.ef-term__body');
     expect(body.getAttribute('tabindex')).toBe('0');
     expect(body.getAttribute('role')).toBe('log');

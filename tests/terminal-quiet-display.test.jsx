@@ -38,9 +38,9 @@ describe('Terminal variant="quiet"', () => {
     const { container } = render(<Terminal variant="quiet" host="web1" lines={LINES} />);
     expect(container.querySelector('.ef-term__head')).toBeNull();
     expect(container.querySelector('.ef-term').classList.contains('ef-term--quiet')).toBe(true);
-    const log = container.querySelector('[role="log"]');
-    expect(log.getAttribute('aria-label')).toBe('web1');
-    expect(log.getAttribute('tabindex')).toBe('0');
+    const body = container.querySelector('.ef-term__body');
+    expect(body.getAttribute('role')).toBe('group');
+    expect(body.getAttribute('aria-label')).toBe('web1');
   });
 
   it('leaves the default terminal as it was: head with a host, no variant class', () => {

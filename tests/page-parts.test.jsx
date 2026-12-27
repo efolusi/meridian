@@ -240,13 +240,13 @@ describe('CodeBlock and Terminal inside a toned card', () => {
         {code()}
       </PostCard>,
     ]),
-  ])('%s tone=%s: valid markup, the copy button and the log keep their roles', (_name, _tone, card) => {
+  ])('%s tone=%s: valid markup, the copy button and the terminal keep their roles', (_name, _tone, card) => {
     const { container } = render(card);
     for (const outer of ['p', 'span', 'button', 'a', 'h3']) {
       expect(container.querySelector(`${outer} :is(div,pre,p)`), `block inside ${outer}`).toBeNull();
     }
     expect(screen.getByRole('button', { name: 'Copy' })).toBeTruthy();
-    expect(screen.getByRole('log')).toBeTruthy();
+    expect(screen.getByRole('group', { name: 'web1' })).toBeTruthy();
     expect(container.querySelector('a button, button button')).toBeNull();
   });
 

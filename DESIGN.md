@@ -31,6 +31,7 @@ Every ratio below is the WCAG contrast of the token against `--surface-page`, co
 | Decoration only | `--accent-warm`, `--accent-soft` | Never the edge of a control. |
 | Accent word | `--accent-word` | The accent-coloured word of a heading. An alias of `--accent-edge`, defined in `tokens/base.css`. |
 | Focus | `--focus-ring`, `--focus-ring-danger` | Two layers: a 2px gap in the surface colour, then a 2px band (`--focus-ring-color`). |
+| Focus on a field | `--focus-ring-field`, `--focus-ring-field-danger` | One line: the field's border turns `--focus-ring-color` (or `--status-danger-solid`) and a flush 1px ring thickens it, no gap (`tokens/base.css`). |
 
 Measured against the page, 2026-12-01:
 

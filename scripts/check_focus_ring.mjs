@@ -186,10 +186,11 @@ function renderWrapped() {
     ),
   );
 }
-// [name, the focused element, the element that must draw the ring, 'ring' (gap and band) or 'inset' (a 2px inner band)]
+// [name, the focused element, the element that must draw the ring, 'ring' (gap and band), 'field' (one flush 1px
+// band on a border in the ring colour, no gap) or 'inset' (a 2px inner band)]
 const WRAPPED = [
-  ['InputGroup field', '.ef-input-group__control', '.ef-input-group', 'ring'],
-  ['NumberInput field', '.ef-number__el', '.ef-number', 'ring'],
+  ['InputGroup field', '.ef-input-group__control', '.ef-input-group', 'field'],
+  ['NumberInput field', '.ef-number__el', '.ef-number', 'field'],
   ['PromptSteps free text', '.ef-promptsteps__other', '.ef-promptsteps__opt--other', 'inset'],
 ];
 
@@ -383,6 +384,7 @@ try {
         const cs = getComputedStyle(el);
         return {
           shadows: cs.boxShadow === 'none' ? [] : cs.boxShadow.split(/,(?![^(]*\))/).map((x) => x.trim()),
+          borderColor: cs.borderTopColor,
           outlineStyle: getComputedStyle(document.activeElement).outlineStyle,
           outlineWidth: getComputedStyle(document.activeElement).outlineWidth,
           outlineColor: getComputedStyle(document.activeElement).outlineColor,
@@ -399,10 +401,12 @@ try {
       const ok =
         kind === 'inset'
           ? r.shadows.some((x) => /^inset\b|\binset$/.test(x) && /0px 0px 0px 2px/.test(x))
-          : r.shadows.some((x) => part(x).spread === 4) && r.shadows.some((x) => part(x).spread === 2);
+          : kind === 'field'
+            ? r.shadows.length === 1 && part(r.shadows[0]).spread === 1 && r.borderColor === part(r.shadows[0]).color
+            : r.shadows.some((x) => part(x).spread === 4) && r.shadows.some((x) => part(x).spread === 2);
       if (!ok)
         failures.push(
-          `${mode.name}: ${name} shows no ${kind === 'inset' ? 'inset ring' : 'ring'} (${r.shadows.join(' | ') || 'no box-shadow'})`,
+          `${mode.name}: ${name} shows no ${kind === 'inset' ? 'inset ring' : kind === 'field' ? 'single field line' : 'ring'} (${r.shadows.join(' | ') || 'no box-shadow'})`,
         );
     };
     for (const [name, focusSel, ringSel, kind] of WRAPPED) {

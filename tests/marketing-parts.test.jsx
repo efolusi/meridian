@@ -43,7 +43,8 @@ describe('Thread', () => {
       </Thread>,
     );
     const items = screen.getAllByRole('listitem');
-    expect(items.map((li) => li.style.getPropertyValue('--ef-thread-i'))).toEqual(['0', '1', '2']);
+    // The entrance order comes from nth-child in the stylesheet, not a style attribute.
+    expect(items.every((li) => !li.hasAttribute('style'))).toBe(true);
     expect(screen.getByTestId('t').hasAttribute('data-animate')).toBe(true);
     rerender(
       <Thread label="t" data-testid="t" animate={false}>
