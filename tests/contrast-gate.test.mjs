@@ -40,7 +40,7 @@ describe('contrast gate', () => {
 
   // MD74: every shape the components draw with the accent paints --accent-edge, which must hold 3:1 in four modes.
   it('measures --accent-edge on the surfaces, the track and the border in light', () => {
-    const { code, out } = gate(source.replace('--accent-edge:var(--brand-600)', '--accent-edge:var(--copper-300)'))
+    const { code, out } = gate(source.replace('--accent-edge:#A0693C', '--accent-edge:var(--copper-300)'))
     expect(code).toBe(1)
     expect(out).toMatch(/FAIL\s+light --accent-edge\s+on --surface-page/)
     expect(out).toMatch(/FAIL\s+light --accent-edge\s+on --surface-track/)
