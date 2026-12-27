@@ -2,7 +2,7 @@ import React from 'react';
 import { readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { fireEvent, render } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { SiteHeaderTools } from '../components/marketing/SiteHeaderTools.jsx';
 import { SiteHeader } from '../components/marketing/SiteHeader.jsx';
 import { ThemeToggle } from '../components/marketing/ThemeToggle.jsx';
@@ -142,15 +142,10 @@ describe('SiteHeader: the fold per site', () => {
     expect(html).not.toContain('<style');
   });
 
-  it('takes a wider fold and draws its phone rules scoped to that header', () => {
-    const html = renderToStaticMarkup(<SiteHeader brand="X" fold={900} />);
-    expect(html).toContain('data-fold="900"');
-    expect(html).toContain('@media (max-width:900px){');
-    expect(html).toContain('.ef-site-header[data-fold="900"] .ef-site-header__menu{display:inline-flex');
-  });
-
   it('never folds below the 860px floor', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     expect(renderToStaticMarkup(<SiteHeader brand="X" fold={600} />)).toContain('data-fold="860"');
+    warn.mockRestore();
   });
 });
 
@@ -173,21 +168,31 @@ describe('header tools: the one download action', () => {
   });
 });
 
-describe('SiteHeader: a wider fold draws the same phone rules as the 860px block', () => {
-  it('renders, for fold 900, exactly the static 860px rules scoped to that header', () => {
-    const block = headerCss.slice(
-      headerCss.indexOf('@media (max-width:860px){'),
-      headerCss.indexOf('@media (prefers-reduced-motion'),
-    );
+describe('SiteHeader: the 900px fold lives in the static stylesheet', () => {
+  it('renders no <style> element for fold 900, so a strict style-src holds', () => {
+    const html = renderToStaticMarkup(<SiteHeader brand="X" fold={900} />);
+    expect(html).toContain('data-fold="900"');
+    expect(html).not.toContain('<style');
+  });
+
+  it('holds, for fold 900, exactly the 860px phone rules scoped to data-fold="900"', () => {
+    const blockAt = (w) => {
+      const at = headerCss.indexOf(`@media (max-width:${w}px){`);
+      return headerCss.slice(at, headerCss.indexOf('\n}\n', at) + 2);
+    };
     const rules = (text) =>
       rulesOf(text)
         .map((r) => `${r.selector.replace(/^@media[^{]*\{\s*/, '')}{${r.body}}`)
         .filter((r) => r.includes('ef-site-header'));
-    const html = renderToStaticMarkup(<SiteHeader brand="X" fold={900} />);
-    const style = html.slice(html.indexOf('<style>') + 7, html.indexOf('</style>'));
-    expect(style.startsWith('@layer meridian{@media (max-width:900px){')).toBe(true);
-    const scoped = rules(style).map((r) => r.replaceAll('.ef-site-header[data-fold="900"] ', '.ef-site-header '));
-    expect(scoped).toEqual(rules(block));
-    expect(scoped.length).toBeGreaterThan(10);
+    const wide = rules(blockAt(900)).map((r) => r.replaceAll('.ef-site-header[data-fold="900"] ', '.ef-site-header '));
+    expect(wide).toEqual(rules(blockAt(860)));
+    expect(wide.length).toBeGreaterThan(10);
+  });
+
+  it('falls back to 860 with a warning for a fold it has no rules for', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    expect(renderToStaticMarkup(<SiteHeader brand="X" fold={880} />)).toContain('data-fold="860"');
+    expect(warn.mock.calls.some(([m]) => String(m).includes('fold={880}'))).toBe(true);
+    warn.mockRestore();
   });
 });
