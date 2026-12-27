@@ -10,7 +10,7 @@
 // In the phone menu at 320px the language tooltip on focus stays inside the viewport.
 // The brand, at 320, 390, 430, 860 and 1440px, light and dark, with a product's mark as the live sites draw it: the mark's box and the
 // ink box of the word lie inside the brand box, inside every ancestor that clips, and inside the viewport, and the element painted at
-// each ink edge is the brand itself (nothing lies over it); the mark's glyph draws a shape inside its tile; the word reads in the case it was given.
+// each ink edge is the brand itself (nothing lies over it); the mark's glyph draws a shape inside its tile; the word reads in the case it was given; the word is 22px, weight 600, line height 22px, letter spacing -0.02em and 10px from the mark, as on the live Komando header, at every width.
 // Components come from _ds_bundle.js with React from node_modules, served to the page by a route handler: no server, no network.
 // Every failed case is collected and listed; the exit code is 1 when any failed.
 // REPORT=1 prints the measured numbers. Optional argv[2] is an installed playwright entrypoint; EXECUTABLE_PATH picks the browser.
@@ -316,6 +316,8 @@ try {
         const cs = getComputedStyle(brand);
         const ctx2 = document.createElement('canvas').getContext('2d');
         ctx2.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+        // The canvas measures without CSS letter spacing unless told: give it the brand's, or a tracked word reads wider than it draws.
+        ctx2.letterSpacing = cs.letterSpacing;
         const mt = ctx2.measureText(text.textContent);
         // The ink box of the word: the glyphs' own extent from the text's start, which can reach left of its layout box.
         const ink = {
@@ -345,8 +347,24 @@ try {
           if (!inside(mark, c))
             out.push(`the mark (${mark.left.toFixed(1)}..${mark.right.toFixed(1)}) passes the ${name}`);
         }
+        // The brand keeps the live Komando header's numbers at every width (the approved look): 22px, weight 600, line height 22px,
+        // letter spacing -0.02em, 10px from the mark.
+        const gap = Math.round((r.left - mark.right) * 10) / 10;
+        const look = {
+          size: cs.fontSize,
+          weight: cs.fontWeight,
+          lineHeight: cs.lineHeight,
+          letterSpacing: cs.letterSpacing,
+          gap,
+        };
+        const want = { size: '22px', weight: '600', lineHeight: '22px', letterSpacing: '-0.44px', gap: 10 };
+        for (const k of Object.keys(want)) {
+          const ok = k === 'gap' ? Math.abs(look.gap - want.gap) <= 1 : look[k] === want[k];
+          if (!ok) out.push(`the brand ${k} is ${look[k]}, expected ${want[k]} (the live header)`);
+        }
         // The word keeps the case it is given: rendered text (innerText applies any text-transform) reads as written.
-        if (brand.innerText.trim() !== 'Komando') out.push(`the brand reads "${brand.innerText.trim()}", expected "Komando"`);
+        if (brand.innerText.trim() !== 'Komando')
+          out.push(`the brand reads "${brand.innerText.trim()}", expected "Komando"`);
         // The glyph inside the tile draws a shape: an empty or broken path leaves a blank tile.
         const glyph = brand.querySelector('.mark path').getBoundingClientRect();
         if (!(glyph.width > 8 && glyph.height > 8) || !inside(glyph, mark))
