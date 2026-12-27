@@ -45,7 +45,9 @@ const CSS = `
 .ef-matrix__table th[scope="rowgroup"]{padding-block:var(--space-2);background:var(--surface-subtle);font-size:var(--text-sm);font-weight:var(--weight-semibold);text-align:start}
 .ef-matrix__group{position:sticky;inset-inline-start:var(--space-4)}
 .ef-matrix__table tbody:last-child tr:last-child>*{border-block-end:0}
-@media (hover:hover){.ef-matrix__table tbody tr:hover>:is(th[scope="row"],td){background:var(--surface-subtle)}}
+/* On a tinted ground (a group row, a hovered row) the divider keeps at least the plain divider's contrast. */
+.ef-matrix__table th[scope="rowgroup"]{border-block-end-color:var(--border-strong)}
+@media (hover:hover){.ef-matrix__table tbody tr:hover>:is(th[scope="row"],td){background:var(--surface-subtle);border-block-end-color:var(--border-strong)}}
 .ef-matrix__name{display:block;overflow-wrap:anywhere}
 .ef-matrix__note{display:block;margin-block-start:var(--space-0-5);font-family:var(--font-sans);font-size:var(--text-sm);font-weight:var(--weight-regular);color:var(--text-secondary);overflow-wrap:anywhere}
 .ef-matrix__mark{display:inline-flex;vertical-align:middle}

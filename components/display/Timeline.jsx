@@ -9,7 +9,7 @@ const CSS = `
 .ef-timeline__item{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:var(--space-3);position:relative;min-width:0}
 .ef-timeline__rail{display:flex;flex-direction:column;align-items:center;grid-row:1/span 2}
 .ef-timeline__marker{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:var(--radius-full);border:1px solid var(--border-strong);background:var(--surface-card);color:var(--text-muted);flex:none;z-index:1}
-.ef-timeline__line{width:1px;flex:1;min-height:16px;background:var(--border-default);margin:var(--space-1) 0}
+.ef-timeline__line{width:1px;flex:1;min-height:16px;background:var(--border-default)}
 .ef-timeline__item:last-child .ef-timeline__line{visibility:hidden}
 .ef-timeline__content{min-width:0;padding-bottom:var(--space-5)}
 .ef-timeline__item:last-child .ef-timeline__content{padding-bottom:0}

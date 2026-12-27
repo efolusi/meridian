@@ -10,7 +10,8 @@ const CSS = `
 .ef-steps__marker{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:var(--radius-full);border:1.5px solid var(--sand-300);background:var(--surface-card);color:var(--text-muted);font-size:var(--text-2xs);font-weight:var(--weight-semibold);font-family:var(--font-mono);flex:none;transition:background var(--dur-fast) var(--ease-enter),border-color var(--dur-fast) var(--ease-enter)}
 .ef-steps__item--done .ef-steps__marker{background:var(--accent);border-color:var(--accent-edge);color:var(--accent-contrast)}
 .ef-steps__item--active .ef-steps__marker{border-color:var(--accent-edge);color:var(--text-primary)}
-.ef-steps__line{width:1.5px;flex:1;min-height:16px;background:var(--sand-200);margin:var(--space-1) 0}
+/* A line joins its marker to the next one: it starts at one marker's edge and ends at the next, no gap, no stub. */
+.ef-steps__line{width:1.5px;flex:1;min-height:16px;background:var(--sand-200)}
 .ef-steps__item--done .ef-steps__line{background:var(--accent-edge)}
 .ef-steps__content{padding-bottom:var(--space-5);min-width:0;max-width:100%;overflow-wrap:break-word}
 .ef-steps__item:last-child .ef-steps__content{padding-bottom:0}
@@ -20,8 +21,9 @@ const CSS = `
 .ef-steps--h{flex-direction:row;gap:0;width:100%}
 .ef-steps--h .ef-steps__item{flex:1;min-width:0;flex-direction:column;gap:var(--space-2)}
 .ef-steps--h .ef-steps__rail{flex-direction:row;width:100%}
-.ef-steps--h .ef-steps__line{width:auto;flex:1;height:1.5px;min-height:0;margin:0 var(--space-2);align-self:center}
-.ef-steps--h .ef-steps__item:last-child{flex:0 1 auto;max-width:50%;align-items:flex-end}
+.ef-steps--h .ef-steps__line{width:auto;flex:1;height:1.5px;min-height:0;align-self:center}
+.ef-steps--h .ef-steps__item:last-child{flex:none;width:24px;align-items:flex-end}
+.ef-steps--h .ef-steps__item:last-child .ef-steps__content{width:max-content;max-width:10rem}
 .ef-steps--h .ef-steps__item:last-child .ef-steps__rail{justify-content:flex-end}
 .ef-steps--h .ef-steps__item:last-child .ef-steps__line{display:none}
 .ef-steps--h .ef-steps__item:last-child .ef-steps__content{text-align:end}

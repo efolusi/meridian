@@ -8,7 +8,7 @@ import { botGlyph, userGlyph } from '../runtime/glyphs.jsx';
 // Bubble, Confirmation, ToolCall or PostCard. The entrance deals the messages in one by one,
 // once on load; under reduced motion nothing moves and the messages fade in together over 120 ms.
 const CSS = `
-.ef-thread{min-width:0;padding:var(--space-5);border-radius:var(--radius-xl);background:var(--surface-page);color:var(--text-primary);box-shadow:var(--shadow-xl)}
+.ef-thread{min-width:0;padding:var(--space-5);border-radius:var(--radius-xl);border:1px solid var(--border-default);background:var(--surface-page);color:var(--text-primary);box-shadow:var(--shadow-xl)}
 .ef-thread__list{display:grid;gap:var(--space-3);margin:0;padding:0;list-style:none}
 .ef-thread__msg{display:grid;gap:var(--space-2);justify-items:start;min-width:0}
 .ef-thread__msg[data-from="person"]{justify-items:end}
