@@ -26,7 +26,7 @@
     {
       "path": "components/forms/Select.prompt.md",
       "type": "registry:component",
-      "content": "# Select\n\nUse the composed Select for a custom popup list. Use `NativeSelect` when native `<select>` semantics are required.\n\n```jsx\n<Select defaultValue=\"member\">\n  <SelectTrigger><SelectValue placeholder=\"Choose a role\" /></SelectTrigger>\n  <SelectContent>\n    <SelectGroup>\n      <SelectLabel>Roles</SelectLabel>\n      <SelectItem value=\"member\">Member</SelectItem>\n      <SelectItem value=\"admin\">Admin</SelectItem>\n    </SelectGroup>\n  </SelectContent>\n</Select>\n```\n\nFocus draws one line: the border turns `--focus-ring-color` and `--focus-ring-field` (a flush 1px ring, no gap) thickens it; invalid uses `--danger-600` and `--focus-ring-field-danger`.\n"
+      "content": "# Select\n\nUse the composed Select for a custom popup list. Use `NativeSelect` when native `<select>` semantics are required.\n\n```jsx\n<Select defaultValue=\"member\">\n  <SelectTrigger><SelectValue placeholder=\"Choose a role\" /></SelectTrigger>\n  <SelectContent>\n    <SelectGroup>\n      <SelectLabel>Roles</SelectLabel>\n      <SelectItem value=\"member\">Member</SelectItem>\n      <SelectItem value=\"admin\">Admin</SelectItem>\n    </SelectGroup>\n  </SelectContent>\n</Select>\n```\n\nFocus draws one line: the border turns `--focus-ring-color` and `--focus-ring-field` (a flush 1px ring, no gap) thickens it; invalid uses `--status-danger-solid` and `--focus-ring-field-danger`.\n"
     }
   ],
   "categories": [

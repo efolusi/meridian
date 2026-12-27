@@ -6,4 +6,4 @@ Compose `InputGroup`, `InputGroupInput` or `InputGroupTextarea`, `InputGroupAddo
 
 Compose labels, descriptions, and validation messages with the `Field` family. Use plain `Input` when there are no addons.
 
-Focus draws one line: the border turns `--focus-ring-color` and `--focus-ring-field` (a flush 1px ring, no gap) thickens it; invalid uses `--danger-600` and `--focus-ring-field-danger`.
+Focus draws one line: the border turns `--focus-ring-color` and `--focus-ring-field` (a flush 1px ring, no gap) thickens it; invalid uses `--status-danger-solid` and `--focus-ring-field-danger`.

@@ -38,7 +38,7 @@ describe('a focused field draws one line', () => {
   it('the field ring has no gap and its border takes the ring colour', () => {
     const base = readFileSync('tokens/base.css', 'utf8');
     expect(base).toMatch(/--focus-ring-field:0 0 0 1px var\(--focus-ring-color\)/);
-    expect(base).toMatch(/--focus-ring-field-danger:0 0 0 1px var\(--danger-600\)/);
+    expect(base).toMatch(/--focus-ring-field-danger:0 0 0 1px var\(--status-danger-solid\)/);
     const plain = rulesOf(readFileSync('components/forms/Input.jsx', 'utf8')).find(
       (r) => r.selector === '.ef-input__el:focus-visible',
     );
