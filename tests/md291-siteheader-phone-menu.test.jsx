@@ -83,7 +83,9 @@ describe('the panel is a labelled navigation over the page, not a dialog', () =>
   it('names the menu, its close button and the theme button in Indonesian', () => {
     const { container, getByRole } = render(header({ lang: 'id' }));
     expect(container.querySelector('.ef-site-header__panel nav').getAttribute('aria-label')).toBe('Menu');
-    expect(themeName(container.querySelector('.ef-site-header__panel [data-slot="theme-toggle"]'))).toMatch(/^Ganti ke tema /);
+    expect(themeName(container.querySelector('.ef-site-header__panel [data-slot="theme-toggle"]'))).toMatch(
+      /^Ganti ke tema /,
+    );
     fireEvent.click(getByRole('button', { name: 'Buka menu' }));
     expect(getByRole('button', { name: 'Tutup menu' }).getAttribute('aria-expanded')).toBe('true');
   });
@@ -108,7 +110,7 @@ describe('the CSS: over the page on a phone, nothing changes on a desktop', () =
 
   it('keeps the page behind from scrolling while the menu is open, and lets go above 860px', () => {
     const { inside, outside } = narrow();
-    expect(inside).toContain('html:has(.ef-site-header .ef-site-header__panel[data-open]){overflow:hidden;scrollbar-gutter:stable}');
+    expect(inside).toContain('html:has(.ef-site-header__panel[data-open]){overflow:hidden;scrollbar-gutter:stable}');
     expect(outside).not.toContain('overflow:hidden');
   });
 
@@ -120,7 +122,9 @@ describe('the CSS: over the page on a phone, nothing changes on a desktop', () =
     expect(outside).not.toContain('.ef-site-header__panel-actions');
     render(header());
     const { inside } = narrow();
-    expect(inside).toContain('.ef-site-header .ef-site-header__nav,.ef-site-header .ef-site-header__inner>.ef-header-tools{display:none}');
+    expect(inside).toContain(
+      '.ef-site-header .ef-site-header__nav,.ef-site-header .ef-site-header__inner>.ef-header-tools{display:none}',
+    );
   });
 
   it('lays the links out as 52px rows, the primary as a full-width large button, the tools as a row that may wrap', () => {

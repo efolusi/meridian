@@ -153,11 +153,13 @@ export function init(root = document) {
     const open = header?.querySelector(`${MENU}[aria-expanded="true"]`);
     if (open && e.relatedTarget instanceof Element && !header.contains(e.relatedTarget)) setMenu(open, false, false);
   };
-  // A header with a wider fold (data-fold) closes its menu once the window is wider than that fold.
+  // The panel follows the bar's bottom edge. A header with a wider fold (data-fold) also closes its open menu once the window is
+  // wider than that fold; the 860px query below covers the default fold.
   const onResize = () => {
     for (const open of root.querySelectorAll(`${MENU}[aria-expanded="true"]`)) {
       const fold = Number(open.closest('[data-slot="site-header"]')?.dataset.fold) || 860;
-      if (win.innerWidth > fold) setMenu(open, false, false);
+      if (fold > 860 && win.matchMedia && !win.matchMedia(`(max-width: ${fold}px)`).matches)
+        setMenu(open, false, false);
       else setBarBottom(open);
     }
   };
