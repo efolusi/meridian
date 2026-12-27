@@ -124,6 +124,9 @@ jobs:
       - name: The SiteHeader phone menu lies over the page, moves nothing, takes and returns focus, and closes four ways
         run: '"$RUNNER_TEMP/pw-node" scripts/check_site_header_menu.mjs'
         if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
+      - name: The SiteHeader bar is 76px, its tools are equal 44px boxes, their tooltips show on Tab, and the theme face is right before any script
+        run: '"$RUNNER_TEMP/pw-node" scripts/check_site_header_tools.mjs'
+        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
       - name: The component pages show their Indonesian guidance in Indonesian mode only
         run: '"$RUNNER_TEMP/pw-node" scripts/check_site_guidance_id.mjs'
         if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
