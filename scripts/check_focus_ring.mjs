@@ -18,6 +18,7 @@ import { readFile, mkdir } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { launchOptions } from './chrome_launch.mjs';
+import { oklchToRgb } from './oklch.mjs';
 const { chromium } = await import(process.argv[2] || 'playwright');
 const root = new URL('../', import.meta.url).pathname;
 const ORIGIN = 'http://meridian.test';
@@ -220,6 +221,8 @@ function readFocused() {
 }
 
 const rgba = (s) => {
+  const ok = oklchToRgb(s);
+  if (ok) return ok;
   const m = (s.match(/[\d.]+/g) || []).map(Number);
   return { r: m[0], g: m[1], b: m[2], a: m.length > 3 ? m[3] : 1 };
 };
@@ -236,7 +239,7 @@ const ratio = (a, b) => {
 };
 // A box-shadow part: its colour and its spread, as Chromium serialises it (`rgb(...) 0px 0px 0px 4px`).
 const part = (s) => ({
-  color: s.match(/rgba?\([^)]*\)/)?.[0] ?? '',
+  color: s.match(/(?:rgba?|oklch)\([^)]*\)/)?.[0] ?? '',
   spread: Number((s.match(/(-?[\d.]+)px(?![^]*px)/) || [])[1]),
 });
 

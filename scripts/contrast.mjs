@@ -1,8 +1,11 @@
 import assert from 'node:assert/strict';
+import { oklchToRgb } from './oklch.mjs';
 
 export function luminance(color) {
-  const match = /^rgb\(\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)\s*\)$/.exec(color);
-  assert.ok(match, `expected opaque computed RGB, got ${color}`);
+  const ok = oklchToRgb(color);
+  const match = ok ? (ok.a === 1 ? [color, ok.r, ok.g, ok.b] : null)
+    : /^rgb\(\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)\s*\)$/.exec(color);
+  assert.ok(match, `expected opaque computed RGB or oklch, got ${color}`);
   const linear = match.slice(1).map(value => {
     const channel = Number(value) / 255;
     assert.ok(channel >= 0 && channel <= 1, 'RGB channel outside range');
