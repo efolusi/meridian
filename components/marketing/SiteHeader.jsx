@@ -33,8 +33,8 @@ const CSS = `
 .ef-site-header__scrim{display:none}
 @media (max-width:860px){
   /* Below the fold the bar keeps the brand and the menu button; the tools move into the menu: the links as rows, the primary
-     action and under it the account action as full-width buttons, then the boxed tools in one row. phoneRules below draws the
-     same rules for a header with a wider fold (the fold prop); tests/header-standard.test.jsx keeps the two equal. The open menu
+     action and under it the account action as full-width buttons, then the boxed tools in one row. The block after this one
+     draws the same rules for a header with the 900px fold. The open menu
      lies over the page under the bar and moves nothing; the page behind it does not scroll. */
   .ef-site-header .ef-site-header__nav,.ef-site-header .ef-site-header__inner>.ef-header-tools{display:none}
   .ef-site-header .ef-site-header__inner{min-height:calc(var(--control-h-lg) + var(--space-4))}
@@ -48,6 +48,22 @@ const CSS = `
   .ef-site-header .ef-site-header__panel .ef-header-tools{flex-wrap:wrap}
   .ef-site-header .ef-site-header__panel-actions{display:flex;flex-direction:column;gap:var(--space-3)}
   .ef-site-header .ef-site-header__panel-actions .ef-btn{width:100%;height:auto;min-height:var(--control-h-lg);padding-inline:var(--space-5);font-size:var(--text-lg)}
+}
+@media (max-width:900px){
+  /* The 900px fold (the fold prop): the same rules as the 860px block above, for that header only. tests/header-standard.test.jsx
+     keeps the two equal. */
+  .ef-site-header[data-fold="900"] .ef-site-header__nav,.ef-site-header[data-fold="900"] .ef-site-header__inner>.ef-header-tools{display:none}
+  .ef-site-header[data-fold="900"] .ef-site-header__inner{min-height:calc(var(--control-h-lg) + var(--space-4))}
+  .ef-site-header[data-fold="900"] .ef-site-header__menu{display:inline-flex;margin-inline-start:auto}
+  html:has(.ef-site-header__panel[data-open]){overflow:hidden;scrollbar-gutter:stable}
+  .ef-site-header[data-fold="900"] .ef-site-header__panel[data-open]{display:flex;flex-direction:column;gap:var(--space-5);position:absolute;z-index:1;inset-inline:0;inset-block-start:100%;max-block-size:calc(100vh - var(--ef-site-header-bottom,100%));max-block-size:calc(100dvh - var(--ef-site-header-bottom,100%));overflow-y:auto;overscroll-behavior:contain;padding:var(--space-1) var(--space-6) var(--space-6);background:var(--surface-page);border-block:1px solid var(--border-default);box-shadow:var(--shadow-md)}
+  .ef-site-header[data-fold="900"] .ef-site-header__panel[data-open]~.ef-site-header__scrim{display:block;position:absolute;z-index:0;inset-inline:0;inset-block-start:100%;block-size:100vh;block-size:100dvh;background:var(--overlay-scrim)}
+  .ef-site-header[data-fold="900"] .ef-site-header__panel-nav{display:flex;flex-direction:column}
+  .ef-site-header[data-fold="900"] .ef-site-header__panel .ef-site-header__link{min-height:52px;padding:14px 4px;border-radius:0;border-bottom:1px solid var(--border-default);background:none;color:var(--text-primary);font-size:17px;font-weight:var(--weight-regular)}
+  .ef-site-header[data-fold="900"] .ef-site-header__panel .ef-site-header__link[aria-current="page"]{background:none;font-weight:var(--weight-semibold)}
+  .ef-site-header[data-fold="900"] .ef-site-header__panel .ef-header-tools{flex-wrap:wrap}
+  .ef-site-header[data-fold="900"] .ef-site-header__panel-actions{display:flex;flex-direction:column;gap:var(--space-3)}
+  .ef-site-header[data-fold="900"] .ef-site-header__panel-actions .ef-btn{width:100%;height:auto;min-height:var(--control-h-lg);padding-inline:var(--space-5);font-size:var(--text-lg)}
 }
 @media (prefers-reduced-motion:reduce){.ef-site-header,.ef-site-header__link{transition:none}}
 `;
@@ -72,26 +88,19 @@ const LABELS = {
 };
 // The fold: below it the phone bar shows. 860px is the floor; a site whose open bar needs more room passes its own width.
 const FOLD_FLOOR = 860;
-const foldOf = (fold) => Math.max(FOLD_FLOOR, Math.round(Number(fold)) || FOLD_FLOOR);
-// The phone rules of a header with a wider fold, scoped to it and rendered in its markup, so they work without script. The npm
-// build moves the CSS string into the static stylesheet, so a component may not read it at runtime: these rules are their own text,
-// the same as the 860px block of CSS (a test compares them). A site under a strict style-src needs a nonce or hash for this <style>.
-const phoneRules = (fold) => {
-  const s = `.ef-site-header[data-fold="${fold}"]`;
-  return `@layer meridian{@media (max-width:${fold}px){
-  ${s} .ef-site-header__nav,${s} .ef-site-header__inner>.ef-header-tools{display:none}
-  ${s} .ef-site-header__inner{min-height:calc(var(--control-h-lg) + var(--space-4))}
-  ${s} .ef-site-header__menu{display:inline-flex;margin-inline-start:auto}
-  html:has(.ef-site-header__panel[data-open]){overflow:hidden;scrollbar-gutter:stable}
-  ${s} .ef-site-header__panel[data-open]{display:flex;flex-direction:column;gap:var(--space-5);position:absolute;z-index:1;inset-inline:0;inset-block-start:100%;max-block-size:calc(100vh - var(--ef-site-header-bottom,100%));max-block-size:calc(100dvh - var(--ef-site-header-bottom,100%));overflow-y:auto;overscroll-behavior:contain;padding:var(--space-1) var(--space-6) var(--space-6);background:var(--surface-page);border-block:1px solid var(--border-default);box-shadow:var(--shadow-md)}
-  ${s} .ef-site-header__panel[data-open]~.ef-site-header__scrim{display:block;position:absolute;z-index:0;inset-inline:0;inset-block-start:100%;block-size:100vh;block-size:100dvh;background:var(--overlay-scrim)}
-  ${s} .ef-site-header__panel-nav{display:flex;flex-direction:column}
-  ${s} .ef-site-header__panel .ef-site-header__link{min-height:52px;padding:14px 4px;border-radius:0;border-bottom:1px solid var(--border-default);background:none;color:var(--text-primary);font-size:17px;font-weight:var(--weight-regular)}
-  ${s} .ef-site-header__panel .ef-site-header__link[aria-current="page"]{background:none;font-weight:var(--weight-semibold)}
-  ${s} .ef-site-header__panel .ef-header-tools{flex-wrap:wrap}
-  ${s} .ef-site-header__panel-actions{display:flex;flex-direction:column;gap:var(--space-3)}
-  ${s} .ef-site-header__panel-actions .ef-btn{width:100%;height:auto;min-height:var(--control-h-lg);padding-inline:var(--space-5);font-size:var(--text-lg)}
-}}`;
+// The folds the static stylesheet has rules for (the header standard's 860 and 900). A site under a strict style-src needs every rule in
+// the stylesheet, so a fold is one of these; another value falls back to 860 with a warning.
+const FOLDS = [FOLD_FLOOR, 900];
+const warnedFolds = new Set();
+const foldOf = (fold) => {
+  if (fold === undefined || FOLDS.includes(fold)) return fold ?? FOLD_FLOOR;
+  if (!warnedFolds.has(fold) && typeof console !== 'undefined') {
+    warnedFolds.add(fold);
+    console.warn(
+      `[meridian] <SiteHeader fold={${fold}}> has no rules; Meridian has folds ${FOLDS.join(' and ')}, so the header folds at ${FOLD_FLOOR}px.`,
+    );
+  }
+  return FOLD_FLOOR;
 };
 const FOCUSABLE = 'a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])';
 
@@ -200,7 +209,6 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
         data-fold={foldPx}
         className={`ef-site-header${className ? ` ${className}` : ''}`}
       >
-        {foldPx > FOLD_FLOOR ? <style dangerouslySetInnerHTML={{ __html: phoneRules(foldPx) }} /> : null}
         <div className="ef-site-header__inner">
           {renderLink(
             linkComponent,

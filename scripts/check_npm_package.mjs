@@ -48,8 +48,8 @@ if (!barrel.toast || typeof barrel.toast.add !== 'function' || typeof barrel.toa
   const { SiteHeader } = await import(dist('marketing/SiteHeader.js'));
   const plain = renderToStaticMarkup(createElement(SiteHeader, { brand: 'K' }));
   const wide = renderToStaticMarkup(createElement(SiteHeader, { brand: 'K', fold: 900 }));
-  if (!plain.includes('data-fold="860"') || !wide.includes('data-fold="900"') || !wide.includes('@media (max-width:900px){')) {
-    console.error('dist/marketing/SiteHeader.js does not render its fold (860 by default, 900 when asked)');
+  if (!plain.includes('data-fold="860"') || !wide.includes('data-fold="900"') || wide.includes('<style')) {
+    console.error('dist/marketing/SiteHeader.js does not render its fold (860 by default, 900 when asked, with no <style> element)');
     process.exit(1);
   }
 }

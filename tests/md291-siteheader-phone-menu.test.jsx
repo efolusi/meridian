@@ -22,20 +22,25 @@ const tools = {
 const header = (extra = {}) => <SiteHeader brand="Komando" links={links} tools={tools} {...extra} />;
 const css = () => document.getElementById('ef-css-site-header').textContent;
 // the CSS of the phone width (the media block) and what is outside it
-const narrow = () => {
-  const text = css();
-  const start = text.indexOf('@media (max-width:860px){');
+// The phone block of the default fold (inside) and the desktop rules (outside: the CSS without the phone blocks of every fold).
+const blockOf = (text, width) => {
+  const start = text.indexOf(`@media (max-width:${width}px){`);
+  if (start < 0) return [0, 0];
   let depth = 0;
-  let end = start;
   for (let i = text.indexOf('{', start); i < text.length; i += 1) {
     if (text[i] === '{') depth += 1;
     if (text[i] === '}') depth -= 1;
-    if (depth === 0) {
-      end = i + 1;
-      break;
-    }
+    if (depth === 0) return [start, i + 1];
   }
-  return { inside: text.slice(start, end), outside: text.slice(0, start) + text.slice(end) };
+  return [start, text.length];
+};
+const narrow = () => {
+  const text = css();
+  const [start, end] = blockOf(text, 860);
+  const [wideStart, wideEnd] = blockOf(text, 900);
+  const desktop = text.slice(0, start) + text.slice(end);
+  const wide = text.slice(wideStart, wideEnd);
+  return { inside: text.slice(start, end), outside: wide ? desktop.replace(wide, '') : desktop };
 };
 let cleanup = () => {};
 afterEach(() => {
