@@ -6,7 +6,7 @@ Tokens vendored at v0.19.0 (design-tokens).
 
 ### Added
 
-- **`VerdictPill`: the verdict of a connection.** An icon and a word, Allowed or Denied (Diizinkan or Ditolak with `lang="id"`), on an opaque tint of `--success-600` or `--danger-600` over the card, with a caption that says why. The caption truncates on one line; its whole text is in `title` and a screen reader reads "Denied, rule 1". The pill is not a tab stop and never moves; `loading` draws its skeleton. Adds the `ban` icon.
+- **`VerdictPill`: the verdict of a connection.** An icon and a word, Allowed or Denied (Diizinkan or Ditolak with `lang="id"`), on an opaque tint of `--status-success-solid` or `--status-danger-solid` over the card, with a caption that says why. The caption truncates on one line; its whole text is in `title` and a screen reader reads "Denied, rule 1". The pill is not a tab stop and never moves; `loading` draws its skeleton. Adds the `ban` icon.
 
 - **`@efolusi/meridian/agent`: what every site serves to AI agents, built by the same code.** `robotsTxt` names 16 AI crawlers next to `*`, each with `Allow: /` and one shared `CONTENT_SIGNAL` (`search=yes, ai-input=yes, ai-train=yes`). `signInRobotsTxt` is for sites behind sign-in. `agentResponse` returns Markdown when `Accept` asks for it, adds `Vary: Accept`, and puts the `Link` header on HTML. `markdownPage`, `llmsTxt` and `llmsFullTxt` build the agent text files. `softwareApplicationJsonLd` and `jsonLdScript` build the product JSON-LD from the release tag. `agentSkillsIndex` writes `/.well-known/agent-skills/index.json` with sha256 digests. No React, no DOM. It runs in build scripts, Workers and middleware. [guidelines/agent-readiness.md](guidelines/agent-readiness.md) has the details.
 
