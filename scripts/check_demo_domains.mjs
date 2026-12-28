@@ -32,6 +32,9 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 export const ALLOWED_HOSTS = [
   { host: 'efolusi.com', reason: 'ours: the Efolusi site, named as a link or example source' },
   { host: 'meridian.efolusi.com', reason: 'ours: this design system, its CDN URLs and docs' },
+  { host: 'my.efolusi.com', reason: 'ours: the account site, named in the agent readiness guide as the sign-in class' },
+  { host: 'komando.efolusi.com', reason: 'ours: a product site, the example in the agent readiness guide' },
+  { host: 'isitagentready.com', reason: 'the agent readiness scanner the guide measures against' },
   { host: 'github.com', reason: 'the project repository and the repositories of the tools the docs credit' },
   { host: 'www.npmjs.com', reason: 'the published package page' },
   { host: 'img.shields.io', reason: 'README status badges' },
