@@ -15,7 +15,7 @@ const CSS = `
 .ef-site-header__inner{display:flex;align-items:center;gap:var(--space-6);box-sizing:border-box;width:100%;max-width:calc(var(--ef-site-header-max,1200px) + 2 * var(--ef-site-header-gutter,16px));min-height:calc(var(--tap-min) + var(--space-8));margin-inline:auto;padding-inline:var(--ef-site-header-gutter,16px)}
 /* The brand keeps the look of the live product headers: by default the Komando header's (22px, weight 600, line height 1,
    -0.02em, 10px from the mark). A site sets its own on .ef-site-header in its stylesheet (Cops: 23px, 650, -0.03em). */
-.ef-site-header__brand{display:inline-flex;align-items:center;gap:var(--ef-site-header-brand-gap,10px);min-height:var(--tap-min);color:var(--text-primary);font-family:var(--font-display);font-size:var(--ef-site-header-brand-size,22px);font-weight:var(--ef-site-header-brand-weight,600);line-height:1;letter-spacing:var(--ef-site-header-brand-tracking,-0.02em);text-decoration:none}
+.ef-site-header__brand{display:inline-flex;align-items:center;gap:var(--ef-site-header-brand-gap,var(--space-2-5));min-height:var(--tap-min);color:var(--text-primary);font-family:var(--font-display);font-size:var(--ef-site-header-brand-size,22px);font-weight:var(--ef-site-header-brand-weight,600);line-height:1;letter-spacing:var(--ef-site-header-brand-tracking,-0.02em);text-decoration:none}
 .ef-site-header__nav{display:flex;align-items:center;gap:var(--space-1)}
 .ef-site-header__inner>.ef-header-tools{flex:0 1 auto;margin-inline-start:auto}
 /* The bar is 76px high above the fold (the 44px tools and 16px above and below), as the header standard says. */
@@ -29,14 +29,17 @@ const CSS = `
 @media (hover:hover){.ef-site-header__menu:hover{background:var(--surface-sunken)}}
 .ef-site-header__menu:active{background:var(--state-pressed)}
 .ef-site-header__menu [data-icon="x"]{display:none}
+/* The menu and close icons draw the live headers' stroke (2); a site sets its own (Toolips: 1.5). */
+.ef-site-header__menu svg *{stroke-width:var(--ef-site-header-menu-stroke,2)}
 .ef-site-header__menu[aria-expanded="true"] [data-icon="menu"]{display:none}
 .ef-site-header__menu[aria-expanded="true"] [data-icon="x"]{display:inline-flex}
 .ef-site-header__panel{display:none}
 .ef-site-header__scrim{display:none}
-@media (max-width:860px){
+@media (max-width:859px){
   /* Below the fold the bar keeps the brand and the menu button; the tools move into the menu: the links as rows, the primary
-     action and under it the account action as full-width buttons, then the boxed tools in one row. The block after this one
-     draws the same rules for a header with the 900px fold. The open menu
+     action and under it the account action as full-width buttons, then the boxed tools in one row. 859px is the default fold
+     (Cops, Zoyya, Serv); every other live site's fold is site-header-folds/<N>.css, the same rules scoped to that header, which only
+     that site links (tests/header-standard.test.jsx keeps them equal). The open menu
      lies over the page under the bar and moves nothing; the page behind it does not scroll. */
   .ef-site-header .ef-site-header__nav,.ef-site-header .ef-site-header__inner>.ef-header-tools{display:none}
   .ef-site-header .ef-site-header__inner{min-height:calc(var(--tap-min) + var(--space-5))}
@@ -50,22 +53,6 @@ const CSS = `
   .ef-site-header .ef-site-header__panel .ef-header-tools{flex-wrap:wrap}
   .ef-site-header .ef-site-header__panel-actions{display:flex;flex-direction:column;gap:var(--space-3)}
   .ef-site-header .ef-site-header__panel-actions .ef-btn{width:100%;height:auto;min-height:var(--control-h-lg);padding-inline:var(--space-5);font-size:var(--text-lg)}
-}
-@media (max-width:900px){
-  /* The 900px fold (the fold prop): the same rules as the 860px block above, for that header only. tests/header-standard.test.jsx
-     keeps the two equal. */
-  .ef-site-header[data-fold="900"] .ef-site-header__nav,.ef-site-header[data-fold="900"] .ef-site-header__inner>.ef-header-tools{display:none}
-  .ef-site-header[data-fold="900"] .ef-site-header__inner{min-height:calc(var(--tap-min) + var(--space-5))}
-  .ef-site-header[data-fold="900"] .ef-site-header__menu{display:inline-flex;margin-inline-start:auto}
-  html:has(.ef-site-header__panel[data-open]){overflow:hidden;scrollbar-gutter:stable}
-  .ef-site-header[data-fold="900"] .ef-site-header__panel[data-open]{display:flex;flex-direction:column;gap:var(--space-5);position:absolute;z-index:1;inset-inline:0;inset-block-start:100%;max-block-size:calc(100vh - var(--ef-site-header-bottom,100%));max-block-size:calc(100dvh - var(--ef-site-header-bottom,100%));overflow-y:auto;overscroll-behavior:contain;padding:var(--space-1) var(--space-6) var(--space-6);background:var(--surface-page);border-block:1px solid var(--border-default);box-shadow:var(--shadow-md)}
-  .ef-site-header[data-fold="900"] .ef-site-header__panel[data-open]~.ef-site-header__scrim{display:block;position:absolute;z-index:0;inset-inline:0;inset-block-start:100%;block-size:100vh;block-size:100dvh;background:var(--overlay-scrim)}
-  .ef-site-header[data-fold="900"] .ef-site-header__panel-nav{display:flex;flex-direction:column}
-  .ef-site-header[data-fold="900"] .ef-site-header__panel .ef-site-header__link{min-height:52px;padding:14px 4px;border-radius:0;border-bottom:1px solid var(--border-default);background:none;color:var(--text-primary);font-size:17px;font-weight:var(--weight-regular)}
-  .ef-site-header[data-fold="900"] .ef-site-header__panel .ef-site-header__link[aria-current="page"]{background:none;font-weight:var(--weight-semibold)}
-  .ef-site-header[data-fold="900"] .ef-site-header__panel .ef-header-tools{flex-wrap:wrap}
-  .ef-site-header[data-fold="900"] .ef-site-header__panel-actions{display:flex;flex-direction:column;gap:var(--space-3)}
-  .ef-site-header[data-fold="900"] .ef-site-header__panel-actions .ef-btn{width:100%;height:auto;min-height:var(--control-h-lg);padding-inline:var(--space-5);font-size:var(--text-lg)}
 }
 @media (prefers-reduced-motion:reduce){.ef-site-header__link{transition:none}}
 `;
@@ -88,18 +75,19 @@ const LABELS = {
     nav: 'Utama',
   },
 };
-// The fold: below it the phone bar shows. 860px is the floor; a site whose open bar needs more room passes its own width.
-const FOLD_FLOOR = 860;
-// The folds the static stylesheet has rules for (the header standard's 860 and 900). A site under a strict style-src needs every rule in
-// the stylesheet, so a fold is one of these; another value falls back to 860 with a warning.
-const FOLDS = [FOLD_FLOOR, 900];
+// The fold: at and below it the phone bar shows. Each live product site keeps its own switch width (read on 2026-12-28): 859 Cops,
+// Zoyya and Serv (the default, in this component's CSS); 868 Toolips, 872 Cuwan, 899 Komando, 911 Kongkow and 1080 Trady, each in
+// site-header-folds/<N>.css, a static file only that site links, so a strict style-src holds and no site ships another's rules.
+// Another value falls back to 859 with a warning.
+const FOLD_FLOOR = 859;
+const FOLDS = [FOLD_FLOOR, 868, 872, 899, 911, 1080];
 const warnedFolds = new Set();
 const foldOf = (fold) => {
   if (fold === undefined || FOLDS.includes(fold)) return fold ?? FOLD_FLOOR;
   if (!warnedFolds.has(fold) && typeof console !== 'undefined') {
     warnedFolds.add(fold);
     console.warn(
-      `[meridian] <SiteHeader fold={${fold}}> has no rules; Meridian has folds ${FOLDS.join(' and ')}, so the header folds at ${FOLD_FLOOR}px.`,
+      `[meridian] <SiteHeader fold={${fold}}> has no rules; Meridian has the folds ${FOLDS.join(', ')}, so the header folds at ${FOLD_FLOOR}px.`,
     );
   }
   return FOLD_FLOOR;

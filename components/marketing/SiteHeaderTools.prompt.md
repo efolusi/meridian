@@ -20,4 +20,4 @@ Every control is 44px high (`--tap-min`) at any pointer and density, 8px apart, 
 />
 ```
 
-It holds no menu of its own: at its fold (860px, or its `fold`) and below, a `SiteHeader` moves these tools into its phone menu. A header of your own decides that itself.
+It holds no menu of its own: at its fold (859px, or its `fold`) and below, a `SiteHeader` moves these tools into its phone menu. A header of your own decides that itself.

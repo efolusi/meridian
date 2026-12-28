@@ -47,9 +47,10 @@ if (!barrel.toast || typeof barrel.toast.add !== 'function' || typeof barrel.toa
   const { createElement } = await import('react');
   const { SiteHeader } = await import(dist('marketing/SiteHeader.js'));
   const plain = renderToStaticMarkup(createElement(SiteHeader, { brand: 'K' }));
-  const wide = renderToStaticMarkup(createElement(SiteHeader, { brand: 'K', fold: 900 }));
-  if (!plain.includes('data-fold="860"') || !wide.includes('data-fold="900"') || wide.includes('<style')) {
-    console.error('dist/marketing/SiteHeader.js does not render its fold (860 by default, 900 when asked, with no <style> element)');
+  const wide = renderToStaticMarkup(createElement(SiteHeader, { brand: 'K', fold: 899 }));
+  const foldFile = path.join(ROOT, 'dist', 'site-header-folds', '899.css');
+  if (!plain.includes('data-fold="859"') || !wide.includes('data-fold="899"') || wide.includes('<style') || !fs.existsSync(foldFile)) {
+    console.error('dist/marketing/SiteHeader.js does not render its fold (859 by default, 899 when asked, with no <style> element), or dist/site-header-folds/899.css is missing');
     process.exit(1);
   }
 }

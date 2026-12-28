@@ -13,7 +13,7 @@ import { BREAKPOINTS } from '../scripts/breakpoints.mjs';
 // too: consumers copy them.
 
 const SCOPE =
-  /^(?:components\/.+\.jsx|tokens\/(?:base|layers)\.css|styles\.css|landing\.css|not-found\.css|(?:404|hello|index|thumbnail)\.html)$/;
+  /^(?:components\/.+\.jsx|tokens\/(?:base|layers)\.css|styles\.css|landing\.css|not-found\.css|site-header-folds\/\d+\.css|(?:404|hello|index|thumbnail)\.html)$/;
 const files = execFileSync('git', ['ls-files'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
   .split('\n')
   .filter((f) => SCOPE.test(f));
@@ -50,15 +50,34 @@ export const OWN_EDGE = [
   },
   {
     file: 'components/marketing/SiteHeader.jsx',
-    written: 'max-width: 860px',
+    written: 'max-width: 859px',
     reason:
-      'the default fold: the menu button shows at 860px and below, the floor the header standard of 2026-12-26 sets for every product site',
+      'the default fold: the menu button shows at 859px and below, the switch width of the live Cops, Zoyya and Serv headers (read 2026-12-28)',
   },
   {
-    file: 'components/marketing/SiteHeader.jsx',
-    written: 'max-width: 900px',
-    reason:
-      'the fold={900} of the header standard: the widest width where a site\'s open bar keeps its gaps on one row, measured at 900px on Komando; applies only to a header with data-fold="900"',
+    file: 'site-header-folds/868.css',
+    written: 'max-width: 868px',
+    reason: 'the fold of the live Toolips header (read 2026-12-28); only that site links this file',
+  },
+  {
+    file: 'site-header-folds/872.css',
+    written: 'max-width: 872px',
+    reason: 'the fold of the live Cuwan header (read 2026-12-28); only that site links this file',
+  },
+  {
+    file: 'site-header-folds/899.css',
+    written: 'max-width: 899px',
+    reason: 'the fold of the live Komando header (read 2026-12-28); only that site links this file',
+  },
+  {
+    file: 'site-header-folds/911.css',
+    written: 'max-width: 911px',
+    reason: 'the fold of the live Kongkow header (read 2026-12-28); only that site links this file',
+  },
+  {
+    file: 'site-header-folds/1080.css',
+    written: 'max-width: 1080px',
+    reason: 'the fold of the live Trady header (read 2026-12-28); only that site links this file',
   },
   {
     file: 'components/navigation/TabBar.jsx',
@@ -89,9 +108,10 @@ export const OWN_EDGE = [
   },
 ];
 // The list held 11 entries when the scale landed in 2.7.1. A new viewport width is a step of BREAKPOINTS, never a new entry; the
-// one exception is SiteHeader's 900px fold (2.21.0), a width the header standard measured on a product site, not a layout choice.
+// one exception is SiteHeader's folds (2.21.0): each is the switch width read on a live product site, not a layout choice, and
+// each fold but the default lives in its own file under site-header-folds/ (row MD400 may reduce them).
 // Moving an own edge onto the scale removes its entry: lower this number in the same change.
-const OWN_EDGE_COUNT = 12;
+const OWN_EDGE_COUNT = 16;
 const isOwn = (file, w) => OWN_EDGE.some((e) => e.file === file && e.written === w.written);
 
 /** Every pixel width tested by a media query or matchMedia call in the text, with its line. */

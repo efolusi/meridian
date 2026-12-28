@@ -30,7 +30,7 @@ const SCRIM = '[data-slot="site-header-scrim"]';
 const FOCUSABLE = 'a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])';
 // The button's name while the menu is open when the markup carries no data-label-close (SiteHeader's `close` label). The name it had closed is put back on closing.
 const MENU_LABELS = { en: 'Close menu', id: 'Tutup menu' };
-const NARROW = '(max-width: 860px)';
+const NARROW = '(max-width: 859px)';
 const closedLabel = new WeakMap();
 const MARQUEE = '[data-slot="marquee"]';
 const active = new WeakMap();
@@ -152,11 +152,11 @@ export function init(root = document) {
     if (open && e.relatedTarget instanceof Element && !header.contains(e.relatedTarget)) setMenu(open, false, false);
   };
   // The panel follows the bar's bottom edge. A header with a wider fold (data-fold) also closes its open menu once the window is
-  // wider than that fold; the 860px query below covers the default fold.
+  // wider than that fold; the 859px query below covers the default fold.
   const onResize = () => {
     for (const open of root.querySelectorAll(`${MENU}[aria-expanded="true"]`)) {
-      const fold = Number(open.closest('[data-slot="site-header"]')?.dataset.fold) || 860;
-      if (fold > 860 && win.matchMedia && !win.matchMedia(`(max-width: ${fold}px)`).matches)
+      const fold = Number(open.closest('[data-slot="site-header"]')?.dataset.fold) || 859;
+      if (fold > 859 && win.matchMedia && !win.matchMedia(`(max-width: ${fold}px)`).matches)
         setMenu(open, false, false);
       else setBarBottom(open);
     }

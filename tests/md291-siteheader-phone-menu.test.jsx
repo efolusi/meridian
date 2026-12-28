@@ -22,7 +22,7 @@ const tools = {
 const header = (extra = {}) => <SiteHeader brand="Komando" links={links} tools={tools} {...extra} />;
 const css = () => document.getElementById('ef-css-site-header').textContent;
 // the CSS of the phone width (the media block) and what is outside it
-// The phone block of the default fold (inside) and the desktop rules (outside: the CSS without the phone blocks of every fold).
+// The phone block of the default fold (inside) and the desktop rules (outside: the rest of the CSS).
 const blockOf = (text, width) => {
   const start = text.indexOf(`@media (max-width:${width}px){`);
   if (start < 0) return [0, 0];
@@ -36,11 +36,8 @@ const blockOf = (text, width) => {
 };
 const narrow = () => {
   const text = css();
-  const [start, end] = blockOf(text, 860);
-  const [wideStart, wideEnd] = blockOf(text, 900);
-  const desktop = text.slice(0, start) + text.slice(end);
-  const wide = text.slice(wideStart, wideEnd);
-  return { inside: text.slice(start, end), outside: wide ? desktop.replace(wide, '') : desktop };
+  const [start, end] = blockOf(text, 859);
+  return { inside: text.slice(start, end), outside: text.slice(0, start) + text.slice(end) };
 };
 let cleanup = () => {};
 afterEach(() => {
@@ -113,7 +110,7 @@ describe('the CSS: over the page on a phone, nothing changes on a desktop', () =
     expect(inside).toMatch(/\.ef-site-header__panel\[data-open\]\{[^}]*overflow-y:auto/);
   });
 
-  it('keeps the page behind from scrolling while the menu is open, and lets go above 860px', () => {
+  it('keeps the page behind from scrolling while the menu is open, and lets go above 859px', () => {
     const { inside, outside } = narrow();
     expect(inside).toContain('html:has(.ef-site-header__panel[data-open]){overflow:hidden;scrollbar-gutter:stable}');
     expect(outside).not.toContain('overflow:hidden');
@@ -275,7 +272,7 @@ describe('browser/marketing.js gives the same states as the React component', ()
     let matches = true;
     window.matchMedia = (query) => ({
       get matches() {
-        return query.includes('860') ? matches : false;
+        return query.includes('859') ? matches : false;
       },
       addEventListener: (_, f) => {
         listeners[query] = f;
@@ -292,7 +289,7 @@ describe('browser/marketing.js gives the same states as the React component', ()
     button.click();
     expect(button.getAttribute('aria-expanded')).toBe('true');
     matches = false;
-    act(() => listeners['(max-width: 860px)']());
+    act(() => listeners['(max-width: 859px)']());
     expect(button.getAttribute('aria-expanded')).toBe('false');
     expect(button.getAttribute('aria-label')).toBe('Open menu');
     expect(document.getElementById(button.getAttribute('aria-controls')).hasAttribute('data-open')).toBe(false);
