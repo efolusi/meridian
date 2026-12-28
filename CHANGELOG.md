@@ -2,9 +2,11 @@
 
 ## Unreleased
 
-Tokens vendored at v0.18.0 (design-tokens).
+Tokens vendored at v0.19.0 (design-tokens).
 
 ### Added
+
+- **`--accent-text`: accent colour for words that are not links.** Vendored from design-tokens v0.19.0. It reads at text contrast on page and card surfaces in light and dark, and follows `--accent` where the browser supports relative colour. No component uses it yet.
 
 - **`@efolusi/meridian/lang`: one language choice for every site.** `chooseLanguage(request, { languages, fallback, cookie })` picks the language in this order: the `lang` cookie, the browser's `Accept-Language` with its q-values, the visitor's country (`cf-ipcountry` or `request.cf.country`), then the fallback. `languageCookie(lang)` writes the one-year cookie; `guessRedirectHeaders()` gives `Cache-Control: private, no-store` and `Vary: Cookie, Accept-Language` for a guessed redirect. No React, so it runs in Next.js middleware or a Worker. Guide: `guidelines/language.md`.
 

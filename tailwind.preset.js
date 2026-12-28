@@ -181,6 +181,7 @@ module.exports = { theme: { extend: {
     "accent-subtle-border": "var(--accent-subtle-border)",
     "accent-contrast": "var(--accent-contrast)",
     "accent-subtle-fg": "var(--accent-subtle-fg)",
+    "accent-text": "var(--accent-text)",
     "accent-edge": "var(--accent-edge)",
     "accent-warm": "var(--accent-warm)",
     "accent-soft": "var(--accent-soft)",
