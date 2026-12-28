@@ -27,6 +27,7 @@ const DESCRIPTION_OVERRIDES = {
   Badge: 'Compact status, category, or link label with eleven typed variants (including accent and warning) and explicit child composition.',
   Progress: 'Accessible 8px progress bar for usage meters and multi-step flows: determinate, complete or indeterminate.',
   LanguageSwitch: 'The language switch: one short code per language, each a link to the same page in that language with hreflang and lang; the current language is marked and is not a link. 44px targets at a coarse pointer.',
+  SiteHeader: 'Marketing header: skip link, brand, primary links, the header tools from data (language, theme, GitHub, an account action, one primary action), and a phone menu at each site\'s own fold (859px by default; another live fold from site-header-folds/) that lies over the page.',
   SiteFooter: 'Marketing footer: brand and tagline, social icons, link columns, and a bottom row with the copyright (the year is computed at render), the legal links, and a language switch.',
   Card: 'Composable surface with header, title, description, action, content, and footer parts; supports compact, elevated, and interactive treatments.',
   Separator: 'Unlabelled horizontal or vertical dividing rule with optional decorative semantics and no built-in spacing.',
