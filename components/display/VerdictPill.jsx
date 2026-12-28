@@ -11,8 +11,8 @@ const CSS = `
 .ef-verdict{--ef-verdict-t:var(--opacity-pill);display:inline-flex;align-items:center;gap:var(--space-2);min-width:0;max-width:100%;vertical-align:middle}
 .ef-verdict__pill{display:inline-flex;align-items:center;gap:var(--space-1);flex:none;min-height:20px;padding:0 var(--space-2) 0 var(--space-1-5);border-radius:var(--radius-full);outline:1px solid transparent;outline-offset:-1px;font-size:var(--text-2xs);line-height:16px;font-weight:var(--weight-medium);white-space:nowrap;color:var(--ef-verdict-c);background:color-mix(in srgb,var(--ef-verdict-c) calc(var(--ef-verdict-t) * 100%),var(--surface-card))}
 .ef-verdict__pill>[data-icon]{flex:none;width:12px;height:12px}
-.ef-verdict--allow{--ef-verdict-c:var(--success-600)}
-.ef-verdict--deny{--ef-verdict-c:var(--danger-600)}
+.ef-verdict--allow{--ef-verdict-c:var(--status-success-solid)}
+.ef-verdict--deny{--ef-verdict-c:var(--status-danger-solid)}
 .ef-verdict__cap{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--text-xs);line-height:16px;color:var(--text-muted)}
 .ef-verdict__sep{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .ef-verdict--loading .ef-verdict__pill{width:72px;background:var(--surface-sunken)}

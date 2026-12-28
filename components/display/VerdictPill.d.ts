@@ -13,4 +13,6 @@ export interface VerdictPillProps extends React.HTMLAttributes<HTMLSpanElement> 
   loading?: boolean;
 }
 
-export declare const VerdictPill: React.ForwardRefExoticComponent<VerdictPillProps & React.RefAttributes<HTMLSpanElement>>;
+export declare const VerdictPill: React.ForwardRefExoticComponent<
+  VerdictPillProps & React.RefAttributes<HTMLSpanElement>
+>;

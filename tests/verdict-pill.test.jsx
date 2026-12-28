@@ -85,7 +85,9 @@ describe('VerdictPill CSS from the spec', () => {
     expect(rule('.ef-verdict__pill')).toMatch(/padding:0 var\(--space-2\) 0 var\(--space-1-5\)/);
     expect(rule('.ef-verdict__pill')).toMatch(/gap:var\(--space-1\)/);
     expect(rule('.ef-verdict')).toMatch(/gap:var\(--space-2\)/);
-    expect(rule('.ef-verdict__pill')).toMatch(/font-size:var\(--text-2xs\);line-height:16px;font-weight:var\(--weight-medium\)/);
+    expect(rule('.ef-verdict__pill')).toMatch(
+      /font-size:var\(--text-2xs\);line-height:16px;font-weight:var\(--weight-medium\)/,
+    );
     expect(rule('.ef-verdict__cap')).toMatch(/font-size:var\(--text-xs\);line-height:16px;color:var\(--text-muted\)/);
   });
 
@@ -100,7 +102,9 @@ describe('VerdictPill CSS from the spec', () => {
   });
 
   it('raises the tint under more contrast', () => {
-    expect(css).toMatch(/@media \(prefers-contrast:more\)\{\.ef-verdict\{--ef-verdict-t:var\(--opacity-increased\)\}\}/);
+    expect(css).toMatch(
+      /@media \(prefers-contrast:more\)\{\.ef-verdict\{--ef-verdict-t:var\(--opacity-increased\)\}\}/,
+    );
   });
 });
 
@@ -120,7 +124,11 @@ const mediaBlock = (text, media, sel) => {
 const lightC = vars(block(colors, ':root,[data-theme="light"]'));
 const darkC = { ...lightC, ...vars(block(colors, '[data-theme="dark"]')) };
 const icLight = vars(mediaBlock(colors, '@media (prefers-contrast:more)', ':root,[data-theme="light"]'));
-const icDark = vars(colors.slice(colors.indexOf('@media (prefers-contrast:more)', colors.indexOf('@media (prefers-contrast:more)') + 1)).match(/\[data-theme="dark"\]\{([^}]*)/)?.[1] ?? '');
+const icDark = vars(
+  colors
+    .slice(colors.indexOf('@media (prefers-contrast:more)', colors.indexOf('@media (prefers-contrast:more)') + 1))
+    .match(/\[data-theme="dark"\]\{([^}]*)/)?.[1] ?? '',
+);
 const eff = vars(effects);
 const hex = (h) => {
   const n = parseInt(h.slice(1, 7), 16);
@@ -148,7 +156,9 @@ function oliveSubtle(theme) {
   const B = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
   const C = Math.hypot(A, B);
   const H = (Math.atan2(B, A) * 180) / Math.PI;
-  const rule = (theme === 'light' ? colors : colors.slice(colors.indexOf('[data-theme="dark"]'))).match(/--accent-subtle:oklch\(from var\(--accent\) ([\d.]+) calc\(c \* ([\d.]+)\) calc\(h \+ ([\d.]+)\)\)/);
+  const rule = (theme === 'light' ? colors : colors.slice(colors.indexOf('[data-theme="dark"]'))).match(
+    /--accent-subtle:oklch\(from var\(--accent\) ([\d.]+) calc\(c \* ([\d.]+)\) calc\(h \+ ([\d.]+)\)\)/,
+  );
   const out = oklchToRgb(`oklch(${rule[1]} ${C * Number(rule[2])} ${H + Number(rule[3])})`);
   return [out.r, out.g, out.b];
 }
@@ -164,23 +174,26 @@ describe('VerdictPill contrast', () => {
   it.each(CASES)('%s (more contrast: %s): the word holds 4.5:1 on its ground', (theme, t, ic) => {
     const card = toRgb(t, 'var(--surface-card)');
     const w = Number(ic ? eff['--opacity-increased'] : eff['--opacity-pill']);
-    for (const role of ['--success-600', '--danger-600']) {
+    for (const role of ['--status-success-solid', '--status-danger-solid']) {
       const c = toRgb(t, `var(${role})`);
       expect(ratio(c, mix(c, card, w)), `${role}`).toBeGreaterThanOrEqual(4.5);
     }
   });
 
-  it.each(CASES)('%s (more contrast: %s): the caption holds 4.5:1 on the card, a hovered row and a copper or olive selected row', (theme, t) => {
-    const muted = toRgb(t, 'var(--text-muted)');
-    const card = toRgb(t, 'var(--surface-card)');
-    const grounds = {
-      card,
-      hover: toRgb(t, 'var(--state-hover-on-card)').length ? toRgb(t, 'var(--state-hover-on-card)') : card,
-      copper: toRgb(t, 'var(--accent-subtle)'),
-    };
-    if (theme === 'light') grounds.olive = oliveSubtle('light');
-    for (const [name, g] of Object.entries(grounds)) expect(ratio(muted, g), name).toBeGreaterThanOrEqual(4.5);
-  });
+  it.each(CASES)(
+    '%s (more contrast: %s): the caption holds 4.5:1 on the card, a hovered row and a copper or olive selected row',
+    (theme, t) => {
+      const muted = toRgb(t, 'var(--text-muted)');
+      const card = toRgb(t, 'var(--surface-card)');
+      const grounds = {
+        card,
+        hover: toRgb(t, 'var(--state-hover-on-card)').length ? toRgb(t, 'var(--state-hover-on-card)') : card,
+        copper: toRgb(t, 'var(--accent-subtle)'),
+      };
+      if (theme === 'light') grounds.olive = oliveSubtle('light');
+      for (const [name, g] of Object.entries(grounds)) expect(ratio(muted, g), name).toBeGreaterThanOrEqual(4.5);
+    },
+  );
 
   it('measures an olive --accent the same way: the word ground does not change with the accent', () => {
     // The pill mixes over --surface-card, not over the row, so the accent never reaches the word's pair.

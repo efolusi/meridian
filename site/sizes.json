@@ -13,11 +13,11 @@
       "gzip": 13401
     },
     "dist/components.css": {
-      "bytes": 355787,
-      "gzip": 50634
+      "bytes": 355805,
+      "gzip": 50637
     },
     "_ds_bundle.js": {
-      "bytes": 1162071,
+      "bytes": 1162089,
       "gzip": 218395
     }
   },
@@ -845,8 +845,8 @@
       ],
       "bytes": 3848,
       "gzip": 1602,
-      "css": 1431,
-      "cssGzip": 604
+      "css": 1449,
+      "cssGzip": 608
     },
     {
       "module": "feedback/Alert.js",
