@@ -16,6 +16,7 @@ export type IconName =
   | 'arrow-up-right'
   | 'at-sign'
   | 'badge-check'
+  | 'ban'
   | 'banknote'
   | 'battery'
   | 'bell'

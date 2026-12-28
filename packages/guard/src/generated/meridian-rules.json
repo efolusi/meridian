@@ -1703,6 +1703,10 @@
       "sourcePath": "components/ai/UsageMeter.jsx"
     },
     {
+      "name": "VerdictPill",
+      "sourcePath": "components/display/VerdictPill.jsx"
+    },
+    {
       "name": "WebPreview",
       "sourcePath": "components/ai/WebPreview.jsx"
     }
@@ -1715,6 +1719,7 @@
     "arrow-up-right",
     "at-sign",
     "badge-check",
+    "ban",
     "banknote",
     "battery",
     "bell",

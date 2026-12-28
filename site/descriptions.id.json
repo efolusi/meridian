@@ -8,6 +8,7 @@
   "Attachment": "Lampiran berkas atau gambar yang dapat dikomposisi dengan status unggah, media, metadata, tindakan independen, dan pemicu seluruh kartu.",
   "Avatar": "Avatar composable dengan bagian gambar, fallback, badge, grup, dan hitungan grup eksplisit dalam tiga ukuran bernama.",
   "Badge": "Label ringkas dengan sebelas varian bertipe; warna khusus memakai className dan ikon ditulis sebagai child eksplisit.",
+  "VerdictPill": "Tanda putusan koneksi: ikon dan kata (Diizinkan atau Ditolak) di atas latar berwarna yang padat, dengan keterangan alasan yang terpotong di sel sempit; teks lengkapnya ada di title dan dibacakan pembaca layar. Bukan kontrol, tanpa gerak.",
   "Banner": "Strip selebar penuh di atas chrome aplikasi untuk masa coba, insiden, dan pengumuman. Maksimal satu per tampilan.",
   "BarChart": "Bar chart minimalis setipis rambut: batang pasir, jendela sorot tinta, nuansa hover + tooltip judul.",
   "Breadcrumb": "Navigasi jalur composable dengan tautan, halaman saat ini, pemisah, dan elipsis overflow.",
