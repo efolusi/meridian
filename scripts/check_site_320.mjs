@@ -21,7 +21,8 @@
 // WIDE_ALL=1 runs every case in the wide stack (a diagnostic).
 // SHOTS=<dir> saves one PNG per case, named <PREFIX>-<page>-<theme>-<width>[-touch|-id].png (PREFIX defaults to "after").
 // Optional argv[2] is an installed playwright entrypoint; EXECUTABLE_PATH picks the browser.
-import { readFile, mkdir } from 'node:fs/promises';
+import { readFile, mkdir, writeFile } from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 import { launchOptions } from './chrome_launch.mjs';
 const { chromium } = await import(process.argv[2] || 'playwright');
@@ -126,6 +127,60 @@ const measureDonut = () => {
 
 const browser = await chromium.launch(launchOptions());
 let checked = 0;
+// What a page did while it loaded, kept so a wait that times out can say why (the 30 s wait stays as it is): its console errors and
+// warnings, page errors, requests that failed or answered 4xx/5xx. On a timeout the run still fails; it first writes these, the
+// state of the header and a screenshot to TIMEOUT_DIR (SHOTS, or a folder in the system temp dir).
+const TIMEOUT_DIR = SHOTS || path.join(os.tmpdir(), 'meridian-check-site-320-timeouts');
+const watch = (page) => {
+  const log = { console: [], pageErrors: [], requests: [] };
+  page.on('console', (m) => {
+    if (m.type() === 'error' || m.type() === 'warning') log.console.push(`${m.type()}: ${m.text().slice(0, 300)}`);
+  });
+  page.on('pageerror', (e) => log.pageErrors.push(String(e.message).slice(0, 300)));
+  page.on('requestfailed', (r) => log.requests.push(`failed ${r.url()} (${r.failure()?.errorText || 'no reason'})`));
+  page.on('response', (r) => {
+    if (r.status() >= 400) log.requests.push(`${r.status()} ${r.url()}`);
+  });
+  return log;
+};
+const waitOrReport = async (page, log, selector, where) => {
+  try {
+    await page.waitForSelector(selector, { timeout: 30000 });
+  } catch (error) {
+    await mkdir(TIMEOUT_DIR, { recursive: true });
+    const name = where
+      .replace(/[^a-z0-9]+/gi, '-')
+      .replace(/^-|-$/g, '')
+      .slice(0, 80);
+    const shot = path.join(TIMEOUT_DIR, `${name}.png`);
+    await page.screenshot({ path: shot, fullPage: false }).catch(() => {});
+    const state = await page
+      .evaluate((sel) => {
+        const el = document.querySelector(sel);
+        const header = document.querySelector('header.site-top');
+        return {
+          found: Boolean(el),
+          box: el ? JSON.stringify(el.getBoundingClientRect()) : null,
+          display: el ? getComputedStyle(el).display : null,
+          headerTools: Boolean(document.querySelector('header.site-top [data-slot="header-tools"]')),
+          xImport: header
+            ? [...header.querySelectorAll('x-import')]
+                .map((x) => `${x.getAttribute('component')}:${x.children.length}`)
+                .join(' ')
+            : 'no header',
+          theme: document.documentElement.getAttribute('data-theme'),
+          readyState: document.readyState,
+        };
+      }, selector)
+      .catch((e) => ({ evaluateFailed: String(e.message).slice(0, 200) }));
+    const report = { where, selector, state, ...log, screenshot: shot };
+    await writeFile(path.join(TIMEOUT_DIR, `${name}.json`), JSON.stringify(report, null, 2)).catch(() => {});
+    console.error(`timeout at ${where}: waiting for ${selector}`);
+    console.error(JSON.stringify(report, null, 2));
+    throw error;
+  }
+};
+
 const failures = [];
 const check = (cond, msg) => {
   checked += 1;
@@ -206,9 +261,10 @@ try {
     const page = await ctx.newPage();
     const problems = [];
     page.on('pageerror', (e) => problems.push(`page error: ${e.message}`));
+    const loadLog = watch(page);
     await page.route('**/*', serve);
     await page.goto(`${ORIGIN}/site/${name}.dc.html`, { waitUntil: 'load' });
-    await page.waitForSelector('header.site-top [data-slot="theme-toggle"]', { timeout: 30000 });
+    await waitOrReport(page, loadLog, 'header.site-top [data-slot="theme-toggle"]', where);
     await page.waitForSelector('main h1, main h2', { timeout: 30000 });
     if (wide)
       await page.evaluate(() => {
@@ -376,9 +432,10 @@ try {
     const page = await ctx.newPage();
     const problems = [];
     page.on('pageerror', (e) => problems.push(`page error: ${e.message}`));
+    const loadLog = watch(page);
     await page.route('**/*', serve);
     await page.goto(`${ORIGIN}/site/${name}.dc.html`, { waitUntil: 'load' });
-    await page.waitForSelector('header.site-top [data-slot="theme-toggle"]', { timeout: 30000 });
+    await waitOrReport(page, loadLog, 'header.site-top [data-slot="theme-toggle"]', where);
     await page.waitForSelector('main h1, main h2', { timeout: 30000 });
     if (item) {
       await page.evaluate(async (it) => {
