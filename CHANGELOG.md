@@ -2,15 +2,11 @@
 
 ## Unreleased
 
-### New
-
-- **`@efolusi/meridian/agent`: what every site serves to AI agents, built by the same code.** `robotsTxt` names 16 AI crawlers next to `*`, each with `Allow: /` and one shared `CONTENT_SIGNAL` (`search=yes, ai-input=yes, ai-train=yes`). `signInRobotsTxt` is for sites behind sign-in. `agentResponse` returns Markdown when `Accept` asks for it, adds `Vary: Accept`, and puts the `Link` header on HTML. `markdownPage`, `llmsTxt` and `llmsFullTxt` build the agent text files. `softwareApplicationJsonLd` and `jsonLdScript` build the product JSON-LD from the release tag. `agentSkillsIndex` writes `/.well-known/agent-skills/index.json` with sha256 digests. No React, no DOM. It runs in build scripts, Workers and middleware. [guidelines/agent-readiness.md](guidelines/agent-readiness.md) has the details.
-
-## Unreleased
-
 Tokens vendored at v0.19.0 (design-tokens).
 
 ### Added
+
+- **`@efolusi/meridian/agent`: what every site serves to AI agents, built by the same code.** `robotsTxt` names 16 AI crawlers next to `*`, each with `Allow: /` and one shared `CONTENT_SIGNAL` (`search=yes, ai-input=yes, ai-train=yes`). `signInRobotsTxt` is for sites behind sign-in. `agentResponse` returns Markdown when `Accept` asks for it, adds `Vary: Accept`, and puts the `Link` header on HTML. `markdownPage`, `llmsTxt` and `llmsFullTxt` build the agent text files. `softwareApplicationJsonLd` and `jsonLdScript` build the product JSON-LD from the release tag. `agentSkillsIndex` writes `/.well-known/agent-skills/index.json` with sha256 digests. No React, no DOM. It runs in build scripts, Workers and middleware. [guidelines/agent-readiness.md](guidelines/agent-readiness.md) has the details.
 
 - **`--accent-text`: accent colour for words that are not links.** Vendored from design-tokens v0.19.0. It reads at text contrast on page and card surfaces in light and dark, and follows `--accent` where the browser supports relative colour. No component uses it yet.
 

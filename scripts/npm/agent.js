@@ -82,6 +82,12 @@ export function wantsMarkdown(accept) {
   return md > 0 && md > html;
 }
 
+function addVaryAccept(headers) {
+  const vary = headers.get('vary');
+  if (!vary) headers.set('vary', 'Accept');
+  else if (!vary.split(',').some((v) => ['accept', '*'].includes(v.trim().toLowerCase()))) headers.set('vary', `${vary}, Accept`);
+}
+
 /**
  * Wrap a page answer for agents. `html` is the page's Response; `markdown` loads its
  * Markdown copy (a Response, or null when there is none). Both answers get
@@ -94,13 +100,13 @@ export async function agentResponse(request, { html, markdown, skills = false })
     if (md && md.ok) {
       const headers = new Headers(md.headers);
       headers.set('content-type', 'text/markdown; charset=utf-8');
-      headers.append('vary', 'Accept');
+      addVaryAccept(headers);
       return new Response(md.body, { status: md.status, headers });
     }
   }
   const page = await html();
   const headers = new Headers(page.headers);
-  headers.append('vary', 'Accept');
+  addVaryAccept(headers);
   if ((headers.get('content-type') || '').startsWith('text/html')) headers.set('link', linkHeader(pathname, { skills }));
   return new Response(page.body, { status: page.status, statusText: page.statusText, headers });
 }
@@ -143,8 +149,9 @@ export function softwareApplicationJsonLd({ name, url, applicationCategory, oper
     applicationCategory: oneLine(applicationCategory, 'applicationCategory'),
     operatingSystem: Array.isArray(operatingSystem) ? operatingSystem.join(', ') : oneLine(operatingSystem, 'operatingSystem'),
     softwareVersion: v,
-    offers: offers || { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   };
+  // No made-up price: offers appear only when the site gives them.
+  if (offers) data.offers = offers;
   if (description) data.description = oneLine(description, 'description');
   return data;
 }
@@ -154,12 +161,27 @@ export function jsonLdScript(data) {
   return JSON.stringify(data).replace(/</g, '\\u003c');
 }
 
-/** The `description:` line of a SKILL.md front matter. */
+/** The `description:` of a SKILL.md front matter: one line, quoted, or a `>` / `|` block scalar. */
 export function skillDescription(skillMd) {
   const front = /^---\r?\n([\s\S]*?)\r?\n---/.exec(String(skillMd));
-  const line = front && /^description:\s*(.+)$/m.exec(front[1]);
-  if (!line) throw new TypeError('SKILL.md has no description in its front matter');
-  return line[1].trim().replace(/^(['"])(.*)\1$/, '$2');
+  const lines = front ? front[1].split(/\r?\n/) : [];
+  const at = lines.findIndex((l) => /^description:/.test(l));
+  if (at < 0) throw new TypeError('SKILL.md has no description in its front matter');
+  const value = lines[at].slice('description:'.length).trim();
+  const block = /^([>|])[+-]?$/.exec(value);
+  let text;
+  if (block) {
+    const body = [];
+    for (const l of lines.slice(at + 1)) {
+      if (l.trim() !== '' && !/^\s/.test(l)) break;
+      body.push(l.trim());
+    }
+    text = block[1] === '|' ? body.join('\n').trim() : body.join(' ').replace(/\s+/g, ' ').trim();
+  } else {
+    text = value.replace(/^(['"])(.*)\1$/, '$2');
+  }
+  if (!text) throw new TypeError('SKILL.md has an empty description');
+  return text;
 }
 
 async function sha256Hex(text) {

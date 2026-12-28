@@ -89,6 +89,15 @@ describe('agentResponse', () => {
     expect(r.headers.get('link')).toContain('</docs/index.md>');
     expect(r.headers.get('link')).toContain('agent-skills');
   });
+  it('adds Accept to Vary once, keeping what the page sent', async () => {
+    const withVary = () => new Response('h', { headers: { 'content-type': 'text/html', vary: 'Accept-Encoding, accept' } });
+    expect((await agentResponse(new Request(`${SITE}/`), { html: withVary, markdown })).headers.get('vary')).toBe('Accept-Encoding, accept');
+    const other = () => new Response('h', { headers: { 'content-type': 'text/html', vary: 'Cookie' } });
+    expect((await agentResponse(new Request(`${SITE}/`), { html: other, markdown })).headers.get('vary')).toBe('Cookie, Accept');
+    const mdVary = () => new Response('# m', { headers: { vary: 'Accept' } });
+    const r = await agentResponse(new Request(`${SITE}/`, { headers: { accept: 'text/markdown' } }), { html, markdown: mdVary });
+    expect(r.headers.get('vary')).toBe('Accept');
+  });
   it('falls back to HTML when a page has no Markdown copy', async () => {
     const r = await agentResponse(new Request(`${SITE}/x`, { headers: { accept: 'text/markdown' } }), { html, markdown: () => null });
     expect(r.headers.get('content-type')).toContain('text/html');
@@ -124,7 +133,11 @@ describe('SoftwareApplication JSON-LD', () => {
   it('carries the required fields and the tag as softwareVersion', () => {
     const d = softwareApplicationJsonLd(app);
     expect(d).toMatchObject({ '@type': 'SoftwareApplication', softwareVersion: '2.8.1', operatingSystem: 'macOS, Linux', url: `${SITE}/` });
-    expect(d.offers).toEqual({ '@type': 'Offer', price: '0', priceCurrency: 'USD' });
+    expect(d).not.toHaveProperty('offers');
+  });
+  it('writes offers only as given', () => {
+    const offers = { '@type': 'Offer', price: '0', priceCurrency: 'IDR' };
+    expect(softwareApplicationJsonLd({ ...app, offers }).offers).toEqual(offers);
   });
   it('refuses a version that is not a tag', () => {
     expect(() => softwareApplicationJsonLd({ ...app, version: 'latest' })).toThrow(TypeError);
@@ -146,6 +159,11 @@ describe('agentSkillsIndex', () => {
       url: '/.well-known/agent-skills/komando/SKILL.md',
       digest: `sha256:${createHash('sha256').update(md).digest('hex')}`,
     });
+  });
+  it('reads folded and literal block descriptions', () => {
+    expect(skillDescription('---\nname: k\ndescription: >\n  Manage servers\n  through komando.\nlicense: MIT\n---\n')).toBe('Manage servers through komando.');
+    expect(skillDescription('---\ndescription: |-\n  Line one.\n  Line two.\n---\n')).toBe('Line one.\nLine two.');
+    expect(() => skillDescription('---\ndescription: >\nname: k\n---\n')).toThrow(TypeError);
   });
   it('refuses a bad name or a SKILL.md without a description', async () => {
     await expect(agentSkillsIndex([{ name: '../x', content: md }])).rejects.toThrow(TypeError);
