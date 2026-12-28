@@ -8,6 +8,8 @@
 //   - the theme face is right before any script runs: the server markup is put in the page and a parser-blocking script right after
 //     it reads the computed display of both faces before React loads; and with script off the shown face is the same.
 // In the phone menu at 320px the language tooltip on focus stays inside the viewport.
+// Each live site's fold (859 by default; 868, 872, 899, 911 and 1080 from site-header-folds/<N>.css, the file the site links): at N
+// the menu button shows, at N + 1 the bar does. The menu icon's stroke is 2 by default and follows --ef-site-header-menu-stroke.
 // The brand, at 320, 390, 430, 860 and 1440px, light and dark, with a product's mark as the live sites draw it: the mark's box and the
 // ink box of the word lie inside the brand box, inside every ancestor that clips, and inside the viewport, and the element painted at
 // each ink edge is the brand itself (nothing lies over it); the mark's glyph draws a shape inside its tile; the word reads in the case it was given; the word is 22px, weight 600, line height 22px, letter spacing -0.02em and 10px from the mark, as on the live Komando header, at every width; the brand starts where the live container puts it, and the header is 65px high below the fold and 77px above it, as the live headers measure.
@@ -60,7 +62,7 @@ const props = (lang, links) => ({
   lang,
   brand: 'Komando',
   brandHref: '#',
-  fold: 900,
+  fold: 899,
   links: links.map(([label, href, offsite], i) => ({ label, href, offsite, current: i === 0 })),
   tools: {
     language: { code: lang === 'id' ? 'en' : 'id', href: '#lang' },
@@ -416,7 +418,89 @@ try {
     }
   }
 
-  // 4. In the phone menu at 320px, the language tooltip on keyboard focus stays inside the viewport.
+  // 4. Each live site's fold, one pixel each side, and the menu icon's stroke.
+  // The switch widths read on the live sites on 2026-12-28 (English and Indonesian alike).
+  const SITE_FOLDS = {
+    859: 'Cops, Zoyya, Serv',
+    868: 'Toolips',
+    872: 'Cuwan',
+    899: 'Komando',
+    911: 'Kongkow',
+    1080: 'Trady',
+  };
+  for (const [fold, sites] of Object.entries(SITE_FOLDS).map(([n, s]) => [Number(n), s])) {
+    for (const width of [fold, fold + 1]) {
+      const { ctx, page } = await open(width, 'light');
+      await page.goto(`${ORIGIN}/`, { waitUntil: 'load' });
+      if (fold !== 859) {
+        await page.evaluate(
+          (n) =>
+            new Promise((done) => {
+              const link = Object.assign(document.createElement('link'), {
+                rel: 'stylesheet',
+                href: `/site-header-folds/${n}.css`,
+              });
+              link.onload = link.onerror = done;
+              document.head.append(link);
+            }),
+          fold,
+        );
+      }
+      await page.evaluate(
+        ({ p, n }) =>
+          ReactDOM.createRoot(document.getElementById('host')).render(
+            React.createElement(window.EfolusiDesignSystem_4ffc3d.SiteHeader, { ...p, fold: n }),
+          ),
+        { p: props('en', LINKS.en), n: fold },
+      );
+      await page.waitForSelector('.ef-site-header__menu', { state: 'attached' });
+      const m = await page.evaluate(() => ({
+        fold: document.querySelector('[data-slot="site-header"]').getAttribute('data-fold'),
+        menu: getComputedStyle(document.querySelector('.ef-site-header__menu')).display !== 'none',
+        nav: getComputedStyle(document.querySelector('.ef-site-header__nav')).display !== 'none',
+        stroke: getComputedStyle(document.querySelector('.ef-site-header__menu [data-icon="menu"] svg *')).strokeWidth,
+      }));
+      const phone = width === fold;
+      check(
+        m.fold === String(fold),
+        `fold ${fold} (${sites}) at ${width}px: the header carries data-fold="${m.fold}", expected "${fold}"`,
+      );
+      check(
+        m.menu === phone && m.nav === !phone,
+        `fold ${fold} (${sites}) at ${width}px: the menu button ${m.menu ? 'shows' : 'hides'} and the links ${m.nav ? 'show' : 'hide'}, expected the ${phone ? 'phone bar' : 'desktop bar'}`,
+      );
+      if (phone)
+        check(
+          m.stroke === '2px' || m.stroke === '2',
+          `fold ${fold} at ${width}px: the menu icon's stroke is ${m.stroke}, expected 2 (the live headers)`,
+        );
+      await ctx.close();
+    }
+  }
+  {
+    const { ctx, page } = await open(390, 'light');
+    await page.goto(`${ORIGIN}/`, { waitUntil: 'load' });
+    await page.evaluate(
+      ({ p }) => {
+        document.documentElement.style.setProperty('--ef-site-header-menu-stroke', '1.5');
+        ReactDOM.createRoot(document.getElementById('host')).render(
+          React.createElement(window.EfolusiDesignSystem_4ffc3d.SiteHeader, p),
+        );
+      },
+      { p: props('en', LINKS.en) },
+    );
+    await page.waitForSelector('.ef-site-header__menu');
+    const stroke = await page.evaluate(
+      () => getComputedStyle(document.querySelector('.ef-site-header__menu [data-icon="menu"] svg *')).strokeWidth,
+    );
+    check(
+      stroke === '1.5px' || stroke === '1.5',
+      `a site that sets --ef-site-header-menu-stroke: 1.5 (Toolips) draws the menu icon at ${stroke}, expected 1.5`,
+    );
+    await ctx.close();
+  }
+
+  // 5. In the phone menu at 320px, the language tooltip on keyboard focus stays inside the viewport.
   {
     const { ctx, page } = await open(320, 'light');
     await page.goto(`${ORIGIN}/`, { waitUntil: 'load' });

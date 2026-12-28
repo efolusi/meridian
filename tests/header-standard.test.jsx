@@ -122,7 +122,7 @@ describe('SiteHeader: the menu button and the phone rows', () => {
   });
 
   it('draws phone rows 52px high with a divider, and the current page semibold with no ground', () => {
-    const block = headerCss.slice(headerCss.indexOf('@media (max-width:860px){'));
+    const block = headerCss.slice(headerCss.indexOf('@media (max-width:859px){'));
     const row = rule(block, '.ef-site-header .ef-site-header__panel .ef-site-header__link');
     expect(row).toContain('min-height:52px');
     expect(row).toContain('border-bottom:1px solid var(--border-default)');
@@ -136,15 +136,15 @@ describe('SiteHeader: the menu button and the phone rows', () => {
 });
 
 describe('SiteHeader: the fold per site', () => {
-  it('folds at 860px by default with no extra style', () => {
+  it('folds at 859px by default (Cops, Zoyya, Serv) with no extra style', () => {
     const html = renderToStaticMarkup(<SiteHeader brand="X" />);
-    expect(html).toContain('data-fold="860"');
+    expect(html).toContain('data-fold="859"');
     expect(html).not.toContain('<style');
   });
 
-  it('never folds below the 860px floor', () => {
+  it('never folds below the 859px default', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    expect(renderToStaticMarkup(<SiteHeader brand="X" fold={600} />)).toContain('data-fold="860"');
+    expect(renderToStaticMarkup(<SiteHeader brand="X" fold={600} />)).toContain('data-fold="859"');
     warn.mockRestore();
   });
 });
@@ -168,31 +168,55 @@ describe('header tools: the one download action', () => {
   });
 });
 
-describe('SiteHeader: the 900px fold lives in the static stylesheet', () => {
-  it('renders no <style> element for fold 900, so a strict style-src holds', () => {
-    const html = renderToStaticMarkup(<SiteHeader brand="X" fold={900} />);
-    expect(html).toContain('data-fold="900"');
+describe('SiteHeader: each live site keeps its fold, in a static file of its own', () => {
+  // The switch widths of the live sites (2026-12-28): 859 Cops, Zoyya and Serv (the default), 868 Toolips, 872 Cuwan, 899 Komando,
+  // 911 Kongkow, 1080 Trady. Every fold but the default ships as site-header-folds/<N>.css, which only that site links.
+  const SITE_FOLDS = [868, 872, 899, 911, 1080];
+  const blockAt = (text, w) => {
+    const at = text.indexOf(`@media (max-width:${w}px){`);
+    let depth = 0;
+    for (let i = text.indexOf('{', at); i < text.length; i += 1) {
+      if (text[i] === '{') depth += 1;
+      if (text[i] === '}') depth -= 1;
+      if (depth === 0) return text.slice(at, i + 1);
+    }
+    return '';
+  };
+  const rules = (text) =>
+    rulesOf(text)
+      .map((r) => `${r.selector.replace(/^@media[^{]*\{\s*/, '')}{${r.body}}`)
+      .filter((r) => r.includes('ef-site-header'));
+
+  it.each(SITE_FOLDS)('renders fold %i with no <style> element, so a strict style-src holds', (n) => {
+    const html = renderToStaticMarkup(<SiteHeader brand="X" fold={n} />);
+    expect(html).toContain(`data-fold="${n}"`);
     expect(html).not.toContain('<style');
   });
 
-  it('holds, for fold 900, exactly the 860px phone rules scoped to data-fold="900"', () => {
-    const blockAt = (w) => {
-      const at = headerCss.indexOf(`@media (max-width:${w}px){`);
-      return headerCss.slice(at, headerCss.indexOf('\n}\n', at) + 2);
-    };
-    const rules = (text) =>
-      rulesOf(text)
-        .map((r) => `${r.selector.replace(/^@media[^{]*\{\s*/, '')}{${r.body}}`)
-        .filter((r) => r.includes('ef-site-header'));
-    const wide = rules(blockAt(900)).map((r) => r.replaceAll('.ef-site-header[data-fold="900"] ', '.ef-site-header '));
-    expect(wide).toEqual(rules(blockAt(860)));
-    expect(wide.length).toBeGreaterThan(10);
+  it.each(SITE_FOLDS)('site-header-folds/%i.css holds exactly the default phone rules, scoped to that fold', (n) => {
+    const file = readFileSync(`site-header-folds/${n}.css`, 'utf8');
+    expect(file.startsWith('@layer meridian{')).toBe(true);
+    const scoped = rules(blockAt(file, n)).map((r) =>
+      r.replaceAll(`.ef-site-header[data-fold="${n}"] `, '.ef-site-header '),
+    );
+    expect(scoped).toEqual(rules(blockAt(headerCss, 859)));
+    expect(scoped.length).toBeGreaterThan(10);
   });
 
-  it('falls back to 860 with a warning for a fold it has no rules for', () => {
+  it('keeps no fold but the default in the component, so a site ships only its own', () => {
+    expect(headerCss.match(/@media \(max-width:\d+px\)/g)).toEqual(['@media (max-width:859px)']);
+  });
+
+  it('falls back to 859 with a warning for a fold no live site uses', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    expect(renderToStaticMarkup(<SiteHeader brand="X" fold={880} />)).toContain('data-fold="860"');
-    expect(warn.mock.calls.some(([m]) => String(m).includes('fold={880}'))).toBe(true);
+    expect(renderToStaticMarkup(<SiteHeader brand="X" fold={900} />)).toContain('data-fold="859"');
+    expect(warn.mock.calls.some(([m]) => String(m).includes('fold={900}'))).toBe(true);
     warn.mockRestore();
+  });
+
+  it('draws the menu icon with the live stroke (2), which a site can change', () => {
+    expect(rule(headerCss, '.ef-site-header__menu svg *')).toContain(
+      'stroke-width:var(--ef-site-header-menu-stroke,2)',
+    );
   });
 });
