@@ -145,7 +145,8 @@ function toRgb(table, value) {
 }
 const mix = (a, b, w) => a.map((c, i) => c * w + b[i] * (1 - w));
 const ratio = (a, b) => contrast(`rgb(${a.join(',')})`, `rgb(${b.join(',')})`);
-// --accent-subtle for an olive accent, the way the tokens derive it in light: oklch(from var(--accent) 0.937 c*0.37 h+18).
+// --accent-subtle for an olive accent, the way the tokens derive it in light: oklch(from var(--accent) 0.937 c*0.37 h+turn),
+// where the turn may hold clamp(0, h - X, N) terms that shrink it near the success hue.
 function oliveSubtle(theme) {
   const base = hex(OLIVE[theme]).map((c) => c / 255);
   const lin = base.map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
@@ -155,11 +156,17 @@ function oliveSubtle(theme) {
   const A = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s;
   const B = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
   const C = Math.hypot(A, B);
-  const H = (Math.atan2(B, A) * 180) / Math.PI;
+  const H = ((Math.atan2(B, A) * 180) / Math.PI + 360) % 360;
   const rule = (theme === 'light' ? colors : colors.slice(colors.indexOf('[data-theme="dark"]'))).match(
-    /--accent-subtle:oklch\(from var\(--accent\) ([\d.]+) calc\(c \* ([\d.]+)\) calc\(h \+ ([\d.]+)\)\)/,
+    /--accent-subtle:oklch\(from var\(--accent\) ([\d.]+) calc\(c \* ([\d.]+)\) calc\(h ([^)]*(?:\([^)]*\)[^)]*)*)\)\)/,
   );
-  const out = oklchToRgb(`oklch(${rule[1]} ${C * Number(rule[2])} ${H + Number(rule[3])})`);
+  let turn = 0;
+  for (const [, sign, term] of rule[3].matchAll(/([+-]) (clamp\(0, ?h - [\d.]+, ?[\d.]+\)|[\d.]+(?![\d.,]))/g)) {
+    const c = term.match(/clamp\(0, ?h - ([\d.]+), ?([\d.]+)\)/);
+    const v = c ? Math.min(Math.max(H - Number(c[1]), 0), Number(c[2])) : Number(term);
+    turn += sign === '-' ? -v : v;
+  }
+  const out = oklchToRgb(`oklch(${rule[1]} ${C * Number(rule[2])} ${H + turn})`);
   return [out.r, out.g, out.b];
 }
 
@@ -194,6 +201,10 @@ describe('VerdictPill contrast', () => {
       for (const [name, g] of Object.entries(grounds)) expect(ratio(muted, g), name).toBeGreaterThanOrEqual(4.5);
     },
   );
+
+  it('derives the olive selected row as design-tokens v0.20.0 does (#E9EDDA, from its changelog)', () => {
+    expect(oliveSubtle('light').map((c) => Math.round(c))).toEqual([0xe9, 0xed, 0xda]);
+  });
 
   it('measures an olive --accent the same way: the word ground does not change with the accent', () => {
     // The pill mixes over --surface-card, not over the row, so the accent never reaches the word's pair.
