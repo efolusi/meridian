@@ -26,14 +26,17 @@ describe('robotsTxt', () => {
     expect(txt.match(/^User-agent:/gm)).toHaveLength(17);
     expect(txt.match(/^Allow: \/$/gm)).toHaveLength(17);
     expect(txt.match(new RegExp(`^Content-Signal: ${CONTENT_SIGNAL}$`, 'gm'))).toHaveLength(17);
-    for (const bot of [...AI_CRAWLERS.search, ...AI_CRAWLERS.training, ...AI_CRAWLERS.user]) expect(txt).toContain(`User-agent: ${bot}\n`);
+    for (const bot of [...AI_CRAWLERS.search, ...AI_CRAWLERS.training, ...AI_CRAWLERS.user])
+      expect(txt).toContain(`User-agent: ${bot}\n`);
   });
   it('keeps the decided signal and ends with the sitemap', () => {
     expect(CONTENT_SIGNAL).toBe('search=yes, ai-input=yes, ai-train=yes');
     expect(txt.endsWith(`\nSitemap: ${SITE}/sitemap.xml\n`)).toBe(true);
   });
   it('adds disallowed paths to every group', () => {
-    expect(robotsTxt({ sitemap: `${SITE}/s.xml`, disallow: ['/_smoke.html'] }).match(/^Disallow: \/_smoke\.html$/gm)).toHaveLength(17);
+    expect(
+      robotsTxt({ sitemap: `${SITE}/s.xml`, disallow: ['/_smoke.html'] }).match(/^Disallow: \/_smoke\.html$/gm),
+    ).toHaveLength(17);
   });
   it('refuses a bad sitemap, signal or path, and line breaks', () => {
     expect(() => robotsTxt({ sitemap: '/sitemap.xml' })).toThrow(TypeError);
@@ -55,8 +58,12 @@ describe('Link header', () => {
     expect(markdownPath('/about.html')).toBe('/about.md');
   });
   it('matches the standard, with the skills index only when asked', () => {
-    expect(linkHeader('/')).toBe('</llms.txt>; rel="describedby"; type="text/plain", </index.md>; rel="alternate"; type="text/markdown"');
-    expect(linkHeader('/', { skills: true })).toContain('</.well-known/agent-skills/index.json>; rel="describedby"; type="application/json"');
+    expect(linkHeader('/')).toBe(
+      '</llms.txt>; rel="describedby"; type="text/plain", </index.md>; rel="alternate"; type="text/markdown"',
+    );
+    expect(linkHeader('/', { skills: true })).toContain(
+      '</.well-known/agent-skills/index.json>; rel="describedby"; type="application/json"',
+    );
   });
 });
 
@@ -77,7 +84,10 @@ describe('agentResponse', () => {
   const html = () => new Response('<h1>Hi</h1>', { headers: { 'content-type': 'text/html; charset=utf-8' } });
   const markdown = () => new Response('# Hi\n', { headers: { 'content-type': 'text/plain' } });
   it('answers Markdown when asked, with Vary: Accept', async () => {
-    const r = await agentResponse(new Request(`${SITE}/`, { headers: { accept: 'text/markdown' } }), { html, markdown });
+    const r = await agentResponse(new Request(`${SITE}/`, { headers: { accept: 'text/markdown' } }), {
+      html,
+      markdown,
+    });
     expect(r.headers.get('content-type')).toBe('text/markdown; charset=utf-8');
     expect(r.headers.get('vary')).toBe('Accept');
     expect(await r.text()).toBe('# Hi\n');
@@ -90,16 +100,27 @@ describe('agentResponse', () => {
     expect(r.headers.get('link')).toContain('agent-skills');
   });
   it('adds Accept to Vary once, keeping what the page sent', async () => {
-    const withVary = () => new Response('h', { headers: { 'content-type': 'text/html', vary: 'Accept-Encoding, accept' } });
-    expect((await agentResponse(new Request(`${SITE}/`), { html: withVary, markdown })).headers.get('vary')).toBe('Accept-Encoding, accept');
+    const withVary = () =>
+      new Response('h', { headers: { 'content-type': 'text/html', vary: 'Accept-Encoding, accept' } });
+    expect((await agentResponse(new Request(`${SITE}/`), { html: withVary, markdown })).headers.get('vary')).toBe(
+      'Accept-Encoding, accept',
+    );
     const other = () => new Response('h', { headers: { 'content-type': 'text/html', vary: 'Cookie' } });
-    expect((await agentResponse(new Request(`${SITE}/`), { html: other, markdown })).headers.get('vary')).toBe('Cookie, Accept');
+    expect((await agentResponse(new Request(`${SITE}/`), { html: other, markdown })).headers.get('vary')).toBe(
+      'Cookie, Accept',
+    );
     const mdVary = () => new Response('# m', { headers: { vary: 'Accept' } });
-    const r = await agentResponse(new Request(`${SITE}/`, { headers: { accept: 'text/markdown' } }), { html, markdown: mdVary });
+    const r = await agentResponse(new Request(`${SITE}/`, { headers: { accept: 'text/markdown' } }), {
+      html,
+      markdown: mdVary,
+    });
     expect(r.headers.get('vary')).toBe('Accept');
   });
   it('falls back to HTML when a page has no Markdown copy', async () => {
-    const r = await agentResponse(new Request(`${SITE}/x`, { headers: { accept: 'text/markdown' } }), { html, markdown: () => null });
+    const r = await agentResponse(new Request(`${SITE}/x`, { headers: { accept: 'text/markdown' } }), {
+      html,
+      markdown: () => null,
+    });
     expect(r.headers.get('content-type')).toContain('text/html');
   });
   it('sends no Link header on a non-HTML answer', async () => {
@@ -117,22 +138,54 @@ describe('Markdown, llms.txt and llms-full.txt', () => {
   });
   const site = { name: 'Komando', summary: 'Servers from one CLI.' };
   it('llmsTxt follows the llmstxt.org form', () => {
-    const t = llmsTxt({ ...site, sections: [{ title: 'Docs', links: [{ title: 'Install', url: `${SITE}/install.md`, note: 'macOS, Linux' }, { title: 'Home', url: `${SITE}/index.md` }] }] });
-    expect(t).toBe(`# Komando\n\n> Servers from one CLI.\n\n## Docs\n\n- [Install](${SITE}/install.md): macOS, Linux\n- [Home](${SITE}/index.md)\n`);
-    expect(() => llmsTxt({ ...site, sections: [{ title: 'D', links: [{ title: 'x', url: 'javascript:1' }] }] })).toThrow(TypeError);
+    const t = llmsTxt({
+      ...site,
+      sections: [
+        {
+          title: 'Docs',
+          links: [
+            { title: 'Install', url: `${SITE}/install.md`, note: 'macOS, Linux' },
+            { title: 'Home', url: `${SITE}/index.md` },
+          ],
+        },
+      ],
+    });
+    expect(t).toBe(
+      `# Komando\n\n> Servers from one CLI.\n\n## Docs\n\n- [Install](${SITE}/install.md): macOS, Linux\n- [Home](${SITE}/index.md)\n`,
+    );
+    expect(() =>
+      llmsTxt({ ...site, sections: [{ title: 'D', links: [{ title: 'x', url: 'javascript:1' }] }] }),
+    ).toThrow(TypeError);
   });
   it('llmsFullTxt joins every page under the same head', () => {
-    const t = llmsFullTxt({ ...site, pages: [{ url: `${SITE}/index.md`, markdown: '# Home\n' }, { url: `${SITE}/install.md`, markdown: '# Install' }] });
+    const t = llmsFullTxt({
+      ...site,
+      pages: [
+        { url: `${SITE}/index.md`, markdown: '# Home\n' },
+        { url: `${SITE}/install.md`, markdown: '# Install' },
+      ],
+    });
     expect(t.startsWith('# Komando\n\n> Servers from one CLI.\n\n')).toBe(true);
     expect(t.indexOf('# Home')).toBeLessThan(t.indexOf('# Install'));
   });
 });
 
 describe('SoftwareApplication JSON-LD', () => {
-  const app = { name: 'Komando', url: SITE, applicationCategory: 'DeveloperApplication', operatingSystem: ['macOS', 'Linux'], version: 'v2.8.1' };
+  const app = {
+    name: 'Komando',
+    url: SITE,
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: ['macOS', 'Linux'],
+    version: 'v2.8.1',
+  };
   it('carries the required fields and the tag as softwareVersion', () => {
     const d = softwareApplicationJsonLd(app);
-    expect(d).toMatchObject({ '@type': 'SoftwareApplication', softwareVersion: '2.8.1', operatingSystem: 'macOS, Linux', url: `${SITE}/` });
+    expect(d).toMatchObject({
+      '@type': 'SoftwareApplication',
+      softwareVersion: '2.8.1',
+      operatingSystem: 'macOS, Linux',
+      url: `${SITE}/`,
+    });
     expect(d).not.toHaveProperty('offers');
   });
   it('writes offers only as given', () => {
@@ -161,7 +214,9 @@ describe('agentSkillsIndex', () => {
     });
   });
   it('reads folded and literal block descriptions', () => {
-    expect(skillDescription('---\nname: k\ndescription: >\n  Manage servers\n  through komando.\nlicense: MIT\n---\n')).toBe('Manage servers through komando.');
+    expect(
+      skillDescription('---\nname: k\ndescription: >\n  Manage servers\n  through komando.\nlicense: MIT\n---\n'),
+    ).toBe('Manage servers through komando.');
     expect(skillDescription('---\ndescription: |-\n  Line one.\n  Line two.\n---\n')).toBe('Line one.\nLine two.');
     expect(() => skillDescription('---\ndescription: >\nname: k\n---\n')).toThrow(TypeError);
   });

@@ -30,20 +30,25 @@ function absoluteUrl(value, name) {
 }
 
 function oneLine(value, name) {
-  if (typeof value !== 'string' || value === '' || LINE_BREAK.test(value)) throw new TypeError(`${name} must be one line of text`);
+  if (typeof value !== 'string' || value === '' || LINE_BREAK.test(value))
+    throw new TypeError(`${name} must be one line of text`);
   return value;
 }
 
 /** robots.txt for a public site: `*` plus every named crawler, each `Allow: /` and the Content-Signal line. */
 export function robotsTxt({ sitemap, contentSignal = CONTENT_SIGNAL, disallow = [] } = {}) {
   const map = absoluteUrl(sitemap, 'sitemap');
-  if (!SIGNAL.test(contentSignal)) throw new TypeError('contentSignal must read search=<yes|no>, ai-input=<yes|no>, ai-train=<yes|no>');
+  if (!SIGNAL.test(contentSignal))
+    throw new TypeError('contentSignal must read search=<yes|no>, ai-input=<yes|no>, ai-train=<yes|no>');
   const extra = disallow.map((p) => {
-    if (typeof p !== 'string' || !p.startsWith('/') || LINE_BREAK.test(p)) throw new TypeError('disallow paths start with / and hold one line');
+    if (typeof p !== 'string' || !p.startsWith('/') || LINE_BREAK.test(p))
+      throw new TypeError('disallow paths start with / and hold one line');
     return `Disallow: ${p}`;
   });
   const agents = ['*', ...AI_CRAWLERS.search, ...AI_CRAWLERS.training, ...AI_CRAWLERS.user];
-  const groups = agents.map((a) => [`User-agent: ${a}`, `Content-Signal: ${contentSignal}`, 'Allow: /', ...extra].join('\n'));
+  const groups = agents.map((a) =>
+    [`User-agent: ${a}`, `Content-Signal: ${contentSignal}`, 'Allow: /', ...extra].join('\n'),
+  );
   return `${groups.join('\n\n')}\n\nSitemap: ${map}\n`;
 }
 
@@ -61,7 +66,10 @@ export function markdownPath(pathname) {
 
 /** The Link header of an HTML page: llms.txt, its Markdown copy and, where a skill ships, the skills index. */
 export function linkHeader(pathname, { skills = false } = {}) {
-  const parts = ['</llms.txt>; rel="describedby"; type="text/plain"', `<${markdownPath(pathname)}>; rel="alternate"; type="text/markdown"`];
+  const parts = [
+    '</llms.txt>; rel="describedby"; type="text/plain"',
+    `<${markdownPath(pathname)}>; rel="alternate"; type="text/markdown"`,
+  ];
   if (skills) parts.push(`<${SKILLS_INDEX_PATH}>; rel="describedby"; type="application/json"`);
   return parts.join(', ');
 }
@@ -85,7 +93,8 @@ export function wantsMarkdown(accept) {
 function addVaryAccept(headers) {
   const vary = headers.get('vary');
   if (!vary) headers.set('vary', 'Accept');
-  else if (!vary.split(',').some((v) => ['accept', '*'].includes(v.trim().toLowerCase()))) headers.set('vary', `${vary}, Accept`);
+  else if (!vary.split(',').some((v) => ['accept', '*'].includes(v.trim().toLowerCase())))
+    headers.set('vary', `${vary}, Accept`);
 }
 
 /**
@@ -107,7 +116,8 @@ export async function agentResponse(request, { html, markdown, skills = false })
   const page = await html();
   const headers = new Headers(page.headers);
   addVaryAccept(headers);
-  if ((headers.get('content-type') || '').startsWith('text/html')) headers.set('link', linkHeader(pathname, { skills }));
+  if ((headers.get('content-type') || '').startsWith('text/html'))
+    headers.set('link', linkHeader(pathname, { skills }));
   return new Response(page.body, { status: page.status, statusText: page.statusText, headers });
 }
 
@@ -138,7 +148,15 @@ export function llmsFullTxt({ name, summary, pages = [] }) {
 }
 
 /** The SoftwareApplication JSON-LD of a product site. `softwareVersion` is the newest release tag, `v` dropped. */
-export function softwareApplicationJsonLd({ name, url, applicationCategory, operatingSystem, version, offers, description }) {
+export function softwareApplicationJsonLd({
+  name,
+  url,
+  applicationCategory,
+  operatingSystem,
+  version,
+  offers,
+  description,
+}) {
   const v = String(version || '').replace(/^v/, '');
   if (!/^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/.test(v)) throw new TypeError('version must be a release tag such as v1.2.3');
   const data = {
@@ -147,7 +165,9 @@ export function softwareApplicationJsonLd({ name, url, applicationCategory, oper
     name: oneLine(name, 'name'),
     url: absoluteUrl(url, 'url'),
     applicationCategory: oneLine(applicationCategory, 'applicationCategory'),
-    operatingSystem: Array.isArray(operatingSystem) ? operatingSystem.join(', ') : oneLine(operatingSystem, 'operatingSystem'),
+    operatingSystem: Array.isArray(operatingSystem)
+      ? operatingSystem.join(', ')
+      : oneLine(operatingSystem, 'operatingSystem'),
     softwareVersion: v,
   };
   // No made-up price: offers appear only when the site gives them.
@@ -194,7 +214,8 @@ async function sha256Hex(text) {
 export async function agentSkillsIndex(skills) {
   const entries = [];
   for (const { name, content } of skills) {
-    if (!/^[a-z0-9][a-z0-9-]*$/.test(name)) throw new TypeError('skill name must be lower case letters, digits and hyphens');
+    if (!/^[a-z0-9][a-z0-9-]*$/.test(name))
+      throw new TypeError('skill name must be lower case letters, digits and hyphens');
     entries.push({
       name,
       type: 'skill-md',

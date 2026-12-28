@@ -6,17 +6,17 @@ Every public Efolusi site serves the same files to AI agents, built by the same 
 
 ## What each part does
 
-| Part | Gives | Where it runs |
-|---|---|---|
-| `robotsTxt({ sitemap, disallow? })` | `User-agent: *` plus 16 named AI crawlers. Each gets `Allow: /` and `Content-Signal: search=yes, ai-input=yes, ai-train=yes`. The file ends with the sitemap | build |
-| `signInRobotsTxt()` | `User-agent: *` and `Disallow: /`, for a site behind sign-in | build |
-| `agentResponse(request, { html, markdown, skills? })` | Markdown when `Accept` ranks `text/markdown` above `text/html`, otherwise HTML. Both answers get `Vary: Accept`. HTML gets the `Link` header | request |
-| `linkHeader(path, { skills? })`, `markdownPath(path)` | the `Link` value: llms.txt, the `.md` copy of the page and, where a skill ships, the skills index | either |
-| `markdownPage({ title, description, body })` | one `.md` copy: front matter, then the page text | build |
-| `llmsTxt({ name, summary, sections })` | `# name`, a `> ` summary, `## ` sections of links | build |
-| `llmsFullTxt({ name, summary, pages })` | the same head, then every `.md` page in full | build |
-| `softwareApplicationJsonLd({ name, url, applicationCategory, operatingSystem, version, offers? })`, `jsonLdScript(data)` | the JSON-LD of a product. `version` must be a release tag. `jsonLdScript` escapes `<` | build |
-| `agentSkillsIndex([{ name, content }])` | `/.well-known/agent-skills/index.json`, with the sha256 digest of the exact SKILL.md bytes the site serves | build |
+| Part                                                                                                                     | Gives                                                                                                                                                        | Where it runs |
+| ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------- |
+| `robotsTxt({ sitemap, disallow? })`                                                                                      | `User-agent: *` plus 16 named AI crawlers. Each gets `Allow: /` and `Content-Signal: search=yes, ai-input=yes, ai-train=yes`. The file ends with the sitemap | build         |
+| `signInRobotsTxt()`                                                                                                      | `User-agent: *` and `Disallow: /`, for a site behind sign-in                                                                                                 | build         |
+| `agentResponse(request, { html, markdown, skills? })`                                                                    | Markdown when `Accept` ranks `text/markdown` above `text/html`, otherwise HTML. Both answers get `Vary: Accept`. HTML gets the `Link` header                 | request       |
+| `linkHeader(path, { skills? })`, `markdownPath(path)`                                                                    | the `Link` value: llms.txt, the `.md` copy of the page and, where a skill ships, the skills index                                                            | either        |
+| `markdownPage({ title, description, body })`                                                                             | one `.md` copy: front matter, then the page text                                                                                                             | build         |
+| `llmsTxt({ name, summary, sections })`                                                                                   | `# name`, a `> ` summary, `## ` sections of links                                                                                                            | build         |
+| `llmsFullTxt({ name, summary, pages })`                                                                                  | the same head, then every `.md` page in full                                                                                                                 | build         |
+| `softwareApplicationJsonLd({ name, url, applicationCategory, operatingSystem, version, offers? })`, `jsonLdScript(data)` | the JSON-LD of a product. `version` must be a release tag. `jsonLdScript` escapes `<`                                                                        | build         |
+| `agentSkillsIndex([{ name, content }])`                                                                                  | `/.well-known/agent-skills/index.json`, with the sha256 digest of the exact SKILL.md bytes the site serves                                                   | build         |
 
 `CONTENT_SIGNAL` is a single constant shared by all sites. To change it, change Meridian and release it, and every site follows when it bumps.
 
@@ -57,7 +57,10 @@ writeFileSync('out/robots.txt', robotsTxt({ sitemap: 'https://komando.efolusi.co
 writeFileSync('out/llms.txt', llmsTxt({ name: 'Komando', summary: '…', sections: [/* … */] }));
 const skill = readFileSync('skills/komando/SKILL.md'); // from the newest release tag
 writeFileSync('out/.well-known/agent-skills/komando/SKILL.md', skill);
-writeFileSync('out/.well-known/agent-skills/index.json', JSON.stringify(await agentSkillsIndex([{ name: 'komando', content: skill }])));
+writeFileSync(
+  'out/.well-known/agent-skills/index.json',
+  JSON.stringify(await agentSkillsIndex([{ name: 'komando', content: skill }])),
+);
 ```
 
 ## Not here

@@ -10,12 +10,28 @@ export declare function linkHeader(pathname: string, options?: { skills?: boolea
 export declare function wantsMarkdown(accept: string | null | undefined): boolean;
 export declare function agentResponse(
   request: Request,
-  options: { html: () => Response | Promise<Response>; markdown: () => Response | null | Promise<Response | null>; skills?: boolean },
+  options: {
+    html: () => Response | Promise<Response>;
+    markdown: () => Response | null | Promise<Response | null>;
+    skills?: boolean;
+  },
 ): Promise<Response>;
 export declare function markdownPage(page: { title: string; description: string; body: string }): string;
-export interface LlmsLink { title: string; url: string; note?: string }
-export declare function llmsTxt(site: { name: string; summary: string; sections?: { title: string; links: LlmsLink[] }[] }): string;
-export declare function llmsFullTxt(site: { name: string; summary: string; pages?: { url: string; markdown: string }[] }): string;
+export interface LlmsLink {
+  title: string;
+  url: string;
+  note?: string;
+}
+export declare function llmsTxt(site: {
+  name: string;
+  summary: string;
+  sections?: { title: string; links: LlmsLink[] }[];
+}): string;
+export declare function llmsFullTxt(site: {
+  name: string;
+  summary: string;
+  pages?: { url: string; markdown: string }[];
+}): string;
 export declare function softwareApplicationJsonLd(app: {
   name: string;
   url: string;
