@@ -6,6 +6,8 @@ Tokens vendored at v0.19.0 (design-tokens).
 
 ### Added
 
+- **`VerdictPill`: the verdict of a connection.** An icon and a word, Allowed or Denied (Diizinkan or Ditolak with `lang="id"`), on an opaque tint of `--success-600` or `--danger-600` over the card, with a caption that says why. The caption truncates on one line; its whole text is in `title` and a screen reader reads "Denied, rule 1". The pill is not a tab stop and never moves; `loading` draws its skeleton. Adds the `ban` icon.
+
 - **`--accent-text`: accent colour for words that are not links.** Vendored from design-tokens v0.19.0. It reads at text contrast on page and card surfaces in light and dark, and follows `--accent` where the browser supports relative colour. No component uses it yet.
 
 - **`@efolusi/meridian/lang`: one language choice for every site.** `chooseLanguage(request, { languages, fallback, cookie })` picks the language in this order: the `lang` cookie, the browser's `Accept-Language` with its q-values, the visitor's country (`cf-ipcountry` or `request.cf.country`), then the fallback. `languageCookie(lang)` writes the one-year cookie; `guessRedirectHeaders()` gives `Cache-Control: private, no-store` and `Vary: Cookie, Accept-Language` for a guessed redirect. No React, so it runs in Next.js middleware or a Worker. Guide: `guidelines/language.md`.

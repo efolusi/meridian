@@ -2396,6 +2396,40 @@
       }
     },
     {
+      "name": "verdictpill",
+      "type": "registry:ui",
+      "title": "VerdictPill",
+      "description": "The verdict of a connection: an icon and a word (Allowed or Denied) on an opaque tinted ground, with a quiet caption that says why.",
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "https://meridian.efolusi.com/site/registry/meridian-base.json",
+        "https://meridian.efolusi.com/site/registry/icon.json",
+        "https://meridian.efolusi.com/site/registry/meridian-runtime.json"
+      ],
+      "files": [
+        {
+          "path": "components/display/VerdictPill.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/display/VerdictPill.d.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/display/VerdictPill.prompt.md",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "display"
+      ],
+      "meta": {
+        "docsName": "VerdictPill"
+      }
+    },
+    {
       "name": "alert",
       "type": "registry:ui",
       "title": "Alert + AlertTitle + AlertDescription + AlertAction",

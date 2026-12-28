@@ -113,6 +113,29 @@ export function BadgePageDemo() {
   );
 }
 
+
+// @demo VerdictPill Allowed and Denied, with why
+export function VerdictPillDemo() {
+  const { VerdictPill } = window.EfolusiDesignSystem_4ffc3d;
+  return (
+    <div style={{ display: 'grid', gap: 12 }}>
+      <div style={{ display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
+        <VerdictPill verdict="allow" caption="rule 3" />
+        <VerdictPill verdict="deny" caption="rule 1" />
+        <VerdictPill verdict="allow" caption="built-in: DNS" />
+        <VerdictPill verdict="deny" />
+        <VerdictPill loading />
+      </div>
+      <div style={{ display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }} lang="id">
+        <VerdictPill verdict="allow" caption="tanpa aturan" lang="id" />
+        <VerdictPill verdict="deny" caption="aturan 1" lang="id" />
+      </div>
+      <div style={{ width: 150 }}>
+        <VerdictPill verdict="deny" caption="service was down" />
+      </div>
+    </div>
+  );
+}
 // @demo Card On a product page
 export function CardPageDemo() {
   const { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Badge, Icon } = window.EfolusiDesignSystem_4ffc3d;

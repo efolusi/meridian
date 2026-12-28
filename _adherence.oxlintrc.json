@@ -703,6 +703,9 @@
       "TreeList": {
         "replaces": []
       },
+      "VerdictPill": {
+        "replaces": []
+      },
       "Alert": {
         "replaces": []
       },
