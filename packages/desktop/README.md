@@ -35,12 +35,16 @@ The crates' full tree is in `src-tauri/Cargo.lock`; the npm packages are in the 
 - **No link opening:** OSC 8 hyperlinks are swallowed and the link handler does nothing.
 - **No clipboard write by a program:** OSC 52 is swallowed.
 - **No image protocols:** sixel (DCS `q`) and the iTerm2 file protocol (OSC 1337) are swallowed; kitty graphics need the image addon, which is not loaded.
+- **No colour queries:** OSC 4, 10, 11 and 12 with `?` are swallowed, so a program cannot read the theme colours. Setting a colour still works.
 - **Input filter:** every chunk typed or pasted goes through `inputFilter(data)` first. It returns the text to send, or `null` to drop it. There is no pass-through default: `createTerminal` throws without one.
+- **Terminal replies go through the filter too:** xterm answers some queries itself (device attributes, cursor position, DECRQSS). Its public API sends those answers through the same event as typing and does not mark them, so the filter sees them as input. A filter must let them pass, or programs that ask (a shell prompt, an editor) wait for an answer.
 - **Bundled:** xterm.js is in `web-dist/main.js` and `web-dist/xterm.css`; nothing loads from a CDN. The CSP allows only `'self'`. Licences ship in `web-dist/licenses/`.
 
 `tests/desktop-terminal.test.jsx` pins each rule.
 
 Tauri's `freezePrototype` is off. xterm.js 6.0.0 sets `toString` on a plain object (its key-code helpers), and that throws once `Object.prototype` is frozen. The page then stays blank. The CSP stays strict: only `'self'` scripts, no `eval`, no remote origin.
+
+`withGlobalTauri` is on, so the IPC object sits on `window` for the one `shell_ready` call. The window has no permission and loads only its own scripts, so the reach is small. A later slice imports `invoke` from `@tauri-apps/api/core` into the bundle and turns the global off; that adds a dependency, so it waits for its own change.
 
 ## Build and check
 
