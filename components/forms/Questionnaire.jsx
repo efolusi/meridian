@@ -13,6 +13,8 @@ const CSS = `
 @media (hover:hover){.ef-questionnaire__choice:hover{border-color:var(--border-strong);background:var(--surface-sunken)}}
 .ef-questionnaire__choice:has(input:checked){border-color:var(--accent-edge);background:var(--accent-subtle)}
 .ef-questionnaire__choice:has(input:focus-visible){box-shadow:var(--focus-ring)}
+/* The choice draws the one ring; the input inside draws none (forced colours still paint its Highlight outline). */
+.ef-questionnaire__choice input:focus-visible{outline:none;box-shadow:none}
 .ef-questionnaire__choice:has(input:disabled){opacity:.45;cursor:not-allowed}
 .ef-questionnaire__choice input{width:16px;height:16px;margin:var(--space-0-5) 0 0;accent-color:var(--accent-edge);flex:none}
 .ef-questionnaire__choice-label{display:grid;gap:var(--space-0-5);flex:1;min-width:0}
