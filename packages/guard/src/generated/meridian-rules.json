@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "2.20.1",
+  "version": "2.21.0",
   "components": [
     {
       "name": "Accordion",
@@ -1501,6 +1501,10 @@
     {
       "name": "SiteHeader",
       "sourcePath": "components/marketing/SiteHeader.jsx"
+    },
+    {
+      "name": "SiteHeaderTools",
+      "sourcePath": "components/marketing/SiteHeaderTools.jsx"
     },
     {
       "name": "Skeleton",

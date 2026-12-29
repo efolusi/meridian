@@ -3,7 +3,9 @@
 // It never touches page logic. Any leaf element authored with a `data-lang-id`
 // attribute keeps its English text inline and carries the Indonesian text in the
 // attribute; this script swaps the two when the language changes. The language
-// button(s) are plain markup with class `site-lang`, wired here by delegation.
+// button is the header tools' link (`data-slot="header-language"`, href
+// `?lang=<code>`, drawn by site/HeaderTools.jsx), wired here by delegation: a
+// click switches in place, and a fresh load with ?lang= opens in that language.
 //
 // Because DCLogic re-renders rebuild elements from the template (restoring the
 // English text and the data-lang-id attribute), a debounced MutationObserver
@@ -15,7 +17,13 @@
 (function () {
   var KEY = 'efolusi-site-lang';
   var lang = 'en';
-  try { lang = localStorage.getItem(KEY) || 'en'; } catch (e) {}
+  // An address with ?lang= (the header language link without script, or a shared link) opens in that language.
+  var asked = new URLSearchParams(location.search).get('lang');
+  try {
+    lang = localStorage.getItem(KEY) || 'en';
+    if (asked === 'id' || asked === 'en') localStorage.setItem(KEY, asked);
+  } catch (e) {}
+  if (asked === 'id' || asked === 'en') lang = asked;
   if (lang !== 'id' && lang !== 'en') lang = 'en';
 
   function apply(root) {
@@ -29,24 +37,11 @@
     }
   }
 
-  function updateToggles() {
-    var btns = document.querySelectorAll('.site-lang');
-    for (var i = 0; i < btns.length; i++) {
-      btns[i].textContent = lang === 'id' ? 'EN' : 'ID';
-      btns[i].setAttribute('aria-label', lang === 'id' ? 'Switch to English' : 'Ganti ke Bahasa Indonesia');
-      btns[i].setAttribute('title', btns[i].getAttribute('aria-label'));
-      // The label is in the other language; say so, or a screen reader reads
-      // 'Ganti ke Bahasa Indonesia' with English pronunciation.
-      btns[i].setAttribute('lang', lang === 'id' ? 'en' : 'id');
-    }
-  }
-
   var subs = [];
   function setLang(next) {
     lang = next === 'id' ? 'id' : 'en';
     try { localStorage.setItem(KEY, lang); } catch (e) {}
     document.documentElement.setAttribute('lang', lang);
-    updateToggles();
     apply(document);
     // Notify subscribers (e.g. DCLogic pages that render text from state and so
     // cannot use data-lang-id) so they can re-render in the new language.
@@ -59,8 +54,8 @@
   }
 
   document.addEventListener('click', function (e) {
-    var t = e.target && e.target.closest ? e.target.closest('.site-lang') : null;
-    if (t) { e.preventDefault(); setLang(lang === 'id' ? 'en' : 'id'); }
+    var t = e.target && e.target.closest ? e.target.closest('[data-slot="header-language"]') : null;
+    if (t) { e.preventDefault(); setLang(t.getAttribute('hreflang') === 'id' ? 'id' : 'en'); }
   });
 
   var pending = false;
@@ -70,13 +65,11 @@
     requestAnimationFrame(function () {
       pending = false;
       apply(document);
-      updateToggles();
     });
   });
 
   function init() {
     document.documentElement.setAttribute('lang', lang);
-    updateToggles();
     apply(document);
     if (document.body) mo.observe(document.body, { childList: true, subtree: true });
     // DCLogic pages rebuild the template from state after load, restoring the
@@ -84,7 +77,7 @@
     // render lands in bursts the swap can be missed. A few delayed re-applies are
     // a cheap safety net so a fresh load in Indonesian never shows through as
     // English. No-op work once everything already matches.
-    [60, 250, 600].forEach(function (d) { setTimeout(function () { apply(document); updateToggles(); }, d); });
+    [60, 250, 600].forEach(function (d) { setTimeout(function () { apply(document); }, d); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();

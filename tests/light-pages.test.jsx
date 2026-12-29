@@ -45,7 +45,9 @@ describe('the CSS file of each component', () => {
       '@import "../overlay/Portal.css";',
     ]);
     expect(css).toMatch(/\n@layer meridian\{\n?\.ef-dialog/);
-    expect(files.get('marketing/SiteHeader.css')).toContain('@import "./LanguageSwitch.css";');
+    expect(files.get('marketing/SiteHeader.css')).toContain('@import "./SiteHeaderTools.css";');
+    expect(files.get('marketing/SiteHeaderTools.css')).toContain('@import "./ThemeToggle.css";');
+    expect(files.get('marketing/SiteHeaderTools.css')).toContain('@import "../forms/Button.css";');
   });
 
   it('carries every component CSS literal exactly once across the files, inside the meridian layer', () => {

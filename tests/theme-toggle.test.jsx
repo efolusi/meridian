@@ -1,3 +1,4 @@
+import { themeName } from './helpers/theme-name.mjs';
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render } from '@testing-library/react';
@@ -106,7 +107,7 @@ describe('ThemeToggle', () => {
     const button = getByRole('button');
     expect(attr()).toBe('dark');
     expect(button.dataset.themeShown).toBe('dark');
-    expect(button.getAttribute('aria-label')).toBe('Switch to light theme');
+    expect(themeName(button)).toBe('Switch to light theme');
     expect(localStorage.getItem('efolusi-theme')).toBeNull();
     expect(cookie()).toBeUndefined();
   });
@@ -153,12 +154,12 @@ describe('ThemeToggle', () => {
     fakeMedia(false);
     const { getByRole, rerender } = render(<ThemeToggle lang="id" />);
     const button = getByRole('button');
-    expect(button.getAttribute('aria-label')).toBe('Ganti ke tema gelap');
+    expect(themeName(button)).toBe('Ganti ke tema gelap');
     fireEvent.click(button);
     rerender(<ThemeToggle lang="en" />);
-    expect(button.getAttribute('aria-label')).toBe('Switch to light theme');
+    expect(themeName(button)).toBe('Switch to light theme');
     rerender(<ThemeToggle lang="id" />);
-    expect(button.getAttribute('aria-label')).toBe('Ganti ke tema terang');
+    expect(themeName(button)).toBe('Ganti ke tema terang');
   });
 
   it('has no system label, icon or type', () => {
@@ -183,7 +184,7 @@ describe('ThemeToggle instances stay in step (MD13)', () => {
     fireEvent.click(en);
     expect(en.dataset.themeShown).toBe('dark');
     expect(id.dataset.themeShown).toBe('dark');
-    expect(id.getAttribute('aria-label')).toBe('Ganti ke tema terang');
+    expect(themeName(id)).toBe('Ganti ke tema terang');
   });
 
   it('follows a choice made in another tab through the storage event', () => {

@@ -4,7 +4,15 @@
 
 Tokens vendored at v0.21.0 (design-tokens).
 
+## v2.21.0 - 2026-12-30
+
+**Meridian 2.21.0 gives every site one header: the language, theme, GitHub, account and primary action drawn from data, in one order and size. It adds a shared language choice, agent readiness parts and VerdictPill, and draws one focus ring per control.**
+
+Semver level: MINOR, with a breaking change: `SiteHeader` drops `actions`, `languageSwitch` and `themeToggle` for `tools` (a breaking change ships as a minor while Meridian is used only inside Efolusi). Tokens vendored at v0.20.0 (design-tokens).
+
 ### Added
+
+- **`SiteHeaderTools`: the header tools of every site, as data.** `SiteHeader` takes `tools` (`language`, `github`, `account`, `primary`) and draws them in one order: a boxed language button with a globe and the code it switches to, a boxed theme button that is always drawn, an icon-only GitHub button, then the account action and the primary action, all 44 px. At the fold and below they move into the phone menu: the links, the primary and account actions as full-width buttons, then language, theme and GitHub in one row. `fold` sets your site's switch width (859 by default; 868, 872, 899, 911 and 1080 with `site-header-folds/<N>.css`). A link's `offsite` adds the place to its accessible name ("Docs, on GitHub"). [guidelines/migration.md](guidelines/migration.md#v2210) has the before and after.
 
 - **`VerdictPill`: the verdict of a connection.** An icon and a word, Allowed or Denied (Diizinkan or Ditolak with `lang="id"`), on an opaque tint of `--status-success-solid` or `--status-danger-solid` over the card, with a caption that says why. The caption truncates on one line; its whole text is in `title` and a screen reader reads "Denied, rule 1". The pill is not a tab stop and never moves; `loading` draws its skeleton. Adds the `ban` icon.
 
@@ -20,6 +28,33 @@ Tokens vendored at v0.21.0 (design-tokens).
 
 - **The accent family follows `--accent`.** `--accent-hover`, `--accent-active`, `--accent-subtle`, `--accent-subtle-border`, `--accent-subtle-fg`, `--accent-edge`, `--accent-warm`, `--accent-soft`, `--focus-ring-color` and the illustration accents are relative `oklch(from var(--accent) …)` colours where the browser supports them, with a resolved hex before them for browsers that do not. A page that sets only `--accent` now gets a matching family.
 - **Two copper values move slightly.** Light `--accent-subtle` is `#F9E7D2` (was `#F4E9D2`); dark `--accent-subtle-border` is `#5D3925` (was `#5A3622`).
+
+- **`SiteHeader` takes its tools as data (breaking).** `actions`, `languageSwitch` and `themeToggle` are removed; pass `tools`. The menu button is named "Open menu" / "Buka menu" (was "Menu"). The brand is 22px, weight 600. The bar is at most 1200px wide with a 16px gutter, 64px high below the fold, and always shows its bottom edge (`data-scrolled` is gone). The menu and close icons draw a stroke of 2. CSS variables on `.ef-site-header` set another brand, container or stroke.
+- **`ThemeToggle` shows the theme a press switches to,** with both faces in the markup and CSS showing one, so it is right in the first frame and with script off. Its name is the shown face's text, which is also its tooltip; it has no `aria-label` or `title`.
+
+### Fixed
+
+- **One focus ring per control.** Questionnaire choices, PromptComposer, RichComposer, Chart, InputGroup, NumberInput and the PromptSteps free-text row no longer draw the base ring under their wrapper's ring. A composer rings itself only for its field, so Send shows its own ring alone.
+
+### Changes an existing consumer sees
+
+| Change | What a consumer does |
+|---|---|
+| `SiteHeader` has no `actions`, `languageSwitch` or `themeToggle` | Pass `tools`; see [migration](guidelines/migration.md#v2210). TypeScript flags the old props; in JavaScript search for `languageSwitch=`, `themeToggle=` and `actions=` |
+| CSS for `.ef-site-header__actions`, `__panel-settings` or `__setting` matches nothing | Drop those rules |
+| A test reads `aria-label` or `title` on `[data-slot="theme-toggle"]`, or the name "Menu" on the menu button | Read the face `[data-theme-for="light|dark"]`, and "Open menu" |
+| The header looks different: 22px brand, 1200px container, 64px bar below the fold, edge always shown | Nothing, or set the `--ef-site-header-*` variables |
+| Light `--success-600` and `--warning-600` are darker; the accent family follows `--accent` | Nothing; re-record pictures that show them |
+| A composer, grouped field or chart shows one focus ring | Nothing; re-record pictures that show a focused control |
+
+### Checks that keep it
+
+- `check_site_header_tools.mjs` reads the order, size and names of the tools, the phone menu rows and the theme face in a browser; `check_site_320.mjs` and `check_site_header_menu.mjs` follow the new header.
+- The focus ring check asserts exactly one ring per control and a radius that follows the control's corners.
+
+**What a consumer does.** Bump all five packages to 2.21.0 and move `SiteHeader` to `tools`.
+
+**Rollback.** Pin the five packages back to 2.20.1; nothing in 2.21.0 changes stored data. The production site deploys from the tag, so rolling it back is running the production deploy workflow on the tag `v2.20.1`.
 
 ## v2.20.1 - 2026-12-27
 

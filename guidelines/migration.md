@@ -23,6 +23,59 @@ Meridian keeps no legacy code. A rename or removal lands in one release, with no
 
 Guard reads imports, so it does not see components used as CDN globals (`window.Drawer`) or props passed through a spread (`<Drawer {...props}>`). Search for those by hand; the development warning still catches them at runtime.
 
+## v2.21.0
+
+### SiteHeader takes its tools as data
+
+Every site drew its own header controls in its own order and size: a text link or a pill for the language, a bordered or bare theme button, GitHub with or without a label, 36, 40 or 44 px. `SiteHeader` now draws one set from data, `tools`, in one order (language, theme, GitHub, an account action, the primary action), boxed and 44 px. The free slots are removed: `actions`, `languageSwitch` and `themeToggle`, and the phone menu's settings group with its labels `settings`, `language` and `theme`.
+
+**Before.**
+
+```jsx
+<SiteHeader
+  brand={brand}
+  links={links}
+  languageSwitch={<LanguageSwitch current="en" languages={[{ code: 'id', label: 'ID', href: '/id/' }, { code: 'en', label: 'EN', href: '/en/' }]} />}
+  themeToggle={<ThemeToggle />}
+  actions={<Button shape="pill" size="sm" href="/download">Download</Button>}
+/>
+```
+
+**After.**
+
+```jsx
+<SiteHeader
+  lang="en"
+  brand={brand}
+  links={links}
+  tools={{
+    language: { code: 'id', href: '/id/' }, // the language the button switches to
+    github: 'https://github.com/efolusi/<repository>', // leave out when there is none
+    account: { label: 'Sign in', href: '/sign-in' }, // optional, also without github
+    primary: { label: 'Download', href: '/download' },
+  }}
+/>
+```
+
+The theme button needs no data: it is always drawn, with the labels of `lang`. The language button shows the code it switches to, so an English page passes `id`. A sign-in link goes in `account`, a secondary button before the primary. Any other action moves into the page or the `links`. On a first visit the theme button still follows the device's setting until the visitor presses it.
+
+The phone menu changes with it: it shows the links, then the primary action and the account action under it as full-width buttons, then the language, theme and GitHub buttons in one row. A page that styled `.ef-site-header__actions`, `.ef-site-header__panel-settings` or `.ef-site-header__setting` drops those rules. `ThemeToggle` used on its own keeps its look; its tooltip now names the action ("Switch to dark theme"), as its accessible name did.
+
+**Mechanical fix.** No Guard rule. TypeScript flags the removed props. In plain JavaScript, search for `languageSwitch=`, `themeToggle=` and `actions=` on `SiteHeader`.
+
+### The header standard: theme face, menu names, phone rows, fold
+
+- `ThemeToggle` draws the icon of the theme a press switches TO (a moon on a light page, a sun on a dark one). It renders both faces, each with its icon and its name, and CSS on `<html data-theme>` (or the device theme when it is unset) shows one, so the control is right in the first frame and with script off. The button has no `aria-label` and no `title` now: its name is the shown face's text, which is also its tooltip on hover and keyboard focus. A test that read `aria-label` or `title` reads the face `[data-theme-for="light|dark"]` instead. `browser/marketing.js` no longer writes a name or title on a toggle; render the component's markup.
+- The header tools' edge is `--border-control` (was `--border-strong`), and the language and GitHub buttons show their tooltip as a styled element on hover and keyboard focus instead of `title`.
+- `SiteHeader`'s menu button is named "Open menu" / "Buka menu" when closed (was "Menu"). The phone menu's nav keeps the name "Menu", now from `labels.panel`.
+- Phone menu rows are plain rows at least 52px high with a divider under each; the current page is semibold with no ground.
+- The brand is 22px, weight 600, line height 1, letter spacing -0.02em, 10px from its mark (was 16px bold, 8px), the look of the live product headers. A site with another look sets `--ef-site-header-brand-size`, `--ef-site-header-brand-weight`, `--ef-site-header-brand-tracking` and `--ef-site-header-brand-gap` on `.ef-site-header`.
+- The bar has the live headers' container and edge: content at most 1200px with a 16px gutter (was `--container-max` with a 24px gutter), 64px high below the fold (was 60px), and a 1px bottom edge always shown (it was drawn only after the page scrolled; `data-scrolled` is gone). A site with another container sets `--ef-site-header-max` and `--ef-site-header-gutter` on `.ef-site-header`.
+- New: `fold`, the live switch width of your site: 859 by default (Cops, Zoyya, Serv; the default was 860), or 868 Toolips, 872 Cuwan, 899 Komando, 911 Kongkow, 1080 Trady with `site-header-folds/<N>.css` linked beside your styles. A link's new `offsite` adds the place to its name ("Docs, on GitHub").
+- The menu and close icons draw a stroke of 2 (was 1.5); set `--ef-site-header-menu-stroke` on `.ef-site-header` for another (Toolips: 1.5).
+
+**Mechanical fix.** No Guard rule. Search tests and page scripts for `aria-label` or `title` read from a `[data-slot="theme-toggle"]`, and for the name "Menu" on the menu button.
+
 ## v2.20.0
 
 ### An IntegrationGrid glyph mark is drawn plain

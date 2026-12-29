@@ -45,7 +45,7 @@ describe('public counts', () => {
   it('pass as committed', () => {
     const r = copyWith();
     expect(r.stdout + r.stderr).toMatch(
-      /public facts synchronized \(143 components in 13 groups, 127 icons, 417 tokens/,
+      /public facts synchronized \(144 components in 13 groups, 127 icons, 417 tokens/,
     );
     expect(r.status).toBe(0);
   });
@@ -53,13 +53,13 @@ describe('public counts', () => {
   it.each([
     [
       'llms.txt',
-      '143 components in /components/<group>/ across 13 groups',
-      '133 components in /components/<group>/ across 13 groups',
-      /llms\.txt:\d+: stale public component count 133/,
+      '144 components in /components/<group>/ across 13 groups',
+      '134 components in /components/<group>/ across 13 groups',
+      /llms\.txt:\d+: stale public component count 134/,
     ],
     [
       'site/DsSite.dc.html',
-      '143 components across 13 groups',
+      '144 components across 13 groups',
       '143 components across 12 groups',
       /DsSite\.dc\.html:\d+: stale public group count 12/,
     ],

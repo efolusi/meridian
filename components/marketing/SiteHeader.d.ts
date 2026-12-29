@@ -1,3 +1,4 @@
+import type { SiteHeaderToolsData } from './SiteHeaderTools.jsx';
 /** What a header or footer passes to a `linkComponent`: the props of an `<a>`. A router's `Link` (Next.js `next/link`, React Router `Link`) takes them and renders the `<a>`. */
 export interface SiteLinkProps {
   href: string;
@@ -14,6 +15,8 @@ export interface SiteHeaderLink {
   href: string;
   /** Marks the page you are on (aria-current="page"). */
   current?: boolean;
+  /** Where a link that leaves the site goes, such as `'GitHub'`. The visible text stays and the accessible name adds the place: "Docs, on GitHub" ("Dokumentasi, di GitHub" with `lang="id"`). */
+  offsite?: string;
 }
 export interface SiteHeaderProps extends React.HTMLAttributes<HTMLElement> {
   /** The logo and name. Give `brandLabel` when the brand is an image only. */
@@ -23,20 +26,18 @@ export interface SiteHeaderProps extends React.HTMLAttributes<HTMLElement> {
   brandLabel?: string;
   /** Primary links. Each needs a real destination. */
   links?: SiteHeaderLink[];
-  /** The product's own controls: account entry and the main call to action. In the bar they sit as given; a `ThemeToggle` or a `LanguageSwitch` found here is drawn in the settings group of the phone menu as its own slot would be (the slot wins when both are given); in the phone menu the buttons are full width and large, and the one that comes last here (the primary) is on top. Rendered twice (the bar and the phone menu; one is hidden), so put no `id` inside and keep any state outside. */
-  actions?: React.ReactNode;
-  /** The language slot, before `themeToggle` and `actions`: give it a `LanguageSwitch`. In the phone menu it sits in the labelled settings group. Rendered twice like `actions`. */
-  languageSwitch?: React.ReactNode;
-  /** The theme slot, after `languageSwitch`: give it a `ThemeToggle`. In the phone menu it sits in the labelled settings group, beside its label. Rendered twice like `actions`. */
-  themeToggle?: React.ReactNode;
-  /** The component that draws the brand link and the navigation links, in the bar and in the phone menu: pass your router's `Link` so a client-routed site keeps client navigation. Without it they are plain `<a>` elements. The skip link and the `languageSwitch` stay plain `<a>`: a hash jump and a language change need no router. @default 'a' */
+  /** The header tools, as data: the language button, the theme button, GitHub, an account action and the one primary action, always in that order and at one size (`SiteHeaderTools`). The theme button is always drawn. At the fold (859px, or `fold`) and below, the tools leave the bar and the phone menu shows the links, then the primary action and under it the account action as full-width buttons, then the language, theme and GitHub buttons in one row. @default {} */
+  tools?: SiteHeaderToolsData;
+  /** The width in px at and below which the phone bar shows: your live site's switch width. 859 (Cops, Zoyya, Serv) is in the component; 868 (Toolips), 872 (Cuwan), 899 (Komando), 911 (Kongkow) and 1080 (Trady) each need `site-header-folds/<N>.css` linked beside the page's styles. No `<style>` element is rendered, so a strict style-src holds. Another value falls back to 859 with a warning. @default 859 */
+  fold?: 859 | 868 | 872 | 899 | 911 | 1080;
+  /** The component that draws the brand link and the navigation links, in the bar and in the phone menu: pass your router's `Link` so a client-routed site keeps client navigation. Without it they are plain `<a>` elements. It also draws the account and the primary action of `tools`. The skip link, the language button and GitHub stay plain `<a>`: a hash jump, a language change and an outside address need no router. @default 'a' */
   linkComponent?: React.ElementType<SiteLinkProps>;
   /** Language of the built-in labels. @default 'en' */
   lang?: 'en' | 'id';
-  /** Built-in labels: the menu button (`menu`, and `close` while it is open), the skip link, the bar's nav name, and the phone menu's settings group (`settings`, `language`, `theme`). */
-  labels?: Partial<Record<'menu' | 'close' | 'skip' | 'nav' | 'settings' | 'language' | 'theme', string>>;
+  /** Built-in labels: the menu button (`menu` "Open menu", and `close` "Close menu" while it is open), the skip link, the bar's nav name (`nav`), the phone menu's nav name (`panel`) and the word before an off-site place (`on`). */
+  labels?: Partial<Record<'menu' | 'close' | 'skip' | 'nav' | 'panel' | 'on', string>>;
   /** Target of the skip link, the id of the page's <main>. @default '#main' */
   skipHref?: string;
 }
-/** A sticky marketing header with a skip link, primary links, language, theme and actions slots, and a phone menu that lies over the page (a tap on the scrim, Escape, the close button or choosing a link closes it). */
+/** A sticky marketing header with a skip link, primary links, the header tools (language, theme, GitHub, primary action) and a phone menu that lies over the page (a tap on the scrim, Escape, the close button or choosing a link closes it). */
 export declare const SiteHeader: React.ForwardRefExoticComponent<SiteHeaderProps & React.RefAttributes<HTMLElement>>;
