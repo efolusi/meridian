@@ -1,0 +1,15 @@
+{
+  "name": "@efolusi/meridian-desktop",
+  "version": "2.19.0",
+  "private": true,
+  "description": "Workspace source for the Meridian desktop shell: a Tauri 2 window with Meridian's tokens, parts and a guarded terminal view.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "selftest": "node scripts/selftest.mjs"
+  },
+  "devDependencies": {
+    "@xterm/addon-fit": "0.11.0",
+    "@xterm/xterm": "6.0.0"
+  }
+}
