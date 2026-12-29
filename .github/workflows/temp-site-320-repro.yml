@@ -1,0 +1,70 @@
+# TEMPORARY: reproduces the flaky check_site_320 on the header-tools branch. Remove this file once the cause is known.
+# It runs check_site_320 ten times without stopping at a failure, counts passes and fails, and uploads the timeout
+# diagnostics (JSON report and screenshot per timed-out case) of each run as its own artifact.
+name: temp-site-320-repro
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: temp-site-320-repro-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  temp-site-320-repro:
+    # Only the header-tools branch; other PRs skip the job.
+    if: ${{ github.event_name == 'workflow_dispatch' || github.head_ref == 'feat/header-tools-2' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      # Same pinned image as checks.yml smoke.
+      PW_IMAGE: mcr.microsoft.com/playwright:v1.48.0-noble@sha256:d1e54d0cbb2d6b125b0bbd32536b2ed53953ea78159c27a56f22b10058e733c4
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: '26.13.1'
+      - name: Install build dependencies (npm ci)
+        run: npm ci --no-audit --no-fund
+      - name: Install Playwright package (browsers come from the image)
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.48.0
+          docker pull -q "$PW_IMAGE"
+          # shellcheck disable=SC2016
+          {
+            echo '#!/bin/sh'
+            echo 'exec docker run --rm --network host --ipc host --user "$(id -u):$(id -g)" -e HOME=/tmp -e SHOTS -e PREFIX -v "$GITHUB_WORKSPACE:$GITHUB_WORKSPACE" -v "$RUNNER_TEMP:$RUNNER_TEMP" -w "$GITHUB_WORKSPACE" "$PW_IMAGE" node "$@"'
+          } > "$RUNNER_TEMP/pw-node"
+          chmod +x "$RUNNER_TEMP/pw-node"
+      - name: Run check_site_320 ten times
+        run: |
+          pass=0; fail=0
+          for i in $(seq 1 10); do
+            dir="$RUNNER_TEMP/site-320/run-$i"
+            mkdir -p "$dir"
+            start=$(date +%s)
+            # SHOTS also makes the script write its timeout report and screenshot here.
+            if SHOTS="$dir" PREFIX="run$i" "$RUNNER_TEMP/pw-node" scripts/check_site_320.mjs > "$dir/output.log" 2>&1; then
+              pass=$((pass + 1)); result=pass
+            else
+              fail=$((fail + 1)); result=fail
+            fi
+            echo "run $i: $result in $(( $(date +%s) - start ))s" | tee -a "$RUNNER_TEMP/site-320/summary.txt"
+            grep -h '^timeout at' "$dir/output.log" || true
+          done
+          echo "passes: $pass, fails: $fail" | tee -a "$RUNNER_TEMP/site-320/summary.txt" "$GITHUB_STEP_SUMMARY"
+          test "$fail" -eq 0
+      - name: Upload diagnostics
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: temp-site-320-runs
+          path: ${{ runner.temp }}/site-320/
+          retention-days: 7
