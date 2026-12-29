@@ -16,8 +16,8 @@ The CSS column is the component's stylesheet, `<group>/<Name>.css`, with the sty
 | `@efolusi/meridian` | 398.4 kB | 94.2 kB |
 | `icons/IconNames.js` | 45.2 kB | 6.9 kB |
 | `dist/base.css` | 54.3 kB | 13.1 kB |
-| `dist/components.css` | 347.5 kB | 49.5 kB |
-| `_ds_bundle.js` | 1134.9 kB | 213.3 kB |
+| `dist/components.css` | 348.2 kB | 49.6 kB |
+| `_ds_bundle.js` | 1135.6 kB | 213.5 kB |
 
 The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the zero-build CDN bundle, which also carries each component's CSS. `dist/base.css` is the tokens, the fonts and the base layer, with their imports. The JavaScript is minified; the CSS and the CDN bundle are measured as shipped.
 
@@ -39,10 +39,10 @@ The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the
 | `ai/MessageScroller.js` | MessageScrollerProvider, MessageScroller, MessageScrollerViewport, MessageScrollerContent, MessageScrollerItem, MessageScrollerButton | 8.2 kB | 3.1 kB | 2.0 kB | 0.8 kB |
 | `ai/ModelSelector.js` | ModelSelector | 8.2 kB | 3.1 kB | 3.3 kB | 1.0 kB |
 | `ai/Player.js` | Player | 8.6 kB | 2.9 kB | 2.5 kB | 0.9 kB |
-| `ai/PromptComposer.js` | PromptComposer | 5.5 kB | 2.1 kB | 4.0 kB | 1.0 kB |
-| `ai/PromptSteps.js` | PromptSteps | 5.4 kB | 2.2 kB | 2.7 kB | 0.7 kB |
+| `ai/PromptComposer.js` | PromptComposer | 5.5 kB | 2.1 kB | 4.2 kB | 1.1 kB |
+| `ai/PromptSteps.js` | PromptSteps | 5.4 kB | 2.2 kB | 2.8 kB | 0.7 kB |
 | `ai/Reasoning.js` | Reasoning | 3.8 kB | 1.7 kB | 1.4 kB | 0.6 kB |
-| `ai/RichComposer.js` | RichComposer | 6.5 kB | 2.8 kB | 3.5 kB | 1.0 kB |
+| `ai/RichComposer.js` | RichComposer | 6.5 kB | 2.8 kB | 3.6 kB | 1.1 kB |
 | `ai/Sandbox.js` | Sandbox | 4.1 kB | 1.7 kB | 3.2 kB | 0.9 kB |
 | `ai/SelectionQuote.js` | SelectionQuote | 4.5 kB | 2.1 kB | 1.2 kB | 0.5 kB |
 | `ai/SourceCard.js` | SourceCard | 3.3 kB | 1.6 kB | 1.7 kB | 0.7 kB |
@@ -61,7 +61,7 @@ The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the
 | `code/Exception.js` | Exception | 4.5 kB | 1.7 kB | 3.7 kB | 1.0 kB |
 | `code/Terminal.js` | Terminal | 2.0 kB | 0.9 kB | 2.6 kB | 0.8 kB |
 | `data/BarChart.js` | BarChart | 2.0 kB | 0.9 kB | 1.0 kB | 0.6 kB |
-| `data/Chart.js` | ChartStyle, ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent | 4.3 kB | 1.7 kB | 2.2 kB | 0.8 kB |
+| `data/Chart.js` | ChartStyle, ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent | 4.3 kB | 1.7 kB | 2.3 kB | 0.8 kB |
 | `data/DonutChart.js` | DonutChart | 3.0 kB | 1.2 kB | 1.6 kB | 0.6 kB |
 | `data/EmptyState.js` | Empty, EmptyHeader, EmptyMedia, EmptyTitle, EmptyDescription, EmptyContent | 1.5 kB | 0.5 kB | 1.1 kB | 0.4 kB |
 | `data/KeyValueList.js` | KeyValueList | 0.9 kB | 0.5 kB | 0.5 kB | 0.3 kB |
@@ -122,7 +122,7 @@ The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the
 | `forms/Label.js` | Label | 0.7 kB | 0.4 kB | 0.4 kB | 0.2 kB |
 | `forms/NativeSelect.js` | NativeSelect, NativeSelectOption, NativeSelectOptGroup | 2.8 kB | 1.3 kB | 1.1 kB | 0.5 kB |
 | `forms/NumberInput.js` | NumberInput | 6.9 kB | 2.8 kB | 5.2 kB | 1.3 kB |
-| `forms/Questionnaire.js` | Questionnaire, QuestionnaireProgress, QuestionnaireItem, QuestionnaireTitle, QuestionnaireDescription, QuestionnaireChoices, QuestionnaireChoice, QuestionnaireInput, QuestionnaireError, QuestionnaireActions, QuestionnairePrevious, QuestionnaireSkip, QuestionnaireNext, QuestionnaireSubmit | 7.4 kB | 2.5 kB | 3.1 kB | 0.8 kB |
+| `forms/Questionnaire.js` | Questionnaire, QuestionnaireProgress, QuestionnaireItem, QuestionnaireTitle, QuestionnaireDescription, QuestionnaireChoices, QuestionnaireChoice, QuestionnaireInput, QuestionnaireError, QuestionnaireActions, QuestionnairePrevious, QuestionnaireSkip, QuestionnaireNext, QuestionnaireSubmit | 7.4 kB | 2.5 kB | 3.3 kB | 0.9 kB |
 | `forms/Radio.js` | RadioGroup, RadioGroupItem, Radio | 2.3 kB | 1.0 kB | 3.6 kB | 1.1 kB |
 | `forms/Select.js` | Select, SelectTrigger, SelectValue, SelectContent, SelectGroup, SelectLabel, SelectSeparator, SelectItem | 10.9 kB | 4.2 kB | 3.5 kB | 1.1 kB |
 | `forms/Slider.js` | Slider | 3.1 kB | 1.5 kB | 4.0 kB | 1.1 kB |
