@@ -38,6 +38,8 @@ const page0 = (
 <link rel="stylesheet" href="/styles.css">
 <script src="/node_modules/react/umd/react.production.min.js"></script>
 <script src="/node_modules/react-dom/umd/react-dom.production.min.js"></script>
+<script src="/node_modules/react-is/umd/react-is.production.min.js"></script>
+<script src="/node_modules/recharts/umd/Recharts.js"></script>
 <script src="/_ds_bundle.js"></script></head><body style="margin:0;padding:24px;background:var(--surface-page);color:var(--text-primary)">
 <main>
 <p id="plain" style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;margin:0 0 24px">
@@ -153,7 +155,12 @@ function renderWrapped() {
             ns.InputGroup,
             null,
             h(ns.InputGroupInput, { 'aria-label': 'Search', placeholder: 'Search' }),
-            h(ns.InputGroupAddon, { align: 'inline-end' }, h(ns.InputGroupText, null, '12 results')),
+            h(
+              ns.InputGroupAddon,
+              { align: 'inline-end' },
+              h(ns.InputGroupText, null, '12 results'),
+              h(ns.InputGroupButton, null, 'Clear'),
+            ),
           ),
         ),
         h('div', { style: { width: 200 } }, h(ns.NumberInput, { label: 'Seats', min: 1, max: 50, defaultValue: 4 })),
@@ -165,6 +172,31 @@ function renderWrapped() {
           h(ns.PromptSteps, {
             steps: [{ name: 'tone', question: 'What tone?', options: ['Formal', 'Direct'], other: true }],
           }),
+        ),
+      ),
+      row(
+        h(
+          ns.Questionnaire,
+          { items: [{ name: 'format' }] },
+          h(
+            ns.QuestionnaireItem,
+            { name: 'format' },
+            h(ns.QuestionnaireTitle, null, 'Format'),
+            h(ns.QuestionnaireChoice, { value: 'text' }, 'Text'),
+          ),
+        ),
+      ),
+      row(h(ns.PromptComposer, { defaultValue: 'Summarise this' })),
+      row(h(ns.RichComposer, null)),
+      row(
+        h(
+          ns.ChartContainer,
+          { style: { width: 360, height: 140 } },
+          h(
+            window.Recharts.LineChart,
+            { data: [{ n: 1 }, { n: 2 }], accessibilityLayer: true },
+            h(window.Recharts.Line, { dataKey: 'n', isAnimationActive: false }),
+          ),
         ),
       ),
       row(
@@ -191,9 +223,69 @@ function renderWrapped() {
 // band on a border in the ring colour, no gap) or 'inset' (a 2px inner band)]
 const WRAPPED = [
   ['InputGroup field', '.ef-input-group__control', '.ef-input-group', 'field'],
+  ['InputGroup button', '.ef-input-group__button', '.ef-input-group__button', 'ring'],
   ['NumberInput field', '.ef-number__el', '.ef-number', 'field'],
   ['PromptSteps free text', '.ef-promptsteps__other', '.ef-promptsteps__opt--other', 'inset'],
+  ['Questionnaire choice', '.ef-questionnaire__choice input', '.ef-questionnaire__choice', 'ring'],
+  ['PromptComposer field', '.ef-composer__input', '.ef-composer', 'ring'],
+  ['PromptComposer Send', '.ef-composer__send', '.ef-composer__send', 'ring'],
+  ['RichComposer field', '.ef-richcomposer__input', '.ef-richcomposer', 'ring'],
+  ['RichComposer Send', '.ef-richcomposer__send', '.ef-richcomposer__send', 'ring'],
+  ['Chart surface', '.ef-chart .recharts-surface', '.ef-chart', 'ring'],
 ];
+
+// The base outline sits on top of the shadow band. Count the element drawing
+// them once, including a ring delegated to a parent, child or :has sibling.
+function watchRings() {
+  const radii = (cs) =>
+    [cs.borderTopLeftRadius, cs.borderTopRightRadius, cs.borderBottomRightRadius, cs.borderBottomLeftRadius].map(
+      parseFloat,
+    );
+  const before = new WeakMap();
+  for (const el of document.querySelectorAll('body *')) {
+    const cs = getComputedStyle(el);
+    // Bare text (e.g. a link) has no visible corners until the focus rule rounds it.
+    const corners = radii(cs);
+    const boxed = corners.some(Boolean) || parseFloat(cs.borderTopWidth) || !cs.backgroundColor.endsWith(', 0)');
+    before.set(el, { corners: boxed && corners, shadow: cs.boxShadow, outline: cs.outline });
+  }
+  const sample = document.createElement('span');
+  sample.style.cssText = 'color:Highlight;forced-color-adjust:none';
+  document.body.append(sample);
+  const highlight = getComputedStyle(sample).color;
+  sample.remove();
+
+  window.readRings = () => {
+    const focus = document.activeElement;
+    const nodes = new Set(focus.querySelectorAll('*'));
+    for (let el = focus; el; el = el.parentElement) {
+      nodes.add(el);
+      if (el.parentElement) for (const sibling of el.parentElement.children) nodes.add(sibling);
+    }
+    const rings = [];
+    for (const el of nodes) {
+      const cs = getComputedStyle(el);
+      const original = before.get(el);
+      // Ignore permanent elevation and borders on nearby controls.
+      const outline =
+        cs.outline !== original?.outline &&
+        cs.outlineStyle !== 'none' &&
+        parseFloat(cs.outlineWidth) > 0 &&
+        !cs.outlineColor.endsWith(', 0)');
+      const shadow =
+        cs.boxShadow !== original?.shadow &&
+        (/0px 0px 0px (?:2|4)px/.test(cs.boxShadow) ||
+          (cs.boxShadow.includes('0px 0px 0px 1px') && cs.boxShadow.startsWith(cs.borderTopColor)));
+      if (!outline && !shadow) continue;
+      rings.push({
+        target: el.getAttribute('class') || el.tagName,
+        highlight: outline && cs.outlineStyle === 'solid' && cs.outlineColor === highlight,
+        changed: original?.corners && radii(cs).some((r, i) => Math.abs(r - original.corners[i]) > 1),
+      });
+    }
+    return rings;
+  };
+}
 
 // Reads the focused element: its outline, its box-shadow parts and the colour of the ground behind it.
 function readFocused() {
@@ -303,6 +395,17 @@ try {
     await page.evaluate(render);
     await page.waitForFunction(() => document.querySelector('.ef-feature-card'));
     await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(watchRings);
+    const checkSingle = async (name) => {
+      const rings = await page.evaluate(() => window.readRings());
+      if (rings.length !== 1 || (mode.forced && !rings[0].highlight))
+        failures.push(
+          `${mode.name}: ${name} expected one ${mode.forced ? 'Highlight outline' : 'ring'}, got ${JSON.stringify(rings)}`,
+        );
+      for (const ring of rings)
+        if (ring.changed)
+          failures.push(`${mode.name}: ${name} changed the corner radius of ${ring.target} by more than 1px`);
+    };
     const seen = [];
     for (let i = 0; i < 40; i += 1) {
       await page.keyboard.press('Tab');
@@ -312,6 +415,7 @@ try {
       );
       const f = await page.evaluate(readFocused);
       if (f.name === 'BODY' || seen.some((s) => s.name === f.name)) break;
+      await checkSingle(f.name);
       seen.push(f);
       if (process.env.SHOTS && ['plain button', 'Button page', 'link on cocoa'].includes(f.name)) {
         await mkdir(process.env.SHOTS, { recursive: true });
@@ -381,6 +485,8 @@ try {
     });
     await page.evaluate(renderWrapped);
     await page.waitForFunction(() => document.querySelector('.ef-promptsteps__other'));
+    await page.waitForSelector('.ef-chart .recharts-surface');
+    await page.evaluate(watchRings);
     const ringOf = (sel) =>
       page.evaluate((s) => {
         const el = document.activeElement.closest(s) || document.querySelector(s);
@@ -423,7 +529,10 @@ try {
         continue;
       }
       await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))));
+      await checkSingle(name);
       checkRing(name, await ringOf(ringSel), kind);
+      // Send becomes a Tab stop only after the editor has content.
+      if (focusSel === '.ef-richcomposer__input') await page.keyboard.type('Hello');
     }
     let atTrigger = false;
     for (let i = 0; i < 30 && !atTrigger; i += 1) {
@@ -435,6 +544,7 @@ try {
       await page.keyboard.press('Enter');
       await page.waitForFunction(() => document.activeElement?.classList.contains('ef-dialog__content'));
       await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))));
+      await checkSingle('Dialog panel with no control');
       checkRing('Dialog panel with no control', await ringOf('.ef-dialog__content'), 'ring');
     }
     await ctx.close();
@@ -448,5 +558,5 @@ if (failures.length) {
   assert.fail(`focus ring: ${failures.length} of ${checked} focus stops failed`);
 }
 console.log(
-  `focus ring: ${checked} focus stops passed in a real browser (${EXPECTED.length} elements, ${WRAPPED.length} fields with the ring on their group or row, a Dialog panel; light, dark, more contrast light and dark, forced colours)`,
+  `focus ring: ${checked} focus stops passed in a real browser (${EXPECTED.length} elements, ${WRAPPED.length} component controls, a Dialog panel; light, dark, more contrast light and dark, forced colours)`,
 );
