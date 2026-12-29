@@ -210,6 +210,12 @@ files.set('landing.css', fs.readFileSync(path.join(ROOT, 'landing.css'), 'utf8')
 // They sat in tokens/base.css, which apps inline as critical CSS.
 files.set('not-found.css', fs.readFileSync(path.join(ROOT, 'not-found.css'), 'utf8'));
 
+// SiteHeader's fold per live site (2026-12-28): the 859px default is in the component's CSS, every other fold is one static
+// file a site links beside it, so no site ships another site's rules.
+for (const f of fs.readdirSync(path.join(ROOT, 'site-header-folds')).sort()) {
+  if (f.endsWith('.css')) files.set(`site-header-folds/${f}`, fs.readFileSync(path.join(ROOT, 'site-header-folds', f), 'utf8'));
+}
+
 files.set('tokens.json', fs.readFileSync(path.join(ROOT, 'tokens.json'), 'utf8'));
 files.set('tailwind.preset.cjs', fs.readFileSync(path.join(ROOT, 'tailwind.preset.js'), 'utf8'));
 

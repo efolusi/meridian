@@ -33,7 +33,8 @@ describe('theme toggle', () => {
     cleanup = init();
     const b = document.querySelector('[data-slot="theme-toggle"]');
     expect(b.dataset.themeShown).toBe('light');
-    expect(b.getAttribute('aria-label')).toBe('Switch to dark theme');
+    // The name and icon are the markup's faces, picked by CSS on data-theme: the script writes no name of its own.
+    expect(b.hasAttribute('aria-label')).toBe(false);
     expect([cookie(), localStorage.getItem('efolusi-theme')]).toEqual([undefined, null]);
     b.click();
     expect([b.dataset.themeShown, attr(), cookie(), localStorage.getItem('efolusi-theme')]).toEqual(['dark', 'dark', 'dark', 'dark']);
@@ -41,11 +42,12 @@ describe('theme toggle', () => {
     expect([b.dataset.themeShown, attr(), cookie()]).toEqual(['light', 'light', 'light']);
   });
 
-  it('speaks Indonesian when the button or page is lang="id"', () => {
+  it('writes no name or title on a toggle in any language: the faces in the markup carry them', () => {
     fakeMedia(false);
     document.body.innerHTML = toggle('id');
     cleanup = init();
-    expect(document.querySelector('button').getAttribute('aria-label')).toBe('Ganti ke tema gelap');
+    const b = document.querySelector('button');
+    expect([b.hasAttribute('aria-label'), b.hasAttribute('title')]).toEqual([false, false]);
   });
 
   it('keeps every toggle on the page in step', () => {
@@ -178,7 +180,7 @@ describe('content rendered after init', () => {
     document.body.innerHTML = toggle() + '<div data-slot="marquee"><button class="ef-marquee__pause" aria-pressed="false"></button></div>';
     await new Promise((r) => setTimeout(r, 0));
     const b = document.querySelector('[data-slot="theme-toggle"]');
-    expect(b.getAttribute('aria-label')).toBe('Switch to dark theme');
+    expect(b.dataset.themeShown).toBe('light');
     expect(document.querySelector('.ef-marquee__pause').getAttribute('aria-label')).toBe('Pause the moving list');
     b.click();
     expect(b.dataset.themeShown).toBe('dark');

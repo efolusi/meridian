@@ -110,12 +110,12 @@ const SCENES = {
     keep: { selector: '.ef-card__title', share: 0.35 },
     kinds: ALL_KINDS,
   },
-  // .ef-site-header__actions is hidden below 860px (the menu panel shows the same actions): measured at 880 and 1280, and the panel
-  // ("siteheaderpanel") at 320 and 560 with the menu open.
+  // The header tools leave the bar below 860px (the menu panel shows the primary action): measured at 880 and 1280, and the panel
+  // ("siteheaderpanel") at 320 and 560 with the menu open. The header has an account action and the primary action.
   siteheader: {
     frame: '.ef-site-header__inner',
-    box: '.ef-site-header__actions',
-    buttons: '.ef-site-header__actions .ef-btn',
+    box: '.ef-site-header__inner > .ef-header-tools',
+    buttons: '.ef-site-header__inner > .ef-header-tools .ef-btn',
     widths: [1280, 880],
     kinds: ALL_KINDS,
   },
@@ -168,7 +168,12 @@ const render = ({ scene, labels }) => {
         { href: '#b', label: 'Harga' },
         { href: '#c', label: 'Dokumentasi' },
       ],
-      actions: [btn('a', second, 'secondary', 'md'), btn('b', first, 'primary', 'md')],
+      tools: {
+        language: { code: 'en', href: '#en' },
+        github: '#gh',
+        account: { label: second, href: '#masuk' },
+        primary: { label: first, href: '#mulai' },
+      },
     });
   // Drawer takes `direction` on the root, Sheet takes `side` on the content.
   const panel = (kind, side) =>
