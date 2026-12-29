@@ -16,7 +16,7 @@
 //   - the width sweep (MD250): every page and six component pages through 37 widths from 321 to 1280px, light only: the page does
 //     not scroll sideways at any of them;
 //   - the Charts donut stays inside its card at 320px.
-// The pages come from the repo through a route handler, React and Babel from node_modules instead of unpkg: no server, no network.
+// The pages come from the repo through a route handler, React and Babel from their copies in site/vendor/ instead of unpkg: no server, no network.
 // Every failed case is collected and listed (so a red run shows all its numbers); the exit code is 1 when any failed.
 // WIDE_ALL=1 runs every case in the wide stack (a diagnostic).
 // SHOTS=<dir> saves one PNG per case, named <PREFIX>-<page>-<theme>-<width>[-touch|-id].png (PREFIX defaults to "after").
@@ -25,6 +25,7 @@ import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { launchOptions } from './chrome_launch.mjs';
+import { VENDORED } from './vendor_scripts.mjs';
 const { chromium } = await import(process.argv[2] || 'playwright');
 const root = new URL('../', import.meta.url).pathname;
 const ORIGIN = 'http://meridian.test';
@@ -42,12 +43,6 @@ const SWEEP_WIDTHS = [
   321, 360, 375, 390, 400, 401, 414, 430, 480, 540, 600, 640, 700, 760, 761, 800, 850, 899, 900, 901, 920, 940, 960,
   977, 978, 1000, 1024, 1079, 1080, 1081, 1100, 1152, 1200, 1220, 1221, 1279, 1280,
 ];
-const VENDOR = {
-  'https://unpkg.com/react@18.3.1/umd/react.production.min.js': 'node_modules/react/umd/react.production.min.js',
-  'https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js':
-    'node_modules/react-dom/umd/react-dom.production.min.js',
-  'https://unpkg.com/@babel/standalone@7.29.0/babel.min.js': 'node_modules/@babel/standalone/babel.min.js',
-};
 const types = {
   '.html': 'text/html',
   '.css': 'text/css',
@@ -210,14 +205,14 @@ const openContext = async ({ width, theme, touch, lang }) => {
   return ctx;
 };
 
-// The pages come from the repo, React and Babel from node_modules, and every other request is aborted.
+// The pages come from the repo, React and Babel from site/vendor/, and every other request is aborted.
 const serve = async (route) => {
   const url = route.request().url();
-  if (VENDOR[url])
+  if (VENDORED.get(url))
     return route.fulfill({
       status: 200,
       contentType: 'text/javascript',
-      body: await readFile(path.join(root, VENDOR[url])),
+      body: await readFile(path.join(root, VENDORED.get(url))),
     });
   if (!url.startsWith(`${ORIGIN}/`)) return route.abort();
   const pathname = decodeURIComponent(new URL(url).pathname);

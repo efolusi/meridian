@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { overflowCulprits } from './overflow_culprits.mjs';
 import { launchOptions } from './chrome_launch.mjs';
+import { requireVendored, serveVendored } from './vendor_scripts.mjs';
 
 const BASE = process.env.BASE || 'http://127.0.0.1:8000';
 const ROOT = new URL('..', import.meta.url).pathname;
@@ -24,8 +25,11 @@ const starterPages = walk(path.join(ROOT, 'starters'))
   .map(file => path.relative(ROOT, file).split(path.sep).join('/'))
   .sort();
 
+requireVendored(ROOT, 'starter smoke');
+const cdnRefused = [];
 const browser = await chromium.launch(launchOptions());
 const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
+await serveVendored(page, ROOT, cdnRefused);
 let pageErrors = [];
 page.on('console', message => {
   const text = message.text();
@@ -146,6 +150,7 @@ if (tools.actionDecoration.includes('underline') || hoveredDecoration.includes('
   failures.push('Tools FileDrop action is underlined in default or hover state');
 }
 for (const error of pageErrors) failures.push(`showcases/tools: ${error}`);
+for (const url of cdnRefused) failures.push(`a page asked a public CDN for a script with no copy in site/vendor/: ${url}`);
 
 await browser.close();
 if (failures.length) {
