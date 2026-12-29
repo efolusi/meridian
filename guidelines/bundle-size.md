@@ -13,11 +13,11 @@ The CSS column is the component's stylesheet, `<group>/<Name>.css`, with the sty
 
 | File | Size | Gzip |
 | --- | ---: | ---: |
-| `@efolusi/meridian` | 399.1 kB | 94.5 kB |
-| `icons/IconNames.js` | 45.0 kB | 6.9 kB |
-| `dist/base.css` | 53.9 kB | 13.0 kB |
-| `dist/components.css` | 351.1 kB | 50.2 kB |
-| `_ds_bundle.js` | 1141.1 kB | 215.1 kB |
+| `@efolusi/meridian` | 398.4 kB | 94.2 kB |
+| `icons/IconNames.js` | 45.2 kB | 6.9 kB |
+| `dist/base.css` | 54.3 kB | 13.1 kB |
+| `dist/components.css` | 347.5 kB | 49.5 kB |
+| `_ds_bundle.js` | 1134.9 kB | 213.3 kB |
 
 The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the zero-build CDN bundle, which also carries each component's CSS. `dist/base.css` is the tokens, the fonts and the base layer, with their imports. The JavaScript is minified; the CSS and the CDN bundle are measured as shipped.
 
@@ -93,6 +93,7 @@ The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the
 | `display/Timeline.js` | Timeline | 4.5 kB | 1.7 kB | 2.1 kB | 0.7 kB |
 | `display/Toolbar.js` | Toolbar | 8.5 kB | 3.4 kB | 4.2 kB | 1.3 kB |
 | `display/TreeList.js` | TreeList | 3.8 kB | 1.7 kB | 1.7 kB | 0.7 kB |
+| `display/VerdictPill.js` | VerdictPill | 3.8 kB | 1.6 kB | 1.4 kB | 0.6 kB |
 | `feedback/Alert.js` | Alert, AlertTitle, AlertDescription, AlertAction | 4.6 kB | 1.7 kB | 3.2 kB | 0.9 kB |
 | `feedback/AlertDialog.js` | AlertDialog, AlertDialogTrigger, AlertDialogPortal, AlertDialogOverlay, AlertDialogContent, AlertDialogHeader, AlertDialogFooter, AlertDialogMedia, AlertDialogTitle, AlertDialogDescription, AlertDialogCancel, AlertDialogAction | 7.6 kB | 2.7 kB | 15.7 kB | 4.0 kB |
 | `feedback/Banner.js` | Banner | 3.2 kB | 1.5 kB | 3.7 kB | 1.0 kB |

@@ -1,24 +1,24 @@
 {
   "totals": {
     "@efolusi/meridian": {
-      "bytes": 408694,
-      "gzip": 96819
+      "bytes": 407929,
+      "gzip": 96511
     },
     "icons/IconNames.js": {
-      "bytes": 46042,
-      "gzip": 7047
+      "bytes": 46319,
+      "gzip": 7063
     },
     "dist/base.css": {
-      "bytes": 55196,
-      "gzip": 13358
+      "bytes": 55598,
+      "gzip": 13441
     },
     "dist/components.css": {
-      "bytes": 359540,
-      "gzip": 51358
+      "bytes": 355805,
+      "gzip": 50637
     },
     "_ds_bundle.js": {
-      "bytes": 1168446,
-      "gzip": 220254
+      "bytes": 1162089,
+      "gzip": 218395
     }
   },
   "modules": [
@@ -836,6 +836,17 @@
       "gzip": 1758,
       "css": 1725,
       "cssGzip": 682
+    },
+    {
+      "module": "display/VerdictPill.js",
+      "group": "display",
+      "exports": [
+        "VerdictPill"
+      ],
+      "bytes": 3848,
+      "gzip": 1602,
+      "css": 1449,
+      "cssGzip": 608
     },
     {
       "module": "feedback/Alert.js",

@@ -703,6 +703,9 @@
       "TreeList": {
         "replaces": []
       },
+      "VerdictPill": {
+        "replaces": []
+      },
       "Alert": {
         "replaces": []
       },
@@ -1590,6 +1593,7 @@
       "--accent-subtle",
       "--accent-subtle-border",
       "--accent-subtle-fg",
+      "--accent-text",
       "--accent-warm",
       "--avatar-bg",
       "--avatar-fg",
@@ -1990,6 +1994,7 @@
       "--accent-subtle": "color",
       "--accent-subtle-border": "color",
       "--accent-subtle-fg": "color",
+      "--accent-text": "color",
       "--accent-warm": "color",
       "--avatar-bg": "color",
       "--avatar-fg": "color",

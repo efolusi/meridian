@@ -128,6 +128,9 @@ files.set('icons/IconNames.d.ts', fs.readFileSync(path.join(ROOT, 'scripts', 'np
 // The language choice for site middleware (scripts/npm/lang.js): no React, no "use client", safe on the edge.
 files.set('lang.js', fs.readFileSync(path.join(ROOT, 'scripts', 'npm', 'lang.js'), 'utf8'));
 files.set('lang.d.ts', fs.readFileSync(path.join(ROOT, 'scripts', 'npm', 'lang.d.ts'), 'utf8'));
+// What a site serves to AI agents (scripts/npm/agent.js): robots, Link, Markdown, llms.txt, JSON-LD, skills index.
+files.set('agent.js', fs.readFileSync(path.join(ROOT, 'scripts', 'npm', 'agent.js'), 'utf8'));
+files.set('agent.d.ts', fs.readFileSync(path.join(ROOT, 'scripts', 'npm', 'agent.d.ts'), 'utf8'));
 for (const [rel, text] of glyphFiles(SVGS)) files.set(rel, text);
 // The icons are Lucide-derived, so their licence has to travel with them.
 files.set('assets/icons/LICENSE-Lucide.txt', fs.readFileSync(path.join(ICON_DIR, 'LICENSE-Lucide.txt'), 'utf8'));
@@ -274,6 +277,8 @@ files.set('package.json', JSON.stringify({
     './theme': { types: './browser/theme.d.ts', default: './browser/theme.js' },
     // The language choice for site middleware: no React, safe in server and edge code.
     './lang': { types: './lang.d.ts', default: './lang.js' },
+    // The agent readiness helpers: no React, safe in build scripts, Workers and middleware.
+    './agent': { types: './agent.d.ts', default: './agent.js' },
     // Plain scripts: no extension rewrite, so the files resolve as published.
     './browser/*': './browser/*',
     // Both spellings of a deep import must work. './*' alone appends the
