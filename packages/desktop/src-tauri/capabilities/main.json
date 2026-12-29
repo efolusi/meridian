@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "The main window gets no plugin permission: no shell, file, opener or clipboard access.",
+  "windows": ["main"],
+  "permissions": []
+}

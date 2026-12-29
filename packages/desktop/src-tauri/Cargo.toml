@@ -1,0 +1,22 @@
+[package]
+name = "meridian-desktop"
+version = "0.0.0"
+edition = "2021"
+publish = false
+description = "Meridian desktop shell: a Tauri 2 window with Meridian's tokens, parts and a guarded terminal view"
+license = "Apache-2.0"
+
+[build-dependencies]
+# Exact pins; the lock file is committed. A bump is its own change, at least 14 days after the crate's release.
+tauri-build = { version = "=2.8.1", features = [] }
+
+[dependencies]
+# custom-protocol serves web-dist/ from inside the binary; without it a debug build looks for a dev server.
+tauri = { version = "=2.13.1", features = ["custom-protocol"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true
