@@ -29,16 +29,26 @@ for (const group of fs.readdirSync(path.join(ROOT, 'components')).sort()) {
 
 const exported = new Set();
 for (const m of fs.readFileSync(path.join(DIST, 'index.js'), 'utf8').matchAll(/export \{([^}]*)\}/g)) {
-  for (const name of m[1].split(',')) exported.add(name.trim().split(/\s+as\s+/).pop());
+  for (const name of m[1].split(','))
+    exported.add(
+      name
+        .trim()
+        .split(/\s+as\s+/)
+        .pop(),
+    );
 }
 const llms = fs.readFileSync(path.join(ROOT, 'llms.txt'), 'utf8');
 for (const m of llms.matchAll(/import \{([^}]*)\} from '@efolusi\/meridian'/g)) {
-  for (const name of m[1].split(',').map((n) => n.trim()).filter(Boolean)) {
+  for (const name of m[1]
+    .split(',')
+    .map((n) => n.trim())
+    .filter(Boolean)) {
     if (!exported.has(name)) failures.push(`llms.txt imports ${name}, which index.js does not export`);
   }
 }
 for (const m of llms.matchAll(/@efolusi\/meridian\/([\w./-]+\.[a-z]+)/g)) {
-  if (!fs.existsSync(path.join(DIST, m[1]))) failures.push(`llms.txt names @efolusi/meridian/${m[1]}, which the package does not ship`);
+  if (!fs.existsSync(path.join(DIST, m[1])))
+    failures.push(`llms.txt names @efolusi/meridian/${m[1]}, which the package does not ship`);
 }
 
 const readme = fs.readFileSync(path.join(DIST, 'README.md'), 'utf8');
