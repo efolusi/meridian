@@ -21,7 +21,10 @@ function HeaderTools() {
     if (SiteHeaderTools) return undefined;
     const id = setInterval(() => {
       const found = dsTools();
-      if (found) { clearInterval(id); setTools(() => found); }
+      if (found) {
+        clearInterval(id);
+        setTools(() => found);
+      }
     }, 20);
     return () => clearInterval(id);
   }, [SiteHeaderTools]);

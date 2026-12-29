@@ -1,8 +1,8 @@
 {
   "totals": {
     "@efolusi/meridian": {
-      "bytes": 407929,
-      "gzip": 96511
+      "bytes": 410554,
+      "gzip": 97179
     },
     "icons/IconNames.js": {
       "bytes": 46319,
@@ -13,12 +13,12 @@
       "gzip": 13441
     },
     "dist/components.css": {
-      "bytes": 355805,
-      "gzip": 50637
+      "bytes": 360949,
+      "gzip": 51644
     },
     "_ds_bundle.js": {
-      "bytes": 1162089,
-      "gzip": 218395
+      "bytes": 1173378,
+      "gzip": 221213
     }
   },
   "modules": [
