@@ -3,6 +3,7 @@
 // ?lang=<code>: i18n.js takes the click and switches without a reload, and reads the parameter on a fresh load.
 const R = React;
 const NS = 'EfolusiDesignSystem_4ffc3d';
+const dsTools = () => (window[NS] && window[NS].SiteHeaderTools) || null;
 const currentLang = () => (document.documentElement.getAttribute('lang') === 'id' ? 'id' : 'en');
 
 function HeaderTools() {
@@ -13,7 +14,18 @@ function HeaderTools() {
     setLang(currentLang());
     return () => window.removeEventListener('ef:langchange', onChange);
   }, []);
-  const { SiteHeaderTools } = window[NS];
+  // ds-base.js adds _ds_bundle.js as an async script, so this file can render before the bundle sets window[NS].
+  // Wait for it and render then; reading window[NS] before that threw and left the header without its tools.
+  const [SiteHeaderTools, setTools] = R.useState(dsTools);
+  R.useEffect(() => {
+    if (SiteHeaderTools) return undefined;
+    const id = setInterval(() => {
+      const found = dsTools();
+      if (found) { clearInterval(id); setTools(() => found); }
+    }, 20);
+    return () => clearInterval(id);
+  }, [SiteHeaderTools]);
+  if (!SiteHeaderTools) return null;
   const other = lang === 'id' ? 'en' : 'id';
   return R.createElement(SiteHeaderTools, {
     lang,
