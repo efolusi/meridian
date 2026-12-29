@@ -15,6 +15,7 @@ const CSS = `
 .ef-promptsteps__other{flex:1;min-width:0;border:none;background:none;outline:none;font-family:var(--font-sans);font-size:var(--text-md);color:var(--text-primary);padding:0}
 .ef-promptsteps__other::placeholder{color:var(--text-muted)}
 .ef-promptsteps__opt--other:has(.ef-promptsteps__other:focus-visible){box-shadow:inset 0 0 0 2px var(--focus-ring-color)}
+.ef-promptsteps__other:focus-visible{box-shadow:none}
 .ef-promptsteps__foot{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-2) var(--space-3) var(--space-1);font-size:var(--text-xs);color:var(--text-muted)}
 .ef-promptsteps__back{display:inline-flex;align-items:center;gap:var(--space-1);border:none;background:none;cursor:pointer;padding:var(--space-0-5) var(--space-2);margin-inline-start:calc(-1 * var(--space-2));border-radius:var(--radius-sm);font-family:var(--font-sans);font-size:var(--text-xs);color:var(--text-muted);transition:color var(--dur-fast) var(--ease-enter),background-color var(--dur-fast) var(--ease-enter)}
 @media (hover:hover){.ef-promptsteps__back:hover{color:var(--text-primary)}}

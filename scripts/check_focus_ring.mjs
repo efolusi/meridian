@@ -10,7 +10,12 @@
 //   - no browser ring: the outline is never `auto`;
 //   - outside forced colours: a 2px gap and a 2px ring as a box-shadow, the ring 3:1 against the gap, and the ring or
 //     the gap 3:1 against the ground the element sits on (the gap is the card colour, so a toned card cannot swallow it);
-//   - in forced colours: a solid 2px outline in a colour that is not transparent (box-shadow is dropped there).
+//   - in forced colours: a solid 2px outline in a colour that is not transparent (box-shadow is dropped there);
+//   - exactly one ring: of the focused element, its descendants, three ancestors and their siblings, one element
+//     turns on an outline or box-shadow with the focus (in forced colours: one outline, in Highlight), and that ring's
+//     corner radius is the control's within 1px. A third page holds the parts whose wrapper rings the control too
+//     (Questionnaire choice, PromptComposer field and Send, RichComposer field, the Chart surface).
+// SHOTS also saves a picture per mode of each part on the third page.
 // Components come from _ds_bundle.js with React from node_modules, served by a route handler: no server, no network.
 // Optional argv[2] is an installed playwright entrypoint; EXECUTABLE_PATH picks the browser; SHOTS=<dir> saves a
 // picture per mode of the focus on the plain button, the page button and the link on the cocoa card.
@@ -195,6 +200,156 @@ const WRAPPED = [
   ['PromptSteps free text', '.ef-promptsteps__other', '.ef-promptsteps__opt--other', 'inset'],
 ];
 
+// The third page: parts where a wrapper rings the control as well (a :has or :focus-within rule), so two rings could
+// show at once. Chart gets a plain <svg class="recharts-surface" tabindex="0">, the stop Recharts' accessibility layer
+// renders; with no window.Recharts, ChartContainer renders its child as it is.
+function renderRings() {
+  const ns = window.EfolusiDesignSystem_4ffc3d;
+  const h = React.createElement;
+  const box = (w, ...k) => h('div', { style: { width: w, marginBottom: 24 } }, ...k);
+  ReactDOM.createRoot(document.getElementById('host')).render(
+    h(
+      'div',
+      null,
+      box(
+        420,
+        h(
+          ns.Questionnaire,
+          { items: [{ name: 'plan', choices: [{ value: 'team' }, { value: 'solo' }] }] },
+          h(
+            ns.QuestionnaireItem,
+            { name: 'plan' },
+            h(ns.QuestionnaireTitle, null, 'Which plan?'),
+            h(
+              ns.QuestionnaireChoices,
+              null,
+              h(ns.QuestionnaireChoice, { value: 'team', 'data-name': 'Questionnaire choice' }, 'Team'),
+              h(ns.QuestionnaireChoice, { value: 'solo' }, 'Solo'),
+            ),
+          ),
+        ),
+      ),
+      box(480, h(ns.PromptComposer, { defaultValue: 'Draft the note', onSend: () => {}, 'aria-label': 'Prompt' })),
+      box(480, h(ns.RichComposer, { placeholder: 'Ask', onSubmit: () => {} })),
+      box(
+        320,
+        h(
+          ns.ChartContainer,
+          { config: {} },
+          h('svg', { className: 'recharts-surface', tabIndex: 0, width: 320, height: 180, role: 'application' }),
+        ),
+      ),
+    ),
+  );
+}
+// [name, the element that takes the focus]; each is reached by Tab and must show exactly one ring.
+const RINGS = [
+  ['Questionnaire choice', '.ef-questionnaire__choice input'],
+  ['PromptComposer field', '.ef-composer__input'],
+  ['PromptComposer Send', '.ef-composer__send'],
+  ['RichComposer field', '.ef-richcomposer__input'],
+  ['Chart surface', '.ef-chart .recharts-surface'],
+];
+
+// Counts the rings around the focused element. A ring is an outline or a box-shadow that the focus turns on: the
+// element, its descendants, three ancestors and the siblings of each (a :has rule) are read focused and again with
+// the focus taken away, and each one whose outline or box-shadow differs draws a ring. Then the focus goes back.
+// For each ring it also reads the corner radius of the ring's element and of the control it rings (the element with a
+// visible border or fill whose box matches the ring's within 2px), and the outline colour against Highlight.
+async function ringsAround() {
+  const el = document.activeElement;
+  const set = new Set([el, ...el.querySelectorAll('*')]);
+  for (let p = el, i = 0; p && i <= 3; p = p.parentElement, i += 1) {
+    set.add(p);
+    for (const s of p.parentElement?.children || []) set.add(s);
+  }
+  const list = [...set].filter((n) => n !== document.body && n !== document.documentElement);
+  const read = () =>
+    list.map((n) => {
+      const cs = getComputedStyle(n);
+      const outline =
+        cs.outlineStyle !== 'none' &&
+        cs.outlineStyle !== 'hidden' &&
+        parseFloat(cs.outlineWidth) > 0 &&
+        !/rgba\([^)]*,\s*0\)|transparent/.test(cs.outlineColor);
+      return { outline, outlineColor: cs.outlineColor, shadow: cs.boxShadow };
+    });
+  const settle = async () => {
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    await Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {})));
+  };
+  await settle();
+  const on = read();
+  el.blur();
+  await settle();
+  const off = read();
+  el.focus({ focusVisible: true });
+  await settle();
+  const probe = document.createElement('i');
+  probe.style.color = 'Highlight';
+  document.body.append(probe);
+  const highlight = getComputedStyle(probe).color;
+  probe.remove();
+  const visibleBox = (n) => {
+    const cs = getComputedStyle(n);
+    return parseFloat(cs.borderTopWidth) > 0 || !/rgba\([^)]*,\s*0\)|transparent/.test(cs.backgroundColor);
+  };
+  const label = (n) =>
+    n === el
+      ? 'the focused element'
+      : `${n.tagName.toLowerCase()}${n.className && typeof n.className === 'string' ? '.' + n.className.trim().split(/\s+/).join('.') : ''}`;
+  const rings = [];
+  list.forEach((n, i) => {
+    const outline = on[i].outline && !off[i].outline;
+    const shadow = on[i].shadow !== off[i].shadow && on[i].shadow !== 'none';
+    if (!outline && !shadow) return;
+    const r = n.getBoundingClientRect();
+    const control = [n, ...n.querySelectorAll('*')].find((c) => {
+      const q = c.getBoundingClientRect();
+      return (
+        (c === n || c.contains(el)) &&
+        visibleBox(c) &&
+        Math.abs(q.x - r.x) <= 2 &&
+        Math.abs(q.y - r.y) <= 2 &&
+        Math.abs(q.width - r.width) <= 2 &&
+        Math.abs(q.height - r.height) <= 2
+      );
+    });
+    rings.push({
+      on: label(n),
+      outline,
+      shadow,
+      highlight: outline && on[i].outlineColor === highlight,
+      radius: parseFloat(getComputedStyle(n).borderTopLeftRadius) || 0,
+      controlRadius: control ? parseFloat(getComputedStyle(control).borderTopLeftRadius) || 0 : null,
+      control: control ? label(control) : null,
+    });
+  });
+  return rings;
+}
+// The one-ring rule: exactly one element rings the focus, and its corners follow the control's within 1px; in forced
+// colours that ring is one outline in Highlight.
+function oneRing(mode, name, rings) {
+  const out = [];
+  const where = rings.map(
+    (r) => `${r.on} (${[r.outline && 'outline', r.shadow && 'box-shadow'].filter(Boolean).join(' and ')})`,
+  );
+  if (mode.forced) {
+    const outlines = rings.filter((r) => r.outline);
+    if (outlines.length !== 1 || !outlines[0].highlight)
+      out.push(
+        `${mode.name}: ${name} shows ${outlines.length} outlines, not exactly one in Highlight (${where.join('; ') || 'none'})`,
+      );
+  } else if (rings.length !== 1)
+    out.push(`${mode.name}: ${name} shows ${rings.length} rings, not one (${where.join('; ') || 'none'})`);
+  for (const r of rings)
+    if (r.controlRadius != null && Math.abs(r.radius - r.controlRadius) > 1)
+      out.push(
+        `${mode.name}: ${name} ring on ${r.on} has a ${r.radius}px corner, the control ${r.control} has ${r.controlRadius}px`,
+      );
+  return out;
+}
+
 // Reads the focused element: its outline, its box-shadow parts and the colour of the ground behind it.
 function readFocused() {
   const el = document.activeElement;
@@ -313,6 +468,7 @@ try {
       const f = await page.evaluate(readFocused);
       if (f.name === 'BODY' || seen.some((s) => s.name === f.name)) break;
       seen.push(f);
+      failures.push(...oneRing(mode, f.name, await page.evaluate(ringsAround)));
       if (process.env.SHOTS && ['plain button', 'Button page', 'link on cocoa'].includes(f.name)) {
         await mkdir(process.env.SHOTS, { recursive: true });
         const box = await page.evaluate(() => {
@@ -424,6 +580,7 @@ try {
       }
       await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))));
       checkRing(name, await ringOf(ringSel), kind);
+      failures.push(...oneRing(mode, name, await page.evaluate(ringsAround)));
     }
     let atTrigger = false;
     for (let i = 0; i < 30 && !atTrigger; i += 1) {
@@ -437,6 +594,42 @@ try {
       await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))));
       checkRing('Dialog panel with no control', await ringOf('.ef-dialog__content'), 'ring');
     }
+    // The third page: parts whose wrapper also rings the control. Each must show exactly one ring.
+    await page.goto(`${ORIGIN}/`);
+    await page.evaluate(() => document.getElementById('plain').remove());
+    await page.evaluate(renderRings);
+    await page.waitForFunction(() => document.querySelector('.ef-chart .recharts-surface'));
+    for (const [name, sel] of RINGS) {
+      let found = false;
+      for (let i = 0; i < 30 && !found; i += 1) {
+        await page.keyboard.press('Tab');
+        found = await page.evaluate((s) => document.activeElement.matches(s), sel);
+      }
+      checked += 1;
+      if (!found) {
+        failures.push(`${mode.name}: ${name} was not reached by Tab`);
+        continue;
+      }
+      const rings = await page.evaluate(ringsAround);
+      failures.push(...oneRing(mode, name, rings));
+      if (process.env.SHOTS) {
+        await mkdir(process.env.SHOTS, { recursive: true });
+        const box = await page.evaluate((s) => {
+          const r = (document.activeElement.closest(s) || document.activeElement).getBoundingClientRect();
+          return { x: r.x, y: r.y + window.scrollY, width: r.width, height: r.height };
+        }, '.ef-questionnaire__choice, .ef-composer, .ef-richcomposer, .ef-chart');
+        await page.screenshot({
+          path: path.join(process.env.SHOTS, `ring-${mode.name.replace(/ /g, '-')}-${name.replace(/ /g, '-')}.png`),
+          fullPage: true,
+          clip: {
+            x: Math.max(0, box.x - 16),
+            y: Math.max(0, box.y - 16),
+            width: box.width + 32,
+            height: box.height + 32,
+          },
+        });
+      }
+    }
     await ctx.close();
   }
 } finally {
@@ -448,5 +641,5 @@ if (failures.length) {
   assert.fail(`focus ring: ${failures.length} of ${checked} focus stops failed`);
 }
 console.log(
-  `focus ring: ${checked} focus stops passed in a real browser (${EXPECTED.length} elements, ${WRAPPED.length} fields with the ring on their group or row, a Dialog panel; light, dark, more contrast light and dark, forced colours)`,
+  `focus ring: ${checked} focus stops passed in a real browser (${EXPECTED.length} elements, ${WRAPPED.length} fields with the ring on their group or row, a Dialog panel, ${RINGS.length} parts whose wrapper also rings; exactly one ring each; light, dark, more contrast light and dark, forced colours)`,
 );
