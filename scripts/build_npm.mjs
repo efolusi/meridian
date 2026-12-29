@@ -100,7 +100,7 @@ const files = new Map(); // dist-relative path -> contents
 
 for (const { group, name } of sources()) {
   files.set(`${group}/${name}.js`, compile(`components/${group}/${name}.jsx`));
-  for (const [ext, target] of [['.d.ts', `${group}/${name}.d.ts`]]) {
+  for (const [ext, target] of [['.d.ts', `${group}/${name}.d.ts`], ['.prompt.md', `${group}/${name}.prompt.md`]]) {
     const p = path.join(ROOT, 'components', group, name + ext);
     if (fs.existsSync(p)) files.set(target, fs.readFileSync(p, 'utf8'));
   }
@@ -264,6 +264,8 @@ files.set('package.json', JSON.stringify({
     // Explicit because the './*' pattern appends .js to anything else.
     './tokens.json': './tokens.json',
     './tailwind.preset.cjs': './tailwind.preset.cjs',
+    // The usage guide of each component (<group>/<Name>.prompt.md), as published.
+    './*.prompt.md': './*.prompt.md',
     // Without this the './*' pattern rewrites asset subpaths to a '.js' that
     // does not exist, so an explicit font or licence import fails.
     './assets/*': './assets/*',
@@ -294,6 +296,9 @@ files.set('package.json', JSON.stringify({
 files.set('README.md',
   `# @efolusi/meridian\n\n` +
   `The npm build of [Meridian](https://meridian.efolusi.com). Import the stylesheet once, then components as you need them.\n\n` +
+  '```sh\n' +
+  `npm install @efolusi/meridian\n` +
+  '```\n\n' +
   '```js\n' +
   `import '@efolusi/meridian/styles.css';\n` +
   `import { Button, Field, FieldLabel, Input } from '@efolusi/meridian';\n` +
@@ -307,7 +312,9 @@ files.set('README.md',
   `<Button iconLeft={checkGlyph}>Save</Button>;\n` +
   '```\n\n' +
   `To keep icon names (\`iconLeft="check"\`), put \`<IconNames>\` from \`@efolusi/meridian/icons/IconNames.js\` around the app once. A site with its own base and no component imports \`@efolusi/meridian/tokens.css\`.\n\n` +
-  `\`react\` and \`react-dom\` are peer dependencies. Full docs, live demos and the zero-build CDN path: https://meridian.efolusi.com\n`);
+  `\`react\` and \`react-dom\` 18 or later are peer dependencies. The package also installs \`recharts\`, which \`data/Chart\` imports, and \`es-toolkit\` 1.53.1 or later as a version floor for \`recharts\`. Each component ships its usage guide beside it (\`forms/Button.prompt.md\`), and the Tailwind preset is \`@efolusi/meridian/tailwind.preset.cjs\`.\n\n` +
+  `Full docs, live demos and the zero-build CDN path: https://meridian.efolusi.com. Changes in each release: [CHANGELOG.md](https://github.com/efolusi/meridian/blob/main/CHANGELOG.md).\n\n` +
+  `Licence: Apache-2.0 (\`LICENSE\`). The fonts and icons it carries keep their own licences (\`THIRD_PARTY_NOTICES.md\`).\n`);
 
 if (CHECK) {
   let stale = [];

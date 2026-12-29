@@ -1,6 +1,6 @@
 # Meridian
 
-> Meridian is a general-purpose open-source design system by Efolusi: 143 accessible React components, 399 design tokens (light, dark, compact), blocks, charts, and full example apps, served browser-native with zero build step. Apache-2.0 licensed.
+> Meridian is a general-purpose open-source design system by Efolusi: 143 accessible React components, 417 design tokens (light, dark, compact), blocks, charts, and full example apps, served browser-native with zero build step. Apache-2.0 licensed.
 
 Live docs: https://meridian.efolusi.com · Source: https://github.com/efolusi/meridian · License: Apache-2.0
 
@@ -15,12 +15,12 @@ The layout is Meridian's own, organized by purpose: /site is the docs website; /
 - /styles.css: stylesheet entry (imports /tokens/*)
 - /_ds_bundle.js: compiled component bundle (all components on one global namespace)
 - /_ds_manifest.json: machine-readable manifest of components, tokens, cards
-- /tokens.json: design tokens in DTCG format (Style Dictionary / Figma Variables); /tailwind.preset.js: Tailwind preset
+- /tokens.json: design tokens in DTCG format (Style Dictionary / Figma Variables); /tailwind.preset.js: Tailwind preset (the npm package ships it as @efolusi/meridian/tailwind.preset.cjs)
 - /site/registry.json: machine-readable registry index; per-item install files in /site/registry/
 
 ## Components
 
-133 components in /components/<group>/ across 13 groups: forms, display, navigation, feedback, data, overlay, ai, code, files, dates, finance, icons, marketing.
+143 components in /components/<group>/ across 13 groups: forms, display, navigation, feedback, data, overlay, ai, code, files, dates, finance, icons, marketing.
 
 Every component ships three per-component flat files (plus a shared per-group specimen card HTML):
 
@@ -44,7 +44,7 @@ Or install from npm for bundler projects (Vite, Next, Remix). It ships ESM modul
     npm install @efolusi/meridian
 
     import '@efolusi/meridian/styles.css';
-    import { Button, FormField } from '@efolusi/meridian';
+    import { Button, Field, FieldLabel, Input } from '@efolusi/meridian';
 
 Or copy single components into a project as editable source. The CLI writes the component, its types and usage notes, and every Meridian item it imports, then prints the npm packages to install:
 
