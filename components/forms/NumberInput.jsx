@@ -16,7 +16,7 @@ const CSS = `
 .ef-number.ef-number--invalid:focus-within{border-color:var(--status-danger-solid);box-shadow:var(--focus-ring-field-danger)}
 .ef-number--disabled{background:var(--surface-subtle)}
 .ef-number__el{flex:1;min-width:0;border:none;background:transparent;color:var(--text-primary);font-family:var(--font-sans);font-variant-numeric:tabular-nums}
-.ef-number__el:focus{outline:none}
+.ef-number__el:focus{outline:none;box-shadow:none}
 .ef-number__el::placeholder{color:var(--text-muted)}
 .ef-number__el:disabled{color:var(--text-muted);cursor:not-allowed}
 .ef-number--sm .ef-number__el{height:calc(var(--control-h-sm) - 2px);padding:0 var(--space-3);font-size:var(--text-sm)}

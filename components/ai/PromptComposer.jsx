@@ -7,7 +7,9 @@ import { arrowUpRightGlyph, micGlyph, paperclipGlyph, squareGlyph } from '../run
 const CSS = `
 .ef-composer__attach{display:flex;gap:var(--space-2);flex-wrap:wrap;padding:10px 12px 0}.ef-composer__send-icon{transform:rotate(-45deg)}
 .ef-composer{display:flex;flex-direction:column;background:var(--surface-card);border:1px solid var(--border-strong);border-radius:var(--radius-lg);transition:border-color var(--dur-fast) var(--ease-enter),box-shadow var(--dur-fast) var(--ease-enter)}
-.ef-composer:focus-within{border-color:var(--accent-edge);box-shadow:var(--focus-ring)}
+/* The composer rings its field; the field draws none, and Send and the other buttons ring themselves. */
+.ef-composer:has(.ef-composer__input:focus-visible){border-color:var(--accent-edge);box-shadow:var(--focus-ring)}
+.ef-composer__input:focus-visible{box-shadow:none}
 .ef-composer__input{border:none;background:none;resize:none;padding:var(--space-4) var(--space-4) var(--space-2);font-family:var(--font-sans);font-size:var(--text-md);line-height:1.5;color:var(--text-primary);outline:none;min-height:24px}
 .ef-composer__input::placeholder{color:var(--text-muted)}
 .ef-composer__bar{display:flex;align-items:center;gap:var(--space-0-5);padding:var(--space-2) var(--space-2) var(--space-2)}

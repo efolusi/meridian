@@ -1,8 +1,8 @@
 {
   "totals": {
     "@efolusi/meridian": {
-      "bytes": 410554,
-      "gzip": 97179
+      "bytes": 407929,
+      "gzip": 96511
     },
     "icons/IconNames.js": {
       "bytes": 46319,
@@ -13,12 +13,12 @@
       "gzip": 13441
     },
     "dist/components.css": {
-      "bytes": 360949,
-      "gzip": 51644
+      "bytes": 356530,
+      "gzip": 50797
     },
     "_ds_bundle.js": {
-      "bytes": 1173378,
-      "gzip": 221213
+      "bytes": 1162814,
+      "gzip": 218617
     }
   },
   "modules": [
@@ -200,8 +200,8 @@
       ],
       "bytes": 5621,
       "gzip": 2110,
-      "css": 4097,
-      "cssGzip": 1002
+      "css": 4280,
+      "cssGzip": 1079
     },
     {
       "module": "ai/PromptSteps.js",
@@ -211,8 +211,8 @@
       ],
       "bytes": 5566,
       "gzip": 2245,
-      "css": 2785,
-      "cssGzip": 755
+      "css": 2839,
+      "cssGzip": 765
     },
     {
       "module": "ai/Reasoning.js",
@@ -233,8 +233,8 @@
       ],
       "bytes": 6696,
       "gzip": 2892,
-      "css": 3537,
-      "cssGzip": 1025
+      "css": 3728,
+      "cssGzip": 1102
     },
     {
       "module": "ai/Sandbox.js",
@@ -447,8 +447,8 @@
       ],
       "bytes": 4392,
       "gzip": 1739,
-      "css": 2259,
-      "cssGzip": 782
+      "css": 2331,
+      "cssGzip": 790
     },
     {
       "module": "data/DonutChart.js",
@@ -1117,8 +1117,8 @@
       ],
       "bytes": 17385,
       "gzip": 5774,
-      "css": 10313,
-      "cssGzip": 2144
+      "css": 10329,
+      "cssGzip": 2148
     },
     {
       "module": "forms/Field.js",
@@ -1175,8 +1175,8 @@
       ],
       "bytes": 2246,
       "gzip": 777,
-      "css": 4968,
-      "cssGzip": 1348
+      "css": 4984,
+      "cssGzip": 1352
     },
     {
       "module": "forms/InputOTP.js",
@@ -1224,8 +1224,8 @@
       ],
       "bytes": 7099,
       "gzip": 2891,
-      "css": 5306,
-      "cssGzip": 1324
+      "css": 5322,
+      "cssGzip": 1327
     },
     {
       "module": "forms/Questionnaire.js",
@@ -1248,8 +1248,8 @@
       ],
       "bytes": 7556,
       "gzip": 2520,
-      "css": 3171,
-      "cssGzip": 857
+      "css": 3364,
+      "cssGzip": 940
     },
     {
       "module": "forms/Radio.js",
@@ -1480,21 +1480,10 @@
       "exports": [
         "SiteHeader"
       ],
-      "bytes": 19408,
-      "gzip": 6345,
-      "css": 25053,
-      "cssGzip": 5756
-    },
-    {
-      "module": "marketing/SiteHeaderTools.js",
-      "group": "marketing",
-      "exports": [
-        "SiteHeaderTools"
-      ],
-      "bytes": 14159,
-      "gzip": 4926,
-      "css": 17792,
-      "cssGzip": 4158
+      "bytes": 13537,
+      "gzip": 4699,
+      "css": 8452,
+      "cssGzip": 1996
     },
     {
       "module": "marketing/Stage.js",
@@ -1513,10 +1502,10 @@
       "exports": [
         "ThemeToggle"
       ],
-      "bytes": 6269,
-      "gzip": 2719,
-      "css": 2347,
-      "cssGzip": 717
+      "bytes": 6107,
+      "gzip": 2672,
+      "css": 997,
+      "cssGzip": 439
     },
     {
       "module": "marketing/Thread.js",
@@ -1649,8 +1638,8 @@
       ],
       "bytes": 32547,
       "gzip": 10012,
-      "css": 26136,
-      "cssGzip": 4806
+      "css": 24786,
+      "cssGzip": 4681
     },
     {
       "module": "navigation/Sidebar.js",
