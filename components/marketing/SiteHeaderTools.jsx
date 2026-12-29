@@ -1,0 +1,120 @@
+'use client';
+import React from 'react';
+import { injectEfCss, renderLink, safeHref } from '../runtime/runtime.jsx';
+import { ThemeToggle } from './ThemeToggle.jsx';
+import { Button } from '../forms/Button.jsx';
+import { Icon } from '../icons/Icon.jsx';
+import { downloadGlyph, githubGlyph, globeGlyph } from '../runtime/glyphs.jsx';
+
+// The tools of every Efolusi site header, always in this order: the language button, the theme button, GitHub, an
+// account action (such as Sign in), the one primary action. Each is given as data, so every site draws the same controls at the same size: boxed, 44px high
+// (--tap-min) at any pointer and density. The language button shows the code of the language it switches to; its
+// full name is the tooltip (shown on hover and on keyboard focus, which title is not), and the accessible name ends with the visible code (`Bahasa Indonesia (ID)`), as the
+// LanguageSwitch does, so a voice user can say "click ID".
+const CSS = `
+.ef-header-tools{display:flex;align-items:center;gap:var(--space-2);min-width:0}
+.ef-header-tools .ef-header-tools__button{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-1-5);flex:none;position:relative;box-sizing:border-box;width:auto;min-width:var(--tap-min);height:var(--tap-min);padding:0 var(--space-2-5);border:1px solid var(--border-control);border-radius:var(--radius-md);background:transparent;color:var(--text-secondary);font-family:var(--font-sans);font-size:var(--text-sm);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-wide);line-height:1;text-decoration:none;cursor:pointer;transition:background var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter)}
+.ef-header-tools .ef-header-tools__button:is(.ef-theme-toggle,.ef-header-tools__github){width:var(--tap-min);padding:0}
+@media (hover:hover){.ef-header-tools .ef-header-tools__button:hover{background:var(--surface-sunken);color:var(--text-primary)}}
+.ef-header-tools .ef-header-tools__button:active{background:var(--state-pressed);color:var(--text-primary)}
+.ef-header-tools .ef-header-tools__button:focus-visible{outline:2px solid transparent;box-shadow:var(--focus-ring)}
+/* The two actions may shrink, so a long label wraps inside its button instead of pushing the bar wider. */
+.ef-header-tools :is(.ef-header-tools__account,.ef-header-tools__primary){flex:0 1 auto;min-width:0;min-height:var(--tap-min)}
+/* The download action: 16px side padding (its icon is drawn at 20px), as the header standard says. */
+.ef-header-tools__primary.ef-btn{padding-inline:var(--space-4)}
+.ef-header-tools .ef-header-tools__tip{position:absolute;inset-block-start:calc(100% + var(--space-1-5));inset-inline-start:50%;z-index:var(--z-tooltip);translate:-50% 0;padding:var(--space-1) var(--space-2);border-radius:var(--radius-sm);background:var(--surface-inverse);color:var(--text-inverse);font-size:var(--text-xs);font-weight:var(--weight-medium);letter-spacing:normal;line-height:var(--leading-tight);white-space:nowrap;pointer-events:none;display:none}
+/* Hidden tooltips take no room, so one near the page edge never makes the page scroll sideways. */
+@media (hover:hover){.ef-header-tools .ef-header-tools__button:hover>.ef-header-tools__tip{display:block}}
+.ef-header-tools .ef-header-tools__button:focus-visible>.ef-header-tools__tip{display:block}
+@media (prefers-reduced-motion:reduce){.ef-header-tools .ef-header-tools__button{transition:none}}
+`;
+
+// Each language spelled in itself; another code falls back to Intl, then to the code.
+const OWN_NAMES = { en: 'English', id: 'Bahasa Indonesia' };
+function ownName(code) {
+  if (OWN_NAMES[code]) return OWN_NAMES[code];
+  try {
+    const spelled = new Intl.DisplayNames([code], { type: 'language' }).of(code);
+    if (spelled && spelled !== code) return spelled.charAt(0).toLocaleUpperCase(code) + spelled.slice(1);
+  } catch {
+    /* an unknown code: the code stands in */
+  }
+  return code.toUpperCase();
+}
+
+/** The account or the primary action as a large Button link: secondary for the account, primary for the main action. A router's
+ *  link draws it when one is given and the address is kept. */
+export function headerAction(action, { variant, className, linkComponent, key }) {
+  const href = safeHref(action.href, { tel: true });
+  // The primary action is the site's download: the header standard draws it with the download icon before its label.
+  const label =
+    variant === 'primary' ? (
+      <>
+        <Icon name={downloadGlyph} size={20} aria-hidden="true" />
+        {action.label}
+      </>
+    ) : (
+      action.label
+    );
+  // A router's link draws the anchor (asChild); otherwise the Button is the anchor itself.
+  const routed = Boolean(linkComponent) && href !== undefined;
+  const link = routed ? { asChild: true } : { href };
+  return (
+    <Button key={key} size="lg" variant={variant} className={className} {...link}>
+      {routed ? renderLink(linkComponent, { href }, label) : label}
+    </Button>
+  );
+}
+
+export const SiteHeaderTools = React.forwardRef(function SiteHeaderTools(
+  { language, github, account, primary, lang = 'en', linkComponent, className, ...rest },
+  ref,
+) {
+  injectEfCss('ef-css-header-tools', CSS);
+  const languageHref = language ? safeHref(language.href) : undefined;
+  const githubHref = safeHref(github);
+  const name = language ? language.name || ownName(language.code) : null;
+  return (
+    <div
+      {...rest}
+      ref={ref}
+      data-slot="header-tools"
+      data-wrap-buttons=""
+      className={`ef-header-tools${className ? ` ${className}` : ''}`}
+    >
+      {language ? (
+        <a
+          className="ef-header-tools__button ef-header-tools__language"
+          data-slot="header-language"
+          href={languageHref}
+          hrefLang={language.code}
+          lang={language.code}
+          aria-label={`${name} (${language.code.toUpperCase()})`}
+        >
+          <Icon name={globeGlyph} size={20} aria-hidden="true" />
+          <span className="ef-header-tools__code" aria-hidden="true">
+            {language.code.toUpperCase()}
+          </span>
+          <span className="ef-header-tools__tip" aria-hidden="true">
+            {name}
+          </span>
+        </a>
+      ) : null}
+      <ThemeToggle lang={lang} className="ef-header-tools__button" />
+      {github ? (
+        <a className="ef-header-tools__button ef-header-tools__github" href={githubHref} aria-label="GitHub">
+          <Icon name={githubGlyph} size={20} aria-hidden="true" />
+          <span className="ef-header-tools__tip" aria-hidden="true">
+            GitHub
+          </span>
+        </a>
+      ) : null}
+      {account
+        ? headerAction(account, { variant: 'secondary', className: 'ef-header-tools__account', linkComponent })
+        : null}
+      {primary
+        ? headerAction(primary, { variant: 'primary', className: 'ef-header-tools__primary', linkComponent })
+        : null}
+    </div>
+  );
+});

@@ -170,7 +170,7 @@ brand.md says 22px for all overlays; popovers, menus, hover cards and toasts tak
 
 ## Components and states
 
-143 components and one shared runtime file under `components/`, in 13 groups (ai, code, data, dates, display, feedback, files, finance, forms, icons, marketing, navigation, overlay). Each component ships `.jsx`, `.d.ts`, `.prompt.md` and a specimen in its group card.
+144 components and one shared runtime file under `components/`, in 13 groups (ai, code, data, dates, display, feedback, files, finance, forms, icons, marketing, navigation, overlay). Each component ships `.jsx`, `.d.ts`, `.prompt.md` and a specimen in its group card.
 
 **Variant axes:** `variant` (visual style), `size` (scale), `tone` (semantic colour). The values a component takes are the unions in its own `.d.ts`; this file holds no per-component list of them (`tests/props-one-source.test.mjs` fails a `size` or `tone` list written here). Component data keeps its own name: Toast `type`, Terminal line `type`, FileTile `kind`. Never `color` for a visual axis. A numeric `size` means pixels. Button variants: `default`, `primary`, `secondary`, `ghost`, `link`, `danger`, `brand`, `band`. One primary action per view; never two ink buttons side by side.
 
@@ -229,7 +229,7 @@ The viewport scale is four named steps. `scripts/breakpoints.mjs` is the source,
 | md | 768px | A tablet in portrait: `Sidebar` becomes a sheet, text controls are 16px below it |
 | lg | 1024px | A small laptop |
 
-Own edges that predate the scale keep their width, with the reason in `guidelines/breakpoints.md`: `Alert` 559, `Toast` 599, `AlertDialog` 520, `Hero` 640, `SiteFooter` 640, `SiteHeader` 860, `TabBar` 719 and 720, the landing page and the shared 404 page.
+Own edges that predate the scale keep their width, with the reason in `guidelines/breakpoints.md`: `Alert` 559, `Toast` 599, `AlertDialog` 520, `Hero` 640, `SiteFooter` 640, `SiteHeader` 859 (and each live site's own fold in `site-header-folds/`), `TabBar` 719 and 720, the landing page and the shared 404 page.
 
 - **Touch:** on a coarse pointer every control up to `--control-h-lg` is 44px (`--tap-min`). Hover fills and reveals sit inside `@media (hover: hover)` (`tests/hover-reveal-touch.test.mjs` for the five hover reveals).
 - **Type:** page and hero titles scale with `clamp()` between two `--text-*` steps; on a phone only text controls change size (16px below 768px).

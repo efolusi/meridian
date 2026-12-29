@@ -8,7 +8,7 @@
 [data-theme="dark"] .meridian-lockup--light{display:none}
 [data-theme="dark"] .meridian-lockup--dark{display:block}
 .site-nav::-webkit-scrollbar{display:none}
-.site-search{width:220px;height:36px}
+.site-search{width:220px;height:44px}
 /* A two-column page grid shrinks with its container at every width (MD250): without min-width:0 a `1fr` track never goes below its widest card (454px and 478px on Charts), so 901 to 977px scrolled sideways. */
 .grid-2>*{min-width:0}
 @media (max-width:1080px){
@@ -28,7 +28,7 @@
 }
 @media (max-width:760px){
 .hide-sm{display:none!important}
-.site-search{width:36px!important;justify-content:center!important;padding:0!important;border-color:var(--border-strong)!important;background:transparent!important}
+.site-search{width:44px!important;justify-content:center!important;padding:0!important;border-color:var(--border-strong)!important;background:transparent!important}
 .site-search .site-search-label,.site-search .site-search-kbd{display:none}
 .grid-3,.grid-4{grid-template-columns:1fr!important}
 .stack-sm{flex-direction:column!important;align-items:stretch!important}
@@ -41,7 +41,7 @@
 }
 /* Header menu (≤1080px) and sidebar drawers (≤900px) — native details/summary */
 .site-menu{display:none;position:relative}
-.site-menu>summary{list-style:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid var(--border-strong);border-radius:var(--press-radius,var(--radius-sm));cursor:pointer;color:var(--text-primary);background:transparent}
+.site-menu>summary{list-style:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--border-strong);border-radius:var(--radius-md);cursor:pointer;color:var(--text-primary);background:transparent}
 .site-menu>summary::-webkit-details-marker{display:none}
 .site-menu>summary:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .site-menu[open]>summary{background:var(--surface-sunken)}
@@ -72,38 +72,11 @@
 .side-drawer{display:block;margin:0 0 20px}
 }
 
-/* Header control consistency: 36px hamburger, search, GitHub, and theme toggle */
-.site-theme,.site-gh{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid var(--border-strong);border-radius:var(--press-radius,var(--radius-sm));background:transparent;color:var(--text-secondary);cursor:pointer;flex:none;text-decoration:none}
-.site-lang{display:inline-flex;align-items:center;justify-content:center;height:36px;min-width:36px;padding:0 8px;border:1px solid var(--border-strong);border-radius:var(--press-radius,var(--radius-sm));background:transparent;color:var(--text-secondary);cursor:pointer;flex:none;font-family:var(--font-mono);font-size:12px;font-weight:600;letter-spacing:0.02em}
-.site-lang:hover{color:var(--text-primary);background:var(--surface-sunken)}
-.site-lang:focus-visible{outline:none;box-shadow:var(--focus-ring)}
-.site-theme:focus-visible,.site-gh:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+/* Header controls: the menu and the search are 44px like the header tools (SiteHeaderTools: language, theme, GitHub,
+   Install). Below 760px GitHub and Install leave the bar; the menu lists both. */
 .site-search:focus-visible{outline:none;box-shadow:var(--focus-ring)}
-.site-theme .icon-moon{display:none}
-[data-theme="dark"] .site-theme .icon-sun{display:none}
-[data-theme="dark"] .site-theme .icon-moon{display:block}
-.site-theme .icon-monitor{display:none}
-.site-theme[data-preference="system"] .icon-monitor{display:block}
-.site-theme[data-preference="system"] .icon-sun,.site-theme[data-preference="system"] .icon-moon{display:none}
-
-/* Touch pointers get the design system's own minimum target instead of the
-   36px mouse geometry. --tap-min ships in tokens/spacing.css; the fallback
-   keeps this file standalone if the docs chrome is ever served without it. */
-@media (pointer: coarse) {
-  .site-menu > summary,
-  .site-theme,
-  .site-gh,
-  .site-lang,
-  .site-search {
-    min-width: var(--tap-min, 44px);
-    height: var(--tap-min, 44px);
-  }
-
-  .site-menu > summary,
-  .site-theme,
-  .site-gh {
-    width: var(--tap-min, 44px);
-  }
+@media (max-width:760px){
+.site-top .ef-header-tools__github,.site-top .ef-header-tools__primary{display:none}
 }
 
 /* Skip link: the first focusable element on every page. Clipped rather than
@@ -131,12 +104,15 @@
 }
 
 /* 320px phones (MD243), last in the file so it wins over the earlier header rules at the same weight. At 400px and below the logo, the four header controls and the hero pair stop fitting a row: the page was 340px wide at 320.
-   The header keeps every control and tightens (logo 96px, 12px edges, 4px between controls: 316px of a 320px bar with 44px touch
-   targets) and the open menu hangs from the bar's right edge, not from its button; the hero pair stacks to one width, like the Hero block's pair (MD147). */
+   The header keeps the menu, the search, the language and the theme button and tightens (logo 88px, 10px edges, 4px between
+   controls, a 50px language button: 310px of a 320px bar with 44px targets) and the open menu hangs from the bar's right edge, not
+   from its button; the hero pair stacks to one width, like the Hero block's pair. */
 @media (max-width:400px){
-.site-top{padding:0 12px!important;gap:8px!important}
+.site-top{padding:0 10px!important;gap:8px!important}
 .site-top>div:last-child{gap:var(--space-1)!important}
-.meridian-lockup{width:96px}
+.site-top .ef-header-tools{gap:var(--space-1)}
+.site-top .ef-header-tools .ef-header-tools__language{gap:var(--space-1);padding:0 var(--space-1-5)}
+.meridian-lockup{width:88px}
 .site-menu{position:static}
 .site-menu__panel{right:12px;min-width:min(190px,calc(100vw - 24px))}
 .hero-actions{flex-direction:column;align-items:stretch}

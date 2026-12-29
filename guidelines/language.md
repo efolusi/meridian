@@ -58,6 +58,7 @@ export function middleware(request) {
   const res = NextResponse.next();
   // The English page at / depends on the cookie and the browser language: keep a shared cache from serving it to an id reader.
   res.headers.set('Vary', 'Cookie, Accept-Language');
+  res.headers.set('Cache-Control', 'private, no-cache');
   if (source !== 'cookie') res.headers.append('Set-Cookie', languageCookie('en'));
   return res;
 }
