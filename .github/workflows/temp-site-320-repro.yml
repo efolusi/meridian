@@ -20,7 +20,7 @@ jobs:
     # Only the header-tools branch; other PRs skip the job.
     if: ${{ github.event_name == 'workflow_dispatch' || github.head_ref == 'feat/header-tools-2' }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 100
     env:
       # Same pinned image as checks.yml smoke.
       PW_IMAGE: mcr.microsoft.com/playwright:v1.48.0-noble@sha256:d1e54d0cbb2d6b125b0bbd32536b2ed53953ea78159c27a56f22b10058e733c4
