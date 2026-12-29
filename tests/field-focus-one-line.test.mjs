@@ -12,7 +12,7 @@ const FIELDS = [
   ['components/forms/Textarea.jsx', ['.ef-textarea:focus', '.ef-textarea--invalid:focus']],
   ['components/forms/Select.jsx', ['.ef-select-trigger:focus-visible']],
   ['components/forms/NativeSelect.jsx', ['.ef-native-select select:focus-visible']],
-  ['components/forms/InputGroup.jsx', ['.ef-input-group:focus-within']],
+  ['components/forms/InputGroup.jsx', ['.ef-input-group:has(.ef-input-group__control:focus)']],
   ['components/forms/NumberInput.jsx', ['.ef-number:focus-within', '.ef-number.ef-number--invalid:focus-within']],
   ['components/forms/Combobox.jsx', ['.ef-combobox__chips:focus-within']],
   ['components/forms/Questionnaire.jsx', ['.ef-questionnaire__input:focus-visible']],

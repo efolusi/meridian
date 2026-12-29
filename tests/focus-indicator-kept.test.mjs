@@ -7,18 +7,19 @@ import { componentRules } from './helpers/component-css.mjs';
 // page control. Every other element keeps the base ring of tokens/base.css. A new `outline:none` fails until it is
 // listed with its indicator, and a listed indicator that is gone or draws no ring fails too.
 const INDICATOR = {
-  '.ef-composer__input': '.ef-composer:focus-within',
+  '.ef-composer__input': '.ef-composer:has(> :focus)',
   '.ef-promptsteps__other': '.ef-promptsteps__opt--other:has(.ef-promptsteps__other:focus-visible)',
-  '.ef-richcomposer__input': '.ef-richcomposer:focus-within',
+  '.ef-richcomposer__input': '.ef-richcomposer:has(> :focus)',
   // Recharts makes the chart surface a Tab stop (its accessibility layer); the layers and sectors take no keyboard focus.
   '.ef-chart .recharts-layer': '.ef-chart:has(.recharts-surface:focus-visible)',
   '.ef-chart .recharts-sector': '.ef-chart:has(.recharts-surface:focus-visible)',
   '.ef-chart .recharts-surface': '.ef-chart:has(.recharts-surface:focus-visible)',
   '.ef-combobox__item': '.ef-combobox__item[data-highlighted="true"]',
   '.ef-combobox__chips-input': '.ef-combobox__chips:focus-within',
-  '.ef-input-group__control:focus': '.ef-input-group:focus-within',
+  '.ef-input-group__control:focus': '.ef-input-group:has(.ef-input-group__control:focus)',
   '.ef-otp__input:focus': '.ef-otp__slot[data-active]',
   '.ef-number__el:focus': '.ef-number:focus-within',
+  '.ef-questionnaire__choice input': '.ef-questionnaire__choice:has(input:focus-visible)',
   '.ef-questionnaire__input': '.ef-questionnaire__input:focus-visible',
   '.ef-slider__input:focus-visible': '.ef-slider__input:focus-visible::-webkit-slider-thumb',
   '.ef-menubar__trigger': '.ef-menubar__trigger:focus-visible',
