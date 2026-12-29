@@ -331,15 +331,22 @@ async function ringsAround() {
 // colours that ring is one outline in Highlight.
 function oneRing(mode, name, rings) {
   const out = [];
-  const where = rings.map((r) => `${r.on} (${[r.outline && 'outline', r.shadow && 'box-shadow'].filter(Boolean).join(' and ')})`);
+  const where = rings.map(
+    (r) => `${r.on} (${[r.outline && 'outline', r.shadow && 'box-shadow'].filter(Boolean).join(' and ')})`,
+  );
   if (mode.forced) {
     const outlines = rings.filter((r) => r.outline);
     if (outlines.length !== 1 || !outlines[0].highlight)
-      out.push(`${mode.name}: ${name} shows ${outlines.length} outlines, not exactly one in Highlight (${where.join('; ') || 'none'})`);
-  } else if (rings.length !== 1) out.push(`${mode.name}: ${name} shows ${rings.length} rings, not one (${where.join('; ') || 'none'})`);
+      out.push(
+        `${mode.name}: ${name} shows ${outlines.length} outlines, not exactly one in Highlight (${where.join('; ') || 'none'})`,
+      );
+  } else if (rings.length !== 1)
+    out.push(`${mode.name}: ${name} shows ${rings.length} rings, not one (${where.join('; ') || 'none'})`);
   for (const r of rings)
     if (r.controlRadius != null && Math.abs(r.radius - r.controlRadius) > 1)
-      out.push(`${mode.name}: ${name} ring on ${r.on} has a ${r.radius}px corner, the control ${r.control} has ${r.controlRadius}px`);
+      out.push(
+        `${mode.name}: ${name} ring on ${r.on} has a ${r.radius}px corner, the control ${r.control} has ${r.controlRadius}px`,
+      );
   return out;
 }
 
@@ -614,7 +621,12 @@ try {
         await page.screenshot({
           path: path.join(process.env.SHOTS, `ring-${mode.name.replace(/ /g, '-')}-${name.replace(/ /g, '-')}.png`),
           fullPage: true,
-          clip: { x: Math.max(0, box.x - 16), y: Math.max(0, box.y - 16), width: box.width + 32, height: box.height + 32 },
+          clip: {
+            x: Math.max(0, box.x - 16),
+            y: Math.max(0, box.y - 16),
+            width: box.width + 32,
+            height: box.height + 32,
+          },
         });
       }
     }
