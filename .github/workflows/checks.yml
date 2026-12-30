@@ -168,6 +168,13 @@ jobs:
       - name: Typing in the IntegrationGrid filter with 1000 items on a CPU slowed six times runs no task over 50 ms and shifts nothing
         run: '"$RUNNER_TEMP/pw-node" scripts/check_integration_grid_speed.mjs'
         if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
+      - name: Self-test, the IntegrationGrid speed check fails on a known slow filter handler (120 ms per input), retries included
+        run: |
+          if SLOW_MS=120 SIZES=1000 "$RUNNER_TEMP/pw-node" scripts/check_integration_grid_speed.mjs; then
+            echo "FAIL: the speed check passed a filter that blocks the main thread 120 ms per input"; exit 1
+          fi
+          echo "PASS: the speed check fails on a known slow handler"
+        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
       - name: Upload button interaction receipts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
