@@ -100,7 +100,7 @@ describe('CI runner isolation', () => {
 
   it('runs checks on GitHub-hosted runners for every event', () => {
     const jobs = runsOn(workflows['checks.yml'])
-    expect(Object.keys(jobs).sort()).toEqual(['audit', 'gates', 'next-fixture', 'smoke'])
+    expect(Object.keys(jobs).sort()).toEqual(['audit', 'consumer', 'gates', 'next-fixture', 'regenerate', 'smoke', 'smoke-part'])
     for (const expr of Object.values(jobs)) {
       for (const ctx of ['sameRepo', 'push', 'fork']) {
         expect(evaluate(expr, PR_CONTEXTS[ctx])).toBe('ubuntu-24.04')
@@ -119,17 +119,19 @@ describe('CI runner isolation', () => {
     expect(Object.keys(workflows).sort()).toEqual(['checks.yml', 'deploy-production.yml', 'publish.yml', 'update-visual-baselines.yml'])
   })
 
-  it('keeps the docs site check in smoke, a required status check, with room for the width sweep', () => {
-    const src = workflows['checks.yml']
-    const smoke = src.slice(src.indexOf('\n  smoke:'))
-    expect(smoke).toContain('scripts/check_site_320.mjs')
-    expect(Number(smoke.match(/timeout-minutes:\s*(\d+)/)[1])).toBeGreaterThanOrEqual(40)
+  it('runs the docs site check in a smoke part of its own, with room for the width sweep', () => {
+    const parts = jobOf(workflows['checks.yml'], 'smoke-part')
+    const site = parts.split('\n      - ').filter((step) => step.includes("matrix.part == 'site'"))
+    expect(site).toHaveLength(1)
+    expect(site[0]).toContain('scripts/check_site_320.mjs')
+    // The check takes about 7 minutes: twice that and more is left for a slow runner.
+    expect(Number(parts.match(/timeout-minutes:\s*(\d+)/)[1])).toBeGreaterThanOrEqual(20)
   })
 
   it('does not leave a checkout token in .git/config for PR code to read', () => {
     const src = workflows['checks.yml']
     const checkouts = src.match(/uses: actions\/checkout@.*\n(?: {8}.*\n)*/g) ?? []
-    expect(checkouts.length).toBe(4)
+    expect(checkouts.length).toBe(7)
     for (const step of checkouts) expect(step).toContain('persist-credentials: false')
   })
 })
@@ -231,6 +233,32 @@ function jobPermissions(block) {
   }
   return permissions
 }
+
+describe('the jobs that only a pull request runs', () => {
+  const checks = workflows['checks.yml']
+
+  it('regenerate offers a patch after a red gates job, with the read-only token and no way to write back', () => {
+    const job = jobOf(checks, 'regenerate')
+    const code = withoutComments(job)
+    expect(code).toMatch(/\n {4}needs: gates\n/)
+    expect(code).toContain("if: ${{ failure() && github.event_name == 'pull_request' }}")
+    // No permissions of its own: the workflow's contents: read holds.
+    expect(jobPermissions(job)).toBeNull()
+    expect(code).not.toMatch(/\bsecrets\b|github\.token|GITHUB_TOKEN|git (push|commit)|\bgh /)
+    expect(code).toContain('node scripts/check_all.mjs --generate')
+    expect(code).toContain('name: regenerated.patch')
+    expect(Number(code.match(/retention-days: (\d+)/)[1])).toBeLessThanOrEqual(7)
+  })
+
+  it('consumer builds the public consumer on a version change, with the read-only token and no secret', () => {
+    const job = jobOf(checks, 'consumer')
+    const code = withoutComments(job)
+    expect(jobPermissions(job)).toBeNull()
+    expect(code).not.toMatch(/\bsecrets\b|github\.token|GITHUB_TOKEN/)
+    expect(code).toContain('repository: efolusi/efolusi')
+    expect(code).toContain('node scripts/check_consumer_build.mjs --consumer consumer')
+  })
+})
 
 describe('publish keeps third-party code and publish rights in separate jobs', () => {
   const publish = workflows['publish.yml']

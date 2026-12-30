@@ -14,8 +14,8 @@
 //   node scripts/check_size.mjs           # fail on regression past budget
 //   node scripts/check_size.mjs --update  # re-record the budget from current
 //
-// Runs after the npm and CLI build gates, so dist/ and packages/cli/dist/
-// exist. The bundle is committed.
+// Runs after the build gates of the npm package and the sub-packages, so their
+// dist/ folders exist. The bundle is committed.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -46,8 +46,14 @@ function measure() {
   // The base stylesheet (MD210). Apps inline it as critical CSS in every page, so it carries the shared rules only;
   // the 404 rules sit in not-found.css. It is a source file: no build noise, so the tolerance is only a margin.
   out['tokens/base.css'] = fs.statSync(path.join(ROOT, 'tokens', 'base.css')).size;
-  const cli = path.join(ROOT, 'packages', 'cli', 'dist');
-  if (fs.existsSync(cli)) out['packages/cli/dist/ (npm total)'] = dirSize(cli);
+  for (const name of ['cli', 'guard', 'icons', 'tokens']) {
+    const built = path.join(ROOT, 'packages', name, 'dist');
+    if (fs.existsSync(built)) out[`packages/${name}/dist/ (npm total)`] = dirSize(built);
+  }
+  // The MCP server has no build: npm packs the files its package.json lists, and the package.json itself.
+  const mcp = path.join(ROOT, 'mcp');
+  const { files } = JSON.parse(fs.readFileSync(path.join(mcp, 'package.json'), 'utf8'));
+  out['mcp/ (npm total)'] = [...files, 'package.json'].reduce((sum, f) => sum + fs.statSync(path.join(mcp, f)).size, 0);
   return out;
 }
 

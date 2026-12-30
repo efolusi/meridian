@@ -28,7 +28,11 @@ function waitMinutes() {
 }
 
 describe('checks wait (MD253)', () => {
-  const slowestChecksJob = Math.max(jobTimeout('checks.yml', 'gates'), jobTimeout('checks.yml', 'smoke'));
+  // smoke starts after the smoke parts, so the two add up. The jobs left out here run on pull requests only or are shorter.
+  const slowestChecksJob = Math.max(
+    jobTimeout('checks.yml', 'gates'),
+    jobTimeout('checks.yml', 'smoke-part') + jobTimeout('checks.yml', 'smoke'),
+  );
 
   it('waits longer than the slowest checks job plus queue time', () => {
     expect(waitMinutes()).toBeGreaterThanOrEqual(slowestChecksJob + QUEUE_MARGIN_MIN);

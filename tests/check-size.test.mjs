@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { TOLERANCE_BYTES, overBudget } from '../scripts/check_size.mjs';
 
@@ -44,6 +44,14 @@ describe('size budget', () => {
     const actual = readFileSync(new URL('../tokens/base.css', import.meta.url)).length;
     expect(overBudget({ 'tokens/base.css': actual }, { 'tokens/base.css': recorded['tokens/base.css'] })).toEqual([]);
     expect(readFileSync(new URL('../tokens/base.css', import.meta.url), 'utf8')).not.toContain('ef-notfound');
+  });
+
+  it('has an entry for every package the repository publishes', () => {
+    const recorded = JSON.parse(readFileSync(new URL('../scripts/size_budget.json', import.meta.url), 'utf8'));
+    const packages = readdirSync(new URL('../packages', import.meta.url));
+    expect(packages.length).toBeGreaterThan(0);
+    for (const name of packages) expect(recorded, name).toHaveProperty([`packages/${name}/dist/ (npm total)`]);
+    expect(recorded).toHaveProperty(['mcp/ (npm total)']);
   });
 
   it('still fails artifacts missing from the budget or from the build', () => {

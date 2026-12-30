@@ -3,5 +3,9 @@
   "dist/components.css": 364297,
   "dist/ (npm total)": 2592889,
   "tokens/base.css": 18849,
-  "packages/cli/dist/ (npm total)": 53512
+  "packages/cli/dist/ (npm total)": 53512,
+  "packages/guard/dist/ (npm total)": 94051,
+  "packages/icons/dist/ (npm total)": 114196,
+  "packages/tokens/dist/ (npm total)": 600236,
+  "mcp/ (npm total)": 13705
 }
