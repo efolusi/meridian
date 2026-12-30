@@ -13,6 +13,8 @@ export interface SiteHeaderAction {
   label: React.ReactNode;
   /** Only https, http, mailto, tel and a relative path are used. */
   href: string;
+  /** The primary action only: the icon before its label, a Meridian icon name (such as `'code'`) or glyph, or `null` for none. @default the download icon */
+  icon?: string | { name: string; svg: string } | null;
 }
 /** The header tools as data. The theme button needs no data: it is always drawn. */
 export interface SiteHeaderToolsData {
