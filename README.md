@@ -1,6 +1,6 @@
 # Meridian
 
-**A general-purpose open-source design system by [Efolusi](https://efolusi.com).** 144 accessible React components, 417 design tokens in light, dark and compact, 12 blocks, and 8 full example apps, served browser-native with **no build step**.
+**A general-purpose open-source design system by [Efolusi](https://efolusi.com).** 144 accessible React components, 417 design tokens in light, dark and compact, 12 blocks, and 8 full example apps, served browser-native with **no build step**. The counts on this page are of `main`, which can hold work not yet released; the [npm page](https://www.npmjs.com/package/@efolusi/meridian) gives the count of the version it installs.
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-7A4E2B.svg)](LICENSE)
 [![Components](https://img.shields.io/badge/components-144-A0693C.svg)](https://meridian.efolusi.com/site/Components.dc.html)
@@ -20,6 +20,7 @@ Shared tokens: [Design Tokens](https://github.com/efolusi/design-tokens). The Sw
 - **Accessible by default.** WCAG 2.1 AA is the floor: visible focus, full keyboard paths, contrast in both themes, reduced motion respected. A component that takes an ARIA role implements that role's whole keyboard contract.
 - **Every claim is a check.** "Accessible", "reproducible" and "the types compile" are gates in `npm run check`, not adjectives. For "accessible" those are the WCAG AA contrast gate (`scripts/check_contrast.py`), the keyboard, focus-ring and tap-target tests (`tests/keyboard*.test.jsx`, `tests/menu-focus-ring.test.jsx`, `tests/tap-targets-display.test.mjs`) and the headless smoke run in CI.
 - **No legacy code.** A rename lands in one release with no alias or warning, and every caller, product apps included, changes with it ([governance](guidelines/governance.md#breaking-changes)). The [migration guide](guidelines/migration.md) lists every breaking change with before and after code.
+- **What an upgrade can break.** While Meridian is used only inside Efolusi, a minor version can rename or remove a prop, token or file; a patch never does. Each such change is marked **Breaking** in [CHANGELOG.md](CHANGELOG.md), with before and after code in the [migration guide](guidelines/migration.md). Pin an exact version and read both before you move up. Five packages always ship together under one version number: `@efolusi/meridian`, `@efolusi/meridian-tokens`, `@efolusi/meridian-icons`, `@efolusi/meridian-guard` and `@efolusi/meridian-cli`.
 
 ## Quickstart
 
@@ -61,7 +62,7 @@ Dark mode and compact density are attribute scopes, not rebuilds:
 | **Vendor the folder** | you want to own and edit the source | copy the repo; link `styles.css` and `_ds_bundle.js` |
 | **Vendor one component** | you need Button, not all 144 | `npx @efolusi/meridian-cli add button`, or copy `components/<group>/<Name>.jsx` + `.d.ts` by hand (Apache-2.0: keep the license notice) |
 
-**From the registry.** Compatible registry clients install editable component source, types, usage guidance, and the Meridian dependencies it needs from `efolusi/meridian/<item>`. The same catalog is served at `https://meridian.efolusi.com/site/registry.json`, with items under `https://meridian.efolusi.com/site/registry/<item>.json`.
+**From the registry.** The catalog uses the [shadcn registry format](https://ui.shadcn.com/docs/registry) (`registry.json`). A client that reads that format, such as the shadcn CLI, installs an item's editable source, types, usage guidance, and the Meridian items it needs: `npx shadcn@latest add https://meridian.efolusi.com/site/registry/button.json`. A client that resolves GitHub repositories takes the short address `efolusi/meridian/<item>`. The same catalog is served at `https://meridian.efolusi.com/site/registry.json`, with items under `https://meridian.efolusi.com/site/registry/<item>.json`.
 
 ### Meridian CLI
 
