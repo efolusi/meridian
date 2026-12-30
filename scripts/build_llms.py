@@ -139,8 +139,9 @@ def main():
         "## More\n\n"
         "- /llms.txt: the short map of this repository\n"
         "- /site/registry.json: machine-readable registry index; "
-        "per-item install files in /site/registry/\n"
-        "- /guidelines/: accessibility, forms, governance, migration"
+        "one install file per item at /site/registry/<name>.json\n"
+        "- /guidelines/accessibility.md, /guidelines/forms.md, /guidelines/governance.md, "
+        "/guidelines/migration.md: the guidelines; /guidelines/ holds the rest"
     )
 
     OUT.write_text("\n\n".join(parts) + "\n")

@@ -122,11 +122,32 @@ A small page that imports a handful of names is shaken by Next without the optio
 npm install @efolusi/meridian
 ```
 
+A whole first page, as the `src/main.jsx` of a Vite React project (`npm create vite@latest my-app -- --template react`), replacing what the template put there:
+
 ```jsx
 // src/main.jsx
-import '@efolusi/meridian/styles.css';
-import { Button } from '@efolusi/meridian';
+import { createRoot } from 'react-dom/client';
+import '@efolusi/meridian/styles.css'; // once, at the app root
+import { Button, Field, FieldLabel, Input } from '@efolusi/meridian';
+
+const formStyle = { display: 'grid', gap: 12, maxWidth: 320, padding: 24 };
+
+function App() {
+  return (
+    <form style={formStyle}>
+      <Field>
+        <FieldLabel htmlFor="email">Email</FieldLabel>
+        <Input id="email" type="email" placeholder="you@example.com" />
+      </Field>
+      <Button variant="primary" type="submit">Sign up</Button>
+    </form>
+  );
+}
+
+createRoot(document.getElementById('root')).render(<App />);
 ```
+
+Run `npm run dev` and open the address it prints. You should see an Email field with its label and a primary Sign up button, in Meridian's type and colours.
 
 Nothing framework-specific. For the smallest page, import the base stylesheet, then each component, its CSS file and its icons ([Ship only what a page uses](#ship-only-what-a-page-uses)):
 

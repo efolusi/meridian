@@ -6918,5 +6918,5 @@ export declare const SheetDescription: React.ForwardRefExoticComponent<DialogSlo
 ## More
 
 - /llms.txt: the short map of this repository
-- /site/registry.json: machine-readable registry index; per-item install files in /site/registry/
-- /guidelines/: accessibility, forms, governance, migration
+- /site/registry.json: machine-readable registry index; one install file per item at /site/registry/<name>.json
+- /guidelines/accessibility.md, /guidelines/forms.md, /guidelines/governance.md, /guidelines/migration.md: the guidelines; /guidelines/ holds the rest
