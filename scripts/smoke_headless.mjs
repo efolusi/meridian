@@ -20,6 +20,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { CAPTURE_CSS, settleForCapture } from './capture_settle.mjs';
 import { launchOptions } from './chrome_launch.mjs';
+import { requireVendored, serveVendored } from './vendor_scripts.mjs';
 
 const BASE = process.env.BASE || 'http://localhost:8000';
 const SHOTS = process.env.SHOTS || '';
@@ -58,12 +59,17 @@ async function shootGroup(p, group, file) {
   await p.setViewportSize(size);
 }
 
+const ROOT = new globalThis.URL('..', import.meta.url).pathname;
+requireVendored(ROOT, 'smoke');
+const cdnRefused = [];
+
 const browser = await playwright[ENGINE].launch(launchOptions({}, ENGINE));
 const page = await browser.newPage({
   viewport: { width: 1280, height: 900 },
   deviceScaleFactor: 1,
   reducedMotion: 'reduce',
 });
+await serveVendored(page, ROOT, cdnRefused);
 const consoleErrors = [];
 page.on('console', m => {
   if (m.type() === 'error') {
@@ -86,6 +92,7 @@ await page.goto(URL, { waitUntil: 'load', timeout: 60000 });
 await page.waitForFunction(() => document.documentElement.getAttribute('data-smoke') !== null, { timeout: 60000 });
 const result = await page.evaluate(() => window.__SMOKE__);
 
+if (cdnRefused.length) { console.error('smoke: page asked a public CDN for a script with no copy in site/vendor/:\n  ' + cdnRefused.join('\n  ')); await browser.close(); process.exit(1); }
 if (!result) { console.error('smoke: no result signal'); await browser.close(); process.exit(1); }
 console.log(`smoke (${ENGINE} ${browser.version()}, ${result.direction}): ${result.passed}/${result.total} rendered, ${result.failed} failed`);
 if (result.direction !== DIRECTION) {
