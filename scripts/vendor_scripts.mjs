@@ -11,8 +11,14 @@ export const CDN_HOSTS = ['unpkg.com', 'cdn.jsdelivr.net', 'cdnjs.cloudflare.com
 export const VENDORED = new Map([
   ['https://unpkg.com/react@18.3.1/umd/react.production.min.js', 'site/vendor/react-18.3.1/react.production.min.js'],
   ['https://unpkg.com/react@18.3.1/umd/react.development.js', 'site/vendor/react-18.3.1/react.development.js'],
-  ['https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js', 'site/vendor/react-dom-18.3.1/react-dom.production.min.js'],
-  ['https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js', 'site/vendor/react-dom-18.3.1/react-dom.development.js'],
+  [
+    'https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js',
+    'site/vendor/react-dom-18.3.1/react-dom.production.min.js',
+  ],
+  [
+    'https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js',
+    'site/vendor/react-dom-18.3.1/react-dom.development.js',
+  ],
   ['https://unpkg.com/@babel/standalone@7.29.0/babel.min.js', 'site/vendor/babel-standalone-7.29.0/babel.min.js'],
 ]);
 
@@ -26,7 +32,9 @@ export function requireVendored(root, tool) {
   const missing = missingVendored(root);
   if (missing.length === 0) return;
   console.error(`${tool}: vendored script missing: ${missing.join(', ')}`);
-  console.error(`${tool}: restore it from its npm package at the pinned version (THIRD_PARTY_NOTICES.md, "Scripts for the docs site").`);
+  console.error(
+    `${tool}: restore it from its npm package at the pinned version (THIRD_PARTY_NOTICES.md, "Scripts for the docs site").`,
+  );
   process.exit(1);
 }
 
