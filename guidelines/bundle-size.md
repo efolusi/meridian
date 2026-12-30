@@ -15,7 +15,7 @@ The CSS column is the component's stylesheet, `<group>/<Name>.css`, with the sty
 | --- | ---: | ---: |
 | `@efolusi/meridian` | 400.9 kB | 94.9 kB |
 | `icons/IconNames.js` | 45.2 kB | 6.9 kB |
-| `dist/base.css` | 54.3 kB | 13.1 kB |
+| `dist/base.css` | 58.0 kB | 13.7 kB |
 | `dist/components.css` | 353.2 kB | 50.6 kB |
 | `_ds_bundle.js` | 1146.6 kB | 216.2 kB |
 
