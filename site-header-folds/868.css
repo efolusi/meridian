@@ -1,85 +1,19 @@
-@layer meridian {
-  /* SiteHeader's phone bar at 868px and below, the switch width of the live Toolips site. Link this file and pass fold={868}.
+@layer meridian{
+/* SiteHeader's phone bar at 868px and below, the switch width of the live Toolips site. Link this file and pass fold={868}.
    The same rules as the 859px default in components/marketing/SiteHeader.jsx (tests/header-standard.test.jsx keeps them equal). */
-  @media (max-width: 868px) {
-    .ef-site-header[data-fold='868'] .ef-site-header__nav,
-    .ef-site-header[data-fold='868'] .ef-site-header__inner > .ef-header-tools {
-      display: none;
-    }
-    .ef-site-header[data-fold='868'] .ef-site-header__inner {
-      min-height: calc(var(--tap-min) + var(--space-5));
-    }
-    .ef-site-header[data-fold='868'] .ef-site-header__menu {
-      display: inline-flex;
-      margin-inline-start: auto;
-    }
-    html:has(.ef-site-header__panel[data-open]) {
-      overflow: hidden;
-      scrollbar-gutter: stable;
-    }
-    .ef-site-header[data-fold='868'] .ef-site-header__panel[data-open] {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-5);
-      position: absolute;
-      z-index: 1;
-      inset-inline: 0;
-      inset-block-start: 100%;
-      max-block-size: calc(100vh - var(--ef-site-header-bottom, 100%));
-      max-block-size: calc(100dvh - var(--ef-site-header-bottom, 100%));
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      padding: var(--space-2) var(--space-6) var(--space-6);
-      background: var(--surface-page);
-      border-block: 1px solid var(--border-default);
-      box-shadow: var(--shadow-md);
-    }
-    .ef-site-header[data-fold='868'] .ef-site-header__panel[data-open] ~ .ef-site-header__scrim {
-      display: block;
-      position: absolute;
-      z-index: 0;
-      inset-inline: 0;
-      inset-block-start: 100%;
-      block-size: 100vh;
-      block-size: 100dvh;
-      background: var(--overlay-scrim);
-    }
-    .ef-site-header[data-fold='868'] .ef-site-header__panel-nav {
-      display: flex;
-      flex-direction: column;
-    }
-    .ef-site-header[data-fold='868'] .ef-site-header__panel .ef-site-header__link {
-      min-height: 52px;
-      padding: 14px 4px;
-      border-radius: 0;
-      border-bottom: 1px solid var(--border-default);
-      background: none;
-      color: var(--text-primary);
-      font-size: 17px;
-      font-weight: var(--weight-regular);
-    }
-    .ef-site-header[data-fold='868'] .ef-site-header__panel .ef-site-header__link[aria-current='page'] {
-      background: none;
-      font-weight: var(--weight-semibold);
-    }
-    .ef-site-header[data-fold='868'] .ef-site-header__panel .ef-site-header__link:focus-visible {
-      border-radius: var(--radius-md);
-    }
-    .ef-site-header[data-fold='868'] .ef-site-header__panel .ef-header-tools {
-      flex-wrap: wrap;
-    }
-    .ef-site-header[data-fold='868'] .ef-site-header__panel-actions {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-3);
-    }
-    .ef-site-header[data-fold='868'] .ef-site-header__panel-actions .ef-btn {
-      width: 100%;
-      height: auto;
-      min-height: var(--control-h-lg);
-      padding-inline: var(--space-5);
-      border-radius: var(--radius-md);
-      font-size: var(--text-lg);
-    }
-  }
+@media (max-width:868px){
+  .ef-site-header[data-fold="868"] .ef-site-header__nav,.ef-site-header[data-fold="868"] .ef-site-header__inner>.ef-header-tools{display:none}
+  .ef-site-header[data-fold="868"] .ef-site-header__inner{min-height:calc(var(--tap-min) + var(--space-5))}
+  .ef-site-header[data-fold="868"] .ef-site-header__menu{display:inline-flex;margin-inline-start:auto}
+  html:has(.ef-site-header__panel[data-open]){overflow:hidden;scrollbar-gutter:stable}
+  .ef-site-header[data-fold="868"] .ef-site-header__panel[data-open]{display:flex;flex-direction:column;gap:var(--space-5);position:absolute;z-index:1;inset-inline:0;inset-block-start:100%;max-block-size:calc(100vh - var(--ef-site-header-bottom,100%));max-block-size:calc(100dvh - var(--ef-site-header-bottom,100%));overflow-y:auto;overscroll-behavior:contain;padding:var(--space-2) var(--space-6) var(--space-6);background:var(--surface-page);border-block:1px solid var(--border-default);box-shadow:var(--shadow-md)}
+  .ef-site-header[data-fold="868"] .ef-site-header__panel[data-open]~.ef-site-header__scrim{display:block;position:absolute;z-index:0;inset-inline:0;inset-block-start:100%;block-size:100vh;block-size:100dvh;background:var(--overlay-scrim)}
+  .ef-site-header[data-fold="868"] .ef-site-header__panel-nav{display:flex;flex-direction:column}
+  .ef-site-header[data-fold="868"] .ef-site-header__panel .ef-site-header__link{min-height:52px;padding:14px 4px;border-radius:0;border-bottom:1px solid var(--border-default);background:none;color:var(--text-primary);font-size:17px;font-weight:var(--weight-regular)}
+  .ef-site-header[data-fold="868"] .ef-site-header__panel .ef-site-header__link[aria-current="page"]{background:none;font-weight:var(--weight-semibold)}
+  .ef-site-header[data-fold="868"] .ef-site-header__panel .ef-site-header__link:focus-visible{border-radius:var(--radius-md)}
+  .ef-site-header[data-fold="868"] .ef-site-header__panel .ef-header-tools{flex-wrap:wrap}
+  .ef-site-header[data-fold="868"] .ef-site-header__panel-actions{display:flex;flex-direction:column;gap:var(--space-3)}
+  .ef-site-header[data-fold="868"] .ef-site-header__panel-actions .ef-btn{width:100%;height:auto;min-height:var(--control-h-lg);padding-inline:var(--space-5);border-radius:var(--radius-md);font-size:var(--text-lg)}
+}
 }

@@ -15,16 +15,8 @@ A client-routed site (Next.js, React Router) passes its router's link as `linkCo
 ```jsx
 <SiteHeader
   lang="en"
-  brand={
-    <>
-      <img src="/logo.png" alt="" width="28" height="28" />
-      Komando
-    </>
-  }
-  links={[
-    { label: 'Docs', href: '/en/docs', current: true },
-    { label: 'Pricing', href: '/en/pricing' },
-  ]}
+  brand={<><img src="/logo.png" alt="" width="28" height="28" />Komando</>}
+  links={[{ label: 'Docs', href: '/en/docs', current: true }, { label: 'Pricing', href: '/en/pricing' }]}
   tools={{
     language: { code: 'id', href: '/id/docs' },
     github: 'https://github.com/efolusi/komando',

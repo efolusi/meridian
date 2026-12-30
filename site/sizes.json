@@ -13,12 +13,12 @@
       "gzip": 13942
     },
     "dist/components.css": {
-      "bytes": 363297,
-      "gzip": 52298
+      "bytes": 363406,
+      "gzip": 52314
     },
     "_ds_bundle.js": {
-      "bytes": 1177810,
-      "gzip": 222390
+      "bytes": 1177919,
+      "gzip": 222403
     }
   },
   "modules": [
@@ -1482,8 +1482,8 @@
       ],
       "bytes": 20339,
       "gzip": 6614,
-      "css": 26543,
-      "cssGzip": 6171
+      "css": 26652,
+      "cssGzip": 6179
     },
     {
       "module": "marketing/SiteHeaderTools.js",
