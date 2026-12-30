@@ -33,11 +33,11 @@ describe('Installation starts with npm and ends with something on the screen', (
   });
 });
 
-describe('the registry names its format and a client', () => {
-  it('names the shadcn format and command on the docs page and in the README', () => {
+describe('the registry names its client', () => {
+  it('names the Meridian CLI as the client on the docs page and in the README', () => {
     for (const text of [section('installation'), readme]) {
-      expect(text).toContain('shadcn registry format');
-      expect(text).toContain('npx shadcn@latest add https://meridian.efolusi.com/site/registry/button.json');
+      expect(text).toContain('The registry client is the');
+      expect(text).toContain('Meridian CLI');
       expect(text).not.toContain('Compatible registry clients');
     }
   });

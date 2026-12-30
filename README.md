@@ -62,7 +62,7 @@ Dark mode and compact density are attribute scopes, not rebuilds:
 | **Vendor the folder** | you want to own and edit the source | copy the repo; link `styles.css` and `_ds_bundle.js` |
 | **Vendor one component** | you need Button, not all 144 | `npx @efolusi/meridian-cli add button`, or copy `components/<group>/<Name>.jsx` + `.d.ts` by hand (Apache-2.0: keep the license notice) |
 
-**From the registry.** The catalog uses the [shadcn registry format](https://ui.shadcn.com/docs/registry) (`registry.json`). A client that reads that format, such as the shadcn CLI, installs an item's editable source, types, usage guidance, and the Meridian items it needs: `npx shadcn@latest add https://meridian.efolusi.com/site/registry/button.json`. A client that resolves GitHub repositories takes the short address `efolusi/meridian/<item>`. The same catalog is served at `https://meridian.efolusi.com/site/registry.json`, with items under `https://meridian.efolusi.com/site/registry/<item>.json`.
+**From the registry.** The registry client is the [Meridian CLI](#meridian-cli): `npx @efolusi/meridian-cli add button` installs an item's editable source, types, usage guidance, and the Meridian items it needs. Another client that reads the same item files (`registry.json` and its `$schema`) installs from an item's address, such as `https://meridian.efolusi.com/site/registry/button.json`, or from the short address `efolusi/meridian/<item>`. The same catalog is served at `https://meridian.efolusi.com/site/registry.json`, with items under `https://meridian.efolusi.com/site/registry/<item>.json`.
 
 ### Meridian CLI
 
