@@ -1,10 +1,11 @@
 // Real Chromium: the phone menu of SiteHeader lies over the page (MD291). jsdom has no layout, so the geometry is measured here.
-// At 360 and 390px (touch), light and dark, for the React component and for the same markup wired by browser/marketing.js:
+// At 320, 360 and 390px (touch), light and dark, for the React component and for the same markup wired by browser/marketing.js:
 //   - opening the menu moves nothing: the document, the first heading and the bar keep their height and place;
 //   - the panel lies under the bar, inside the viewport, over a scrim from --overlay-scrim; the scrim is what a tap below the panel hits;
 //   - the page behind does not scroll while the menu is open, and its scroll position is the same after it closes;
-//   - the first link's ring shows after a keyboard open and not after a tap; the panel rows stay square; the current desktop link
-//     has a 16px corner;
+//   - the first link's ring shows after a keyboard open and not after a tap; the panel rows have no corner at rest; a focused
+//     row's ring has the 16px corner (--radius-md) and lies inside the panel's padding box, so nothing clips it; the current
+//     desktop link has a 16px corner;
 //   - focus goes into the panel on opening and back to the menu button on closing (Escape, the close button, the scrim, a link);
 //   - the button's name and aria-expanded follow the state; the panel is a labelled navigation, not a dialog;
 //   - layout: link rows 44px high and as wide as the panel, then the primary and under it the account action, as wide as the panel
@@ -14,6 +15,10 @@
 //   - a window widened to 1280px with the menu open lets go of the page and closes the menu; at 1280px the bar is a single row, the
 //     panel and the scrim are not shown, and the menu button is hidden;
 //   - motion: the panel and the scrim open and close at once (no animation, so reduced motion has nothing to stop).
+//   - a hostile site stylesheet loaded after Meridian (unlayered: header a{display:block;width:100%}, header div{flex-direction:
+//     column}, and more) still leaves language, theme and GitHub one row of 44px boxes (header standard, line 45);
+//   - the shared phone-menu check (scripts/check_phone_menu.mjs, the one each site runs in its CI) passes SiteHeader at 320 and
+//     390px (its GitHub here is a sample #github link, so not required), and fails a hand-made menu with a hreflang link row and a full-width theme row.
 // Components come from _ds_bundle.js with React from node_modules, served to the page by a route handler: no server, no network.
 // Every failed case is collected and listed; the exit code is 1 when any failed.
 // SHOTS=<dir> saves a PNG of the closed and open state per case, named <PREFIX>-<mode>-<theme>-<width>-<state>.png (PREFIX "after").
@@ -21,6 +26,7 @@
 import { readFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { launchOptions } from './chrome_launch.mjs';
+import { checkPhoneMenu } from './check_phone_menu.mjs';
 const { chromium } = await import(process.argv[2] || 'playwright');
 const root = new URL('../', import.meta.url).pathname;
 const ORIGIN = 'http://meridian.test';
@@ -181,7 +187,14 @@ async function start(
   width,
   theme,
   mode,
-  { reducedMotion = 'no-preference', height = 760, banner = false, touch = width < 860, from = browser } = {},
+  {
+    reducedMotion = 'no-preference',
+    height = 760,
+    banner = false,
+    touch = width < 860,
+    from = browser,
+    hostile = false,
+  } = {},
 ) {
   const ctx = await from.newContext({
     viewport: { width, height },
@@ -212,12 +225,20 @@ async function start(
   await page.goto(`${ORIGIN}/`, { waitUntil: 'load' });
   await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
   await page.evaluate(render, { mode, banner });
+  if (hostile) await page.addStyleTag({ content: HOSTILE_CSS });
   // the ThemeToggle follows the device scheme when it mounts; the run wants the theme it asked for
   await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(250);
   return { ctx, page, problems };
 }
+
+// A site stylesheet that reaches into the header, loaded after Meridian and outside its cascade layer, so it wins over every
+// layered rule of the same importance whatever the specificity.
+const HOSTILE_CSS = `header a,header button{display:block;width:100%;height:auto;flex:1 1 100%}
+header div,header nav{display:block;flex-direction:column}
+.ef-site-header__panel div{display:grid;grid-template-columns:1fr;flex-direction:column;width:100%}
+.ef-site-header__panel .ef-header-tools>*{width:100%;height:60px}`;
 
 const near = (a, b, tol = 1) => Math.abs(a - b) <= tol;
 // A tap that finds nothing to tap is a failed check, not a crash: the rest of the run still reports. The tap lands on the middle of the
@@ -243,7 +264,7 @@ const tap = async (page, selector, { touch = page.viewportSize().width < 860 } =
 
 try {
   for (const mode of ['react', 'plain'])
-    for (const width of [360, 390])
+    for (const width of [320, 360, 390])
       for (const theme of ['light', 'dark']) {
         const where = `${mode}, ${width}px ${theme}`;
         const { ctx, page, problems } = await start(width, theme, mode);
@@ -270,7 +291,8 @@ try {
         const o = await page.evaluate(measure);
         await shot('open');
         // The ring on the first link shows only after a keyboard open (the header standard); a pointer or touch open shows none.
-        // The rows stay square (border-radius 0) whatever corner the desktop link takes.
+        // At rest the rows have no corner (border-radius 0) whatever corner the desktop link takes; a focused row's ring takes
+        // --radius-md (16px), on every corner, and lies inside the panel's padding box (the panel scrolls, so it clips the rest).
         const ring = () =>
           page.evaluate(() => {
             const a = document.activeElement;
@@ -280,6 +302,9 @@ try {
               visible: a.matches(':focus-visible'),
               shadow: getComputedStyle(a).boxShadow,
               radius: getComputedStyle(panel.querySelector('a[href]')).borderTopLeftRadius,
+              corners: ['TopLeft', 'TopRight', 'BottomRight', 'BottomLeft'].map(
+                (c) => getComputedStyle(a)[`border${c}Radius`],
+              ),
             };
           });
         const tapped = await ring();
@@ -288,7 +313,7 @@ try {
           !tapped.visible && tapped.shadow === 'none',
           `${where}: after a tap open, the first link shows a ring (focus-visible ${tapped.visible}, box-shadow ${tapped.shadow})`,
         );
-        check(tapped.radius === '0px', `${where}: the panel row has a ${tapped.radius} corner, expected square`);
+        check(tapped.radius === '0px', `${where}: the panel row has a ${tapped.radius} corner at rest, expected none`);
         await page.keyboard.press('Escape');
         await page.waitForTimeout(150);
         await page.keyboard.press('Enter');
@@ -298,6 +323,37 @@ try {
           keyed.first && keyed.visible && keyed.shadow !== 'none',
           `${where}: after a keyboard open, the first link has focus ${keyed.first}, focus-visible ${keyed.visible}, box-shadow ${keyed.shadow}`,
         );
+        check(
+          keyed.corners.every((c) => c === '16px'),
+          `${where}: the focused row's ring has corners ${keyed.corners.join(' ')}, expected 16px (--radius-md)`,
+        );
+        // The ring's painted box (the row grown by the largest box-shadow spread) lies inside the panel's padding box on all four
+        // sides, at least 2px from its edge, so the ring is neither cut off nor as wide as the panel.
+        const clip = await page.evaluate(() => {
+          const panel = document.querySelector('.ef-site-header__panel');
+          const link = panel.querySelector('a[href]');
+          const spreads = [
+            ...getComputedStyle(link).boxShadow.matchAll(/(-?[\d.]+)px\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+(-?[\d.]+)px/g),
+          ].map((m) => Math.max(0, Number(m[4])));
+          const spread = Math.max(0, ...spreads);
+          const r = link.getBoundingClientRect();
+          const p = panel.getBoundingClientRect();
+          const left = p.left + panel.clientLeft;
+          const top = p.top + panel.clientTop;
+          return {
+            spread,
+            left: r.left - spread - left,
+            right: left + panel.clientWidth - (r.right + spread),
+            top: r.top - spread - top,
+            bottom: top + panel.clientHeight - (r.bottom + spread),
+          };
+        });
+        check(clip.spread > 0, `${where}: the focused row's box-shadow has no spread, so no ring was measured`);
+        for (const side of ['left', 'right', 'top', 'bottom'])
+          check(
+            clip[side] >= 2,
+            `${where}: the focused row's ring is ${clip[side].toFixed(1)}px inside the panel's ${side} edge, expected at least 2`,
+          );
         // The ring of a focused row has room under the bar: the ring (4px out) starts below the panel's top edge.
         const room = await page.evaluate(() => {
           const panel = document.querySelector('.ef-site-header__panel');
@@ -610,6 +666,70 @@ try {
   await classic.close();
 
   // motion: none, in either preference
+  // Header standard line 45 against a hostile site stylesheet: the tools stay one row of 44px boxes.
+  for (const mode of ['react', 'plain'])
+    for (const width of [320, 390]) {
+      const where = `${mode}, ${width}px, hostile site stylesheet`;
+      const { ctx, page, problems } = await start(width, 'light', mode, { hostile: true });
+      await tap(page, '.ef-site-header__menu');
+      await page.waitForTimeout(150);
+      const o = await page.evaluate(measure);
+      const innerW = o.panelRect.width - o.panelPad.left - o.panelPad.right;
+      check(
+        JSON.stringify(o.tools.map((t) => t.what)) === JSON.stringify(['header-language', 'theme-toggle', 'github']),
+        `${where}: the tools in the panel are ${JSON.stringify(o.tools.map((t) => t.what))}`,
+      );
+      o.tools.forEach((t) => {
+        check(
+          near(t.top, o.tools[0].top, 1),
+          `${where}: the ${t.what} button is not on the tools' row (top ${t.top.toFixed(0)})`,
+        );
+        check(near(t.height, 44, 0.5), `${where}: the ${t.what} button is ${t.height.toFixed(1)}px high, not 44px`);
+        check(
+          t.width < innerW / 2,
+          `${where}: the ${t.what} button is ${t.width.toFixed(0)}px wide, a row and not a box`,
+        );
+        if (t.what !== 'header-language')
+          check(near(t.width, 44, 0.5), `${where}: the ${t.what} button is ${t.width.toFixed(1)}px wide, not 44px`);
+      });
+      check(problems.length === 0, `${where}: ${problems.join('; ')}`);
+      await ctx.close();
+    }
+
+  // The shared phone-menu check passes SiteHeader at 320 and 390px (the sample's GitHub is #github, so GitHub is not required).
+  for (const mode of ['react', 'plain'])
+    for (const width of [320, 390]) {
+      const where = `${mode}, ${width}px, shared phone-menu check`;
+      const { ctx, page } = await start(width, 'light', mode);
+      const found = await checkPhoneMenu(page, { github: false });
+      check(found.length === 0, `${where}: it fails SiteHeader: ${found.join('; ')}`);
+      await ctx.close();
+    }
+  // ...and fails a menu that breaks line 45: the language as a hreflang row, the theme as a full-width row, no GitHub.
+  {
+    const { ctx, page } = await start(390, 'light', 'react');
+    await page.evaluate(() => {
+      document.body.innerHTML = `<header><button type="button" aria-expanded="false" aria-controls="p" style="width:44px;height:44px">Menu</button>
+<div id="p" hidden style="display:flex;flex-direction:column;padding:8px 24px">
+<a href="/docs" style="display:block;min-height:52px">Docs</a>
+<a href="/id" hreflang="id" style="display:block;min-height:52px">Bahasa Indonesia</a>
+<a href="/download" style="display:block;min-height:44px">Download</a>
+<button type="button" style="display:block;width:100%;min-height:44px">Switch to dark theme</button></div></header>`;
+      const b = document.querySelector('button');
+      b.addEventListener('click', () => {
+        b.setAttribute('aria-expanded', 'true');
+        document.getElementById('p').hidden = false;
+      });
+    });
+    const found = await checkPhoneMenu(page, { github: true });
+    const has = (re) => found.some((f) => re.test(f));
+    check(has(/hreflang/), `shared phone-menu check: it does not fail a hreflang link row (${found.join('; ')})`);
+    check(has(/theme is a boxed tool/), `shared phone-menu check: it does not fail a full-width theme row`);
+    check(has(/boxed tools/), `shared phone-menu check: it does not fail a menu with no row of boxed tools`);
+    check(has(/GitHub/), `shared phone-menu check: it does not fail a missing GitHub with --github required`);
+    await ctx.close();
+  }
+
   for (const motion of ['reduce', 'no-preference']) {
     const where = `390px, ${motion}`;
     const { ctx, page } = await start(390, 'light', 'react', { reducedMotion: motion });

@@ -1,5 +1,6 @@
 // SiteHeader against the header standard: the current desktop link takes the link's own corner (--radius-md, 16px) through
-// --ef-site-header-link-radius; the phone menu rows stay square; the first link's ring shows only after a keyboard open.
+// --ef-site-header-link-radius; the phone menu rows are square at rest and take --radius-md only on :focus-visible, so the
+// ring has a 16px corner; the first link's ring shows only after a keyboard open.
 // The geometry and :focus-visible in a real browser are checked by scripts/check_site_header_menu.mjs.
 import { readFileSync, readdirSync } from 'node:fs';
 import React from 'react';
@@ -43,16 +44,19 @@ describe('the corner of the nav link', () => {
   });
 
   const panelRow = (scope) => `${scope} .ef-site-header__panel .ef-site-header__link`;
-  it('keeps the phone menu rows square (border-radius 0) at the default fold', () => {
+  it('keeps the phone menu rows square at rest and gives the focused row --radius-md at the default fold', () => {
     render(header());
     expect(rule(css(), panelRow('.ef-site-header'))).toContain('border-radius:0;');
+    expect(rule(css(), `${panelRow('.ef-site-header')}:focus-visible`)).toContain('border-radius:var(--radius-md)');
   });
 
   const folds = readdirSync('site-header-folds').filter((f) => f.endsWith('.css'));
-  it.each(folds)('keeps the phone menu rows square in site-header-folds/%s', (file) => {
+  it.each(folds)('keeps the phone menu rows square at rest, --radius-md on focus, in site-header-folds/%s', (file) => {
     const n = file.replace('.css', '');
     const text = readFileSync(`site-header-folds/${file}`, 'utf8');
-    expect(rule(text, panelRow(`.ef-site-header[data-fold="${n}"]`))).toContain('border-radius:0;');
+    const row = panelRow(`.ef-site-header[data-fold="${n}"]`);
+    expect(rule(text, row)).toContain('border-radius:0;');
+    expect(rule(text, `${row}:focus-visible`)).toContain('border-radius:var(--radius-md)');
   });
 });
 

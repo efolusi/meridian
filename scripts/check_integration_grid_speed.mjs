@@ -18,6 +18,13 @@
 // longer, and the step's limit grows in the same proportion:
 //   limit = 50 ms × max(1, calibration median before the step / CALIBRATION_QUIET_MS)
 // so on a quiet machine the limit is exactly 50 ms. The calibration's own tasks are not counted.
+//
+// Best of ATTEMPTS (3 by default): a neighbour can still land in one step after its calibration (seen on a pull request
+// that did not touch IntegrationGrid: 57 ms against 53 ms, green on rerun). So the timing part of a size passes when
+// any of up to ATTEMPTS fresh runs keeps every task under its limit. A real regression is slow on every run, so it still
+// fails. The result checks (counts, layout shift, page errors) fail on the first run, without retry.
+// Self-test: SLOW_MS=<n> adds a handler on the filter that keeps the main thread busy n ms on every input, a known slow
+// build. CI runs it with SLOW_MS=120 and expects this script to fail, so the retry can never hide a regression.
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { launchOptions } from './chrome_launch.mjs';
@@ -26,6 +33,8 @@ const root = new URL('../', import.meta.url).pathname;
 const ORIGIN = 'http://meridian.test';
 const SIZES = (process.env.SIZES || '1000').split(',').map(Number);
 const THROTTLE = Number(process.env.THROTTLE || 6);
+const ATTEMPTS = Math.max(1, Number(process.env.ATTEMPTS || 3));
+const SLOW_MS = Number(process.env.SLOW_MS || 0);
 const LONG_TASK_MS = 50;
 // The calibration median on a quiet machine (load 5 to 9), CPU slowed six times, measured 2026-12-24: 17.2 to 18.7 ms.
 const CALIBRATION_QUIET_MS = 17;
@@ -97,7 +106,7 @@ const shownCount = () =>
 const browser = await chromium.launch(launchOptions());
 const failures = [];
 try {
-  for (const n of SIZES) {
+  const measure = async (n) => {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
     await context.route(`${ORIGIN}/**`, async (route) => {
       const url = new URL(route.request().url());
@@ -124,6 +133,14 @@ try {
     // The field takes focus before the measuring starts, and every measured step is a key press: Playwright's click and
     // locator checks run their own scripts on the page's thread, which would show up as the long tasks being measured.
     await page.locator('.ef-integrations__input').focus();
+    if (SLOW_MS)
+      await page.evaluate((ms) => {
+        document.querySelector('.ef-integrations__input').addEventListener('input', () => {
+          const until = performance.now() + ms;
+          while (performance.now() < until);
+        });
+      }, SLOW_MS);
+    if (SLOW_MS) console.log(`  slow handler: ${SLOW_MS} ms on every input of the filter (self-test)`);
     await page.evaluate(observe);
 
     // Each step is calibrated, then noted with its time, so a long task can be named by the step it fell in and judged
@@ -149,7 +166,7 @@ try {
       for (let k = 0; k < 6; k += 1) meds.push(await calibrate());
       console.log(`calibration medians, CPU / ${THROTTLE}: ${meds.map((m) => m.toFixed(1)).join(', ')} ms`);
       await context.close();
-      continue;
+      return null;
     }
     await step('type a word');
     await page.keyboard.type('replica', { delay: 150 });
@@ -200,11 +217,8 @@ try {
       `${n} items, CPU / ${THROTTLE}: ${over.length} tasks over their limit (longest task ${Math.max(0, ...long.map((t) => t.duration)).toFixed(0)} ms), ` +
         `slowest input to paint ${slowest.toFixed(0)} ms, layout shift without input ${shift.toFixed(4)}`,
     );
-    const check = (ok, text) => ok || failures.push(`${n} items: ${text}`);
-    check(
-      over.length === 0,
-      `${over.length} tasks over their limit (${over.map((t) => `${t.duration.toFixed(0)} ms in "${nameOf(t)}", limit ${limitOf(t).toFixed(0)} ms`).join(', ')})`,
-    );
+    const result = [];
+    const check = (ok, text) => ok || result.push(`${n} items: ${text}`);
     check(shift === 0, `layout shift without input ${shift}`);
     check(afterWord === expectWord, `"replica" left ${afterWord} items, ${expectWord} expected`);
     check(afterClear === n, `an empty field shows ${afterClear} of ${n}`);
@@ -212,6 +226,23 @@ try {
     check(afterAll === n, `All shows ${afterAll} of ${n}`);
     check(errors.length === 0, `page errors: ${errors.join('; ')}`);
     await context.close();
+    const slow =
+      over.length === 0
+        ? null
+        : `${n} items: ${over.length} tasks over their limit (${over.map((t) => `${t.duration.toFixed(0)} ms in "${nameOf(t)}", limit ${limitOf(t).toFixed(0)} ms`).join(', ')})`;
+    return { result, slow };
+  };
+  for (const n of SIZES) {
+    let slow = null;
+    for (let attempt = 1; attempt <= ATTEMPTS; attempt += 1) {
+      const run = await measure(n);
+      if (!run) break;
+      failures.push(...run.result);
+      slow = run.slow;
+      if (!slow || run.result.length) break;
+      console.log(`  attempt ${attempt} of ${ATTEMPTS} over its limit: ${slow}`);
+    }
+    if (slow) failures.push(`${slow}, on every one of ${ATTEMPTS} attempts`);
   }
 } finally {
   await browser.close();
