@@ -73,7 +73,7 @@ function setBarBottom(button) {
   bar?.style.setProperty('--ef-site-header-bottom', `${Math.ceil(bar.getBoundingClientRect().bottom)}px`);
 }
 
-function setMenu(button, open, restoreFocus = true) {
+function setMenu(button, open, restoreFocus = true, byKey = false) {
   const panel = button.ownerDocument.getElementById(button.getAttribute('aria-controls') || '');
   if (open) {
     if (!closedLabel.has(button)) closedLabel.set(button, button.getAttribute('aria-label'));
@@ -88,7 +88,8 @@ function setMenu(button, open, restoreFocus = true) {
   panel?.toggleAttribute('data-open', open);
   if (open) {
     setBarBottom(button);
-    panel?.querySelector(FOCUSABLE)?.focus({ preventScroll: true });
+    // The first link's ring shows only after a keyboard open (a click with detail 0).
+    panel?.querySelector(FOCUSABLE)?.focus({ preventScroll: true, focusVisible: byKey });
   } else if (restoreFocus) button.focus({ preventScroll: true });
 }
 
@@ -121,7 +122,7 @@ export function init(root = document) {
     }
     const menu = target.closest(MENU);
     if (menu) {
-      setMenu(menu, menu.getAttribute('aria-expanded') !== 'true');
+      setMenu(menu, menu.getAttribute('aria-expanded') !== 'true', true, e.detail === 0);
       return;
     }
     // A tap on the scrim, or choosing a link or an action in the panel, closes the menu. A switch of the settings group, such as the

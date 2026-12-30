@@ -78,6 +78,6 @@ describe('F2: moving focus never scrolls the page', () => {
     act(() => steps[closer](root));
     // one into the panel, one back to the button
     expect(calls).toHaveLength(2);
-    for (const options of calls) expect(options).toEqual({ preventScroll: true });
+    for (const options of calls) expect(options).toMatchObject({ preventScroll: true });
   });
 });
