@@ -1,8 +1,8 @@
 {
   "totals": {
     "@efolusi/meridian": {
-      "bytes": 410554,
-      "gzip": 97179
+      "bytes": 410616,
+      "gzip": 97206
     },
     "icons/IconNames.js": {
       "bytes": 46319,
@@ -13,12 +13,12 @@
       "gzip": 13441
     },
     "dist/components.css": {
-      "bytes": 361674,
-      "gzip": 51801
+      "bytes": 361897,
+      "gzip": 51872
     },
     "_ds_bundle.js": {
-      "bytes": 1174103,
-      "gzip": 221408
+      "bytes": 1174597,
+      "gzip": 221564
     }
   },
   "modules": [
@@ -1480,10 +1480,10 @@
       "exports": [
         "SiteHeader"
       ],
-      "bytes": 19408,
-      "gzip": 6345,
-      "css": 25053,
-      "cssGzip": 5756
+      "bytes": 19470,
+      "gzip": 6375,
+      "css": 25276,
+      "cssGzip": 5829
     },
     {
       "module": "marketing/SiteHeaderTools.js",

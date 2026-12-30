@@ -19,9 +19,11 @@ const CSS = `
 .ef-site-header__nav{display:flex;align-items:center;gap:var(--space-1)}
 .ef-site-header__inner>.ef-header-tools{flex:0 1 auto;margin-inline-start:auto}
 /* The bar is 76px high above the fold (the 44px tools and 16px above and below), as the header standard says. */
+/* The links take the header standard's corner, --radius-md; a site sets its own with --ef-site-header-link-radius. The phone
+   menu rows stay square (no corner, set in the phone block). */
 /* The wordmark stands 32px (--space-8) clear of what follows it; the bar's own gap is 24px. */
 .ef-site-header__inner>.ef-site-header__brand{margin-inline-end:calc(var(--space-8) - var(--space-6))}
-.ef-site-header__link{display:inline-flex;align-items:center;min-height:var(--tap-min);padding-inline:var(--space-3);border-radius:var(--radius-full);color:var(--text-secondary);font-size:var(--text-md);font-weight:var(--weight-medium);text-decoration:none;transition:background var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter)}
+.ef-site-header__link{display:inline-flex;align-items:center;min-height:var(--tap-min);padding-inline:var(--space-3);border-radius:var(--ef-site-header-link-radius,var(--radius-md));color:var(--text-secondary);font-size:var(--text-md);font-weight:var(--weight-medium);text-decoration:none;transition:background var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter)}
 @media (hover:hover){.ef-site-header__link:hover{background:var(--surface-sunken);color:var(--text-primary)}}
 .ef-site-header__link[aria-current="page"]{color:var(--text-primary);background:var(--surface-sunken)}
 .ef-site-header__brand:focus-visible,.ef-site-header__link:focus-visible,.ef-site-header__menu:focus-visible{outline:none;box-shadow:var(--focus-ring)}
@@ -118,6 +120,8 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
   const panelId = React.useId();
   const menuRef = React.useRef(null);
   const panelRef = React.useRef(null);
+  // How the menu opened: the first link's ring shows only after a keyboard open (a click with detail 0), as the header standard says.
+  const keyOpen = React.useRef(false);
 
   // Closing hands focus back to the menu button, except when focus already left for the page or the window got wide. Focus never scrolls
   // the page (a page with scroll-padding-top would jump).
@@ -134,7 +138,7 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
   React.useEffect(() => {
     if (!open) return undefined;
     measureBar();
-    panelRef.current?.querySelector(FOCUSABLE)?.focus({ preventScroll: true });
+    panelRef.current?.querySelector(FOCUSABLE)?.focus({ preventScroll: true, focusVisible: keyOpen.current });
     const onKey = (e) => {
       if (e.key === 'Escape') close();
     };
@@ -215,7 +219,11 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
             aria-controls={panelId}
             aria-label={open ? text.close : text.menu}
             data-label-close={text.close}
-            onClick={() => (open ? close() : setOpen(true))}
+            onClick={(e) => {
+              keyOpen.current = e.detail === 0;
+              if (open) close();
+              else setOpen(true);
+            }}
           >
             <Icon name={menuGlyph} size={20} data-icon="menu" aria-hidden="true" />
             <Icon name={xGlyph} size={20} data-icon="x" aria-hidden="true" />
