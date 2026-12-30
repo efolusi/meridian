@@ -15,7 +15,7 @@ Semver level: PATCH: nothing is removed. Tokens unchanged, vendored at v0.20.0.
 - **Header tooltips hide on Escape (WCAG 1.4.13).** On the language, theme and GitHub buttons of `SiteHeaderTools` and `SiteHeader`, Escape hides the tooltip of the tool under the pointer or with the focus, without moving focus. Leaving the button or moving focus away lets it show again.
 - **CodeBlock's code area draws one inset focus ring.** It drew its inset outline plus the base ring's outer shadow, which the block's `overflow: hidden` cut on three sides. Now only the inset ring is drawn, so no clip can cut it.
 - **The docs site's nav and sidebar keep their whole focus ring.** The header nav cut the top and bottom of a focused link's ring; it gets 4px of padding, given back by a -4px margin, so the layout does not move. A sidebar link focused at its edge now scrolls clear of it.
-- **The docs site and the showcases load React, ReactDOM and Babel from the repo.** The pinned builds live in `site/vendor/` with their licences and the same integrity hashes, so a failed fetch from a public CDN no longer leaves a page empty. The copyable blocks, starters and snippets keep their pinned CDN URLs.
+- **The showcases, the component cards and the smoke page load React, ReactDOM and Babel from the repo; the docs pages (`site/*.dc.html`, through `site/support.js`) still load them from unpkg.** The pinned builds live in `site/vendor/` with their licences and the same integrity hashes, so a failed fetch from a public CDN no longer leaves a page empty. The copyable blocks, starters and snippets keep their pinned CDN URLs.
 
 ### Changes an existing consumer sees
 
