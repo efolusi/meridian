@@ -73,7 +73,7 @@ code,pre,kbd{font-family:var(--font-mono)}
    own reduce media query; a consumer must not set it on a loop.
    Loops that signal LOADING are the exception: a spinner, a skeleton, a shimmer, an indeterminate bar and a
    stream pulse keep running at their own duration and curve, because a frozen spinner reads as a hung page. They are
-   left out of the rule by name, and tests/md122-reduced-motion-guard.test.mjs fails an infinite animation that is
+   left out of the rule by name, and the reduced-motion guard test fails an infinite animation that is
    neither listed there nor named as not loading (a caret, a marquee, a growing ring, a scaling bar: those stop).
    The exclusion is `:where()`, not `:is()`: `:is()` takes the specificity of its most specific argument (0,3,0 for the
    indeterminate progress bar), which would outrank an overlay's own `--ef-motion-guard:var(--dur-fast)` in the same
@@ -92,7 +92,7 @@ code,pre,kbd{font-family:var(--font-mono)}
    a chevron turns at once, a tick and a dot appear at full size while their opacity fades over --dur-fast. Layered
    !important so a component rule written after it, and a product rule, do not bring the movement back. The press
    scale stays (Button, IconButton, Checkbox, Radio, the composer send, the slider thumb): it is brief feedback, not
-   travel. tests/md122-reduced-motion-guard.test.mjs fails a transform transition that is neither here, nor a press,
+   travel. the reduced-motion guard test fails a transform transition that is neither here, nor a press,
    nor given its own reduce rule by its component. */
 @media (prefers-reduced-motion:reduce){.ef-agentrun__toggle .ef-agentrun__tchev,.ef-reasoning__chev,.ef-sandbox__chev,.ef-todo__chev,.ef-toolcall__chev,.ef-console__stackchev,.ef-diff__filechev,.ef-exception__chev,.ef-acc__chev,.ef-tree__chev,.ef-navigation-menu__chevron,.ef-pagination__previous svg,.ef-pagination__next svg{transition:none!important}.ef-check__box svg,.ef-radio__dot::after,.ef-tile__check{transition-property:opacity!important}}
 /* Theme switch. A swap changes every colour at once, and each element with a colour transition starts one,
