@@ -20,7 +20,7 @@ The two brand marks (`x-brand.svg`, `github-brand.svg`) are not from Lucide: the
 
 ## Scripts for the docs site (MIT License)
 
-The docs site, its showcases and the smoke page load React, ReactDOM and Babel from copies in `site/vendor/`, so a page never waits on a public CDN. Each file is the unchanged upstream build from the npm package named below; its sha384 is the one pinned in `site/support.js` and `scripts/check_cdn_sri.mjs`.
+The showcases, the component cards and the smoke page load React, ReactDOM and Babel from copies in `site/vendor/`, so those pages never wait on a public CDN; the docs pages still load them from unpkg through `site/support.js`. Each file is the unchanged upstream build from the npm package named below; its sha384 is the one pinned in `site/support.js` and `scripts/check_cdn_sri.mjs`.
 
 | Package | Files | Copyright | License text |
 |---|---|---|---|

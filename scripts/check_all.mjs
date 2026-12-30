@@ -16,12 +16,12 @@
  *   node scripts/check_all.mjs           run everything
  *   node scripts/check_all.mjs --fix     regenerate first (bundle, generated files, size budget), then verify
  */
-import { execFileSync } from 'node:child_process'
-import { relative } from 'node:path'
+import { execFileSync } from 'node:child_process';
+import { relative } from 'node:path';
 
-const ROOT = new URL('..', import.meta.url).pathname
-const FIX = process.argv.includes('--fix')
-const CONSUMER_DIR = process.env.MERIDIAN_CONSUMER_DIR ?? ''
+const ROOT = new URL('..', import.meta.url).pathname;
+const FIX = process.argv.includes('--fix');
+const CONSUMER_DIR = process.env.MERIDIAN_CONSUMER_DIR ?? '';
 
 /**
  * Generators own their output files. Running them must leave the tree
@@ -45,7 +45,7 @@ const GENERATORS = [
   ['node', ['scripts/build_guard_rules.mjs']],
   ['node', ['scripts/build_size_table.mjs']],
   ['node', ['scripts/build_browser.mjs']],
-]
+];
 
 /**
  * Everything the generators above write. Staleness is judged by comparing these
@@ -80,7 +80,7 @@ const GENERATED_PATHS = [
   'browser/theme.d.ts',
   'browser/theme-init.js',
   'browser/hashes.json',
-]
+];
 
 const GATES = [
   ['Computed contrast helper', 'node', ['--test', 'scripts/contrast.test.mjs', 'scripts/oklch.test.mjs']],
@@ -92,7 +92,12 @@ const GATES = [
   ['Demo content names only domains that are ours or reserved', 'node', ['scripts/check_demo_domains.mjs']],
   ['Workspace structure', 'node', ['scripts/check_workspaces.mjs']],
   ['MCP package version moves with its changes', 'node', ['scripts/check_mcp_release.mjs'], { showOutput: true }],
-  ['_headers stays under the Workers rule limit with room for 20', 'node', ['scripts/check_header_rules.mjs'], { showOutput: true }],
+  [
+    '_headers stays under the Workers rule limit with room for 20',
+    'node',
+    ['scripts/check_header_rules.mjs'],
+    { showOutput: true },
+  ],
   ['Compatibility inventory', 'node', ['scripts/check_compatibility.mjs']],
   ['Vendored tokens match design-tokens', 'node', ['scripts/sync_tokens.mjs', '--check']],
   ['Contrast (WCAG AA token pairs)', 'python3', ['scripts/check_contrast.py']],
@@ -113,6 +118,7 @@ const GATES = [
   ['Unit tests', 'npm', ['test', '--silent']],
   ['npm package builds', 'node', ['scripts/build_npm.mjs']],
   ['npm package claims', 'node', ['scripts/check_npm_claims.mjs']],
+  ['npm package imports resolve', 'node', ['scripts/check_dist_imports.mjs']],
   ['npm package imports', 'node', ['scripts/check_npm_package.mjs']],
   // The size gate measures packages/cli/dist, so the CLI builds first.
   ['CLI sub-package builds', 'node', ['scripts/build_pkg_cli.mjs']],
@@ -124,7 +130,11 @@ const GATES = [
   ['Guard sub-package builds', 'node', ['scripts/build_pkg_guard.mjs']],
   ['Guard package imports and CLI', 'node', ['scripts/check_pkg_guard.mjs']],
   ['Indonesian descriptions cover the registry', 'node', ['scripts/check_descriptions_id.mjs']],
-  ['A prompt file is English, Indonesian guidance is in site/guidance.id.json', 'node', ['scripts/check_prompt_language.mjs']],
+  [
+    'A prompt file is English, Indonesian guidance is in site/guidance.id.json',
+    'node',
+    ['scripts/check_prompt_language.mjs'],
+  ],
   ['Types compile', 'node', ['scripts/check_types.mjs']],
   ['Static check helpers', 'node', ['--test', 'scripts/static_checks.test.mjs']],
   ['Lint (oxlint)', 'node', ['scripts/check_lint.mjs']],
@@ -132,17 +142,24 @@ const GATES = [
   ['Dead code: unused declarations, orphan scripts, unused devDependencies', 'node', ['scripts/check_dead_code.mjs']],
   // Last, because it packs every dist/ the steps above built. showOutput: its result line is the release report line.
   ...(CONSUMER_DIR
-    ? [['Consumer builds on the packed release candidate', 'node', ['scripts/check_consumer_build.mjs', '--consumer', CONSUMER_DIR], { showOutput: true }]]
+    ? [
+        [
+          'Consumer builds on the packed release candidate',
+          'node',
+          ['scripts/check_consumer_build.mjs', '--consumer', CONSUMER_DIR],
+          { showOutput: true },
+        ],
+      ]
     : []),
-]
+];
 
 function run(cmd, args) {
   try {
     // jsdom logs ~1 MB of CSS-parse noise per test run; the 1 MiB default buffer turned that into a false FAIL.
-    const output = execFileSync(cmd, args, { cwd: ROOT, stdio: 'pipe', encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
-    return { ok: true, output }
+    const output = execFileSync(cmd, args, { cwd: ROOT, stdio: 'pipe', encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+    return { ok: true, output };
   } catch (error) {
-    return { ok: false, output: `${error.stdout ?? ''}${error.stderr ?? ''}`.trimEnd() }
+    return { ok: false, output: `${error.stdout ?? ''}${error.stderr ?? ''}`.trimEnd() };
   }
 }
 
@@ -151,41 +168,41 @@ function staleGeneratedFiles() {
   const out = execFileSync('git', ['status', '--porcelain', '--', ...GENERATED_PATHS], {
     cwd: ROOT,
     encoding: 'utf8',
-  })
+  });
   return out
     .split('\n')
     .filter(Boolean)
-    .map((line) => line.slice(3).trim())
+    .map((line) => line.slice(3).trim());
 }
 
-const failures = []
+const failures = [];
 
-process.stdout.write(`generators${FIX ? ' (--fix)' : ''}\n`)
+process.stdout.write(`generators${FIX ? ' (--fix)' : ''}\n`);
 for (const [cmd, args] of GENERATORS) {
-  const label = relative('scripts', args[0])
-  const result = run(cmd, args)
-  process.stdout.write(`  ${result.ok ? 'ok  ' : 'FAIL'} ${label}\n`)
-  if (!result.ok) failures.push([label, result.output])
+  const label = relative('scripts', args[0]);
+  const result = run(cmd, args);
+  process.stdout.write(`  ${result.ok ? 'ok  ' : 'FAIL'} ${label}\n`);
+  if (!result.ok) failures.push([label, result.output]);
 }
 
 // The size budget records what the bundle and packages weigh now; --fix records it so the
 // budget and the generated size table move together (tests/check-size.test.mjs). Review the diff.
 if (FIX) {
   // The budget also measures packages/cli/dist, which no generator above builds.
-  const cli = run('node', ['scripts/build_pkg_cli.mjs'])
-  process.stdout.write(`  ${cli.ok ? 'ok  ' : 'FAIL'} build_pkg_cli.mjs\n`)
-  if (!cli.ok) failures.push(['build_pkg_cli.mjs', cli.output])
-  const result = run('node', ['scripts/check_size.mjs', '--update'])
-  process.stdout.write(`  ${result.ok ? 'ok  ' : 'FAIL'} check_size.mjs --update\n`)
-  if (!result.ok) failures.push(['check_size.mjs --update', result.output])
+  const cli = run('node', ['scripts/build_pkg_cli.mjs']);
+  process.stdout.write(`  ${cli.ok ? 'ok  ' : 'FAIL'} build_pkg_cli.mjs\n`);
+  if (!cli.ok) failures.push(['build_pkg_cli.mjs', cli.output]);
+  const result = run('node', ['scripts/check_size.mjs', '--update']);
+  process.stdout.write(`  ${result.ok ? 'ok  ' : 'FAIL'} check_size.mjs --update\n`);
+  if (!result.ok) failures.push(['check_size.mjs --update', result.output]);
 }
 
-const stale = staleGeneratedFiles()
+const stale = staleGeneratedFiles();
 if (stale.length > 0) {
   if (FIX) {
-    process.stdout.write(`  regenerated ${stale.length} file(s):\n`)
-    for (const f of stale) process.stdout.write(`    ${f}\n`)
-    process.stdout.write('  review and commit them\n')
+    process.stdout.write(`  regenerated ${stale.length} file(s):\n`);
+    for (const f of stale) process.stdout.write(`    ${f}\n`);
+    process.stdout.write('  review and commit them\n');
   } else {
     failures.push([
       'generated output is stale',
@@ -193,38 +210,38 @@ if (stale.length > 0) {
         'that moved them:\n' +
         stale.map((f) => `  ${f}`).join('\n') +
         '\n\nRe-run with --fix, review the diff, and commit.',
-    ])
-    process.stdout.write(`  FAIL generated output is stale (${stale.length} file(s))\n`)
+    ]);
+    process.stdout.write(`  FAIL generated output is stale (${stale.length} file(s))\n`);
   }
 }
 
-process.stdout.write('\ngates\n')
+process.stdout.write('\ngates\n');
 for (const [label, cmd, args, options] of GATES) {
-  const result = run(cmd, args)
+  const result = run(cmd, args);
   // A gate that prints "not run: ..." did not check anything, so it must not read as a pass.
-  const skipped = result.ok && /^not run:/.test(result.output.trim())
-  process.stdout.write(`  ${result.ok ? (skipped ? 'SKIP' : 'ok  ') : 'FAIL'} ${label}\n`)
-  if (result.ok && (skipped || options?.showOutput)) process.stdout.write(`       ${result.output.trim()}\n`)
-  if (!result.ok) failures.push([label, result.output])
+  const skipped = result.ok && /^not run:/.test(result.output.trim());
+  process.stdout.write(`  ${result.ok ? (skipped ? 'SKIP' : 'ok  ') : 'FAIL'} ${label}\n`);
+  if (result.ok && (skipped || options?.showOutput)) process.stdout.write(`       ${result.output.trim()}\n`);
+  if (!result.ok) failures.push([label, result.output]);
 }
 
-process.stdout.write('\n')
+process.stdout.write('\n');
 if (failures.length > 0) {
   for (const [label, output] of failures) {
-    process.stdout.write(`\n--- ${label} ---\n${output || '(no output)'}\n`)
+    process.stdout.write(`\n--- ${label} ---\n${output || '(no output)'}\n`);
   }
-  process.stdout.write(`\n${failures.length} check(s) failed\n`)
-  process.exit(1)
+  process.stdout.write(`\n${failures.length} check(s) failed\n`);
+  process.exit(1);
 }
 
-process.stdout.write('all checks passed\n')
+process.stdout.write('all checks passed\n');
 if (!CONSUMER_DIR) {
   process.stdout.write(
     'note: the consumer build (MD155) was not run: set MERIDIAN_CONSUMER_DIR to a checkout of a ' +
       'consumer, as RELEASING.md says, before a release\n',
-  )
+  );
 }
 process.stdout.write(
   'note: the Playwright smoke job is not run here and only runs in CI ' +
     '(scripts/smoke_headless.mjs against a served repo)\n',
-)
+);

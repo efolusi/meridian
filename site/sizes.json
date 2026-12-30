@@ -1,24 +1,24 @@
 {
   "totals": {
     "@efolusi/meridian": {
-      "bytes": 410554,
-      "gzip": 97179
+      "bytes": 411383,
+      "gzip": 97378
     },
     "icons/IconNames.js": {
       "bytes": 46319,
       "gzip": 7063
     },
     "dist/base.css": {
-      "bytes": 59414,
-      "gzip": 13994
+      "bytes": 55484,
+      "gzip": 13388
     },
     "dist/components.css": {
-      "bytes": 361674,
-      "gzip": 51801
+      "bytes": 362276,
+      "gzip": 52011
     },
     "_ds_bundle.js": {
-      "bytes": 1174103,
-      "gzip": 221408
+      "bytes": 1176173,
+      "gzip": 221924
     }
   },
   "modules": [
@@ -354,8 +354,8 @@
       ],
       "bytes": 6265,
       "gzip": 2245,
-      "css": 3193,
-      "cssGzip": 1003
+      "css": 3336,
+      "cssGzip": 1070
     },
     {
       "module": "code/Console.js",
@@ -558,8 +558,8 @@
       ],
       "bytes": 10789,
       "gzip": 3945,
-      "css": 9684,
-      "cssGzip": 2831
+      "css": 9677,
+      "cssGzip": 2822
     },
     {
       "module": "dates/Calendar.js",
@@ -881,8 +881,8 @@
       ],
       "bytes": 7803,
       "gzip": 2811,
-      "css": 16039,
-      "cssGzip": 4082
+      "css": 16055,
+      "cssGzip": 4075
     },
     {
       "module": "feedback/Banner.js",
@@ -903,8 +903,8 @@
       ],
       "bytes": 19155,
       "gzip": 6198,
-      "css": 25670,
-      "cssGzip": 5395
+      "css": 25686,
+      "cssGzip": 5385
     },
     {
       "module": "feedback/Dialog.js",
@@ -923,8 +923,8 @@
       ],
       "bytes": 10000,
       "gzip": 3637,
-      "css": 5163,
-      "cssGzip": 1415
+      "css": 5165,
+      "cssGzip": 1407
     },
     {
       "module": "feedback/Loader.js",
@@ -1000,7 +1000,7 @@
       ],
       "bytes": 8252,
       "gzip": 2997,
-      "css": 16554,
+      "css": 16568,
       "cssGzip": 4183
     },
     {
@@ -1055,7 +1055,7 @@
       ],
       "bytes": 6136,
       "gzip": 2628,
-      "css": 12890,
+      "css": 12904,
       "cssGzip": 3411
     },
     {
@@ -1091,8 +1091,8 @@
       ],
       "bytes": 4687,
       "gzip": 2013,
-      "css": 4404,
-      "cssGzip": 1388
+      "css": 4397,
+      "cssGzip": 1380
     },
     {
       "module": "forms/Combobox.js",
@@ -1393,8 +1393,8 @@
       ],
       "bytes": 26641,
       "gzip": 8045,
-      "css": 41726,
-      "cssGzip": 7904
+      "css": 41740,
+      "cssGzip": 7907
     },
     {
       "module": "marketing/LanguageSwitch.js",
@@ -1480,10 +1480,10 @@
       "exports": [
         "SiteHeader"
       ],
-      "bytes": 19408,
-      "gzip": 6345,
-      "css": 25053,
-      "cssGzip": 5756
+      "bytes": 20237,
+      "gzip": 6582,
+      "css": 25522,
+      "cssGzip": 5888
     },
     {
       "module": "marketing/SiteHeaderTools.js",
@@ -1491,10 +1491,10 @@
       "exports": [
         "SiteHeaderTools"
       ],
-      "bytes": 14159,
-      "gzip": 4926,
-      "css": 17792,
-      "cssGzip": 4158
+      "bytes": 14988,
+      "gzip": 5198,
+      "css": 18261,
+      "cssGzip": 4301
     },
     {
       "module": "marketing/Stage.js",
@@ -1759,8 +1759,8 @@
       ],
       "bytes": 14693,
       "gzip": 5014,
-      "css": 8023,
-      "cssGzip": 2027
+      "css": 8025,
+      "cssGzip": 2019
     },
     {
       "module": "overlay/ContextMenu.js",
@@ -1804,8 +1804,8 @@
       ],
       "bytes": 13558,
       "gzip": 4491,
-      "css": 9008,
-      "cssGzip": 1978
+      "css": 9010,
+      "cssGzip": 1970
     },
     {
       "module": "overlay/DropdownMenu.js",
@@ -1887,8 +1887,8 @@
       ],
       "bytes": 11104,
       "gzip": 3822,
-      "css": 8090,
-      "cssGzip": 1879
+      "css": 8085,
+      "cssGzip": 1868
     },
     {
       "module": "runtime/runtime.js",

@@ -308,6 +308,10 @@ class Component extends DCLogic {
         p('Open an issue describing the gap, agree on the API in the thread, then submit the three files plus a specimen entry. Versioning and release policy live in guidelines/governance.md; the full contribution guide is CONTRIBUTING.md at the repo root.', 'Buka issue yang menjelaskan celahnya, sepakati API di thread, lalu kirim ketiga berkas plus entri spesimen. Kebijakan versioning dan rilis ada di guidelines/governance.md; panduan kontribusi lengkap ada di CONTRIBUTING.md di root repo.'),
       ] },
       { group: 'Reference', id: 'changelog', title: 'Changelog', lede: 'Notable changes, newest first. Full history in CHANGELOG.md.', blocks: [
+        h2('v2211', '2.21.1 (December 2026)', '2.21.1 (December 2026)'),
+        list([
+          ['Whole focus rings and Escape on header tooltips.', 'CodeBlock draws one inset ring, the docs nav and sidebar keep their whole ring, and Escape hides the tooltip of a header tool. The primary header action takes its own icon with primary.icon.', 'Cincin fokus utuh dan Escape pada tooltip header.', 'CodeBlock menggambar satu cincin di dalam, navigasi dan bilah sisi dokumentasi menjaga cincinnya tetap utuh, dan Escape menyembunyikan tooltip alat header. Aksi utama header bisa memakai ikonnya sendiri dengan primary.icon.'],
+        ]),
         h2('v2210', '2.21.0 (December 2026)', '2.21.0 (December 2026)'),
         list([
           ['One header for every site.', 'SiteHeader takes its tools as data (language, theme, GitHub, an account action, the primary action) and draws them in one order and at one size. The actions, languageSwitch and themeToggle slots are removed; see the migration guide.', 'Satu header untuk setiap situs.', 'SiteHeader menerima alatnya sebagai data (bahasa, tema, GitHub, aksi akun, aksi utama) dan menggambarnya dalam satu urutan dan satu ukuran. Slot actions, languageSwitch, dan themeToggle dihapus; lihat panduan migrasi.'],

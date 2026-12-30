@@ -5,6 +5,7 @@ import { act, fireEvent, render } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { SiteHeaderTools } from '../components/marketing/SiteHeaderTools.jsx';
 import { SiteHeader } from '../components/marketing/SiteHeader.jsx';
+import { codeGlyph } from '../components/runtime/glyphs.jsx';
 import { rulesOf } from './helpers/component-css.mjs';
 import { themeName } from './helpers/theme-name.mjs';
 
@@ -37,6 +38,9 @@ const kinds = (root) =>
               ? 'primary'
               : c.className,
   );
+
+// The download icon's arrow, as its SVG path starts (move to 12,15, line up to 3).
+const DOWNLOAD_ARROW_PATH = ['M', '12 15V3'].join('');
 
 describe('SiteHeaderTools: order and data', () => {
   it('draws language, theme, GitHub, account, primary in that order', () => {
@@ -117,6 +121,52 @@ describe('SiteHeaderTools: the theme, GitHub and primary buttons', () => {
       g.querySelector('.ef-header-tools__tip').textContent,
     ]).toEqual(['A', all.github, 'GitHub', 'GitHub']);
     expect(g.textContent).toBe('GitHub'); // the tooltip only: no visible label
+  });
+
+  it('hides a header tooltip on Escape without moving focus, and shows it again on the next hover or focus (WCAG 1.4.13)', () => {
+    const { container } = render(<SiteHeaderTools {...all} />);
+    for (const button of container.querySelectorAll('.ef-header-tools__button')) {
+      // Keyboard focus: Escape dismisses, focus stays, the next focus shows it again.
+      act(() => button.focus());
+      fireEvent.keyDown(document, { key: 'Escape' });
+      expect(button.hasAttribute('data-tip-dismissed')).toBe(true);
+      expect(document.activeElement).toBe(button);
+      act(() => button.blur());
+      expect(button.hasAttribute('data-tip-dismissed')).toBe(false);
+      // Hover: Escape dismisses, leaving the button lets the next hover show it.
+      fireEvent.pointerEnter(button);
+      fireEvent.keyDown(document, { key: 'Escape' });
+      expect(button.hasAttribute('data-tip-dismissed')).toBe(true);
+      fireEvent.pointerLeave(button);
+      expect(button.hasAttribute('data-tip-dismissed')).toBe(false);
+    }
+    // The CSS hides a dismissed tip on hover and on focus alike.
+    expect(toolsCss).toContain('[data-tip-dismissed]>.ef-header-tools__tip{display:none');
+    expect(toolsCss).toContain('[data-tip-dismissed] .ef-theme-toggle__tip');
+  });
+
+  it('draws the download icon on the primary action by default, another icon from primary.icon, none for null', () => {
+    const icons = (primary) => {
+      const { container } = render(<SiteHeaderTools primary={primary} />);
+      const p = container.querySelector('.ef-header-tools__primary');
+      return { p, spans: [...p.querySelectorAll('[data-slot="icon"]')] };
+    };
+    const byDefault = icons(all.primary);
+    expect(byDefault.spans).toHaveLength(1);
+    expect(byDefault.spans[0].innerHTML).toContain(DOWNLOAD_ARROW_PATH); // the download arrow
+    const glyph = icons({ ...all.primary, icon: codeGlyph });
+    expect(glyph.spans).toHaveLength(1);
+    expect(glyph.spans[0].innerHTML).not.toContain(DOWNLOAD_ARROW_PATH);
+    expect(glyph.spans[0].innerHTML).toContain(codeGlyph.svg.match(/ d="([^"]+)"/)[1]); // the code glyph's own path
+    const named = icons({ ...all.primary, icon: 'code' });
+    expect(named.spans).toHaveLength(1);
+    expect(named.spans[0].innerHTML).not.toContain(DOWNLOAD_ARROW_PATH);
+    const none = icons({ ...all.primary, icon: null });
+    expect(none.spans).toHaveLength(0);
+    for (const { p } of [byDefault, glyph, named, none]) {
+      expect(p.textContent).toBe('Download'); // the accessible name stays the label: the icon is hidden
+      expect(p.querySelector('[data-slot="icon"]:not([aria-hidden="true"])')).toBeNull();
+    }
   });
 
   it('draws the primary action as a large Button link, through a router link when one is given', () => {
@@ -242,7 +292,10 @@ describe('SiteHeaderTools: the account action', () => {
       <SiteHeader
         brand="Efolusi"
         lang="id"
-        tools={{ account: { label: 'Masuk', href: '/masuk' }, primary: { label: 'Hubungi kami', href: '/kontak' } }}
+        tools={{
+          account: { label: 'Masuk', href: '/masuk' },
+          primary: { label: 'Hubungi kami', href: '/kontak' },
+        }}
       />,
     );
     const buttons = [...container.querySelectorAll('.ef-site-header__panel-actions .ef-btn')];
