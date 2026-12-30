@@ -21,56 +21,17 @@ guessRedirectHeaders();            // { 'Cache-Control': 'private, no-store', Va
 
 Options: `chooseLanguage(request, { languages: ['en', 'id'], fallback: 'en', cookie: 'lang' })` and `languageCookie(lang, { cookie: 'lang', maxAge: 31536000 })`. A cookie or header value the site does not offer is ignored. `languageCookie` throws on anything but a two or three letter code, so a raw header never reaches `Set-Cookie`.
 
-## Pattern A: English at `/`
+## The addresses
 
-English pages live at `/`, Indonesian at `/id`. Only a reader whose choice is `id` is sent to `/id`; `/en/*` moves for good to `/*` and stores `en`, so the language switch to English links to `/en/<page>`: a plain link to `/<page>` would send a reader whose cookie says `id` straight back.
+Every site uses the same scheme: both languages carry a prefix.
 
-```js
-// middleware.js
-import { NextResponse } from 'next/server';
-import { chooseLanguage, languageCookie, guessRedirectHeaders } from '@efolusi/meridian/lang';
+| Address | Answer |
+|---|---|
+| `/en/<page>`, `/id/<page>` | the page, never redirected by visitor; it writes the cookie of its language |
+| `/` | the picker only: `307` to `/en` or `/id` by the rule above, with the guessed-redirect headers |
+| `/<page>` without a prefix (an old English address) | `308` to `/en/<page>`, for good |
 
-export function middleware(request) {
-  const { pathname } = request.nextUrl;
-  if (pathname === '/en' || pathname.startsWith('/en/')) {
-    const url = request.nextUrl.clone();
-    url.pathname = pathname.slice(3) || '/';
-    // The switch to English links to /en/<page>: this answer stores the choice, so / stops sending the reader to /id.
-    const res = NextResponse.redirect(url, 308);
-    // A 308 without cache headers is cached for good; the browser would then skip this answer and never store en again.
-    res.headers.set('Cache-Control', 'private, no-store');
-    res.headers.append('Set-Cookie', languageCookie('en'));
-    return res;
-  }
-  if (pathname === '/id' || pathname.startsWith('/id/')) {
-    const res = NextResponse.next();
-    res.headers.append('Set-Cookie', languageCookie('id'));
-    return res;
-  }
-  const { lang, source } = chooseLanguage(request);
-  if (lang === 'id') {
-    const url = request.nextUrl.clone();
-    url.pathname = pathname === '/' ? '/id' : `/id${pathname}`;
-    const res = NextResponse.redirect(url, 307);
-    for (const [k, v] of Object.entries(guessRedirectHeaders())) res.headers.set(k, v);
-    return res;
-  }
-  const res = NextResponse.next();
-  // The English page at / depends on the cookie and the browser language: keep a shared cache from serving it to an id reader.
-  res.headers.set('Vary', 'Cookie, Accept-Language');
-  res.headers.set('Cache-Control', 'private, no-cache');
-  if (source !== 'cookie') res.headers.append('Set-Cookie', languageCookie('en'));
-  return res;
-}
-
-export const config = { matcher: ['/((?!_next|api|.*\\..*).*)'] };
-```
-
-Next.js 16 calls this file `proxy.js` and the function `proxy`; `middleware.js` still works there but is deprecated.
-
-## Pattern B: `/en` and `/id`
-
-Both languages carry a prefix. `/` and any page without one go `307` to the chosen language; a prefixed page writes the cookie.
+The language switch is a plain link to the same page under the other prefix.
 
 ```js
 // middleware.js
@@ -87,9 +48,14 @@ export function middleware(request) {
     res.headers.append('Set-Cookie', languageCookie(first));
     return res;
   }
-  const { lang } = chooseLanguage(request, { languages: LANGS });
   const url = request.nextUrl.clone();
-  url.pathname = `/${lang}${pathname === '/' ? '' : pathname}`;
+  if (pathname !== '/') {
+    // An old English address without a prefix moves for good.
+    url.pathname = `/en${pathname}`;
+    return NextResponse.redirect(url, 308);
+  }
+  const { lang } = chooseLanguage(request, { languages: LANGS });
+  url.pathname = `/${lang}`;
   const res = NextResponse.redirect(url, 307);
   for (const [k, v] of Object.entries(guessRedirectHeaders())) res.headers.set(k, v);
   return res;
@@ -98,6 +64,19 @@ export function middleware(request) {
 export const config = { matcher: ['/((?!_next|api|.*\\..*).*)'] };
 ```
 
+Next.js 16 calls this file `proxy.js` and the function `proxy`; `middleware.js` still works there but is deprecated.
+
+## Canonical and hreflang
+
+Each page names itself as canonical and both language versions, with the root as `x-default`. For `/id/pricing` on `example.com`:
+
+```html
+<link rel="canonical" href="https://example.com/id/pricing">
+<link rel="alternate" hreflang="en" href="https://example.com/en/pricing">
+<link rel="alternate" hreflang="id" href="https://example.com/id/pricing">
+<link rel="alternate" hreflang="x-default" href="https://example.com/">
+```
+
 ## Test it in the site
 
-Each site's test covers the four steps (cookie, browser language, country, default) and the two cache headers of the guessed redirect.
+Each site's test covers the four steps (cookie, browser language, country, default), the two cache headers of the guessed redirect, the `308` of an address without a prefix, and the canonical and hreflang lines of a page in each language.
