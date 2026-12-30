@@ -16,7 +16,7 @@ export declare function chooseLanguage(
   request: RequestLike | Request | null | undefined,
   options?: LanguageOptions,
 ): LanguageChoice;
-/** A Set-Cookie value: `lang=<lang>; Path=/; Max-Age=31536000; SameSite=Lax; Secure`. Throws on anything but a language code. */
+/** A cookie string to assign to `document.cookie`: `lang=<lang>; Path=/; Max-Age=31536000; SameSite=Lax; Secure`. Throws on anything but a language code. */
 export declare function languageCookie(lang: string, options?: { cookie?: string; maxAge?: number }): string;
 /** Headers for a guessed 307: kept out of shared caches. */
 export declare function guessRedirectHeaders(): {
