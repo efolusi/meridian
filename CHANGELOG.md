@@ -1,5 +1,40 @@
 # Changelog
 
+## v2.22.3 - 2026-12-31
+
+**Meridian 2.22.3 rounds the focus ring on the phone menu's rows, keeps the header's tool row in one line under a site's own stylesheet, and warns in the console when SiteHeader is given something it cannot use.**
+
+Semver level: PATCH: nothing is removed or renamed. Tokens unchanged, vendored at v0.21.0.
+
+### Fixed
+
+- **SiteHeader: a focused phone menu row has the 16 px corner (`--radius-md`).** The rows are square at rest, so their keyboard focus ring was a square as wide as the menu. The five `site-header-folds/<N>.css` files carry the same rule.
+- **SiteHeader: language, theme and GitHub stay one row of boxed tools in the phone menu**, whatever a site's own stylesheet says about links, buttons and boxes. Meridian's CSS sits in a cascade layer, which any unlayered rule wins over, so the row's layout and the tools' box sizes are `!important` inside that layer. Colours, borders and corners stay open to a theme.
+
+### Added
+
+- **SiteHeader warns in the browser console**, once per message, when `links` holds a language switch (give it as `tools.language`), when it gets `children` (it draws none), and when `fold` has a value whose `site-header-folds/<N>.css` is not on the page.
+- **`scripts/check_phone_menu.mjs` in the repository**: a check a site runs in its own CI against its own page: `node check_phone_menu.mjs <url> [--github required] [--widths 320,390]`. It is not in the npm package; `SiteHeader.prompt.md` says how to copy it with `chrome_launch.mjs`.
+
+### Changes an existing consumer sees
+
+| Change | What a consumer does |
+|---|---|
+| Rounded focus ring on phone menu rows | Nothing |
+| Tool row layout is `!important` | Nothing; a rule that stretched or stacked the tools in the phone menu no longer does |
+| New console warnings | Follow the message; what the page draws does not change |
+
+### Checks that keep it
+
+- `scripts/check_site_header_menu.mjs` runs at 320 px too, loads a hostile stylesheet after Meridian, and measures the focused row's corner and that its ring lies inside the menu.
+- The IntegrationGrid speed check passes when one of three fresh runs stays under its limit, so a busy runner no longer fails it; a CI step gives it a filter that blocks for 120 ms and expects it to fail.
+
+**Consumers.** Sites on SiteHeader get the ring and the row by updating. A site with its own header changes nothing.
+
+**What a consumer does.** Bump all five packages to 2.22.3.
+
+**Rollback.** Pin the five packages back to 2.22.2; nothing in 2.22.3 changes stored data. The production site deploys from the tag, so rolling it back is running the production deploy workflow on the tag `v2.22.2`.
+
 ## v2.22.2 - 2026-12-30
 
 **Meridian 2.22.2 names the language controls with their visible code first, so they pass axe's label-in-name check, and fixes the docs for a developer who arrives from npm.**
