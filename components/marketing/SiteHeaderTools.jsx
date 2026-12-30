@@ -9,8 +9,8 @@ import { downloadGlyph, githubGlyph, globeGlyph } from '../runtime/glyphs.jsx';
 // The tools of every Efolusi site header, always in this order: the language button, the theme button, GitHub, an
 // account action (such as Sign in), the one primary action. Each is given as data, so every site draws the same controls at the same size: boxed, 44px high
 // (--tap-min) at any pointer and density. The language button shows the code of the language it switches to; its
-// full name is the tooltip (shown on hover and on keyboard focus, which title is not), and the accessible name ends with the visible code (`Bahasa Indonesia (ID)`), as the
-// LanguageSwitch does, so a voice user can say "click ID".
+// full name is the tooltip (shown on hover and on keyboard focus, which title is not), and the accessible name starts with the visible code, without parentheses (`ID, Bahasa Indonesia`),
+// so a voice user can say "click ID" (WCAG 2.5.3; axe drops text in parentheses before it checks that the name holds the label).
 const CSS = `
 .ef-header-tools{display:flex;align-items:center;gap:var(--space-2);min-width:0}
 .ef-header-tools .ef-header-tools__button{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-1-5);flex:none;position:relative;box-sizing:border-box;width:auto;min-width:var(--tap-min);height:var(--tap-min);padding:0 var(--space-2-5);border:1px solid var(--border-control);border-radius:var(--radius-md);background:transparent;color:var(--text-secondary);font-family:var(--font-sans);font-size:var(--text-sm);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-wide);line-height:1;text-decoration:none;cursor:pointer;transition:background var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter)}
@@ -128,7 +128,7 @@ export const SiteHeaderTools = React.forwardRef(function SiteHeaderTools(
           href={languageHref}
           hrefLang={language.code}
           lang={language.code}
-          aria-label={`${name} (${language.code.toUpperCase()})`}
+          aria-label={`${language.code.toUpperCase()}, ${name}`}
         >
           <Icon name={globeGlyph} size={20} aria-hidden="true" />
           <span className="ef-header-tools__code" aria-hidden="true">
