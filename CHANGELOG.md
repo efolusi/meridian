@@ -1,5 +1,44 @@
 # Changelog
 
+## v2.22.2 - 2026-12-30
+
+**Meridian 2.22.2 names the language controls with their visible code first, so they pass axe's label-in-name check, and fixes the docs for a developer who arrives from npm.**
+
+Semver level: PATCH: nothing is removed or renamed. Tokens unchanged, vendored at v0.21.0.
+
+### Fixed
+
+- **Language names start with the visible code.** The `SiteHeaderTools` language button and the `LanguageSwitch` links are named "ID, Bahasa Indonesia" on an English page and "EN, English" on an Indonesian one, with no parentheses. They were named "Bahasa Indonesia (ID)": axe 4.14 drops text in parentheses before its label-in-name check (WCAG 2.5.3, `label-content-name-mismatch`), so the name no longer held the visible "ID" and every page failed. The visible code, the globe and the tooltip are unchanged.
+- **The `.d.ts` files in the npm package import `.js` paths the package ships**, not `.jsx` paths (36 files).
+
+### Docs
+
+- **Install from npm first.** The install page starts with npm, and Docs and `guidelines/frameworks.md` (Vite) show a whole `src/main.jsx` with `createRoot` and say what you should see.
+- **Each component page opens its Installation with an npm block** (`npm install`, `styles.css`, the import); the CDN block follows, headed "Without a bundler".
+- **The README and the npm README say what an upgrade can break**: a minor version can rename or remove something while Meridian is used only inside Efolusi, a patch never does; pin an exact version; the five packages ship together. The npm README gives the component count of the version it ships.
+- **Docs and README name the Meridian CLI as the registry client** and say what any other client reads: the item files and their `$schema`.
+- **File names on the Docs page are links**, and llms.txt and `llms-full.txt` give addresses that exist (no bare folders; DESIGN.md by its GitHub address).
+- **The Indonesian changelog headings use Indonesian month names.**
+
+### Changes an existing consumer sees
+
+| Change | What a consumer does |
+|---|---|
+| Language button and LanguageSwitch links named "ID, Bahasa Indonesia" / "EN, English" | Nothing; update a test that matches the old name "Bahasa Indonesia (ID)" |
+| `.d.ts` relative imports end in `.js` | Nothing; TypeScript resolves them now |
+
+### Checks that keep it
+
+- `tests/site-header-tools.test.jsx` and `tests/language-switch.test.jsx` pin the new names, and strip parenthesised text as axe does before checking that the name still starts with the visible code (they fail on the old name).
+- `check_npm_claims.mjs`: every relative import in a shipped `.d.ts` names a shipped file; the npm README names every dependency, links the first page, and gives the source component count.
+- `tests/docs-walk.test.mjs` and `tests/llms-addresses.test.mjs` pin the docs fixes and the llms.txt addresses.
+
+**Consumers.** A site with an axe check (for example axe 4.14 in its browser tests) passes `label-content-name-mismatch` on the language controls after the update; it failed on every page with 2.22.1. No site needs a code change, unless its own tests match the old language name.
+
+**What a consumer does.** Bump all five packages to 2.22.2.
+
+**Rollback.** Pin the five packages back to 2.22.1; nothing in 2.22.2 changes stored data. The production site deploys from the tag, so rolling it back is running the production deploy workflow on the tag `v2.22.1`.
+
 ## v2.22.1 - 2026-12-30
 
 **Meridian 2.22.1 gives SiteHeader the header standard's corners, height and keyboard behaviour, adds an icon for the account action, and rewrites the language guide to one address scheme for every site.**

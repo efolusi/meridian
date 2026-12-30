@@ -1,6 +1,6 @@
 {
   "name": "@efolusi/meridian-cli",
-  "version": "2.22.1",
+  "version": "2.22.2",
   "private": true,
   "description": "Workspace source for the Meridian CLI.",
   "type": "module",
