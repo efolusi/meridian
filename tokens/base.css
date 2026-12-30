@@ -92,7 +92,7 @@ code,pre,kbd{font-family:var(--font-mono)}
    a chevron turns at once, a tick and a dot appear at full size while their opacity fades over --dur-fast. Layered
    !important so a component rule written after it, and a product rule, do not bring the movement back. The press
    scale stays (Button, IconButton, Checkbox, Radio, the composer send, the slider thumb): it is brief feedback, not
-   travel. the reduced-motion guard test fails a transform transition that is neither here, nor a press,
+   travel. The reduced-motion guard test fails a transform transition that is neither here, nor a press,
    nor given its own reduce rule by its component. */
 @media (prefers-reduced-motion:reduce){.ef-agentrun__toggle .ef-agentrun__tchev,.ef-reasoning__chev,.ef-sandbox__chev,.ef-todo__chev,.ef-toolcall__chev,.ef-console__stackchev,.ef-diff__filechev,.ef-exception__chev,.ef-acc__chev,.ef-tree__chev,.ef-navigation-menu__chevron,.ef-pagination__previous svg,.ef-pagination__next svg{transition:none!important}.ef-check__box svg,.ef-radio__dot::after,.ef-tile__check{transition-property:opacity!important}}
 /* Theme switch. A swap changes every colour at once, and each element with a colour transition starts one,

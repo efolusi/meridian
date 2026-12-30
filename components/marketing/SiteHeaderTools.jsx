@@ -28,7 +28,8 @@ const CSS = `
 .ef-header-tools .ef-header-tools__button:focus-visible>.ef-header-tools__tip{display:block}
 /* Escape hides a shown tooltip without moving focus (WCAG 1.4.13); leaving or blurring the button lets it show again. */
 .ef-header-tools .ef-header-tools__button[data-tip-dismissed]>.ef-header-tools__tip{display:none}
-.ef-header-tools [data-tip-dismissed] .ef-theme-toggle__tip{width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+/* (0,4,0): it must outrank ThemeToggle's own hover and focus rules, which come later. */
+.ef-header-tools .ef-theme-toggle[data-tip-dismissed] .ef-theme-toggle__tip{width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
 @media (prefers-reduced-motion:reduce){.ef-header-tools .ef-header-tools__button{transition:none}}
 `;
 

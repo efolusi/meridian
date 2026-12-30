@@ -13,12 +13,12 @@
       "gzip": 13388
     },
     "dist/components.css": {
-      "bytes": 362170,
-      "gzip": 51957
+      "bytes": 362276,
+      "gzip": 52011
     },
     "_ds_bundle.js": {
-      "bytes": 1176067,
-      "gzip": 221885
+      "bytes": 1176173,
+      "gzip": 221924
     }
   },
   "modules": [
@@ -1482,8 +1482,8 @@
       ],
       "bytes": 20237,
       "gzip": 6582,
-      "css": 25416,
-      "cssGzip": 5844
+      "css": 25522,
+      "cssGzip": 5888
     },
     {
       "module": "marketing/SiteHeaderTools.js",
@@ -1493,8 +1493,8 @@
       ],
       "bytes": 14988,
       "gzip": 5198,
-      "css": 18155,
-      "cssGzip": 4252
+      "css": 18261,
+      "cssGzip": 4301
     },
     {
       "module": "marketing/Stage.js",
