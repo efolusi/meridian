@@ -43,8 +43,8 @@ Line 45 of the header standard: the open phone menu shows the links as rows, the
 `scripts/check_phone_menu.mjs` checks any site's open phone menu against line 45, whatever draws the header. Run it in the site's own CI, against the site's own page, with a copy pinned to a Meridian tag:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/efolusi/meridian/v<tag>/scripts/check_phone_menu.mjs -o check_phone_menu.mjs
-node check_phone_menu.mjs https://example.efolusi.com/en --github required
+git clone --depth 1 --branch v<tag> https://github.com/efolusi/meridian && cp meridian/scripts/check_phone_menu.mjs .
+node check_phone_menu.mjs https://site.example/en --github required
 ```
 
 It needs `playwright` with Chromium installed. At 320 and 390px (`--widths` changes this), light and dark, it opens the menu and fails when a `hreflang` link is a full-width row, when a theme control is a full-width row, or when the panel does not end in one row of boxed tools at least 44px high. Pass `--github required` on a site whose repository is public: the row must then hold a link to github.com. The exit code is 0 on a pass, 1 on a failure and 2 on a usage error.

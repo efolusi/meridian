@@ -311,6 +311,6 @@ describe('the browser check is in the repository and in CI', () => {
     ]) {
       expect(script).toContain(claim);
     }
-    for (const mode of ["'react', 'plain'", '[360, 390]', "['light', 'dark']"]) expect(script).toContain(mode);
+    for (const mode of ["'react', 'plain'", '[320, 360, 390]', "['light', 'dark']"]) expect(script).toContain(mode);
   });
 });
