@@ -123,6 +123,28 @@ describe('SiteHeaderTools: the theme, GitHub and primary buttons', () => {
     expect(g.textContent).toBe('GitHub'); // the tooltip only: no visible label
   });
 
+  it('hides a header tooltip on Escape without moving focus, and shows it again on the next hover or focus (WCAG 1.4.13)', () => {
+    const { container } = render(<SiteHeaderTools {...all} />);
+    for (const button of container.querySelectorAll('.ef-header-tools__button')) {
+      // Keyboard focus: Escape dismisses, focus stays, the next focus shows it again.
+      act(() => button.focus());
+      fireEvent.keyDown(document, { key: 'Escape' });
+      expect(button.hasAttribute('data-tip-dismissed')).toBe(true);
+      expect(document.activeElement).toBe(button);
+      act(() => button.blur());
+      expect(button.hasAttribute('data-tip-dismissed')).toBe(false);
+      // Hover: Escape dismisses, leaving the button lets the next hover show it.
+      fireEvent.pointerEnter(button);
+      fireEvent.keyDown(document, { key: 'Escape' });
+      expect(button.hasAttribute('data-tip-dismissed')).toBe(true);
+      fireEvent.pointerLeave(button);
+      expect(button.hasAttribute('data-tip-dismissed')).toBe(false);
+    }
+    // The CSS hides a dismissed tip on hover and on focus alike.
+    expect(toolsCss).toContain('[data-tip-dismissed]>.ef-header-tools__tip{display:none');
+    expect(toolsCss).toContain('[data-tip-dismissed] .ef-theme-toggle__tip');
+  });
+
   it('draws the download icon on the primary action by default, another icon from primary.icon, none for null', () => {
     const icons = (primary) => {
       const { container } = render(<SiteHeaderTools primary={primary} />);

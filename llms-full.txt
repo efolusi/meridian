@@ -5190,7 +5190,7 @@ The tools of every Efolusi site header, in one order: the language button, the t
 - **Account**: an optional action such as Sign in, a large secondary `Button` link just before the primary. It does not depend on `github`: a site without a repository may still pass it.
 - **Primary**: the site's one primary action, its download: a large filled `Button` link with a 20px download icon before the label ("Download" / "Unduh") and 16px side padding. `primary.icon` names another icon (`icon: 'code'`), or `null` draws none; the accessible name stays the label.
 
-Every control is 44px high (`--tap-min`) at any pointer and density, 8px apart, with a 1px `--border-control` edge; the theme and GitHub buttons are 44px square. The language, theme and GitHub tooltips show on hover and on keyboard focus, and take no room while hidden. A long action label wraps inside its button. Pass the words of `account` and `primary` from your own dictionary; `lang="id"` gives the theme button its Indonesian labels.
+Every control is 44px high (`--tap-min`) at any pointer and density, 8px apart, with a 1px `--border-control` edge; the theme and GitHub buttons are 44px square. The language, theme and GitHub tooltips show on hover and on keyboard focus, and take no room while hidden. Escape hides a shown tooltip without moving focus; the next hover or focus shows it again (WCAG 1.4.13). A long action label wraps inside its button. Pass the words of `account` and `primary` from your own dictionary; `lang="id"` gives the theme button its Indonesian labels.
 
 ```jsx
 <SiteHeaderTools

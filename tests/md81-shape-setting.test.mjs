@@ -106,7 +106,7 @@ describe('the docs say where the attribute works, and what it really draws', () 
   const DOCS = [
     ['CHANGELOG.md', (text) => text.split('\n').find((line) => line.includes('(MD81)'))],
     ['guidelines/theming.md', (text) => text.slice(text.indexOf('## Shape'), text.indexOf('## Fonts'))],
-    ['tokens/base.css', (text) => text.slice(text.indexOf('Shape (MD81)'), text.indexOf('[data-shape="pill"]'))],
+    ['tokens/base.css', (text) => text.slice(text.indexOf('/* Shape: '), text.indexOf('[data-shape="pill"]'))],
     ['components/forms/Button.prompt.md', (text) => text],
     ['components/forms/Input.prompt.md', (text) => text],
     ['components/display/Tag.prompt.md', (text) => text],
