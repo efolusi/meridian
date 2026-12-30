@@ -2,7 +2,7 @@
 
 The entire design system in one file, generated from llms.txt, components/*/, and tokens/*.css by scripts/build_llms.py. Do not edit by hand. The short map of the repository is /llms.txt.
 
-> Meridian is a general-purpose open-source design system by Efolusi: 144 accessible React components, 399 design tokens (light, dark, compact), blocks, charts, and full example apps, served browser-native with zero build step. Apache-2.0 licensed.
+> Meridian is a general-purpose open-source design system by Efolusi: 144 accessible React components, 417 design tokens (light, dark, compact), blocks, charts, and full example apps, served browser-native with zero build step. Apache-2.0 licensed.
 
 Live docs: https://meridian.efolusi.com · Source: https://github.com/efolusi/meridian · License: Apache-2.0
 
@@ -24,7 +24,7 @@ Or install from npm for bundler projects (Vite, Next, Remix). It ships ESM modul
     npm install @efolusi/meridian
 
     import '@efolusi/meridian/styles.css';
-    import { Button, FormField } from '@efolusi/meridian';
+    import { Button, Field, FieldLabel, Input } from '@efolusi/meridian';
 
 Or copy single components into a project as editable source. The CLI writes the component, its types and usage notes, and every Meridian item it imports, then prints the npm packages to install:
 
@@ -6462,7 +6462,7 @@ export declare const SheetDescription: React.ForwardRefExoticComponent<DialogSlo
 
 ## Design tokens
 
-410 custom property names by file (names only; resolve current values from /styles.css, which imports these files, or /tokens.json):
+428 custom property names by file (names only; resolve current values from /styles.css, which imports these files, or /tokens.json):
 
 ### /tokens/base.css
 
@@ -6597,6 +6597,24 @@ export declare const SheetDescription: React.ForwardRefExoticComponent<DialogSlo
 --sand-800
 --sand-900
 --sand-950
+--severity-critical-bg
+--severity-critical-solid
+--severity-critical-text
+--severity-high-bg
+--severity-high-solid
+--severity-high-text
+--severity-info-bg
+--severity-info-solid
+--severity-info-text
+--severity-low-bg
+--severity-low-solid
+--severity-low-text
+--severity-medium-bg
+--severity-medium-solid
+--severity-medium-text
+--severity-unrated-bg
+--severity-unrated-solid
+--severity-unrated-text
 --state-hover-on-card
 --state-hover-on-panel
 --state-hover-on-tab

@@ -117,6 +117,7 @@ const GATES = [
   ['Bundle reproducible from source', 'node', ['scripts/build_bundle.mjs', '--check']],
   ['Unit tests', 'npm', ['test', '--silent']],
   ['npm package builds', 'node', ['scripts/build_npm.mjs']],
+  ['npm package claims', 'node', ['scripts/check_npm_claims.mjs']],
   ['npm package imports resolve', 'node', ['scripts/check_dist_imports.mjs']],
   ['npm package imports', 'node', ['scripts/check_npm_package.mjs']],
   // The size gate measures packages/cli/dist, so the CLI builds first.

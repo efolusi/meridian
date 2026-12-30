@@ -13,6 +13,7 @@ manifest = json.loads((ROOT / "_ds_manifest.json").read_text())
 
 facts = {
     "components": len([p for p in (ROOT / "components").glob("*/*.jsx") if not str(p.relative_to(ROOT)).startswith(SHARED_HELPERS_FOLDER)]),
+    "groups": len([p for p in (ROOT / "components").iterdir() if p.is_dir() and f"components/{p.name}/" != SHARED_HELPERS_FOLDER]),
     "icons": len(list((ROOT / "assets/icons").glob("*.svg"))),
     "blocks": len(list((ROOT / "blocks").glob("*.html"))),
     "starters": len([t for t in manifest.get("templates", []) if t["folder"].startswith("starters/")]),
@@ -52,6 +53,7 @@ public_surfaces = (
     ROOT / "site/DsSite.dc.html",
     ROOT / "site/Examples.dc.html",
     ROOT / "llms.txt",
+    ROOT / "skills/SKILL.md",
 )
 def current_text(path):
     """A page's text without its changelog history, whose counts are true for their release.
@@ -74,10 +76,10 @@ component_claim_patterns = (
     re.compile(r"\b(\d+)\s+komponen\s+aksesibel\b", re.IGNORECASE),
     re.compile(r"\bthe\s+(\d+)\s+components\b", re.IGNORECASE),
     re.compile(r"\bsame\s+(\d+)\s+components\b", re.IGNORECASE),
-    re.compile(r"\b(\d+)\s+components\s+in\s+12\s+groups\b", re.IGNORECASE),
-    re.compile(r"\b(\d+)\s+components\s+in\s+/components/<group>/\s+across\s+12\s+groups\b", re.IGNORECASE),
-    re.compile(r"\b(\d+)\s+(?:components|primitives)\s+across\s+12\s+groups\b", re.IGNORECASE),
-    re.compile(r"\b(\d+)\s+komponen\s+dalam\s+12\s+grup\b", re.IGNORECASE),
+    re.compile(r"\b(\d+)\s+components\s+in\s+\d+\s+groups\b", re.IGNORECASE),
+    re.compile(r"\b(\d+)\s+components\s+in\s+/components/<group>/\s+across\s+\d+\s+groups\b", re.IGNORECASE),
+    re.compile(r"\b(\d+)\s+(?:components|primitives)\s+across\s+\d+\s+groups\b", re.IGNORECASE),
+    re.compile(r"\b(\d+)\s+komponen\s+dalam\s+\d+\s+grup\b", re.IGNORECASE),
     re.compile(r"\b(?:all|seluruh)\s+(\d+)\s+(?:components|komponen)\b", re.IGNORECASE),
     re.compile(r"\b(\d+)\s+(?:components|komponen)\s+·", re.IGNORECASE),
     re.compile(r"\b(\d+)\s+components\s+\(source\b", re.IGNORECASE),
@@ -111,6 +113,23 @@ for path in public_surfaces:
                     f"{match.group(1)} (expected {facts['tokens']})"
                 )
 
+# Group and icon counts, in both languages. A count of groups means the
+# component folders; a count of icons means the SVG files the package ships.
+count_claims = (
+    ("group", "groups", re.compile(r"\b(\d+)\s+(?:groups|grup)\b", re.IGNORECASE)),
+    ("icon", "icons", re.compile(r"\b(\d+)\s+(?:curated\s+)?(?:icons|ikon|glyphs)\b", re.IGNORECASE)),
+)
+for path in public_surfaces:
+    source = current_text(path)
+    for label, fact, pattern in count_claims:
+        for match in pattern.finditer(source):
+            if int(match.group(1)) != facts[fact]:
+                line = source[: match.start()].count("\n") + 1
+                failures.append(
+                    f"{path.relative_to(ROOT)}:{line}: stale public {label} count "
+                    f"{match.group(1)} (expected {facts[fact]})"
+                )
+
 # Catch the common partial-update failure even when the expected string appears
 # elsewhere on the same page.
 for path in (ROOT / "site/Components.dc.html", ROOT / "site/Docs.dc.html", ROOT / "site/DsSite.dc.html"):
@@ -124,7 +143,7 @@ if failures:
 
 print(
     "public facts synchronized "
-    f"({facts['components']} components, {facts['icons']} icons, "
+    f"({facts['components']} components in {facts['groups']} groups, {facts['icons']} icons, "
     f"{facts['tokens']} tokens, {facts['blocks']} blocks, "
     f"{facts['starters']} starters, v{facts['version']})"
 )

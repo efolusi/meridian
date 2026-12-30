@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+Tokens vendored at v0.21.0 (design-tokens).
+
 ## v2.21.1 - 2026-12-30
 
 **Meridian 2.21.1 keeps every focus ring whole, lets Escape hide the header tooltips, and lets the header's primary action take its own icon.**
