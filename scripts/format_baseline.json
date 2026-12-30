@@ -224,7 +224,6 @@
     "scripts/build_worker_assets.mjs",
     "scripts/capture_settle.mjs",
     "scripts/check_adherence_manifest.mjs",
-    "scripts/check_all.mjs",
     "scripts/check_button_cascade.mjs",
     "scripts/check_button_link.mjs",
     "scripts/check_button_secondary_edge.mjs",

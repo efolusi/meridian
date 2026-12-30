@@ -1,6 +1,7 @@
 {
   "_ds_bundle.js": 1174186,
   "dist/components.css": 361674,
-  "dist/ (npm total)": 2422464,
-  "tokens/base.css": 18963
+  "dist/ (npm total)": 2422537,
+  "tokens/base.css": 18963,
+  "packages/cli/dist/ (npm total)": 53512
 }

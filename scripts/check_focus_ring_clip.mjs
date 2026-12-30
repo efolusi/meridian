@@ -56,6 +56,7 @@ ReactDOM.createRoot(document.getElementById('host')).render(h(React.Fragment, nu
       { value: 'c', label: 'Theming', content: 'Three' }, { value: 'd', label: 'Changelog', content: 'Four' }] })),
     h('div', { 'data-name': 'chip scroller', style: { display: 'flex', gap: 8, overflowX: 'auto', width: 260 } },
       ['Alpha', 'Beta', 'Gamma', 'Delta', 'Epsilon'].map((t) => h(ns.Badge, { key: t, asChild: true }, h('a', { href: '#' + t }, t)))),
+    h(ns.CodeBlock, { lang: 'javascript', title: 'start.js' }, 'const a = 1;\nconsole.log(a);'),
     h(ns.Table, { columns: [{ key: 'name', label: 'Name' }], rows: [{ id: 1, name: h('a', { href: '#row' }, 'Row link') }], rowKey: 'id' })
   )));
 </script></body></html>`;

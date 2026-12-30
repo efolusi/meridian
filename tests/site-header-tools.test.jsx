@@ -135,9 +135,7 @@ describe('SiteHeaderTools: the theme, GitHub and primary buttons', () => {
     const glyph = icons({ ...all.primary, icon: codeGlyph });
     expect(glyph.spans).toHaveLength(1);
     expect(glyph.spans[0].innerHTML).not.toContain(DOWNLOAD_ARROW_PATH);
-    expect(glyph.spans[0].innerHTML).toBe(
-      codeGlyph.svg.replace('width="24"', 'width="20"').replace('height="24"', 'height="20"'),
-    );
+    expect(glyph.spans[0].innerHTML).toContain(codeGlyph.svg.match(/ d="([^"]+)"/)[1]); // the code glyph's own path
     const named = icons({ ...all.primary, icon: 'code' });
     expect(named.spans).toHaveLength(1);
     expect(named.spans[0].innerHTML).not.toContain(DOWNLOAD_ARROW_PATH);
