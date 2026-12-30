@@ -5,6 +5,7 @@
 //     within 1px; the gaps between the tools are equal within 1px;
 //   - the tool edge (--border-control) reaches 3:1 against the page, and the tooltip text 4.5:1 against its ground;
 //   - real Tab presses reach the language and GitHub buttons, and on each the tooltip shows (visible, opaque, inside the viewport);
+//   - at 1440 Escape hides the language, theme and GitHub tooltips, on keyboard focus (focus stays) and on hover, and the next hover shows them again;
 //   - the theme face is right before any script runs: the server markup is put in the page and a parser-blocking script right after
 //     it reads the computed display of both faces before React loads; and with script off the shown face is the same.
 // In the phone menu at 320px the language tooltip on focus stays inside the viewport.
@@ -288,6 +289,54 @@ try {
             t.text === text && t.visibility === 'visible' && t.opacity === '1' && t.left >= 0 && t.right <= t.vw,
             `${where}: on keyboard focus the ${name} tooltip is ${JSON.stringify(t)}, expected "${text}" visible, opaque, inside the viewport`,
           );
+        }
+        // Escape hides each shown tooltip without moving focus, by keyboard focus and by hover (WCAG 1.4.13).
+        if (width === 1440) {
+          const shown = (sel, tipSel) =>
+            page.evaluate(
+              ([s, t]) => {
+                // The theme button draws one face per theme; the tooltip of the shown face counts.
+                return [...document.querySelector(s).querySelectorAll(t)].some((tip) => {
+                  const st = getComputedStyle(tip);
+                  const r = tip.getBoundingClientRect();
+                  return st.display !== 'none' && st.visibility === 'visible' && r.width > 1 && r.height > 1;
+                });
+              },
+              [sel, tipSel],
+            );
+          for (const [name, selector, tipSel] of [
+            ['language', '.ef-site-header__inner [data-slot="header-language"]', '.ef-header-tools__tip'],
+            ['theme', '.ef-site-header__inner [data-slot="theme-toggle"]', '.ef-theme-toggle__tip'],
+            ['GitHub', '.ef-site-header__inner .ef-header-tools__github', '.ef-header-tools__tip'],
+          ]) {
+            await page.mouse.move(0, 400);
+            await page.focus('body');
+            await tabTo(selector, 30);
+            const before = await shown(selector, tipSel);
+            await page.keyboard.press('Escape');
+            const after = await shown(selector, tipSel);
+            const kept = await page.evaluate((s) => document.activeElement?.matches(s), selector);
+            check(
+              before && !after && kept,
+              `${where}: the ${name} tooltip on focus: shown ${before}, after Escape shown ${after}, focus kept ${kept}; expected shown, then hidden with focus kept`,
+            );
+            await page.evaluate(() => document.activeElement?.blur());
+            await page.hover(selector);
+            const hBefore = await shown(selector, tipSel);
+            await page.keyboard.press('Escape');
+            const hAfter = await shown(selector, tipSel);
+            check(
+              hBefore && !hAfter,
+              `${where}: the ${name} tooltip on hover: shown ${hBefore}, after Escape shown ${hAfter}; expected shown, then hidden`,
+            );
+            await page.mouse.move(0, 400);
+            const again = await (async () => {
+              await page.hover(selector);
+              return shown(selector, tipSel);
+            })();
+            check(again, `${where}: the ${name} tooltip does not show again on the next hover after Escape`);
+            await page.mouse.move(0, 400);
+          }
         }
         await ctx.close();
       }

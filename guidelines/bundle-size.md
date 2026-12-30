@@ -13,11 +13,11 @@ The CSS column is the component's stylesheet, `<group>/<Name>.css`, with the sty
 
 | File | Size | Gzip |
 | --- | ---: | ---: |
-| `@efolusi/meridian` | 401.0 kB | 94.9 kB |
+| `@efolusi/meridian` | 401.8 kB | 95.1 kB |
 | `icons/IconNames.js` | 45.2 kB | 6.9 kB |
-| `dist/base.css` | 54.3 kB | 13.1 kB |
-| `dist/components.css` | 353.4 kB | 50.7 kB |
-| `_ds_bundle.js` | 1147.1 kB | 216.4 kB |
+| `dist/base.css` | 54.2 kB | 13.1 kB |
+| `dist/components.css` | 354.0 kB | 50.9 kB |
+| `_ds_bundle.js` | 1149.1 kB | 216.9 kB |
 
 The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the zero-build CDN bundle, which also carries each component's CSS. `dist/base.css` is the tokens, the fonts and the base layer, with their imports. The JavaScript is minified; the CSS and the CDN bundle are measured as shipped.
 
@@ -53,7 +53,7 @@ The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the
 | `ai/Transcript.js` | Transcript | 2.6 kB | 1.1 kB | 5.3 kB | 1.3 kB |
 | `ai/UsageMeter.js` | UsageMeter | 2.1 kB | 1.0 kB | 1.1 kB | 0.5 kB |
 | `ai/WebPreview.js` | WebPreview | 8.9 kB | 2.8 kB | 3.8 kB | 1.1 kB |
-| `code/CodeBlock.js` | CodeBlock | 6.1 kB | 2.2 kB | 3.1 kB | 1.0 kB |
+| `code/CodeBlock.js` | CodeBlock | 6.1 kB | 2.2 kB | 3.3 kB | 1.0 kB |
 | `code/Console.js` | Console | 7.2 kB | 2.3 kB | 3.3 kB | 1.0 kB |
 | `code/CopyField.js` | CopyField | 5.9 kB | 2.1 kB | 3.1 kB | 0.9 kB |
 | `code/Diff.js` | Diff | 6.9 kB | 2.7 kB | 3.1 kB | 0.9 kB |
@@ -112,7 +112,7 @@ The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the
 | `forms/Button.js` | Button | 6.0 kB | 2.6 kB | 12.6 kB | 3.3 kB |
 | `forms/ButtonGroup.js` | ButtonGroup, ButtonGroupText, ButtonGroupSeparator | 2.1 kB | 0.8 kB | 1.9 kB | 0.6 kB |
 | `forms/ButtonTile.js` | ButtonTile, ButtonTileGroup | 3.2 kB | 1.5 kB | 1.8 kB | 0.7 kB |
-| `forms/Checkbox.js` | Checkbox | 4.6 kB | 2.0 kB | 4.3 kB | 1.4 kB |
+| `forms/Checkbox.js` | Checkbox | 4.6 kB | 2.0 kB | 4.3 kB | 1.3 kB |
 | `forms/Combobox.js` | Combobox, ComboboxValue, ComboboxTrigger, ComboboxClear, ComboboxInput, ComboboxContent, ComboboxList, ComboboxItem, ComboboxGroup, ComboboxLabel, ComboboxCollection, ComboboxEmpty, ComboboxSeparator, ComboboxChips, ComboboxChip, ComboboxChipsInput | 17.0 kB | 5.6 kB | 10.1 kB | 2.1 kB |
 | `forms/Field.js` | Field, FieldSet, FieldGroup, FieldContent, FieldLabel, FieldTitle, FieldDescription, FieldLegend, FieldSeparator, FieldError | 2.6 kB | 1.0 kB | 1.8 kB | 0.6 kB |
 | `forms/IconButton.js` | IconButton | 2.2 kB | 1.2 kB | 2.1 kB | 0.6 kB |
@@ -134,7 +134,7 @@ The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the
 | `marketing/FeatureCard.js` | FeatureGrid, FeatureCard | 3.3 kB | 1.5 kB | 5.2 kB | 1.3 kB |
 | `marketing/FeatureMatrix.js` | FeatureMatrix | 9.2 kB | 3.1 kB | 12.4 kB | 2.8 kB |
 | `marketing/Hero.js` | Hero, HeroAccent | 1.5 kB | 0.7 kB | 3.3 kB | 1.1 kB |
-| `marketing/IntegrationGrid.js` | IntegrationGrid | 26.0 kB | 7.9 kB | 40.7 kB | 7.7 kB |
+| `marketing/IntegrationGrid.js` | IntegrationGrid | 26.0 kB | 7.9 kB | 40.8 kB | 7.7 kB |
 | `marketing/LanguageSwitch.js` | LanguageSwitch | 1.4 kB | 0.7 kB | 1.4 kB | 0.5 kB |
 | `marketing/LegalDocument.js` | LegalDocument | 2.5 kB | 1.0 kB | 1.9 kB | 0.7 kB |
 | `marketing/Marquee.js` | Marquee | 3.9 kB | 1.7 kB | 2.8 kB | 1.0 kB |
@@ -142,8 +142,8 @@ The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the
 | `marketing/Reveal.js` | Reveal | 1.4 kB | 0.8 kB | 0.5 kB | 0.2 kB |
 | `marketing/Section.js` | Section, SectionHead | 1.3 kB | 0.6 kB | 5.8 kB | 1.1 kB |
 | `marketing/SiteFooter.js` | SiteFooter | 3.4 kB | 1.3 kB | 3.0 kB | 0.8 kB |
-| `marketing/SiteHeader.js` | SiteHeader | 19.0 kB | 6.2 kB | 24.7 kB | 5.7 kB |
-| `marketing/SiteHeaderTools.js` | SiteHeaderTools | 13.8 kB | 4.8 kB | 17.4 kB | 4.1 kB |
+| `marketing/SiteHeader.js` | SiteHeader | 19.8 kB | 6.5 kB | 25.1 kB | 5.8 kB |
+| `marketing/SiteHeaderTools.js` | SiteHeaderTools | 14.6 kB | 5.1 kB | 17.8 kB | 4.2 kB |
 | `marketing/Stage.js` | Stage | 0.6 kB | 0.4 kB | 0.5 kB | 0.3 kB |
 | `marketing/ThemeToggle.js` | ThemeToggle | 6.1 kB | 2.7 kB | 2.3 kB | 0.7 kB |
 | `marketing/Thread.js` | Thread, ThreadMessage | 3.5 kB | 1.5 kB | 2.1 kB | 0.8 kB |

@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss, renderLink, safeHref } from '../runtime/runtime.jsx';
+import { injectEfCss, mergeRefs, renderLink, safeHref } from '../runtime/runtime.jsx';
 import { ThemeToggle } from './ThemeToggle.jsx';
 import { Button } from '../forms/Button.jsx';
 import { Icon } from '../icons/Icon.jsx';
@@ -26,6 +26,10 @@ const CSS = `
 /* Hidden tooltips take no room, so one near the page edge never makes the page scroll sideways. */
 @media (hover:hover){.ef-header-tools .ef-header-tools__button:hover>.ef-header-tools__tip{display:block}}
 .ef-header-tools .ef-header-tools__button:focus-visible>.ef-header-tools__tip{display:block}
+/* Escape hides a shown tooltip without moving focus (WCAG 1.4.13); leaving or blurring the button lets it show again. */
+.ef-header-tools .ef-header-tools__button[data-tip-dismissed]>.ef-header-tools__tip{display:none}
+/* (0,4,0): it must outrank ThemeToggle's own hover and focus rules, which come later. */
+.ef-header-tools .ef-theme-toggle[data-tip-dismissed] .ef-theme-toggle__tip{width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
 @media (prefers-reduced-motion:reduce){.ef-header-tools .ef-header-tools__button{transition:none}}
 `;
 
@@ -46,16 +50,16 @@ function ownName(code) {
  *  link draws it when one is given and the address is kept. */
 export function headerAction(action, { variant, className, linkComponent, key }) {
   const href = safeHref(action.href, { tel: true });
-  // The primary action is the site's download: the header standard draws it with the download icon before its label.
-  const label =
-    variant === 'primary' ? (
-      <>
-        <Icon name={downloadGlyph} size={20} aria-hidden="true" />
-        {action.label}
-      </>
-    ) : (
-      action.label
-    );
+  // The primary action draws an icon before its label: the download icon unless `icon` names another, or is null for none.
+  const icon = variant === 'primary' ? (action.icon === undefined ? downloadGlyph : action.icon) : null;
+  const label = icon ? (
+    <>
+      <Icon name={icon} size={20} aria-hidden="true" />
+      {action.label}
+    </>
+  ) : (
+    action.label
+  );
   // A router's link draws the anchor (asChild); otherwise the Button is the anchor itself.
   const routed = Boolean(linkComponent) && href !== undefined;
   const link = routed ? { asChild: true } : { href };
@@ -71,13 +75,46 @@ export const SiteHeaderTools = React.forwardRef(function SiteHeaderTools(
   ref,
 ) {
   injectEfCss('ef-css-header-tools', CSS);
+  // Escape dismisses the tooltip of the tool under the pointer or with the focus; the next hover or focus shows it again.
+  const root = React.useRef(null);
+  React.useEffect(() => {
+    const el = root.current;
+    if (!el) return undefined;
+    let hovered = null;
+    const button = (t) => (t instanceof Element ? t.closest('.ef-header-tools__button') : null);
+    const clear = (e) => button(e.target)?.removeAttribute('data-tip-dismissed');
+    const enter = (e) => {
+      if (button(e.target) === e.target) hovered = e.target;
+    };
+    const leave = (e) => {
+      if (e.target === hovered) hovered = null;
+      clear(e);
+    };
+    const key = (e) => {
+      if (e.key !== 'Escape') return;
+      const focused = button(document.activeElement);
+      for (const b of new Set([hovered, focused && el.contains(focused) ? focused : null])) {
+        if (b) b.setAttribute('data-tip-dismissed', '');
+      }
+    };
+    el.addEventListener('pointerenter', enter, true);
+    el.addEventListener('pointerleave', leave, true);
+    el.addEventListener('focusout', clear);
+    document.addEventListener('keydown', key);
+    return () => {
+      el.removeEventListener('pointerenter', enter, true);
+      el.removeEventListener('pointerleave', leave, true);
+      el.removeEventListener('focusout', clear);
+      document.removeEventListener('keydown', key);
+    };
+  }, []);
   const languageHref = language ? safeHref(language.href) : undefined;
   const githubHref = safeHref(github);
   const name = language ? language.name || ownName(language.code) : null;
   return (
     <div
       {...rest}
-      ref={ref}
+      ref={mergeRefs(ref, root)}
       data-slot="header-tools"
       data-wrap-buttons=""
       className={`ef-header-tools${className ? ` ${className}` : ''}`}
@@ -110,10 +147,18 @@ export const SiteHeaderTools = React.forwardRef(function SiteHeaderTools(
         </a>
       ) : null}
       {account
-        ? headerAction(account, { variant: 'secondary', className: 'ef-header-tools__account', linkComponent })
+        ? headerAction(account, {
+            variant: 'secondary',
+            className: 'ef-header-tools__account',
+            linkComponent,
+          })
         : null}
       {primary
-        ? headerAction(primary, { variant: 'primary', className: 'ef-header-tools__primary', linkComponent })
+        ? headerAction(primary, {
+            variant: 'primary',
+            className: 'ef-header-tools__primary',
+            linkComponent,
+          })
         : null}
     </div>
   );
