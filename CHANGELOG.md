@@ -1,5 +1,53 @@
 # Changelog
 
+## v2.22.1 - 2026-12-30
+
+**Meridian 2.22.1 gives SiteHeader the header standard's corners, height and keyboard behaviour, adds an icon for the account action, and rewrites the language guide to one address scheme for every site.**
+
+Semver level: PATCH: nothing is removed from the component API; `account.icon` and `--ef-site-header-link-radius` are optional. Tokens unchanged, vendored at v0.21.0.
+
+### Added
+
+- **`account.icon` on `SiteHeaderTools` and `SiteHeader`'s `tools.account`.** A Meridian icon name such as `'log-in'`, or a glyph. Left out, the account action draws no icon, as before.
+- **`--ef-site-header-link-radius`** on `.ef-site-header` sets the corner of the current nav link (default `var(--radius-md)`, 16px).
+
+### Changed
+
+- **The header is 76px tall above the fold and 64px below, edge included.** The bottom edge is now an inset shadow inside the bar instead of a 1px border below it, so the header is 1px shorter than before (77px and 65px). A site that sets its own `box-shadow` on `.ef-site-header` replaces that shadow and loses the edge.
+- **16px corners** (`--radius-md`) on the current nav link's ground (was a pill) and on the filled primary and account actions, in the bar and the phone menu (was the Button corner, 10px). Phone menu rows stay square.
+- **The skip link, when focused, sits below the bar** (84px from the top) instead of over the brand at the top left.
+
+### Fixed
+
+- **Phone menu.** The language and theme tooltips open from their start edge and stay inside the viewport at 360 and 390px (the language tooltip ran off the left edge). The panel has 8px padding, so the first row's focus ring no longer touches the bar's line. After opening, the first link shows a focus ring only when the menu was opened by keyboard (Enter or Space), not after a tap or click, in React and in `browser/marketing.js`.
+
+### Docs
+
+- **`guidelines/language.md` follows the decided address and cookie rule.** Both languages carry a prefix: `/en/<page>` and `/id/<page>` are never redirected by visitor; `/` is only the picker (`307` to `/en` or `/id`); an address without a prefix answers `308` to `/en/<page>`. The language page's own script writes the cookie with `languageCookie(lang)`, so its answer carries no `Set-Cookie` and may be cached; only the root picker reads the cookie. The English-at-root pattern and its middleware sample are removed. A new section gives the canonical and the `hreflang` `en`, `id` and `x-default` lines.
+
+### Changes an existing consumer sees
+
+| Change | What a consumer does |
+|---|---|
+| Header 1px shorter (76/64px) | Nothing, unless a layout hard-codes 77px or 65px: use the new heights |
+| Header edge is an inset shadow | A site that sets its own `box-shadow` on `.ef-site-header` adds the edge back into that shadow, or drops its own |
+| 16px corners on the current link and the header actions | Nothing; re-record pictures of the header. Set `--ef-site-header-link-radius` for another corner on the link |
+| Skip link below the bar | Nothing |
+| `account.icon` | Nothing; pass it for an icon on the account action |
+| One language address scheme | A site that serves English at `/` moves to `/en/…` with the `308` and picker of the guide |
+
+### Checks that keep it
+
+- `check_site_header_tools.mjs`: the 16px corners, the header 76px at 1440 and 64/76px below and above the fold with the edge, the focused skip link below the header.
+- `check_site_header_menu.mjs`: the ring after a keyboard open and none after a tap, square rows, the first row's ring at least 2px from the bar's line, the tooltips inside the viewport at 360 and 390px, light and dark.
+- `tests/site-header-props.test.jsx` and `tests/site-header-company.test.jsx`: the CSS rules at every fold, `focusVisible` per open, `account.icon`, no GitHub button when `github` is left out.
+
+**Consumers.** Every site that uses SiteHeader sees the new corners and height when it bumps. A site that sets its own `box-shadow` on `.ef-site-header`, or serves English at `/`, needs the change in the table above; the others need none.
+
+**What a consumer does.** Bump all five packages to 2.22.1.
+
+**Rollback.** Pin the five packages back to 2.22.0; nothing in 2.22.1 changes stored data. The production site deploys from the tag, so rolling it back is running the production deploy workflow on the tag `v2.22.0`.
+
 ## v2.22.0 - 2026-12-30
 
 **Meridian 2.22.0 adds the severity palette from design-tokens v0.21.0, ships each component's usage guide in the npm package, and makes the docs say what the package really holds.**
