@@ -1,0 +1,2 @@
+# Built by scripts/build_registry.py and scripts/build_docs_registry.mjs from the component sources: do not edit by hand.
+site/registry/*.json linguist-generated=true
