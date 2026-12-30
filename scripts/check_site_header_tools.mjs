@@ -1,6 +1,7 @@
 // Real Chromium: the header standard's boxes, tooltips and theme face. jsdom has no layout and no first paint, so they are measured here.
 // At 1440 and 1280px, English and Indonesian, light and dark:
-//   - the bar is 76px high at 1440;
+//   - the header is 76px high at 1440, its 1px bottom edge included;
+//   - the current link, the three boxed tools and the filled primary have the --radius-md corner (16px);
 //   - every tool box (language, theme, GitHub, the primary action) is 44px high within 1px; the theme and GitHub boxes are equal
 //     within 1px; the gaps between the tools are equal within 1px;
 //   - the tool edge (--border-control) reaches 3:1 against the page, and the tooltip text 4.5:1 against its ground;
@@ -13,7 +14,7 @@
 // the menu button shows, at N + 1 the bar does. The menu icon's stroke is 2 by default and follows --ef-site-header-menu-stroke.
 // The brand, at 320, 390, 430, 860 and 1440px, light and dark, with a product's mark as the live sites draw it: the mark's box and the
 // ink box of the word lie inside the brand box, inside every ancestor that clips, and inside the viewport, and the element painted at
-// each ink edge is the brand itself (nothing lies over it); the mark's glyph draws a shape inside its tile; the word reads in the case it was given; the word is 22px, weight 600, line height 22px, letter spacing -0.02em and 10px from the mark, as on the live Komando header, at every width; the brand starts where the live container puts it, and the header is 65px high below the fold and 77px above it, as the live headers measure.
+// each ink edge is the brand itself (nothing lies over it); the mark's glyph draws a shape inside its tile; the word reads in the case it was given; the word is 22px, weight 600, line height 22px, letter spacing -0.02em and 10px from the mark, as on the live Komando header, at every width; the brand starts where the live container puts it, and the header is 64px high below the fold and 76px above it, its edge included, as the header standard says.
 // Components come from _ds_bundle.js with React from node_modules, served to the page by a route handler: no server, no network.
 // Every failed case is collected and listed; the exit code is 1 when any failed.
 // REPORT=1 prints the measured numbers. Optional argv[2] is an installed playwright entrypoint; EXECUTABLE_PATH picks the browser.
@@ -218,6 +219,10 @@ try {
               primaryIcon: tools[3]?.querySelector('svg')?.getBoundingClientRect().width ?? 0,
               primaryPad: parseFloat(getComputedStyle(tools[3]).paddingInlineStart),
               tip: ratio(tipStyle.color, tipStyle.backgroundColor),
+              // The corners the header standard names (section Boxes): the current link, the three boxed tools and the filled primary.
+              current: getComputedStyle(document.querySelector('.ef-site-header__nav [aria-current="page"]'))
+                .borderTopLeftRadius,
+              corners: tools.map((t) => getComputedStyle(t).borderTopLeftRadius),
             };
           },
           [contrast.toString()],
@@ -229,9 +234,29 @@ try {
           );
         if (width === 1440)
           check(
-            near(m.bar, 77, 0.5),
-            `${where}: the header is ${m.bar}px high, expected 77 (the 76px bar and its 1px edge, as the live headers measure)`,
+            near(m.bar, 76, 0.5),
+            `${where}: the header is ${m.bar}px high, expected 76 (the header standard's bar, its 1px edge included)`,
           );
+        // The skip link, when focused, covers nothing of the bar: it lies below the header.
+        await page.keyboard.press('Tab');
+        const skip = await page.evaluate(() => {
+          const a = document.activeElement;
+          const r = a.getBoundingClientRect();
+          return {
+            skip: a.classList.contains('ef-skip'),
+            top: r.top,
+            bottom: document.querySelector('.ef-site-header').getBoundingClientRect().bottom,
+          };
+        });
+        check(skip.skip, `${where}: the first Tab did not reach the skip link`);
+        check(
+          skip.top >= skip.bottom,
+          `${where}: the shown skip link starts at y=${skip.top}, over the header (its bottom is y=${skip.bottom})`,
+        );
+        check(m.current === '16px', `${where}: the current link's corner is ${m.current}, expected 16px (--radius-md)`);
+        m.corners.forEach((c, i) =>
+          check(c === '16px', `${where}: tool ${i + 1} (${m.kinds[i]}) has a ${c} corner, expected 16px (--radius-md)`),
+        );
         check(
           m.heights.length === 4,
           `${where}: ${m.heights.length} tools in the bar, expected 4 (${m.kinds.join(' | ')})`,
@@ -444,9 +469,9 @@ try {
               `at the ${what} (${x.toFixed(1)}, ${y.toFixed(1)}) the page paints ${hit ? hit.className || hit.tagName : 'nothing'}, not the brand`,
             );
         }
-        // The bar keeps the live headers' container and height: the content is min(1200px, the viewport less 32px), centred, so the
-        // brand's left edge is max(16, (width - 1200) / 2); the bar is 64px below the fold and 76px above it, plus a 1px bottom edge
-        // (measured as the live headers measure it: 65 and 77).
+        // The bar keeps the live headers' container: the content is min(1200px, the viewport less 32px), centred, so the brand's
+        // left edge is max(16, (width - 1200) / 2). The header is 64px below the fold and 76px above it, its 1px bottom edge
+        // included (the header standard's bar height is the whole header).
         const header = document.querySelector('.ef-site-header');
         const below = getComputedStyle(document.querySelector('.ef-site-header__menu')).display !== 'none';
         const wantLeft = Math.max(16, (innerWidth - 1200) / 2);
@@ -454,9 +479,9 @@ try {
         if (Math.abs(left - wantLeft) > 1)
           out.push(`the brand starts at ${left}px, expected ${wantLeft} (the live container)`);
         const h = header.getBoundingClientRect().height;
-        if (Math.abs(h - (below ? 65 : 77)) > 0.5)
+        if (Math.abs(h - (below ? 64 : 76)) > 0.5)
           out.push(
-            `the header is ${h}px high, expected ${below ? 65 : 77} (the live bar, ${below ? 'below' : 'above'} the fold)`,
+            `the header is ${h}px high, expected ${below ? 64 : 76} (the edge included, ${below ? 'below' : 'above'} the fold)`,
           );
         return { out, inkLeft: ink.left, boxLeft: brand.getBoundingClientRect().left };
       });

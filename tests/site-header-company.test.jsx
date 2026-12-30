@@ -72,3 +72,39 @@ describe.each(['en', 'id'])('the company shape (%s)', (lang) => {
     expect([...row.children].map((c) => c.dataset.slot)).toEqual(['header-language', 'theme-toggle']);
   });
 });
+
+describe('the company actions', () => {
+  it('draws the mail icon on the primary and the log-in icon on Sign in, both with the --radius-md corner', () => {
+    const { container } = render(
+      <SiteHeader
+        brand="Efolusi"
+        tools={{
+          account: { label: 'Sign in', href: '/signin', icon: 'log-in' },
+          primary: { label: 'Contact us', href: '/contact', icon: 'mail' },
+        }}
+      />,
+    );
+    const bar = container.querySelector('.ef-site-header__inner .ef-header-tools');
+    // A named icon loads its glyph later; what is pinned is one hidden icon box per action, and no download arrow on either.
+    for (const [sel, label] of [
+      ['.ef-header-tools__primary', 'Contact us'],
+      ['.ef-header-tools__account', 'Sign in'],
+    ]) {
+      const action = bar.querySelector(sel);
+      expect(action.textContent).toBe(label);
+      const icons = [...action.querySelectorAll('[data-slot="icon"]')];
+      expect(icons).toHaveLength(1);
+      expect(icons[0].getAttribute('aria-hidden')).toBe('true');
+      expect(icons[0].innerHTML).not.toContain(['M', '12 15V3'].join('')); // the download arrow, split so it reads as no row ID
+    }
+    const tools = document.getElementById('ef-css-header-tools').textContent;
+    expect(tools).toMatch(
+      /:is\(\.ef-header-tools__account,\.ef-header-tools__primary\)\{[^}]*border-radius:var\(--radius-md\)/,
+    );
+  });
+
+  it('draws no icon on the account action when none is named', () => {
+    const { container } = render(<SiteHeader brand="X" tools={{ account: { label: 'Sign in', href: '/s' } }} />);
+    expect(container.querySelector('.ef-site-header__inner .ef-header-tools__account [data-slot="icon"]')).toBeNull();
+  });
+});

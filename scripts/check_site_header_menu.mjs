@@ -298,6 +298,47 @@ try {
           keyed.first && keyed.visible && keyed.shadow !== 'none',
           `${where}: after a keyboard open, the first link has focus ${keyed.first}, focus-visible ${keyed.visible}, box-shadow ${keyed.shadow}`,
         );
+        // The ring of a focused row has room under the bar: the ring (4px out) starts below the panel's top edge.
+        const room = await page.evaluate(() => {
+          const panel = document.querySelector('.ef-site-header__panel');
+          const link = panel.querySelector('a[href]');
+          return (
+            link.getBoundingClientRect().top -
+            4 -
+            (panel.getBoundingClientRect().top + parseFloat(getComputedStyle(panel).borderTopWidth))
+          );
+        });
+        check(
+          room >= 2,
+          `${where}: the first row's focus ring is ${room.toFixed(1)}px from the bar's bottom line, expected at least 2`,
+        );
+        // Every tool's tooltip on keyboard focus stays inside the viewport.
+        for (const [name, sel, tipSel] of [
+          ['language', '.ef-site-header__panel [data-slot="header-language"]', '.ef-header-tools__tip'],
+          ['theme', '.ef-site-header__panel [data-slot="theme-toggle"]', '.ef-theme-toggle__tip'],
+          ['GitHub', '.ef-site-header__panel .ef-header-tools__github', '.ef-header-tools__tip'],
+        ]) {
+          let on = false;
+          for (let i = 0; i < 12 && !on; i += 1) {
+            await page.keyboard.press('Tab');
+            on = await page.evaluate((q) => document.activeElement === document.querySelector(q), sel);
+          }
+          check(on, `${where}: Tab never reached the ${name} tool in the menu`);
+          if (!on) continue;
+          const tip = await page.evaluate(
+            ([q, t]) => {
+              // The theme toggle draws both faces, each with its tip; the shown face's tip is the one with a size.
+              const tips = [...document.querySelector(q).querySelectorAll(t)].map((e) => e.getBoundingClientRect());
+              const r = tips.find((x) => x.width > 1) || tips[0];
+              return { left: r.left, right: r.right, w: r.width };
+            },
+            [sel, tipSel],
+          );
+          check(
+            tip.w > 1 && tip.left >= 0 && tip.right <= width,
+            `${where}: the ${name} tooltip spans ${tip.left.toFixed(0)} to ${tip.right.toFixed(0)}px in a ${width}px viewport`,
+          );
+        }
         await page.keyboard.press('Escape');
         await page.waitForTimeout(150);
         await tap(page, '.ef-site-header__menu');

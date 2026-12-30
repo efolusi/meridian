@@ -9,9 +9,10 @@ import { menuGlyph, xGlyph } from '../runtime/glyphs.jsx';
 // The header of a marketing site: the brand, the links, the header tools (language, theme, GitHub, an account action, the
 // one primary action, given as data in `tools`) and a phone menu. Meridian fetches nothing.
 const CSS = `
-/* The bar keeps the live product headers' container and edge: a 1px bottom edge always shown, the content min(1200px, the viewport
+/* The bar keeps the live product headers' container and edge: a 1px bottom edge always shown, drawn inside the bar (an inset shadow) so
+   the header is 76px high above the fold and 64px below it, as the header standard says; the content min(1200px, the viewport
    less two 16px gutters), centred. A site sets its own on .ef-site-header: --ef-site-header-gutter and --ef-site-header-max. */
-.ef-site-header{position:sticky;inset-block-start:0;z-index:var(--z-sticky);background:var(--surface-page);border-bottom:1px solid var(--border-default)}
+.ef-site-header{position:sticky;inset-block-start:0;z-index:var(--z-sticky);background:var(--surface-page);box-shadow:inset 0 -1px 0 var(--border-default)}
 .ef-site-header__inner{display:flex;align-items:center;gap:var(--space-6);box-sizing:border-box;width:100%;max-width:calc(var(--ef-site-header-max,1200px) + 2 * var(--ef-site-header-gutter,16px));min-height:calc(var(--tap-min) + var(--space-8));margin-inline:auto;padding-inline:var(--ef-site-header-gutter,16px)}
 /* The brand keeps the look of the live product headers: by default the Komando header's (22px, weight 600, line height 1,
    -0.02em, 10px from the mark). A site sets its own on .ef-site-header in its stylesheet (Cops: 23px, 650, -0.03em). */
@@ -47,15 +48,20 @@ const CSS = `
   .ef-site-header .ef-site-header__inner{min-height:calc(var(--tap-min) + var(--space-5))}
   .ef-site-header .ef-site-header__menu{display:inline-flex;margin-inline-start:auto}
   html:has(.ef-site-header__panel[data-open]){overflow:hidden;scrollbar-gutter:stable}
-  .ef-site-header .ef-site-header__panel[data-open]{display:flex;flex-direction:column;gap:var(--space-5);position:absolute;z-index:1;inset-inline:0;inset-block-start:100%;max-block-size:calc(100vh - var(--ef-site-header-bottom,100%));max-block-size:calc(100dvh - var(--ef-site-header-bottom,100%));overflow-y:auto;overscroll-behavior:contain;padding:var(--space-1) var(--space-6) var(--space-6);background:var(--surface-page);border-block:1px solid var(--border-default);box-shadow:var(--shadow-md)}
+  .ef-site-header .ef-site-header__panel[data-open]{display:flex;flex-direction:column;gap:var(--space-5);position:absolute;z-index:1;inset-inline:0;inset-block-start:100%;max-block-size:calc(100vh - var(--ef-site-header-bottom,100%));max-block-size:calc(100dvh - var(--ef-site-header-bottom,100%));overflow-y:auto;overscroll-behavior:contain;padding:var(--space-2) var(--space-6) var(--space-6);background:var(--surface-page);border-block:1px solid var(--border-default);box-shadow:var(--shadow-md)}
   .ef-site-header .ef-site-header__panel[data-open]~.ef-site-header__scrim{display:block;position:absolute;z-index:0;inset-inline:0;inset-block-start:100%;block-size:100vh;block-size:100dvh;background:var(--overlay-scrim)}
   .ef-site-header .ef-site-header__panel-nav{display:flex;flex-direction:column}
   .ef-site-header .ef-site-header__panel .ef-site-header__link{min-height:52px;padding:14px 4px;border-radius:0;border-bottom:1px solid var(--border-default);background:none;color:var(--text-primary);font-size:17px;font-weight:var(--weight-regular)}
   .ef-site-header .ef-site-header__panel .ef-site-header__link[aria-current="page"]{background:none;font-weight:var(--weight-semibold)}
   .ef-site-header .ef-site-header__panel .ef-header-tools{flex-wrap:wrap}
   .ef-site-header .ef-site-header__panel-actions{display:flex;flex-direction:column;gap:var(--space-3)}
-  .ef-site-header .ef-site-header__panel-actions .ef-btn{width:100%;height:auto;min-height:var(--control-h-lg);padding-inline:var(--space-5);font-size:var(--text-lg)}
+  .ef-site-header .ef-site-header__panel-actions .ef-btn{width:100%;height:auto;min-height:var(--control-h-lg);padding-inline:var(--space-5);border-radius:var(--radius-md);font-size:var(--text-lg)}
 }
+/* The skip link shows below the bar, so it covers nothing of it (84px: under the 76px bar with 8px to spare). */
+.ef-skip.ef-site-header__skip{position:fixed;inset-block-start:calc(var(--tap-min) + var(--space-8) + var(--space-2))}
+/* In the menu the tools start at the panel's edge: their tooltips open from their start edge, so they stay inside the viewport. */
+.ef-site-header .ef-site-header__panel .ef-header-tools .ef-header-tools__tip{inset-inline-start:0;translate:none}
+.ef-site-header .ef-site-header__panel .ef-header-tools .ef-theme-toggle__tip{inset-inline-start:0;inset-inline-end:auto}
 @media (prefers-reduced-motion:reduce){.ef-site-header__link{transition:none}}
 `;
 
@@ -185,7 +191,9 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
 
   return (
     <>
-      <SkipLink href={skipHref}>{text.skip}</SkipLink>
+      <SkipLink href={skipHref} className="ef-site-header__skip">
+        {text.skip}
+      </SkipLink>
       <header
         {...rest}
         ref={ref}

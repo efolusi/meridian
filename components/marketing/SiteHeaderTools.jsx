@@ -19,7 +19,7 @@ const CSS = `
 .ef-header-tools .ef-header-tools__button:active{background:var(--state-pressed);color:var(--text-primary)}
 .ef-header-tools .ef-header-tools__button:focus-visible{outline:2px solid transparent;box-shadow:var(--focus-ring)}
 /* The two actions may shrink, so a long label wraps inside its button instead of pushing the bar wider. */
-.ef-header-tools :is(.ef-header-tools__account,.ef-header-tools__primary){flex:0 1 auto;min-width:0;min-height:var(--tap-min)}
+.ef-header-tools :is(.ef-header-tools__account,.ef-header-tools__primary){flex:0 1 auto;min-width:0;min-height:var(--tap-min);border-radius:var(--radius-md)}
 /* The download action: 16px side padding (its icon is drawn at 20px), as the header standard says. */
 .ef-header-tools__primary.ef-btn{padding-inline:var(--space-4)}
 .ef-header-tools .ef-header-tools__tip{position:absolute;inset-block-start:calc(100% + var(--space-1-5));inset-inline-start:50%;z-index:var(--z-tooltip);translate:-50% 0;padding:var(--space-1) var(--space-2);border-radius:var(--radius-sm);background:var(--surface-inverse);color:var(--text-inverse);font-size:var(--text-xs);font-weight:var(--weight-medium);letter-spacing:normal;line-height:var(--leading-tight);white-space:nowrap;pointer-events:none;display:none}
@@ -51,7 +51,9 @@ function ownName(code) {
 export function headerAction(action, { variant, className, linkComponent, key }) {
   const href = safeHref(action.href, { tel: true });
   // The primary action draws an icon before its label: the download icon unless `icon` names another, or is null for none.
-  const icon = variant === 'primary' ? (action.icon === undefined ? downloadGlyph : action.icon) : null;
+  // The account action draws one only when `icon` names it (Sign in: 'log-in').
+  const icon =
+    variant === 'primary' ? (action.icon === undefined ? downloadGlyph : action.icon) : (action.icon ?? null);
   const label = icon ? (
     <>
       <Icon name={icon} size={20} aria-hidden="true" />

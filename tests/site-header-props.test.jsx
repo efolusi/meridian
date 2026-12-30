@@ -95,3 +95,46 @@ describe('the ring on the first link after opening the menu', () => {
     expect(document.activeElement.textContent).toBe('Product');
   });
 });
+
+describe('the header standard boxes', () => {
+  it('draws the bottom edge inside the bar, so the header is the standard height with its edge', () => {
+    render(header());
+    const bar = rule(css(), '.ef-site-header');
+    expect(bar).toContain('box-shadow:inset 0 -1px 0 var(--border-default)');
+    expect(bar).not.toContain('border-bottom');
+  });
+
+  it('shows the skip link below the bar', () => {
+    render(header());
+    expect(document.querySelector('.ef-skip').classList.contains('ef-site-header__skip')).toBe(true);
+    expect(rule(css(), '.ef-skip.ef-site-header__skip')).toContain('position:fixed');
+  });
+
+  it('opens the tooltips in the menu from their start edge', () => {
+    render(header());
+    expect(css()).toContain(
+      '.ef-site-header .ef-site-header__panel .ef-header-tools .ef-header-tools__tip{inset-inline-start:0;translate:none}',
+    );
+    expect(css()).toContain(
+      '.ef-site-header .ef-site-header__panel .ef-header-tools .ef-theme-toggle__tip{inset-inline-start:0;inset-inline-end:auto}',
+    );
+  });
+
+  it('gives a focused first row room under the bar (8px panel padding) at every fold', () => {
+    render(header());
+    const files = [
+      css(),
+      ...readdirSync('site-header-folds').map((f) => readFileSync(`site-header-folds/${f}`, 'utf8')),
+    ];
+    for (const text of files) expect(text).toContain('padding:var(--space-2) var(--space-6) var(--space-6)');
+  });
+
+  it('gives the menu actions the --radius-md corner at every fold', () => {
+    render(header());
+    const files = [
+      css(),
+      ...readdirSync('site-header-folds').map((f) => readFileSync(`site-header-folds/${f}`, 'utf8')),
+    ];
+    for (const text of files) expect(text).toMatch(/__panel-actions \.ef-btn\{[^}]*border-radius:var\(--radius-md\)/);
+  });
+});
