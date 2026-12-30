@@ -67,14 +67,14 @@ describe('SiteHeaderTools: order and data', () => {
 });
 
 describe('SiteHeaderTools: the language button', () => {
-  it('is a link with a globe and the code it switches to, the full name as tooltip and the name ending with the code', () => {
+  it('is a link with a globe and the code it switches to, the full name as tooltip and the name starting with the code', () => {
     const { container } = render(<SiteHeaderTools language={{ code: 'id', href: '/id/' }} />);
     const a = container.querySelector('[data-slot="header-language"]');
     expect(a.tagName).toBe('A');
     expect(a.getAttribute('href')).toBe('/id/');
     expect([a.getAttribute('lang'), a.getAttribute('hreflang')]).toEqual(['id', 'id']);
     expect(a.querySelector('.ef-header-tools__tip').textContent).toBe('Bahasa Indonesia');
-    expect(a.getAttribute('aria-label')).toBe('Bahasa Indonesia (ID)');
+    expect(a.getAttribute('aria-label')).toBe('ID, Bahasa Indonesia');
     expect(a.querySelector('.ef-header-tools__code').textContent).toBe('ID');
     expect(a.querySelector('[data-slot="icon"]').getAttribute('aria-hidden')).toBe('true');
   });
@@ -86,10 +86,23 @@ describe('SiteHeaderTools: the language button', () => {
     expect([a.querySelector('.ef-header-tools__code').textContent, tip(a), a.getAttribute('aria-label')]).toEqual([
       'EN',
       'English',
-      'English (EN)',
+      'EN, English',
     ]);
     const { container: jv } = render(<SiteHeaderTools language={{ code: 'jv', href: '/jv/', name: 'Basa Jawa' }} />);
     expect(tip(jv.querySelector('[data-slot="header-language"]'))).toBe('Basa Jawa');
+  });
+
+  it('keeps the visible code in the name once text in parentheses is dropped, as axe does (WCAG 2.5.3)', () => {
+    for (const code of ['id', 'en', 'jv']) {
+      const { container } = render(<SiteHeaderTools language={{ code, href: `/${code}/` }} />);
+      const a = container.querySelector('[data-slot="header-language"]');
+      const visible = a.querySelector('.ef-header-tools__code').textContent;
+      const stripped = a
+        .getAttribute('aria-label')
+        .replace(/\([^)]*\)/g, '')
+        .toLowerCase();
+      expect(stripped.startsWith(visible.toLowerCase())).toBe(true);
+    }
   });
 
   it('drops an address with an unsafe scheme', () => {

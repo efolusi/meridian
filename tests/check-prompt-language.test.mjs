@@ -43,7 +43,7 @@ describe('indonesianLines: finds Indonesian prose in an English file', () => {
     const text = [
       '# LanguageSwitch',
       '',
-      'The name spells the language in itself: `Bahasa Indonesia (ID)` and "Saya sudah membaca dan menyetujui" stay as typed.',
+      'The name spells the language in itself: `ID, Bahasa Indonesia` and "Saya sudah membaca dan menyetujui" stay as typed.',
       '',
       '```jsx',
       '<Button>Saya sudah membaca dan menyetujui, tidak keluar dari kartu</Button>',

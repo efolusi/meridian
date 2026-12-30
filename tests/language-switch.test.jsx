@@ -39,15 +39,28 @@ describe('LanguageSwitch', () => {
     expect(container.querySelectorAll('[aria-current]')).toHaveLength(1);
   });
 
-  it('names each language in its own language, with the visible code inside the name', () => {
+  it('names each language in its own language, with the visible code first in the name', () => {
     const { container } = render(<LanguageSwitch languages={languages} current="en" />);
-    expect(container.querySelector('a').getAttribute('aria-label')).toBe('Bahasa Indonesia (ID)');
-    expect(container.querySelector('[aria-current="true"]').getAttribute('aria-label')).toBe('English (EN)');
+    expect(container.querySelector('a').getAttribute('aria-label')).toBe('ID, Bahasa Indonesia');
+    expect(container.querySelector('[aria-current="true"]').getAttribute('aria-label')).toBe('EN, English');
   });
 
   it('falls back to the built-in own-language name for en and id when name is missing', () => {
     const { container } = render(<LanguageSwitch languages={languages.map(({ name, ...l }) => l)} current="en" />);
-    expect(container.querySelector('a').getAttribute('aria-label')).toBe('Bahasa Indonesia (ID)');
+    expect(container.querySelector('a').getAttribute('aria-label')).toBe('ID, Bahasa Indonesia');
+  });
+
+  it('keeps the visible code in the name once text in parentheses is dropped, as axe does (WCAG 2.5.3)', () => {
+    const { container } = render(<LanguageSwitch languages={languages} current="en" />);
+    const items = container.querySelectorAll('.ef-language-switch__item');
+    expect(items.length).toBe(2);
+    for (const el of items) {
+      const stripped = el
+        .getAttribute('aria-label')
+        .replace(/\([^)]*\)/g, '')
+        .toLowerCase();
+      expect(stripped.startsWith(el.textContent.toLowerCase())).toBe(true);
+    }
   });
 
   it('renders every language as a link when current matches none', () => {
@@ -72,7 +85,9 @@ describe('LanguageSwitch', () => {
 
   it('forwards the ref and extra props to the nav, and merges the class', () => {
     const ref = { current: null };
-    const { container } = render(<LanguageSwitch ref={ref} languages={languages} current="id" className="mine" data-x="1" />);
+    const { container } = render(
+      <LanguageSwitch ref={ref} languages={languages} current="id" className="mine" data-x="1" />,
+    );
     expect(ref.current).toBe(container.querySelector('nav'));
     expect(ref.current.className).toBe('ef-language-switch mine');
     expect(ref.current.getAttribute('data-x')).toBe('1');

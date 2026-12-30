@@ -40,16 +40,35 @@ export const LanguageSwitch = React.forwardRef(function LanguageSwitch(
   injectEfCss('ef-css-language-switch', CSS);
   const text = { ...(LABELS[lang] || LABELS.en), ...labels };
   return (
-    <nav aria-label={text.nav} {...rest} ref={ref} data-slot="language-switch" data-size={size} className={`ef-language-switch${className ? ` ${className}` : ''}`}>
+    <nav
+      aria-label={text.nav}
+      {...rest}
+      ref={ref}
+      data-slot="language-switch"
+      data-size={size}
+      className={`ef-language-switch${className ? ` ${className}` : ''}`}
+    >
       <ul className="ef-language-switch__list">
         {languages.map((l) => {
-          const name = `${ownName(l)} (${l.label})`;
+          // The visible code first, without parentheses: axe drops text in parentheses before its label-in-name check (WCAG 2.5.3).
+          const name = `${l.label}, ${ownName(l)}`;
           return (
             <li key={l.code}>
               {l.code === current ? (
-                <span className="ef-language-switch__item" role="link" aria-disabled="true" aria-current="true" lang={l.code} aria-label={name}>{l.label}</span>
+                <span
+                  className="ef-language-switch__item"
+                  role="link"
+                  aria-disabled="true"
+                  aria-current="true"
+                  lang={l.code}
+                  aria-label={name}
+                >
+                  {l.label}
+                </span>
               ) : (
-                <a className="ef-language-switch__item" href={l.href} hrefLang={l.code} lang={l.code} aria-label={name}>{l.label}</a>
+                <a className="ef-language-switch__item" href={l.href} hrefLang={l.code} lang={l.code} aria-label={name}>
+                  {l.label}
+                </a>
               )}
             </li>
           );

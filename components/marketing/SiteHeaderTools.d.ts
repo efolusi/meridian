@@ -5,7 +5,7 @@ export interface SiteHeaderLanguage {
   code: string;
   /** The same page in that language. Only https, http, mailto and a relative path are used; any other scheme draws the button without an address. */
   href: string;
-  /** The language spelled in itself: the tooltip, and the accessible name with the code after it (`Bahasa Indonesia (ID)`). Known for `en` (English) and `id` (Bahasa Indonesia); another code falls back to Intl, then to the code. */
+  /** The language spelled in itself: the tooltip, and the accessible name after the visible code (`ID, Bahasa Indonesia`). Known for `en` (English) and `id` (Bahasa Indonesia); another code falls back to Intl, then to the code. */
   name?: string;
 }
 /** An action of the header: the account action or the primary action. */
@@ -33,7 +33,7 @@ export interface SiteHeaderToolsProps extends SiteHeaderToolsData, React.HTMLAtt
   /** Your router's `Link`, for the account and the primary action. @default 'a' */
   linkComponent?: React.ElementType<SiteLinkProps>;
 }
-/** The header tools of every Efolusi site, in one order: a boxed language button (globe and the code it switches to; the language's full name as tooltip and, with the code after it, as accessible name), a boxed theme button (its tooltip names the action), an icon-only boxed GitHub button (name and tooltip "GitHub"), an optional account action (secondary) and the primary action. Every control is 44px high. `SiteHeader` draws it from its `tools`; use it alone only in a header that is not a `SiteHeader`. */
+/** The header tools of every Efolusi site, in one order: a boxed language button (globe and the code it switches to; the language's full name as tooltip and, after the code, as accessible name), a boxed theme button (its tooltip names the action), an icon-only boxed GitHub button (name and tooltip "GitHub"), an optional account action (secondary) and the primary action. Every control is 44px high. `SiteHeader` draws it from its `tools`; use it alone only in a header that is not a `SiteHeader`. */
 export declare const SiteHeaderTools: React.ForwardRefExoticComponent<
   SiteHeaderToolsProps & React.RefAttributes<HTMLDivElement>
 >;
