@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url';
 
 const TERMINAL = new Set(['completed']);
 
-// Longer than the slowest checks.yml job (45 minutes) plus queue time. The timeouts of the jobs that call this
+// Longer than the slowest checks.yml chain (35 minutes) plus queue time. The timeouts of the jobs that call this
 // script (publish build, production deploy) must stay above this wait plus their own work: tests/checks-wait.test.mjs.
 export const DEFAULT_TIMEOUT_MS = 60 * 60_000;
 

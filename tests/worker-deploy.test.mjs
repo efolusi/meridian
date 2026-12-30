@@ -434,7 +434,7 @@ describe('_headers is the one source of response headers', () => {
 
   it('checks out every tag in the gates job of the checks workflow, so the header budget runs on the real tags', () => {
     const gates = readFileSync('.github/workflows/checks.yml', 'utf8')
-    const job = gates.slice(gates.indexOf('\n  gates:\n'), gates.indexOf('\n  smoke:\n'))
+    const job = gates.slice(gates.indexOf('\n  gates:\n'), gates.indexOf('\n  regenerate:\n'))
     expect(job).toMatch(/fetch-depth: 0/)
     expect(job).toMatch(/fetch-tags: true/)
   })
