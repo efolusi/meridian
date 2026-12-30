@@ -182,7 +182,7 @@ import '@efolusi/meridian/not-found.css'
 - `guidelines/theming.md`: bring your own brand: token layers, the semantic override set, dark-mode invariants, font swaps, contrast duties
 - `guidelines/forms.md`: validation timing (blur → change → submit), error copy, submit states, async checks
 - `guidelines/patterns.md`: the product-state playbook: loading, empty, error, destructive flows, and agent surfaces
-- `guidelines/language.md`: one language choice for every site (`@efolusi/meridian/lang`): cookie, browser, country, fallback, and Next.js middleware for `/` + `/id` and for `/en` + `/id`
+- `guidelines/language.md`: one language choice for every site (`@efolusi/meridian/lang`): cookie, browser, country, fallback, the addresses (`/en/*` and `/id/*`, the root a `307` picker, old unprefixed addresses `308` to `/en/*`) with Next.js middleware, and the canonical and hreflang lines
 - `guidelines/agent-readiness.md`: what every site serves to AI agents (`@efolusi/meridian/agent`): robots.txt with Content-Signal, the Link header, Markdown by `Accept`, llms.txt and llms-full.txt, SoftwareApplication JSON-LD, the Agent Skills index
 - `guidelines/frameworks.md`: install and integration guides for Next.js, Vite, Remix, and the zero-build CDN path
 - `guidelines/accessibility.md`: focus rules, full keyboard map, contrast targets, per-component semantics
