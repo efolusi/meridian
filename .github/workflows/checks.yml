@@ -159,6 +159,9 @@ jobs:
         id: npm-package
         run: node scripts/build_npm.mjs
         if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
+      - name: Every relative import in the npm package resolves to a file it ships
+        run: node scripts/check_dist_imports.mjs
+        if: ${{ !cancelled() && steps.npm-package.outcome == 'success' }}
       - name: A page on base.css and the CSS files of its components looks like the page on styles.css, with no script, under a strict CSP and after a later import
         run: '"$RUNNER_TEMP/pw-node" scripts/check_light_pages.mjs'
         if: ${{ !cancelled() && steps.npm-package.outcome == 'success' }}

@@ -12,31 +12,29 @@
 // Pages come from the repo through a route handler, React and Babel from node_modules: no server, no network.
 // Every failure is listed; the exit code is 1 when any failed. Optional argv[2] is an installed playwright entrypoint;
 // EXECUTABLE_PATH picks the browser. SHOTS=<dir> saves a picture of the focused header link per case.
-import { readFile, mkdir } from "node:fs/promises";
-import path from "node:path";
-import { launchOptions } from "./chrome_launch.mjs";
-const { chromium } = await import(process.argv[2] || "playwright");
-const root = new URL("../", import.meta.url).pathname;
-const ORIGIN = "http://meridian.test";
-const SHOTS = process.env.SHOTS || "";
+import { readFile, mkdir } from 'node:fs/promises';
+import path from 'node:path';
+import { launchOptions } from './chrome_launch.mjs';
+const { chromium } = await import(process.argv[2] || 'playwright');
+const root = new URL('../', import.meta.url).pathname;
+const ORIGIN = 'http://meridian.test';
+const SHOTS = process.env.SHOTS || '';
 const VENDOR = {
-  "https://unpkg.com/react@18.3.1/umd/react.production.min.js":
-    "node_modules/react/umd/react.production.min.js",
-  "https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":
-    "node_modules/react-dom/umd/react-dom.production.min.js",
-  "https://unpkg.com/@babel/standalone@7.29.0/babel.min.js":
-    "node_modules/@babel/standalone/babel.min.js",
+  'https://unpkg.com/react@18.3.1/umd/react.production.min.js': 'node_modules/react/umd/react.production.min.js',
+  'https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js':
+    'node_modules/react-dom/umd/react-dom.production.min.js',
+  'https://unpkg.com/@babel/standalone@7.29.0/babel.min.js': 'node_modules/@babel/standalone/babel.min.js',
 };
 const types = {
-  ".html": "text/html",
-  ".css": "text/css",
-  ".js": "text/javascript",
-  ".mjs": "text/javascript",
-  ".jsx": "text/javascript",
-  ".json": "application/json",
-  ".svg": "image/svg+xml",
-  ".png": "image/png",
-  ".woff2": "font/woff2",
+  '.html': 'text/html',
+  '.css': 'text/css',
+  '.js': 'text/javascript',
+  '.mjs': 'text/javascript',
+  '.jsx': 'text/javascript',
+  '.json': 'application/json',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.woff2': 'font/woff2',
 };
 
 const partsPage = (
@@ -67,50 +65,36 @@ const walk = () => {
   const px = (v) => parseFloat(v) || 0;
   const ringOut = (cs) => {
     let out = 0;
-    for (const part of (cs.boxShadow === "none" ? "" : cs.boxShadow).split(
-      /,(?![^(]*\))/,
-    )) {
+    for (const part of (cs.boxShadow === 'none' ? '' : cs.boxShadow).split(/,(?![^(]*\))/)) {
       if (!part.trim() || /inset/.test(part)) continue;
-      const nums =
-        part
-          .replace(/rgba?\([^)]*\)|oklch\([^)]*\)|color\([^)]*\)/g, "")
-          .match(/-?[\d.]+px/g) || [];
+      const nums = part.replace(/rgba?\([^)]*\)|oklch\([^)]*\)|color\([^)]*\)/g, '').match(/-?[\d.]+px/g) || [];
       // x, y, blur, spread: a ring is a zero-offset spread (a soft elevation shadow is not a ring and may be clipped).
-      if (
-        nums.length >= 4 &&
-        px(nums[0]) === 0 &&
-        px(nums[1]) === 0 &&
-        px(nums[2]) === 0
-      )
+      if (nums.length >= 4 && px(nums[0]) === 0 && px(nums[1]) === 0 && px(nums[2]) === 0)
         out = Math.max(out, px(nums[3]));
     }
-    if (cs.outlineStyle !== "none" && px(cs.outlineWidth) > 0)
+    if (cs.outlineStyle !== 'none' && px(cs.outlineWidth) > 0)
       out = Math.max(out, px(cs.outlineWidth) + px(cs.outlineOffset));
     return out;
   };
   const name = (el) =>
-    el.getAttribute("data-name") ||
-    el.getAttribute("aria-label") ||
-    (el.textContent || "").trim().slice(0, 40) ||
+    el.getAttribute('data-name') ||
+    el.getAttribute('aria-label') ||
+    (el.textContent || '').trim().slice(0, 40) ||
     el.tagName.toLowerCase() +
-      (el.className && typeof el.className === "string"
-        ? "." + el.className.split(" ")[0]
-        : "");
+      (el.className && typeof el.className === 'string' ? '.' + el.className.split(' ')[0] : '');
   const sel =
     'a[href],button:not([disabled]),input:not([disabled]):not([type=hidden]),select:not([disabled]),textarea:not([disabled]),summary,[tabindex]:not([tabindex="-1"])';
   const bad = [];
   let checked = 0;
   for (const el of document.querySelectorAll(sel)) {
     const r0 = el.getBoundingClientRect();
-    if (!r0.width || !r0.height || el.closest('[inert],[aria-hidden="true"]'))
-      continue;
+    if (!r0.width || !r0.height || el.closest('[inert],[aria-hidden="true"]')) continue;
     const cs0 = getComputedStyle(el);
-    if (cs0.visibility === "hidden") continue;
-    const closed = el.closest("details:not([open])");
+    if (cs0.visibility === 'hidden') continue;
+    const closed = el.closest('details:not([open])');
     if (closed && el.parentElement !== closed) continue;
     el.focus({ preventScroll: false });
-    if (document.activeElement !== el || !el.matches(":focus-visible"))
-      continue;
+    if (document.activeElement !== el || !el.matches(':focus-visible')) continue;
     const out = ringOut(getComputedStyle(el));
     if (!out) continue;
     checked++;
@@ -121,14 +105,10 @@ const walk = () => {
       r: r.right + out,
       b: r.bottom + out,
     };
-    for (
-      let p = el.parentElement;
-      p && p !== document.documentElement;
-      p = p.parentElement
-    ) {
+    for (let p = el.parentElement; p && p !== document.documentElement; p = p.parentElement) {
       const ps = getComputedStyle(p);
-      const cx = ps.overflowX !== "visible",
-        cy = ps.overflowY !== "visible";
+      const cx = ps.overflowX !== 'visible',
+        cy = ps.overflowY !== 'visible';
       if (!cx && !cy) continue;
       const pr = p.getBoundingClientRect();
       const box = {
@@ -138,23 +118,15 @@ const walk = () => {
         b: pr.bottom - px(ps.borderBottomWidth),
       };
       const cut = [];
-      if (cx && ring.l < box.l - 0.5)
-        cut.push(`left ${(box.l - ring.l).toFixed(1)}px`);
-      if (cx && ring.r > box.r + 0.5)
-        cut.push(`right ${(ring.r - box.r).toFixed(1)}px`);
-      if (cy && ring.t < box.t - 0.5)
-        cut.push(`top ${(box.t - ring.t).toFixed(1)}px`);
-      if (cy && ring.b > box.b + 0.5)
-        cut.push(`bottom ${(ring.b - box.b).toFixed(1)}px`);
+      if (cx && ring.l < box.l - 0.5) cut.push(`left ${(box.l - ring.l).toFixed(1)}px`);
+      if (cx && ring.r > box.r + 0.5) cut.push(`right ${(ring.r - box.r).toFixed(1)}px`);
+      if (cy && ring.t < box.t - 0.5) cut.push(`top ${(box.t - ring.t).toFixed(1)}px`);
+      if (cy && ring.b > box.b + 0.5) cut.push(`bottom ${(ring.b - box.b).toFixed(1)}px`);
       if (cut.length) {
         const pn =
           p.tagName.toLowerCase() +
-          (p.className && typeof p.className === "string"
-            ? "." + p.className.trim().split(/\s+/)[0]
-            : "");
-        bad.push(
-          `"${name(el)}" ring cut ${cut.join(", ")} by ${pn} (overflow ${ps.overflowX}/${ps.overflowY})`,
-        );
+          (p.className && typeof p.className === 'string' ? '.' + p.className.trim().split(/\s+/)[0] : '');
+        bad.push(`"${name(el)}" ring cut ${cut.join(', ')} by ${pn} (overflow ${ps.overflowX}/${ps.overflowY})`);
         break;
       }
     }
@@ -167,20 +139,20 @@ const serve = async (route) => {
   if (VENDOR[url])
     return route.fulfill({
       status: 200,
-      contentType: "text/javascript",
+      contentType: 'text/javascript',
       body: await readFile(path.join(root, VENDOR[url])),
     });
   if (!url.startsWith(`${ORIGIN}/`)) return route.abort();
   const file = path.join(root, decodeURIComponent(new URL(url).pathname));
-  if (!file.startsWith(root)) return route.fulfill({ status: 403, body: "" });
+  if (!file.startsWith(root)) return route.fulfill({ status: 403, body: '' });
   try {
     await route.fulfill({
       status: 200,
-      contentType: types[path.extname(file)] || "application/octet-stream",
+      contentType: types[path.extname(file)] || 'application/octet-stream',
       body: await readFile(file),
     });
   } catch {
-    await route.fulfill({ status: 404, body: "" });
+    await route.fulfill({ status: 404, body: '' });
   }
 };
 
@@ -188,78 +160,59 @@ const browser = await chromium.launch(launchOptions());
 if (SHOTS) await mkdir(SHOTS, { recursive: true });
 const failures = [];
 const cases = [];
-for (const theme of ["light", "dark"]) {
+for (const theme of ['light', 'dark']) {
   for (const width of [1440, 390]) {
-    for (const p of ["DsSite", "Docs", "Components"])
-      cases.push({ site: p, theme, width });
+    for (const p of ['DsSite', 'Docs', 'Components']) cases.push({ site: p, theme, width });
     cases.push({ parts: true, theme, width });
   }
 }
 try {
   for (const c of cases) {
-    const where = `${c.parts ? "parts page" : c.site}, ${c.width}px, ${c.theme}`;
+    const where = `${c.parts ? 'parts page' : c.site}, ${c.width}px, ${c.theme}`;
     const ctx = await browser.newContext({
       viewport: { width: c.width, height: 900 },
-      reducedMotion: "reduce",
+      reducedMotion: 'reduce',
     });
     await ctx.addInitScript((t) => {
       try {
-        localStorage.setItem("efolusi-theme", t);
+        localStorage.setItem('efolusi-theme', t);
       } catch {}
     }, c.theme);
     const page = await ctx.newPage();
-    await page.route("**/*", async (route) =>
+    await page.route('**/*', async (route) =>
       c.parts && route.request().url() === `${ORIGIN}/parts.html`
         ? route.fulfill({
             status: 200,
-            contentType: "text/html",
+            contentType: 'text/html',
             body: partsPage(c.theme),
           })
         : serve(route),
     );
-    await page.goto(
-      c.parts ? `${ORIGIN}/parts.html` : `${ORIGIN}/site/${c.site}.dc.html`,
-      { waitUntil: "load" },
-    );
-    await page.waitForSelector(
-      c.parts
-        ? ".ef-site-header"
-        : 'header.site-top [data-slot="theme-toggle"]',
-      { timeout: 30000 },
-    );
+    await page.goto(c.parts ? `${ORIGIN}/parts.html` : `${ORIGIN}/site/${c.site}.dc.html`, { waitUntil: 'load' });
+    await page.waitForSelector(c.parts ? '.ef-site-header' : 'header.site-top [data-slot="theme-toggle"]', {
+      timeout: 30000,
+    });
     await page.waitForTimeout(300);
-    await page.keyboard.press("Tab");
+    await page.keyboard.press('Tab');
     if (c.width < 860) {
       // Open the phone menu by the keyboard, the way a keyboard user does.
-      const menu = c.parts ? ".ef-site-header__menu" : ".site-menu > summary";
+      const menu = c.parts ? '.ef-site-header__menu' : '.site-menu > summary';
       await page.focus(menu);
-      await page.keyboard.press("Enter");
+      await page.keyboard.press('Enter');
       await page.waitForTimeout(200);
     }
     if (SHOTS) {
-      const link = c.parts
-        ? ".ef-site-header__link"
-        : c.width < 860
-          ? ".site-menu__panel a"
-          : ".site-nav a";
+      const link = c.parts ? '.ef-site-header__link' : c.width < 860 ? '.site-menu__panel a' : '.site-nav a';
       if (await page.$(link)) {
         await page.focus(link);
-        const shot = await page.$(
-          c.parts ? ".ef-site-header" : "header.site-top",
-        );
+        const shot = await page.$(c.parts ? '.ef-site-header' : 'header.site-top');
         await shot?.screenshot({
-          path: path.join(
-            SHOTS,
-            `${c.parts ? "siteheader" : c.site.toLowerCase()}-${c.width}-${c.theme}.png`,
-          ),
+          path: path.join(SHOTS, `${c.parts ? 'siteheader' : c.site.toLowerCase()}-${c.width}-${c.theme}.png`),
         });
       }
     }
     const { checked, bad } = await page.evaluate(walk);
-    if (!checked)
-      failures.push(
-        `${where}: no focused element drew a ring; the walk measured nothing`,
-      );
+    if (!checked) failures.push(`${where}: no focused element drew a ring; the walk measured nothing`);
     for (const b of bad) failures.push(`${where}: ${b}`);
     console.log(`${where}: ${checked} rings, ${bad.length} cut`);
     await ctx.close();
@@ -268,10 +221,7 @@ try {
   await browser.close();
 }
 if (failures.length) {
-  console.error(
-    `\n${failures.length} cut focus ring(s):\n` +
-      [...new Set(failures)].join("\n"),
-  );
+  console.error(`\n${failures.length} cut focus ring(s):\n` + [...new Set(failures)].join('\n'));
   process.exit(1);
 }
-console.log("every focus ring lies inside its clipping ancestors");
+console.log('every focus ring lies inside its clipping ancestors');

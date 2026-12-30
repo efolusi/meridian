@@ -63,7 +63,7 @@ export function usedGlyphs(root) {
     for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.jsx'))) {
       const m = fs
         .readFileSync(path.join(dir, f), 'utf8')
-        .match(/^import \{([^}]+)\} from '\.\.\/runtime\/glyphs\.jsx';$/m);
+        .match(/^import \{([^}]+)\} from (['"])\.\.\/runtime\/glyphs\.jsx\2;?$/m);
       for (const id of m ? m[1].split(',').map((x) => x.trim()) : []) {
         if (!byExport.has(id))
           throw new Error(`components/${group}/${f} imports ${id}, which is not a glyph of assets/icons/`);
@@ -110,7 +110,7 @@ export function glyphFiles(svgs) {
  */
 export function splitGlyphImports(src, names) {
   const byExport = new Map(names.map((n) => [glyphExport(n), n]));
-  return src.replace(/^import \{([^}]+)\} from '\.\.\/runtime\/glyphs\.jsx';$/m, (_, list) =>
+  return src.replace(/^import \{([^}]+)\} from (['"])\.\.\/runtime\/glyphs\.jsx\2;?$/m, (_, list) =>
     list
       .split(',')
       .map((s) => s.trim())
