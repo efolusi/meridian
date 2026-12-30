@@ -1,8 +1,39 @@
 # Changelog
 
-## Unreleased
+## v2.22.0 - 2026-12-30
 
-Tokens vendored at v0.21.0 (design-tokens).
+**Meridian 2.22.0 adds the severity palette from design-tokens v0.21.0, ships each component's usage guide in the npm package, and makes the docs say what the package really holds.**
+
+Semver level: MINOR: 18 tokens are added; nothing is removed or renamed. Tokens vendored at v0.21.0 (design-tokens).
+
+### Added
+
+- **Severity tokens.** Six levels, `critical`, `high`, `medium`, `low`, `info` and `unrated`, each with a solid for a mark (`--severity-high-solid`) and a ground with a text colour for a chip (`--severity-high-bg`, `--severity-high-text`), in light, dark and both increased contrast modes. The Tailwind preset maps them (`bg-severity-high-bg`). Findings and risk use this scale, never the status families. [DESIGN.md, "Severity"](DESIGN.md)
+- **Usage guides in the npm package.** Each component's `<group>/<Name>.prompt.md` ships beside its module, and `exports` has `./*.prompt.md`.
+- **The npm README** has the install command, the supported React version (18 or later), what else the package installs, a changelog link and the licence.
+
+### Fixed
+
+- **Dependency text.** The docs say the package installs `recharts`, which `data/Chart` imports, and `es-toolkit` 1.53.1 or later as a version floor for `recharts`. The home Charts card and the Charts page say "plain SVG, no chart library" instead of "zero dependencies".
+- **Counts.** The docs and llms.txt said 133 components and 12 groups; they now say 144 and 13.
+- **llms.txt** imports only names the package exports (`Field`, `FieldLabel`, `Input`, not `FormField`) and names the npm preset file, `tailwind.preset.cjs`.
+
+### Changes an existing consumer sees
+
+| Change | What a consumer does |
+|---|---|
+| 18 `--severity-*` tokens and their Tailwind names | Nothing; use them for findings and risk |
+| The npm package grows by about 152 KB: about 138 KB of `.prompt.md` usage guides and about 14 KB from the new token values in the stylesheets and `tokens.json` | Nothing; a bundler ships only what a page imports |
+| A page that loads `base.css` or `tokens.css` grows by about 3.7 KB | Nothing |
+
+### Checks that keep it
+
+- `check_public_facts.py` also checks group and icon counts, in both languages and in `skills/SKILL.md`; `tests/public-counts.test.mjs` proves it fails on a wrong component, group, icon or token count.
+- `check_npm_claims.mjs`, after the npm build: every `.prompt.md` ships, every name llms.txt imports is exported, every package file it names exists, and the README has the install command, React version, licence and changelog link.
+
+**What a consumer does.** Bump all five packages to 2.22.0.
+
+**Rollback.** Pin the five packages back to 2.21.1; nothing in 2.22.0 changes stored data. The production site deploys from the tag, so rolling it back is running the production deploy workflow on the tag `v2.21.1`.
 
 ## v2.21.1 - 2026-12-30
 
