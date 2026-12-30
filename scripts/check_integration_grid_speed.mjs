@@ -140,6 +140,7 @@ try {
           while (performance.now() < until);
         });
       }, SLOW_MS);
+    if (SLOW_MS) console.log(`  slow handler: ${SLOW_MS} ms on every input of the filter (self-test)`);
     await page.evaluate(observe);
 
     // Each step is calibrated, then noted with its time, so a long task can be named by the step it fell in and judged

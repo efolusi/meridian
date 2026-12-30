@@ -5144,7 +5144,7 @@ Line 45 of the header standard: the open phone menu shows the links as rows, the
 `scripts/check_phone_menu.mjs` checks any site's open phone menu against line 45, whatever draws the header. Run it in the site's own CI, against the site's own page, with a copy pinned to a Meridian tag:
 
 ```sh
-git clone --depth 1 --branch v<tag> https://github.com/efolusi/meridian && cp meridian/scripts/check_phone_menu.mjs .
+git clone --depth 1 --branch v<tag> https://github.com/efolusi/meridian && cp meridian/scripts/check_phone_menu.mjs meridian/scripts/chrome_launch.mjs .
 node check_phone_menu.mjs https://site.example/en --github required
 ```
 

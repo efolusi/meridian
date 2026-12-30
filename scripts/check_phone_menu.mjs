@@ -16,6 +16,9 @@
 // to a Meridian tag (see components/marketing/SiteHeader.prompt.md, "Check a site's phone menu").
 // Meridian's own CI runs checkPhoneMenu() through scripts/check_site_header_menu.mjs, on SiteHeader and on a broken page.
 
+// The launch flags every Meridian browser check uses. A site copies chrome_launch.mjs beside this file; it imports nothing.
+import { launchOptions } from './chrome_launch.mjs';
+
 /** Runs in the page with the menu open. Returns what checkPhoneMenu judges. */
 export const readPhoneMenu = () => {
   const shown = (el) => {
@@ -106,7 +109,7 @@ const main = async () => {
   const github = flag('--github') === 'required';
   const widths = (flag('--widths') || '320,390').split(',').map(Number);
   const { chromium } = await import('playwright');
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(launchOptions());
   const failures = [];
   try {
     for (const width of widths)

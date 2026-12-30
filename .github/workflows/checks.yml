@@ -85,7 +85,7 @@ jobs:
           # shellcheck disable=SC2016
           {
             echo '#!/bin/sh'
-            echo 'exec docker run --rm --network host --ipc host --user "$(id -u):$(id -g)" -e HOME=/tmp -e BASE -e SHOTS -e BUTTON_SHOTS -e DIRECTION -e A11Y_GROUPS -v "$GITHUB_WORKSPACE:$GITHUB_WORKSPACE" -v "$RUNNER_TEMP:$RUNNER_TEMP" -w "$GITHUB_WORKSPACE" "$PW_IMAGE" node "$@"'
+            echo 'exec docker run --rm --network host --ipc host --user "$(id -u):$(id -g)" -e HOME=/tmp -e BASE -e SHOTS -e BUTTON_SHOTS -e DIRECTION -e A11Y_GROUPS -e SLOW_MS -e SIZES -e ATTEMPTS -e THROTTLE -v "$GITHUB_WORKSPACE:$GITHUB_WORKSPACE" -v "$RUNNER_TEMP:$RUNNER_TEMP" -w "$GITHUB_WORKSPACE" "$PW_IMAGE" node "$@"'
           } > "$RUNNER_TEMP/pw-node"
           chmod +x "$RUNNER_TEMP/pw-node"
       - name: Button anchor cascade and state parity
@@ -170,9 +170,14 @@ jobs:
         if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
       - name: Self-test, the IntegrationGrid speed check fails on a known slow filter handler (120 ms per input), retries included
         run: |
-          if SLOW_MS=120 SIZES=1000 "$RUNNER_TEMP/pw-node" scripts/check_integration_grid_speed.mjs; then
-            echo "FAIL: the speed check passed a filter that blocks the main thread 120 ms per input"; exit 1
-          fi
+          set +e
+          SLOW_MS=120 SIZES=1000 "$RUNNER_TEMP/pw-node" scripts/check_integration_grid_speed.mjs > "$RUNNER_TEMP/slow.log" 2>&1
+          code=$?
+          set -e
+          cat "$RUNNER_TEMP/slow.log"
+          grep -q 'slow handler: 120 ms' "$RUNNER_TEMP/slow.log" || { echo "FAIL: the slow handler was not in effect"; exit 1; }
+          [ "$code" -ne 0 ] || { echo "FAIL: the speed check passed a filter that blocks the main thread 120 ms per input"; exit 1; }
+          grep -q 'tasks over their limit' "$RUNNER_TEMP/slow.log" && grep -q 'on every one of' "$RUNNER_TEMP/slow.log" || { echo "FAIL: the check failed, but not on timing"; exit 1; }
           echo "PASS: the speed check fails on a known slow handler"
         if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
       - name: Upload button interaction receipts
