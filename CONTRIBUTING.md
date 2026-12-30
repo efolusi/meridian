@@ -39,6 +39,21 @@ A green run proves that the committed bundle rebuilds byte for byte from source,
 
 Format and dead code are ratchets, because the code was written before they existed. A file that is not in `scripts/format_baseline.json` must be formatted (`npm run format -- <file>`); a file that is in it and becomes formatted must leave it. Unused declarations are counted per file in `scripts/dead_code_baseline.json`, and a count only goes down. A new orphan script or unused devDependency fails at once.
 
+### Generated files without a local build
+
+When the `gates` job fails on a pull request, the `regenerate` job runs the generators on the head of the branch. If a generated file was stale, it uploads the difference as the artifact `regenerated.patch`, kept for five days. Its job summary lists the files and warns when the patch loosens the size budget. On the branch:
+
+```bash
+gh run download <run id> -n regenerated.patch   # or download it from the run page and unzip it
+git apply regenerated.patch && rm regenerated.patch
+git add --all                                   # read the diff, then commit it
+```
+
+- Merge main into the branch first when it is behind: the checks test the merge with main, and the patch is built from the branch alone.
+- A looser budget needs its reason in the pull request, as with a local `npm run check:fix`.
+- The patch does not hold `scripts/entry_size_budget.json` or the baselines of the format and dead-code checks: `check:fix` does not write them either. The failing gate prints what to change.
+- The job has a read-only token and pushes nothing, so it works the same for a fork.
+
 One command is the whole contract: it is the same script CI executes, so a green run here means a green run there. The only thing it cannot cover locally is the browser: open `site/_smoke.html` after demo changes; it renders every demo and reports pass/fail in the page title.
 
 For accessibility, serve the repo and run axe-core over the smoke page. It checks WCAG 2.0, 2.1 and 2.2 at levels A and AA in the light and dark themes, and fails on any serious or critical violation. It needs a Playwright browser, like the smoke script:

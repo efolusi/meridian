@@ -48,12 +48,50 @@ jobs:
           MERIDIAN_REQUIRE_PNPM: '1'
         run: npm run check
 
-  smoke:
+  # Only when gates failed on a pull request: rebuilds every generated file on the pull request's head and offers the difference as
+  # the artifact regenerated.patch, so nobody needs a local build to refresh them (CONTRIBUTING.md, "Generated files without a
+  # local build"). It holds the read-only token and writes nothing back: a person reads the patch, applies it and commits it.
+  regenerate:
+    needs: gates
+    if: ${{ failure() && github.event_name == 'pull_request' }}
     runs-on: ubuntu-24.04
-    # 45, not 30 (MD250): smoke took about 21 of 30 minutes with the 320px cases; the width sweep adds 14 page loads of 37 widths each,
-    # and the check also runs in a wide font stack, so the estimate is about 30. 45 leaves half again as headroom. The site check is a
-    # step here, not a job of its own, because only gates and smoke are required status checks of protect-main.
-    timeout-minutes: 45
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          # The head of the branch, not the merge with main that the other jobs test: the patch has to apply to the branch.
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: '26.13.1'
+      - name: Install build dependency
+        run: npm ci --no-audit --no-fund
+      - name: Run the generators and record the size budget
+        run: node scripts/check_all.mjs --generate
+      - name: Write the patch and the summary
+        id: patch
+        run: node scripts/regenerated_patch.mjs "$RUNNER_TEMP/regenerated.patch"
+      - name: Upload regenerated.patch
+        if: ${{ steps.patch.outputs.changed == 'true' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: regenerated.patch
+          path: ${{ runner.temp }}/regenerated.patch
+          if-no-files-found: error
+          retention-days: 5
+
+  # The browser checks, in parallel parts. A part that turns red turns `smoke` below red. A step belongs to one part, named in its
+  # `if`; tests/smoke-runs-every-step.test.mjs fails on a step whose part is missing from the list. By the step times of
+  # 2026-12-30, setup (about a minute) left out: site 7 minutes, button-link 8, controls 5, containers 5, pages 6; one job took 30.
+  smoke-part:
+    strategy:
+      # One run shows every red part at once.
+      fail-fast: false
+      matrix:
+        part: [site, button-link, controls, containers, pages]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
     env:
       # Browsers and their system libs come from the Playwright image, so the
       # smoke run and the baselines render with the same pinned browsers (docker
@@ -90,84 +128,84 @@ jobs:
           chmod +x "$RUNNER_TEMP/pw-node"
       - name: Button anchor cascade and state parity
         run: BUTTON_SHOTS="$RUNNER_TEMP/button-shots" "$RUNNER_TEMP/pw-node" scripts/check_button_cascade.mjs
-        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
+        if: ${{ !cancelled() && matrix.part == 'controls' && steps.playwright.outcome == 'success' }}
       - name: Label and icon gap measured in the rendered controls
         run: '"$RUNNER_TEMP/pw-node" scripts/check_label_icon_gap.mjs'
-        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
+        if: ${{ !cancelled() && matrix.part == 'controls' && steps.playwright.outcome == 'success' }}
       - name: Reduced motion keeps the token fade and the loading loops, and stops the other loops
         run: '"$RUNNER_TEMP/pw-node" scripts/check_reduced_motion.mjs'
-        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
+        if: ${{ !cancelled() && matrix.part == 'controls' && steps.playwright.outcome == 'success' }}
       - name: Menus take focus, answer the keyboard and keep text clear of the mark
         run: '"$RUNNER_TEMP/pw-node" scripts/check_menu_focus.mjs'
-        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
+        if: ${{ !cancelled() && matrix.part == 'controls' && steps.playwright.outcome == 'success' }}
       - name: Every focusable element draws the brand ring, never the browser ring, in light, dark, more contrast and forced colours
         run: '"$RUNNER_TEMP/pw-node" scripts/check_focus_ring.mjs'
-        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
+        if: ${{ !cancelled() && matrix.part == 'controls' && steps.playwright.outcome == 'success' }}
       - name: No focus ring is cut off by a clipping ancestor, in the header at 1440px and in the phone menu, light and dark
         run: '"$RUNNER_TEMP/pw-node" scripts/check_focus_ring_clip.mjs'
-        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
+        if: ${{ !cancelled() && matrix.part == 'controls' && steps.playwright.outcome == 'success' }}
       - name: The SideNav account menu is as wide as its card and its rows, stays on screen, and its choice rows have no ground
         run: '"$RUNNER_TEMP/pw-node" scripts/check_sidenav_menu.mjs'
-        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
+        if: ${{ !cancelled() && matrix.part == 'containers' && steps.playwright.outcome == 'success' }}
       - name: A long Alert action label wraps inside the card, and a short one keeps the Button's size
         run: '"$RUNNER_TEMP/pw-node" scripts/check_alert_action.mjs'
-        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
+        if: ${{ !cancelled() && matrix.part == 'containers' && steps.playwright.outcome == 'success' }}
       - name: A CardFooter wraps its buttons and a long label inside the card, and a short label keeps the Button's size
         run: '"$RUNNER_TEMP/pw-node" scripts/check_card_footer.mjs'
-        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
+        if: ${{ !cancelled() && matrix.part == 'containers' && steps.playwright.outcome == 'success' }}
       - name: The docs site fits a 320px phone, keeps its 1280px row, and does not scroll sideways at any of 37 widths
         run: '"$RUNNER_TEMP/pw-node" scripts/check_site_320.mjs'
-        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
+        if: ${{ !cancelled() && matrix.part == 'site' && steps.playwright.outcome == 'success' }}
       # Containers it runs: Confirmation, ToolCall, Item, AlertDialog, Questionnaire, Hero, Dialog, Drawer and Sheet (every side),
       # Card, SiteHeader, Banner, Toast, FeatureCard, and the DonutChart row.
       - name: Action buttons stay inside their container, the DonutChart row wraps, and a short label keeps its size
         run: '"$RUNNER_TEMP/pw-node" scripts/check_actions_wrap.mjs'
-        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
+        if: ${{ !cancelled() && matrix.part == 'containers' && steps.playwright.outcome == 'success' }}
       # The phone menu of SiteHeader (MD291): React and the plain markup of browser/marketing.js, at 360 and 390px, light and dark.
       - name: The SiteHeader phone menu lies over the page, moves nothing, takes and returns focus, and closes four ways
         run: '"$RUNNER_TEMP/pw-node" scripts/check_site_header_menu.mjs'
-        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
+        if: ${{ !cancelled() && matrix.part == 'containers' && steps.playwright.outcome == 'success' }}
       - name: The SiteHeader bar is 76px, its tools are equal 44px boxes, their tooltips show on Tab, and the theme face is right before any script
         run: '"$RUNNER_TEMP/pw-node" scripts/check_site_header_tools.mjs'
-        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
+        if: ${{ !cancelled() && matrix.part == 'containers' && steps.playwright.outcome == 'success' }}
       - name: The component pages show their Indonesian guidance in Indonesian mode only
         run: '"$RUNNER_TEMP/pw-node" scripts/check_site_guidance_id.mjs'
-        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
+        if: ${{ !cancelled() && matrix.part == 'pages' && steps.playwright.outcome == 'success' }}
       - name: Dialog, Drawer and Popover open from the keyboard, trap or route Tab, close on Escape and lock the page scroll
         run: '"$RUNNER_TEMP/pw-node" scripts/check_overlay_keyboard.mjs'
-        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
+        if: ${{ !cancelled() && matrix.part == 'containers' && steps.playwright.outcome == 'success' }}
       - name: A stacked hero pair of buttons has one width
         run: '"$RUNNER_TEMP/pw-node" scripts/check_hero_pair.mjs'
-        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
+        if: ${{ !cancelled() && matrix.part == 'containers' && steps.playwright.outcome == 'success' }}
       - name: The shared 404 page follows the stored theme and centres its languages
         run: '"$RUNNER_TEMP/pw-node" scripts/check_not_found.mjs'
-        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
+        if: ${{ !cancelled() && matrix.part == 'pages' && steps.playwright.outcome == 'success' }}
       - name: LanguageSwitch renders the sizes its types and docs say
         run: '"$RUNNER_TEMP/pw-node" scripts/check_language_switch_size.mjs'
-        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
+        if: ${{ !cancelled() && matrix.part == 'controls' && steps.playwright.outcome == 'success' }}
       - name: The secondary Button edge is 3:1 against its surface, light and dark
         run: '"$RUNNER_TEMP/pw-node" scripts/check_button_secondary_edge.mjs'
-        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
+        if: ${{ !cancelled() && matrix.part == 'controls' && steps.playwright.outcome == 'success' }}
       - name: Button renders a link with the button's look and link semantics
         run: '"$RUNNER_TEMP/pw-node" scripts/check_button_link.mjs'
-        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
+        if: ${{ !cancelled() && matrix.part == 'button-link' && steps.playwright.outcome == 'success' }}
       - name: A loading Button never changes its width or moves its neighbour
         run: '"$RUNNER_TEMP/pw-node" scripts/check_button_loading_width.mjs'
-        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
+        if: ${{ !cancelled() && matrix.part == 'controls' && steps.playwright.outcome == 'success' }}
       # The npm package, built on the host: the next check renders every demo from dist/.
       - name: Build the npm package
         id: npm-package
         run: node scripts/build_npm.mjs
-        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
+        if: ${{ !cancelled() && matrix.part == 'pages' && steps.playwright.outcome == 'success' }}
       - name: Every relative import in the npm package resolves to a file it ships
         run: node scripts/check_dist_imports.mjs
-        if: ${{ !cancelled() && steps.npm-package.outcome == 'success' }}
+        if: ${{ !cancelled() && matrix.part == 'pages' && steps.npm-package.outcome == 'success' }}
       - name: A page on base.css and the CSS files of its components looks like the page on styles.css, with no script, under a strict CSP and after a later import
         run: '"$RUNNER_TEMP/pw-node" scripts/check_light_pages.mjs'
-        if: ${{ !cancelled() && steps.npm-package.outcome == 'success' }}
+        if: ${{ !cancelled() && matrix.part == 'pages' && steps.npm-package.outcome == 'success' }}
       - name: Typing in the IntegrationGrid filter with 1000 items on a CPU slowed six times runs no task over 50 ms and shifts nothing
         run: '"$RUNNER_TEMP/pw-node" scripts/check_integration_grid_speed.mjs'
-        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
+        if: ${{ !cancelled() && matrix.part == 'pages' && steps.playwright.outcome == 'success' }}
       - name: Self-test, the IntegrationGrid speed check fails on a known slow filter handler (120 ms per input), retries included
         run: |
           set +e
@@ -179,16 +217,16 @@ jobs:
           [ "$code" -ne 0 ] || { echo "FAIL: the speed check passed a filter that blocks the main thread 120 ms per input"; exit 1; }
           grep -q 'tasks over their limit' "$RUNNER_TEMP/slow.log" && grep -q 'on every one of' "$RUNNER_TEMP/slow.log" || { echo "FAIL: the check failed, but not on timing"; exit 1; }
           echo "PASS: the speed check fails on a known slow handler"
-        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
+        if: ${{ !cancelled() && matrix.part == 'pages' && steps.playwright.outcome == 'success' }}
       - name: Upload button interaction receipts
-        if: always()
+        if: ${{ always() && matrix.part == 'controls' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: button-interaction-receipts
           path: ${{ runner.temp }}/button-shots
           if-no-files-found: error
       - name: Serve repo and run headless smoke
-        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
+        if: ${{ !cancelled() && matrix.part == 'pages' && steps.playwright.outcome == 'success' }}
         run: |
           python3 scripts/serve_static.py 8000 127.0.0.1 &
           SERVER=$!
@@ -221,20 +259,34 @@ jobs:
       # they always come from this same runner platform.
       - name: Visual regression (group screenshots vs baselines)
         run: SHOTS="$RUNNER_TEMP/shots" "$RUNNER_TEMP/pw-node" scripts/check_visual.mjs
-        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
+        if: ${{ !cancelled() && matrix.part == 'pages' && steps.playwright.outcome == 'success' }}
 
       - name: Upload shots and diffs on failure
-        if: failure()
+        if: ${{ failure() && matrix.part == 'pages' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: visual-shots
           path: ${{ runner.temp }}/shots
           if-no-files-found: ignore
 
+  # The required status check of protect-main: green only when every part above is green. It runs also when a part failed or was
+  # cancelled, because GitHub counts a skipped required check as passed.
+  smoke:
+    needs: smoke-part
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Every smoke part is green
+        env:
+          RESULT: ${{ needs.smoke-part.result }}
+        run: |
+          echo "smoke parts: $RESULT"
+          [ "$RESULT" = success ]
+
   # A real Next.js App Router build of the packed package (scripts/check_next_fixture.mjs): a Server Component imports the modules
   # that carry no 'use client' directive, and the First Load JS of a client page that imports the root barrel is compared with the
-  # same page through the family entries. It is the only job that installs `next`, so it has its own job and is not a required
-  # status check of protect-main.
+  # same page through the family entries. It has its own job, and it is a required status check of protect-main.
   next-fixture:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -251,6 +303,57 @@ jobs:
         run: node scripts/build_npm.mjs
       - name: A Next.js app builds on the packed package
         run: node scripts/check_next_fixture.mjs
+
+  # A release pull request (it changes the version in package.json) builds efolusi.com, a public repository, on the packed release
+  # candidate (RELEASING.md, "A real consumer builds on the release candidate"). On any other pull request it stops after the first
+  # check. The consumer is its main branch at that moment, so a red run can also come from a change there.
+  consumer:
+    if: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          # The merge commit and its parents: the first parent is main, whose version is compared.
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: '26.13.1'
+      - name: Does this pull request change the version
+        id: version
+        run: |
+          before=$(git show HEAD^1:package.json | node -p 'JSON.parse(require("fs").readFileSync(0, "utf8")).version')
+          after=$(node -p 'JSON.parse(require("fs").readFileSync("package.json", "utf8")).version')
+          if [ "$before" = "$after" ]; then
+            echo "not a release: the version stays $after, so the consumer build does not run"
+          else
+            echo "release candidate: $before -> $after"
+            echo "release=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Check out the consumer
+        if: ${{ steps.version.outputs.release == 'true' }}
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          repository: efolusi/efolusi
+          path: consumer
+          persist-credentials: false
+      - name: Install build dependency and the consumer's pnpm (exact version)
+        if: ${{ steps.version.outputs.release == 'true' }}
+        run: |
+          npm ci --no-audit --no-fund
+          npm install --global --no-audit --no-fund pnpm@11.24.0
+      - name: Build the five published packages
+        if: ${{ steps.version.outputs.release == 'true' }}
+        run: |
+          node scripts/build_npm.mjs
+          node scripts/build_pkg_tokens.mjs
+          node scripts/build_pkg_icons.mjs
+          node scripts/build_pkg_guard.mjs
+          node scripts/build_pkg_cli.mjs
+      - name: The consumer builds on the packed release candidate
+        if: ${{ steps.version.outputs.release == 'true' }}
+        run: node scripts/check_consumer_build.mjs --consumer consumer
 
   # What a site installs with each published package: resolved fresh and audited (needs the network).
   audit:
