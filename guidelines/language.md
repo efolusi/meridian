@@ -69,7 +69,8 @@ On every language page, a small script remembers the choice on the reader's side
 // in the page's client code (for example a 'use client' component in the [lang] layout)
 import { languageCookie } from '@efolusi/meridian/lang';
 
-document.cookie = languageCookie(document.documentElement.lang); // 'en' or 'id', from <html lang>
+// <html lang> may carry a region (en-US): take the primary subtag, the only form languageCookie accepts.
+document.cookie = languageCookie(document.documentElement.lang.split('-')[0].toLowerCase()); // 'en' or 'id'
 ```
 
 ## Canonical and hreflang
