@@ -102,7 +102,10 @@ for (const { group, name } of sources()) {
   files.set(`${group}/${name}.js`, compile(`components/${group}/${name}.jsx`));
   for (const [ext, target] of [['.d.ts', `${group}/${name}.d.ts`], ['.prompt.md', `${group}/${name}.prompt.md`]]) {
     const p = path.join(ROOT, 'components', group, name + ext);
-    if (fs.existsSync(p)) files.set(target, fs.readFileSync(p, 'utf8'));
+    if (!fs.existsSync(p)) continue;
+    const text = fs.readFileSync(p, 'utf8');
+    // A type import names the source path ('../icons/Icon.jsx'); the package ships Icon.js and Icon.d.ts, no .jsx.
+    files.set(target, ext === '.d.ts' ? text.replace(/(from\s+'\.{1,2}\/[^']*)\.jsx'/g, "$1.js'") : text);
   }
 }
 
@@ -299,9 +302,16 @@ files.set('package.json', JSON.stringify({
   keywords: ['design-system', 'react', 'components', 'accessible', 'design-tokens', 'meridian'],
 }, null, 2) + '\n');
 
+// The component count this version ships, by the rule check_public_facts.py counts the README by (components/runtime/
+// holds shared helpers, not components), so the npm page and the repository README agree at every tag.
+const componentCount = fs
+  .readdirSync(path.join(ROOT, 'components'))
+  .filter((g) => g !== 'runtime' && fs.statSync(path.join(ROOT, 'components', g)).isDirectory())
+  .reduce((n, g) => n + fs.readdirSync(path.join(ROOT, 'components', g)).filter((f) => f.endsWith('.jsx')).length, 0);
+
 files.set('README.md',
   `# @efolusi/meridian\n\n` +
-  `The npm build of [Meridian](https://meridian.efolusi.com). Import the stylesheet once, then components as you need them.\n\n` +
+  `The npm build of [Meridian](https://meridian.efolusi.com): ${componentCount} accessible React components in this version. Import the stylesheet once, then components as you need them.\n\n` +
   '```sh\n' +
   `npm install @efolusi/meridian\n` +
   '```\n\n' +
@@ -309,6 +319,7 @@ files.set('README.md',
   `import '@efolusi/meridian/styles.css';\n` +
   `import { Button, Field, FieldLabel, Input } from '@efolusi/meridian';\n` +
   '```\n\n' +
+  `A whole first page that renders a form, and what you should then see: [Vite](https://github.com/efolusi/meridian/blob/main/guidelines/frameworks.md#vite-or-any-react-bundler).\n\n` +
   `A page that ships only what it uses imports the base stylesheet, the CSS file of each component it uses, and its icons one by one:\n\n` +
   '```js\n' +
   `import '@efolusi/meridian/base.css';\n` +
@@ -319,6 +330,7 @@ files.set('README.md',
   '```\n\n' +
   `To keep icon names (\`iconLeft="check"\`), put \`<IconNames>\` from \`@efolusi/meridian/icons/IconNames.js\` around the app once. A site with its own base and no component imports \`@efolusi/meridian/tokens.css\`.\n\n` +
   `\`react\` and \`react-dom\` 18 or later are peer dependencies. The package also installs \`recharts\`, which \`data/Chart\` imports, and \`es-toolkit\` 1.53.1 or later as a version floor for \`recharts\`. Each component ships its usage guide beside it (\`forms/Button.prompt.md\`), and the Tailwind preset is \`@efolusi/meridian/tailwind.preset.cjs\`.\n\n` +
+  `Upgrades: while Meridian is used only inside Efolusi, a minor version can rename or remove a prop, token or file; a patch never does. Each such change is marked Breaking in the changelog, with before and after code in the [migration guide](https://github.com/efolusi/meridian/blob/main/guidelines/migration.md). Pin an exact version. This package ships together with \`@efolusi/meridian-tokens\`, \`@efolusi/meridian-icons\`, \`@efolusi/meridian-guard\` and \`@efolusi/meridian-cli\`, always under one version number.\n\n` +
   `Full docs, live demos and the zero-build CDN path: https://meridian.efolusi.com. Changes in each release: [CHANGELOG.md](https://github.com/efolusi/meridian/blob/main/CHANGELOG.md).\n\n` +
   `Licence: Apache-2.0 (\`LICENSE\`). The fonts and icons it carries keep their own licences (\`THIRD_PARTY_NOTICES.md\`).\n`);
 

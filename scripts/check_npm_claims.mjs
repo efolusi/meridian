@@ -3,7 +3,10 @@
 //   - every component's .prompt.md ships beside its module;
 //   - every name llms.txt imports from '@efolusi/meridian' is exported by index.js;
 //   - every package file llms.txt names exists;
-//   - the package README has the install command, the React version, the licence and the changelog link.
+//   - the package README has the install command, the React version, the licence and the changelog link;
+//   - the package README names every dependency, says what an upgrade can break and which packages ship with it,
+//     links a whole first page, and gives the component count the repository README gives for the same commit;
+//   - every relative import in a shipped .d.ts names a file the package ships (no source .jsx path).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -61,8 +64,44 @@ for (const [label, needle] of [
   if (!readme.includes(needle)) failures.push(`dist/README.md has no ${label} (${needle})`);
 }
 
+const pkg = JSON.parse(fs.readFileSync(path.join(DIST, 'package.json'), 'utf8'));
+for (const dep of Object.keys(pkg.dependencies || {})) {
+  if (!readme.includes(`\`${dep}\``)) failures.push(`dist/README.md does not name the dependency ${dep}`);
+}
+for (const [label, needle] of [
+  ['upgrade statement', 'a patch never does'],
+  ['first page link', 'guidelines/frameworks.md#vite-or-any-react-bundler'],
+  ...['tokens', 'icons', 'guard', 'cli'].map((p) => [`lockstep package ${p}`, `\`@efolusi/meridian-${p}\``]),
+]) {
+  if (!readme.includes(needle)) failures.push(`dist/README.md has no ${label} (${needle})`);
+}
+// The rule check_public_facts.py counts the repository README by: components/runtime/ holds helpers.
+let components = 0;
+for (const group of fs.readdirSync(path.join(ROOT, 'components'))) {
+  const dir = path.join(ROOT, 'components', group);
+  if (group === 'runtime' || !fs.statSync(dir).isDirectory()) continue;
+  components += fs.readdirSync(dir).filter((f) => f.endsWith('.jsx')).length;
+}
+if (!readme.includes(`${components} accessible React components`))
+  failures.push(`dist/README.md does not give the component count ${components}`);
+
+const walk = (dir) =>
+  fs
+    .readdirSync(dir, { withFileTypes: true })
+    .flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]));
+let typeImports = 0;
+for (const file of walk(DIST).filter((f) => f.endsWith('.d.ts'))) {
+  for (const m of fs.readFileSync(file, 'utf8').matchAll(/(?:from\s+|import\()'(\.{1,2}\/[^']+)'/g)) {
+    typeImports += 1;
+    const target = path.resolve(path.dirname(file), m[1]);
+    const shipped = [target, target.replace(/\.js$/, '.d.ts'), `${target}.d.ts`, path.join(target, 'index.d.ts')];
+    if (m[1].endsWith('.jsx') || !shipped.some((t) => fs.existsSync(t) && fs.statSync(t).isFile()))
+      failures.push(`${path.relative(ROOT, file)} imports ${m[1]}, which the package does not ship`);
+  }
+}
+
 if (failures.length) {
   console.error(failures.join('\n'));
   process.exit(1);
 }
-console.log(`npm package claims hold (${guides} usage guides, ${exported.size} exports)`);
+console.log(`npm package claims hold (${guides} usage guides, ${exported.size} exports, ${typeImports} type imports)`);
