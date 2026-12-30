@@ -9,7 +9,7 @@ Semver level: PATCH: nothing is removed or renamed. Tokens unchanged, vendored a
 ### Fixed
 
 - **SiteHeader: a focused phone menu row has the 16 px corner (`--radius-md`).** The rows are square at rest, so their keyboard focus ring was a square as wide as the menu. The five `site-header-folds/<N>.css` files carry the same rule.
-- **SiteHeader: language, theme and GitHub stay one row of boxed tools in the phone menu**, whatever a site's own stylesheet says about links, buttons and boxes. Meridian's CSS sits in a cascade layer, which any unlayered rule wins over, so the row's layout and the tools' box sizes are `!important` inside that layer. Colours, borders and corners stay open to a theme.
+- **SiteHeader: language, theme and GitHub stay one row of boxed tools in the phone menu** when a site's own stylesheet sets `display`, `width`, `height` or the direction of links, buttons and boxes. Meridian's CSS sits in a cascade layer, which any unlayered rule wins over, so those properties of the row and its tools are `!important` inside that layer. Everything else, `min-width`, colours, borders and corners included, stays open to the site.
 
 ### Added
 
@@ -20,14 +20,14 @@ Semver level: PATCH: nothing is removed or renamed. Tokens unchanged, vendored a
 
 | Change | What a consumer does |
 |---|---|
-| Rounded focus ring on phone menu rows | Nothing |
-| Tool row layout is `!important` | Nothing; a rule that stretched or stacked the tools in the phone menu no longer does |
+| Rounded focus ring on phone menu rows | Nothing; a site that serves its own copy of a `site-header-folds/<N>.css` file copies it again |
+| Tool row layout is `!important` | Nothing; a `width` or direction rule that stretched or stacked the tools in the phone menu no longer does |
 | New console warnings | Follow the message; what the page draws does not change |
 
 ### Checks that keep it
 
 - `scripts/check_site_header_menu.mjs` runs at 320 px too, loads a hostile stylesheet after Meridian, and measures the focused row's corner and that its ring lies inside the menu.
-- The IntegrationGrid speed check passes when one of three fresh runs stays under its limit, so a busy runner no longer fails it; a CI step gives it a filter that blocks for 120 ms and expects it to fail.
+- The IntegrationGrid speed check passes when one of three fresh runs stays under its limit, so one busy moment on the runner no longer fails it; a CI step gives it a filter that blocks for 120 ms and expects it to fail.
 
 **Consumers.** Sites on SiteHeader get the ring and the row by updating. A site with its own header changes nothing.
 
