@@ -51,5 +51,6 @@ describe('the base focus ring', () => {
 
   it('the browser check runs in CI', () => {
     expect(readFileSync('.github/workflows/checks.yml', 'utf8')).toContain('scripts/check_focus_ring.mjs');
+    expect(readFileSync('.github/workflows/checks.yml', 'utf8')).toContain('scripts/check_focus_ring_clip.mjs');
   });
 });

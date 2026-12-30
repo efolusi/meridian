@@ -103,6 +103,9 @@ jobs:
       - name: Every focusable element draws the brand ring, never the browser ring, in light, dark, more contrast and forced colours
         run: '"$RUNNER_TEMP/pw-node" scripts/check_focus_ring.mjs'
         if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
+      - name: No focus ring is cut off by a clipping ancestor, in the header at 1440px and in the phone menu, light and dark
+        run: '"$RUNNER_TEMP/pw-node" scripts/check_focus_ring_clip.mjs'
+        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
       - name: The SideNav account menu is as wide as its card and its rows, stays on screen, and its choice rows have no ground
         run: '"$RUNNER_TEMP/pw-node" scripts/check_sidenav_menu.mjs'
         if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}

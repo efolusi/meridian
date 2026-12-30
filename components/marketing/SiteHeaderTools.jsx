@@ -1,10 +1,10 @@
-'use client';
-import React from 'react';
-import { injectEfCss, renderLink, safeHref } from '../runtime/runtime.jsx';
-import { ThemeToggle } from './ThemeToggle.jsx';
-import { Button } from '../forms/Button.jsx';
-import { Icon } from '../icons/Icon.jsx';
-import { downloadGlyph, githubGlyph, globeGlyph } from '../runtime/glyphs.jsx';
+"use client";
+import React from "react";
+import { injectEfCss, renderLink, safeHref } from "../runtime/runtime.jsx";
+import { ThemeToggle } from "./ThemeToggle.jsx";
+import { Button } from "../forms/Button.jsx";
+import { Icon } from "../icons/Icon.jsx";
+import { downloadGlyph, githubGlyph, globeGlyph } from "../runtime/glyphs.jsx";
 
 // The tools of every Efolusi site header, always in this order: the language button, the theme button, GitHub, an
 // account action (such as Sign in), the one primary action. Each is given as data, so every site draws the same controls at the same size: boxed, 44px high
@@ -30,12 +30,15 @@ const CSS = `
 `;
 
 // Each language spelled in itself; another code falls back to Intl, then to the code.
-const OWN_NAMES = { en: 'English', id: 'Bahasa Indonesia' };
+const OWN_NAMES = { en: "English", id: "Bahasa Indonesia" };
 function ownName(code) {
   if (OWN_NAMES[code]) return OWN_NAMES[code];
   try {
-    const spelled = new Intl.DisplayNames([code], { type: 'language' }).of(code);
-    if (spelled && spelled !== code) return spelled.charAt(0).toLocaleUpperCase(code) + spelled.slice(1);
+    const spelled = new Intl.DisplayNames([code], { type: "language" }).of(
+      code,
+    );
+    if (spelled && spelled !== code)
+      return spelled.charAt(0).toLocaleUpperCase(code) + spelled.slice(1);
   } catch {
     /* an unknown code: the code stands in */
   }
@@ -44,33 +47,56 @@ function ownName(code) {
 
 /** The account or the primary action as a large Button link: secondary for the account, primary for the main action. A router's
  *  link draws it when one is given and the address is kept. */
-export function headerAction(action, { variant, className, linkComponent, key }) {
+export function headerAction(
+  action,
+  { variant, className, linkComponent, key },
+) {
   const href = safeHref(action.href, { tel: true });
-  // The primary action is the site's download: the header standard draws it with the download icon before its label.
-  const label =
-    variant === 'primary' ? (
-      <>
-        <Icon name={downloadGlyph} size={20} aria-hidden="true" />
-        {action.label}
-      </>
-    ) : (
-      action.label
-    );
+  // The primary action draws an icon before its label: the download icon unless `icon` names another, or is null for none.
+  const icon =
+    variant === "primary"
+      ? action.icon === undefined
+        ? downloadGlyph
+        : action.icon
+      : null;
+  const label = icon ? (
+    <>
+      <Icon name={icon} size={20} aria-hidden="true" />
+      {action.label}
+    </>
+  ) : (
+    action.label
+  );
   // A router's link draws the anchor (asChild); otherwise the Button is the anchor itself.
   const routed = Boolean(linkComponent) && href !== undefined;
   const link = routed ? { asChild: true } : { href };
   return (
-    <Button key={key} size="lg" variant={variant} className={className} {...link}>
+    <Button
+      key={key}
+      size="lg"
+      variant={variant}
+      className={className}
+      {...link}
+    >
       {routed ? renderLink(linkComponent, { href }, label) : label}
     </Button>
   );
 }
 
 export const SiteHeaderTools = React.forwardRef(function SiteHeaderTools(
-  { language, github, account, primary, lang = 'en', linkComponent, className, ...rest },
+  {
+    language,
+    github,
+    account,
+    primary,
+    lang = "en",
+    linkComponent,
+    className,
+    ...rest
+  },
   ref,
 ) {
-  injectEfCss('ef-css-header-tools', CSS);
+  injectEfCss("ef-css-header-tools", CSS);
   const languageHref = language ? safeHref(language.href) : undefined;
   const githubHref = safeHref(github);
   const name = language ? language.name || ownName(language.code) : null;
@@ -80,7 +106,7 @@ export const SiteHeaderTools = React.forwardRef(function SiteHeaderTools(
       ref={ref}
       data-slot="header-tools"
       data-wrap-buttons=""
-      className={`ef-header-tools${className ? ` ${className}` : ''}`}
+      className={`ef-header-tools${className ? ` ${className}` : ""}`}
     >
       {language ? (
         <a
@@ -102,7 +128,11 @@ export const SiteHeaderTools = React.forwardRef(function SiteHeaderTools(
       ) : null}
       <ThemeToggle lang={lang} className="ef-header-tools__button" />
       {github ? (
-        <a className="ef-header-tools__button ef-header-tools__github" href={githubHref} aria-label="GitHub">
+        <a
+          className="ef-header-tools__button ef-header-tools__github"
+          href={githubHref}
+          aria-label="GitHub"
+        >
           <Icon name={githubGlyph} size={20} aria-hidden="true" />
           <span className="ef-header-tools__tip" aria-hidden="true">
             GitHub
@@ -110,10 +140,18 @@ export const SiteHeaderTools = React.forwardRef(function SiteHeaderTools(
         </a>
       ) : null}
       {account
-        ? headerAction(account, { variant: 'secondary', className: 'ef-header-tools__account', linkComponent })
+        ? headerAction(account, {
+            variant: "secondary",
+            className: "ef-header-tools__account",
+            linkComponent,
+          })
         : null}
       {primary
-        ? headerAction(primary, { variant: 'primary', className: 'ef-header-tools__primary', linkComponent })
+        ? headerAction(primary, {
+            variant: "primary",
+            className: "ef-header-tools__primary",
+            linkComponent,
+          })
         : null}
     </div>
   );

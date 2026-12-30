@@ -23,6 +23,17 @@ Meridian keeps no legacy code. A rename or removal lands in one release, with no
 
 Guard reads imports, so it does not see components used as CDN globals (`window.Drawer`) or props passed through a spread (`<Drawer {...props}>`). Search for those by hand; the development warning still catches them at runtime.
 
+## v2.21.1
+
+### The primary header action takes its icon
+
+Not breaking; nothing changes when you pass nothing. `SiteHeaderTools` and `SiteHeader`'s `tools.primary` always drew the download icon. `primary.icon` now names it: a Meridian icon name or glyph, or `null` for no icon. The accessible name stays the label.
+
+```jsx
+<SiteHeader tools={{ primary: { label: 'Get started', href: '/start', icon: 'code' } }} />
+<SiteHeader tools={{ primary: { label: 'Contact', href: '/contact', icon: null } }} />
+```
+
 ## v2.21.0
 
 ### SiteHeader takes its tools as data
