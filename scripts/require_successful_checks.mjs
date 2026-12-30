@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import assert from 'node:assert/strict';
-import { pathToFileURL } from 'node:url';
+import { isMain } from './is_main.mjs';
 
 const TERMINAL = new Set(['completed']);
 
@@ -85,7 +85,7 @@ export async function requireSuccessfulChecks({
   throw new Error(`timed out waiting for successful checks.yml at ${sha}${lastTransient ? `; last lookup error: ${lastTransient}` : ''}`);
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (isMain(import.meta.url)) {
   await requireSuccessfulChecks({
     repository: process.env.GITHUB_REPOSITORY ?? '',
     sha: process.env.GITHUB_SHA ?? '',

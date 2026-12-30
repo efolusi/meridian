@@ -1,4 +1,4 @@
-// MD293: SiteHeader and SiteFooter take an optional `linkComponent` (a router's Link), so a client-routed site keeps client navigation and
+// SiteHeader and SiteFooter take an optional `linkComponent` (a router's Link), so a client-routed site keeps client navigation and
 // no product needs its own header only for that. Without the prop the output is the plain <a> elements it always was.
 import React from 'react';
 import { fireEvent, render } from '@testing-library/react';

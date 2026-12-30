@@ -16,7 +16,7 @@
 //   node scripts/state_coverage.mjs
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { isMain } from './is_main.mjs';
 
 export const ALLOWLIST_FILE = 'scripts/state_coverage_allowlist.json';
 const ROOT = new URL('..', import.meta.url).pathname;
@@ -190,7 +190,7 @@ export function problems(gaps = findGaps(), listed = allowlist()) {
   return out;
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (isMain(import.meta.url)) {
   const found = problems();
   if (found.length) {
     console.error(found.join('\n'));

@@ -57,7 +57,7 @@
       "rules": { "no-unused-expressions": "off" }
     },
     {
-      // A component edit needs the bundle recompiled (CLAUDE.md); this escape is harmless, so the file is
+      // A component edit needs the bundle recompiled (AGENTS.md); this escape is harmless, so the file is
       // listed here until its next real edit.
       "files": ["components/ai/RichComposer.jsx"],
       "rules": { "no-useless-escape": "off" }

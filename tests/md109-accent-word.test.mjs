@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
-// MD109: one token for the accent coloured word of a heading or a script title. The products (sso web,
+// One token for the accent coloured word of a heading or a script title. The products (sso web,
 // efolusi.com, the toolips site) each remapped their own --accent-word, and two of them pointed it at
 // brand-400 (#CE9C66) in dark instead of accent-edge (#CD8F69). Meridian now ships the one definition:
 // --accent-word is an alias of --accent-edge, so the dark and both increased-contrast tables follow it.

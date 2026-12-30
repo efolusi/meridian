@@ -12,7 +12,7 @@ describe('Sheet composition', () => {
     const panel = screen.getByRole('dialog');
     expect(panel.dataset.slot).toBe('sheet-content');
     expect(panel.dataset.side).toBe('left');
-    // position: fixed comes from the .ef-sheet class, not from a style attribute (MD18)
+    // position: fixed comes from the .ef-sheet class, not from a style attribute
     expect(panel.classList.contains('ef-sheet')).toBe(true);
     expect(panel.style.position).toBe('');
     expect(panel.querySelector('[data-slot="sheet-header"]')).toBeTruthy();

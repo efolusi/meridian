@@ -3,7 +3,7 @@ import { renderToString } from 'react-dom/server';
 import { render } from '@testing-library/react';
 import { LanguageSwitch } from '../components/marketing/LanguageSwitch.jsx';
 
-// MD112: the shared language switch. Each language is a link with hreflang and lang; the current one is not a link.
+// The shared language switch. Each language is a link with hreflang and lang; the current one is not a link.
 const languages = [
   { code: 'id', label: 'ID', href: '/id/docs', name: 'Bahasa Indonesia' },
   { code: 'en', label: 'EN', href: '/en/docs', name: 'English' },

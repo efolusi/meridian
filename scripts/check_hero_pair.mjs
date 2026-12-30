@@ -1,5 +1,5 @@
-// Real Chromium: a hero pair of buttons that stacks at phone width has ONE width, the wider one (MD147).
-// A wrapping flex row gives each stacked button its own width (komando site, 375 px: 164 and 194 px); jsdom has no layout,
+// Real Chromium: a hero pair of buttons that stacks at phone width has ONE width, the wider one.
+// A wrapping flex row gives each stacked button its own width (the Komando site, 375 px: 164 and 194 px); jsdom has no layout,
 // so only a browser can tell. Each case renders a Hero with two pill buttons of different label lengths, English and
 // Indonesian, and measures the boxes: at 375 px the pair is stacked and both buttons are as wide as the wider one is at
 // rest (measured in the row at 1280 px), light and dark, centred and align="start". The page must not scroll sideways.
@@ -20,8 +20,8 @@ const page0 = (theme) => `<!doctype html><html data-theme="${theme}"><head><meta
 <script src="/_ds_bundle.js"></script></head><body style="margin:0;background:var(--surface-page)"><div id="host"></div></body></html>`;
 
 const LANGS = {
-  en: { lang: 'en', title: 'Tools that run on your own machine', sub: 'Open source, self-hosted and private by default.', a: 'Install komando', b: 'Read the documentation' },
-  id: { lang: 'id', title: 'Alat yang berjalan di mesin Anda sendiri', sub: 'Sumber terbuka, dihosting sendiri, dan privat secara bawaan.', a: 'Pasang komando', b: 'Baca dokumentasi' },
+  en: { lang: 'en', title: 'Tools that run on your own machine', sub: 'Open source, self-hosted and private by default.', a: 'Install Komando', b: 'Read the documentation' },
+  id: { lang: 'id', title: 'Alat yang berjalan di mesin Anda sendiri', sub: 'Sumber terbuka, dihosting sendiri, dan privat secara bawaan.', a: 'Pasang Komando', b: 'Baca dokumentasi' },
 };
 const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 const browser = await chromium.launch(launchOptions());

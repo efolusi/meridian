@@ -13,7 +13,7 @@
 //   node scripts/check_motion.mjs
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { isMain } from './is_main.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 export const ALLOWLIST_FILE = 'scripts/motion_allowlist.json';
@@ -66,7 +66,7 @@ export function scanRepo() {
   return out;
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (isMain(import.meta.url)) {
   const counts = scanRepo();
   const listed = allowlist();
   const problems = [];

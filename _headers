@@ -3,10 +3,11 @@
 # rules set the same header on one path, so the Cache-Control rules below never
 # overlap (tests/worker-deploy.test.mjs).
 
-# Every response.
+# Every response. The Strict-Transport-Security value is the one the Cloudflare zone sends; the zone replaces
+# this header, so change both together.
 /*
   X-Content-Type-Options: nosniff
-  Strict-Transport-Security: max-age=15552000; includeSubDomains
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
   Content-Security-Policy: frame-ancestors 'self'
@@ -74,6 +75,10 @@
   Cache-Control: no-cache
 
 /README.md
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: no-cache
+
+/DESIGN.md
   Content-Type: text/plain; charset=utf-8
   Cache-Control: no-cache
 

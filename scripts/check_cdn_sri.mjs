@@ -33,6 +33,7 @@ import { readFileSync } from 'node:fs'
 import { dirname, join, normalize } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { CDN_HOSTS, VENDORED } from './vendor_scripts.mjs'
+import { isMain } from './is_main.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const TEXT_EXT = /\.(html|md|txt|js|mjs|cjs|jsx|ts|tsx|json|py)$/
@@ -169,4 +170,4 @@ async function main() {
   return 0
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) process.exit(await main())
+if (isMain(import.meta.url)) process.exit(await main())

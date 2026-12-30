@@ -4,7 +4,7 @@
 // so a bundled copy was dead weight on every page.
 //
 // This is the DS compiler. It used to live outside the repository, which meant
-// nobody but the owner could regenerate the one artifact every page actually
+// nobody but the maintainer could regenerate the one artifact every page actually
 // runs — an outside contributor could edit a component and had no way to build
 // or verify it, and CI could only check a self-reported hash. This file removes
 // that limit: the bundle is now reproducible from source by anyone with node.
@@ -23,6 +23,7 @@ import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { PUBLIC_HELPERS as PUBLIC_HELPER_NAMES } from './public_helpers.mjs';
+import { isMain } from './is_main.mjs';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -281,7 +282,7 @@ function build() {
 }
 
 // Only build when run as a script; tests import the functions above.
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
+if (isMain(import.meta.url)) main();
 
 function main() {
   const check = process.argv.includes('--check');

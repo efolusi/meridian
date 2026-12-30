@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { componentFiles, rulesOf } from './helpers/component-css.mjs'
 
-// design-tokens v0.10.0 (DT23, MD134): a raised surface in dark is a lighter step plus a visible ring.
+// design-tokens v0.10.0: a raised surface in dark is a lighter step plus a visible ring.
 // This file holds the vendored tokens; the Card and the other raised cards are pinned further down.
 const colors = readFileSync('tokens/colors.css', 'utf8')
 const effects = readFileSync('tokens/effects.css', 'utf8')
@@ -27,7 +27,7 @@ const blocks = (text, opener) => {
 }
 const decl = (block, name) => new RegExp(`${name}\\s*:\\s*([^;]+);`).exec(block)?.[1].trim()
 
-describe('vendored design-tokens v0.10.0 (DT23)', () => {
+describe('vendored design-tokens v0.10.0', () => {
   it('is pinned to a tag at v0.10.0 or newer', () => {
     const [major, minor] = lock.ref.replace(/^v/, '').split('.').map(Number)
     expect(major > 0 || minor >= 10).toBe(true)
@@ -62,12 +62,12 @@ describe('vendored design-tokens v0.10.0 (DT23)', () => {
   })
 })
 
-// MD134: a raised card reads the elevated pair and keeps a transparent 1px border under the ring, because forced
+// A raised card reads the elevated pair and keeps a transparent 1px border under the ring, because forced
 // colours remove every box-shadow and the border is then the only edge.
 const cssOf = (file) => /const CSS = `([\s\S]*?)`;/.exec(readFileSync(file, 'utf8'))[1]
 const rule = (css, selector) => rulesOf(css).find((r) => r.selector === selector)?.body ?? ''
 
-describe('Card elevated (MD134)', () => {
+describe('Card elevated', () => {
   const body = rule(cssOf('components/display/Card.jsx'), '.ef-card--elevated')
 
   it('reads --surface-elevated and --shadow-elevated', () => {
@@ -85,7 +85,7 @@ describe('Card elevated (MD134)', () => {
   })
 })
 
-describe('floating Sidebar panel (MD134)', () => {
+describe('floating Sidebar panel', () => {
   const body = rule(cssOf('components/navigation/Sidebar.jsx'), '.ef-sidebar[data-variant=floating] .ef-sidebar__panel')
 
   it('is a raised card: the elevated pair and a transparent border', () => {
@@ -121,7 +121,7 @@ const KEEPS_ITS_SHADOW = {
 }
 const RAISED_CARDS = ['components/display/Card.jsx', 'components/navigation/Sidebar.jsx']
 
-describe('every --shadow-sm and --shadow-md is a decision (MD134)', () => {
+describe('every --shadow-sm and --shadow-md is a decision', () => {
   const readers = componentFiles().filter((f) => /var\(--shadow-(sm|md)\)/.test(readFileSync(f, 'utf8')))
 
   it('is a named keeper, or a raised card that moved to the elevated pair', () => {

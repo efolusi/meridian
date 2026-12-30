@@ -1,4 +1,4 @@
-// Real Chromium: the CardFooter keeps its buttons inside the card (MD220). jsdom has no layout, so the geometry is measured here.
+// Real Chromium: the CardFooter keeps its buttons inside the card. jsdom has no layout, so the geometry is measured here.
 //   - two buttons with long labels (Indonesian) in a 320px page wrap: every button stays inside the footer and the card, the page does
 //     not scroll sideways, the whole label is inside its button (no clipping, no ellipsis), and the second button drops under the first;
 //   - one button with a label wider than the footer wraps its own label (more than one line) inside the footer;

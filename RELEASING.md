@@ -48,7 +48,7 @@ without touching the lockstep five (and a lockstep bump leaves mcp alone unless
 its version is new). It has its own Trusted Publisher; it was first published
 manually, so OIDC now maintains it.
 
-Independent does not mean forgotten (MD230): `scripts/check_mcp_release.mjs`, a
+Independent does not mean forgotten: `scripts/check_mcp_release.mjs`, a
 step of `npm run check`, fails when any file under `mcp/` differs from the commit
 that last changed the `version` line of `mcp/package.json`. Such a change is not
 on npm yet: bump the version in the same pull request or the release commit. The
@@ -71,10 +71,10 @@ the breaking-change policy there says how such a change lands.
   glass design on design-tokens v0.7.0) is the only one so far.
 - A breaking change ships as the next major once Meridian has outside users.
 
-On 2026-11-19 the owner decided that Meridian stays on 1.x while it is used
+On 2026-11-19 it was decided that Meridian stays on 1.x while it is used
 internally only: "Tetap 1.x minor". 2.0.0 left 1.x three days later as a visual
 language shift, so that sentence no longer describes the version. No later
-owner decision on the major number is recorded here.
+decision on the major number is recorded here.
 
 ## Where the version lives
 
@@ -94,7 +94,7 @@ and must agree:
 
 ## First publish of `@efolusi/meridian-cli`
 
-Done: the owner published `@efolusi/meridian-cli@1.22.0` by hand on 2026-11-18
+Done: the maintainer published `@efolusi/meridian-cli@1.22.0` by hand on 2026-11-18
 and added its Trusted Publisher (repository `efolusi/meridian`, workflow
 `publish.yml`, environment `npm-publish`). npm keeps a new Trusted Publisher
 pending until one workflow publish succeeds, so 1.23.0 is the first release the
@@ -137,11 +137,11 @@ public `efolusi/efolusi` repository). `check_all.mjs` runs it too when
    build output, `.env*` and `.npmrc`, with all five packages pointed at the tarballs
    in the root `package.json`. In a workspace the package manager itself lists the
    members (`pnpm ls -r`, `npm exec --workspaces`), and every member that names one of
-   the five gets its own pin rewritten (MD222: sso pins Meridian in `apps/web`, not in
+   the five gets its own pin rewritten (sso pins Meridian in `apps/web`, not in
    its root). A member that names it as a dependency keeps it in the field where it
    names it; a member that names it only as a peer gets it as a dev dependency.
    A pnpm workspace with `sharedWorkspaceLockfile: false` is refused at this step: it
-   has one lockfile per package, and the gate reads one (MD227).
+   has one lockfile per package, and the gate reads one.
    A dependency of the consumer that itself asks for Meridian gets the tarball too: npm
    `overrides` in the copy's root `package.json`, and for pnpm a `.pnpmfile.cjs` hook
    (pnpm 11 reads no overrides from `package.json`; the consumer's own `.pnpmfile.cjs`
@@ -154,8 +154,8 @@ public `efolusi/efolusi` repository). `check_all.mjs` runs it too when
    - every copy of the five that the lockfile holds, nested ones too, is the packed
      tarball (source, version and the integrity of the packed file). A pnpm lockfile
      entry whose `bundledDependencies` names one of the five fails too, because that
-     copy sits inside the dependency's tarball and not in the lockfile as a package
-     (MD225); `bundledDependencies: true` fails, because the lockfile does not say what
+     copy sits inside the dependency's tarball and not in the lockfile as a package;
+     `bundledDependencies: true` fails, because the lockfile does not say what
      is bundled;
    - every workspace package the lockfile knows was in the list the gate pinned from.
 
@@ -181,11 +181,11 @@ and consumer: it passes on a good candidate, fails when the candidate loses an
 export the consumer imports, and leaves the consumer unchanged either way. It also
 has a pnpm and an npm workspace, the workspace layouts a hand-written reader missed, a
 second copy of Meridian under a dependency, a peer-only member, and fails when a
-package resolves another version (MD222). Each check after the install has a case that
+package resolves another version. Each check after the install has a case that
 only it can fail: the lockfile scan (an npm nested override), the member cross-check (a
-member pnpm does not list) and the bundled copy (MD225, MD226, MD227).
+member pnpm does not list) and the bundled copy.
 
-A limit of the bundled-copy check (MD244): the gate does not see a Meridian bundled one
+A limit of the bundled-copy check: the gate does not see a Meridian bundled one
 level further down. The lockfile names what a dependency bundles, and not what the
 bundled package carries inside. A dependency `A` that bundles `foo`, where `foo` carries
 its own copy of Meridian, shows `A` with `bundledDependencies: [foo]` and nothing else,
@@ -220,6 +220,42 @@ checks them.
 
 ## When something ships broken
 
-npm allows unpublish only within 72 hours and it is rarely the right call.
-Fix forward: bump the patch version, release again. `1.5.0` shipping with a
-broken exports map and `1.5.1` correcting it is the precedent.
+Fix forward first: bump the patch version and release again. `1.5.0` shipping with a broken exports map and
+`1.5.1` correcting it is the precedent. npm allows unpublish only within 72 hours and it is rarely the right
+call. Never move or delete a tag: `browser/<version>/` is rebuilt from the tags, and other sites pin those files.
+
+When users are hurt before a fix can ship, roll back what they receive. `BAD` is the broken version and `GOOD` the
+last good one, both without the `v`. These steps were written from the workflows and have not been rehearsed.
+
+1. **The site.** Deploy the previous tag again:
+
+   ```bash
+   gh workflow run deploy-production.yml --repo efolusi/meridian --ref "v$GOOD"
+   ```
+
+   The run passes the same gates as a release deploy, so allow it the same time. The build publishes the
+   `browser/<version>/` folder of every tag, so sites that pin `BAD` keep their files. Do not do this when the deploy
+   itself failed on the versioned browser headers: the older `_headers` may be the bad one, and that message asks for
+   a fix release the same day.
+2. **npm: new installs.** Point `latest` back for the five lockstep packages. It needs an npm login with publish
+   rights, because Trusted Publishing covers only the publish itself:
+
+   ```bash
+   for p in meridian meridian-tokens meridian-icons meridian-guard meridian-cli; do
+     npm dist-tag add "@efolusi/$p@$GOOD" latest
+   done
+   ```
+3. **npm: people who have it.** Mark the version, with what to do in the message:
+
+   ```bash
+   for p in meridian meridian-tokens meridian-icons meridian-guard meridian-cli; do
+     npm deprecate "@efolusi/$p@$BAD" "Broken: <what>. Use $GOOD or the next patch."
+   done
+   ```
+
+   `@efolusi/meridian-mcp` has its own version: include it only when it is the broken one.
+4. **Check.** `curl -fsS https://meridian.efolusi.com/meridian-release.txt` prints the commit of `v$GOOD`
+   (`git rev-parse "v$GOOD^{commit}"`), and `npm view @efolusi/meridian dist-tags.latest` prints `GOOD`.
+5. **Say it, then fix forward.** Add a line at the top of the GitHub Release of `BAD` that names the problem and the
+   version to use. The next patch release takes `latest` again and deploys the site; it is a new number, never `BAD`
+   published a second time.

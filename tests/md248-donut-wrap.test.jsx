@@ -1,4 +1,4 @@
-// MD248: the DonutChart row wraps in the library, so every consumer gets it. jsdom has no layout; the geometry is measured in Chromium by
+// The DonutChart row wraps in the library, so every consumer gets it. jsdom has no layout; the geometry is measured in Chromium by
 // scripts/check_actions_wrap.mjs (scene "donut"). This file pins the rule and that the browser check is wired into CI.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';

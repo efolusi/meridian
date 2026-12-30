@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
-// Owner, 2026-11-22: the shadow under the orange buttons looked too big. Rule: a filled control has a
+// Decision of 2026-11-22: the shadow under the orange buttons looked too big. Rule: a filled control has a
 // contact shadow only (offset at most 3px, blur at most 8px, coloured part at most .16 alpha), no glow,
 // and in dark no coloured shadow at all. Glass bars and sheets carry no coloured glow either.
 const FILES = ['tokens/base.css', 'components/forms/Button.jsx', 'components/forms/Switch.jsx', 'components/navigation/SegmentedControl.jsx', 'components/navigation/TabBar.jsx', 'components/display/Badge.jsx', 'components/marketing/ThemeToggle.jsx'];

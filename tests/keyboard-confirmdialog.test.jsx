@@ -77,7 +77,7 @@ describe('ConfirmDialog', () => {
     expect(document.activeElement).toBe(trigger);
   });
 
-  it('puts the space above the typed-confirm field on a wrapper, so the label sits one gap above its input (MD60)', async () => {
+  it('puts the space above the typed-confirm field on a wrapper, so the label sits one gap above its input', async () => {
     const user = userEvent.setup();
     render(
       <>

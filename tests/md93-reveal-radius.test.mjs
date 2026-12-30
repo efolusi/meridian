@@ -1,4 +1,4 @@
-// MD93: the password reveal button inside Input was a fixed --radius-sm (10px) square-ish button in a field whose
+// The password reveal button inside Input was a fixed --radius-sm (10px) square-ish button in a field whose
 // corners follow data-shape. A button inset by 4px from the field edge is concentric with it when its radius is the
 // field radius minus that inset, so it follows --field-radius (16px under data-shape="pill") and stays out of
 // --press-radius, which is the radius of things you press on their own, not of a part inside a field.
@@ -13,7 +13,7 @@ const rule = (selector) => {
 };
 const declaration = (body, property) => new RegExp(`(?:^|;)${property}:([^;]*)`).exec(body)?.[1];
 
-describe('the reveal button is concentric with the field (MD93)', () => {
+describe('the reveal button is concentric with the field', () => {
   const reveal = rule('.ef-input__reveal');
   const inset = declaration(reveal, 'inset-inline-end');
 

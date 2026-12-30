@@ -1,4 +1,4 @@
-// MD211: one long unbreakable value (a host name) must not push a component past a 320px page. jsdom has no layout, so the
+// One long unbreakable value (a host name) must not push a component past a 320px page. jsdom has no layout, so the
 // measurement is tests/fixtures/md211-long-values.html, read at 320px by scripts/smoke_headless.mjs. This file pins what
 // jsdom can see: the screen-reader chart tables sit in a clipped box (a table ignores width:1px and scrolled the page by
 // itself), the full value stays reachable where a rule truncates it, and the fixture and the smoke stay wired to every case.
@@ -19,7 +19,7 @@ const series = [
 ];
 const read = (file) => readFileSync(file, 'utf8');
 
-describe('the chart screen-reader table sits in a clipped box (MD211)', () => {
+describe('the chart screen-reader table sits in a clipped box', () => {
   const cases = [
     ['BarChart', 'ef-bars__sr', 'components/data/BarChart.jsx', () => <BarChart data={series} />],
     ['LineChart', 'ef-linechart__sr', 'components/data/LineChart.jsx', () => <LineChart data={series} />],
@@ -54,7 +54,7 @@ describe('the chart screen-reader table sits in a clipped box (MD211)', () => {
   }
 });
 
-describe('EnvList keeps the full name and value reachable when a row truncates (MD211)', () => {
+describe('EnvList keeps the full name and value reachable when a row truncates', () => {
   const vars = [
     { name: 'DATABASE_URL_FOR_THE_PRIMARY_REGION', value: LONG },
     { name: 'API_TOKEN', value: 'tok_live_9a41kzt3m8q2c2d8', secret: true },
@@ -83,14 +83,14 @@ describe('EnvList keeps the full name and value reachable when a row truncates (
   });
 });
 
-describe('SourceCard keeps its domain as one text node of its own (MD211)', () => {
+describe('SourceCard keeps its domain as one text node of its own', () => {
   it('wraps the domain in .ef-sourcecard__host so it can shrink inside the flex row', () => {
     const { container } = render(<SourceCard title="Title" domain={LONG} />);
     expect(container.querySelector('.ef-sourcecard__domain > .ef-sourcecard__host').textContent).toBe(LONG);
   });
 });
 
-describe('the long-value fixture and the smoke stay wired (MD211)', () => {
+describe('the long-value fixture and the smoke stay wired', () => {
   const fixture = read('tests/fixtures/md211-long-values.html');
   const smoke = read('scripts/smoke_headless.mjs');
   const starters = read('scripts/smoke_starters.mjs');
@@ -128,7 +128,7 @@ describe('the long-value fixture and the smoke stay wired (MD211)', () => {
   });
 });
 
-describe('each component states one rule for a long value (MD211)', () => {
+describe('each component states one rule for a long value', () => {
   const css = (file) => read(file);
   it('ButtonTile, Stat, SectionHead, LegalDocument, SourceCard and Steps wrap with overflow-wrap', () => {
     expect(css('components/forms/ButtonTile.jsx')).toMatch(/\.ef-tile\{[^}]*overflow-wrap:break-word/);

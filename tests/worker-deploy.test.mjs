@@ -185,7 +185,7 @@ describe('_headers is the one source of response headers', () => {
     for (const path of ['/', '/site/DsSite.dc.html', '/assets/fonts/x.woff2', '/README.md']) {
       const h = headersFor(path)
       expect(h['x-content-type-options'], path).toEqual(['nosniff'])
-      expect(h['strict-transport-security'], path).toEqual(['max-age=15552000; includeSubDomains'])
+      expect(h['strict-transport-security'], path).toEqual(['max-age=31536000; includeSubDomains'])
       expect(h['referrer-policy'], path).toEqual(['strict-origin-when-cross-origin'])
       expect(h['x-frame-options'], path).toEqual(['SAMEORIGIN'])
       expect(h['content-security-policy'], path).toEqual(["frame-ancestors 'self'"])
@@ -228,7 +228,7 @@ describe('_headers is the one source of response headers', () => {
 
   it('serves every published root doc as UTF-8 plain text', () => {
     const rootDocs = PUBLIC_PATHS.filter((p) => p === 'LICENSE' || /^[A-Z]+\.md$/.test(p))
-    expect(rootDocs.sort()).toEqual(['ARCHITECTURE.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'LICENSE', 'README.md', 'SECURITY.md'])
+    expect(rootDocs.sort()).toEqual(['ARCHITECTURE.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'DESIGN.md', 'LICENSE', 'README.md', 'SECURITY.md'])
     for (const doc of rootDocs) expect(headersFor(`/${doc}`)['content-type'], doc).toEqual(['text/plain; charset=utf-8'])
   })
 

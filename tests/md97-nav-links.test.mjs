@@ -1,4 +1,4 @@
-// MD97: the running-text link rule (MD92) underlined classless links in an li inside a nav, although the rule says
+// The running-text link rule underlined classless links in an li inside a nav, although the rule says
 // navigation lists are not covered. The rule must skip every ancestor that is navigation or a menu, and keep its
 // specificity at 0,0,1 so a layered component rule still outranks it. The browser check is
 // tests/fixtures/md97-nav-links.html, read by scripts/smoke_headless.mjs; jsdom cannot compute :not() with a complex
@@ -18,7 +18,7 @@ const hoverRule = () => rules().find((r) => /:hover/.test(r.selector));
 // only cue inside a block of prose?). menubar and toolbar are controls of the same kind as menu and tablist.
 const EXCLUDED = ['nav', '[role=navigation]', '[role=menu]', '[role=menubar]', '[role=tablist]', '[role=toolbar]'];
 
-describe('a classless link inside navigation is not underlined by the running-text rule (MD97)', () => {
+describe('a classless link inside navigation is not underlined by the running-text rule', () => {
   it('finds the underline rule and its hover rule', () => {
     expect(underlineRule(), 'underline rule').toBeDefined();
     expect(hoverRule(), 'hover rule').toBeDefined();

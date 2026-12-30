@@ -16,6 +16,8 @@
 // to a Meridian tag (see components/marketing/SiteHeader.prompt.md, "Check a site's phone menu").
 // Meridian's own CI runs checkPhoneMenu() through scripts/check_site_header_menu.mjs, on SiteHeader and on a broken page.
 
+import { realpathSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 // The launch flags every Meridian browser check uses. A site copies chrome_launch.mjs beside this file; it imports nothing.
 import { launchOptions } from './chrome_launch.mjs';
 
@@ -139,4 +141,6 @@ const main = async () => {
   );
 };
 
-if (import.meta.url === `file://${process.argv[1]}`) await main();
+// The real paths, so the check also runs from a folder with a space or behind a symbolic link. Written out here and not taken from
+// is_main.mjs, because a site copies this file.
+if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) await main();

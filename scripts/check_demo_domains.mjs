@@ -25,6 +25,7 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { isMain } from './is_main.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 
@@ -40,7 +41,7 @@ export const ALLOWED_HOSTS = [
   { host: 'img.shields.io', reason: 'README status badges' },
   { host: 'unpkg.com', reason: 'pinned CDN URLs in install snippets, gated by check_cdn_sri.mjs' },
   { host: 'lucide.dev', reason: 'credit and licence link for the icon set' },
-  { host: 'komando.efolusi.com', reason: 'ours: the komando product site, named as a fact in the CSP guidance' },
+  { host: 'komando.efolusi.com', reason: 'ours: the Komando product site, named as a fact in the CSP guidance' },
   { host: 'modelcontextprotocol.io', reason: 'credit link for the Model Context Protocol the mcp/ server implements' },
   { host: 'npmjs.com', reason: 'the npm registry, named in the release steps' },
   { host: 'opensource.org', reason: 'licence text link (Apache-2.0)' },
@@ -247,4 +248,4 @@ function main() {
   );
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) main();
+if (isMain(import.meta.url)) main();

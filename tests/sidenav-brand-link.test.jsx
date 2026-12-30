@@ -5,7 +5,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { SideNav } from '../components/navigation/SideNav.jsx';
 
-// The brand of the rail head goes home when `brandHref` is given (owner, 2026-12-02: "kenapa logo efolusi ga bisa di click?").
+// The brand of the rail head goes home when `brandHref` is given.
 // Without the prop nothing changes: no link, and the head is drawn as before. With it the logo, the mark and the name are
 // one real link whose name starts with the visible brand; the badge and the collapse button stay outside it.
 const sideCss = /const CSS = `([\s\S]*?)`;/

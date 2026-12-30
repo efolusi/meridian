@@ -21,6 +21,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import zlib from 'node:zlib';
+import { isMain } from './is_main.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BUDGET = path.join(ROOT, 'scripts', 'size_budget.json');
@@ -43,7 +44,7 @@ function measure() {
   if (fs.existsSync(css)) out['dist/components.css'] = fs.statSync(css).size;
   const dist = path.join(ROOT, 'dist');
   if (fs.existsSync(dist)) out['dist/ (npm total)'] = dirSize(dist);
-  // The base stylesheet (MD210). Apps inline it as critical CSS in every page, so it carries the shared rules only;
+  // The base stylesheet. Apps inline it as critical CSS in every page, so it carries the shared rules only;
   // the 404 rules sit in not-found.css. It is a source file: no build noise, so the tolerance is only a margin.
   out['tokens/base.css'] = fs.statSync(path.join(ROOT, 'tokens', 'base.css')).size;
   for (const name of ['cli', 'guard', 'icons', 'tokens']) {
@@ -71,7 +72,7 @@ export function overBudget(now, budget, tolerance = TOLERANCE_BYTES) {
 }
 
 // Only measure when run as a script; tests import overBudget.
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
+if (isMain(import.meta.url)) main();
 
 function main() {
   const now = measure();

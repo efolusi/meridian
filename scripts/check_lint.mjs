@@ -4,8 +4,8 @@
 //
 //   node scripts/check_lint.mjs
 import { execFileSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
 import { ROOT, sourceFiles } from './static_scope.mjs';
+import { isMain } from './is_main.mjs';
 
 export const OXLINT = `${ROOT}node_modules/.bin/oxlint`;
 
@@ -26,7 +26,7 @@ export function diagnostics(files, flags = []) {
   return JSON.parse(out).diagnostics;
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (isMain(import.meta.url)) {
   const files = sourceFiles();
   const found = diagnostics(files);
   if (found.length) {

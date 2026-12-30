@@ -11,7 +11,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { ModelSelector } from '../components/ai/ModelSelector.jsx';
 import { TimePicker } from '../components/dates/TimePicker.jsx';
 
-// MD18: the overlays put their position, arrow offset, trigger width and drag offset on the
+// The overlays put their position, arrow offset, trigger width and drag offset on the
 // element through the CSSOM (styleRef), not through a style attribute. jsdom measures every
 // rect as zero, so these tests assert what the components write, not where a browser puts it.
 
