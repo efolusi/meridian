@@ -110,12 +110,13 @@ version in `.nvmrc`: run `nvm use` (or install that version) before `npm ci`.
    regenerates the files that carry the version, `registry/tokens/fonts.css`,
    `site/registry/meridian-base.json` and
    `packages/guard/src/generated/meridian-rules.json`.
-3. `MERIDIAN_CONSUMER_DIR=<checkout of efolusi/efolusi> npm run check`: all gates green, locally,
-   before anything is pushed, and the line `consumer build PASS: ...` in the output (see
+3. Open the release pull request. All checks are green, and the summary of its `consumer`
+   job has the line `consumer build PASS: ...` (see
    [A real consumer builds on the release candidate](#a-real-consumer-builds-on-the-release-candidate)).
    Put that line in the release report: it names the version every package resolved
    and how many packages were checked (`resolved 2.9.1 in 2 packages`).
-4. Commit and push. That is the release: the publish workflow sees the new
+   `consumer` is not a required status check, so GitHub does not stop a merge while it is red: read it.
+4. Merge it. That is the release: the publish workflow sees the new
    version, re-runs the gates, publishes to npm, then pushes the tag and cuts
    the GitHub Release on its own.
 
@@ -126,8 +127,10 @@ guard), and `workflow_dispatch` remains for dry-run rehearsals.
 
 `npm run check` proves the five packages import and resolve by name. It does not
 prove that an application still builds on them. `scripts/check_consumer_build.mjs`
-does, and `check_all.mjs` runs it when `MERIDIAN_CONSUMER_DIR` names a checkout of
-the consumer (efolusi.com, the `efolusi/efolusi` repository):
+does. The `consumer` job of `checks.yml` runs it on every pull request that changes the
+version in `package.json`, against the main branch of the consumer (efolusi.com, the
+public `efolusi/efolusi` repository). `check_all.mjs` runs it too when
+`MERIDIAN_CONSUMER_DIR` names a checkout of a consumer. The steps:
 
 1. `npm pack` of the five lockstep packages, the same folders `publish.yml` packs.
 2. A copy of the consumer in a temporary directory, without its `node_modules`,
@@ -166,10 +169,12 @@ and it needs the network for the packages' third-party dependencies.
 
 Run it alone with `node scripts/check_consumer_build.mjs --consumer <path>`;
 `--report <file>` also writes the result as JSON and `--keep` keeps the temporary
-copy for debugging. The publish workflow does not run it: the consumer is a
-different repository. Until a workflow does, whoever cuts the release runs it and
-puts its result line in the release report. When `MERIDIAN_CONSUMER_DIR` is not
-set, `npm run check` says at the end that the consumer build did not run.
+copy for debugging. The publish workflow does not run it. When `MERIDIAN_CONSUMER_DIR`
+is not set, `npm run check` says at the end that the consumer build did not run there.
+
+What a green `consumer` job does not prove: that another consumer builds (a pnpm
+workspace, or an app that imports parts efolusi.com does not use), or that the built
+pages look and work right. It runs the consumer's `build` script only, not its tests.
 
 `scripts/check_consumer_build.test.mjs` proves the gate on a small fake workspace
 and consumer: it passes on a good candidate, fails when the candidate loses an

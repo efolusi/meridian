@@ -15,12 +15,14 @@
  *
  *   node scripts/check_all.mjs           run everything
  *   node scripts/check_all.mjs --fix     regenerate first (bundle, generated files, size budget), then verify
+ *   node scripts/check_all.mjs --generate  regenerate only, no gates (the regenerate job of checks.yml)
  */
 import { execFileSync } from 'node:child_process';
 import { relative } from 'node:path';
 
 const ROOT = new URL('..', import.meta.url).pathname;
-const FIX = process.argv.includes('--fix');
+const GENERATE_ONLY = process.argv.includes('--generate');
+const FIX = GENERATE_ONLY || process.argv.includes('--fix');
 const CONSUMER_DIR = process.env.MERIDIAN_CONSUMER_DIR ?? '';
 
 /**
@@ -120,14 +122,14 @@ const GATES = [
   ['npm package claims', 'node', ['scripts/check_npm_claims.mjs']],
   ['npm package imports resolve', 'node', ['scripts/check_dist_imports.mjs']],
   ['npm package imports', 'node', ['scripts/check_npm_package.mjs']],
-  // The size gate measures packages/cli/dist, so the CLI builds first.
+  // The size gate measures the dist/ of every sub-package, so they build first.
   ['CLI sub-package builds', 'node', ['scripts/build_pkg_cli.mjs']],
   ['CLI package imports and add/list contract', 'node', ['scripts/check_pkg_cli.mjs']],
-  ['Bundle and package size budget', 'node', ['scripts/check_size.mjs']],
-  ['Entry sizes and import graphs', 'node', ['scripts/check_entry_size.mjs']],
   ['Tokens sub-package builds', 'node', ['scripts/build_pkg_tokens.mjs']],
   ['Icons sub-package builds', 'node', ['scripts/build_pkg_icons.mjs']],
   ['Guard sub-package builds', 'node', ['scripts/build_pkg_guard.mjs']],
+  ['Bundle and package size budget', 'node', ['scripts/check_size.mjs']],
+  ['Entry sizes and import graphs', 'node', ['scripts/check_entry_size.mjs']],
   ['Guard package imports and CLI', 'node', ['scripts/check_pkg_guard.mjs']],
   ['Indonesian descriptions cover the registry', 'node', ['scripts/check_descriptions_id.mjs']],
   [
@@ -177,7 +179,7 @@ function staleGeneratedFiles() {
 
 const failures = [];
 
-process.stdout.write(`generators${FIX ? ' (--fix)' : ''}\n`);
+process.stdout.write(`generators${GENERATE_ONLY ? ' (--generate)' : FIX ? ' (--fix)' : ''}\n`);
 for (const [cmd, args] of GENERATORS) {
   const label = relative('scripts', args[0]);
   const result = run(cmd, args);
@@ -188,10 +190,13 @@ for (const [cmd, args] of GENERATORS) {
 // The size budget records what the bundle and packages weigh now; --fix records it so the
 // budget and the generated size table move together (tests/check-size.test.mjs). Review the diff.
 if (FIX) {
-  // The budget also measures packages/cli/dist, which no generator above builds.
-  const cli = run('node', ['scripts/build_pkg_cli.mjs']);
-  process.stdout.write(`  ${cli.ok ? 'ok  ' : 'FAIL'} build_pkg_cli.mjs\n`);
-  if (!cli.ok) failures.push(['build_pkg_cli.mjs', cli.output]);
+  // The budget also measures the dist/ of each sub-package, which no generator above builds.
+  for (const name of ['cli', 'tokens', 'icons', 'guard']) {
+    const script = `build_pkg_${name}.mjs`;
+    const built = run('node', [`scripts/${script}`]);
+    process.stdout.write(`  ${built.ok ? 'ok  ' : 'FAIL'} ${script}\n`);
+    if (!built.ok) failures.push([script, built.output]);
+  }
   const result = run('node', ['scripts/check_size.mjs', '--update']);
   process.stdout.write(`  ${result.ok ? 'ok  ' : 'FAIL'} check_size.mjs --update\n`);
   if (!result.ok) failures.push(['check_size.mjs --update', result.output]);
@@ -215,8 +220,8 @@ if (stale.length > 0) {
   }
 }
 
-process.stdout.write('\ngates\n');
-for (const [label, cmd, args, options] of GATES) {
+if (!GENERATE_ONLY) process.stdout.write('\ngates\n');
+for (const [label, cmd, args, options] of GENERATE_ONLY ? [] : GATES) {
   const result = run(cmd, args);
   // A gate that prints "not run: ..." did not check anything, so it must not read as a pass.
   const skipped = result.ok && /^not run:/.test(result.output.trim());
@@ -234,11 +239,16 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
+if (GENERATE_ONLY) {
+  process.stdout.write('generated files rebuilt; no gate was run\n');
+  process.exit(0);
+}
+
 process.stdout.write('all checks passed\n');
 if (!CONSUMER_DIR) {
   process.stdout.write(
-    'note: the consumer build (MD155) was not run: set MERIDIAN_CONSUMER_DIR to a checkout of a ' +
-      'consumer, as RELEASING.md says, before a release\n',
+    'note: the consumer build was not run here: the consumer job of checks.yml runs it on a release pull ' +
+      'request; to run it here, set MERIDIAN_CONSUMER_DIR to a checkout of a consumer (RELEASING.md)\n',
   );
 }
 process.stdout.write(

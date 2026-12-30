@@ -18,7 +18,7 @@ describe('axe in CI', () => {
     expect(pkg.devDependencies['axe-core']).toMatch(/^\d+\.\d+\.\d+$/);
     expect(lock.packages['node_modules/axe-core'].version).toBe(pkg.devDependencies['axe-core']);
     expect(lock.packages['node_modules/axe-core'].integrity).toMatch(/^sha512-/);
-    const smoke = workflow.slice(workflow.indexOf('  smoke:'));
+    const smoke = workflow.slice(workflow.indexOf('  smoke-part:'));
     expect(smoke.indexOf('npm ci --no-audit --no-fund')).toBeGreaterThan(-1);
     expect(smoke.indexOf('npm ci --no-audit --no-fund')).toBeLessThan(smoke.indexOf('npm install --no-save'));
     expect(workflow).not.toMatch(/npm install[^\n]*axe-core/);
