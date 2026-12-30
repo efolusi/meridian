@@ -56,7 +56,7 @@ ReactDOM.createRoot(document.getElementById('host')).render(h(React.Fragment, nu
       { value: 'c', label: 'Theming', content: 'Three' }, { value: 'd', label: 'Changelog', content: 'Four' }] })),
     h('div', { 'data-name': 'chip scroller', style: { display: 'flex', gap: 8, overflowX: 'auto', width: 260 } },
       ['Alpha', 'Beta', 'Gamma', 'Delta', 'Epsilon'].map((t) => h(ns.Badge, { key: t, asChild: true }, h('a', { href: '#' + t }, t)))),
-    h(ns.CodeBlock, { lang: 'javascript', title: 'start.js' }, 'const a = 1;\nconsole.log(a);'),
+    h(ns.CodeBlock, { lang: 'javascript', title: 'start.js' }, 'const a = 1;\\nconsole.log(a);'),
     h(ns.Table, { columns: [{ key: 'name', label: 'Name' }], rows: [{ id: 1, name: h('a', { href: '#row' }, 'Row link') }], rowKey: 'id' })
   )));
 </script></body></html>`;
@@ -189,10 +189,23 @@ try {
           })
         : serve(route),
     );
+    // A page that renders nothing fails here with the reason: its page errors and failed requests, not a bare timeout.
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(`page error: ${e.message}`));
+    page.on('requestfailed', (r) => errors.push(`request failed: ${r.url()}`));
+    page.on('response', (r) => r.status() >= 400 && errors.push(`HTTP ${r.status()}: ${r.url()}`));
     await page.goto(c.parts ? `${ORIGIN}/parts.html` : `${ORIGIN}/site/${c.site}.dc.html`, { waitUntil: 'load' });
-    await page.waitForSelector(c.parts ? '.ef-site-header' : 'header.site-top [data-slot="theme-toggle"]', {
-      timeout: 30000,
-    });
+    const ready = c.parts ? '.ef-site-header' : 'header.site-top [data-slot="theme-toggle"]';
+    try {
+      await page.waitForSelector(ready, { timeout: 30000 });
+    } catch {
+      failures.push(
+        `${where}: the page rendered nothing (no ${ready} after 30 s)${errors.length ? ': ' + errors.join('; ') : ''}`,
+      );
+      console.log(`${where}: rendered nothing`);
+      await ctx.close();
+      continue;
+    }
     await page.waitForTimeout(300);
     await page.keyboard.press('Tab');
     if (c.width < 860) {
