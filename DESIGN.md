@@ -1,6 +1,6 @@
 # Meridian design decisions
 
-The one page an agent or a designer reads before touching Meridian, or a product built on it. It names the decisions in the order of the design-references checklist. Values live in the tokens (`tokens.json` and `tokens/*.css`, vendored from [efolusi/design-tokens](https://github.com/efolusi/design-tokens) at design-tokens v0.20.0); this file repeats some of them. `tests/design-md.test.mjs` reads every token name in code that is followed by a number and a unit (in a sentence, or in the first two cells of a table row) against `tokens/*.css`, and recomputes every contrast ratio, which carries the date it was computed. A number that does not sit next to its token name is held by review.
+The one page an agent or a designer reads before touching Meridian, or a product built on it. It names the decisions in the order of the design-references checklist. Values live in the tokens (`tokens.json` and `tokens/*.css`, vendored from [efolusi/design-tokens](https://github.com/efolusi/design-tokens) at design-tokens v0.21.0); this file repeats some of them. `tests/design-md.test.mjs` reads every token name in code that is followed by a number and a unit (in a sentence, or in the first two cells of a table row) against `tokens/*.css`, and recomputes every contrast ratio, which carries the date it was computed. A number that does not sit next to its token name is held by review.
 
 Every statement here is true of the code today, or it sits under Known gaps. A statement that a check holds names the check; a statement with no check is held by review only. Where `guidelines/brand.md` and the code disagree, this file says what the code does and names the row. "Today" always means the code. The test fails when a token named here does not exist, when a token value or a ratio written here no longer matches the tokens, when a path named here is missing, or when a ratio has no date.
 
@@ -93,6 +93,10 @@ A border that carries state alone (an error outline, a selected row) uses a colo
 ### Status
 
 Each family has a tint (`--success-100`), a border (`-300`), a text and solid colour (`-600`; danger text is `-700`), a label colour on the solid (`-contrast`) and a text colour for dark grounds (`-on-dark`). Components also read the role names `--status-success-bg`, `-border`, `-text`, `-solid` and `-on-solid`, the same for warning, danger and info. The tokens carry four families; components use three (`Alert` takes default, success, warning and danger). brand.md says three trios (MD186, open). Meaning is fixed: success is done or healthy, warning needs attention, danger is failed or destructive. Status is never colour alone: Badge has text, Alert an icon, Progress a value.
+
+### Severity
+
+Findings, alerts and risk use their own scale, never the status families: a "high" finding drawn in `--danger-600` cannot be told from "critical". Six levels, `critical`, `high`, `medium`, `low`, `info` and `unrated`, each with three parts named after the level: a solid for a mark (a chart band, a dot, a bar), and a ground with a text colour for a chip. For `high` they are `--severity-high-solid`, `--severity-high-bg` and `--severity-high-text`. They are defined for light, dark and both increased contrast modes in `tokens/colors.css`, and the Tailwind preset maps them (`bg-severity-high-bg`). Design-tokens tests each solid at 3:1 or more on the page, card and sunken ground, each chip text at 4.5:1 or more on its own ground, and the solids apart under colour-vision simulation ([docs/severity.md](https://github.com/efolusi/design-tokens/blob/v0.21.0/docs/severity.md)). A severity is never colour alone: the chip carries the level's name.
 
 ### Dark
 
