@@ -1,5 +1,41 @@
 # Changelog
 
+## v2.21.1 - 2026-12-30
+
+**Meridian 2.21.1 keeps every focus ring whole, lets Escape hide the header tooltips, and lets the header's primary action take its own icon.**
+
+Semver level: PATCH: nothing is removed. Tokens unchanged, vendored at v0.20.0.
+
+### Added
+
+- **`primary.icon` on `SiteHeaderTools` and `SiteHeader`'s `tools.primary`.** A Meridian icon name such as `'code'`, a glyph, or `null` for no icon. Left out, the primary action draws the download icon as before. The accessible name stays the label. [guidelines/migration.md](guidelines/migration.md#v2211) has examples.
+
+### Fixed
+
+- **Header tooltips hide on Escape (WCAG 1.4.13).** On the language, theme and GitHub buttons of `SiteHeaderTools` and `SiteHeader`, Escape hides the tooltip of the tool under the pointer or with the focus, without moving focus. Leaving the button or moving focus away lets it show again.
+- **CodeBlock's code area draws one inset focus ring.** It drew its inset outline plus the base ring's outer shadow, which the block's `overflow: hidden` cut on three sides. Now only the inset ring is drawn, so no clip can cut it.
+- **The docs site's nav and sidebar keep their whole focus ring.** The header nav cut the top and bottom of a focused link's ring; it gets 4px of padding, given back by a -4px margin, so the layout does not move. A sidebar link focused at its edge now scrolls clear of it.
+- **The docs site and the showcases load React, ReactDOM and Babel from the repo.** The pinned builds live in `site/vendor/` with their licences and the same integrity hashes, so a failed fetch from a public CDN no longer leaves a page empty. The copyable blocks, starters and snippets keep their pinned CDN URLs.
+
+### Changes an existing consumer sees
+
+| Change | What a consumer does |
+|---|---|
+| Escape hides a header tooltip | Nothing |
+| A focused CodeBlock code area shows one inset ring | Nothing; re-record pictures that show it focused |
+| `tools.primary` accepts `icon` | Nothing; pass `icon` for another icon or `null` for none |
+
+### Checks that keep it
+
+- `check_focus_ring_clip.mjs` focuses every visible focusable element on the docs pages and on a page of parts (SiteHeader, Tabs in a narrow box, a scrolling row of Badge links, Table cell links), at 1440px and at 390px with the phone menu open, light and dark, and fails when a clipping ancestor cuts the ring.
+- `check_dist_imports.mjs` fails when a relative import in the npm build points at a file the package does not ship.
+- The header tools browser check presses Escape on all three tooltips. `check_cdn_sri` checks each vendored script against its pin.
+- The generated registry JSON is marked generated in `.gitattributes`, so diffs fold it.
+
+**What a consumer does.** Bump all five packages to 2.21.1.
+
+**Rollback.** Pin the five packages back to 2.21.0; nothing in 2.21.1 changes stored data. The production site deploys from the tag, so rolling it back is running the production deploy workflow on the tag `v2.21.0`.
+
 ## v2.21.0 - 2026-12-30
 
 **Meridian 2.21.0 gives every site one header: the language, theme, GitHub, account and primary action drawn from data, in one order and size. It adds a shared language choice, agent readiness parts and VerdictPill, and draws one focus ring per control.**
