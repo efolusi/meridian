@@ -9,14 +9,14 @@ The layout is Meridian's own, organized by purpose: /site is the docs website; /
 ## Start here
 
 - /README.md: overview, principles, content fundamentals
-- DESIGN.md (https://github.com/efolusi/meridian/blob/main/DESIGN.md): the design decisions in one page (colours, type, layout, elevation, shapes, states, breakpoints) and the known gaps; read it before designing
+- https://github.com/efolusi/meridian/blob/main/DESIGN.md: the design decisions in one page (colours, type, layout, elevation, shapes, states, breakpoints) and the known gaps; read it before designing
 - /llms-full.txt: the entire system in one fetch: every component's exports, usage guidance, and typed props, plus token names (generated)
 - /skills/SKILL.md: the agent skill: how to build product interfaces with Meridian
-- /styles.css: stylesheet entry (imports /tokens/*)
+- /styles.css: stylesheet entry (imports the files in /tokens/, such as /tokens/colors.css)
 - /_ds_bundle.js: compiled component bundle (all components on one global namespace)
 - /_ds_manifest.json: machine-readable manifest of components, tokens, cards
 - /tokens.json: design tokens in DTCG format (Style Dictionary / Figma Variables); /tailwind.preset.js: Tailwind preset (the npm package ships it as @efolusi/meridian/tailwind.preset.cjs)
-- /site/registry.json: machine-readable registry index; per-item install files in /site/registry/
+- /site/registry.json: machine-readable registry index; one install file per item at /site/registry/<name>.json
 
 ## Components
 
@@ -54,7 +54,9 @@ Dark mode: set data-theme="dark" on any subtree. Compact density: data-density="
 
 ## More
 
-- /guidelines/: accessibility, forms, governance, migration
-- /site/: the documentation site (open /index.html)
-- /blocks/: pre-composed sections; /showcases/: example apps (lift screen code); /starters/: starter journeys (copy the folder)
+- /guidelines/accessibility.md, /guidelines/forms.md, /guidelines/governance.md, /guidelines/migration.md: the guidelines; /guidelines/ holds the rest
+- /site/DsSite.dc.html: the documentation site (the site root and /index.html forward to it)
+- /blocks/hero.html: one of the pre-composed sections (the Blocks page lists them all: /site/Blocks.dc.html)
+- /showcases/console/index.html: one of the example apps; lift the screen code (the Examples page lists them all: /site/Examples.dc.html)
+- /starters/dashboard/Dashboard.dc.html: one of the starter journeys; copy its folder (/starters/dashboard/README.md)
 - /CHANGELOG.md, /CONTRIBUTING.md, /SECURITY.md, /LICENSE
