@@ -18,6 +18,16 @@ Of the SVGs in `assets/icons/`, 120 are derived from [Lucide](https://lucide.dev
 
 The two brand marks (`x-brand.svg`, `github-brand.svg`) are not from Lucide: they depict the X and GitHub logos, which are trademarks of their respective owners, and are included solely so products can link to their official profiles. Trademark rules of those owners apply; the repository's Apache-2.0 license covers the files, not the marks.
 
+## Scripts for the docs site (MIT License)
+
+The docs site, its showcases and the smoke page load React, ReactDOM and Babel from copies in `site/vendor/`, so a page never waits on a public CDN. Each file is the unchanged upstream build from the npm package named below; its sha384 is the one pinned in `site/support.js` and `scripts/check_cdn_sri.mjs`.
+
+| Package | Files | Copyright | License text |
+|---|---|---|---|
+| react 18.3.1 | `react.production.min.js`, `react.development.js` | Copyright (c) Facebook, Inc. and its affiliates | [site/vendor/react-18.3.1/LICENSE](site/vendor/react-18.3.1/LICENSE) |
+| react-dom 18.3.1 | `react-dom.production.min.js`, `react-dom.development.js` | Copyright (c) Facebook, Inc. and its affiliates | [site/vendor/react-dom-18.3.1/LICENSE](site/vendor/react-dom-18.3.1/LICENSE) |
+| @babel/standalone 7.29.0 | `babel.min.js` | Copyright (c) 2014-present Sebastian McKenzie and other contributors | [site/vendor/babel-standalone-7.29.0/LICENSE](site/vendor/babel-standalone-7.29.0/LICENSE) |
+
 ## Brand assets
 
 The Meridian mark (`assets/meridian.svg`) and the names "Meridian" and "Efolusi" are **not** covered by the Apache-2.0 license. See the brand usage note in [README.md](README.md).

@@ -1,20 +1,15 @@
 // Real Chromium: the docs page of each component that has Indonesian guidance (site/guidance.id.json, MD223) shows those
 // paragraphs in Indonesian mode, in the order of the file, and none of them in English mode (MD240).
-// The pages come from the repo through a route handler, React and Babel from node_modules instead of unpkg: no server, no network.
+// The pages come from the repo through a route handler, React and Babel from their copies in site/vendor/ instead of unpkg: no server, no network.
 // Every failed case is collected and listed; the exit code is 1 when any failed.
 // Optional argv[2] is an installed playwright entrypoint; EXECUTABLE_PATH picks the browser.
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { launchOptions } from './chrome_launch.mjs';
+import { VENDORED } from './vendor_scripts.mjs';
 const { chromium } = await import(process.argv[2] || 'playwright');
 const root = new URL('../', import.meta.url).pathname;
 const ORIGIN = 'http://meridian.test';
-const VENDOR = {
-  'https://unpkg.com/react@18.3.1/umd/react.production.min.js': 'node_modules/react/umd/react.production.min.js',
-  'https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js':
-    'node_modules/react-dom/umd/react-dom.production.min.js',
-  'https://unpkg.com/@babel/standalone@7.29.0/babel.min.js': 'node_modules/@babel/standalone/babel.min.js',
-};
 const types = {
   '.html': 'text/html',
   '.css': 'text/css',
@@ -52,11 +47,11 @@ try {
     page.on('pageerror', (e) => failed.push(`${lang}: page error: ${e.message}`));
     await page.route('**/*', async (route) => {
       const url = route.request().url();
-      if (VENDOR[url])
+      if (VENDORED.get(url))
         return route.fulfill({
           status: 200,
           contentType: 'text/javascript',
-          body: await readFile(path.join(root, VENDOR[url])),
+          body: await readFile(path.join(root, VENDORED.get(url))),
         });
       if (!url.startsWith(`${ORIGIN}/`)) return route.abort();
       const file = path.join(root, decodeURIComponent(new URL(url).pathname));
