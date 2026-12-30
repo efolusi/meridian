@@ -28,3 +28,23 @@ A client-routed site (Next.js, React Router) passes its router's link as `linkCo
 The header renders on the server: `renderToStaticMarkup(<SiteHeader … />)` gives the whole bar and menu, so a site built to static HTML at build time needs nothing else. On a site without React, render that markup and load `browser/marketing.js` for the menu and the theme button: it does what the component does, with the same states (`aria-expanded`, the button's name, `data-open` on the panel, focus). The scrim and the scroll lock are CSS and need nothing. The X needs nothing from the page: the button holds both glyphs and CSS shows the one that matches `aria-expanded`. The close name comes from `data-label-close` on the button (`labels.close`). The page lock is CSS `html:has(...)`: a browser without `:has` (Safari before 15.4, Firefox before 121) still opens and closes the menu but does not lock the page, and on iOS before 16 `overflow:hidden` on `html` does not stop touch scroll over the scrim. See [theming § Plain HTML sites](../../guidelines/theming.md#plain-html-sites).
 
 A long primary label wraps inside the button instead of widening the page.
+
+## Keep the phone menu to the header standard
+
+Line 45 of the header standard: the open phone menu shows the links as rows, then the primary (and Sign in) full width, then language, theme and GitHub in one row of boxed tools. SiteHeader builds that order from `tools`, so use the props for it:
+
+- Give the language as `tools.language`, never as a link in `links`. A link with `hreflang`, a link to a language root (`/id`, `/en-US`) or a link named as a language in itself (`Bahasa Indonesia`, `English`) warns in the console, because it would be a full-width row.
+- SiteHeader draws no `children`. Children are dropped with a warning; put links in `links` and tools in `tools`.
+- With `fold={N}` other than 859, link `site-header-folds/<N>.css`. Without it SiteHeader warns once the page has loaded.
+- A site stylesheet cannot stretch or stack the boxed tools. Their row and box sizes in the menu are `!important` inside Meridian's layer, the only way a layered rule outranks a later unlayered one (for example `header a{display:block;width:100%}`).
+
+### Check a site's phone menu
+
+`scripts/check_phone_menu.mjs` checks any site's open phone menu against line 45, whatever draws the header. Run it in the site's own CI, against the site's own page, with a copy pinned to a Meridian tag:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/efolusi/meridian/v<tag>/scripts/check_phone_menu.mjs -o check_phone_menu.mjs
+node check_phone_menu.mjs https://example.efolusi.com/en --github required
+```
+
+It needs `playwright` with Chromium installed. At 320 and 390px (`--widths` changes this), light and dark, it opens the menu and fails when a `hreflang` link is a full-width row, when a theme control is a full-width row, or when the panel does not end in one row of boxed tools at least 44px high. Pass `--github required` on a site whose repository is public: the row must then hold a link to github.com. The exit code is 0 on a pass, 1 on a failure and 2 on a usage error.

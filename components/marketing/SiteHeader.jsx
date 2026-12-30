@@ -54,6 +54,12 @@ const CSS = `
   .ef-site-header .ef-site-header__panel .ef-site-header__link{min-height:52px;padding:14px 4px;border-radius:0;border-bottom:1px solid var(--border-default);background:none;color:var(--text-primary);font-size:17px;font-weight:var(--weight-regular)}
   .ef-site-header .ef-site-header__panel .ef-site-header__link[aria-current="page"]{background:none;font-weight:var(--weight-semibold)}
   .ef-site-header .ef-site-header__panel .ef-header-tools{flex-wrap:wrap}
+  /* Header standard line 45: language, theme and GitHub stay one row of boxed tools. Meridian's CSS is in a cascade layer, so any
+     unlayered site rule (header a{display:block;width:100%}, header div{flex-direction:column}) would win at any specificity; only
+     !important in the layer outranks it. It holds just the row's layout and the tools' box, nothing a site themes. */
+  .ef-site-header .ef-site-header__panel .ef-header-tools{display:flex!important;flex-direction:row!important;align-items:center!important;width:auto!important}
+  .ef-site-header .ef-site-header__panel .ef-header-tools .ef-header-tools__button{display:inline-flex!important;flex:none!important;width:auto!important;height:var(--tap-min)!important}
+  .ef-site-header .ef-site-header__panel .ef-header-tools .ef-header-tools__button:is(.ef-theme-toggle,.ef-header-tools__github){width:var(--tap-min)!important}
   .ef-site-header .ef-site-header__panel-actions{display:flex;flex-direction:column;gap:var(--space-3)}
   .ef-site-header .ef-site-header__panel-actions .ef-btn{width:100%;height:auto;min-height:var(--control-h-lg);padding-inline:var(--space-5);border-radius:var(--radius-md);font-size:var(--text-lg)}
 }
@@ -100,6 +106,25 @@ const foldOf = (fold) => {
   }
   return FOLD_FLOOR;
 };
+// Warnings for the ways a site can still break line 45 of the header standard with this part. Each says once per message.
+const warned = new Set();
+const warnOnce = (message) => {
+  if (warned.has(message) || typeof console === 'undefined') return;
+  warned.add(message);
+  console.warn(`[meridian] ${message}`);
+};
+// A language spelled in itself, as a language switch would show it.
+const LANGUAGE_NAMES = /^(english|bahasa indonesia|indonesia|indonesian|en|id)$/i;
+// A link to a language root only: /id, /en/, /en-US.
+const LANGUAGE_ROOT = /^\/[a-z]{2}(-[a-z]{2})?\/?$/i;
+// True when a link in `links` looks like a language switch: it carries hreflang, its href is a language root, or its label is a
+// language's own name.
+function looksLikeLanguageLink(link) {
+  if (!link) return false;
+  if (link.hreflang || link.hrefLang) return true;
+  if (typeof link.href === 'string' && LANGUAGE_ROOT.test(link.href)) return true;
+  return typeof link.label === 'string' && LANGUAGE_NAMES.test(link.label.trim());
+}
 const FOCUSABLE = 'a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])';
 
 export const SiteHeader = React.forwardRef(function SiteHeader(
@@ -115,11 +140,23 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
     labels,
     skipHref = '#main',
     className,
+    children,
     ...rest
   },
   ref,
 ) {
   injectEfCss('ef-css-site-header', CSS);
+  links
+    .filter(looksLikeLanguageLink)
+    .forEach((l) =>
+      warnOnce(
+        `<SiteHeader> link "${l.label}" (${l.href}) looks like a language switch; give it as tools.language, so the phone menu shows it as a boxed tool and not a full-width row (header standard, line 45).`,
+      ),
+    );
+  if (children != null && children !== false)
+    warnOnce(
+      '<SiteHeader> draws no children; they are dropped. Give links in `links` and tools in `tools`, so the phone menu keeps its order.',
+    );
   const text = { ...(LABELS[lang] || LABELS.en), ...labels };
   const foldPx = foldOf(fold);
   const [open, setOpen] = React.useState(false);
@@ -140,6 +177,26 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
     const bar = menuRef.current?.closest('[data-slot="site-header"]');
     bar?.style.setProperty('--ef-site-header-bottom', `${Math.ceil(bar.getBoundingClientRect().bottom)}px`);
   };
+
+  // A fold other than 859 needs site-header-folds/<N>.css. Without it the CSS folds at 859 while the script folds at <N>: between
+  // the two the bar shows neither the tools' room nor the menu button. Cheap to see: the fold file scopes its rules to
+  // [data-fold="<N>"], so a stylesheet that holds that text is linked.
+  React.useEffect(() => {
+    if (foldPx === FOLD_FLOOR || typeof document === 'undefined') return;
+    const mark = `[data-fold="${foldPx}"]`;
+    const linked = [...document.styleSheets].some((sheet) => {
+      try {
+        return [...sheet.cssRules].some((r) => r.cssText.includes(mark));
+      } catch {
+        // a stylesheet from another origin cannot be read: give it the benefit of the doubt
+        return true;
+      }
+    });
+    if (!linked)
+      warnOnce(
+        `<SiteHeader fold={${foldPx}}> needs site-header-folds/${foldPx}.css linked beside the site's styles; without it the bar folds at ${FOLD_FLOOR}px while the menu closes at ${foldPx}px.`,
+      );
+  }, [foldPx]);
 
   React.useEffect(() => {
     if (!open) return undefined;
