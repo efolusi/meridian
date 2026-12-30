@@ -53,6 +53,7 @@ const CSS = `
   .ef-site-header .ef-site-header__panel-nav{display:flex;flex-direction:column}
   .ef-site-header .ef-site-header__panel .ef-site-header__link{min-height:52px;padding:14px 4px;border-radius:0;border-bottom:1px solid var(--border-default);background:none;color:var(--text-primary);font-size:17px;font-weight:var(--weight-regular)}
   .ef-site-header .ef-site-header__panel .ef-site-header__link[aria-current="page"]{background:none;font-weight:var(--weight-semibold)}
+  .ef-site-header .ef-site-header__panel .ef-site-header__link:focus-visible{border-radius:var(--radius-md)}
   .ef-site-header .ef-site-header__panel .ef-header-tools{flex-wrap:wrap}
   .ef-site-header .ef-site-header__panel-actions{display:flex;flex-direction:column;gap:var(--space-3)}
   .ef-site-header .ef-site-header__panel-actions .ef-btn{width:100%;height:auto;min-height:var(--control-h-lg);padding-inline:var(--space-5);border-radius:var(--radius-md);font-size:var(--text-lg)}

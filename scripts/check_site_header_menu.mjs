@@ -3,8 +3,9 @@
 //   - opening the menu moves nothing: the document, the first heading and the bar keep their height and place;
 //   - the panel lies under the bar, inside the viewport, over a scrim from --overlay-scrim; the scrim is what a tap below the panel hits;
 //   - the page behind does not scroll while the menu is open, and its scroll position is the same after it closes;
-//   - the first link's ring shows after a keyboard open and not after a tap; the panel rows stay square; the current desktop link
-//     has a 16px corner;
+//   - the first link's ring shows after a keyboard open and not after a tap; the panel rows have no corner at rest; a focused
+//     row's ring has the 16px corner (--radius-md) and lies inside the panel's padding box, so nothing clips it; the current
+//     desktop link has a 16px corner;
 //   - focus goes into the panel on opening and back to the menu button on closing (Escape, the close button, the scrim, a link);
 //   - the button's name and aria-expanded follow the state; the panel is a labelled navigation, not a dialog;
 //   - layout: link rows 44px high and as wide as the panel, then the primary and under it the account action, as wide as the panel
@@ -270,7 +271,8 @@ try {
         const o = await page.evaluate(measure);
         await shot('open');
         // The ring on the first link shows only after a keyboard open (the header standard); a pointer or touch open shows none.
-        // The rows stay square (border-radius 0) whatever corner the desktop link takes.
+        // At rest the rows have no corner (border-radius 0) whatever corner the desktop link takes; a focused row's ring takes
+        // --radius-md (16px), on every corner, and lies inside the panel's padding box (the panel scrolls, so it clips the rest).
         const ring = () =>
           page.evaluate(() => {
             const a = document.activeElement;
@@ -280,6 +282,9 @@ try {
               visible: a.matches(':focus-visible'),
               shadow: getComputedStyle(a).boxShadow,
               radius: getComputedStyle(panel.querySelector('a[href]')).borderTopLeftRadius,
+              corners: ['TopLeft', 'TopRight', 'BottomRight', 'BottomLeft'].map(
+                (c) => getComputedStyle(a)[`border${c}Radius`],
+              ),
             };
           });
         const tapped = await ring();
@@ -288,7 +293,7 @@ try {
           !tapped.visible && tapped.shadow === 'none',
           `${where}: after a tap open, the first link shows a ring (focus-visible ${tapped.visible}, box-shadow ${tapped.shadow})`,
         );
-        check(tapped.radius === '0px', `${where}: the panel row has a ${tapped.radius} corner, expected square`);
+        check(tapped.radius === '0px', `${where}: the panel row has a ${tapped.radius} corner at rest, expected none`);
         await page.keyboard.press('Escape');
         await page.waitForTimeout(150);
         await page.keyboard.press('Enter');
@@ -298,6 +303,37 @@ try {
           keyed.first && keyed.visible && keyed.shadow !== 'none',
           `${where}: after a keyboard open, the first link has focus ${keyed.first}, focus-visible ${keyed.visible}, box-shadow ${keyed.shadow}`,
         );
+        check(
+          keyed.corners.every((c) => c === '16px'),
+          `${where}: the focused row's ring has corners ${keyed.corners.join(' ')}, expected 16px (--radius-md)`,
+        );
+        // The ring's painted box (the row grown by the largest box-shadow spread) lies inside the panel's padding box on all four
+        // sides, at least 2px from its edge, so the ring is neither cut off nor as wide as the panel.
+        const clip = await page.evaluate(() => {
+          const panel = document.querySelector('.ef-site-header__panel');
+          const link = panel.querySelector('a[href]');
+          const spreads = [
+            ...getComputedStyle(link).boxShadow.matchAll(/(-?[\d.]+)px\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+(-?[\d.]+)px/g),
+          ].map((m) => Math.max(0, Number(m[4])));
+          const spread = Math.max(0, ...spreads);
+          const r = link.getBoundingClientRect();
+          const p = panel.getBoundingClientRect();
+          const left = p.left + panel.clientLeft;
+          const top = p.top + panel.clientTop;
+          return {
+            spread,
+            left: r.left - spread - left,
+            right: left + panel.clientWidth - (r.right + spread),
+            top: r.top - spread - top,
+            bottom: top + panel.clientHeight - (r.bottom + spread),
+          };
+        });
+        check(clip.spread > 0, `${where}: the focused row's box-shadow has no spread, so no ring was measured`);
+        for (const side of ['left', 'right', 'top', 'bottom'])
+          check(
+            clip[side] >= 2,
+            `${where}: the focused row's ring is ${clip[side].toFixed(1)}px inside the panel's ${side} edge, expected at least 2`,
+          );
         // The ring of a focused row has room under the bar: the ring (4px out) starts below the panel's top edge.
         const room = await page.evaluate(() => {
           const panel = document.querySelector('.ef-site-header__panel');
