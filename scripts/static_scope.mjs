@@ -20,8 +20,12 @@ const GENERATED = [
   /^packages\/[^/]+\/dist\//,
 ];
 
+// Upstream builds copied unchanged (site/vendor/, THIRD_PARTY_NOTICES.md). Not ours to lint or format;
+// scripts/check_cdn_sri.mjs checks them byte for byte against their pins.
+const VENDORED = [/^site\/vendor\//];
+
 export function isSource(file) {
-  return CODE.test(file) && !GENERATED.some((pattern) => pattern.test(file));
+  return CODE.test(file) && ![...GENERATED, ...VENDORED].some((pattern) => pattern.test(file));
 }
 
 export function trackedFiles() {

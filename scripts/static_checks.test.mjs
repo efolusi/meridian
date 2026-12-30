@@ -22,6 +22,8 @@ test('isSource takes hand-written code and drops generated output', () => {
     'tailwind.preset.js',
     'browser/theme.js',
     'browser/theme-init.js',
+    'site/vendor/react-18.3.1/react.development.js',
+    'site/vendor/babel-standalone-7.29.0/babel.min.js',
     'packages/guard/src/generated/meridian-rules.json',
     'README.md',
     'registry.json',
