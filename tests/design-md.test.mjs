@@ -245,10 +245,12 @@ describe('DESIGN.md claims about the repo', () => {
       expect(design).toMatch(new RegExp(`\\|\\s*${step}\\s*\\|\\s*${width}px\\s*\\|`));
   });
 
-  it('names the open rows it points to under Known gaps', () => {
-    const gaps = design.slice(design.indexOf('## Known gaps'));
-    const ids = ['MD165', ...Array.from({ length: 14 }, (_, i) => `MD${174 + i}`)];
-    expect(ids.filter((id) => !gaps.includes(id))).toEqual([]);
+  it('names every open row it points to under Known gaps', () => {
+    const at = design.indexOf('## Known gaps');
+    const gaps = design.slice(at);
+    const ids = [...design.slice(0, at).matchAll(/\((MD\d+|#\d+), open/g)].map((m) => m[1]);
+    expect(ids).toContain('#439');
+    expect(ids.filter((id) => !new RegExp(`${id}\\b`).test(gaps))).toEqual([]);
   });
 });
 

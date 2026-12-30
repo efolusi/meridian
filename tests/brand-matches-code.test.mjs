@@ -3,10 +3,13 @@ import { describe, expect, it } from 'vitest';
 import { componentFiles, componentRules } from './helpers/component-css.mjs';
 import { readTokenCss } from './helpers/token-css.mjs';
 
-// guidelines/brand.md and STYLEGUIDE.md repeat values that live in tokens/*.css and in the component CSS. Every
-// value they state is read here against that source, so a changed token or component fails until the text follows.
+// guidelines/brand.md, STYLEGUIDE.md and DESIGN.md repeat values that live in tokens/*.css and in the component CSS.
+// They are read here against that source, so a changed token or component fails until the text follows.
+// tests/design-md.test.mjs holds the plain token values of DESIGN.md; this file holds what its components draw.
 const brand = readFileSync('guidelines/brand.md', 'utf8');
 const style = readFileSync('STYLEGUIDE.md', 'utf8');
+const design = readFileSync('DESIGN.md', 'utf8');
+const skill = readFileSync('skills/SKILL.md', 'utf8');
 const docs = [
   ['guidelines/brand.md', brand],
   ['STYLEGUIDE.md', style],
@@ -14,6 +17,13 @@ const docs = [
 const bullet = (doc, name) => {
   const line = doc.split('\n').find((l) => l.startsWith(`- **${name}:**`));
   expect(line, `the bullet "${name}"`).toBeDefined();
+  return line ?? '';
+};
+
+// A line of DESIGN.md by its first words: a table row ("| `--accent` |", "| Accent |") or a paragraph ("Blur:").
+const designLine = (start) => {
+  const line = design.split('\n').find((l) => l.startsWith(start));
+  expect(line, `the DESIGN.md line "${start}"`).toBeDefined();
   return line ?? '';
 };
 
@@ -88,9 +98,14 @@ describe('colour', () => {
   });
   it('gives primary actions the fill of the primary Button', () => {
     const fill = tokenOf(prop(body('Button', '.ef-btn--primary'), 'background'));
-    const said = docs.flatMap(([, d]) => d.split(/(?<=[.;,])\s/)).filter((s) => /primary actions/i.test(s));
-    expect(said.length).toBeGreaterThan(0);
-    for (const s of said) expect(s).toContain(`\`${fill}\``);
+    for (const doc of [brand, skill]) {
+      const said = doc.split(/(?<=[.;,])\s/).filter((s) => /primary actions/i.test(s));
+      expect(said.length).toBeGreaterThan(0);
+      for (const s of said) expect(s).toContain(`\`${fill}\``);
+    }
+    expect(designLine('| Accent |')).toContain(`| \`${fill}\``);
+    expect(designLine('| Accent |')).toContain('primary action');
+    expect(designLine('| Accent |')).not.toMatch(/--brand-\d/);
   });
   it('gives brand bands and the quiet hover the fill the code paints', () => {
     const band = tokenOf(prop(body('Section', '.ef-section[data-tone="band"]'), 'background'));
@@ -102,10 +117,24 @@ describe('colour', () => {
       `\`Card\` (\`${tokenOf(prop(body('Card', '.ef-card--interactive:hover'), 'border-color'))}\``,
     );
   });
+  it('gives the roles of DESIGN.md the values of both themes', () => {
+    const rows = [...design.matchAll(/^\| `(--[\w-]+)` \|[^|]*\(`([^`]+)` in light, `([^`]+)` in dark\)/gm)];
+    expect(rows.map((m) => m[1])).toEqual(['--surface-page', '--surface-brand', '--border-default']);
+    for (const [, token, l, d] of rows)
+      expect([resolve(light, token), resolve(dark, token)], token).toEqual([resolve(light, l), resolve(dark, d)]);
+    expect(designLine('| `--border-hover` |')).toContain(
+      `\`Card\` reads the ramp stop \`${tokenOf(prop(body('Card', '.ef-card--interactive:hover'), 'border-color'))}\``,
+    );
+  });
+  it('names the colours of selected text', () => {
+    const css = (name) => readTokenCss(name).match(/::selection\{\s*background:var\((--[\w-]+)\)/)[1];
+    expect(bullet(brand, 'Color')).toContain(`(\`${css('base.css')}\` and \`${css('colors.css')}\`)`);
+  });
   it('says info is reserved while no component reads it', () => {
     expect(light).toHaveProperty('--status-info-bg');
     expect(componentsWith(/--(?:status-)?info-/)).toEqual([]);
     expect(bullet(brand, 'Color')).toMatch(/info, that no component reads/);
+    expect(design).toContain('info is reserved: no component reads it');
   });
 });
 
@@ -113,11 +142,14 @@ describe('type', () => {
   it('states display and wordmark tracking', () => {
     expect(bullet(brand, 'Display tracking')).toContain(`\`--tracking-display\` (${light['--tracking-display']})`);
     expect(bullet(brand, 'Type')).not.toMatch(/tracking/);
+    expect(designLine('Weights:')).toContain(`\`--tracking-display\` ${light['--tracking-display']}`);
     for (const [name, sel] of [
       ['SiteHeader', '.ef-site-header__brand'],
       ['SideNav', '.ef-sidenav__name'],
     ]) {
-      expect(bullet(brand, 'Wordmark'), name).toContain(/-0?\.\d+em/.exec(prop(body(name, sel), 'letter-spacing'))[0]);
+      const own = /-0?\.\d+em/.exec(prop(body(name, sel), 'letter-spacing'))[0];
+      expect(bullet(brand, 'Wordmark'), name).toContain(own);
+      expect(designLine('Weights:').split('wordmark in')[1], name).toMatch(new RegExp(`\`${name}\`.* set ${own}`));
     }
   });
   it('states every weight the display face is set in, and who takes the odd ones', () => {
@@ -130,9 +162,14 @@ describe('type', () => {
       (used[weight] ??= new Set()).add(r.name);
     }
     const text = bullet(brand, 'Display weight');
+    const exceptions = /Display type is 600 or 700.*?Leading:/.exec(designLine('Weights:'))?.[0] ?? '';
+    expect(exceptions).toContain('680');
+    const knob = readFileSync('guidelines/theming.md', 'utf8').match(/`--weight-display` \((\d+)\)/)[1];
+    expect(knob).toBe(light['--weight-display']);
     expect([...new Set(text.match(/\b\d{3}\b/g))].sort()).toEqual(Object.keys(used).sort());
     for (const [w, names] of Object.entries(used))
-      if (w !== '600' && w !== '700') for (const n of names) expect(text, w).toContain(`\`${n}\``);
+      if (w !== '600' && w !== '700')
+        for (const n of names) for (const t of [text, exceptions]) expect(t, w).toContain(`\`${n}\``);
     expect(bullet(brand, 'Type')).not.toMatch(/weight \d/);
   });
   it('states the smallest text and names every component that goes below it', () => {
@@ -145,7 +182,10 @@ describe('type', () => {
       .filter(([, px]) => px > 0 && px < smallest); // 0 hides a label
     expect(namesIn(text)).toEqual([...new Set(small.map(([n]) => n))].sort());
     const sizes = small.map(([, px]) => px);
-    expect(text).toContain(`from ${Math.min(...sizes)}px to ${Math.max(...sizes)}px`);
+    const range = `from ${Math.min(...sizes)}px to ${Math.max(...sizes)}px`;
+    expect(text).toContain(range);
+    expect(designLine('Sizes are')).toContain(`The smallest text is \`--text-2xs\` (${smallest}px)`);
+    expect(designLine('Sizes are')).toContain(range);
   });
 });
 
@@ -168,6 +208,7 @@ describe('radius', () => {
   it.each(Object.entries(overlays))('%s is listed under the radius it reads', (name, sel) => {
     const token = tokenOf(prop(body(name, sel), 'border-radius'));
     expect(parts()[token], token).toContain(`\`${name}\``);
+    expect(designLine(`| \`${token}\` |`), token).toContain(`\`${name}\``);
   });
   it('states the default shape and the pill shape of controls and fields', () => {
     const pill = decls(readTokenCss('base.css'), '[data-shape="pill"]{');
@@ -188,11 +229,24 @@ describe('radius', () => {
 
 describe('effects are named lists', () => {
   it.each([
-    ['Transparency & blur', /backdrop-filter:|ef-glass--blur/],
+    ['Blur', /backdrop-filter:|ef-glass--blur/],
     ['Gradients', /(?:linear|radial|conic)-gradient\(/],
     ['Inset shadows', /inset (?!0 0 0 )-?\d/],
   ])('%s names exactly the components that have one', (name, re) => {
     expect(namesIn(bullet(brand, name))).toEqual(componentsWith(re));
+    expect(namesIn(designLine(`${name}:`))).toEqual(componentsWith(re));
+  });
+  it('Transparency names the glass that does not blur', () => {
+    const blur = componentsWith(/backdrop-filter:|ef-glass--blur/);
+    const clear = componentsWith(/ef-glass|--material-tint/).filter((n) => !blur.includes(n));
+    // TopNav is in both lists: it blurs only when it is sticky.
+    expect(namesIn(bullet(brand, 'Transparency'))).toEqual([...clear, 'TopNav'].sort());
+  });
+  it('quality-review.md names the same blurred components', () => {
+    const row = readFileSync('guidelines/quality-review.md', 'utf8')
+      .split('\n')
+      .find((l) => l.startsWith('| Blur |'));
+    expect(namesIn(row)).toEqual(componentsWith(/backdrop-filter:|ef-glass--blur/));
   });
 });
 
@@ -274,9 +328,12 @@ describe('the state matrix of STYLEGUIDE.md', () => {
   });
 });
 
-describe('guidelines/accessibility.md', () => {
-  it('states the target the axe run checks', () => {
+describe('the accessibility target', () => {
+  it('is the one the axe run checks, in every document that names it', () => {
     const tag = [...readFileSync('scripts/a11y.mjs', 'utf8').matchAll(/'wcag(\d)(\d)aa'/g)].pop();
-    expect(readFileSync('guidelines/accessibility.md', 'utf8')).toContain(`The target is WCAG ${tag[1]}.${tag[2]} AA.`);
+    const target = `WCAG ${tag[1]}.${tag[2]} AA`;
+    expect(readFileSync('guidelines/accessibility.md', 'utf8')).toContain(`The target is ${target}.`);
+    expect(readFileSync('README.md', 'utf8')).toContain(`${target} is the target`);
+    expect(designLine('**Accessibility target:**')).toContain(target);
   });
 });
