@@ -158,7 +158,8 @@ function AccountFoot({ account, collapsed, lang, labels, menuItems, onSignOut })
   // The card's width goes to the panel as a custom property through the CSSOM (a style attribute is not allowed in a component).
   const floor = (node) => { if (node && minWidth) node.style.setProperty('--ef-sidenav-menu-min', `${minWidth}px`); };
   // The menu is at least as wide as the card it opens from (216px in the rail, the drawer's width on a phone).
-  const change = (next) => { fresh.current = next; setOpen(next); if (next) setMinWidth(Math.round(cardRef.current?.getBoundingClientRect().width || 0)); };
+  // A press on the card while the menu is open already is not an opening: the next focus stays where it goes.
+  const change = (next) => { fresh.current = next && !open; setOpen(next); if (next) setMinWidth(Math.round(cardRef.current?.getBoundingClientRect().width || 0)); };
   const theme = (row, key) => (
     <ChoiceRow key={key} label={row.label ?? text.theme} icon={shown === 'dark' ? moonGlyph : sunGlyph} value={shown}
       options={[{ value: 'light', label: text.light }, { value: 'dark', label: text.dark }]}

@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"EfolusiDesignSystem_4ffc3d","components":[{"name":"AgentRun","sourcePath":"components/ai/AgentRun.jsx"},{"name":"BubbleGroup","sourcePath":"components/ai/Bubble.jsx"},{"name":"Bubble","sourcePath":"components/ai/Bubble.jsx"},{"name":"BubbleContent","sourcePath":"components/ai/Bubble.jsx"},{"name":"BubbleReactions","sourcePath":"components/ai/Bubble.jsx"},{"name":"ChatMessage","sourcePath":"components/ai/ChatMessage.jsx"},{"name":"Citation","sourcePath":"components/ai/Citation.jsx"},{"name":"SourceList","sourcePath":"components/ai/Citation.jsx"},{"name":"Confirmation","sourcePath":"components/ai/Confirmation.jsx"},{"name":"Conversation","sourcePath":"components/ai/Conversation.jsx"},{"name":"DocumentCard","sourcePath":"components/ai/DocumentCard.jsx"},{"name":"FeedbackBar","sourcePath":"components/ai/FeedbackBar.jsx"},{"name":"GeneratedImage","sourcePath":"components/ai/GeneratedImage.jsx"},{"name":"Marker","sourcePath":"components/ai/Marker.jsx"},{"name":"MarkerIcon","sourcePath":"components/ai/Marker.jsx"},{"name":"MarkerContent","sourcePath":"components/ai/Marker.jsx"},{"name":"Message","sourcePath":"components/ai/Message.jsx"},{"name":"MessageGroup","sourcePath":"components/ai/Message.jsx"},{"name":"MessageAvatar","sourcePath":"components/ai/Message.jsx"},{"name":"MessageContent","sourcePath":"components/ai/Message.jsx"},{"name":"MessageHeader","sourcePath":"components/ai/Message.jsx"},{"name":"MessageFooter","sourcePath":"components/ai/Message.jsx"},{"name":"MessageScrollerProvider","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"MessageScroller","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"MessageScrollerViewport","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"MessageScrollerContent","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"MessageScrollerItem","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"MessageScrollerButton","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"ModelSelector","sourcePath":"components/ai/ModelSelector.jsx"},{"name":"Player","sourcePath":"components/ai/Player.jsx"},{"name":"PromptComposer","sourcePath":"components/ai/PromptComposer.jsx"},{"name":"PromptSteps","sourcePath":"components/ai/PromptSteps.jsx"},{"name":"Reasoning","sourcePath":"components/ai/Reasoning.jsx"},{"name":"RichComposer","sourcePath":"components/ai/RichComposer.jsx"},{"name":"Sandbox","sourcePath":"components/ai/Sandbox.jsx"},{"name":"SelectionQuote","sourcePath":"components/ai/SelectionQuote.jsx"},{"name":"SourceCard","sourcePath":"components/ai/SourceCard.jsx"},{"name":"Suggestions","sourcePath":"components/ai/Suggestions.jsx"},{"name":"Task","sourcePath":"components/ai/Task.jsx"},{"name":"Todo","sourcePath":"components/ai/Todo.jsx"},{"name":"ToolCall","sourcePath":"components/ai/ToolCall.jsx"},{"name":"Transcript","sourcePath":"components/ai/Transcript.jsx"},{"name":"UsageMeter","sourcePath":"components/ai/UsageMeter.jsx"},{"name":"WebPreview","sourcePath":"components/ai/WebPreview.jsx"},{"name":"CodeBlock","sourcePath":"components/code/CodeBlock.jsx"},{"name":"Console","sourcePath":"components/code/Console.jsx"},{"name":"CopyField","sourcePath":"components/code/CopyField.jsx"},{"name":"Diff","sourcePath":"components/code/Diff.jsx"},{"name":"EnvList","sourcePath":"components/code/EnvList.jsx"},{"name":"Exception","sourcePath":"components/code/Exception.jsx"},{"name":"Terminal","sourcePath":"components/code/Terminal.jsx"},{"name":"BarChart","sourcePath":"components/data/BarChart.jsx"},{"name":"ChartStyle","sourcePath":"components/data/Chart.jsx"},{"name":"ChartContainer","sourcePath":"components/data/Chart.jsx"},{"name":"ChartTooltip","sourcePath":"components/data/Chart.jsx"},{"name":"ChartTooltipContent","sourcePath":"components/data/Chart.jsx"},{"name":"ChartLegend","sourcePath":"components/data/Chart.jsx"},{"name":"ChartLegendContent","sourcePath":"components/data/Chart.jsx"},{"name":"DonutChart","sourcePath":"components/data/DonutChart.jsx"},{"name":"Empty","sourcePath":"components/data/EmptyState.jsx"},{"name":"EmptyHeader","sourcePath":"components/data/EmptyState.jsx"},{"name":"EmptyMedia","sourcePath":"components/data/EmptyState.jsx"},{"name":"EmptyTitle","sourcePath":"components/data/EmptyState.jsx"},{"name":"EmptyDescription","sourcePath":"components/data/EmptyState.jsx"},{"name":"EmptyContent","sourcePath":"components/data/EmptyState.jsx"},{"name":"KeyValueList","sourcePath":"components/data/KeyValueList.jsx"},{"name":"LineChart","sourcePath":"components/data/LineChart.jsx"},{"name":"Skeleton","sourcePath":"components/data/Skeleton.jsx"},{"name":"Sparkline","sourcePath":"components/data/Sparkline.jsx"},{"name":"Stat","sourcePath":"components/data/Stat.jsx"},{"name":"StatusDot","sourcePath":"components/data/StatusDot.jsx"},{"name":"Table","sourcePath":"components/data/Table.jsx"},{"name":"TableHeader","sourcePath":"components/data/Table.jsx"},{"name":"TableBody","sourcePath":"components/data/Table.jsx"},{"name":"TableFooter","sourcePath":"components/data/Table.jsx"},{"name":"TableRow","sourcePath":"components/data/Table.jsx"},{"name":"TableHead","sourcePath":"components/data/Table.jsx"},{"name":"TableCell","sourcePath":"components/data/Table.jsx"},{"name":"TableCaption","sourcePath":"components/data/Table.jsx"},{"name":"CalendarDayButton","sourcePath":"components/dates/Calendar.jsx"},{"name":"Calendar","sourcePath":"components/dates/Calendar.jsx"},{"name":"TimePicker","sourcePath":"components/dates/TimePicker.jsx"},{"name":"Accordion","sourcePath":"components/display/Accordion.jsx"},{"name":"AccordionItem","sourcePath":"components/display/Accordion.jsx"},{"name":"AccordionTrigger","sourcePath":"components/display/Accordion.jsx"},{"name":"AccordionContent","sourcePath":"components/display/Accordion.jsx"},{"name":"AspectRatio","sourcePath":"components/display/AspectRatio.jsx"},{"name":"Avatar","sourcePath":"components/display/Avatar.jsx"},{"name":"AvatarImage","sourcePath":"components/display/Avatar.jsx"},{"name":"AvatarFallback","sourcePath":"components/display/Avatar.jsx"},{"name":"AvatarBadge","sourcePath":"components/display/Avatar.jsx"},{"name":"AvatarGroup","sourcePath":"components/display/Avatar.jsx"},{"name":"AvatarGroupCount","sourcePath":"components/display/Avatar.jsx"},{"name":"Badge","sourcePath":"components/display/Badge.jsx"},{"name":"CardHeader","sourcePath":"components/display/Card.jsx"},{"name":"CardTitle","sourcePath":"components/display/Card.jsx"},{"name":"CardDescription","sourcePath":"components/display/Card.jsx"},{"name":"CardAction","sourcePath":"components/display/Card.jsx"},{"name":"CardContent","sourcePath":"components/display/Card.jsx"},{"name":"CardFooter","sourcePath":"components/display/Card.jsx"},{"name":"Card","sourcePath":"components/display/Card.jsx"},{"name":"Carousel","sourcePath":"components/display/Carousel.jsx"},{"name":"CarouselContent","sourcePath":"components/display/Carousel.jsx"},{"name":"CarouselItem","sourcePath":"components/display/Carousel.jsx"},{"name":"CarouselPrevious","sourcePath":"components/display/Carousel.jsx"},{"name":"CarouselNext","sourcePath":"components/display/Carousel.jsx"},{"name":"Collapsible","sourcePath":"components/display/Collapsible.jsx"},{"name":"CollapsibleTrigger","sourcePath":"components/display/Collapsible.jsx"},{"name":"CollapsibleContent","sourcePath":"components/display/Collapsible.jsx"},{"name":"Decor","sourcePath":"components/display/Decor.jsx"},{"name":"DirectionProvider","sourcePath":"components/display/Direction.jsx"},{"name":"Divider","sourcePath":"components/display/Divider.jsx"},{"name":"ItemGroup","sourcePath":"components/display/Item.jsx"},{"name":"ItemSeparator","sourcePath":"components/display/Item.jsx"},{"name":"Item","sourcePath":"components/display/Item.jsx"},{"name":"ItemMedia","sourcePath":"components/display/Item.jsx"},{"name":"ItemContent","sourcePath":"components/display/Item.jsx"},{"name":"ItemTitle","sourcePath":"components/display/Item.jsx"},{"name":"ItemDescription","sourcePath":"components/display/Item.jsx"},{"name":"ItemActions","sourcePath":"components/display/Item.jsx"},{"name":"ItemHeader","sourcePath":"components/display/Item.jsx"},{"name":"ItemFooter","sourcePath":"components/display/Item.jsx"},{"name":"Kbd","sourcePath":"components/display/Kbd.jsx"},{"name":"KbdGroup","sourcePath":"components/display/Kbd.jsx"},{"name":"Link","sourcePath":"components/display/Link.jsx"},{"name":"ResizablePanelGroup","sourcePath":"components/display/Resizable.jsx"},{"name":"ResizablePanel","sourcePath":"components/display/Resizable.jsx"},{"name":"ResizableHandle","sourcePath":"components/display/Resizable.jsx"},{"name":"ScrollArea","sourcePath":"components/display/ScrollArea.jsx"},{"name":"ScrollBar","sourcePath":"components/display/ScrollArea.jsx"},{"name":"Separator","sourcePath":"components/display/Separator.jsx"},{"name":"Tag","sourcePath":"components/display/Tag.jsx"},{"name":"Timeline","sourcePath":"components/display/Timeline.jsx"},{"name":"Toolbar","sourcePath":"components/display/Toolbar.jsx"},{"name":"TreeList","sourcePath":"components/display/TreeList.jsx"},{"name":"VerdictPill","sourcePath":"components/display/VerdictPill.jsx"},{"name":"Alert","sourcePath":"components/feedback/Alert.jsx"},{"name":"AlertTitle","sourcePath":"components/feedback/Alert.jsx"},{"name":"AlertDescription","sourcePath":"components/feedback/Alert.jsx"},{"name":"AlertAction","sourcePath":"components/feedback/Alert.jsx"},{"name":"AlertDialog","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogTrigger","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogPortal","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogOverlay","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogContent","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogHeader","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogFooter","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogMedia","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogTitle","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogDescription","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogCancel","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogAction","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"Banner","sourcePath":"components/feedback/Banner.jsx"},{"name":"ConfirmDialog","sourcePath":"components/feedback/ConfirmDialog.jsx"},{"name":"Dialog","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogTrigger","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogPortal","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogOverlay","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogClose","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogContent","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogHeader","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogFooter","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogTitle","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogDescription","sourcePath":"components/feedback/Dialog.jsx"},{"name":"Loader","sourcePath":"components/feedback/Loader.jsx"},{"name":"Progress","sourcePath":"components/feedback/Progress.jsx"},{"name":"Spinner","sourcePath":"components/feedback/Spinner.jsx"},{"name":"Toaster","sourcePath":"components/feedback/Toast.jsx"},{"name":"Tooltip","sourcePath":"components/feedback/Tooltip.jsx"},{"name":"TooltipProvider","sourcePath":"components/feedback/Tooltip.jsx"},{"name":"TooltipTrigger","sourcePath":"components/feedback/Tooltip.jsx"},{"name":"TooltipContent","sourcePath":"components/feedback/Tooltip.jsx"},{"name":"Attachment","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentMedia","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentContent","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentTitle","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentDescription","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentActions","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentAction","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentTrigger","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentGroup","sourcePath":"components/files/Attachment.jsx"},{"name":"FileDrop","sourcePath":"components/files/FileDrop.jsx"},{"name":"FileTile","sourcePath":"components/files/FileTile.jsx"},{"name":"FileTypeIcon","sourcePath":"components/files/FileTypeIcon.jsx"},{"name":"PaymentCard","sourcePath":"components/finance/PaymentCard.jsx"},{"name":"Button","sourcePath":"components/forms/Button.jsx"},{"name":"ButtonGroup","sourcePath":"components/forms/ButtonGroup.jsx"},{"name":"ButtonGroupText","sourcePath":"components/forms/ButtonGroup.jsx"},{"name":"ButtonGroupSeparator","sourcePath":"components/forms/ButtonGroup.jsx"},{"name":"ButtonTile","sourcePath":"components/forms/ButtonTile.jsx"},{"name":"ButtonTileGroup","sourcePath":"components/forms/ButtonTile.jsx"},{"name":"Checkbox","sourcePath":"components/forms/Checkbox.jsx"},{"name":"Combobox","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxValue","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxTrigger","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxClear","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxInput","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxContent","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxList","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxItem","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxGroup","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxLabel","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxCollection","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxEmpty","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxSeparator","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxChips","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxChip","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxChipsInput","sourcePath":"components/forms/Combobox.jsx"},{"name":"Field","sourcePath":"components/forms/Field.jsx"},{"name":"FieldSet","sourcePath":"components/forms/Field.jsx"},{"name":"FieldGroup","sourcePath":"components/forms/Field.jsx"},{"name":"FieldContent","sourcePath":"components/forms/Field.jsx"},{"name":"FieldLabel","sourcePath":"components/forms/Field.jsx"},{"name":"FieldTitle","sourcePath":"components/forms/Field.jsx"},{"name":"FieldDescription","sourcePath":"components/forms/Field.jsx"},{"name":"FieldLegend","sourcePath":"components/forms/Field.jsx"},{"name":"FieldSeparator","sourcePath":"components/forms/Field.jsx"},{"name":"FieldError","sourcePath":"components/forms/Field.jsx"},{"name":"IconButton","sourcePath":"components/forms/IconButton.jsx"},{"name":"Input","sourcePath":"components/forms/Input.jsx"},{"name":"InputGroup","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputGroupAddon","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputGroupButton","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputGroupInput","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputGroupTextarea","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputGroupText","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputOTP","sourcePath":"components/forms/InputOTP.jsx"},{"name":"InputOTPGroup","sourcePath":"components/forms/InputOTP.jsx"},{"name":"InputOTPSlot","sourcePath":"components/forms/InputOTP.jsx"},{"name":"InputOTPSeparator","sourcePath":"components/forms/InputOTP.jsx"},{"name":"Label","sourcePath":"components/forms/Label.jsx"},{"name":"NativeSelect","sourcePath":"components/forms/NativeSelect.jsx"},{"name":"NativeSelectOption","sourcePath":"components/forms/NativeSelect.jsx"},{"name":"NativeSelectOptGroup","sourcePath":"components/forms/NativeSelect.jsx"},{"name":"NumberInput","sourcePath":"components/forms/NumberInput.jsx"},{"name":"Questionnaire","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireProgress","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireItem","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireTitle","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireDescription","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireChoices","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireChoice","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireInput","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireError","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireActions","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnairePrevious","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireSkip","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireNext","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireSubmit","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"RadioGroup","sourcePath":"components/forms/Radio.jsx"},{"name":"RadioGroupItem","sourcePath":"components/forms/Radio.jsx"},{"name":"Radio","sourcePath":"components/forms/Radio.jsx"},{"name":"Select","sourcePath":"components/forms/Select.jsx"},{"name":"SelectTrigger","sourcePath":"components/forms/Select.jsx"},{"name":"SelectValue","sourcePath":"components/forms/Select.jsx"},{"name":"SelectContent","sourcePath":"components/forms/Select.jsx"},{"name":"SelectGroup","sourcePath":"components/forms/Select.jsx"},{"name":"SelectLabel","sourcePath":"components/forms/Select.jsx"},{"name":"SelectSeparator","sourcePath":"components/forms/Select.jsx"},{"name":"SelectItem","sourcePath":"components/forms/Select.jsx"},{"name":"Slider","sourcePath":"components/forms/Slider.jsx"},{"name":"Switch","sourcePath":"components/forms/Switch.jsx"},{"name":"Textarea","sourcePath":"components/forms/Textarea.jsx"},{"name":"Toggle","sourcePath":"components/forms/Toggle.jsx"},{"name":"ToggleGroup","sourcePath":"components/forms/Toggle.jsx"},{"name":"ToggleGroupItem","sourcePath":"components/forms/Toggle.jsx"},{"name":"Icon","sourcePath":"components/icons/Icon.jsx"},{"name":"Counter","sourcePath":"components/marketing/Counter.jsx"},{"name":"FeatureGrid","sourcePath":"components/marketing/FeatureCard.jsx"},{"name":"FeatureCard","sourcePath":"components/marketing/FeatureCard.jsx"},{"name":"FeatureMatrix","sourcePath":"components/marketing/FeatureMatrix.jsx"},{"name":"Hero","sourcePath":"components/marketing/Hero.jsx"},{"name":"HeroAccent","sourcePath":"components/marketing/Hero.jsx"},{"name":"IntegrationGrid","sourcePath":"components/marketing/IntegrationGrid.jsx"},{"name":"LanguageSwitch","sourcePath":"components/marketing/LanguageSwitch.jsx"},{"name":"LegalDocument","sourcePath":"components/marketing/LegalDocument.jsx"},{"name":"Marquee","sourcePath":"components/marketing/Marquee.jsx"},{"name":"PostCard","sourcePath":"components/marketing/PostCard.jsx"},{"name":"Reveal","sourcePath":"components/marketing/Reveal.jsx"},{"name":"Section","sourcePath":"components/marketing/Section.jsx"},{"name":"SectionHead","sourcePath":"components/marketing/Section.jsx"},{"name":"SiteFooter","sourcePath":"components/marketing/SiteFooter.jsx"},{"name":"SiteHeader","sourcePath":"components/marketing/SiteHeader.jsx"},{"name":"SiteHeaderTools","sourcePath":"components/marketing/SiteHeaderTools.jsx"},{"name":"Stage","sourcePath":"components/marketing/Stage.jsx"},{"name":"ThemeToggle","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"Thread","sourcePath":"components/marketing/Thread.jsx"},{"name":"ThreadMessage","sourcePath":"components/marketing/Thread.jsx"},{"name":"AccountCard","sourcePath":"components/navigation/AccountCard.jsx"},{"name":"Breadcrumb","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbList","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbItem","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbLink","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbPage","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbSeparator","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbEllipsis","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"Menubar","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarMenu","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarTrigger","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarContent","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarPortal","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarGroup","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarRadioGroup","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarLabel","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarSeparator","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarShortcut","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarItem","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarCheckboxItem","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarRadioItem","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarSub","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarSubTrigger","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarSubContent","sourcePath":"components/navigation/Menubar.jsx"},{"name":"NavigationMenu","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuList","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuItem","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuTrigger","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuContent","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuLink","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuIndicator","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuViewport","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"PageControl","sourcePath":"components/navigation/PageControl.jsx"},{"name":"Pagination","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationContent","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationItem","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationLink","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationPrevious","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationNext","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationEllipsis","sourcePath":"components/navigation/Pagination.jsx"},{"name":"SegmentedControl","sourcePath":"components/navigation/SegmentedControl.jsx"},{"name":"SideNav","sourcePath":"components/navigation/SideNav.jsx"},{"name":"SidebarProvider","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"Sidebar","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarTrigger","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarRail","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarInset","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarHeader","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarFooter","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarContent","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarGroup","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarGroupContent","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenu","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuItem","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuSub","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuSubItem","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarInput","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarSeparator","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarGroupLabel","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarGroupAction","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuButton","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuAction","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuBadge","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuSubButton","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuSkeleton","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SkipLink","sourcePath":"components/navigation/SkipLink.jsx"},{"name":"Steps","sourcePath":"components/navigation/Steps.jsx"},{"name":"TabBar","sourcePath":"components/navigation/TabBar.jsx"},{"name":"Tabs","sourcePath":"components/navigation/Tabs.jsx"},{"name":"TabsList","sourcePath":"components/navigation/Tabs.jsx"},{"name":"TabsTrigger","sourcePath":"components/navigation/Tabs.jsx"},{"name":"TabsContent","sourcePath":"components/navigation/Tabs.jsx"},{"name":"TopNav","sourcePath":"components/navigation/TopNav.jsx"},{"name":"Command","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandDialog","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandInput","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandList","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandEmpty","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandGroup","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandItem","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandShortcut","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandSeparator","sourcePath":"components/overlay/Command.jsx"},{"name":"ContextMenu","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuTrigger","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuPortal","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuContent","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuGroup","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuLabel","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuSeparator","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuShortcut","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuItem","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuCheckboxItem","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuRadioGroup","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuRadioItem","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuSub","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuSubTrigger","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuSubContent","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"Drawer","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerTrigger","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerPortal","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerClose","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerOverlay","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerContent","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerHeader","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerFooter","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerTitle","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerDescription","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DropdownMenu","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuTrigger","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuPortal","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuContent","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuGroup","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuLabel","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuSeparator","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuShortcut","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuItem","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuCheckboxItem","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuRadioGroup","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuRadioItem","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuSub","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuSubTrigger","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuSubContent","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"HoverCard","sourcePath":"components/overlay/HoverCard.jsx"},{"name":"HoverCardTrigger","sourcePath":"components/overlay/HoverCard.jsx"},{"name":"HoverCardContent","sourcePath":"components/overlay/HoverCard.jsx"},{"name":"Popover","sourcePath":"components/overlay/Popover.jsx"},{"name":"PopoverTrigger","sourcePath":"components/overlay/Popover.jsx"},{"name":"PopoverContent","sourcePath":"components/overlay/Popover.jsx"},{"name":"PopoverHeader","sourcePath":"components/overlay/Popover.jsx"},{"name":"PopoverTitle","sourcePath":"components/overlay/Popover.jsx"},{"name":"PopoverDescription","sourcePath":"components/overlay/Popover.jsx"},{"name":"Portal","sourcePath":"components/overlay/Portal.jsx"},{"name":"Sheet","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetTrigger","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetClose","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetContent","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetHeader","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetFooter","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetTitle","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetDescription","sourcePath":"components/overlay/Sheet.jsx"}],"publicHelpers":[{"name":"markerVariants","sourcePath":"components/ai/Marker.jsx"},{"name":"useMessageScroller","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"useMessageScrollerVisibility","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"useMessageScrollerScrollable","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"useChart","sourcePath":"components/data/Chart.jsx"},{"name":"badgeVariants","sourcePath":"components/display/Badge.jsx"},{"name":"useDirection","sourcePath":"components/display/Direction.jsx"},{"name":"toast","sourcePath":"components/feedback/Toast.jsx"},{"name":"buttonVariants","sourcePath":"components/forms/Button.jsx"},{"name":"buttonGroupVariants","sourcePath":"components/forms/ButtonGroup.jsx"},{"name":"useComboboxAnchor","sourcePath":"components/forms/Combobox.jsx"},{"name":"toggleVariants","sourcePath":"components/forms/Toggle.jsx"},{"name":"parseLegalInline","sourcePath":"components/marketing/LegalDocument.jsx"},{"name":"readThemePreference","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"resolveTheme","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"writeThemeCookie","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"writeThemePreference","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"applyTheme","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"swapTheme","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"themeInitScript","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"navigationMenuTriggerStyle","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"useSidebar","sourcePath":"components/navigation/Sidebar.jsx"}],"sourceHashes":{"components/ai/AgentRun.jsx":"dcf2a70e7f79","components/ai/Bubble.jsx":"9532259df4c5","components/ai/ChatMessage.jsx":"b0b44f712364","components/ai/Citation.jsx":"b27a20c955c9","components/ai/Confirmation.jsx":"5f46ccde3da7","components/ai/Conversation.jsx":"347599d5fb11","components/ai/DocumentCard.jsx":"f00d1fa49617","components/ai/FeedbackBar.jsx":"33cbf0e95af3","components/ai/GeneratedImage.jsx":"17fa70cb1f29","components/ai/Marker.jsx":"3ba9d3210f99","components/ai/Message.jsx":"7551262b2699","components/ai/MessageScroller.jsx":"21345f27eb55","components/ai/ModelSelector.jsx":"82173eab1568","components/ai/Player.jsx":"9d0d746d2eb2","components/ai/PromptComposer.jsx":"d78abf1aba6b","components/ai/PromptSteps.jsx":"3e1ed5600691","components/ai/Reasoning.jsx":"2fdc1673e9d4","components/ai/RichComposer.jsx":"d50a6ef3a36d","components/ai/Sandbox.jsx":"deb766730f67","components/ai/SelectionQuote.jsx":"00bf6c7bc4ac","components/ai/SourceCard.jsx":"3b65e1351fac","components/ai/Suggestions.jsx":"c1e40348bd47","components/ai/Task.jsx":"973820c75d78","components/ai/Todo.jsx":"6e1372c56881","components/ai/ToolCall.jsx":"013d1b3abb07","components/ai/Transcript.jsx":"4617057c4b14","components/ai/UsageMeter.jsx":"00fdc6404e5d","components/ai/WebPreview.jsx":"d235d33fb4a4","components/code/CodeBlock.jsx":"078b57e72768","components/code/Console.jsx":"10b3122a1259","components/code/CopyField.jsx":"4a5b25f71743","components/code/Diff.jsx":"2632a29e705b","components/code/EnvList.jsx":"7d0df022b37f","components/code/Exception.jsx":"51c5c4c2f300","components/code/Terminal.jsx":"e07ab448fb1d","components/data/BarChart.jsx":"cf4dfe0b8b26","components/data/Chart.jsx":"aeb1fd697b50","components/data/DonutChart.jsx":"cf6247f1087c","components/data/EmptyState.jsx":"619fd2d2abf4","components/data/KeyValueList.jsx":"7709582f927c","components/data/LineChart.jsx":"e8a80205f537","components/data/Skeleton.jsx":"4e6b3bb84387","components/data/Sparkline.jsx":"5f8f035c3536","components/data/Stat.jsx":"92b9c79825e6","components/data/StatusDot.jsx":"c27dfa6b00e6","components/data/Table.jsx":"4e6bab9bc7d2","components/dates/Calendar.jsx":"f1b923730d26","components/dates/TimePicker.jsx":"162a6cb8cac1","components/display/Accordion.jsx":"589e556b37f1","components/display/AspectRatio.jsx":"d0db5f008a16","components/display/Avatar.jsx":"37c0008a5a85","components/display/Badge.jsx":"e1daa6861c40","components/display/Card.jsx":"084c5d268d76","components/display/Carousel.jsx":"fa6a753aae11","components/display/Collapsible.jsx":"a17980e03445","components/display/Decor.jsx":"807df653c84d","components/display/Direction.jsx":"496b315ce934","components/display/Divider.jsx":"5e45b6ebf9a8","components/display/Item.jsx":"bffcc487f941","components/display/Kbd.jsx":"fe5bf3150fc5","components/display/Link.jsx":"f7b8f65162c7","components/display/Resizable.jsx":"835e6b198a23","components/display/ScrollArea.jsx":"2157e7e04c79","components/display/Separator.jsx":"f2a070d3dd77","components/display/Tag.jsx":"095915c15b87","components/display/Timeline.jsx":"48aaa4b35507","components/display/Toolbar.jsx":"4981f73aea57","components/display/TreeList.jsx":"92ba601cc6d0","components/display/VerdictPill.jsx":"f6e138919134","components/feedback/Alert.jsx":"23a3a58b2897","components/feedback/AlertDialog.jsx":"d04a5f1f65e6","components/feedback/Banner.jsx":"0211d4853a04","components/feedback/ConfirmDialog.jsx":"dd0042f6af61","components/feedback/Dialog.jsx":"03e16a9fb7eb","components/feedback/Loader.jsx":"4fc5ac8c3104","components/feedback/Progress.jsx":"7d111a9a19be","components/feedback/Spinner.jsx":"9a01865b321c","components/feedback/Toast.jsx":"b4e307759cb4","components/feedback/Tooltip.jsx":"a98ab6c33a05","components/files/Attachment.jsx":"99c7c0cb7534","components/files/FileDrop.jsx":"a6f9944b434a","components/files/FileTile.jsx":"9c0daf035340","components/files/FileTypeIcon.jsx":"51ad80d60327","components/finance/PaymentCard.jsx":"0f6e45d12319","components/forms/Button.jsx":"a89119231fcd","components/forms/ButtonGroup.jsx":"07ca6624effb","components/forms/ButtonTile.jsx":"91aa78b7aaee","components/forms/Checkbox.jsx":"11db5a6380e9","components/forms/Combobox.jsx":"59957adf8558","components/forms/Field.jsx":"d319ab2daa7c","components/forms/IconButton.jsx":"c63acd884c4e","components/forms/Input.jsx":"887495e100e1","components/forms/InputGroup.jsx":"9061b1d566d6","components/forms/InputOTP.jsx":"5841fe4d0f6b","components/forms/Label.jsx":"e578f162c6ca","components/forms/NativeSelect.jsx":"c61994657736","components/forms/NumberInput.jsx":"86743c629622","components/forms/Questionnaire.jsx":"07356fec7f02","components/forms/Radio.jsx":"8f8ea67b2fd0","components/forms/Select.jsx":"3c0caf855877","components/forms/Slider.jsx":"a19e75869c62","components/forms/Switch.jsx":"2a49f58c460c","components/forms/Textarea.jsx":"9b0483950409","components/forms/Toggle.jsx":"91244ef71c83","components/icons/Icon.jsx":"b9669855def7","components/marketing/Counter.jsx":"75351126284e","components/marketing/FeatureCard.jsx":"39157520687f","components/marketing/FeatureMatrix.jsx":"4277083f346d","components/marketing/Hero.jsx":"9f4fca22be50","components/marketing/IntegrationGrid.jsx":"3c97e662bc6a","components/marketing/LanguageSwitch.jsx":"098d6ae63256","components/marketing/LegalDocument.jsx":"24baadf131aa","components/marketing/Marquee.jsx":"9941433248aa","components/marketing/PostCard.jsx":"69aee89d59cb","components/marketing/Reveal.jsx":"3a0eed67379d","components/marketing/Section.jsx":"60188ed51ed5","components/marketing/SiteFooter.jsx":"cf4695a2fa03","components/marketing/SiteHeader.jsx":"95d0117aba0f","components/marketing/SiteHeaderTools.jsx":"ad8626b14c76","components/marketing/Stage.jsx":"da9ed101282a","components/marketing/ThemeToggle.jsx":"8de40495dc69","components/marketing/Thread.jsx":"f3f60ffa353c","components/navigation/AccountCard.jsx":"fd7f1562b57a","components/navigation/Breadcrumbs.jsx":"2172bb3cb789","components/navigation/Menubar.jsx":"8602029575d0","components/navigation/NavigationMenu.jsx":"82241c881db7","components/navigation/PageControl.jsx":"d4e5876596f6","components/navigation/Pagination.jsx":"659ea2103f52","components/navigation/SegmentedControl.jsx":"9b3b696dae01","components/navigation/SideNav.jsx":"a6babdca5339","components/navigation/Sidebar.jsx":"220410910ef6","components/navigation/SkipLink.jsx":"bccd54bd3d38","components/navigation/Steps.jsx":"1b1452ca5310","components/navigation/TabBar.jsx":"f58b95a44ceb","components/navigation/Tabs.jsx":"832e3ba4a2ae","components/navigation/TopNav.jsx":"ffd9465ae123","components/overlay/Command.jsx":"3a46021ec555","components/overlay/ContextMenu.jsx":"cb8f270df4a4","components/overlay/Drawer.jsx":"144a23e8ff6f","components/overlay/DropdownMenu.jsx":"4a6e5e2380f9","components/overlay/HoverCard.jsx":"1cf9a5ec434a","components/overlay/Popover.jsx":"cea7646da99c","components/overlay/Portal.jsx":"0f1fdfed26e4","components/overlay/Sheet.jsx":"be6fcb313a0e","components/runtime/glyphs.jsx":"1ed85592066c","components/runtime/runtime.jsx":"a79ba2c34c83"},"inlinedExternals":[],"unexposedExports":[{"name":"archiveGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"arrowRightGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"arrowUpRightGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"banGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"botGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"brainGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"bugGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"checkGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"chevronDownGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"chevronLeftGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"chevronRightGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"chevronUpGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"circleAlertGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"circleCheckGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"circleGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"clockGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"codeGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"computeDiff","sourcePath":"components/code/Diff.jsx"},{"name":"copyGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"cornerUpLeftGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"cssPct","sourcePath":"components/runtime/runtime.jsx"},{"name":"downloadGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"ellipsisGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"escapeLayerContext","sourcePath":"components/overlay/Portal.jsx"},{"name":"externalLinkGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"eyeGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"eyeOffGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"fileGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"fileTextGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"formatTime","sourcePath":"components/ai/Player.jsx"},{"name":"githubGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"globeGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"headerAction","sourcePath":"components/marketing/SiteHeaderTools.jsx"},{"name":"holdMs","sourcePath":"components/runtime/runtime.jsx"},{"name":"imageGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"inertProp","sourcePath":"components/marketing/Marquee.jsx"},{"name":"infoGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"injectButtonCss","sourcePath":"components/forms/Button.jsx"},{"name":"injectEfCss","sourcePath":"components/runtime/runtime.jsx"},{"name":"isElementOfType","sourcePath":"components/runtime/runtime.jsx"},{"name":"keyGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"listTodoGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"loaderCircleGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"logOutGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"menuGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"mergeRefs","sourcePath":"components/runtime/runtime.jsx"},{"name":"micGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"minusGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"monitorGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"moonGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"musicGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"packageGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"panelLeftGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"paperclipGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"pauseGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"playGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"plusGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"prefersReducedMotion","sourcePath":"components/runtime/runtime.jsx"},{"name":"refreshCwGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"renderLink","sourcePath":"components/runtime/runtime.jsx"},{"name":"safeHref","sourcePath":"components/runtime/runtime.jsx"},{"name":"searchGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"sendGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"shieldCheckGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"skipBackGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"skipForwardGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"smartphoneGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"sparklesGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"squareGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"styleRef","sourcePath":"components/runtime/runtime.jsx"},{"name":"styleRefUnder","sourcePath":"components/runtime/runtime.jsx"},{"name":"sunGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"tableGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"tabletGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"terminalGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"thumbsDownGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"thumbsUpGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"triangleAlertGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"uploadGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"useAnchoredStyle","sourcePath":"components/overlay/Portal.jsx"},{"name":"useBusyHold","sourcePath":"components/runtime/runtime.jsx"},{"name":"useEscapeLayer","sourcePath":"components/overlay/Portal.jsx"},{"name":"useFieldProps","sourcePath":"components/forms/Field.jsx"},{"name":"useHydrated","sourcePath":"components/overlay/Portal.jsx"},{"name":"useIsoLayoutEffect","sourcePath":"components/runtime/runtime.jsx"},{"name":"usePresence","sourcePath":"components/runtime/runtime.jsx"},{"name":"useScrollLock","sourcePath":"components/overlay/Portal.jsx"},{"name":"useThemeState","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"userGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"videoGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"volume2Glyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"volumeXGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"wrenchGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"xGlyph","sourcePath":"components/runtime/glyphs.jsx"}]} */
+/* @ds-bundle: {"format":4,"namespace":"EfolusiDesignSystem_4ffc3d","components":[{"name":"AgentRun","sourcePath":"components/ai/AgentRun.jsx"},{"name":"BubbleGroup","sourcePath":"components/ai/Bubble.jsx"},{"name":"Bubble","sourcePath":"components/ai/Bubble.jsx"},{"name":"BubbleContent","sourcePath":"components/ai/Bubble.jsx"},{"name":"BubbleReactions","sourcePath":"components/ai/Bubble.jsx"},{"name":"ChatMessage","sourcePath":"components/ai/ChatMessage.jsx"},{"name":"Citation","sourcePath":"components/ai/Citation.jsx"},{"name":"SourceList","sourcePath":"components/ai/Citation.jsx"},{"name":"Confirmation","sourcePath":"components/ai/Confirmation.jsx"},{"name":"Conversation","sourcePath":"components/ai/Conversation.jsx"},{"name":"DocumentCard","sourcePath":"components/ai/DocumentCard.jsx"},{"name":"FeedbackBar","sourcePath":"components/ai/FeedbackBar.jsx"},{"name":"GeneratedImage","sourcePath":"components/ai/GeneratedImage.jsx"},{"name":"Marker","sourcePath":"components/ai/Marker.jsx"},{"name":"MarkerIcon","sourcePath":"components/ai/Marker.jsx"},{"name":"MarkerContent","sourcePath":"components/ai/Marker.jsx"},{"name":"Message","sourcePath":"components/ai/Message.jsx"},{"name":"MessageGroup","sourcePath":"components/ai/Message.jsx"},{"name":"MessageAvatar","sourcePath":"components/ai/Message.jsx"},{"name":"MessageContent","sourcePath":"components/ai/Message.jsx"},{"name":"MessageHeader","sourcePath":"components/ai/Message.jsx"},{"name":"MessageFooter","sourcePath":"components/ai/Message.jsx"},{"name":"MessageScrollerProvider","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"MessageScroller","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"MessageScrollerViewport","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"MessageScrollerContent","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"MessageScrollerItem","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"MessageScrollerButton","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"ModelSelector","sourcePath":"components/ai/ModelSelector.jsx"},{"name":"Player","sourcePath":"components/ai/Player.jsx"},{"name":"PromptComposer","sourcePath":"components/ai/PromptComposer.jsx"},{"name":"PromptSteps","sourcePath":"components/ai/PromptSteps.jsx"},{"name":"Reasoning","sourcePath":"components/ai/Reasoning.jsx"},{"name":"RichComposer","sourcePath":"components/ai/RichComposer.jsx"},{"name":"Sandbox","sourcePath":"components/ai/Sandbox.jsx"},{"name":"SelectionQuote","sourcePath":"components/ai/SelectionQuote.jsx"},{"name":"SourceCard","sourcePath":"components/ai/SourceCard.jsx"},{"name":"Suggestions","sourcePath":"components/ai/Suggestions.jsx"},{"name":"Task","sourcePath":"components/ai/Task.jsx"},{"name":"Todo","sourcePath":"components/ai/Todo.jsx"},{"name":"ToolCall","sourcePath":"components/ai/ToolCall.jsx"},{"name":"Transcript","sourcePath":"components/ai/Transcript.jsx"},{"name":"UsageMeter","sourcePath":"components/ai/UsageMeter.jsx"},{"name":"WebPreview","sourcePath":"components/ai/WebPreview.jsx"},{"name":"CodeBlock","sourcePath":"components/code/CodeBlock.jsx"},{"name":"Console","sourcePath":"components/code/Console.jsx"},{"name":"CopyField","sourcePath":"components/code/CopyField.jsx"},{"name":"Diff","sourcePath":"components/code/Diff.jsx"},{"name":"EnvList","sourcePath":"components/code/EnvList.jsx"},{"name":"Exception","sourcePath":"components/code/Exception.jsx"},{"name":"Terminal","sourcePath":"components/code/Terminal.jsx"},{"name":"BarChart","sourcePath":"components/data/BarChart.jsx"},{"name":"ChartStyle","sourcePath":"components/data/Chart.jsx"},{"name":"ChartContainer","sourcePath":"components/data/Chart.jsx"},{"name":"ChartTooltip","sourcePath":"components/data/Chart.jsx"},{"name":"ChartTooltipContent","sourcePath":"components/data/Chart.jsx"},{"name":"ChartLegend","sourcePath":"components/data/Chart.jsx"},{"name":"ChartLegendContent","sourcePath":"components/data/Chart.jsx"},{"name":"DonutChart","sourcePath":"components/data/DonutChart.jsx"},{"name":"Empty","sourcePath":"components/data/EmptyState.jsx"},{"name":"EmptyHeader","sourcePath":"components/data/EmptyState.jsx"},{"name":"EmptyMedia","sourcePath":"components/data/EmptyState.jsx"},{"name":"EmptyTitle","sourcePath":"components/data/EmptyState.jsx"},{"name":"EmptyDescription","sourcePath":"components/data/EmptyState.jsx"},{"name":"EmptyContent","sourcePath":"components/data/EmptyState.jsx"},{"name":"KeyValueList","sourcePath":"components/data/KeyValueList.jsx"},{"name":"LineChart","sourcePath":"components/data/LineChart.jsx"},{"name":"Skeleton","sourcePath":"components/data/Skeleton.jsx"},{"name":"Sparkline","sourcePath":"components/data/Sparkline.jsx"},{"name":"Stat","sourcePath":"components/data/Stat.jsx"},{"name":"StatusDot","sourcePath":"components/data/StatusDot.jsx"},{"name":"Table","sourcePath":"components/data/Table.jsx"},{"name":"TableHeader","sourcePath":"components/data/Table.jsx"},{"name":"TableBody","sourcePath":"components/data/Table.jsx"},{"name":"TableFooter","sourcePath":"components/data/Table.jsx"},{"name":"TableRow","sourcePath":"components/data/Table.jsx"},{"name":"TableHead","sourcePath":"components/data/Table.jsx"},{"name":"TableCell","sourcePath":"components/data/Table.jsx"},{"name":"TableCaption","sourcePath":"components/data/Table.jsx"},{"name":"CalendarDayButton","sourcePath":"components/dates/Calendar.jsx"},{"name":"Calendar","sourcePath":"components/dates/Calendar.jsx"},{"name":"TimePicker","sourcePath":"components/dates/TimePicker.jsx"},{"name":"Accordion","sourcePath":"components/display/Accordion.jsx"},{"name":"AccordionItem","sourcePath":"components/display/Accordion.jsx"},{"name":"AccordionTrigger","sourcePath":"components/display/Accordion.jsx"},{"name":"AccordionContent","sourcePath":"components/display/Accordion.jsx"},{"name":"AspectRatio","sourcePath":"components/display/AspectRatio.jsx"},{"name":"Avatar","sourcePath":"components/display/Avatar.jsx"},{"name":"AvatarImage","sourcePath":"components/display/Avatar.jsx"},{"name":"AvatarFallback","sourcePath":"components/display/Avatar.jsx"},{"name":"AvatarBadge","sourcePath":"components/display/Avatar.jsx"},{"name":"AvatarGroup","sourcePath":"components/display/Avatar.jsx"},{"name":"AvatarGroupCount","sourcePath":"components/display/Avatar.jsx"},{"name":"Badge","sourcePath":"components/display/Badge.jsx"},{"name":"CardHeader","sourcePath":"components/display/Card.jsx"},{"name":"CardTitle","sourcePath":"components/display/Card.jsx"},{"name":"CardDescription","sourcePath":"components/display/Card.jsx"},{"name":"CardAction","sourcePath":"components/display/Card.jsx"},{"name":"CardContent","sourcePath":"components/display/Card.jsx"},{"name":"CardFooter","sourcePath":"components/display/Card.jsx"},{"name":"Card","sourcePath":"components/display/Card.jsx"},{"name":"Carousel","sourcePath":"components/display/Carousel.jsx"},{"name":"CarouselContent","sourcePath":"components/display/Carousel.jsx"},{"name":"CarouselItem","sourcePath":"components/display/Carousel.jsx"},{"name":"CarouselPrevious","sourcePath":"components/display/Carousel.jsx"},{"name":"CarouselNext","sourcePath":"components/display/Carousel.jsx"},{"name":"Collapsible","sourcePath":"components/display/Collapsible.jsx"},{"name":"CollapsibleTrigger","sourcePath":"components/display/Collapsible.jsx"},{"name":"CollapsibleContent","sourcePath":"components/display/Collapsible.jsx"},{"name":"Decor","sourcePath":"components/display/Decor.jsx"},{"name":"DirectionProvider","sourcePath":"components/display/Direction.jsx"},{"name":"Divider","sourcePath":"components/display/Divider.jsx"},{"name":"ItemGroup","sourcePath":"components/display/Item.jsx"},{"name":"ItemSeparator","sourcePath":"components/display/Item.jsx"},{"name":"Item","sourcePath":"components/display/Item.jsx"},{"name":"ItemMedia","sourcePath":"components/display/Item.jsx"},{"name":"ItemContent","sourcePath":"components/display/Item.jsx"},{"name":"ItemTitle","sourcePath":"components/display/Item.jsx"},{"name":"ItemDescription","sourcePath":"components/display/Item.jsx"},{"name":"ItemActions","sourcePath":"components/display/Item.jsx"},{"name":"ItemHeader","sourcePath":"components/display/Item.jsx"},{"name":"ItemFooter","sourcePath":"components/display/Item.jsx"},{"name":"Kbd","sourcePath":"components/display/Kbd.jsx"},{"name":"KbdGroup","sourcePath":"components/display/Kbd.jsx"},{"name":"Link","sourcePath":"components/display/Link.jsx"},{"name":"ResizablePanelGroup","sourcePath":"components/display/Resizable.jsx"},{"name":"ResizablePanel","sourcePath":"components/display/Resizable.jsx"},{"name":"ResizableHandle","sourcePath":"components/display/Resizable.jsx"},{"name":"ScrollArea","sourcePath":"components/display/ScrollArea.jsx"},{"name":"ScrollBar","sourcePath":"components/display/ScrollArea.jsx"},{"name":"Separator","sourcePath":"components/display/Separator.jsx"},{"name":"Tag","sourcePath":"components/display/Tag.jsx"},{"name":"Timeline","sourcePath":"components/display/Timeline.jsx"},{"name":"Toolbar","sourcePath":"components/display/Toolbar.jsx"},{"name":"TreeList","sourcePath":"components/display/TreeList.jsx"},{"name":"VerdictPill","sourcePath":"components/display/VerdictPill.jsx"},{"name":"Alert","sourcePath":"components/feedback/Alert.jsx"},{"name":"AlertTitle","sourcePath":"components/feedback/Alert.jsx"},{"name":"AlertDescription","sourcePath":"components/feedback/Alert.jsx"},{"name":"AlertAction","sourcePath":"components/feedback/Alert.jsx"},{"name":"AlertDialog","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogTrigger","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogPortal","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogOverlay","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogContent","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogHeader","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogFooter","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogMedia","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogTitle","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogDescription","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogCancel","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"AlertDialogAction","sourcePath":"components/feedback/AlertDialog.jsx"},{"name":"Banner","sourcePath":"components/feedback/Banner.jsx"},{"name":"ConfirmDialog","sourcePath":"components/feedback/ConfirmDialog.jsx"},{"name":"Dialog","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogTrigger","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogPortal","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogOverlay","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogClose","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogContent","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogHeader","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogFooter","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogTitle","sourcePath":"components/feedback/Dialog.jsx"},{"name":"DialogDescription","sourcePath":"components/feedback/Dialog.jsx"},{"name":"Loader","sourcePath":"components/feedback/Loader.jsx"},{"name":"Progress","sourcePath":"components/feedback/Progress.jsx"},{"name":"Spinner","sourcePath":"components/feedback/Spinner.jsx"},{"name":"Toaster","sourcePath":"components/feedback/Toast.jsx"},{"name":"Tooltip","sourcePath":"components/feedback/Tooltip.jsx"},{"name":"TooltipProvider","sourcePath":"components/feedback/Tooltip.jsx"},{"name":"TooltipTrigger","sourcePath":"components/feedback/Tooltip.jsx"},{"name":"TooltipContent","sourcePath":"components/feedback/Tooltip.jsx"},{"name":"Attachment","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentMedia","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentContent","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentTitle","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentDescription","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentActions","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentAction","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentTrigger","sourcePath":"components/files/Attachment.jsx"},{"name":"AttachmentGroup","sourcePath":"components/files/Attachment.jsx"},{"name":"FileDrop","sourcePath":"components/files/FileDrop.jsx"},{"name":"FileTile","sourcePath":"components/files/FileTile.jsx"},{"name":"FileTypeIcon","sourcePath":"components/files/FileTypeIcon.jsx"},{"name":"PaymentCard","sourcePath":"components/finance/PaymentCard.jsx"},{"name":"Button","sourcePath":"components/forms/Button.jsx"},{"name":"ButtonGroup","sourcePath":"components/forms/ButtonGroup.jsx"},{"name":"ButtonGroupText","sourcePath":"components/forms/ButtonGroup.jsx"},{"name":"ButtonGroupSeparator","sourcePath":"components/forms/ButtonGroup.jsx"},{"name":"ButtonTile","sourcePath":"components/forms/ButtonTile.jsx"},{"name":"ButtonTileGroup","sourcePath":"components/forms/ButtonTile.jsx"},{"name":"Checkbox","sourcePath":"components/forms/Checkbox.jsx"},{"name":"Combobox","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxValue","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxTrigger","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxClear","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxInput","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxContent","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxList","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxItem","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxGroup","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxLabel","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxCollection","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxEmpty","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxSeparator","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxChips","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxChip","sourcePath":"components/forms/Combobox.jsx"},{"name":"ComboboxChipsInput","sourcePath":"components/forms/Combobox.jsx"},{"name":"Field","sourcePath":"components/forms/Field.jsx"},{"name":"FieldSet","sourcePath":"components/forms/Field.jsx"},{"name":"FieldGroup","sourcePath":"components/forms/Field.jsx"},{"name":"FieldContent","sourcePath":"components/forms/Field.jsx"},{"name":"FieldLabel","sourcePath":"components/forms/Field.jsx"},{"name":"FieldTitle","sourcePath":"components/forms/Field.jsx"},{"name":"FieldDescription","sourcePath":"components/forms/Field.jsx"},{"name":"FieldLegend","sourcePath":"components/forms/Field.jsx"},{"name":"FieldSeparator","sourcePath":"components/forms/Field.jsx"},{"name":"FieldError","sourcePath":"components/forms/Field.jsx"},{"name":"IconButton","sourcePath":"components/forms/IconButton.jsx"},{"name":"Input","sourcePath":"components/forms/Input.jsx"},{"name":"InputGroup","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputGroupAddon","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputGroupButton","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputGroupInput","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputGroupTextarea","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputGroupText","sourcePath":"components/forms/InputGroup.jsx"},{"name":"InputOTP","sourcePath":"components/forms/InputOTP.jsx"},{"name":"InputOTPGroup","sourcePath":"components/forms/InputOTP.jsx"},{"name":"InputOTPSlot","sourcePath":"components/forms/InputOTP.jsx"},{"name":"InputOTPSeparator","sourcePath":"components/forms/InputOTP.jsx"},{"name":"Label","sourcePath":"components/forms/Label.jsx"},{"name":"NativeSelect","sourcePath":"components/forms/NativeSelect.jsx"},{"name":"NativeSelectOption","sourcePath":"components/forms/NativeSelect.jsx"},{"name":"NativeSelectOptGroup","sourcePath":"components/forms/NativeSelect.jsx"},{"name":"NumberInput","sourcePath":"components/forms/NumberInput.jsx"},{"name":"Questionnaire","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireProgress","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireItem","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireTitle","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireDescription","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireChoices","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireChoice","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireInput","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireError","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireActions","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnairePrevious","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireSkip","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireNext","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"QuestionnaireSubmit","sourcePath":"components/forms/Questionnaire.jsx"},{"name":"RadioGroup","sourcePath":"components/forms/Radio.jsx"},{"name":"RadioGroupItem","sourcePath":"components/forms/Radio.jsx"},{"name":"Radio","sourcePath":"components/forms/Radio.jsx"},{"name":"Select","sourcePath":"components/forms/Select.jsx"},{"name":"SelectTrigger","sourcePath":"components/forms/Select.jsx"},{"name":"SelectValue","sourcePath":"components/forms/Select.jsx"},{"name":"SelectContent","sourcePath":"components/forms/Select.jsx"},{"name":"SelectGroup","sourcePath":"components/forms/Select.jsx"},{"name":"SelectLabel","sourcePath":"components/forms/Select.jsx"},{"name":"SelectSeparator","sourcePath":"components/forms/Select.jsx"},{"name":"SelectItem","sourcePath":"components/forms/Select.jsx"},{"name":"Slider","sourcePath":"components/forms/Slider.jsx"},{"name":"Switch","sourcePath":"components/forms/Switch.jsx"},{"name":"Textarea","sourcePath":"components/forms/Textarea.jsx"},{"name":"Toggle","sourcePath":"components/forms/Toggle.jsx"},{"name":"ToggleGroup","sourcePath":"components/forms/Toggle.jsx"},{"name":"ToggleGroupItem","sourcePath":"components/forms/Toggle.jsx"},{"name":"Icon","sourcePath":"components/icons/Icon.jsx"},{"name":"Counter","sourcePath":"components/marketing/Counter.jsx"},{"name":"FeatureGrid","sourcePath":"components/marketing/FeatureCard.jsx"},{"name":"FeatureCard","sourcePath":"components/marketing/FeatureCard.jsx"},{"name":"FeatureMatrix","sourcePath":"components/marketing/FeatureMatrix.jsx"},{"name":"Hero","sourcePath":"components/marketing/Hero.jsx"},{"name":"HeroAccent","sourcePath":"components/marketing/Hero.jsx"},{"name":"IntegrationGrid","sourcePath":"components/marketing/IntegrationGrid.jsx"},{"name":"LanguageSwitch","sourcePath":"components/marketing/LanguageSwitch.jsx"},{"name":"LegalDocument","sourcePath":"components/marketing/LegalDocument.jsx"},{"name":"Marquee","sourcePath":"components/marketing/Marquee.jsx"},{"name":"PostCard","sourcePath":"components/marketing/PostCard.jsx"},{"name":"Reveal","sourcePath":"components/marketing/Reveal.jsx"},{"name":"Section","sourcePath":"components/marketing/Section.jsx"},{"name":"SectionHead","sourcePath":"components/marketing/Section.jsx"},{"name":"SiteFooter","sourcePath":"components/marketing/SiteFooter.jsx"},{"name":"SiteHeader","sourcePath":"components/marketing/SiteHeader.jsx"},{"name":"SiteHeaderTools","sourcePath":"components/marketing/SiteHeaderTools.jsx"},{"name":"Stage","sourcePath":"components/marketing/Stage.jsx"},{"name":"ThemeToggle","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"Thread","sourcePath":"components/marketing/Thread.jsx"},{"name":"ThreadMessage","sourcePath":"components/marketing/Thread.jsx"},{"name":"AccountCard","sourcePath":"components/navigation/AccountCard.jsx"},{"name":"Breadcrumb","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbList","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbItem","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbLink","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbPage","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbSeparator","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"BreadcrumbEllipsis","sourcePath":"components/navigation/Breadcrumbs.jsx"},{"name":"Menubar","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarMenu","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarTrigger","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarContent","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarPortal","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarGroup","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarRadioGroup","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarLabel","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarSeparator","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarShortcut","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarItem","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarCheckboxItem","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarRadioItem","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarSub","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarSubTrigger","sourcePath":"components/navigation/Menubar.jsx"},{"name":"MenubarSubContent","sourcePath":"components/navigation/Menubar.jsx"},{"name":"NavigationMenu","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuList","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuItem","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuTrigger","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuContent","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuLink","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuIndicator","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"NavigationMenuViewport","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"PageControl","sourcePath":"components/navigation/PageControl.jsx"},{"name":"Pagination","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationContent","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationItem","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationLink","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationPrevious","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationNext","sourcePath":"components/navigation/Pagination.jsx"},{"name":"PaginationEllipsis","sourcePath":"components/navigation/Pagination.jsx"},{"name":"SegmentedControl","sourcePath":"components/navigation/SegmentedControl.jsx"},{"name":"SideNav","sourcePath":"components/navigation/SideNav.jsx"},{"name":"SidebarProvider","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"Sidebar","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarTrigger","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarRail","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarInset","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarHeader","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarFooter","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarContent","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarGroup","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarGroupContent","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenu","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuItem","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuSub","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuSubItem","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarInput","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarSeparator","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarGroupLabel","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarGroupAction","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuButton","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuAction","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuBadge","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuSubButton","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SidebarMenuSkeleton","sourcePath":"components/navigation/Sidebar.jsx"},{"name":"SkipLink","sourcePath":"components/navigation/SkipLink.jsx"},{"name":"Steps","sourcePath":"components/navigation/Steps.jsx"},{"name":"TabBar","sourcePath":"components/navigation/TabBar.jsx"},{"name":"Tabs","sourcePath":"components/navigation/Tabs.jsx"},{"name":"TabsList","sourcePath":"components/navigation/Tabs.jsx"},{"name":"TabsTrigger","sourcePath":"components/navigation/Tabs.jsx"},{"name":"TabsContent","sourcePath":"components/navigation/Tabs.jsx"},{"name":"TopNav","sourcePath":"components/navigation/TopNav.jsx"},{"name":"Command","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandDialog","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandInput","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandList","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandEmpty","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandGroup","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandItem","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandShortcut","sourcePath":"components/overlay/Command.jsx"},{"name":"CommandSeparator","sourcePath":"components/overlay/Command.jsx"},{"name":"ContextMenu","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuTrigger","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuPortal","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuContent","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuGroup","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuLabel","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuSeparator","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuShortcut","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuItem","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuCheckboxItem","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuRadioGroup","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuRadioItem","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuSub","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuSubTrigger","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"ContextMenuSubContent","sourcePath":"components/overlay/ContextMenu.jsx"},{"name":"Drawer","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerTrigger","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerPortal","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerClose","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerOverlay","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerContent","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerHeader","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerFooter","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerTitle","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DrawerDescription","sourcePath":"components/overlay/Drawer.jsx"},{"name":"DropdownMenu","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuTrigger","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuPortal","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuContent","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuGroup","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuLabel","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuSeparator","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuShortcut","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuItem","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuCheckboxItem","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuRadioGroup","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuRadioItem","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuSub","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuSubTrigger","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"DropdownMenuSubContent","sourcePath":"components/overlay/DropdownMenu.jsx"},{"name":"HoverCard","sourcePath":"components/overlay/HoverCard.jsx"},{"name":"HoverCardTrigger","sourcePath":"components/overlay/HoverCard.jsx"},{"name":"HoverCardContent","sourcePath":"components/overlay/HoverCard.jsx"},{"name":"Popover","sourcePath":"components/overlay/Popover.jsx"},{"name":"PopoverTrigger","sourcePath":"components/overlay/Popover.jsx"},{"name":"PopoverContent","sourcePath":"components/overlay/Popover.jsx"},{"name":"PopoverHeader","sourcePath":"components/overlay/Popover.jsx"},{"name":"PopoverTitle","sourcePath":"components/overlay/Popover.jsx"},{"name":"PopoverDescription","sourcePath":"components/overlay/Popover.jsx"},{"name":"Portal","sourcePath":"components/overlay/Portal.jsx"},{"name":"Sheet","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetTrigger","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetClose","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetContent","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetHeader","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetFooter","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetTitle","sourcePath":"components/overlay/Sheet.jsx"},{"name":"SheetDescription","sourcePath":"components/overlay/Sheet.jsx"}],"publicHelpers":[{"name":"markerVariants","sourcePath":"components/ai/Marker.jsx"},{"name":"useMessageScroller","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"useMessageScrollerVisibility","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"useMessageScrollerScrollable","sourcePath":"components/ai/MessageScroller.jsx"},{"name":"useChart","sourcePath":"components/data/Chart.jsx"},{"name":"badgeVariants","sourcePath":"components/display/Badge.jsx"},{"name":"useDirection","sourcePath":"components/display/Direction.jsx"},{"name":"toast","sourcePath":"components/feedback/Toast.jsx"},{"name":"buttonVariants","sourcePath":"components/forms/Button.jsx"},{"name":"buttonGroupVariants","sourcePath":"components/forms/ButtonGroup.jsx"},{"name":"useComboboxAnchor","sourcePath":"components/forms/Combobox.jsx"},{"name":"toggleVariants","sourcePath":"components/forms/Toggle.jsx"},{"name":"parseLegalInline","sourcePath":"components/marketing/LegalDocument.jsx"},{"name":"readThemePreference","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"resolveTheme","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"writeThemeCookie","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"writeThemePreference","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"applyTheme","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"swapTheme","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"themeInitScript","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"navigationMenuTriggerStyle","sourcePath":"components/navigation/NavigationMenu.jsx"},{"name":"useSidebar","sourcePath":"components/navigation/Sidebar.jsx"}],"sourceHashes":{"components/ai/AgentRun.jsx":"dcf2a70e7f79","components/ai/Bubble.jsx":"9532259df4c5","components/ai/ChatMessage.jsx":"b0b44f712364","components/ai/Citation.jsx":"b27a20c955c9","components/ai/Confirmation.jsx":"5f46ccde3da7","components/ai/Conversation.jsx":"347599d5fb11","components/ai/DocumentCard.jsx":"f00d1fa49617","components/ai/FeedbackBar.jsx":"33cbf0e95af3","components/ai/GeneratedImage.jsx":"99be72e37ebc","components/ai/Marker.jsx":"3ba9d3210f99","components/ai/Message.jsx":"7551262b2699","components/ai/MessageScroller.jsx":"21345f27eb55","components/ai/ModelSelector.jsx":"82173eab1568","components/ai/Player.jsx":"9d0d746d2eb2","components/ai/PromptComposer.jsx":"d78abf1aba6b","components/ai/PromptSteps.jsx":"3e1ed5600691","components/ai/Reasoning.jsx":"2fdc1673e9d4","components/ai/RichComposer.jsx":"d50a6ef3a36d","components/ai/Sandbox.jsx":"deb766730f67","components/ai/SelectionQuote.jsx":"00bf6c7bc4ac","components/ai/SourceCard.jsx":"3b65e1351fac","components/ai/Suggestions.jsx":"c1e40348bd47","components/ai/Task.jsx":"973820c75d78","components/ai/Todo.jsx":"6e1372c56881","components/ai/ToolCall.jsx":"97e405f0020b","components/ai/Transcript.jsx":"4617057c4b14","components/ai/UsageMeter.jsx":"00fdc6404e5d","components/ai/WebPreview.jsx":"d235d33fb4a4","components/code/CodeBlock.jsx":"078b57e72768","components/code/Console.jsx":"10b3122a1259","components/code/CopyField.jsx":"4a5b25f71743","components/code/Diff.jsx":"2632a29e705b","components/code/EnvList.jsx":"7d0df022b37f","components/code/Exception.jsx":"51c5c4c2f300","components/code/Terminal.jsx":"e07ab448fb1d","components/data/BarChart.jsx":"cf4dfe0b8b26","components/data/Chart.jsx":"aeb1fd697b50","components/data/DonutChart.jsx":"cf6247f1087c","components/data/EmptyState.jsx":"619fd2d2abf4","components/data/KeyValueList.jsx":"7709582f927c","components/data/LineChart.jsx":"e8a80205f537","components/data/Skeleton.jsx":"4e6b3bb84387","components/data/Sparkline.jsx":"5f8f035c3536","components/data/Stat.jsx":"92b9c79825e6","components/data/StatusDot.jsx":"09ffcb2a851f","components/data/Table.jsx":"4e6bab9bc7d2","components/dates/Calendar.jsx":"f1b923730d26","components/dates/TimePicker.jsx":"162a6cb8cac1","components/display/Accordion.jsx":"589e556b37f1","components/display/AspectRatio.jsx":"d0db5f008a16","components/display/Avatar.jsx":"37c0008a5a85","components/display/Badge.jsx":"e1daa6861c40","components/display/Card.jsx":"084c5d268d76","components/display/Carousel.jsx":"fa6a753aae11","components/display/Collapsible.jsx":"a17980e03445","components/display/Decor.jsx":"807df653c84d","components/display/Direction.jsx":"496b315ce934","components/display/Divider.jsx":"5e45b6ebf9a8","components/display/Item.jsx":"bffcc487f941","components/display/Kbd.jsx":"fe5bf3150fc5","components/display/Link.jsx":"f7b8f65162c7","components/display/Resizable.jsx":"835e6b198a23","components/display/ScrollArea.jsx":"2157e7e04c79","components/display/Separator.jsx":"f2a070d3dd77","components/display/Tag.jsx":"095915c15b87","components/display/Timeline.jsx":"48aaa4b35507","components/display/Toolbar.jsx":"4981f73aea57","components/display/TreeList.jsx":"92ba601cc6d0","components/display/VerdictPill.jsx":"f6e138919134","components/feedback/Alert.jsx":"23a3a58b2897","components/feedback/AlertDialog.jsx":"d04a5f1f65e6","components/feedback/Banner.jsx":"0211d4853a04","components/feedback/ConfirmDialog.jsx":"dd0042f6af61","components/feedback/Dialog.jsx":"03e16a9fb7eb","components/feedback/Loader.jsx":"aa8881b6bcbe","components/feedback/Progress.jsx":"7d111a9a19be","components/feedback/Spinner.jsx":"9a01865b321c","components/feedback/Toast.jsx":"1dc0ddc1af6e","components/feedback/Tooltip.jsx":"a98ab6c33a05","components/files/Attachment.jsx":"99c7c0cb7534","components/files/FileDrop.jsx":"a6f9944b434a","components/files/FileTile.jsx":"9c0daf035340","components/files/FileTypeIcon.jsx":"51ad80d60327","components/finance/PaymentCard.jsx":"b0115aac65cc","components/forms/Button.jsx":"a89119231fcd","components/forms/ButtonGroup.jsx":"07ca6624effb","components/forms/ButtonTile.jsx":"91aa78b7aaee","components/forms/Checkbox.jsx":"11db5a6380e9","components/forms/Combobox.jsx":"59957adf8558","components/forms/Field.jsx":"d319ab2daa7c","components/forms/IconButton.jsx":"c63acd884c4e","components/forms/Input.jsx":"887495e100e1","components/forms/InputGroup.jsx":"9061b1d566d6","components/forms/InputOTP.jsx":"5841fe4d0f6b","components/forms/Label.jsx":"e578f162c6ca","components/forms/NativeSelect.jsx":"c61994657736","components/forms/NumberInput.jsx":"86743c629622","components/forms/Questionnaire.jsx":"07356fec7f02","components/forms/Radio.jsx":"8f8ea67b2fd0","components/forms/Select.jsx":"3c0caf855877","components/forms/Slider.jsx":"a19e75869c62","components/forms/Switch.jsx":"2a49f58c460c","components/forms/Textarea.jsx":"9b0483950409","components/forms/Toggle.jsx":"91244ef71c83","components/icons/Icon.jsx":"b02ebbac8267","components/marketing/Counter.jsx":"75351126284e","components/marketing/FeatureCard.jsx":"39157520687f","components/marketing/FeatureMatrix.jsx":"4277083f346d","components/marketing/Hero.jsx":"9f4fca22be50","components/marketing/IntegrationGrid.jsx":"3c97e662bc6a","components/marketing/LanguageSwitch.jsx":"098d6ae63256","components/marketing/LegalDocument.jsx":"24baadf131aa","components/marketing/Marquee.jsx":"9941433248aa","components/marketing/PostCard.jsx":"69aee89d59cb","components/marketing/Reveal.jsx":"3a0eed67379d","components/marketing/Section.jsx":"60188ed51ed5","components/marketing/SiteFooter.jsx":"cf4695a2fa03","components/marketing/SiteHeader.jsx":"9e5a080e47f7","components/marketing/SiteHeaderTools.jsx":"ad8626b14c76","components/marketing/Stage.jsx":"da9ed101282a","components/marketing/ThemeToggle.jsx":"8de40495dc69","components/marketing/Thread.jsx":"f3f60ffa353c","components/navigation/AccountCard.jsx":"fd7f1562b57a","components/navigation/Breadcrumbs.jsx":"2172bb3cb789","components/navigation/Menubar.jsx":"8602029575d0","components/navigation/NavigationMenu.jsx":"44471cbe30ae","components/navigation/PageControl.jsx":"d4e5876596f6","components/navigation/Pagination.jsx":"659ea2103f52","components/navigation/SegmentedControl.jsx":"9b3b696dae01","components/navigation/SideNav.jsx":"cda63449cb32","components/navigation/Sidebar.jsx":"220410910ef6","components/navigation/SkipLink.jsx":"bccd54bd3d38","components/navigation/Steps.jsx":"1b1452ca5310","components/navigation/TabBar.jsx":"f58b95a44ceb","components/navigation/Tabs.jsx":"832e3ba4a2ae","components/navigation/TopNav.jsx":"ffd9465ae123","components/overlay/Command.jsx":"3a46021ec555","components/overlay/ContextMenu.jsx":"0bcb31cbd52c","components/overlay/Drawer.jsx":"144a23e8ff6f","components/overlay/DropdownMenu.jsx":"33bf69c4c5df","components/overlay/HoverCard.jsx":"1cf9a5ec434a","components/overlay/Popover.jsx":"cea7646da99c","components/overlay/Portal.jsx":"0f1fdfed26e4","components/overlay/Sheet.jsx":"be6fcb313a0e","components/runtime/glyphs.jsx":"1ed85592066c","components/runtime/runtime.jsx":"2ec2088c879e"},"inlinedExternals":[],"unexposedExports":[{"name":"archiveGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"arrowRightGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"arrowUpRightGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"banGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"botGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"brainGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"bugGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"checkGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"chevronDownGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"chevronLeftGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"chevronRightGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"chevronUpGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"circleAlertGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"circleCheckGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"circleGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"clockGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"codeGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"computeDiff","sourcePath":"components/code/Diff.jsx"},{"name":"copyGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"cornerUpLeftGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"cssPct","sourcePath":"components/runtime/runtime.jsx"},{"name":"downloadGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"ellipsisGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"escapeLayerContext","sourcePath":"components/overlay/Portal.jsx"},{"name":"externalLinkGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"eyeGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"eyeOffGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"fileGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"fileTextGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"formatTime","sourcePath":"components/ai/Player.jsx"},{"name":"githubGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"globeGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"headerAction","sourcePath":"components/marketing/SiteHeaderTools.jsx"},{"name":"holdMs","sourcePath":"components/runtime/runtime.jsx"},{"name":"imageGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"inertProp","sourcePath":"components/marketing/Marquee.jsx"},{"name":"infoGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"injectButtonCss","sourcePath":"components/forms/Button.jsx"},{"name":"injectEfCss","sourcePath":"components/runtime/runtime.jsx"},{"name":"isElementOfType","sourcePath":"components/runtime/runtime.jsx"},{"name":"keyGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"listTodoGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"loaderCircleGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"logOutGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"menuGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"menuLink","sourcePath":"components/runtime/runtime.jsx"},{"name":"mergeRefs","sourcePath":"components/runtime/runtime.jsx"},{"name":"micGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"minusGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"monitorGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"moonGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"musicGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"openingItem","sourcePath":"components/runtime/runtime.jsx"},{"name":"opensElsewhere","sourcePath":"components/runtime/runtime.jsx"},{"name":"packageGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"panelLeftGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"paperclipGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"pauseGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"playGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"plusGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"prefersReducedMotion","sourcePath":"components/runtime/runtime.jsx"},{"name":"refreshCwGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"renderLink","sourcePath":"components/runtime/runtime.jsx"},{"name":"safeHref","sourcePath":"components/runtime/runtime.jsx"},{"name":"searchGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"sendGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"shieldCheckGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"skipBackGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"skipForwardGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"smartphoneGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"sparklesGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"squareGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"styleRef","sourcePath":"components/runtime/runtime.jsx"},{"name":"styleRefUnder","sourcePath":"components/runtime/runtime.jsx"},{"name":"sunGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"tableGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"tabletGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"terminalGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"thumbsDownGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"thumbsUpGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"triangleAlertGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"uploadGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"useAnchoredStyle","sourcePath":"components/overlay/Portal.jsx"},{"name":"useBusyHold","sourcePath":"components/runtime/runtime.jsx"},{"name":"useEscapeLayer","sourcePath":"components/overlay/Portal.jsx"},{"name":"useFieldProps","sourcePath":"components/forms/Field.jsx"},{"name":"useHydrated","sourcePath":"components/overlay/Portal.jsx"},{"name":"useIsoLayoutEffect","sourcePath":"components/runtime/runtime.jsx"},{"name":"usePresence","sourcePath":"components/runtime/runtime.jsx"},{"name":"useScrollLock","sourcePath":"components/overlay/Portal.jsx"},{"name":"useThemeState","sourcePath":"components/marketing/ThemeToggle.jsx"},{"name":"userGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"videoGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"volume2Glyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"volumeXGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"wrenchGlyph","sourcePath":"components/runtime/glyphs.jsx"},{"name":"xGlyph","sourcePath":"components/runtime/glyphs.jsx"}]} */
 
 (() => {
 
@@ -91,6 +91,8 @@ const _cache = {};
 // One request per glyph: instances mounting together share the in-flight fetch.
 const _inflight = {};
 function base() {
+  // A retry can run after the page it was for is gone (a test environment that was torn down).
+  if (typeof window === 'undefined') return '';
   if (window.__efBase !== undefined) return window.__efBase;
   const s = [...document.querySelectorAll('script')].find(el => el.src && el.src.includes('_ds_bundle.js'));
   window.__efBase = s ? s.src.slice(0, s.src.indexOf('_ds_bundle.js')) : '';
@@ -180,8 +182,9 @@ function Icon({
         delete _inflight[name];
       });
     }
+    // React reads window when it schedules the update, so a glyph that arrives after the page is gone is dropped.
     _inflight[name].then(t => {
-      if (live) setSvg(t);
+      if (live && typeof window !== 'undefined') setSvg(t);
     });
     return () => {
       live = false;
@@ -735,6 +738,48 @@ function safeHref(value, {
   if (scheme && !SAFE_SCHEMES.includes(scheme[1].toLowerCase()) && !(tel && scheme[1].toLowerCase() === 'tel')) return undefined;
   return href;
 }
+/** The item a menu opens on: the first checked one (a checkbox or radio item), else the first. Lowercase: internal. */
+function openingItem(items) {
+  return items.find(item => item.getAttribute('aria-checked') === 'true') ?? items[0];
+}
+/**
+ * True when the browser opens the link of this press elsewhere (Cmd, Ctrl, Shift or Alt, or the middle button). The page stays as it is, so a
+ * link row then calls neither `onSelect` nor `onChange`: a router that cancels the press there would cancel the new tab. Lowercase: internal.
+ */
+function opensElsewhere(event) {
+  return event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button === 1;
+}
+/**
+ * The attributes of a menu row that is a link (`href` on DropdownMenuItem and ContextMenuItem). Enter follows an anchor by itself; Space is
+ * added, so the row answers like every other menu row. An `<a>` has no `disabled`: a disabled row, and one whose address `safeHref`
+ * refused, has no href and says aria-disabled, and `dead` tells the row to skip it. Lowercase: internal.
+ */
+function menuLink({
+  href,
+  target,
+  rel,
+  onKeyDown,
+  'aria-disabled': ariaDisabled
+}, disabled) {
+  const address = disabled ? undefined : safeHref(href, {
+    tel: true
+  });
+  const dead = address === undefined;
+  return {
+    dead,
+    link: {
+      href: address,
+      rel: target === '_blank' && rel === undefined ? 'noopener' : rel,
+      'aria-disabled': dead || ariaDisabled,
+      onKeyDown: event => {
+        onKeyDown?.(event);
+        if (event.defaultPrevented || event.key !== ' ') return;
+        event.preventDefault();
+        event.currentTarget.click();
+      }
+    }
+  };
+}
 /**
  * The CSS kill-switch cannot reach JS-driven motion — rAF count-ups and
  * scrollTo({behavior:'smooth'}) — so those call sites ask here. Lowercase: internal.
@@ -853,7 +898,7 @@ function mergeRefs(...refs) {
 function renderLink(linkComponent, props, ...children) {
   return React.createElement(props.href === undefined ? 'a' : linkComponent || 'a', props, ...children);
 }
-Object.assign(__ds_scope, { injectEfCss, cssPct, styleRef, styleRefUnder, useIsoLayoutEffect, isElementOfType, safeHref, prefersReducedMotion, usePresence, holdMs, useBusyHold, mergeRefs, renderLink });
+Object.assign(__ds_scope, { injectEfCss, cssPct, styleRef, styleRefUnder, useIsoLayoutEffect, isElementOfType, safeHref, openingItem, opensElsewhere, menuLink, prefersReducedMotion, usePresence, holdMs, useBusyHold, mergeRefs, renderLink });
 })(); } catch (e) { __ds_ns.__errors.push({ path: "components/runtime/runtime.jsx", error: String((e && e.message) || e) }); }
 
 // components/ai/AgentRun.jsx
@@ -1641,7 +1686,7 @@ const CSS = `
 .ef-genimg__scrim--top{top:0;height:34%;background:linear-gradient(to bottom,var(--media-scrim),transparent)}
 .ef-genimg__prompt{position:absolute;top:13px;inset-inline:16px;font-size:var(--text-sm);font-weight:var(--weight-semibold);color:var(--text-primary);z-index:2}
 .ef-genimg--busy .ef-genimg__prompt,.ef-genimg--complete .ef-genimg__prompt{color:var(--text-on-media)}
-.ef-genimg__status{position:absolute;inset-inline-start:16px;bottom:13px;font-size:var(--text-sm);color:var(--text-on-media-muted);z-index:2;animation:ef-genimg-status-pulse 1.6s ease-in-out infinite}
+.ef-genimg__status{position:absolute;inset-inline-start:16px;bottom:13px;font-size:var(--text-sm);color:var(--text-on-media-muted);z-index:2;animation:ef-genimg-status-pulse var(--dur-loop-slow) ease-in-out infinite}
 @keyframes ef-genimg-status-pulse{0%,100%{opacity:var(--ef-pulse-floor)}50%{opacity:1}}
 .ef-genimg__center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-3);color:var(--text-muted);font-size:var(--text-sm);z-index:2;padding:var(--space-5);text-align:center}
 .ef-genimg__actions{position:absolute;top:9px;inset-inline-end:9px;display:flex;gap:var(--space-0-5);z-index:3;transition:opacity var(--dur-fast) var(--ease-enter)}
@@ -3398,7 +3443,7 @@ const CSS = `
 .ef-toolcall--danger{border-color:var(--danger-300,var(--danger-600))}
 .ef-toolcall__head{display:flex;align-items:center;gap:var(--space-2);width:100%;padding:var(--space-2) var(--space-3);border:none;background:none;cursor:pointer;text-align:start;font-family:var(--font-mono);font-size:var(--text-sm);color:var(--text-primary);transition:background-color var(--dur-fast) var(--ease-enter)}
 .ef-toolcall__head:focus-visible{outline:none;box-shadow:var(--focus-ring)}
-.ef-toolcall--pending .ef-toolcall__head{animation:ef-toolcall-pulse 1.4s var(--ease-enter) infinite}
+.ef-toolcall--pending .ef-toolcall__head{animation:ef-toolcall-pulse var(--dur-loop) var(--ease-enter) infinite}
 @keyframes ef-toolcall-pulse{0%,100%{opacity:1}50%{opacity:var(--ef-pulse-floor)}}
 .ef-toolcall__icon{display:inline-flex;color:var(--text-muted)}
 .ef-toolcall__verb{color:var(--text-muted);font-family:var(--font-sans);font-size:var(--text-sm)}
@@ -5555,7 +5600,7 @@ const CSS = `
 .ef-status--neutral .ef-status__dot{background:var(--sand-400)}
 .ef-status__sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 @keyframes ef-status-pulse{0%{box-shadow:0 0 0 0 currentColor;opacity:.5}100%{box-shadow:0 0 0 6px currentColor;opacity:0}}
-.ef-status--pulse .ef-status__dot::after{content:'';position:absolute;inset:0;border-radius:var(--radius-full);animation:ef-status-pulse 1.6s var(--ease-enter) infinite}
+.ef-status--pulse .ef-status__dot::after{content:'';position:absolute;inset:0;border-radius:var(--radius-full);animation:ef-status-pulse var(--dur-loop-slow) var(--ease-enter) infinite}
 .ef-status--success .ef-status__dot::after{color:var(--status-success-text)}
 .ef-status--warning .ef-status__dot::after{color:var(--status-warning-text)}
 .ef-status--danger .ef-status__dot::after{color:var(--status-danger-text)}
@@ -7744,16 +7789,16 @@ try { (() => {
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 const CSS = `
 .ef-loader{display:inline-flex;align-items:baseline;font-family:var(--font-sans);font-size:var(--text-md);color:var(--text-muted)}
-.ef-loader--pulse{animation:ef-loader-pulse var(--ef-loader-dur,1.4s) ease-in-out infinite both}
+.ef-loader--pulse{animation:ef-loader-pulse var(--ef-loader-dur,var(--dur-loop)) ease-in-out infinite both}
 @keyframes ef-loader-pulse{0%,100%{opacity:var(--ef-pulse-floor)}50%{opacity:1}}
 .ef-loader--shimmer{background:linear-gradient(90deg,color-mix(in oklab,currentColor 40%,transparent) 0%,color-mix(in oklab,currentColor 40%,transparent) 35%,currentColor 50%,color-mix(in oklab,currentColor 40%,transparent) 65%,color-mix(in oklab,currentColor 40%,transparent) 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:ef-loader-shimmer var(--ef-loader-dur,2.2s) linear infinite}
 @keyframes ef-loader-shimmer{0%{background-position:100% 0}100%{background-position:-100% 0}}
 @media (prefers-reduced-motion:reduce){.ef-loader--shimmer{background:none;-webkit-text-fill-color:currentColor;animation:ef-loader-pulse var(--ef-loader-dur,var(--dur-loop-slow)) var(--ease-standard) infinite both}}
 @media (forced-colors:active){.ef-loader--shimmer{background:none;-webkit-text-fill-color:currentColor}}
 .ef-loader__dots{margin-inline-start:var(--space-0-5);display:inline-flex;-webkit-text-fill-color:currentColor}
-.ef-loader__dots span{animation:ef-loader-dot var(--ef-loader-dur,1.4s) ease-in-out infinite both}
-.ef-loader__dots span:nth-child(2){animation-delay:calc(var(--ef-loader-dur,1.4s)*.14)}
-.ef-loader__dots span:nth-child(3){animation-delay:calc(var(--ef-loader-dur,1.4s)*.28)}
+.ef-loader__dots span{animation:ef-loader-dot var(--ef-loader-dur,var(--dur-loop)) ease-in-out infinite both}
+.ef-loader__dots span:nth-child(2){animation-delay:calc(var(--ef-loader-dur,var(--dur-loop))*.14)}
+.ef-loader__dots span:nth-child(3){animation-delay:calc(var(--ef-loader-dur,var(--dur-loop))*.28)}
 @keyframes ef-loader-dot{0%,80%,100%{opacity:0}40%{opacity:1}}
 `;
 function Loader({
@@ -8173,7 +8218,7 @@ const CSS = `
 .ef-paycard__ring--a{width:220px;height:220px;inset-inline-end:-70px;top:-70px}
 .ef-paycard__ring--b{width:220px;height:220px;inset-inline-end:-40px;top:-110px}
 .ef-paycard__top{display:flex;align-items:center}
-.ef-paycard__network{font-family:var(--font-display);font-weight:680;letter-spacing:-0.02em;font-size:var(--text-lg)}
+.ef-paycard__network{font-family:var(--font-display);font-weight:680;letter-spacing:var(--tracking-display);font-size:var(--text-lg)}
 .ef-paycard__frozen{margin-inline-start:auto;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
 .ef-paycard__chip-row{margin-top:var(--space-4)}
 .ef-paycard__chip,.ef-paycard__lbl,.ef-paycard__val{display:block}
@@ -14862,6 +14907,10 @@ const CSS = `
 .ef-navigation-menu__indicator{position:absolute;inset-block-start:calc(100% - 3px);z-index:calc(var(--z-dropdown) + 1);display:flex;height:9px;align-items:flex-end;justify-content:center;pointer-events:none;transition:inset-inline-start var(--dur-base) var(--ease-enter),width var(--dur-base) var(--ease-enter)}
 .ef-navigation-menu__indicator-mark{width:9px;height:9px;transform:translateY(55%) rotate(45deg);border:1px solid var(--border-default);border-inline-end:0;border-block-end:0;border-radius:var(--radius-xs) 0 0;background:var(--surface-card)}
 @keyframes ef-navigation-menu-in{from{opacity:0;transform:translateY(-4px)}}@keyframes ef-navigation-menu-viewport{from{opacity:0;transform:scale(var(--motion-enter-scale-lg))}}
+@keyframes ef-navigation-menu-out{to{opacity:0;transform:translateY(-4px)}}@keyframes ef-navigation-menu-viewport-out{to{opacity:0;transform:scale(var(--motion-enter-scale-lg))}}
+/* Closing the menu plays the enter backwards, one step shorter. Moving from one panel to the next is no exit: the first goes at once. */
+.ef-navigation-menu__content[data-state="closed"],.ef-navigation-menu__viewport[data-state="closed"]{animation:ef-reduce-fade-out var(--dur-fast) var(--ease-exit) forwards;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){.ef-navigation-menu__content[data-state="closed"]{animation:ef-navigation-menu-out var(--dur-fast) var(--ease-exit) forwards}.ef-navigation-menu__viewport[data-state="closed"]{animation:ef-navigation-menu-viewport-out var(--dur-fast) var(--ease-exit) forwards}}
 /* coarse pointers get the 44px touch target, like form controls do through --control-h-* */
 @media (pointer:coarse){.ef-navigation-menu__trigger{height:var(--tap-min)}.ef-navigation-menu__link{min-height:var(--tap-min)}}
 /* Reduced motion: nothing moves or resizes; the end state is shown at once. */
@@ -14907,6 +14956,16 @@ const NavigationMenu = React.forwardRef(function NavigationMenu({
   const timerRef = React.useRef(null);
   const pendingFocusRef = React.useRef(null);
   const value = controlled === undefined ? internal : controlled;
+  // The panel that is on screen: the open one, or the last open one while its exit runs. leavingRef is the node whose exit is waited for:
+  // the viewport, or the panel itself without one.
+  const [lastValue, setLastValue] = React.useState(value);
+  if (value && value !== lastValue) setLastValue(value);
+  const leavingRef = React.useRef(null);
+  const {
+    present,
+    state
+  } = __ds_scope.usePresence(!!value, leavingRef);
+  const shownValue = value || (present ? lastValue : '');
   const setValue = React.useCallback(next => {
     if (controlled === undefined) setInternal(next);
     onValueChange?.(next);
@@ -14954,6 +15013,9 @@ const NavigationMenu = React.forwardRef(function NavigationMenu({
   }, []);
   const context = React.useMemo(() => ({
     value,
+    shownValue,
+    state,
+    leavingRef,
     setValue,
     viewport,
     viewportNode,
@@ -14968,7 +15030,7 @@ const NavigationMenu = React.forwardRef(function NavigationMenu({
     indicator,
     updateIndicator,
     pendingFocusRef
-  }), [value, setValue, viewport, viewportNode, openItem, moveTrigger, focusTrigger, direction, orientation, tabStop, indicator, updateIndicator]);
+  }), [value, shownValue, state, setValue, viewport, viewportNode, openItem, moveTrigger, focusTrigger, direction, orientation, tabStop, indicator, updateIndicator]);
   return /*#__PURE__*/React.createElement(NavigationRootContext.Provider, {
     value: context
   }, /*#__PURE__*/React.createElement("nav", _extends({}, props, {
@@ -15081,6 +15143,7 @@ const NavigationMenuContent = React.forwardRef(function NavigationMenuContent({
   const root = React.useContext(NavigationRootContext);
   const itemValue = React.useContext(NavigationItemContext);
   const open = root?.value === itemValue;
+  const shown = root?.shownValue === itemValue;
   const localRef = React.useRef(null);
   __ds_scope.useIsoLayoutEffect(() => {
     if (!open || !localRef.current || root?.pendingFocusRef.current !== itemValue) return;
@@ -15095,12 +15158,12 @@ const NavigationMenuContent = React.forwardRef(function NavigationMenuContent({
       root?.focusTrigger(itemValue);
     }
   };
-  if (!open && !forceMount) return null;
+  if (!shown && !forceMount) return null;
   const content = /*#__PURE__*/React.createElement("div", _extends({}, props, {
-    ref: __ds_scope.mergeRefs(ref, localRef),
+    ref: __ds_scope.mergeRefs(ref, localRef, shown && !root.viewport ? root.leavingRef : null),
     "data-slot": "navigation-menu-content",
     "data-state": open ? 'open' : 'closed',
-    hidden: !open,
+    hidden: !shown,
     className: join('ef-navigation-menu__content', className),
     onKeyDown: keyboard
   }), children);
@@ -15159,15 +15222,16 @@ const NavigationMenuViewport = React.forwardRef(function NavigationMenuViewport(
   const root = React.useContext(NavigationRootContext);
   const setNode = React.useCallback(node => {
     root?.setViewportNode(current => current === node ? current : node);
+    if (root) root.leavingRef.current = node;
     if (typeof ref === 'function') ref(node);else if (ref) ref.current = node;
-  }, [root?.setViewportNode, ref]);
-  if (!root?.value) return null;
+  }, [root?.setViewportNode, root?.leavingRef, ref]);
+  if (!root?.shownValue) return null;
   return /*#__PURE__*/React.createElement("div", {
     className: "ef-navigation-menu__viewport-wrap"
   }, /*#__PURE__*/React.createElement("div", _extends({}, props, {
     ref: setNode,
     "data-slot": "navigation-menu-viewport",
-    "data-state": "open",
+    "data-state": root.state,
     className: join('ef-navigation-menu__viewport', className)
   })));
 });
@@ -15447,9 +15511,9 @@ const CSS = `
    less two 16px gutters), centred. A site sets its own on .ef-site-header: --ef-site-header-gutter and --ef-site-header-max. */
 .ef-site-header{position:sticky;inset-block-start:0;z-index:var(--z-sticky);background:var(--surface-page);box-shadow:inset 0 -1px 0 var(--border-default)}
 .ef-site-header__inner{display:flex;align-items:center;gap:var(--space-6);box-sizing:border-box;width:100%;max-width:calc(var(--ef-site-header-max,1200px) + 2 * var(--ef-site-header-gutter,16px));min-height:calc(var(--tap-min) + var(--space-8));margin-inline:auto;padding-inline:var(--ef-site-header-gutter,16px)}
-/* The brand keeps the look of the live product headers: by default the Komando header's (22px, weight 600, line height 1,
-   -0.02em, 10px from the mark). A site sets its own on .ef-site-header in its stylesheet (Cops: 23px, 650, -0.03em). */
-.ef-site-header__brand{display:inline-flex;align-items:center;gap:var(--ef-site-header-brand-gap,var(--space-2-5));min-height:var(--tap-min);color:var(--text-primary);font-family:var(--font-display);font-size:var(--ef-site-header-brand-size,22px);font-weight:var(--ef-site-header-brand-weight,600);line-height:1;letter-spacing:var(--ef-site-header-brand-tracking,-0.02em);text-decoration:none}
+/* The brand keeps the look of the live product headers: by default 22px, weight 600, line height 1, the
+   display tracking (--tracking-display) and 10px from the mark. A site sets its own on .ef-site-header in its stylesheet (Cops: 23px, 650, -0.03em). */
+.ef-site-header__brand{display:inline-flex;align-items:center;gap:var(--ef-site-header-brand-gap,var(--space-2-5));min-height:var(--tap-min);color:var(--text-primary);font-family:var(--font-display);font-size:var(--ef-site-header-brand-size,22px);font-weight:var(--ef-site-header-brand-weight,600);line-height:1;letter-spacing:var(--ef-site-header-brand-tracking,var(--tracking-display));text-decoration:none}
 .ef-site-header__nav{display:flex;align-items:center;gap:var(--space-1)}
 .ef-site-header__inner>.ef-header-tools{flex:0 1 auto;margin-inline-start:auto}
 /* The bar is 76px high above the fold (the 44px tools and 16px above and below), as the header standard says. */
@@ -15489,10 +15553,10 @@ const CSS = `
   .ef-site-header .ef-site-header__panel .ef-site-header__link:focus-visible{border-radius:var(--radius-md)}
   .ef-site-header .ef-site-header__panel .ef-header-tools{flex-wrap:wrap}
   /* Header standard line 45: language, theme and GitHub stay one row of boxed tools. Meridian's CSS is in a cascade layer, so any
-     unlayered site rule (header a{display:block;width:100%}, header div{flex-direction:column}) would win at any specificity; only
+     unlayered site rule (header a{display:block;width:100%;min-width:100%}, header div{flex-direction:column}) would win at any specificity; only
      !important in the layer outranks it. It holds just the row's layout and the tools' box, nothing a site themes. */
   .ef-site-header .ef-site-header__panel .ef-header-tools{display:flex!important;flex-direction:row!important;align-items:center!important;width:auto!important}
-  .ef-site-header .ef-site-header__panel .ef-header-tools .ef-header-tools__button{display:inline-flex!important;flex:none!important;width:auto!important;height:var(--tap-min)!important}
+  .ef-site-header .ef-site-header__panel .ef-header-tools .ef-header-tools__button{display:inline-flex!important;flex:none!important;width:auto!important;min-width:var(--tap-min)!important;height:var(--tap-min)!important}
   .ef-site-header .ef-site-header__panel .ef-header-tools .ef-header-tools__button:is(.ef-theme-toggle,.ef-header-tools__github){width:var(--tap-min)!important}
   .ef-site-header .ef-site-header__panel-actions{display:flex;flex-direction:column;gap:var(--space-3)}
   .ef-site-header .ef-site-header__panel-actions .ef-btn{width:100%;height:auto;min-height:var(--control-h-lg);padding-inline:var(--space-5);border-radius:var(--radius-md);font-size:var(--text-lg)}
@@ -15506,16 +15570,14 @@ const CSS = `
 `;
 const LABELS = {
   en: {
-    menu: 'Open menu',
-    close: 'Close menu',
+    menu: 'Menu',
     on: 'on',
     panel: 'Menu',
     skip: 'Skip to content',
     nav: 'Main'
   },
   id: {
-    menu: 'Buka menu',
-    close: 'Tutup menu',
+    menu: 'Menu',
     on: 'di',
     panel: 'Menu',
     skip: 'Lewati ke konten',
@@ -15693,8 +15755,7 @@ const SiteHeader = React.forwardRef(function SiteHeader({
     className: "ef-site-header__menu",
     "aria-expanded": open,
     "aria-controls": panelId,
-    "aria-label": open ? text.close : text.menu,
-    "data-label-close": text.close,
+    "aria-label": text.menu,
     onClick: e => {
       keyOpen.current = e.detail === 0;
       if (open) close();else setOpen(true);
@@ -17360,10 +17421,12 @@ const CSS = `
 @media (prefers-color-scheme:dark){:root:not(:where([data-theme="light"])) .ef-toast--success .ef-toast__icon{color:color-mix(in srgb,var(--success-600) 60%,var(--text-inverse))}:root:not(:where([data-theme="light"])) .ef-toast--danger .ef-toast__icon{color:color-mix(in srgb,var(--status-danger-solid) 60%,var(--text-inverse))}:root:not(:where([data-theme="light"])) .ef-toast--warning .ef-toast__icon{color:color-mix(in srgb,var(--warning-600) 60%,var(--text-inverse))}:root:not(:where([data-theme="light"])) .ef-toast--info .ef-toast__icon{color:var(--brand-600)}:root:not(:where([data-theme="light"])) .ef-toast__action{color:var(--brand-700)}}
 @media(max-width:599px){.ef-toast-stack{inset-inline:16px!important;width:auto;max-width:none;transform:none!important}.ef-toast-stack[data-position^=top]{top:16px}.ef-toast-stack[data-position^=bottom]{bottom:16px}}
 .ef-toast__action:focus-visible{outline:none;border-radius:var(--radius-sm);box-shadow:var(--focus-ring)}
+/* A custom toast is the caller's own element. Its wrapper draws nothing: it is a column, as the stack is, so the element is laid out as before, and it carries the exit. */
+.ef-toast-custom{display:flex;flex-direction:column}
 @keyframes ef-toast-in{from{opacity:0;transform:translateY(12px) scale(var(--motion-enter-scale-sm))}}
 @keyframes ef-toast-out{to{opacity:0;transform:translateY(12px) scale(var(--motion-enter-scale-sm))}}
-.ef-toast[data-state="closed"]{animation:ef-reduce-fade-out var(--dur-fast) var(--ease-exit) forwards;pointer-events:none}
-@media (prefers-reduced-motion:no-preference){.ef-toast[data-state="closed"]{animation:ef-toast-out var(--dur-base) var(--ease-exit) forwards}}
+.ef-toast[data-state="closed"],.ef-toast-custom[data-state="closed"]{animation:ef-reduce-fade-out var(--dur-fast) var(--ease-exit) forwards;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){.ef-toast[data-state="closed"],.ef-toast-custom[data-state="closed"]{animation:ef-toast-out var(--dur-base) var(--ease-exit) forwards}}
 /* coarse pointers get the 44px touch target, like form controls do through --control-h-* */
 @media (pointer:coarse){.ef-toast__action{min-height:var(--tap-min)}}
 @media (prefers-reduced-motion:reduce){.ef-toast{--ef-motion-guard:var(--dur-fast);animation-name:ef-reduce-fade}}
@@ -17377,6 +17440,36 @@ const ICONS = {
 };
 
 // `leaving` is a toast that was dismissed or timed out: it stays, closed, until its exit has played, then calls onGone.
+function useLeaving(leaving, onGone, ref) {
+  const {
+    present,
+    state
+  } = __ds_scope.usePresence(!leaving, ref);
+  React.useEffect(() => {
+    if (!present) onGone?.();
+  }, [present, onGone]);
+  return {
+    present,
+    state
+  };
+}
+function CustomToast({
+  leaving,
+  onGone,
+  children
+}) {
+  const ref = React.useRef(null);
+  const {
+    present,
+    state
+  } = useLeaving(leaving, onGone, ref);
+  return present ? /*#__PURE__*/React.createElement("div", {
+    ref: ref,
+    "data-slot": "toast-custom",
+    "data-state": state,
+    className: "ef-toast-custom"
+  }, children) : null;
+}
 function ToastItem({
   tone = 'info',
   title,
@@ -17395,10 +17488,7 @@ function ToastItem({
   const {
     present,
     state
-  } = __ds_scope.usePresence(!leaving, ref);
-  React.useEffect(() => {
-    if (!present) onGone?.();
-  }, [present, onGone]);
+  } = useLeaving(leaving, onGone, ref);
   if (!present) return null;
   const actionNode = actionProps ? /*#__PURE__*/React.createElement("button", _extends({
     type: "button"
@@ -17685,9 +17775,11 @@ function Toaster({
   }), rendered.map(({
     item,
     leaving
-  }) => item.type === 'custom' && React.isValidElement(item.title) ? leaving ? null : React.cloneElement(item.title, {
-    key: item.id
-  }) : /*#__PURE__*/React.createElement(ToastItem, {
+  }) => item.type === 'custom' && React.isValidElement(item.title) ? /*#__PURE__*/React.createElement(CustomToast, {
+    key: item.id,
+    leaving: leaving,
+    onGone: () => gone(item.id)
+  }, item.title) : /*#__PURE__*/React.createElement(ToastItem, {
     key: item.id,
     leaving: leaving,
     onGone: () => gone(item.id),
@@ -19562,6 +19654,9 @@ const CSS = `
 @media (pointer:coarse){.ef-context-menu__item{min-height:var(--tap-min)}}
 @media (prefers-reduced-motion:reduce){.ef-context-menu__content{animation:none}}
 .ef-context-menu__item:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
+/* Forced colours drop the fill of the current row. A menu opened with the pointer puts focus on a row that is not :focus-visible, so the
+   row takes a 1px edge; from the keyboard the 2px outline of tokens/base.css wins. The mark of a checked row is currentColor and stays. */
+@media (forced-colors:active){.ef-context-menu__item:is(:focus,[data-highlighted=true],[data-state=open]){outline:1px solid Highlight}}
 `;
 const RootCtx = React.createContext(null);
 const SubCtx = React.createContext(null);
@@ -19753,7 +19848,7 @@ const ContextMenuContent = React.forwardRef(function ContextMenuContent({
     const y = Math.max(edge, Math.min(root.point.y, document.documentElement.clientHeight - rect.height - edge));
     panel.style.left = `${Math.round(x)}px`;
     panel.style.top = `${Math.round(y)}px`;
-    menuItems(panel)[0]?.focus();
+    __ds_scope.openingItem(menuItems(panel))?.focus();
   }, [root?.open, root?.point.x, root?.point.y]);
   React.useEffect(() => {
     if (!root?.open) return;
@@ -19826,6 +19921,7 @@ const ContextMenuItem = React.forwardRef(function ContextMenuItem({
   inset = false,
   variant = 'default',
   disabled = false,
+  href,
   onSelect,
   onClick,
   className,
@@ -19833,24 +19929,41 @@ const ContextMenuItem = React.forwardRef(function ContextMenuItem({
   ...props
 }, ref) {
   const root = React.useContext(RootCtx);
-  const activate = event => {
-    onClick?.(event);
-    if (!event.defaultPrevented && !disabled) {
-      onSelect?.(event);
-      if (!event.defaultPrevented) root?.setOpen(false);
-    }
+  const isLink = href !== undefined;
+  const {
+    dead,
+    link
+  } = isLink ? __ds_scope.menuLink({
+    href,
+    ...props
+  }, disabled) : {
+    dead: disabled
   };
-  return /*#__PURE__*/React.createElement("button", _extends({}, props, {
-    ref: ref,
-    type: "button",
-    role: "menuitem",
-    disabled: disabled,
-    "data-slot": "context-menu-item",
-    "data-inset": inset ? 'true' : undefined,
-    "data-variant": variant,
-    "data-disabled": disabled ? 'true' : undefined,
+  // On a link row preventDefault() cancels the navigation (a router does that) and the menu still closes; on a button row it keeps the menu open.
+  const activate = event => {
+    if (dead) {
+      event.preventDefault();
+      return;
+    }
+    onClick?.(event);
+    if (event.defaultPrevented && !isLink) return;
+    if (!(isLink && __ds_scope.opensElsewhere(event))) onSelect?.(event);
+    if (isLink || !event.defaultPrevented) root?.setOpen(false);
+  };
+  const row = {
+    ...props,
+    ref,
+    role: 'menuitem',
+    'data-slot': 'context-menu-item',
+    'data-inset': inset ? 'true' : undefined,
+    'data-variant': variant,
+    'data-disabled': dead ? 'true' : undefined,
     className: join('ef-context-menu__item', className),
     onClick: activate
+  };
+  return isLink ? /*#__PURE__*/React.createElement("a", _extends({}, row, link), children) : /*#__PURE__*/React.createElement("button", _extends({}, row, {
+    type: "button",
+    disabled: disabled
   }), children);
 });
 const ContextMenuCheckboxItem = React.forwardRef(function ContextMenuCheckboxItem({
@@ -19993,7 +20106,7 @@ const ContextMenuSubTrigger = React.forwardRef(function ContextMenuSubTrigger({
     if (!disabled && event.key === (rtl ? 'ArrowLeft' : 'ArrowRight')) {
       event.preventDefault();
       sub?.setOpen(true);
-      requestAnimationFrame(() => menuItems(sub?.contentRef.current)[0]?.focus());
+      requestAnimationFrame(() => __ds_scope.openingItem(menuItems(sub?.contentRef.current))?.focus());
     }
   };
   return /*#__PURE__*/React.createElement("button", _extends({}, props, {
@@ -20055,7 +20168,7 @@ const ContextMenuSubContent = React.forwardRef(function ContextMenuSubContent({
     rtl
   });
   __ds_scope.useIsoLayoutEffect(() => {
-    if (sub?.open) menuItems(localRef.current)[0]?.focus();
+    if (sub?.open) __ds_scope.openingItem(menuItems(localRef.current))?.focus();
   }, [sub?.open]);
   if (!present) return null;
   return /*#__PURE__*/React.createElement(ContextMenuPortal, null, /*#__PURE__*/React.createElement("div", _extends({
@@ -20321,6 +20434,9 @@ const CSS = `
 @media (pointer:coarse){.ef-dropdown-menu__item{min-height:var(--tap-min)}}
 @media (prefers-reduced-motion:reduce){.ef-dropdown-menu__content{--ef-motion-guard:var(--dur-fast);animation-name:ef-reduce-fade}}
 .ef-dropdown-menu__item:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
+/* Forced colours drop the fill of the current row. A menu opened with the pointer puts focus on a row that is not :focus-visible, so the
+   row takes a 1px edge; from the keyboard the 2px outline of tokens/base.css wins. The mark of a checked row is currentColor and stays. */
+@media (forced-colors:active){.ef-dropdown-menu__item:is(:focus,[data-highlighted=true],[data-state=open]){outline:1px solid Highlight}}
 `;
 const RootCtx = React.createContext(null);
 const SubCtx = React.createContext(null);
@@ -20512,9 +20628,9 @@ const DropdownMenuContent = React.forwardRef(function DropdownMenuContent({
     loop
   });
   // The panel is visibility:hidden until it is placed (the commit after it opens), and a hidden element cannot take focus, so
-  // focus moves in when it turns visible. Without this the first item never got focus in a browser: arrows and Escape did nothing from the trigger.
+  // focus moves in when it turns visible. Without this no item got focus in a browser: arrows and Escape did nothing from the trigger.
   __ds_scope.useIsoLayoutEffect(() => {
-    if (root?.open && anchored.visibility !== 'hidden') menuItems(localRef.current)[0]?.focus();
+    if (root?.open && anchored.visibility !== 'hidden') __ds_scope.openingItem(menuItems(localRef.current))?.focus();
   }, [root?.open, anchored.visibility]);
   React.useEffect(() => {
     if (!root?.open) return;
@@ -20595,6 +20711,7 @@ const DropdownMenuItem = React.forwardRef(function DropdownMenuItem({
   inset = false,
   variant = 'default',
   disabled = false,
+  href,
   onSelect,
   onClick,
   className,
@@ -20603,24 +20720,41 @@ const DropdownMenuItem = React.forwardRef(function DropdownMenuItem({
   ...props
 }, ref) {
   const root = React.useContext(RootCtx);
-  const activate = event => {
-    onClick?.(event);
-    if (!event.defaultPrevented && !disabled) {
-      onSelect?.(event);
-      if (!event.defaultPrevented) root?.setOpen(false);
-    }
+  const isLink = href !== undefined;
+  const {
+    dead,
+    link
+  } = isLink ? __ds_scope.menuLink({
+    href,
+    ...props
+  }, disabled) : {
+    dead: disabled
   };
-  return /*#__PURE__*/React.createElement("button", _extends({}, props, {
-    ref: ref,
-    type: "button",
-    role: "menuitem",
-    disabled: disabled,
-    "data-slot": slot,
-    "data-inset": inset ? 'true' : undefined,
-    "data-variant": variant,
-    "data-disabled": disabled ? 'true' : undefined,
+  // On a link row preventDefault() cancels the navigation (a router does that) and the menu still closes; on a button row it keeps the menu open.
+  const activate = event => {
+    if (dead) {
+      event.preventDefault();
+      return;
+    }
+    onClick?.(event);
+    if (event.defaultPrevented && !isLink) return;
+    if (!(isLink && __ds_scope.opensElsewhere(event))) onSelect?.(event);
+    if (isLink || !event.defaultPrevented) root?.setOpen(false);
+  };
+  const row = {
+    ...props,
+    ref,
+    role: 'menuitem',
+    'data-slot': slot,
+    'data-inset': inset ? 'true' : undefined,
+    'data-variant': variant,
+    'data-disabled': dead ? 'true' : undefined,
     className: join('ef-dropdown-menu__item', className),
     onClick: activate
+  };
+  return isLink ? /*#__PURE__*/React.createElement("a", _extends({}, row, link), children) : /*#__PURE__*/React.createElement("button", _extends({}, row, {
+    type: "button",
+    disabled: disabled
   }), children);
 });
 const DropdownMenuCheckboxItem = React.forwardRef(function DropdownMenuCheckboxItem({
@@ -20767,7 +20901,7 @@ const DropdownMenuSubTrigger = React.forwardRef(function DropdownMenuSubTrigger(
     if (!disabled && event.key === (rtl ? 'ArrowLeft' : 'ArrowRight')) {
       event.preventDefault();
       sub?.setOpen(true);
-      requestAnimationFrame(() => menuItems(sub?.contentRef.current)[0]?.focus());
+      requestAnimationFrame(() => __ds_scope.openingItem(menuItems(sub?.contentRef.current))?.focus());
     }
   };
   return /*#__PURE__*/React.createElement("button", _extends({}, props, {
@@ -20830,7 +20964,7 @@ const DropdownMenuSubContent = React.forwardRef(function DropdownMenuSubContent(
     rtl
   });
   __ds_scope.useIsoLayoutEffect(() => {
-    if (sub?.open) menuItems(localRef.current)[0]?.focus();
+    if (sub?.open) __ds_scope.openingItem(menuItems(localRef.current))?.focus();
   }, [sub?.open]);
   if (!present) return null;
   return /*#__PURE__*/React.createElement(DropdownMenuPortal, null, /*#__PURE__*/React.createElement("div", _extends({
@@ -21080,6 +21214,7 @@ const CSS = `
 @media (hover:hover){.ef-sidenav__item:hover{background:var(--surface-sunken);color:var(--text-primary)}}
 .ef-sidenav__item--on{background:var(--border-default);color:var(--text-primary);font-weight:600}
 .ef-sidenav__item:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.ef-sidenav__item[data-disabled=true]{pointer-events:none;opacity:.5}
 .ef-sidenav__foot{margin-top:auto;padding:var(--space-4) var(--space-3) var(--space-3)}
 /* The panel is portaled and the dropdown's own .ef-dropdown-menu__content{min-width:128px} is injected after this sheet, so a one-class rule here lost to it (the menu measured 128px). Two classes win. The floor is the card's width (set when the menu opens). */
 .ef-dropdown-menu__content.ef-sidenav__menu{width:max-content;min-width:max(208px,var(--ef-sidenav-menu-min,0px));max-width:calc(100vw - 16px);box-sizing:border-box;overscroll-behavior:contain}
@@ -21104,7 +21239,7 @@ const CSS = `
 /* The brand link (brandHref): the logo, the mark and the name in one link. It repeats the head's own row layout so the brand does not move; the badge and the collapse button stay outside it. */
 .ef-sidenav__home{display:flex;align-items:center;gap:var(--space-2);color:inherit;text-decoration:none;border-radius:var(--radius-sm)}
 .ef-sidenav__home:focus-visible{outline:none;box-shadow:var(--focus-ring)}
-.ef-sidenav__name{font-family:var(--font-display);font-weight:680;letter-spacing:-0.02em;font-size:var(--text-xl)}
+.ef-sidenav__name{font-family:var(--font-display);font-weight:680;letter-spacing:var(--tracking-display);font-size:var(--text-xl)}
 .ef-sidenav__mark{display:none;font-family:var(--font-display);font-weight:680;font-size:var(--text-xl);line-height:1}
 .ef-sidenav__badge{margin-inline-start:auto}
 .ef-sidenav__nav{display:flex;flex-direction:column;gap:var(--space-0-5)}
@@ -21218,12 +21353,10 @@ function ChoiceRow({
     onSelect: stay
   }, o.label))));
 }
-// A link row: a real anchor (middle press, copy address) drawn as a menu row. Meridian's keyboard handling finds it by its role.
-// Enter presses an anchor by itself; Space is added so it answers like every other menu row.
+// A link row: a DropdownMenuItem with an address, so a real anchor (middle press, copy address).
 function LinkRow({
   row,
-  text,
-  close
+  text
 }) {
   const {
     href,
@@ -21231,25 +21364,13 @@ function LinkRow({
     icon,
     external
   } = row;
-  return /*#__PURE__*/React.createElement("a", _extends({
-    role: "menuitem",
-    "data-slot": "sidenav-menu-link",
-    href: __ds_scope.safeHref(href, {
-      tel: true
-    }),
-    className: "ef-dropdown-menu__item"
+  return /*#__PURE__*/React.createElement(__ds_scope.DropdownMenuItem, _extends({
+    slot: "sidenav-menu-link",
+    href: href ?? ''
   }, external ? {
     target: '_blank',
     rel: 'noopener noreferrer'
-  } : {}, {
-    onClick: close,
-    onKeyDown: event => {
-      if (event.key === ' ') {
-        event.preventDefault();
-        event.currentTarget.click();
-      }
-    }
-  }), icon ? /*#__PURE__*/React.createElement(__ds_scope.Icon, {
+  } : {}), icon ? /*#__PURE__*/React.createElement(__ds_scope.Icon, {
     name: icon,
     size: 16
   }) : null, /*#__PURE__*/React.createElement("span", {
@@ -21286,15 +21407,16 @@ function AccountFoot({
   const [minWidth, setMinWidth] = React.useState(0);
   const cardRef = React.useRef(null);
   const rows = account.items;
-  // Radio-group practice: when the menu opens and its first item is a pill, focus goes to the CHOSEN pill of that row, not the first one.
-  // Only the first focus after opening is moved; the arrow order is the DOM order, so it does not change.
+  // A menu opens on its checked item. Here a choice row is one row among others, so the menu opens on its FIRST row: the chosen pill
+  // when that row is a choice, the row itself otherwise. Only the first focus after opening is moved; the arrow order is the DOM order.
   const fresh = React.useRef(false);
-  const landOnChosen = event => {
+  const landOnFirstRow = event => {
     if (!fresh.current) return;
     fresh.current = false;
-    const target = event.target;
-    if (!target.classList?.contains('ef-sidenav__option') || target.getAttribute('aria-checked') === 'true') return;
-    target.closest('.ef-sidenav__choice')?.querySelector('.ef-sidenav__option[aria-checked=true]')?.focus();
+    if (!rows) return;
+    const first = event.currentTarget.querySelector('[role^=menuitem]:not(:disabled,[data-disabled=true])');
+    const land = first?.closest('.ef-sidenav__choice')?.querySelector('.ef-sidenav__option[aria-checked=true]') ?? first;
+    if (land !== event.target) land?.focus();
   };
   // The card's width goes to the panel as a custom property through the CSSOM (a style attribute is not allowed in a component).
   const floor = node => {
@@ -21333,6 +21455,7 @@ function AccountFoot({
   }, text.dark)), /*#__PURE__*/React.createElement(__ds_scope.DropdownMenuSeparator, null));
   const product = (menuItems || []).map(it => /*#__PURE__*/React.createElement(__ds_scope.DropdownMenuItem, {
     key: it.id,
+    href: it.href,
     onSelect: it.onSelect
   }, it.icon ? /*#__PURE__*/React.createElement(__ds_scope.Icon, {
     name: it.icon,
@@ -21365,7 +21488,7 @@ function AccountFoot({
     sideOffset: 8,
     className: "ef-sidenav__menu",
     ref: floor,
-    onFocus: landOnChosen
+    onFocus: landOnFirstRow
   }, rows ? /*#__PURE__*/React.createElement(React.Fragment, null, rows.map((row, i) => {
     const key = row.id ?? `${row.kind}-${i}`;
     if (row.kind === 'text') return /*#__PURE__*/React.createElement(__ds_scope.DropdownMenuLabel, {
@@ -21381,8 +21504,7 @@ function AccountFoot({
     if (row.kind === 'link') return /*#__PURE__*/React.createElement(LinkRow, {
       key: key,
       row: row,
-      text: text,
-      close: () => setOpen(false)
+      text: text
     });
     if (row.kind === 'divider') return /*#__PURE__*/React.createElement(__ds_scope.DropdownMenuSeparator, {
       key: key
@@ -21393,6 +21515,29 @@ function AccountFoot({
     role: "status"
   }, announce));
 }
+// A row of the rail: a button, or a real anchor when the item has an address. A press that opens another tab or window leaves this page as it is,
+// so it is not a change here. A link hands its event over, so a router can take the navigation (event.preventDefault()).
+// A refused address leaves a disabled link that does nothing, as in the menus.
+const railRow = (it, onChange) => {
+  if (it.href === undefined) return {
+    type: 'button',
+    onClick: () => onChange?.(it.id)
+  };
+  const href = __ds_scope.safeHref(it.href, {
+    tel: true
+  });
+  if (href === undefined) return {
+    role: 'link',
+    'aria-disabled': true,
+    'data-disabled': 'true'
+  };
+  return {
+    href,
+    onClick: event => {
+      if (!__ds_scope.opensElsewhere(event)) onChange?.(it.id, event);
+    }
+  };
+};
 function SideNav({
   brand = 'Meridian',
   brandBadge,
@@ -21509,28 +21654,29 @@ function SideNav({
     className: "ef-sidenav__group"
   }, g.label) : null, /*#__PURE__*/React.createElement("nav", {
     className: "ef-sidenav__nav"
-  }, g.items.map(it => /*#__PURE__*/React.createElement(__ds_scope.Tooltip, {
-    key: it.id,
-    open: collapsed ? undefined : false
-  }, /*#__PURE__*/React.createElement(__ds_scope.TooltipTrigger, {
-    asChild: true
-  }, /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    "aria-current": value === it.id ? 'page' : undefined,
-    "data-has-count": it.badge != null ? '' : undefined,
-    className: `ef-sidenav__item${value === it.id ? ' ef-sidenav__item--on' : ''}`,
-    onClick: () => onChange && onChange(it.id)
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "ef-sidenav__icon"
-  }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: it.icon,
-    size: 16
-  })), /*#__PURE__*/React.createElement("span", {
-    className: "ef-sidenav__label"
-  }, it.label), it.badge != null ? /*#__PURE__*/React.createElement(__ds_scope.Badge, {
-    variant: value === it.id ? 'default' : 'secondary',
-    className: `ef-sidenav__count${value === it.id ? ' ef-badge--accent' : ''}`
-  }, it.badge) : null)), typeof it.label === 'string' || typeof it.label === 'number' ? railTip(it.label) : null))))), account ? /*#__PURE__*/React.createElement(AccountFoot, {
+  }, g.items.map(it => {
+    const Row = it.href === undefined ? 'button' : 'a';
+    return /*#__PURE__*/React.createElement(__ds_scope.Tooltip, {
+      key: it.id,
+      open: collapsed ? undefined : false
+    }, /*#__PURE__*/React.createElement(__ds_scope.TooltipTrigger, {
+      asChild: true
+    }, /*#__PURE__*/React.createElement(Row, _extends({}, railRow(it, onChange), {
+      "aria-current": value === it.id ? 'page' : undefined,
+      "data-has-count": it.badge != null ? '' : undefined,
+      className: `ef-sidenav__item${value === it.id ? ' ef-sidenav__item--on' : ''}`
+    }), /*#__PURE__*/React.createElement("span", {
+      className: "ef-sidenav__icon"
+    }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
+      name: it.icon,
+      size: 16
+    })), /*#__PURE__*/React.createElement("span", {
+      className: "ef-sidenav__label"
+    }, it.label), it.badge != null ? /*#__PURE__*/React.createElement(__ds_scope.Badge, {
+      variant: value === it.id ? 'default' : 'secondary',
+      className: `ef-sidenav__count${value === it.id ? ' ef-badge--accent' : ''}`
+    }, it.badge) : null)), typeof it.label === 'string' || typeof it.label === 'number' ? railTip(it.label) : null);
+  })))), account ? /*#__PURE__*/React.createElement(AccountFoot, {
     account: account,
     collapsed: collapsed,
     lang: lang,

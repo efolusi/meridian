@@ -3052,6 +3052,8 @@ toast.close(id)
 
 Use `toast.promise` to update the same notification through loading, success, and error states.
 
+A toast with `type: 'custom'` draws `title`, your own React element, with no Meridian chrome. It leaves as every toast does (an exit from the motion tokens, a fade under reduced motion); its enter is yours.
+
 Toasts follow the notice rules in design-tokens `docs/motion.md` (WCAG 2.2.1):
 
 - A danger toast, a toast with `actionProps` and a loading toast never dismiss themselves, whatever `duration` says. `duration: 0` keeps any toast.
@@ -3063,7 +3065,7 @@ Toasts follow the notice rules in design-tokens `docs/motion.md` (WCAG 2.2.1):
 import * as React from 'react';
 
 export type ToastPosition = 'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right';
-/** `custom` renders `title`, a React element, as the whole toast with no Meridian chrome around it. */
+/** `custom` renders `title`, a React element, as the whole toast with no Meridian chrome around it. It leaves with the exit of every toast; its enter is yours. */
 export type ToastType = 'default' | 'success' | 'info' | 'warning' | 'danger' | 'loading' | 'custom';
 export interface ToastOptions {
   id?: string | number;
@@ -5103,11 +5105,11 @@ Group: marketing · Source: /components/marketing/SiteHeader.jsx · Exports: Sit
 
 The header of every Efolusi product page. It is 76px high above the fold and 64px below it, its 1px bottom edge included. It brings the skip link (shown on focus below the bar, so it covers nothing of it), the brand, the primary links, the header tools (`tools`) and a phone menu at the fold (859px by default) and below.
 
-`tools` is data, not markup, so every site draws the same controls in the same order at the same size: a boxed language button (a globe and the code of the language it switches to, ID or EN; the language's full name is its tooltip and, with the code after it, its accessible name), a boxed theme button (its icon is the theme a press switches to, a moon on a light page and a sun on a dark one, and its name and tooltip say that action, such as "Switch to dark theme"; both faces are in the markup and CSS on `<html data-theme>` shows the right one, so it is right in the first painted frame and with script off), GitHub as an icon-only boxed button (name and tooltip "GitHub"), an optional account action such as Sign in (a secondary button), then the site's one primary action. Each control is 44px high with a 1px `--border-control` edge; the language, theme and GitHub tooltips show on hover and on keyboard focus. The theme button is always there; leave out `language` on a site in one language, `github` on a site without a repository and `account` on a site without accounts; `account` does not need `github`. On a first visit the theme button follows the device's setting (`prefers-color-scheme`) until the visitor presses it. The bar is 76px high above the fold (the 44px tools with 16px above and below) and 64px below it, with a 1px bottom edge always shown (77px and 65px in all, as the live product headers measure). Its content is as wide as the live headers' container: at most 1200px, centred, with a 16px gutter on each side; a site sets its own with `--ef-site-header-max` and `--ef-site-header-gutter` on `.ef-site-header`. The wordmark stands 32px clear of the links beside it. The brand keeps one look at every width, by default the live Komando header's: 22px, weight 600, line height 1, letter spacing -0.02em, 10px between the mark and the word. A site with another look sets it on `.ef-site-header` in its own stylesheet, so a strict `style-src` holds: `--ef-site-header-brand-size`, `--ef-site-header-brand-weight`, `--ef-site-header-brand-tracking` and `--ef-site-header-brand-gap` (Cops: `23px`, `650`, `-0.03em`, `10px`).
+`tools` is data, not markup, so every site draws the same controls in the same order at the same size: a boxed language button (a globe and the code of the language it switches to, ID or EN; the language's full name is its tooltip and, with the code after it, its accessible name), a boxed theme button (its icon is the theme a press switches to, a moon on a light page and a sun on a dark one, and its name and tooltip say that action, such as "Switch to dark theme"; both faces are in the markup and CSS on `<html data-theme>` shows the right one, so it is right in the first painted frame and with script off), GitHub as an icon-only boxed button (name and tooltip "GitHub"), an optional account action such as Sign in (a secondary button), then the site's one primary action. Each control is 44px high with a 1px `--border-control` edge; the language, theme and GitHub tooltips show on hover and on keyboard focus. The theme button is always there; leave out `language` on a site in one language, `github` on a site without a repository and `account` on a site without accounts; `account` does not need `github`. On a first visit the theme button follows the device's setting (`prefers-color-scheme`) until the visitor presses it. The bar is 76px high above the fold (the 44px tools with 16px above and below) and 64px below it, with a 1px bottom edge always shown (77px and 65px in all, as the live product headers measure). Its content is as wide as the live headers' container: at most 1200px, centred, with a 16px gutter on each side; a site sets its own with `--ef-site-header-max` and `--ef-site-header-gutter` on `.ef-site-header`. The wordmark stands 32px clear of the links beside it. The brand keeps one look at every width, by default 22px, weight 600, line height 1, letter spacing `--tracking-display` (-0.025em), 10px between the mark and the word. A site with another look sets it on `.ef-site-header` in its own stylesheet, so a strict `style-src` holds: `--ef-site-header-brand-size`, `--ef-site-header-brand-weight`, `--ef-site-header-brand-tracking` and `--ef-site-header-brand-gap` (Cops: `23px`, `650`, `-0.03em`, `10px`).
 
-Below the fold (859px and below by default, the switch width of the live Cops, Zoyya and Serv headers; a site with another live switch width passes `fold={868}` Toolips, `{872}` Cuwan, `{899}` Komando, `{911}` Kongkow or `{1080}` Trady and links `site-header-folds/<N>.css` beside its styles: each fold is a static file only that site loads, so a strict `style-src` holds and no site ships another's rules; another value falls back to 859 with a warning) the bar holds the brand and the menu button. The open menu lies over the page under the bar and moves nothing: a scrim (`--overlay-scrim`) dims the page below it, the page behind it does not scroll and keeps its scroll position, and a tap on the scrim, Escape, the close button (the menu button, named "Open menu", turns into an X named "Close menu"; `aria-expanded` follows) or choosing a link closes it. Focus goes into the menu when it opens, on the first link, and back to the menu button when it closes; the first link shows its ring only after a keyboard open (Enter or Space), not after a tap or a click. The menu rows are plain text with a divider under each, with no ground and no corner at rest; a focused row's ring takes the `--radius-md` corner (16px) and sits inside the panel's padding. The menu and close icons draw a stroke of 2, as the live headers do; a site sets its own with `--ef-site-header-menu-stroke` (Toolips: `1.5`). The desktop links, and the current link's sunken ground, take the header standard's corner, `--radius-md` (16px); a site sets its own with `--ef-site-header-link-radius` on `.ef-site-header`. The menu is a navigation named "Menu" (`labels.panel`), not a dialog: Tab can leave it, and tabbing into the page closes it.
+Below the fold (859px and below by default, the switch width of the live Cops, Zoyya and Serv headers; a site with another live switch width passes `fold={868}` Toolips, `{872}` Cuwan, `{899}` Komando, `{911}` Kongkow or `{1080}` Trady and links `site-header-folds/<N>.css` beside its styles: each fold is a static file only that site loads, so a strict `style-src` holds and no site ships another's rules; another value falls back to 859 with a warning) the bar holds the brand and the menu button. The open menu lies over the page under the bar and moves nothing: a scrim (`--overlay-scrim`) dims the page below it, the page behind it does not scroll and keeps its scroll position, and a tap on the scrim, Escape, the menu button (its icon turns into an X; its name stays "Menu" and `aria-expanded` says open or closed, so a screen reader says the state once) or choosing a link closes it. Focus goes into the menu when it opens, on the first link, and back to the menu button when it closes; the first link shows its ring only after a keyboard open (Enter or Space), not after a tap or a click. The menu rows are plain text with a divider under each, with no ground and no corner at rest; a focused row's ring takes the `--radius-md` corner (16px) and sits inside the panel's padding. The menu and close icons draw a stroke of 2, as the live headers do; a site sets its own with `--ef-site-header-menu-stroke` (Toolips: `1.5`). The desktop links, and the current link's sunken ground, take the header standard's corner, `--radius-md` (16px); a site sets its own with `--ef-site-header-link-radius` on `.ef-site-header`. The menu is a navigation named "Menu" (`labels.panel`), not a dialog: Tab can leave it, and tabbing into the page closes it.
 
-The menu shows, top to bottom: the `links` as plain rows at least 52px high, 17px text, a divider under each, the current page in semibold (`aria-current`) with no bar or ground; the primary action as a full-width large button, and the account action under it, also full width; then the language, theme and GitHub buttons in one row, the same boxed buttons as in the bar, their tooltips opening from the start edge so they stay on screen. The two actions are stacked, not side by side: at 320px two labels such as "Hubungi kami" and "Masuk" do not share a row at the 44px minimum without wrapping, and the primary comes first in reading order, as it is the main action. The theme button keeps the menu open; the language button, GitHub and the two actions close it. Set `lang="id"` for the Indonesian labels; `labels` overrides `menu`, `close`, `skip`, `nav`, `panel` and `on`. A link that leaves the site passes `offsite: 'GitHub'`: its text stays and its name becomes "Docs, on GitHub".
+The menu shows, top to bottom: the `links` as plain rows at least 52px high, 17px text, a divider under each, the current page in semibold (`aria-current`) with no bar or ground; the primary action as a full-width large button, and the account action under it, also full width; then the language, theme and GitHub buttons in one row, the same boxed buttons as in the bar, their tooltips opening from the start edge so they stay on screen. The two actions are stacked, not side by side: at 320px two labels such as "Hubungi kami" and "Masuk" do not share a row at the 44px minimum without wrapping, and the primary comes first in reading order, as it is the main action. The theme button keeps the menu open; the language button, GitHub and the two actions close it. Set `lang="id"` for the Indonesian labels; `labels` overrides `menu`, `skip`, `nav`, `panel` and `on`. A link that leaves the site passes `offsite: 'GitHub'`: its text stays and its name becomes "Docs, on GitHub".
 
 Meridian fetches nothing. Mark the page you are on with `current`, give every link a real destination, and point `skipHref` at the page's `<main id>`.
 
@@ -5126,7 +5128,7 @@ A client-routed site (Next.js, React Router) passes its router's link as `linkCo
 />
 ```
 
-The header renders on the server: `renderToStaticMarkup(<SiteHeader … />)` gives the whole bar and menu, so a site built to static HTML at build time needs nothing else. On a site without React, render that markup and load `browser/marketing.js` for the menu and the theme button: it does what the component does, with the same states (`aria-expanded`, the button's name, `data-open` on the panel, focus). The scrim and the scroll lock are CSS and need nothing. The X needs nothing from the page: the button holds both glyphs and CSS shows the one that matches `aria-expanded`. The close name comes from `data-label-close` on the button (`labels.close`). The page lock is CSS `html:has(...)`: a browser without `:has` (Safari before 15.4, Firefox before 121) still opens and closes the menu but does not lock the page, and on iOS before 16 `overflow:hidden` on `html` does not stop touch scroll over the scrim. See [theming § Plain HTML sites](../../guidelines/theming.md#plain-html-sites).
+The header renders on the server: `renderToStaticMarkup(<SiteHeader … />)` gives the whole bar and menu, so a site built to static HTML at build time needs nothing else. On a site without React, render that markup and load `browser/marketing.js` for the menu and the theme button: it does what the component does, with the same states (`aria-expanded`, `data-open` on the panel, focus). The scrim and the scroll lock are CSS and need nothing. The X needs nothing from the page: the button holds both glyphs and CSS shows the one that matches `aria-expanded`. The page lock is CSS `html:has(...)`: a browser without `:has` (Safari before 15.4, Firefox before 121) still opens and closes the menu but does not lock the page, and on iOS before 16 `overflow:hidden` on `html` does not stop touch scroll over the scrim. See [theming § Plain HTML sites](../../guidelines/theming.md#plain-html-sites).
 
 A long primary label wraps inside the button instead of widening the page.
 
@@ -5137,7 +5139,7 @@ Line 45 of the header standard: the open phone menu shows the links as rows, the
 - Give the language as `tools.language`, never as a link in `links`. A link with `hreflang`, a link to a language root (`/id`, `/en-US`) or a link named as a language in itself (`Bahasa Indonesia`, `English`) warns in the console, because it would be a full-width row.
 - SiteHeader draws no `children`. Children are dropped with a warning; put links in `links` and tools in `tools`.
 - With `fold={N}` other than 859, link `site-header-folds/<N>.css`. Without it SiteHeader warns once the page has loaded.
-- A site stylesheet cannot stretch or stack the boxed tools. Their row and box sizes in the menu are `!important` inside Meridian's layer, the only way a layered rule outranks a later unlayered one (for example `header a{display:block;width:100%}`).
+- A site stylesheet cannot stretch or stack the boxed tools through `display`, `flex`, `flex-direction`, `width`, `min-width` or `height`. Those are `!important` inside Meridian's layer, the only way a layered rule outranks a later unlayered one (for example `header a{display:block;width:100%}`). Everything else, such as `margin`, `padding` or `max-width`, a site rule can still change, so check the menu (below).
 
 ### Check a site's phone menu
 
@@ -5187,8 +5189,8 @@ export interface SiteHeaderProps extends React.HTMLAttributes<HTMLElement> {
   linkComponent?: React.ElementType<SiteLinkProps>;
   /** Language of the built-in labels. @default 'en' */
   lang?: 'en' | 'id';
-  /** Built-in labels: the menu button (`menu` "Open menu", and `close` "Close menu" while it is open), the skip link, the bar's nav name (`nav`), the phone menu's nav name (`panel`) and the word before an off-site place (`on`). */
-  labels?: Partial<Record<'menu' | 'close' | 'skip' | 'nav' | 'panel' | 'on', string>>;
+  /** Built-in labels: the menu button (`menu`, "Menu" in both languages; the name does not change when the menu opens, `aria-expanded` says it), the skip link, the bar's nav name (`nav`), the phone menu's nav name (`panel`) and the word before an off-site place (`on`). */
+  labels?: Partial<Record<'menu' | 'skip' | 'nav' | 'panel' | 'on', string>>;
   /** Target of the skip link, the id of the page's <main>. @default '#main' */
   skipHref?: string;
 }
@@ -5498,7 +5500,7 @@ A composable application menu bar with roving top-level focus, arrow-key menu sw
 
 Use `MenubarCheckboxItem` for independent view settings, `MenubarRadioGroup` with `MenubarRadioItem` for a single choice, and `MenubarSub` for nested commands. Use a single dropdown when the commands do not form an application-level menu bar.
 
-A menu opens from the trigger with ArrowDown or a click and takes focus on its first item; ArrowLeft and ArrowRight (mirrored in right-to-left) move to the neighbouring menu with focus on its first item, and Escape closes the menu and returns focus to its trigger. A checkbox or radio item draws its mark in the start gutter (`--space-8`), the selected radio mark is filled, and a checked item (`aria-checked="true"`) is semibold, so it is told apart from the highlighted one by more than the mark. The panel and its items are `DropdownMenu`'s, so these rules come from there.
+A menu opens from the trigger with ArrowDown or a click and takes focus on its checked item when it has one, else on its first item; ArrowLeft and ArrowRight (mirrored in right-to-left) move to the neighbouring menu, with focus placed the same way, and Escape closes the menu and returns focus to its trigger. A checkbox or radio item draws its mark in the start gutter (`--space-8`), the selected radio mark is filled, and a checked item (`aria-checked="true"`) is semibold, so it is told apart from the highlighted one by more than the mark. The panel and its items are `DropdownMenu`'s, so these rules come from there. `MenubarItem` takes `href` as `DropdownMenuItem` does: the row is then a link, and a press with Cmd, Ctrl, Shift or Alt, or the middle button, opens it elsewhere without calling `onSelect`.
 
 ```ts
 import type * as React from 'react';
@@ -5541,7 +5543,7 @@ export declare const MenubarSeparator: React.ForwardRefExoticComponent<React.HTM
 export declare const MenubarShortcut: React.ForwardRefExoticComponent<React.HTMLAttributes<HTMLSpanElement> & React.RefAttributes<HTMLSpanElement>>;
 
 export interface MenubarItemProps extends DropdownMenuItemProps {}
-export declare const MenubarItem: React.ForwardRefExoticComponent<MenubarItemProps & React.RefAttributes<HTMLButtonElement>>;
+export declare const MenubarItem: React.ForwardRefExoticComponent<MenubarItemProps & React.RefAttributes<HTMLElement>>;
 export interface MenubarCheckboxItemProps extends DropdownMenuCheckboxItemProps {}
 export declare const MenubarCheckboxItem: React.ForwardRefExoticComponent<MenubarCheckboxItemProps & React.RefAttributes<HTMLButtonElement>>;
 export interface MenubarRadioItemProps extends DropdownMenuRadioItemProps {}
@@ -5580,6 +5582,8 @@ A composable site-navigation menu for product areas, resources, and direct links
   </NavigationMenuList>
 </NavigationMenu>
 ```
+
+The panel and its viewport animate out when the menu closes; moving from one trigger to the next swaps the panel at once.
 
 Set `viewport={false}` for content positioned directly below each trigger. Use Menubar for application commands; use Navigation Menu for destinations and product discovery.
 
@@ -5708,10 +5712,17 @@ The product sidebar: head (brand, optionally a link to the product's home, and o
   onSignOut={signOut} />
 ```
 
+**A row that is a page is a link.** Give the item an `href` and it is a real `<a>` with the same look, states and focus ring (middle press, open in a new tab and copy address work). `onChange` then also gets the click event: with a router, call `event.preventDefault()` and navigate; without one, do nothing and the browser follows the link. A press with Cmd, Ctrl, Shift or Alt opens the address elsewhere and does not call `onChange`. An address with a refused scheme, such as `javascript:`, draws the row disabled, and pressing it does nothing. Leave `href` out for a row that only switches a view.
+
+```jsx
+<SideNav value={page} onChange={(id, event) => { event?.preventDefault(); navigate(`/${id}`); }}
+  groups={[{ items: [{ id: 'runs', label: 'Runs', icon: 'play', href: '/runs' }] }]} />
+```
+
 **The foot is the same on every front** and no product builds its own. At rest it is ONE bordered `AccountCard` (avatar, name, email, a small chevron) and nothing else: no theme row, no sign-out row, no icon-only circles. The card is a button (`aria-haspopup="menu"`, `aria-expanded`). Pressing it, or Enter or Space on it, opens the account menu above it, built on `DropdownMenu` (arrows move, Escape closes and returns focus to the card):
 
 1. **Theme**: a group heading with two radios, "Light" and "Dark", the current one checked. There is no "System" radio: the theme contract offers light and dark only (MD47, 1.31.0), and the device decides only until the person first chooses. Choosing one switches the page and closes the menu. The foot and the header `ThemeToggle` read and write the one theme contract, so they stay in step.
-2. **Your items**: `menuItems={[{ id, label, icon, onSelect }]}` for what a product adds (Language, Account settings). They sit after the Theme group.
+2. **Your items**: `menuItems={[{ id, label, icon, onSelect, href }]}` for what a product adds (Language, Account settings). They sit after the Theme group.
 3. **Sign out**: last, set apart by a separator. It shows when `onSignOut` is given.
 
 The foot shows when `account` is given.
@@ -5753,7 +5764,9 @@ The foot shows when `account` is given.
 
 ```ts
 import type { IconSource } from '../icons/Icon.jsx';
-export interface SideNavItem { id: string; label: React.ReactNode; icon: IconSource; badge?: React.ReactNode; }
+export interface SideNavItem { id: string; label: React.ReactNode; icon: IconSource; badge?: React.ReactNode;
+  /** Where the row goes: it is then a real `<a>` with the look, states and focus ring of the button row (middle press, open in a new tab and copy address work). Only https, http, mailto, tel and a relative path are used (any letter case, spaces around are trimmed); any other scheme, such as `javascript:` or `data:`, draws the row disabled, without an address. */
+  href?: string; }
 export interface SideNavGroup { /** Uppercase group heading (omit for main nav) */ label?: string; items: SideNavItem[]; }
 /** One choice of a `choice` row. */
 export interface SideNavChoiceOption {
@@ -5771,7 +5784,7 @@ export type SideNavAccountRow =
   /** A row with a label on the left and two or more pills on the right (for example Language). The product owns the value: pass the current one and change it in `onChange`. A pick keeps the menu open. */
   | { kind: 'choice'; id: string; label: string; /** An icon (a glyph or a Meridian name) drawn before the label. */ icon?: IconSource; value: string; options: SideNavChoiceOption[]; /** Called with the picked value; not called for the one already checked. */ onChange?: (value: string) => void }
   /** A real `<a>` row (middle press and copy address work). The menu closes when it is pressed. */
-  | { kind: 'link'; id: string; label: string; icon?: IconSource; /** Only https, http, mailto, tel and a relative path are used (any letter case, spaces around are trimmed); any other scheme, such as `javascript:` or `data:`, draws the row without an address. */ href: string; /** Opens a new tab (`rel="noopener noreferrer"`), draws the external-link icon and adds the words of `labels.newTab` for a screen reader. */ external?: boolean }
+  | { kind: 'link'; id: string; label: string; icon?: IconSource; /** Only https, http, mailto, tel and a relative path are used (any letter case, spaces around are trimmed); any other scheme, such as `javascript:` or `data:`, draws the row disabled, without an address. */ href: string; /** Opens a new tab (`rel="noopener noreferrer"`), draws the external-link icon and adds the words of `labels.newTab` for a screen reader. */ external?: boolean }
   /** A line between groups. Meridian adds none of its own to a menu with `account.items`. */
   | { kind: 'divider'; id?: string };
 export interface SideNavAccount {
@@ -5788,6 +5801,8 @@ export interface SideNavMenuItem {
   label: React.ReactNode;
   /** An icon (a glyph or a Meridian name) drawn before the label. */
   icon?: IconSource;
+  /** Where the row goes: it is then a real `<a>` (see `DropdownMenuItem`). */
+  href?: string;
   /** Called when the item is chosen; the menu then closes. */
   onSelect?: (event: React.SyntheticEvent) => void;
 }
@@ -5796,7 +5811,7 @@ export interface SideNavLabels {
   home?: string;
   /** The heading of the theme group in the account menu. @default 'Theme' ('Tema' with lang="id") */
   theme?: string;
-  /** The radio for the light theme. The menu has no System radio: the theme contract is light and dark only (MD47). @default 'Light' ('Terang') */
+  /** The radio for the light theme. The menu has no System radio: the theme contract is light and dark only. @default 'Light' ('Terang') */
   light?: string;
   /** The radio for the dark theme. @default 'Dark' ('Gelap') */
   dark?: string;
@@ -5820,7 +5835,8 @@ export interface SideNavProps {
   groups: SideNavGroup[];
   /** Active item id */
   value: string;
-  onChange?: (id: string) => void;
+  /** Called with the id of the pressed row. For a row with an `href` it also gets the click event: call `event.preventDefault()` and navigate with your router, or do nothing and the browser follows the link. A press with Cmd, Ctrl, Shift or Alt opens the address elsewhere and does not call it. */
+  onChange?: (id: string, event?: React.MouseEvent) => void;
   /** The icon rail, controlled: 72px wide, icons only, every label stays in the DOM as the accessible name. Leave it out to let the rail keep its own state (see `defaultCollapsed`). A controlled rail draws the head button only when `onCollapsedChange` is given. */
   collapsed?: boolean;
   /** The first state of an uncontrolled rail. A choice the viewer stored on this origin wins over it (read before the first paint). @default false */
@@ -6165,7 +6181,18 @@ Composable right-click menu with items, checkbox and radio choices, groups, labe
 
 Every action must also exist somewhere visible. Right-click is a shortcut, never the only path.
 
-A `ContextMenuCheckboxItem` or `ContextMenuRadioItem` draws its mark in the start gutter (`--space-8`), so the text never sits under it. The selected radio mark is filled, and a checked item (`aria-checked="true"`) is semibold: the highlighted item is a fill, a ring from the keyboard, and the checked one is told apart from it by weight as well as by the mark. The menu takes focus on its first item when it opens, from the pointer or the context-menu key (`ContextMenu`, `Shift+F10`); ArrowDown, ArrowUp, Home, End and Escape work from there, and Escape returns focus to the trigger.
+A `ContextMenuCheckboxItem` or `ContextMenuRadioItem` draws its mark in the start gutter (`--space-8`), so the text never sits under it. The selected radio mark is filled, and a checked item (`aria-checked="true"`) is semibold: the highlighted item is a fill, a ring from the keyboard, and the checked one is told apart from it by weight as well as by the mark. When it opens, the menu takes focus on its checked item when it has one, else on its first item, from the pointer or the keys the browser opens a context menu with; ArrowDown, ArrowUp, Home, End and Escape work from there, and Escape returns focus to the trigger.
+
+## A row that goes somewhere
+
+Give a row an `href` and it is a link, `<a role="menuitem">`, with the look, the keys and the focus ring of the button row. It opens in a new tab and its address can be copied. Enter and Space follow it.
+
+```jsx
+<ContextMenuItem href="/settings">Settings</ContextMenuItem>
+<ContextMenuItem href="/runs" onSelect={(event) => { event.preventDefault(); navigate('/runs'); }}>Runs</ContextMenuItem>
+```
+
+`event.preventDefault()` in `onSelect` cancels the navigation, so a router can take it, and the menu still closes (on a button row it keeps the menu open). A press with Cmd, Ctrl, Shift or Alt, or the middle button, opens the address elsewhere and does not call `onSelect`. Only https, http, mailto, tel and a relative path are used; a row with any other scheme, such as `javascript:`, is drawn disabled, without an address. `target="_blank"` gets `rel="noopener"` unless you set a `rel`. Use `onSelect` alone for an action.
 
 ```ts
 import type * as React from 'react';
@@ -6194,22 +6221,27 @@ export declare const ContextMenuLabel: React.ForwardRefExoticComponent<ContextMe
 export declare const ContextMenuSeparator: React.ForwardRefExoticComponent<React.HTMLAttributes<HTMLDivElement> & React.RefAttributes<HTMLDivElement>>;
 export declare const ContextMenuShortcut: React.ForwardRefExoticComponent<React.HTMLAttributes<HTMLSpanElement> & React.RefAttributes<HTMLSpanElement>>;
 
-export interface ContextMenuItemProps extends React.ButtonHTMLAttributes<HTMLButtonElement> { inset?: boolean; variant?: 'default' | 'danger'; onSelect?: (event: React.SyntheticEvent) => void; }
-export declare const ContextMenuItem: React.ForwardRefExoticComponent<ContextMenuItemProps & React.RefAttributes<HTMLButtonElement>>;
+/** What every row of the menu takes. */
+export interface ContextMenuRowProps extends React.ButtonHTMLAttributes<HTMLButtonElement> { inset?: boolean; variant?: 'default' | 'danger'; onSelect?: (event: React.SyntheticEvent) => void; }
+export interface ContextMenuItemProps extends ContextMenuRowProps, Pick<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'target' | 'rel' | 'download' | 'hrefLang' | 'referrerPolicy'> {
+  /** Where the row goes: it is then an `<a role="menuitem">` with the look, keys and focus ring of the button row, so it opens in a new tab and its address can be copied. Enter and Space follow it. Only https, http, mailto, tel and a relative path are used; any other scheme, such as `javascript:` or `data:`, draws the row disabled, without an address. `target="_blank"` gets `rel="noopener"` unless you set a `rel`. `event.preventDefault()` in `onSelect` cancels the navigation, for a router; the menu closes either way. A press with Cmd, Ctrl, Shift or Alt, or the middle button, opens the address elsewhere and does not call `onSelect`. */
+  href?: string;
+}
+export declare const ContextMenuItem: React.ForwardRefExoticComponent<ContextMenuItemProps & React.RefAttributes<HTMLElement>>;
 
 /** A checked item draws a check in the start gutter and is semibold. */
-export interface ContextMenuCheckboxItemProps extends Omit<ContextMenuItemProps, 'onCheckedChange'> { checked?: boolean; defaultChecked?: boolean; onCheckedChange?: (checked: boolean) => void; }
+export interface ContextMenuCheckboxItemProps extends Omit<ContextMenuRowProps, 'onCheckedChange'> { checked?: boolean; defaultChecked?: boolean; onCheckedChange?: (checked: boolean) => void; }
 export declare const ContextMenuCheckboxItem: React.ForwardRefExoticComponent<ContextMenuCheckboxItemProps & React.RefAttributes<HTMLButtonElement>>;
 
 export interface ContextMenuRadioGroupProps extends React.HTMLAttributes<HTMLDivElement> { value?: string; defaultValue?: string; onValueChange?: (value: string) => void; }
 export declare function ContextMenuRadioGroup(props: ContextMenuRadioGroupProps): React.JSX.Element;
 /** The selected item draws a filled dot in the start gutter and is semibold. */
-export interface ContextMenuRadioItemProps extends ContextMenuItemProps { value: string; }
+export interface ContextMenuRadioItemProps extends ContextMenuRowProps { value: string; }
 export declare const ContextMenuRadioItem: React.ForwardRefExoticComponent<ContextMenuRadioItemProps & React.RefAttributes<HTMLButtonElement>>;
 
 export interface ContextMenuSubProps { open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void; children?: React.ReactNode; }
 export declare function ContextMenuSub(props: ContextMenuSubProps): React.JSX.Element;
-export interface ContextMenuSubTriggerProps extends ContextMenuItemProps {}
+export interface ContextMenuSubTriggerProps extends ContextMenuRowProps {}
 export declare const ContextMenuSubTrigger: React.ForwardRefExoticComponent<ContextMenuSubTriggerProps & React.RefAttributes<HTMLButtonElement>>;
 export interface ContextMenuSubContentProps extends React.HTMLAttributes<HTMLDivElement> { sideOffset?: number; alignOffset?: number; loop?: boolean; }
 export declare const ContextMenuSubContent: React.ForwardRefExoticComponent<ContextMenuSubContentProps & React.RefAttributes<HTMLDivElement>>;
@@ -6297,6 +6329,19 @@ Composable action menu for a button or other trigger. Supports items, checkbox a
 </DropdownMenu>
 ```
 
+The menu takes focus when it opens: on its checked item when it has one (the first checked `DropdownMenuCheckboxItem` or `DropdownMenuRadioItem`), else on its first item. A submenu does the same.
+
+## A row that goes somewhere
+
+Give a row an `href` and it is a link, `<a role="menuitem">`, with the look, the keys and the focus ring of the button row. It opens in a new tab and its address can be copied. Enter and Space follow it.
+
+```jsx
+<DropdownMenuItem href="/settings">Settings</DropdownMenuItem>
+<DropdownMenuItem href="/runs" onSelect={(event) => { event.preventDefault(); navigate('/runs'); }}>Runs</DropdownMenuItem>
+```
+
+`event.preventDefault()` in `onSelect` cancels the navigation, so a router can take it, and the menu still closes (on a button row it keeps the menu open). A press with Cmd, Ctrl, Shift or Alt, or the middle button, opens the address elsewhere and does not call `onSelect`. Only https, http, mailto, tel and a relative path are used; a row with any other scheme, such as `javascript:`, is drawn disabled, without an address. `target="_blank"` gets `rel="noopener"` unless you set a `rel`. Use `onSelect` alone for an action.
+
 ```ts
 import type * as React from 'react';
 
@@ -6324,20 +6369,25 @@ export declare const DropdownMenuLabel: React.ForwardRefExoticComponent<Dropdown
 export declare const DropdownMenuSeparator: React.ForwardRefExoticComponent<React.HTMLAttributes<HTMLDivElement> & React.RefAttributes<HTMLDivElement>>;
 export declare const DropdownMenuShortcut: React.ForwardRefExoticComponent<React.HTMLAttributes<HTMLSpanElement> & React.RefAttributes<HTMLSpanElement>>;
 
-export interface DropdownMenuItemProps extends React.ButtonHTMLAttributes<HTMLButtonElement> { inset?: boolean; variant?: 'default' | 'danger'; onSelect?: (event: React.SyntheticEvent) => void; }
-export declare const DropdownMenuItem: React.ForwardRefExoticComponent<DropdownMenuItemProps & React.RefAttributes<HTMLButtonElement>>;
+/** What every row of the menu takes. */
+export interface DropdownMenuRowProps extends React.ButtonHTMLAttributes<HTMLButtonElement> { inset?: boolean; variant?: 'default' | 'danger'; onSelect?: (event: React.SyntheticEvent) => void; }
+export interface DropdownMenuItemProps extends DropdownMenuRowProps, Pick<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'target' | 'rel' | 'download' | 'hrefLang' | 'referrerPolicy'> {
+  /** Where the row goes: it is then an `<a role="menuitem">` with the look, keys and focus ring of the button row, so it opens in a new tab and its address can be copied. Enter and Space follow it. Only https, http, mailto, tel and a relative path are used; any other scheme, such as `javascript:` or `data:`, draws the row disabled, without an address. `target="_blank"` gets `rel="noopener"` unless you set a `rel`. `event.preventDefault()` in `onSelect` cancels the navigation, for a router; the menu closes either way. A press with Cmd, Ctrl, Shift or Alt, or the middle button, opens the address elsewhere and does not call `onSelect`. */
+  href?: string;
+}
+export declare const DropdownMenuItem: React.ForwardRefExoticComponent<DropdownMenuItemProps & React.RefAttributes<HTMLElement>>;
 
-export interface DropdownMenuCheckboxItemProps extends Omit<DropdownMenuItemProps, 'onCheckedChange'> { checked?: boolean; defaultChecked?: boolean; onCheckedChange?: (checked: boolean) => void; }
+export interface DropdownMenuCheckboxItemProps extends Omit<DropdownMenuRowProps, 'onCheckedChange'> { checked?: boolean; defaultChecked?: boolean; onCheckedChange?: (checked: boolean) => void; }
 export declare const DropdownMenuCheckboxItem: React.ForwardRefExoticComponent<DropdownMenuCheckboxItemProps & React.RefAttributes<HTMLButtonElement>>;
 
 export interface DropdownMenuRadioGroupProps extends React.HTMLAttributes<HTMLDivElement> { value?: string; defaultValue?: string; onValueChange?: (value: string) => void; }
 export declare function DropdownMenuRadioGroup(props: DropdownMenuRadioGroupProps): React.JSX.Element;
-export interface DropdownMenuRadioItemProps extends DropdownMenuItemProps { value: string; }
+export interface DropdownMenuRadioItemProps extends DropdownMenuRowProps { value: string; }
 export declare const DropdownMenuRadioItem: React.ForwardRefExoticComponent<DropdownMenuRadioItemProps & React.RefAttributes<HTMLButtonElement>>;
 
 export interface DropdownMenuSubProps { open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void; children?: React.ReactNode; }
 export declare function DropdownMenuSub(props: DropdownMenuSubProps): React.JSX.Element;
-export interface DropdownMenuSubTriggerProps extends DropdownMenuItemProps {}
+export interface DropdownMenuSubTriggerProps extends DropdownMenuRowProps {}
 export declare const DropdownMenuSubTrigger: React.ForwardRefExoticComponent<DropdownMenuSubTriggerProps & React.RefAttributes<HTMLButtonElement>>;
 export interface DropdownMenuSubContentProps extends React.HTMLAttributes<HTMLDivElement> { sideOffset?: number; alignOffset?: number; loop?: boolean; }
 export declare const DropdownMenuSubContent: React.ForwardRefExoticComponent<DropdownMenuSubContentProps & React.RefAttributes<HTMLDivElement>>;
@@ -6482,11 +6532,10 @@ export declare const SheetDescription: React.ForwardRefExoticComponent<DialogSlo
 
 ## Design tokens
 
-428 custom property names by file (names only; resolve current values from /styles.css, which imports these files, or /tokens.json):
+427 custom property names by file (names only; resolve current values from /styles.css, which imports these files, or /tokens.json):
 
 ### /tokens/base.css
 
---accent-word
 --ef-glass-alpha
 --ef-motion-guard
 --ef-press-brightness
