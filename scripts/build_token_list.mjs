@@ -40,7 +40,10 @@ export function tokens(tree) {
 export const cssName = (path) => `--${(path.at(-1) === '_' ? path.slice(0, -1) : path).join('-')}`;
 
 /** A value as the CSS declares it, with a hex colour in lower case: an alias {copper.500} is var(--copper-500). */
-const cssValue = (value) => String(value).replace(/\{([^}]+)\}/g, (_, key) => `var(${cssName(key.split('.'))})`).replace(/#[0-9A-F]{3,8}\b/gi, (hex) => hex.toLowerCase());
+const cssValue = (value) =>
+  String(value)
+    .replace(/\{([^}]+)\}/g, (_, key) => `var(${cssName(key.split('.'))})`)
+    .replace(/#[0-9A-F]{3,8}\b/gi, (hex) => hex.toLowerCase());
 
 const cell = (text) => text.replace(/\|/g, '\\|');
 const code = (text) => `\`${cell(text)}\``;
