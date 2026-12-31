@@ -1,5 +1,40 @@
 # Changelog
 
+## v2.22.3 - 2026-12-31
+
+**Meridian 2.22.3 rounds the focus ring on the phone menu's rows, keeps the header's tool row in one line under a site's own stylesheet, and warns in the console when SiteHeader is given something it cannot use.**
+
+Semver level: PATCH: nothing is removed or renamed. Tokens unchanged, vendored at v0.21.0.
+
+### Fixed
+
+- **SiteHeader: a focused phone menu row has the 16 px corner (`--radius-md`).** The rows are square at rest, so their keyboard focus ring was a square as wide as the menu. The five `site-header-folds/<N>.css` files carry the same rule.
+- **SiteHeader: language, theme and GitHub stay one row of boxed tools in the phone menu** when a site's own stylesheet sets `display`, `width`, `height` or the direction of links, buttons and boxes. Meridian's CSS sits in a cascade layer, which any unlayered rule wins over, so those properties of the row and its tools are `!important` inside that layer. Everything else, `min-width`, colours, borders and corners included, stays open to the site.
+
+### Added
+
+- **SiteHeader warns in the browser console**, once per message, when `links` holds a language switch (give it as `tools.language`), when it gets `children` (it draws none), and when `fold` has a value whose `site-header-folds/<N>.css` is not on the page.
+- **`scripts/check_phone_menu.mjs` in the repository**: a check a site runs in its own CI against its own page: `node check_phone_menu.mjs <url> [--github required] [--widths 320,390]`. It is not in the npm package; `SiteHeader.prompt.md` says how to copy it with `chrome_launch.mjs`.
+
+### Changes an existing consumer sees
+
+| Change | What a consumer does |
+|---|---|
+| Rounded focus ring on phone menu rows | Nothing; a site that serves its own copy of a `site-header-folds/<N>.css` file copies it again |
+| Tool row layout is `!important` | Nothing; a `width` or direction rule that stretched or stacked the tools in the phone menu no longer does |
+| New console warnings | Follow the message; what the page draws does not change |
+
+### Checks that keep it
+
+- `scripts/check_site_header_menu.mjs` runs at 320 px too, loads a hostile stylesheet after Meridian, and measures the focused row's corner and that its ring lies inside the menu.
+- The IntegrationGrid speed check passes when one of three fresh runs stays under its limit, so one busy moment on the runner no longer fails it; a CI step gives it a filter that blocks for 120 ms and expects it to fail.
+
+**Consumers.** Sites on SiteHeader get the ring and the row by updating. A site with its own header changes nothing.
+
+**What a consumer does.** Bump all five packages to 2.22.3.
+
+**Rollback.** Pin the five packages back to 2.22.2; nothing in 2.22.3 changes stored data. The production site deploys from the tag, so rolling it back is running the production deploy workflow on the tag `v2.22.2`.
+
 ## v2.22.2 - 2026-12-30
 
 **Meridian 2.22.2 names the language controls with their visible code first, so they pass axe's label-in-name check, and fixes the docs for a developer who arrives from npm.**
