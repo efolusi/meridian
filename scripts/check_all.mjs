@@ -46,6 +46,7 @@ const GENERATORS = [
   ['node', ['scripts/build_site_nav.mjs']],
   ['node', ['scripts/build_guard_rules.mjs']],
   ['node', ['scripts/build_size_table.mjs']],
+  ['node', ['scripts/build_token_list.mjs']],
   ['node', ['scripts/build_browser.mjs']],
 ];
 
@@ -78,6 +79,7 @@ const GENERATED_PATHS = [
   'packages/guard/src/generated/meridian-rules.json',
   'site/sizes.json',
   'guidelines/bundle-size.md',
+  'guidelines/tokens.md',
   'browser/theme.js',
   'browser/theme.d.ts',
   'browser/theme-init.js',
