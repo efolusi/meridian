@@ -413,8 +413,12 @@ try {
           bottom: r.bottom,
         };
         const mark = brand.querySelector('.mark').getBoundingClientRect();
+        // A browser puts letter spacing after the last letter too, so a tight brand's box ends that much before its ink. The brand
+        // box clips nothing; the boxes that do clip are added below as they are.
+        const own = brand.getBoundingClientRect();
+        const tail = Math.max(0, -(parseFloat(cs.letterSpacing) || 0));
         const boxes = [
-          ['brand box', brand.getBoundingClientRect()],
+          ['brand box', { left: own.left, top: own.top, right: own.right + tail, bottom: own.bottom }],
           ['viewport', { left: 0, top: 0, right: innerWidth, bottom: innerHeight }],
         ];
         for (let el = brand.parentElement; el; el = el.parentElement) {
