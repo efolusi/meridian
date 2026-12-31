@@ -10,9 +10,7 @@ Usage: python3 scripts/check_paths.py
 import pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-# "meridian/" is the documented vendor prefix used inside install-snippet
-# code examples; it never refers to a file in this repo.
-SKIP_PREFIXES = ("http://", "https://", "data:", "mailto:", "#", "{{", "meridian/")
+SKIP_PREFIXES = ("http://", "https://", "data:", "mailto:", "#", "{{")
 SKIP_DIRS = {".git", "node_modules", ".claude", "dist", ".check-pkg-sandbox"}
 ATTR = re.compile(r'(?:href|src)="([^"]+)"')
 

@@ -7,7 +7,7 @@ import { AlertDialog, AlertDialogContent, AlertDialogTitle } from '../components
 import { Tooltip, TooltipContent, TooltipTrigger } from '../components/feedback/Tooltip.jsx'
 import { Toaster, toast } from '../components/feedback/Toast.jsx'
 
-// MD121: an overlay that closes stays mounted, with data-state="closed", until its exit animation has ended, then
+// An overlay that closes stays mounted, with data-state="closed", until its exit animation has ended, then
 // unmounts. jsdom has no animations, so getAnimations is the one browser API faked here: it answers what a browser
 // answers for a closed overlay, a CSS animation named ...-out that finishes when the test says so. A loop inside the
 // overlay (a spinner) never finishes and must not hold the overlay up. With no running exit (reduced motion off the

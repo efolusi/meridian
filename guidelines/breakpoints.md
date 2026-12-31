@@ -2,7 +2,7 @@
 
 The one page of the viewport widths. Four named steps are the scale for new work; the edges the library already had keep their width, listed below with the reason. The source is `scripts/breakpoints.mjs`, and `tests/breakpoints-named.test.mjs` fails a viewport width that is neither on the scale nor an own edge with a reason. CSS cannot read a custom property inside a media query, so a width stays a number in the stylesheet: a step is `min-width: W`, and the width just below it is `max-width: W - 1` (for example `min-width: 768px` and `max-width: 767px`).
 
-The values move into design-tokens as breakpoint tokens (DT34); this page and the script then read them.
+The values move into design-tokens as breakpoint tokens; this page and the script then read them.
 
 ## The steps
 
@@ -10,7 +10,7 @@ The values move into design-tokens as breakpoint tokens (DT34); this page and th
 |---|---|---|---|
 | xs | 480px | A narrow phone | `Dialog` footer: buttons sit in a row from 480px, in a column below it |
 | sm | 640px | A large phone, a small tablet | Nothing yet; new work that switches layout here uses it |
-| md | 768px | A tablet in portrait | `Sidebar` becomes a sheet and `SideNav` is never collapsed below 768px; text controls are 16px below 768px so iOS Safari does not zoom (MD86) |
+| md | 768px | A tablet in portrait | `Sidebar` becomes a sheet and `SideNav` is never collapsed below 768px; text controls are 16px below 768px so iOS Safari does not zoom |
 | lg | 1024px | A small laptop | Nothing yet; new work that switches layout here uses it |
 
 ## Own edges
@@ -22,7 +22,7 @@ A layout that already fits at a width between two steps keeps that width. Moving
 | `Alert` | `max-width:559px` | The action drops under the text |
 | `Toast` | `max-width:599px` | The toast stack spans the screen |
 | `AlertDialog` | `max-width:520px` | The buttons stack |
-| `Hero` | `max-width:640px` | The actions stack, one width for the pair (MD147) |
+| `Hero` | `max-width:640px` | The actions stack, one width for the pair |
 | `SiteFooter` | `max-width:640px` | The footer columns stack |
 | `SiteHeader` | `max-width:859px`; in `site-header-folds/`: `max-width:868px` (Toolips), `max-width:872px` (Cuwan), `max-width:899px` (Komando), `max-width:911px` (Kongkow), `max-width:1080px` (Trady) | The links and the header tools give way to the menu button at each live site's own switch width (read 2026-12-28); a site links only its own fold file |
 | `TabBar` | `max-width:719px` and `min-width:720px` | The tab bar shows below 720px; from 720px the `TopNav` carries the links |

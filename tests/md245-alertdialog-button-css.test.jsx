@@ -1,4 +1,4 @@
-// MD245: AlertDialogAction and AlertDialogCancel take the Button's classes, so they inject the Button's CSS as a Button does. A page
+// AlertDialogAction and AlertDialogCancel take the Button's classes, so they inject the Button's CSS as a Button does. A page
 // with a dialog and no Button on it must not show plain browser buttons. This file renders no Button, so ef-css-btn is only there
 // if the dialog buttons put it there.
 import React from 'react';

@@ -1,7 +1,7 @@
-// MD81: one root setting for the shape of everything you press and everything you type into. sso web and efolusi.com
+// One root setting for the shape of everything you press and everything you type into. sso web and efolusi.com
 // forced it in their own global CSS (`.ef-btn, .ef-tag, .ef-badge {border-radius: var(--radius-full)}`, `.ef-input__el,
 // .ef-textarea {border-radius: var(--radius-lg)}`, `.ef-iconbtn {border-radius: var(--radius-full)}`), pay and the
-// komando site kept the rectangle. Meridian now has `data-shape="pill"` (on html or body), which sets two custom
+// Komando site kept the rectangle. Meridian now has `data-shape="pill"` (on html or body), which sets two custom
 // properties; the components read them and keep today's value as the fallback, so an absent attribute changes nothing.
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
@@ -104,7 +104,7 @@ describe('one place for the setting', () => {
 // Dialog, Popover, Toast and the like: the docs say html or body, never "any ancestor".
 describe('the docs say where the attribute works, and what it really draws', () => {
   const DOCS = [
-    ['CHANGELOG.md', (text) => text.split('\n').find((line) => line.includes('(MD81)'))],
+    ['CHANGELOG.md', (text) => text.split('\n').find((line) => line.includes('New root setting `data-shape'))],
     ['guidelines/theming.md', (text) => text.slice(text.indexOf('## Shape'), text.indexOf('## Fonts'))],
     ['tokens/base.css', (text) => text.slice(text.indexOf('/* Shape: '), text.indexOf('[data-shape="pill"]'))],
     ['components/forms/Button.prompt.md', (text) => text],

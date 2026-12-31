@@ -20,11 +20,30 @@ The conventions that keep many hands producing one system. CONTRIBUTING.md says 
 
 - Semantic tokens only: `var(--surface-card)`, never raw hex, never raw ramp values (`--sand-300`) in components. New values go into `tokens/` first.
 - Type sizes from `--text-*`; spacing from `--space-*`; motion from `--dur-fast/base/slow` (a looping animation: `--dur-loop`, `--dur-loop-slow`) and the `--ease-*` curves (`standard`, `enter`, `exit`, `emphasised`), never a literal duration or curve (`scripts/check_motion.mjs`); nothing in product UI animates longer than 250ms.
-- Radius follows the component role, not a fleet-wide forced shape: controls use `--radius-sm`, containers use `--radius-md/lg`, and pills/avatars may use `--radius-full`. A product may deliberately compose a different exported radius token; raw radii are not an exception.
+- Radius follows the component role. By default what you press and what you type into use `--radius-sm` (10px), read through `--press-radius` and `--field-radius`; containers use `--radius-md` (16px) or `--radius-lg` (22px); badges and avatars use `--radius-full`. `data-shape="pill"` on `<html>` or `<body>` sets `--press-radius` to `--radius-full` and `--field-radius` to `--radius-md`, and leaves containers alone. A product changes the shape there, never with a raw radius.
 - Semantic state colors come from success/warning/danger roles. Categorical data visualization may keep a reviewed categorical palette when color distinguishes series rather than status; document that exception beside the palette and never reuse it for state or action meaning.
 - One `CSS` template string per component, injected via `injectEfCss(id, css)`, imported from `../runtime/runtime.jsx` with the other shared helpers (`mergeRefs`, `styleRef`, `cssPct`, `useIsoLayoutEffect`, `prefersReducedMotion`, `isElementOfType`, `safeHref` for a brand address). Class prefix `ef-<component>`.
-- States: hover, press (scale 0.98, `--motion-press`), focus-visible ring, disabled (.45 opacity), and loading where the action is async.
+- States: hover, press, focus-visible ring, disabled, and loading where the action is async. The [state matrix](#state-matrix) says how each core component draws them.
 - No new dependencies. React and the DS namespace are the entire import surface; icons come from the curated Lucide set in `assets/icons/`.
+
+## State matrix
+
+What the CSS of each core component sets, by state. An empty cell means the component defines nothing for that state. A color is a token; "scale" is the press scale. `Button` stands for its primary and secondary variants, the menu item for `DropdownMenu` (`ContextMenu` matches it), `Card` for `interactive`, `Badge` and `Alert` for their default variant. `tests/brand-matches-code.test.mjs` reads this table against the source.
+
+| Component | Rest | Hover | Focus | Active | Disabled | Loading | Error | Empty |
+|---|---|---|---|---|---|---|---|---|
+| Button, primary | fill `--accent`, edge `--accent-edge` | fill `--accent-hover` | `--focus-ring` | fill `--accent-active`, scale `--motion-press` | fill `--surface-track`, label `--text-muted` | spinner, full strength (`opacity:1`) | | |
+| Button, secondary | edge `--border-control` | fill `--surface-sunken` | `--focus-ring` | fill `--state-pressed`, scale `--motion-press` | `opacity:.45` | spinner, full strength (`opacity:1`) | | |
+| Input | fill `--surface-sunken`, border `--border-control` | border `--border-control-hover` | border `--focus-ring-color`, `--focus-ring-field` | | fill `--surface-subtle`, `opacity:.5` | | border `--status-danger-solid` | placeholder `--text-muted` |
+| Select | fill `--surface-sunken`, border `--border-control` | border `--border-control-hover` | border `--focus-ring-color`, `--focus-ring-field` | fill `--state-pressed` | `opacity:.5` | | border `--status-danger-solid` | placeholder `--text-muted` |
+| Checkbox | fill `--surface-card`, border `--border-control` | | `--focus-ring` | scale `--motion-press` | `opacity:.45` | | border `--status-danger-solid` | |
+| Radio | fill `--surface-card`, border `--border-control` | | `--focus-ring` | scale `--motion-press` | `opacity:.45` | | border `--status-danger-solid` | |
+| Switch | track `--border-control` | | `--focus-ring` | darker by `--ef-press-brightness` | `opacity:.45` | | | |
+| Tabs | label `--text-secondary` | fill `--surface-sunken`, label `--text-primary` | `--focus-ring` | fill `--state-pressed` | `opacity:.45` | | | |
+| Menu item | label `--text-primary` | fill `--surface-sunken` | fill `--surface-sunken`, inset ring `--focus-ring-color` | fill `--state-pressed` | `opacity:.5` | | | |
+| Card | fill `--surface-card`, border `--border-default` | border `--sand-400` | `--focus-ring` | fill `--surface-subtle` | | | | |
+| Alert | fill `--surface-card`, border `--border-strong` | | | | | | | |
+| Badge | fill `--surface-sunken`, border `--border-strong` | border `--border-hover` | `--focus-ring` | | | | | |
 
 ## Copy
 

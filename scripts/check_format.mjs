@@ -12,8 +12,8 @@
 //   node scripts/check_format.mjs --write-baseline rewrite the baseline from the tree (never to add files)
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
 import { ROOT, sourceFiles } from './static_scope.mjs';
+import { isMain } from './is_main.mjs';
 
 export const BASELINE_FILE = 'scripts/format_baseline.json';
 const OXFMT = `${ROOT}node_modules/.bin/oxfmt`;
@@ -48,7 +48,7 @@ export function readBaseline() {
   return JSON.parse(readFileSync(new URL(`../${BASELINE_FILE}`, import.meta.url), 'utf8'));
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (isMain(import.meta.url)) {
   const found = unformatted();
   if (process.argv.includes('--write-baseline')) {
     const { reason } = readBaseline();

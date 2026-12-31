@@ -85,6 +85,13 @@ Every component ships four files in its group folder (`components/<group>/`):
 - **When a component belongs in Meridian**, versioning and breaking changes: [guidelines/governance.md](guidelines/governance.md). A breaking change also needs a section in [guidelines/migration.md](guidelines/migration.md).
 - **Showcase or starter?** A new product category gets a showcase (`showcases/`, plain JSX). A new page journey people should copy gets a starter (`starters/`, self-contained folder). If both, build the starter first and let the showcase show its richest screen. Four twin pairs exist on purpose (console/dashboard, auth, website/marketing, docs); a change to a shared screen updates both sides.
 
+## When a new check lands on main
+
+The checks of a pull request ran against the main of that moment. A check that lands later never saw that branch, so two green pull requests can make main red together: a format check once landed while another pull request carried two unformatted files.
+
+- After a pull request that adds or tightens a check merges, every open pull request merges main and runs its checks again before it lands.
+- Whoever lands the new check says so on the open pull requests.
+
 ## Checklist before you open a PR
 
 - [ ] `npm run check` is green

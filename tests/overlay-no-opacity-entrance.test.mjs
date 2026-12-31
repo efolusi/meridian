@@ -78,7 +78,7 @@ describe('menus and popovers fade in, and the fade is short', () => {
   }
 });
 
-// MD54: the panels sit on thick glass: the material.thick tint with the fixed sheet blur.
+// The panels sit on thick glass: the material.thick tint with the fixed sheet blur.
 const THICK_BG = 'background:color-mix(in srgb,var(--material-tint) calc(var(--material-thick) * 100%),transparent)';
 const THICK_BLUR = 'backdrop-filter:blur(var(--material-blur-thick)) saturate(var(--material-saturate))';
 const PANEL = {

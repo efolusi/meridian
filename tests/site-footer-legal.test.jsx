@@ -4,13 +4,13 @@ import { render } from '@testing-library/react';
 import { SiteFooter } from '../components/marketing/SiteFooter.jsx';
 import { LanguageSwitch } from '../components/marketing/LanguageSwitch.jsx';
 
-// MD111: the legal row of the footer: legal links, and a copyright year that is computed, never typed.
+// The legal row of the footer: legal links, and a copyright year that is computed, never typed.
 const legal = [
   { label: 'Platform terms', href: '/en/terms' },
   { label: 'Privacy notice', href: '/en/privacy' },
 ];
 
-describe('SiteFooter legal row (MD111)', () => {
+describe('SiteFooter legal row', () => {
   afterEach(() => vi.useRealTimers());
 
   it('renders the legal links as a named nav inside the bottom row', () => {

@@ -37,6 +37,19 @@ for (const group of groups) {
   }
 }
 
+// A component file with no catalogue entry is missing from the docs and from every count made from them. These two have
+// none today: Chart.jsx exports only parts of a Recharts chart and no `Chart`, and Portal draws nothing of its own.
+const NOT_IN_CATALOGUE = new Set(['components/data/Chart.jsx', 'components/overlay/Portal.jsx'])
+const documented = new Set(manifest.components.filter((component) => seen.has(component.name)).map((component) => component.sourcePath))
+for (const group of fs.readdirSync(path.join(ROOT, 'components'))) {
+  if (group === 'runtime') continue
+  for (const file of fs.readdirSync(path.join(ROOT, 'components', group)).filter((name) => name.endsWith('.jsx'))) {
+    const source = `components/${group}/${file}`
+    if (NOT_IN_CATALOGUE.has(source) === documented.has(source))
+      errors.push(documented.has(source) ? `${source}: is in the catalogue now, take it out of NOT_IN_CATALOGUE` : `${source}: has no entry in the docs catalogue`)
+  }
+}
+
 if (errors.length) {
   console.error(`docs registry drift:\n${errors.map((error) => `  - ${error}`).join('\n')}`)
   process.exit(1)

@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 import { execFile } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
+import { isMain } from './is_main.mjs';
 
 const run = promisify(execFile);
 
@@ -125,7 +125,7 @@ export function registryReader(exec = run) {
   };
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (isMain(import.meta.url)) {
   const file = process.argv[2];
   if (!file) throw new Error('usage: node scripts/wait_for_registry.mjs <packages.tsv>');
   const { view, skip } = registryReader();

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { componentFiles, keyframesOf, rulesOf } from './helpers/component-css.mjs'
 
-// MD122 and MD127: the reduced-motion guard (tokens/base.css).
+// The reduced-motion guard (tokens/base.css).
 //   Loops that signal LOADING keep running, at their own duration and curve: a spinner that freezes reads as a
 //   hung page. Everything else is stilled: one iteration, no delay.
 //   Movement is off and opacity stays: a transition that moves something (a chevron turning, a tick or a dot
@@ -139,7 +139,7 @@ describe('movement is off and opacity stays', () => {
     return out.join('\n')
   }
   const reduceOf = (text) => mediaOf(text, 'reduce')
-  // A transition written inside `no-preference` does not exist under reduce, so nothing moves there (the Button arrow nudge, MD94).
+  // A transition written inside `no-preference` does not exist under reduce, so nothing moves there (the Button arrow nudge).
   const withoutNoPreference = (text) => {
     let out = text
     for (;;) {

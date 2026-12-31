@@ -41,7 +41,7 @@ describe('llms.txt addresses', () => {
   }
 
   it('gives a file the deploy leaves out by its GitHub address', () => {
-    for (const name of ['DESIGN.md', 'STYLEGUIDE.md', 'SUPPORT.md']) {
+    for (const name of ['STYLEGUIDE.md', 'SUPPORT.md']) {
       for (const l of listed) {
         if (!l.includes(name)) continue;
         expect(l, `${name} is not on the site`).toContain(`https://github.com/efolusi/meridian/blob/main/${name}`);

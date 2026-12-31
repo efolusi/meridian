@@ -1,4 +1,4 @@
-// MD87: the starter smoke named an overflow only by getBoundingClientRect().right, so a text overflow (PR 284: a title in a
+// The starter smoke named an overflow only by getBoundingClientRect().right, so a text overflow (PR 284: a title in a
 // 0px grid column, scrollWidth > clientWidth) printed 'no element reaches past the viewport'. The culprit list now also
 // names elements whose text is wider than their box: selector and both widths.
 import { readFileSync } from 'node:fs';
@@ -14,7 +14,7 @@ const page = (nodes, viewport = 375) => ({
   defaultView: { getComputedStyle: (node) => ({ overflowX: node.overflowX }) },
 });
 
-describe('overflowCulprits (MD87)', () => {
+describe('overflowCulprits', () => {
   it('names an element past the viewport edge by its right edge, as before', () => {
     const doc = page([el('div', { className: 'card wide', right: 420 }), el('p', { right: 300 })]);
     expect(overflowCulprits(doc)).toEqual(['div.card.wide +45px']);

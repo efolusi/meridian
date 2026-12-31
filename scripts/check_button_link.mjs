@@ -1,4 +1,4 @@
-// Real Chromium: Button as a link (MD146) is the same button, with link semantics.
+// Real Chromium: Button as a link is the same button, with link semantics.
 // jsdom cannot show any of this: it has no layout, no keyboard activation, no :hover or :focus-visible and no real navigation.
 // For each direction and theme this renders pairs of <Button> and <Button href> (and an asChild link) from _ds_bundle.js and checks:
 //   1. Parity: the link and the button have the same box, colours, ring, bubble and arrow, at rest, on hover and on keyboard focus.

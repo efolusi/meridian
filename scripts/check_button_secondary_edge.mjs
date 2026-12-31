@@ -1,5 +1,5 @@
 // Real Chromium: the secondary Button's edge is 3:1 or more against the surface it sits on, light and dark, and its label
-// stays 12:1 (MD151, WCAG 1.4.11). The fill is transparent, so the edge is the only boundary; --border-strong (a divider tone)
+// stays 12:1 (WCAG 1.4.11). The fill is transparent, so the edge is the only boundary; --border-strong (a divider tone)
 // was 1.5:1 in light and 1.63:1 in dark against the page. Measured on the rendered colours: the button's computed border colour
 // against the computed background of the surface behind it (page, then card), at rest and with a real mouse over it (the hover
 // fill is --surface-sunken), for the plain and the pill xl button (the hero pair). The old --border-strong ratio is printed for the record.

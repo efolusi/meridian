@@ -2,7 +2,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
-// CLAUDE.md: a local helper in a showcase, block or starter must never share a
+// AGENTS.md: a local helper in a showcase, block or starter must never share a
 // name with a design-system export. The DS page runtime resolves JSX identifiers
 // against the namespace first, and showcase files are compiled into
 // _ds_bundle.js, whose `Object.assign(window, …)` would publish the local over

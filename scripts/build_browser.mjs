@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
+import { isMain } from './is_main.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SOURCE = 'components/marketing/ThemeToggle.jsx';
@@ -45,7 +46,7 @@ export function buildBrowserFiles() {
   return { 'hashes.json': `${JSON.stringify(hashes, null, 2)}\n`, 'theme-init.js': init, 'theme.d.ts': themeTypes(), 'theme.js': theme };
 }
 
-if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href) {
+if (isMain(import.meta.url)) {
   for (const [name, text] of Object.entries(buildBrowserFiles())) fs.writeFileSync(path.join(OUT, name), text);
   console.log('[build_browser] wrote browser/theme.js, theme.d.ts, theme-init.js, hashes.json');
 }

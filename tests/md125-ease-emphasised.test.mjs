@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { componentRules } from './helpers/component-css.mjs'
 
-// MD125: --ease-emphasised overshoots 4 percent (.3,1.04,.35,1). No bounce is the standard, so it stays on the
+// --ease-emphasised overshoots 4 percent (.3,1.04,.35,1). No bounce is the standard, so it stays on the
 // one thing that has weight and travels, the Switch thumb. Every other state change (press, tick, dot, lift,
 // reveal, ink, dialog, toast) runs on --ease-enter.
 const rules = componentRules()

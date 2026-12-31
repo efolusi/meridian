@@ -16,6 +16,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { isMain } from './is_main.mjs';
 
 const require = createRequire(import.meta.url);
 
@@ -168,7 +169,7 @@ export function namesInIconPositions(src, names) {
   return found;
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (isMain(import.meta.url)) {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   const text = glyphSource(readSvgs(root), usedGlyphs(root));
   const file = path.join(root, SOURCE);

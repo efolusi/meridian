@@ -1,4 +1,4 @@
-// Real Chromium: the docs site fits a 320px phone (MD243). jsdom has no layout, so the geometry is measured here.
+// Real Chromium: the docs site fits a 320px phone. jsdom has no layout, so the geometry is measured here.
 //   - every page of the site (home, docs, components, the Button page, blocks, examples, charts, themes, colors), light and dark,
 //     at 320px with a mouse and with a touch screen (44px controls), and at 1280px as the control: the page does not scroll
 //     sideways (scrollWidth equals innerWidth) and no element sticks out of the screen on either side unless a scroll container
@@ -13,9 +13,10 @@
 //   - with a touch screen the four header controls are 44px by 44px (and the page reports a coarse pointer, so the touch cases
 //     cannot quietly measure the mouse sizes);
 //   - the hero pair wraps (the row's own flex-wrap) when a long label leaves no room for both buttons in a row, at 480px;
-//   - the width sweep (MD250): every page and six component pages through 37 widths from 321 to 1280px, light only: the page does
+//   - the width sweep: every page and six component pages through 37 widths from 321 to 1280px, light only: the page does
 //     not scroll sideways at any of them;
-//   - the Charts donut stays inside its card at 320px.
+//   - the Charts donut stays inside its card at 320px;
+//   - the swatches of one row of the Colors page start at one height, also beside a swatch whose value wraps.
 // The pages come from the repo through a route handler, React and Babel from their copies in site/vendor/ instead of unpkg: no server, no network.
 // Every failed case is collected and listed (so a red run shows all its numbers); the exit code is 1 when any failed.
 // WIDE_ALL=1 runs every case in the wide stack (a diagnostic).
@@ -118,6 +119,18 @@ const measureDonut = () => {
   const a = d.getBoundingClientRect();
   const c = card.getBoundingClientRect();
   return { left: a.left, right: a.right, cardLeft: c.left, cardRight: c.right };
+};
+
+// Runs in the page, on the Colors page: per row of a swatch grid, how far apart the tops of the colour boxes are. The rows are told
+// apart by the grid items themselves: a taller item (a value that wraps) stretches its neighbours, which share its top.
+const measureSwatches = () => {
+  const rows = new Map();
+  for (const button of document.querySelectorAll('main section button')) {
+    const key = `${[...document.querySelectorAll('main section')].indexOf(button.closest('section'))}:${Math.round(button.getBoundingClientRect().top)}`;
+    if (!rows.has(key)) rows.set(key, []);
+    rows.get(key).push(button.firstElementChild.getBoundingClientRect().top);
+  }
+  return [...rows.values()].filter((row) => row.length > 1).map((tops) => Math.max(...tops) - Math.min(...tops));
 };
 
 const browser = await chromium.launch(launchOptions());
@@ -356,6 +369,15 @@ try {
         );
       await page.click('.site-menu > summary');
     }
+    if (name === 'Colors') {
+      const rows = await page.evaluate(measureSwatches);
+      check(rows.length > 0, `${where}: no row of two or more swatches was found`);
+      const off = rows.filter((apart) => apart > 0.5);
+      check(
+        off.length === 0,
+        `${where}: ${off.length} of ${rows.length} swatch rows do not start at one height (up to ${Math.max(0, ...off).toFixed(1)}px apart)`,
+      );
+    }
     if (name === 'DsSite') {
       const h = await page.evaluate(measureHome);
       const inside = (b) => b && b.left >= -0.5 && b.right <= width + 0.5;
@@ -417,7 +439,7 @@ try {
     await ctx.close();
   }
 
-  // The width sweep (MD250): one page load per page, then the window is resized through 37 widths, 321 to 1280, with the edges of
+  // The width sweep: one page load per page, then the window is resized through 37 widths, 321 to 1280, with the edges of
   // every breakpoint of site.css (400/401, 760/761, 900/901, 1080/1081) and the whole 901..977 band that scrolled on Charts.
   // Light only: dark changes colours, not the layout. Every width that scrolls sideways or has an element sticking out is listed.
   for (const { name, item } of SWEEP) {

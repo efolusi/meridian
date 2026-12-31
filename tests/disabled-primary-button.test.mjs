@@ -1,4 +1,4 @@
-// MD74: the copper Button has no disabled state in the tokens. It used to fall under the shared
+// The copper Button has no disabled state in the tokens. It used to fall under the shared
 // `opacity:.45` of .ef-btn, which leaves the ink label and the copper fill about 1.9:1 apart in light
 // (2.3:1 in dark). A disabled primary is now a flat neutral: --surface-track fill, --text-muted label.
 // WCAG 1.4.3 exempts a disabled control; the label stays legible anyway, and the pair is gated.
@@ -12,7 +12,7 @@ const button = css('components/forms/Button.jsx');
 const iconButton = css('components/forms/IconButton.jsx');
 const DISABLED = '.ef-btn--primary:is(:disabled,[aria-disabled="true"],[data-disabled]):not([data-loading])';
 
-describe('disabled primary Button (MD74)', () => {
+describe('disabled primary Button', () => {
   it('is flat neutral from tokens, not faded copper', () => {
     const rule = button.slice(button.indexOf(`${DISABLED}{`), button.indexOf('}', button.indexOf(`${DISABLED}{`)));
     expect(rule).toContain('opacity:1');

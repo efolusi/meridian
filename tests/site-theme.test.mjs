@@ -2,7 +2,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 // meridian.efolusi.com uses the shipped plain scripts (browser/), the same ones other
-// Efolusi sites load, so the docs site is their first user (MD03, MD14).
+// Efolusi sites load, so the docs site is their first user.
 const pages = readdirSync('site').filter((f) => f.endsWith('.dc.html'));
 
 describe('docs site theme', () => {

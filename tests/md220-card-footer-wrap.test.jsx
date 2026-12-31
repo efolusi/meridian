@@ -1,4 +1,4 @@
-// MD220: a CardFooter wraps its buttons, and a long label wraps inside its own Button. jsdom has no layout, so the geometry itself is
+// A CardFooter wraps its buttons, and a long label wraps inside its own Button. jsdom has no layout, so the geometry itself is
 // measured in Chromium by scripts/check_card_footer.mjs. The wrap rules for the Button live in Button and are pinned in
 // md224-button-wrap-hook.test.jsx; this file pins the footer row, that the footer opts in, and that the browser check is wired into CI.
 import { readFileSync } from 'node:fs';

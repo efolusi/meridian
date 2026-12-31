@@ -38,7 +38,7 @@ describe('size budget', () => {
     }
   });
 
-  it('budgets tokens/base.css below the 19,714 bytes it held before the 404 rules moved out (MD210), and the file is within it', () => {
+  it('budgets tokens/base.css below the 19,714 bytes it held before the 404 rules moved out, and the file is within it', () => {
     const recorded = JSON.parse(readFileSync(new URL('../scripts/size_budget.json', import.meta.url), 'utf8'));
     expect(recorded['tokens/base.css']).toBeLessThan(19714);
     const actual = readFileSync(new URL('../tokens/base.css', import.meta.url)).length;

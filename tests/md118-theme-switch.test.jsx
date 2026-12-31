@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { fireEvent, render } from '@testing-library/react'
 import { ThemeToggle, swapTheme } from '../components/marketing/ThemeToggle.jsx'
 
-// MD118: a theme swap changes every colour at once. Without a guard, each element with a colour transition
+// A theme swap changes every colour at once. Without a guard, each element with a colour transition
 // starts one (46 transitionrun events on the docs Components page, 22 on sso web), so the page smears. The rule
 // in tokens/base.css turns every transition off while <html> carries data-theme-switching; ThemeToggle sets the
 // attribute, swaps the theme and removes the attribute after two animation frames.
