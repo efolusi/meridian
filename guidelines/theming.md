@@ -168,7 +168,7 @@ Vendored installs replace the WOFF2 files in `assets/fonts/` and update the `@fo
 }
 ```
 
-The `--font-*` tokens are not dark-remapped, so `:root` alone is safe. Keep the fallback stacks. One tuning knob: `--weight-display` (680) is tuned to Bricolage Grotesque's variable axis. If your display face is a static family, set it to a weight the face actually has.
+The `--font-*` tokens are not dark-remapped, so `:root` alone is safe. Keep the fallback stacks. One tuning knob: `--weight-display` (560), the weight of the `TopNav` title, is tuned to Bricolage Grotesque's variable axis. If your display face is a static family, set it to a weight the face actually has.
 
 ## Contrast duty
 

@@ -2,7 +2,7 @@
 
 The one page an agent or a designer reads before touching Meridian, or a product built on it. It names the decisions in the order of the design-references checklist. Values live in the tokens (`tokens.json` and `tokens/*.css`, vendored from [efolusi/design-tokens](https://github.com/efolusi/design-tokens) at design-tokens v0.21.0); this file repeats some of them. `tests/design-md.test.mjs` reads every token name in code that is followed by a number and a unit (in a sentence, or in the first two cells of a table row) against `tokens/*.css`, and recomputes every contrast ratio, which carries the date it was computed. A number that does not sit next to its token name is held by review.
 
-Every statement here is true of the code today, or it sits under Known gaps. A statement that a check holds names the check; a statement with no check is held by review only. Where `guidelines/brand.md` and the code disagree, this file says what the code does and names the row. "Today" always means the code. The test fails when a token named here does not exist, when a token value or a ratio written here no longer matches the tokens, when a path named here is missing, or when a ratio has no date.
+Every statement here is true of the code today, or it sits under Known gaps. A statement that a check holds names the check; a statement with no check is held by review only. `guidelines/brand.md` and `STYLEGUIDE.md` state the same values, and `tests/brand-matches-code.test.mjs` reads all three against the tokens and the component CSS. "Today" always means the code. The test fails when a token named here does not exist, when a token value or a ratio written here no longer matches the tokens, when a path named here is missing, or when a ratio has no date.
 
 Longer rules: [guidelines/brand.md](guidelines/brand.md) (language), [guidelines/theming.md](guidelines/theming.md), [guidelines/motion.md](guidelines/motion.md), [guidelines/accessibility.md](guidelines/accessibility.md), [guidelines/breakpoints.md](guidelines/breakpoints.md), [guidelines/patterns.md](guidelines/patterns.md), [guidelines/forms.md](guidelines/forms.md), [STYLEGUIDE.md](STYLEGUIDE.md).
 
@@ -24,7 +24,7 @@ Every ratio below is the WCAG contrast of the token against `--surface-page`, co
 
 | Role | Token | Use |
 |---|---|---|
-| Accent | `--accent` (copper in both themes) | The fill of the one primary action per view. `--accent-hover` and `--accent-active` for its states, `--accent-contrast` for the label on it. brand.md says primary actions use espresso ink `--brand-950`; the code paints `.ef-btn--primary` with `--accent` (MD174, open). Today: copper. |
+| Accent | `--accent` (copper in both themes) | The fill of the one primary action per view. `--accent-hover` and `--accent-active` for its states, `--accent-contrast` for the label on it. |
 | Accent edge | `--accent-edge` | Every shape drawn in the accent: the edge of the primary button, a check mark, a switch that is on, a progress fill, a tab underline. The accent fill alone is under 3:1 on the light page. |
 | Accent as text | `--text-link`, `--text-link-hover` | Links. A link in running text keeps its underline. |
 | Quiet accent | `--accent-subtle`, `--accent-subtle-border`, `--accent-subtle-fg` | Selected rows, soft emphasis. |
@@ -47,12 +47,12 @@ Hierarchy comes from surface steps and hairlines, not from shadows. Ratios are a
 
 | Token | Use | Light | Dark |
 |---|---|---|---|
-| `--surface-page` | The page. brand.md says `--sand-50`; the tokens say `--sand-25` (MD175, open). Today: `--sand-25`. | 1.00 | 1.00 |
+| `--surface-page` | The page (`--sand-25` in light, `#1C1814` in dark) | 1.00 | 1.00 |
 | `--surface-subtle` | A quiet fill: a message bubble, a citation, a pressed card | 1.02 | 1.04 |
 | `--surface-sunken` | A well inside a card; the hover fill for quiet controls (`--state-hover-on-card`). In dark it is lighter than the card (MD165, open). | 1.06 | 1.22 |
 | `--surface-card` | Cards, panels, fields (`--surface-panel` has the same value) | 1.03 | 1.10 |
 | `--surface-elevated` | A raised card (`Card elevated`, the floating `Sidebar` panel) | 1.03 | 1.20 |
-| `--surface-brand` | `Section tone="band"` and the `brand` Button. brand.md says cocoa `#482818`; the tokens say a light peach in light and a deep brown in dark (MD184, open). | 1.16 | 1.21 |
+| `--surface-brand` | `Section tone="band"` and the `brand` Button: a light peach, a deep brown in dark (`--brand-100` in light, `#3A2418` in dark) | 1.16 | 1.21 |
 | `--surface-inverse` | An inverse panel, full bleed, with `--text-inverse` | 16.74 | 16.76 |
 | `--surface-code` | Code blocks | 18.22 | 1.07 |
 | `--surface-stage` | The ground behind a large drawing (`Stage`); the drawing takes only `--illustration-*` | 1.16 | 1.08 |
@@ -82,9 +82,9 @@ Ratios against `--surface-page`, computed 2026-12-01.
 
 | Token | Use | Light | Dark |
 |---|---|---|---|
-| `--border-default` | A card, a divider. Decoration, exempt from contrast minimums. brand.md says `--sand-200`; the token is a separate value (MD176, open). Today: the token. | 1.17 | 1.40 |
+| `--border-default` | A card, a divider (`#EDE9E1` in light, `#3A322A` in dark). Decoration, exempt from contrast minimums. | 1.17 | 1.40 |
 | `--border-strong` | A stronger divider. Decoration. | 1.50 | 1.63 |
-| `--border-hover` | A card or tile border on hover. Only `Badge` reads it today; `Card` reads a ramp stop instead, and in dark that is lighter, not darker (MD181, open). | 2.20 | 3.51 |
+| `--border-hover` | A border on hover: `Badge`, `FeatureMatrix` and `IntegrationGrid` read it. An interactive `Card` reads the ramp stop `--sand-400` instead, the same value in light and a lighter one in dark (#439, open). | 2.20 | 3.51 |
 | `--border-control` | The outline of something you operate: a field, a checkbox, the secondary Button. | 3.30 | 3.72 |
 | `--border-control-hover` | The same outline under the pointer. | 7.10 | 7.74 |
 
@@ -92,7 +92,7 @@ A border that carries state alone (an error outline, a selected row) uses a colo
 
 ### Status
 
-Each family has a tint (`--success-100`), a border (`-300`), a text and solid colour (`-600`; danger text is `-700`), a label colour on the solid (`-contrast`) and a text colour for dark grounds (`-on-dark`). Components also read the role names `--status-success-bg`, `-border`, `-text`, `-solid` and `-on-solid`, the same for warning, danger and info. The tokens carry four families; components use three (`Alert` takes default, success, warning and danger). brand.md says three trios (MD186, open). Meaning is fixed: success is done or healthy, warning needs attention, danger is failed or destructive. Status is never colour alone: Badge has text, Alert an icon, Progress a value.
+Each family has a tint (`--success-100`), a border (`-300`), a text and solid colour (`-600`; danger text is `-700`), a label colour on the solid (`-contrast`) and a text colour for dark grounds (`-on-dark`). Components also read the role names `--status-success-bg`, `-border`, `-text`, `-solid` and `-on-solid`, the same for warning and danger. The tokens carry four families; components use three (`Alert` takes default, success, warning and danger), and info is reserved: no component reads it. Meaning is fixed: success is done or healthy, warning needs attention, danger is failed or destructive. Status is never colour alone: Badge has text, Alert an icon, Progress a value.
 
 ### Severity
 
@@ -112,9 +112,9 @@ Dark is a second mapping of the same roles, never a second set of ramp stops. `[
 
 All three are self-hosted variable fonts (`assets/fonts/`). Each token carries its fallback stack.
 
-Sizes are `--text-4xs` (9px) to `--text-7xl` (76px), 14 steps; the steps in between are `--text-3xs` 10px, `--text-2xs` 11px, `--text-xs` 12px, `--text-sm` 13px, `--text-md` 14px, `--text-lg` 16px, `--text-xl` 18px, `--text-2xl` 21px, `--text-3xl` 26px, `--text-4xl` 34px, `--text-5xl` 44px, `--text-6xl` 60px. brand.md says the minimum is 12px (MD179, open). Today: the tokens go down to 9px, many components read `--text-2xs` (11px), and a few set 8px (`FileTypeIcon`), 9px, 9.5px, 10px or 10.5px as a literal.
+Sizes are `--text-4xs` (9px) to `--text-7xl` (76px), 14 steps; the steps in between are `--text-3xs` 10px, `--text-2xs` 11px, `--text-xs` 12px, `--text-sm` 13px, `--text-md` 14px, `--text-lg` 16px, `--text-xl` 18px, `--text-2xl` 21px, `--text-3xl` 26px, `--text-4xl` 34px, `--text-5xl` 44px, `--text-6xl` 60px. The smallest text is `--text-2xs` (11px). Nine components go below it, from 8px to 10.5px, in marks, counts and chart labels; brand.md names them. The axis labels of `BarChart` are text at 10px (#437, open).
 
-Weights: `--weight-regular` 400, `--weight-medium` 500, `--weight-semibold` 600, `--weight-bold` 700, `--weight-display` 560. brand.md and the docs state the display weight three ways (MD178, open). Leading: `--leading-tight` 1.1, `--leading-snug` 1.25, `--leading-normal` 1.5, `--leading-relaxed` 1.65. Tracking: `--tracking-display` -0.025em, `--tracking-tight` -0.01em, `--tracking-wide` 0.06em; brand.md says display tracking is -0.02em (MD177, open). Today: the tokens.
+Weights: `--weight-regular` 400, `--weight-medium` 500, `--weight-semibold` 600, `--weight-bold` 700, `--weight-display` 560. Display type is 600 or 700, set by each component. Two exceptions: the `TopNav` title reads `--weight-display`, and the `SideNav` wordmark and the `PaymentCard` network name are 680. Leading: `--leading-tight` 1.1, `--leading-snug` 1.25, `--leading-normal` 1.5, `--leading-relaxed` 1.65. Tracking: `--tracking-display` -0.025em, `--tracking-tight` -0.01em, `--tracking-wide` 0.06em. The wordmark in `SiteHeader` and `SideNav` and the network name of `PaymentCard` set -0.02em as a literal (#435, open).
 
 What is fixed today (`tokens/base.css`):
 
@@ -125,7 +125,7 @@ What is fixed today (`tokens/base.css`):
 | Page title (`.ef-page-title`) | `clamp(--text-3xl, 4vw, --text-4xl)`, `--weight-bold`, `--leading-tight`, balanced |
 | Hero title (`Hero`) | `clamp(--text-5xl, 4.2vw, --text-6xl)`, `--weight-bold`, `--leading-tight` |
 | Fields on a phone | 16px at 767px and narrower, so iOS does not zoom on focus (MD86) |
-| Eyebrow | `SectionHead` eyebrow (`.ef-section-head__eyebrow`): 12px, `--font-mono`, medium, `--tracking-wide`, uppercase. Other uppercase labels differ (MD180, open). |
+| Eyebrow | `SectionHead` eyebrow (`.ef-section-head__eyebrow`): 12px, `--font-mono`, medium, `--tracking-wide`, uppercase. Other uppercase labels differ (#438, open). |
 | Numbers in metrics | `Stat` value is `--font-mono`; brand.md asks for tabular mono in tables too, held by review |
 
 Sentence case everywhere. Weight before size for emphasis. Components still set some raw weights beside the weight tokens, and no table ties display, page title, h1 to h4, lead, body, label, caption and code to size, weight, leading and tracking in one place (MD166, DT33, see Known gaps).
@@ -154,9 +154,11 @@ Sentence case everywhere. Weight before size for emphasis. Components still set 
 
 In dark, `--shadow-sm`, `--shadow-md` and `--shadow-lg` start with a 1px ring, because a black shadow cannot show on a near-black page. Under `prefers-contrast: more` the raised ring turns stronger and glass turns opaque.
 
-Blur: brand.md says sticky headers only. The code uses `backdrop-filter` in `ContextMenu`, `Drawer`, `DropdownMenu`, `HoverCard`, `Popover`, `Sheet` and `GeneratedImage`, and in the `ef-glass--blur` class (the sticky `TopNav` and the `TabBar`). `prefers-reduced-transparency` and `prefers-contrast: more` turn glass opaque. Glass strength is `--glass-strength` (MD183, open).
+Blur: `ContextMenu`, `Drawer`, `DropdownMenu`, `HoverCard`, `Popover` and `Sheet` (`--material-blur-thick`), the sticky `TopNav` and the `TabBar` (the `ef-glass--blur` class), and the action buttons of `GeneratedImage`. Nothing else blurs. `prefers-reduced-transparency` and `prefers-contrast: more` turn glass opaque. Glass strength is `--glass-strength`.
 
-Gradients: brand.md says none. Eight components keep one (a fade, a scrim, a scroll edge, the `Decor` patterns, an opt-in `Skeleton` shimmer, the `Loader` shimmer, an upload bar); decorations stay (MD170, open). `tokens/base.css` adds two more on every glass surface: `.ef-glass` has a `linear-gradient` sheen and `.ef-glass-field` three `radial-gradient`s. Inner shadows: brand.md says none; `SegmentedControl` and `Command` use one that is not a 1px ring (MD187, open).
+Gradients: never a surface or a fill. Eight components keep one: a fade (`DocumentCard`, `CodeBlock`), a scrim and a masked backdrop (`GeneratedImage`), a scroll edge (`Table`, `Attachment` group), a shimmer (`Skeleton`, `Loader`, `Attachment` title) and the `Decor` patterns. `tokens/base.css` adds two more on every glass surface: `.ef-glass` has a `linear-gradient` sheen and `.ef-glass-field` three `radial-gradient`s.
+
+Inset shadows: a ring of 1px or 2px, or a line in one of four components: `SegmentedControl` (the lit edge of the active option), `Command` (the focus underline), `SiteHeader` (its hairline) and `FeatureMatrix` (the underline of an available group). Glass and the dark `--shadow-elevated` carry a lit edge too.
 
 ## Shapes
 
@@ -165,25 +167,27 @@ Gradients: brand.md says none. Eight components keep one (a fade, a scrim, a scr
 | `--radius-xs` | 4px | Checkboxes, `Kbd`, tab and chart marks |
 | `--radius-xs-plus` | 6px | `Tooltip`, `Toolbar`, small chips |
 | `--radius-sm` | 10px | Buttons and fields, menu items |
-| `--radius-md` | 16px | Cards, popovers, menus, hover cards, toasts, and fields under `data-shape="pill"` |
-| `--radius-lg` | 22px | `Dialog`, `AlertDialog`, `Drawer` |
-| `--radius-xl` | 28px | `FeatureCard` |
+| `--radius-md` | 16px | Cards, `Popover`, `DropdownMenu`, `ContextMenu`, `HoverCard`, `Toast`, and fields under `data-shape="pill"` |
+| `--radius-lg` | 22px | `Dialog`, `AlertDialog`, the free corners of a top or bottom `Drawer`, and large cards: `Card size="page"`, `FeatureCard`, `PaymentCard`, the two composers |
+| `--radius-xl` | 28px | `Stage`, `Thread`, the panel of `Section tone="band-dark"`, the group card of `IntegrationGrid` |
 | `--radius-full` | 999px | Avatars, dots, pills |
 
-brand.md says 22px for all overlays; popovers, menus, hover cards and toasts take `--radius-md` (MD185, open). `data-shape="pill"` on `<html>` or `<body>` makes everything you press a pill (`--press-radius`) and every text field 16px (`--field-radius`). Do not force `.ef-btn { border-radius }`. A raw pixel radius in a component fails `tests/radius-tokens.test.mjs`.
+`data-shape="pill"` on `<html>` or `<body>` makes everything you press a pill (`--press-radius`) and every text field 16px (`--field-radius`). Do not force `.ef-btn { border-radius }`. A raw pixel radius in a component fails `tests/radius-tokens.test.mjs`.
 
 ## Components and states
 
 144 components and one shared runtime file under `components/`, in 13 groups (ai, code, data, dates, display, feedback, files, finance, forms, icons, marketing, navigation, overlay). Each component ships `.jsx`, `.d.ts`, `.prompt.md` and a specimen in its group card.
 
-**Variant axes:** `variant` (visual style), `size` (scale), `tone` (semantic colour). The values a component takes are the unions in its own `.d.ts`; this file holds no per-component list of them (`tests/props-one-source.test.mjs` fails a `size` or `tone` list written here). Component data keeps its own name: Toast `type`, Terminal line `type`, FileTile `kind`. Never `color` for a visual axis. A numeric `size` means pixels. Button variants: `default`, `primary`, `secondary`, `ghost`, `link`, `danger`, `brand`, `band`. One primary action per view; never two ink buttons side by side.
+**Variant axes:** `variant` (visual style), `size` (scale), `tone` (semantic colour). The values a component takes are the unions in its own `.d.ts`; this file holds no per-component list of them (`tests/props-one-source.test.mjs` fails a `size` or `tone` list written here). Component data keeps its own name: Toast `type`, Terminal line `type`, FileTile `kind`. Never `color` for a visual axis. A numeric `size` means pixels. Button variants: `default`, `primary`, `secondary`, `ghost`, `link`, `danger`, `brand`, `band`. One primary action per view; never two primary buttons side by side.
 
-**States an interactive component answers** (not every component draws every one yet; MD169):
+**Accessibility target:** WCAG 2.2 AA, with 44px on a coarse pointer as the house rule ([guidelines/accessibility.md](guidelines/accessibility.md)).
+
+**States an interactive component answers** (not every component draws every one; the [state matrix](STYLEGUIDE.md#state-matrix) says which):
 
 | State | Rule |
 |---|---|
 | Rest | Role tokens only |
-| Hover | A fill step (`--surface-sunken`) or a border step (`--border-hover`), only inside `@media (hover: hover)`, so a tap never leaves a fill. brand.md says cards darken their border (MD181, open). |
+| Hover | A fill step (`--surface-sunken`) or a border step (`--border-hover`), only inside `@media (hover: hover)`, so a tap never leaves a fill. |
 | Focus | `:focus-visible` and `--focus-ring`, never removed. `tokens/base.css` draws it on every focusable element with a 2px outline in the band colour over the band, so an element's own box-shadow cannot hide it, with a fallback (`scripts/check_focus_ring.mjs`); forced colors draws a 2px `Highlight` outline (`tests/md78-forced-colors-focus.test.mjs`) |
 | Active | `transform: scale(var(--motion-press))`, with `--motion-press` 0.98; the page sizes of `Button` read `--motion-press-page` 0.96. Today six component files read it: `Button`, `IconButton`, `Checkbox`, `Radio`, `Input` and `PromptComposer`; other controls have no press scale. |
 | Disabled | Dimmed and not clickable. Most controls dim to .45, some to .5, .4, .55 or .35. The primary Button is flat and neutral (`--surface-track` fill, `--text-muted` label), and a loading primary keeps full strength. `--opacity-disabled` (0.3) is in the tokens and no component reads it (MD168, open). |
@@ -191,7 +195,7 @@ brand.md says 22px for all overlays; popovers, menus, hover cards and toasts tak
 | Error | A field shows `FieldError` under it; a region shows `Alert` or `Banner`; the copy says what happened and how to fix it |
 | Empty | `Empty` leads with the action, not the absence |
 
-Which component for loading, empty, error and destructive moments: [guidelines/patterns.md](guidelines/patterns.md). Validation timing: [guidelines/forms.md](guidelines/forms.md). No table yet shows every state of every core component (MD169).
+Which component for loading, empty, error and destructive moments: [guidelines/patterns.md](guidelines/patterns.md). Validation timing: [guidelines/forms.md](guidelines/forms.md). What each core component sets in each state: the [state matrix](STYLEGUIDE.md#state-matrix).
 
 **Motion:** `--dur-fast` 120ms, `--dur-base` 200ms, `--dur-slow` 250ms; `--dur-modal` 400ms only for a modal, drawer or panel arriving; `--dur-loop` and `--dur-loop-slow` for loops. `--ease-enter` for enters, exits and state changes; `--ease-emphasised` only on the Switch thumb (`tests/md125-ease-emphasised.test.mjs` fails any other use). Under `prefers-reduced-motion` travel and scale turn off and the longer durations fall to `--dur-fast` (checks: `scripts/check_motion.mjs`, `scripts/check_reduced_motion.mjs`).
 
@@ -215,7 +219,7 @@ Which component for loading, empty, error and destructive moments: [guidelines/p
 |---|---|
 | Use a raw hex in a component | `scripts/check_token_adherence.py` |
 | Read a ramp stop (`--sand-400`) in a component | `tests/no-raw-ramp-tokens.test.mjs` fails a file above its count in `scripts/ramp_allowlist.json`; the listed files still read one (MD171, open) |
-| Add a gradient as a surface or fill, an emoji, Title Case or ALL CAPS body text (gradient exceptions: MD170) | review |
+| Add a gradient as a surface or fill, an emoji, Title Case or ALL CAPS body text (gradient exceptions: Elevation) | review |
 | Remove the focus ring or set `outline: none` without a replacement | axe, review |
 | Use `transition: all` or a bounce | `tests/md125-ease-emphasised.test.mjs` for the curve; `transition: all` by review |
 | Force `.ef-btn { border-radius }`; use `data-shape` or `--press-radius` | review |
@@ -256,7 +260,7 @@ Not yet decided: a column and gutter rule, image behaviour across steps, and whe
 
 ## Known gaps
 
-Each row is in the Meridian gaps file; the id is the place to look.
+Each row is in the Meridian gaps file; the id is the place to look. A number such as #439 is a public issue.
 
 Defects in the design system itself:
 
@@ -265,15 +269,15 @@ Defects in the design system itself:
 - No type hierarchy by role, and raw font weights in components (MD166; DT33).
 - The viewport scale is partly done: a column and gutter rule, image rules and the own edges are open (MD167; DT34).
 - Skeleton and Loader: Meridian has a shimmer, Glamor has none; one rule for both is open (MD172; GL90).
-- Gradients in eight components against brand.md (MD170).
 - Components still read ramp stops, held down by a ratchet and not yet at zero (MD171).
-- No state matrix per core component (MD169).
-- The accessibility target is stated three ways (MD173).
+- The state matrix is read from the CSS source; a table from computed styles in a real browser, on the docs site, is open (#428).
 
-Where `guidelines/brand.md` and the code disagree (each its own row; the code is the truth today and brand.md changes, except where the row says otherwise):
+Where a component departs from the rule (the documents say what the code does today; the component changes):
 
-- Primary action colour (MD174), page colour (MD175), card border (MD176), display tracking (MD177), display weight (MD178), smallest text (MD179), eyebrow (MD180), card hover border (MD181), quiet hover fill (MD182), blur (MD183), brand band colour (MD184), overlay radius (MD185), status families (MD186) and inner shadows (MD187).
-- `skills/SKILL.md` repeats the espresso primary action of brand.md and moves with MD174.
+- `SiteHeader`, `SideNav` and `PaymentCard` set -0.02em as a literal, not a tracking token (#435).
+- The axis labels of `BarChart` are text under 11px (#437).
+- The uppercase labels share no recipe (#438).
+- An interactive `Card` reads `--sand-400` on hover, not `--border-hover` (#439).
 
 Testing and coverage:
 

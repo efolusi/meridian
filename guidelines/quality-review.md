@@ -14,7 +14,7 @@ Counted on main after 1.24.0 and the spacing integration (#150), 2026-11-19.
 | Avatar and Sidebar sizes | done | #134 (`--avatar-*`, `--sidebar-width*`) |
 | Focus styles | done | #119, #123 |
 | Decorative gradients | done | PaymentCard chip and GeneratedImage dot grid are flat (#139, #140); the other eight mark a state, a cut-off or a scroll edge |
-| Blur | done: functional | TopNav (one sticky bar, within the R-10 dose) and GeneratedImage (its action buttons over the image): each keeps its controls readable over changing content |
+| Blur | done: functional | The bars (`TopNav` when sticky, `TabBar`), the overlays (`ContextMenu`, `Drawer`, `DropdownMenu`, `HoverCard`, `Popover`, `Sheet`) and `GeneratedImage` (its action buttons over the image): each keeps its content readable over what passes under it. The list is held in [brand.md](brand.md), Blur |
 | Icons missing from the visual baselines | done | #149 |
 | README "accessible" claim | done | the README names the checks behind it |
 | Raw border-radius | done | #152 (`--radius-*`, a test keeps raw radii out) |
