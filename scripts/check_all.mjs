@@ -9,7 +9,7 @@
  * served repo. It is reported at the end rather than silently omitted, because
  * a check script that quietly skips something is worse than no script.
  *
- * The consumer build (MD155) runs only when MERIDIAN_CONSUMER_DIR names a
+ * The consumer build runs only when MERIDIAN_CONSUMER_DIR names a
  * checkout of a real consumer (RELEASING.md). Its result line is printed with
  * the gates, and when it is not set the end of the run says it did not run.
  *
@@ -91,6 +91,7 @@ const GATES = [
   ['Consumer build gate', 'node', ['--test', 'scripts/check_consumer_build.test.mjs']],
   ['CDN snippets carry SRI hashes', 'node', ['scripts/check_cdn_sri.mjs']],
   ['Independent repository naming', 'node', ['scripts/check_independent_brand.mjs']],
+  ['No internal tracker numbers in the site, the docs and comments', 'node', ['scripts/check_tracker_numbers.mjs']],
   ['Demo content names only domains that are ours or reserved', 'node', ['scripts/check_demo_domains.mjs']],
   ['Workspace structure', 'node', ['scripts/check_workspaces.mjs']],
   ['MCP package version moves with its changes', 'node', ['scripts/check_mcp_release.mjs'], { showOutput: true }],

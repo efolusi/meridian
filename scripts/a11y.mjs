@@ -69,7 +69,7 @@ for (const viewport of VIEWPORTS) {
       document.documentElement.setAttribute('data-theme', t);
     }, theme);
     await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
-    // The loading pulses keep running under reduce (MD122). Hold each opacity animation on its dimmest frame, so the
+    // The loading pulses keep running under reduce. Hold each opacity animation on its dimmest frame, so the
     // contrast is measured where it is lowest, not on whichever frame the scan lands on.
     await page.evaluate(() => {
       for (const a of document.getAnimations()) {

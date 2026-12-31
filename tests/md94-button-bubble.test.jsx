@@ -6,7 +6,7 @@ import { Button, buttonVariants } from '../components/forms/Button.jsx';
 import { THEMES, ratio } from './helpers/token-table.mjs';
 import { rulesOf } from './helpers/component-css.mjs';
 
-// MD94: the trailing arrow bubble and the on-band variant. The bubble is the button's label colour and the arrow is the
+// The trailing arrow bubble and the on-band variant. The bubble is the button's label colour and the arrow is the
 // button's own fill, so the bubble reads on the button (3:1, WCAG 1.4.11) and the arrow reads on the bubble (4.5:1).
 const source = readFileSync('components/forms/Button.jsx', 'utf8');
 const css = /const CSS = `([\s\S]*?)`;/.exec(source)[1];
@@ -14,7 +14,7 @@ const rules = rulesOf(css);
 const rule = (selector) => rules.find((r) => r.selector === selector)?.body ?? '';
 const decl = (body, property) => new RegExp(`(?:^|;)${property.replace(/[-]/g, '\\-')}:([^;]+)`).exec(body)?.[1];
 
-describe('Button iconBubble (MD94)', () => {
+describe('Button iconBubble', () => {
   it.each(['md', 'lg', 'xl'])('draws a round bubble at %s, makes the button a pill and replaces iconRight', (size) => {
     const { container } = render(<Button size={size} iconBubble="arrow-right" iconRight="plus">Start</Button>);
     const button = container.querySelector('button');
@@ -145,7 +145,7 @@ describe('Button bubble contrast, from the tokens', () => {
   });
 });
 
-describe('Button arrow turn and nudge follow the motion tokens (MD94, MD143)', () => {
+describe('Button arrow turn and nudge follow the motion tokens', () => {
   const nudge = css.slice(css.indexOf('@media (hover:hover){@media (prefers-reduced-motion:no-preference){'));
   const block = nudge.slice(0, nudge.indexOf('\n'));
 

@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 // @efolusi/meridian-mcp is versioned on its own, outside the lockstep five (RELEASING.md), so a
-// Meridian release can leave it behind (0.1.5 against 2.9.1, MD230). The rule: the newest commit
+// Meridian release can leave it behind (0.1.5 against 2.9.1). The rule: the newest commit
 // that changed the parsed "version" of mcp/package.json is the release of that version; any file
 // under mcp/ that differs from that commit means the package changed and the version was not bumped.
 // A commit that only reformats package.json keeps the parsed version, so it is not a release.
 // It compares the baseline with the working tree, so an edit not yet committed (a changed file, or a new one that .gitignore
-// does not cover) fails locally too (MD259); in CI the tree is the checkout and the two readings are the same.
+// does not cover) fails locally too; in CI the tree is the checkout and the two readings are the same.
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isMain } from './is_main.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PACKAGE = 'mcp/package.json';
@@ -77,4 +78,4 @@ function main() {
   if (!result.ok) process.exit(1);
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
+if (isMain(import.meta.url)) main();

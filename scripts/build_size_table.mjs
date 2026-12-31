@@ -34,6 +34,7 @@ import { fileURLToPath } from 'node:url';
 import zlib from 'node:zlib';
 import { resolveCss } from './component_css.mjs';
 import { SOURCE as GLYPH_SOURCE } from './icon_glyphs.mjs';
+import { isMain } from './is_main.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -188,4 +189,4 @@ async function main() {
   console.log(`size table: ${mods.length} modules -> site/sizes.json, guidelines/bundle-size.md`);
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();
+if (isMain(import.meta.url)) await main();

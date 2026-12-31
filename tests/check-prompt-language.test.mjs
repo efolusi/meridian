@@ -10,7 +10,7 @@ import {
 
 // A prompt file is English. The Indonesian text of a component lives in
 // site/guidance.id.json (guidance) and site/descriptions.id.json (description),
-// never in components/**/*.prompt.md (MD223). Fixtures here are written as the
+// never in components/**/*.prompt.md. Fixtures here are written as the
 // shipped files were written, so the rule is pinned against the real shape.
 
 const MIXED = [
@@ -84,7 +84,7 @@ describe('the tree', () => {
     expect(promptViolations(files)).toEqual([]);
   });
 
-  it('keeps the Indonesian guidance of the five MD223 components in site/guidance.id.json', () => {
+  it('keeps the Indonesian guidance of the five components in site/guidance.id.json', () => {
     const guidance = JSON.parse(readFileSync(GUIDANCE_FILE, 'utf8'));
     expect(Object.keys(guidance).sort()).toEqual(['Accordion', 'Alert', 'Breadcrumb', 'Card', 'Collapsible']);
   });

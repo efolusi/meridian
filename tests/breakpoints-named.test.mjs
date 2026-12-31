@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { describe, expect, it } from 'vitest';
 import { BREAKPOINTS } from '../scripts/breakpoints.mjs';
 
-// MD167: the library tested twelve viewport widths with no scale and no page that says which is which. The four
+// The library tested twelve viewport widths with no scale and no page that says which is which. The four
 // steps of BREAKPOINTS (xs 480, sm 640, md 768, lg 1024) are the scale for new work: `min-width: W`, or
 // `max-width: W - 1` for the width just below it. A layout that already fits at another width keeps its edge, listed
 // in OWN_EDGE with the reason: moving it onto the scale changes the look between the two widths, and that is a look
@@ -40,8 +40,7 @@ export const OWN_EDGE = [
   {
     file: 'components/marketing/Hero.jsx',
     written: 'max-width: 640px',
-    reason:
-      'the hero actions stack at 640px and below, with one width for the pair (MD147, scripts/check_hero_pair.mjs)',
+    reason: 'the hero actions stack at 640px and below, with one width for the pair (scripts/check_hero_pair.mjs)',
   },
   {
     file: 'components/marketing/SiteFooter.jsx',
@@ -109,7 +108,7 @@ export const OWN_EDGE = [
 ];
 // The list held 11 entries when the scale landed in 2.7.1. A new viewport width is a step of BREAKPOINTS, never a new entry; the
 // one exception is SiteHeader's folds (2.21.0): each is the switch width read on a live product site, not a layout choice, and
-// each fold but the default lives in its own file under site-header-folds/ (row MD400 may reduce them).
+// each fold but the default lives in its own file under site-header-folds/.
 // Moving an own edge onto the scale removes its entry: lower this number in the same change.
 const OWN_EDGE_COUNT = 16;
 const isOwn = (file, w) => OWN_EDGE.some((e) => e.file === file && e.written === w.written);
@@ -140,7 +139,7 @@ describe('viewportWidths', () => {
   });
 });
 
-describe('breakpoint scale (MD167)', () => {
+describe('breakpoint scale', () => {
   it('has four named steps, in ascending order', () => {
     expect(Object.keys(BREAKPOINTS)).toEqual(['xs', 'sm', 'md', 'lg']);
     expect(steps).toEqual([...steps].sort((a, b) => a - b));

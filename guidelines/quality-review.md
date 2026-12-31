@@ -54,7 +54,7 @@ Kept from the first pass, to show what is unused today. Unused is not a reason t
 
 ### Components with no consumer
 
-49 of 123 component files have no consumer. Every one stays (owner, 2026-11-18).
+49 of 123 component files have no consumer. Every one stays.
 
 | Item | Kind | What it is | Used by |
 |---|---|---|---|
@@ -62,13 +62,13 @@ Kept from the first pass, to show what is unused today. Unused is not a reason t
 | ai/GeneratedImage, ai/ModelSelector, ai/UsageMeter, ai/FeedbackBar | component | Chatbot-product furniture (image result, model picker, token meter, thumbs) | none |
 | ai/Citation, ai/SourceCard, ai/DocumentCard, ai/WebPreview, ai/SelectionQuote | component | Answer-engine pieces; no product cites sources | none |
 | ai/Bubble, ai/RichComposer | component | Duplicate `Message` and `PromptComposer` | none |
-| ai/PromptComposer, ai/MessageScroller | component | Unused today, but kongkow, toolips and cuwan render chats with `Message` and `Conversation` | none |
+| ai/PromptComposer, ai/MessageScroller | component | Unused today, but Kongkow, Toolips and Cuwan render chats with `Message` and `Conversation` | none |
 | forms/ButtonTile, forms/Questionnaire | component | Onboarding-quiz pieces from a showcase | none |
 | navigation/PageControl | component | Mobile dot pager; Meridian is web | none |
 | navigation/Menubar | component | Desktop app menubar; no web product has one | none |
 | display/Carousel | component | Carousels hide content and are a template tell | none |
 | finance/PaymentCard | component | Card-number display; pay may need it | none |
 | forms/InputOTP | component | sso will need one-time codes | none |
-| files/FileTile, files/FileTypeIcon, code/EnvList, display/TreeList, navigation/NavigationMenu | component | Unused, but plausible for toolips, komando web and docs | none |
+| files/FileTile, files/FileTypeIcon, code/EnvList, display/TreeList, navigation/NavigationMenu | component | Unused, but plausible for Toolips, Komando web and docs | none |
 | forms/Checkbox, Radio, Combobox, NumberInput, InputGroup, ButtonGroup; overlay/Sheet, ContextMenu, HoverCard; display/Collapsible, Kbd, Resizable, Toolbar, Direction; feedback/Loader; navigation/Sidebar; code/CodeBlock; data/Chart, BarChart, DonutChart | component | Basic controls and charts every product will need | none yet |
 

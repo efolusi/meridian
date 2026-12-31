@@ -18,7 +18,7 @@ describe('LineChart with no data', () => {
   });
 });
 
-describe('ChartStyle under a strict CSP (MD62)', () => {
+describe('ChartStyle under a strict CSP', () => {
   const hostile = 'red;}</style><script>alert(1)</script><style>';
 
   it('server-rendered HTML of a ChartContainer has no style element and no style attribute on the chart', () => {
@@ -84,7 +84,7 @@ describe('ChartStyle under a strict CSP (MD62)', () => {
   });
 });
 
-describe('a standalone ChartStyle (MD62)', () => {
+describe('a standalone ChartStyle', () => {
   it('writes its colours on the element with its data-chart id', () => {
     const { container } = render(<><div data-chart="solo" /><ChartStyle id="solo" config={{ a: { color: 'red' } }} /></>);
     expect(container.querySelector('[data-chart="solo"]').style.getPropertyValue('--color-a')).toBe('red');

@@ -39,7 +39,7 @@ function repo() {
 
 const check = (dir) => mcpReleaseProblem((...args) => run(dir, ...args));
 
-describe('MCP package release rule (MD230)', () => {
+describe('MCP package release rule', () => {
   it('passes when mcp/ is exactly as it was when its version was set', () => {
     const r = repo();
     r.write('mcp/package.json', r.pkg('0.1.5'));

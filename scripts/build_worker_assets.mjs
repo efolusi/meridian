@@ -9,17 +9,17 @@ import { execFileSync } from 'node:child_process';
 import { copyFileSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { isMain } from './is_main.mjs';
 
 export const PUBLIC_PATHS = [
   '404.html', 'hello.html', 'index.html',
   '_ds_bundle.js', '_ds_manifest.json', 'styles.css', 'landing.css', 'not-found.css', 'tailwind.preset.js',
   'tokens.json', 'registry.json', 'llms.txt', 'llms-full.txt',
-  'README.md', 'ARCHITECTURE.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'SECURITY.md', 'LICENSE',
+  'README.md', 'DESIGN.md', 'ARCHITECTURE.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'SECURITY.md', 'LICENSE',
   'robots.txt', 'sitemap.xml', '_headers', '_redirects',
   'assets', 'blocks', 'browser', 'compatibility', 'components', 'guidelines', 'showcases', 'site', 'skills', 'starters', 'tokens',
 ];
-export const FORBIDDEN_PATHS = ['.github', '.nvmrc', 'CLAUDE.md', 'package.json', 'package-lock.json', 'scripts', 'tests', 'wrangler.jsonc'];
+export const FORBIDDEN_PATHS = ['.github', '.nvmrc', 'AGENTS.md', 'CLAUDE.md', 'package.json', 'package-lock.json', 'scripts', 'tests', 'wrangler.jsonc'];
 export const OUT_DIR = 'public';
 export const MAX_HEADER_RULES = 100;
 // Rules left free after the next release, so a release never lands on the limit.
@@ -135,7 +135,7 @@ export function buildWorkerAssets(sha, root = process.cwd()) {
   return out;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (isMain(import.meta.url)) {
   try {
     const out = buildWorkerAssets(process.argv[2]);
     console.log(`[meridian-worker] built ${out} for ${process.argv[2]}`);

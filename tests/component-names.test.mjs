@@ -1,4 +1,4 @@
-// MD269: one name per component. The docs list components by an exported name
+// One name per component. The docs list components by an exported name
 // (Radio, Toaster, FeatureCard); the registry items are named by the build
 // (radio-group, toast, featuregrid). The MCP server and the CLI take either,
 // and print the docs name. The lists below are read from their one source each

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { componentKeyframes, componentRules } from './helpers/component-css.mjs'
 
-// MD116 and MD119: the enter scale shrinks as the element grows, and comes from a token (design-tokens v0.9.0):
+// The enter scale shrinks as the element grows, and comes from a token (design-tokens v0.9.0):
 // --motion-enter-scale-sm .97 for a tooltip, a dropdown or a toast; --motion-enter-scale-lg .98 for a dialog or a
 // panel. Modals, drawers and sheets arrive over --dur-modal. A popup scales from the side that faces its trigger,
 // where the component already knows that side.

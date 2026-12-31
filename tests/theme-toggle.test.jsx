@@ -168,7 +168,7 @@ describe('ThemeToggle', () => {
     expect(getByRole('button').outerHTML).not.toMatch(/system|monitor/i);
   });
 
-  it('is the header control size: --control-h-md, 36px with a mouse and 44px at a coarse pointer (MD132)', () => {
+  it('is the header control size: --control-h-md, 36px with a mouse and 44px at a coarse pointer', () => {
     fakeMedia(false);
     render(<ThemeToggle />);
     const css = document.getElementById('ef-css-theme-toggle').textContent;
@@ -176,7 +176,7 @@ describe('ThemeToggle', () => {
   });
 });
 
-describe('ThemeToggle instances stay in step (MD13)', () => {
+describe('ThemeToggle instances stay in step', () => {
   it('updates the other toggle on the page when one flips', () => {
     fakeMedia(false);
     const { getAllByRole } = render(<><ThemeToggle /><ThemeToggle lang="id" /></>);
@@ -196,7 +196,7 @@ describe('ThemeToggle instances stay in step (MD13)', () => {
   });
 });
 
-describe('first frame (MD25): the stored choice is applied before the first paint', () => {
+describe('first frame: the stored choice is applied before the first paint', () => {
   // A sibling declared after the toggle runs its layout effect in the same commit, before the
   // browser paints and before any passive effect. What it sees in data-theme is what the first
   // frame is painted with. The icon follows in the synchronous re-render that the toggle's own

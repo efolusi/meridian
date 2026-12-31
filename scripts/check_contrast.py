@@ -154,7 +154,7 @@ PAIRS = [
     # on every surface a field can sit on.
     ("--border-control", SURFACES, 3.0, "form-control edge and the secondary Button edge"),
     ("--border-control-hover", SURFACES, 3.0, "form-control edge on hover"),
-    # BarChart base bars paint --border-control (MD74 review): data marks need 3:1 against the page and the card too.
+    # BarChart base bars paint --border-control: data marks need 3:1 against the page and the card too.
     ("--border-control", ["--surface-page", "--surface-card"], 3.0, "BarChart base bars"),
     # WCAG 1.4.11 — the focus indicator must be distinguishable from whatever it
     # sits on. The inner offset ring is surface-coloured, so the outer ring only
@@ -177,7 +177,7 @@ PAIRS = [
     ("--chart-5", ["--surface-card", "--surface-page"], 3.0, "chart series 5"),
 ]
 
-# MD74: in light the accent fill (copper) is 2.47 to 2.72:1 on the surfaces, under the 3:1 a shape needs
+# In light the accent fill (copper) is 2.47 to 2.72:1 on the surfaces, under the 3:1 a shape needs
 # (WCAG 1.4.11), so every shape a component draws with the accent paints --accent-edge instead: the 1px edge of
 # a fill, the colour of a mark, a line or a thin fill. In dark the edge is the fill itself. Each entry is one
 # group of components with the grounds that group sits on; the gate measures all four modes (light, dark and
@@ -198,7 +198,7 @@ EDGE_PAIRS = [
      "thin indicators on a track or line: Progress, UsageMeter, Slider range on its rail, played Player bars among the unplayed, Tabs underline and ink, PageControl, Steps line, Sandbox tab, Resizable handle, BarChart highlight, LineChart"),
 ]
 
-# MD114: the Badge `success` and `brand` variants (and the classes sso wrote by hand before them) paint these pairs.
+# The Badge `success` and `brand` variants (and the classes sso wrote by hand before them) paint these pairs.
 # Measured in all four modes, like EDGE_PAIRS. `brand` is cocoa ink on cream in light; in dark and the dark
 # increased table it swaps to the accent tint (the [data-theme="dark"] .ef-badge--brand rule), so the cream pair is
 # not painted there. --accent-subtle-fg on --accent-subtle is the Badge accent pair as well; the light and dark tables
@@ -256,7 +256,7 @@ LABELLED_MARKS = {
 # table, so it never depends on tone (WCAG 1.4.1).
 LABELLED_MARKS |= {(theme, "--accent-edge", "--border-control") for theme in ("light", "dark")}
 
-# Pairs that fail today and need a visual decision from the owner before the
+# Pairs that fail today and need a visual decision before the
 # token moves (see the 2026-11-12 review). They are reported, not hidden: a pair
 # listed here that starts passing fails the gate until it is removed, so the
 # list can only shrink. Anything not listed fails as usual.
@@ -325,7 +325,7 @@ for theme, table, fallback, pairs in (
             elif not ok:
                 failures.append((theme, fg_tok, bg_tok, r, minimum))
 
-# ---- Glass (MD55, design-tokens docs/glass.md) ----
+# ---- Glass (design-tokens docs/glass.md) ----
 # What Meridian paints on glass, against the worst backdrop that can sit under it. Glass is
 # alpha * tint + (1 - alpha) * backdrop; a blur only averages the backdrop, so a large solid area of
 # the brightest or darkest content is the worst case. Material values live in effects.css as live
@@ -451,7 +451,7 @@ for theme, table, fallback, fx, fxfb in (("light", light, None, fx_light, None),
             if not ok:
                 failures.append((theme, fg_tok, f"{surface} over {bname}", r, minimum))
 
-# ---- Raised surfaces (DT23, MD134, MD135) ----
+# ---- Raised surfaces ----
 # A raised card carries depth in dark as a lighter step (--surface-elevated) plus a ring (--shadow-elevated); light
 # carries it by the soft shadow, so light has no ring to measure. Increased contrast replaces the ring with a 3:1 colour.
 # The well edge is the --border-default a well gets inside an elevated card (a --surface-sunken fill is 1.01:1 from
@@ -523,5 +523,5 @@ if failures or unresolved or stale:
 
 labelled = sum(1 for key in tolerated if key in LABELLED_MARKS)
 print(f"\nall {checked - len(tolerated)} pairs pass (4.5:1 text, 3:1 non-text); "
-      f"{len(tolerated) - labelled} known failure(s) await an owner decision; "
+      f"{len(tolerated) - labelled} known failure(s) await a design decision; "
       f"{labelled} chart mark(s) under 3:1 rely on their text legend")

@@ -59,11 +59,22 @@ monorepo.
 | Path | Written by | Committed because |
 |---|---|---|
 | `_ds_bundle.js` | `scripts/build_bundle.mjs` | zero-build distribution: pages run from it directly |
+| `scripts/size_budget.json` | `scripts/check_size.mjs --update` | the recorded size of the bundle and the packages, which the size gate compares with |
 | `components/runtime/glyphs.jsx` | `scripts/icon_glyphs.mjs` | the glyphs the components draw, as values: the CDN bundle and the copy-in registry take it as it is |
-| `_ds_manifest.json` | DS compiler, `components` + `tokens` by `scripts/sync_manifest.py` | machine-readable inventory for tools and agents |
-| `_adherence.oxlintrc.json` | DS compiler | token/prop adherence rules for linting; its public-component inventory is checked against the manifest |
-| `site/registry.json`, `site/registry/*.json` | `scripts/build_registry.py` | open-schema registry items; any static host can serve them |
+| `registry.json`, `site/registry.json`, `site/registry` | `scripts/build_registry.py` | open-schema registry items; any static host can serve them |
+| `registry/icons/_svg.js`, `registry/tokens/fonts.css`, `registry/components.css` | `scripts/build_registry.py` | the files registry items install that have no source of their own shape |
+| `site/registry.js` | `scripts/build_docs_registry.mjs` | the docs catalogue: props from each `.d.ts`, descriptions kept from the last run |
+| `_adherence.oxlintrc.json` | `scripts/build_adherence_rules.mjs`, its inventories by `scripts/sync_manifest.py` | token/prop adherence rules for linting; its public-component inventory is checked against the manifest |
+| `site/interfaces.json` | `scripts/build_interfaces.py` | the object shapes the docs show under a component's props |
+| `tailwind.preset.js` | `scripts/build_tokens.py` | the Tailwind preset, read from `tokens/` |
+| `llms-full.txt` | `scripts/build_llms.py` | the whole system in one file for AI agents |
+| `site/nav.json` | `scripts/build_site_nav.mjs` | the page and docs lists of the site search |
 | `packages/guard/src/generated/meridian-rules.json` | `scripts/build_guard_rules.mjs` | Guard's component, icon, token, and deprecation contract |
+| `site/sizes.json`, `guidelines/bundle-size.md` | `scripts/build_size_table.mjs` | what each component adds to an app |
+| `browser/theme.js`, `browser/theme.d.ts`, `browser/theme-init.js`, `browser/hashes.json` | `scripts/build_browser.mjs` | plain scripts for sites without React |
+| `_ds_manifest.json` | `scripts/sync_manifest.py` (`version`, `components`, `templates`, `cards`, `globalCssPaths`, `tokens`) | machine-readable inventory for tools and agents |
+
+The rows are the list `GENERATED_PATHS` in `scripts/check_all.mjs` plus the manifest, which its own gate checks; `tests/generated-lists.test.mjs` fails when the two differ. `tokens.json` and four files in `tokens/` are not built here: `scripts/sync_tokens.mjs` copies them from design-tokens.
 
 Everything else is authored by hand. Never edit generated files directly — rebuild them. The bundle is reproducible (`node scripts/build_bundle.mjs`), so the "lockstep edit" workaround that this file used to document is retired: there is no longer a situation where a source string must be patched into the artifact by hand.
 
@@ -97,7 +108,7 @@ Two gates protect this. `scripts/check_bundle_hashes.py` is a fast check of the 
 
 1. **Bundle lockstep.** Any change to `components/**/*.jsx` requires a matching `_ds_bundle.js` recompile (`node scripts/build_bundle.mjs`). Showcase `.jsx` changes need no recompile; their pages load the source directly. Source-only component edits silently ship stale behaviour; CI blocks them by rebuilding and diffing.
 2. **Path depth table.** Root references by location: `blocks/*.html` and `site/*` are one directory down and use `../`; `components/<g>/*.card.html`, `showcases/<p>/*`, and `starters/<j>/*` are two down and use `../../`. When adding a page, copy an existing neighbor and keep its prefix.
-3. **Namespace collisions.** Local helpers must never share a name with a DS export (the runtime resolves against the namespace first). See CLAUDE.md and STYLEGUIDE.md.
+3. **Namespace collisions.** Local helpers must never share a name with a DS export (the runtime resolves against the namespace first). See AGENTS.md and STYLEGUIDE.md.
 4. **Verification gate.** `site/_smoke.html` must render every registered demo with zero console errors; `scripts/check_contrast.py` and `scripts/check_runtime_copies.py` must pass before any push.
 5. **Size budget.** `scripts/size_budget.json` records the size of `_ds_bundle.js` and the npm `dist/`. `scripts/check_size.mjs` allows each one 256 bytes (`TOLERANCE_BYTES`) over its record and fails past that. `scripts/check_entry_size.mjs` holds what one import costs to the same tolerance (`scripts/entry_size_budget.json`): the entries, a page with one component and a page with a Button and three icons, JavaScript and CSS each, and `styles.css`. Growth beyond the tolerance is a decision: run `node scripts/check_size.mjs --update` and commit the new record with the change that caused it.
 

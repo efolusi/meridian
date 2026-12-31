@@ -11,7 +11,7 @@ describe('Skeleton shimmer', () => {
     expect(shimmer.hasAttribute('data-shimmer')).toBe(true);
   });
 
-  it('pulses in place under reduced motion: no sweep, never fully still (MD122 kept loading loops moving; MD172 replaces the sweep)', () => {
+  it('pulses in place under reduced motion: no sweep, never fully still', () => {
     render(<Skeleton shimmer />);
     const rules = document.getElementById('ef-css-skel').textContent.replace(/\s+/g, '');
     expect(rules).toContain('@keyframesef-skel-calm{0%,100%{opacity:1}50%{opacity:.6}}');

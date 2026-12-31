@@ -1,7 +1,7 @@
 import React from 'react';
 import { renderToString } from 'react-dom/server';
 import { hydrateRoot } from 'react-dom/client';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { IntegrationGrid } from '../components/marketing/IntegrationGrid.jsx';
 import { fileGlyph, sendGlyph } from '../components/runtime/glyphs.jsx';
@@ -22,6 +22,16 @@ const GROUPS = [
   { id: 'cache', label: 'Caches' },
   { id: 'queue', label: 'Message queues' },
 ];
+
+// A mark given by name makes Icon fetch its file. That request could settle after the last test, when jsdom's window is gone, and fail
+// a run in which every test passed. Here it never settles: no case below reads the drawn icon.
+beforeEach(() =>
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(() => new Promise(() => {})),
+  ),
+);
+afterEach(() => vi.unstubAllGlobals());
 
 const cssOf = () => {
   const src = readFileSync('components/marketing/IntegrationGrid.jsx', 'utf8');

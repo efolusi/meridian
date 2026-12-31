@@ -4,7 +4,7 @@
 //   1. Unused declarations (an import, a variable, a function or a parameter nothing reads), found by oxlint's
 //      no-unused-vars. The code has 64 of them today, so they are counted per file in
 //      scripts/dead_code_baseline.json: a file above its count fails, and so does a count above what is found
-//      (the list only shrinks). Deleting one in a component needs the bundle recompiled (CLAUDE.md), so they
+//      (the list only shrinks). Deleting one in a component needs the bundle recompiled (AGENTS.md), so they
 //      go when their file is next edited.
 //   2. Orphan scripts: a file in scripts/ that no other file names (its own test does not count). Not run by
 //      check_all.mjs, a workflow, package.json or a doc, it is dead.
@@ -15,9 +15,9 @@
 //
 //   node scripts/check_dead_code.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
 import { diagnostics } from './check_lint.mjs';
 import { sourceFiles, trackedFiles } from './static_scope.mjs';
+import { isMain } from './is_main.mjs';
 
 export const BASELINE_FILE = 'scripts/dead_code_baseline.json';
 
@@ -77,7 +77,7 @@ function readText(files) {
   return text;
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (isMain(import.meta.url)) {
   const listed = JSON.parse(readFileSync(new URL(`../${BASELINE_FILE}`, import.meta.url), 'utf8'));
   const tracked = trackedFiles();
   const counts = unusedDeclarations();

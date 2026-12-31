@@ -15,6 +15,10 @@ folder must have exactly one entry marker whose description contains
 pages while keeping the public name and description beside the source. The docs
 site is a single explicit template entry and follows the same marker grammar.
 
+`cards` is every page under blocks/, components/, guidelines/ and showcases/ with an
+``@dsCard`` marker, sorted by group and then path. `globalCssPaths` is what styles.css
+imports, in its order, and styles.css itself.
+
 Conventions preserved from the compiler output:
   - grouped per file in the order colors, typography, spacing, effects
   - within a file, the :root block first, then each scoped block
@@ -200,6 +204,42 @@ def template_inventory():
     return entries
 
 
+CARD_RE = re.compile(r"<!--\s*@dsCard\s+(.*?)-->", re.S)
+CARD_ATTR_RE = re.compile(r'''(\w+)=(?:"([^"]*)"|'([^']*)')''')
+CARD_PATTERNS = ("blocks/*.html", "components/*/*.html", "guidelines/*.html", "showcases/*/*.html")
+
+
+def card_inventory():
+    """Every page with an @dsCard marker."""
+    cards = []
+    for page in (p for pattern in CARD_PATTERNS for p in ROOT.glob(pattern)):
+        marker = CARD_RE.search(page.read_text())
+        if not marker:
+            continue
+        attrs = {name: double or single for name, double, single in CARD_ATTR_RE.findall(marker.group(1))}
+        path = page.relative_to(ROOT).as_posix()
+        missing = [key for key in ("group", "viewport", "subtitle", "name") if not attrs.get(key)]
+        if missing:
+            raise ValueError(f"{path}: the @dsCard marker has no {', '.join(missing)}")
+        cards.append({"path": path, **{key: attrs[key] for key in ("group", "viewport", "subtitle", "name")}})
+    return sorted(cards, key=lambda card: (card["group"], card["path"]))
+
+
+def list_changes(label, old, new, differs):
+    """The report lines of one list: its count, then what came and went."""
+    if not differs:
+        return []
+    return [f"  {label}: {len(old)} -> {len(new)}",
+            *(f"    added    {x}" for x in new if x not in old),
+            *(f"    removed  {x}" for x in old if x not in new)]
+
+
+def global_css_paths():
+    """The stylesheets a page gets from the one link to styles.css."""
+    css = re.sub(r"/\*.*?\*/", "", (ROOT / "styles.css").read_text(), flags=re.S)
+    return [*re.findall(r'@import\s+"\./([^"]+)"', css), "styles.css"]
+
+
 def main():
     check = "--check" in sys.argv
     manifest = json.loads(MANIFEST.read_text())
@@ -219,12 +259,16 @@ def main():
     existing_kinds = {e["name"]: e["kind"] for e in old}
     new = build(existing_kinds)
 
+    old_cards, new_cards = manifest.get("cards", []), card_inventory()
+    old_css, new_css = manifest.get("globalCssPaths", []), global_css_paths()
+
     adherence_changed = sync_adherence(new_components, new, check=check)
 
     if (old == new and old_components == new_components and old_version == new_version
-            and old_templates == new_templates and not adherence_changed):
+            and old_templates == new_templates and old_cards == new_cards
+            and old_css == new_css and not adherence_changed):
         print(f"manifest in sync (version {new_version}, "
-              f"{len(new_components)} components, {len(new_templates)} templates, "
+              f"{len(new_components)} components, {len(new_templates)} templates, {len(new_cards)} cards, "
               f"{len(new)} token entries)")
         return 0
 
@@ -258,6 +302,10 @@ def main():
                 print(f"    added    {folder}")
             for folder in sorted(old_folders - new_folders):
                 print(f"    removed  {folder}")
+        for line in list_changes("cards", [c["path"] for c in old_cards], [c["path"] for c in new_cards], old_cards != new_cards):
+            print(line)
+        for line in list_changes("globalCssPaths", old_css, new_css, old_css != new_css):
+            print(line)
         print(f"  tokens: {len(old)} -> {len(new)} entries")
         for c in changed:
             print(f"  changed  {c}")
@@ -271,6 +319,8 @@ def main():
     manifest["version"] = new_version
     manifest["components"] = new_components
     manifest["templates"] = new_templates
+    manifest["cards"] = new_cards
+    manifest["globalCssPaths"] = new_css
     manifest["tokens"] = new
     # match the compiler's serialisation exactly: compact, \u-escaped, no trailing newline
     MANIFEST.write_text(json.dumps(manifest, separators=(",", ":"), ensure_ascii=True))
@@ -290,6 +340,10 @@ def main():
             print(f"  added    {folder}")
         for folder in sorted(old_folders - new_folders):
             print(f"  removed  {folder}")
+    for line in list_changes("cards", [c["path"] for c in old_cards], [c["path"] for c in new_cards], old_cards != new_cards):
+        print(line)
+    for line in list_changes("globalCssPaths", old_css, new_css, old_css != new_css):
+        print(line)
     print(f"manifest tokens: {len(old)} -> {len(new)} entries")
     for c in changed:
         print(f"  changed  {c}")

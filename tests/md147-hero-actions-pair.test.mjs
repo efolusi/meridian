@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
-// MD147: a hero pair of buttons that stacks at phone width has ONE width, the wider one. A flex row that wraps gives each
-// button its own width (seen on the komando site at 375 px: 164 and 194 px), so the stacked pair looks uneven. Below the
+// A hero pair of buttons that stacks at phone width has ONE width, the wider one. A flex row that wraps gives each
+// button its own width (seen on the Komando site at 375 px: 164 and 194 px), so the stacked pair looks uneven. Below the
 // stack breakpoint the actions are one grid column as wide as the widest button, and every button stretches to it.
 // Measured in a real browser, English and Indonesian labels, light and dark, at 375 px: scripts/check_hero_pair.mjs.
 const source = readFileSync('components/marketing/Hero.jsx', 'utf8')
@@ -19,7 +19,7 @@ function mediaBlock(query) {
   throw new Error(`unclosed @media (${query})`)
 }
 
-describe('Hero actions pair (MD147)', () => {
+describe('Hero actions pair', () => {
   const stacked = mediaBlock('max-width:640px')
 
   it('stacks into one grid column as wide as the widest button', () => {
