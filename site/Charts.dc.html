@@ -9,6 +9,9 @@
 <meta name="description" content="Bar, line, donut, and sparkline chart recipes in plain SVG with warm ink, no chart library.">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="canonical" href="https://meridian.efolusi.com/site/Charts.dc.html">
+<link rel="alternate" hreflang="en" href="https://meridian.efolusi.com/site/Charts.dc.html">
+<link rel="alternate" hreflang="id" href="https://meridian.efolusi.com/site/Charts.dc.html?lang=id">
+<link rel="alternate" hreflang="x-default" href="https://meridian.efolusi.com/site/Charts.dc.html">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#191512" media="(prefers-color-scheme: dark)">
@@ -31,12 +34,12 @@
 <a class="site-skip" href="#main" data-lang-id="Lewati ke konten">Skip to content</a>
 <header class="site-top" style="view-transition-name:site-top;position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:26px;height:58px;padding:0 28px;border-bottom:1px solid var(--border-default);background:var(--surface-page)">
 <a href="./DsSite.dc.html" style="display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--text-primary)"><img src="../assets/meridian-horizontal-light.svg?v=20260814c" alt="Meridian" class="meridian-lockup meridian-lockup--light"><img src="../assets/meridian-horizontal-dark.svg?v=20260814c" alt="" class="meridian-lockup meridian-lockup--dark"></a>
-<nav class="site-nav" style="display:flex;gap:20px;font-size:var(--text-md)">
+<nav class="site-nav" style="display:flex;gap:var(--space-5);font-size:var(--text-md)">
 <a href="./Docs.dc.html" style="color:var(--text-secondary);text-decoration:none" style-hover="color:var(--text-primary)">Docs</a>
 <a href="./Components.dc.html" style="color:var(--text-secondary);text-decoration:none" style-hover="color:var(--text-primary)">Components</a>
 <a href="./Blocks.dc.html" style="color:var(--text-secondary);text-decoration:none" style-hover="color:var(--text-primary)">Blocks</a>
 <a href="./Examples.dc.html" style="color:var(--text-secondary);text-decoration:none" style-hover="color:var(--text-primary)">Examples</a>
-<a href="./Charts.dc.html" style="color:var(--text-primary);font-weight:600;text-decoration:none">Charts</a>
+<a href="./Charts.dc.html" style="color:var(--text-primary);font-weight:var(--weight-semibold);text-decoration:none">Charts</a>
 <a href="./Themes.dc.html" style="color:var(--text-secondary);text-decoration:none" style-hover="color:var(--text-primary)">Themes</a>
 <a href="./Colors.dc.html" style="color:var(--text-secondary);text-decoration:none" style-hover="color:var(--text-primary)">Colors</a>
 </nav>
@@ -51,46 +54,46 @@
 <p style="font-size:16.5px;line-height:1.6;color:var(--text-secondary);margin:12px 0 0;max-width:640px" data-lang-id="Empat primitif grafik SVG, tanpa pustaka grafik. Tinta hangat di atas kertas, tooltip hover bawaan, ukurannya diatur lewat props. Grafik ini menggerakkan etalase trading dan infrastruktur.">Four SVG chart primitives, no chart library. Warm ink on paper, hover tooltips built in, sized by props. They power the trading and infrastructure showcases.</p>
 <div class="grid-2" style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px">
 <section style="border:1px solid var(--border-default);border-radius:var(--radius-md);background:var(--surface-card);padding:22px">
-<h2 style="font-size:18px;font-weight:600;font-family:var(--font-display);letter-spacing:-0.01em;margin:0">BarChart</h2>
+<h2 style="font-size:var(--text-xl);font-weight:var(--weight-semibold);font-family:var(--font-display);letter-spacing:var(--tracking-tight);margin:0">BarChart</h2>
 <p style="font-size:13.5px;color:var(--text-secondary);margin:5px 0 0" data-lang-id="Nilai kategoris; beri tinta penuh pada N batang terakhir untuk memusatkan perhatian.">Categorical values; ink-fill the last N bars to focus attention.</p>
 <div style="margin-top:18px"><x-import component-from-global-scope="EfolusiDesignSystem_4ffc3d.BarChart" dc-props="{{ barProps }}" hint-size="100%,170px"></x-import></div>
 <div style="margin-top:16px"><x-import component-from-global-scope="EfolusiDesignSystem_4ffc3d.CodeBlock" lang="jsx" hint-size="100%,64px">{{ barCode }}</x-import></div>
 </section>
 <section style="border:1px solid var(--border-default);border-radius:var(--radius-md);background:var(--surface-card);padding:22px">
-<h2 style="font-size:18px;font-weight:600;font-family:var(--font-display);letter-spacing:-0.01em;margin:0">LineChart</h2>
+<h2 style="font-size:var(--text-xl);font-weight:var(--weight-semibold);font-family:var(--font-display);letter-spacing:var(--tracking-tight);margin:0">LineChart</h2>
 <p style="font-size:13.5px;color:var(--text-secondary);margin:5px 0 0" data-lang-id="Tren dari waktu ke waktu, dengan isian area lembut di bawah garis.">Trends over time, with a soft area fill under the line.</p>
 <div style="margin-top:18px"><x-import component-from-global-scope="EfolusiDesignSystem_4ffc3d.LineChart" dc-props="{{ lineProps }}" hint-size="100%,170px"></x-import></div>
 <div style="margin-top:16px"><x-import component-from-global-scope="EfolusiDesignSystem_4ffc3d.CodeBlock" lang="jsx" hint-size="100%,64px">{{ lineCode }}</x-import></div>
 </section>
 <section style="border:1px solid var(--border-default);border-radius:var(--radius-md);background:var(--surface-card);padding:22px">
-<h2 style="font-size:18px;font-weight:600;font-family:var(--font-display);letter-spacing:-0.01em;margin:0">DonutChart</h2>
+<h2 style="font-size:var(--text-xl);font-weight:var(--weight-semibold);font-family:var(--font-display);letter-spacing:var(--tracking-tight);margin:0">DonutChart</h2>
 <p style="font-size:13.5px;color:var(--text-secondary);margin:5px 0 0" data-lang-id="Porsi dari keseluruhan, dengan angka di tengah. Irisan memakai palet brand secara bawaan.">Share of a whole, with a center figure. Slices default to the brand palette.</p>
 <div style="margin-top:18px;display:flex;justify-content:center"><x-import component-from-global-scope="EfolusiDesignSystem_4ffc3d.DonutChart" dc-props="{{ donutProps }}" hint-size="160px,160px"></x-import></div>
 <div style="margin-top:16px"><x-import component-from-global-scope="EfolusiDesignSystem_4ffc3d.CodeBlock" lang="jsx" hint-size="100%,64px">{{ donutCode }}</x-import></div>
 </section>
 <section style="border:1px solid var(--border-default);border-radius:var(--radius-md);background:var(--surface-card);padding:22px">
-<h2 style="font-size:18px;font-weight:600;font-family:var(--font-display);letter-spacing:-0.01em;margin:0">Sparkline</h2>
+<h2 style="font-size:var(--text-xl);font-weight:var(--weight-semibold);font-family:var(--font-display);letter-spacing:var(--tracking-tight);margin:0">Sparkline</h2>
 <p style="font-size:13.5px;color:var(--text-secondary);margin:5px 0 0" data-lang-id="Tren inline untuk stat dan sel tabel. Arahnya disimpulkan dari data.">Inline trend for stats and table cells. Direction is inferred from the data.</p>
 <div class="stack-sm" style="display:flex;flex-wrap:wrap;gap:18px 36px;align-items:flex-end;margin-top:22px">
-<div><div style="font-size:12px;color:var(--text-muted);margin-bottom:8px" data-lang-id="Naik">Up</div><x-import component-from-global-scope="EfolusiDesignSystem_4ffc3d.Sparkline" dc-props="{{ sparkUp }}" hint-size="120px,32px"></x-import></div>
-<div><div style="font-size:12px;color:var(--text-muted);margin-bottom:8px" data-lang-id="Turun">Down</div><x-import component-from-global-scope="EfolusiDesignSystem_4ffc3d.Sparkline" dc-props="{{ sparkDown }}" hint-size="120px,32px"></x-import></div>
-<div><div style="font-size:12px;color:var(--text-muted);margin-bottom:8px" data-lang-id="Datar">Flat</div><x-import component-from-global-scope="EfolusiDesignSystem_4ffc3d.Sparkline" dc-props="{{ sparkFlat }}" hint-size="120px,32px"></x-import></div>
+<div><div style="font-size:var(--text-xs);color:var(--text-muted);margin-bottom:8px" data-lang-id="Naik">Up</div><x-import component-from-global-scope="EfolusiDesignSystem_4ffc3d.Sparkline" dc-props="{{ sparkUp }}" hint-size="120px,32px"></x-import></div>
+<div><div style="font-size:var(--text-xs);color:var(--text-muted);margin-bottom:8px" data-lang-id="Turun">Down</div><x-import component-from-global-scope="EfolusiDesignSystem_4ffc3d.Sparkline" dc-props="{{ sparkDown }}" hint-size="120px,32px"></x-import></div>
+<div><div style="font-size:var(--text-xs);color:var(--text-muted);margin-bottom:8px" data-lang-id="Datar">Flat</div><x-import component-from-global-scope="EfolusiDesignSystem_4ffc3d.Sparkline" dc-props="{{ sparkFlat }}" hint-size="120px,32px"></x-import></div>
 </div>
 <div style="margin-top:22px"><x-import component-from-global-scope="EfolusiDesignSystem_4ffc3d.CodeBlock" lang="jsx" hint-size="100%,64px">{{ sparkCode }}</x-import></div>
 </section>
 </div>
-<h2 style="font-size:26px;font-weight:650;font-family:var(--font-display);letter-spacing:-0.02em;margin:56px 0 0" data-lang-id="Resep">Recipes</h2>
+<h2 style="font-size:var(--text-3xl);font-weight:650;font-family:var(--font-display);letter-spacing:-0.02em;margin:56px 0 0" data-lang-id="Resep">Recipes</h2>
 <p style="font-size:15px;line-height:1.6;color:var(--text-secondary);margin:10px 0 0;max-width:640px" data-lang-id="Primitif ini berpadu dengan Card, Stat, dan Table menjadi setiap pola dashboard yang dipakai etalase. Lihat pratinjaunya, lalu salin kodenya.">The primitives compose with Card, Stat, and Table into every dashboard pattern the showcases use. Preview, then copy the code.</p>
 <sc-for list="{{ recipes }}" as="r" hint-placeholder-count="2">
-<h3 style="font-size:16.5px;font-weight:600;margin:30px 0 8px">{{ r.title }}</h3>
+<h3 style="font-size:16.5px;font-weight:var(--weight-semibold);margin:30px 0 8px">{{ r.title }}</h3>
 <div class="frame-scroll"><x-import component-from-global-scope="MeridianLiveFrame" file="./examples/charts.jsx" exp="{{ r.exp }}" hint-size="100%,380px"></x-import></div>
 </sc-for>
-<p style="font-size:14px;color:var(--text-secondary);margin:28px 0 0"><span data-lang-id="Tabel props lengkap ada di">Full prop tables live in</span> <a href="./Components.dc.html#data/BarChart" style="color:var(--text-link);text-decoration:none">Components → Data</a>.</p>
+<p style="font-size:var(--text-md);color:var(--text-secondary);margin:28px 0 0"><span data-lang-id="Tabel props lengkap ada di">Full prop tables live in</span> <a href="./Components.dc.html#data/BarChart" style="color:var(--text-link);text-decoration:none">Components → Data</a>.</p>
 </main>
 <footer style="view-transition-name:site-foot;border-top:1px solid var(--border-default)">
-<div class="site-foot-row pad-sm" style="max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:20px 28px;font-size:13px;color:var(--text-muted)">
+<div class="site-foot-row pad-sm" style="max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:20px 28px;font-size:var(--text-sm);color:var(--text-muted)">
 <p style="margin:0">Built by <a href="https://efolusi.com" style="color:var(--text-secondary)">Efolusi</a>. The source code is available on <a href="https://github.com/efolusi/meridian" style="color:var(--text-secondary)">GitHub</a>. Apache-2.0 licensed.</p>
-<span style="display:flex;gap:16px"><a href="https://github.com/efolusi/meridian/blob/main/LICENSE" style="color:var(--text-secondary);text-decoration:none" style-hover="color:var(--text-primary)">License</a><a href="https://github.com/efolusi/meridian/blob/main/CONTRIBUTING.md" style="color:var(--text-secondary);text-decoration:none" style-hover="color:var(--text-primary)">Contributing</a><a href="https://github.com/efolusi/meridian/blob/main/README.md" style="color:var(--text-secondary);text-decoration:none" style-hover="color:var(--text-primary)">Readme</a></span>
+<span style="display:flex;gap:var(--space-4)"><a href="https://github.com/efolusi/meridian/blob/main/LICENSE" style="color:var(--text-secondary);text-decoration:none" style-hover="color:var(--text-primary)">License</a><a href="https://github.com/efolusi/meridian/blob/main/CONTRIBUTING.md" style="color:var(--text-secondary);text-decoration:none" style-hover="color:var(--text-primary)">Contributing</a><a href="https://github.com/efolusi/meridian/blob/main/README.md" style="color:var(--text-secondary);text-decoration:none" style-hover="color:var(--text-primary)">Readme</a></span>
 </div>
 </footer>
 </div>

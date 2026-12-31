@@ -25,7 +25,7 @@
     {
       "path": "components/forms/IconButton.prompt.md",
       "type": "registry:component",
-      "content": "Square icon-only button for toolbars, card actions, and dense rows; `label` is required (a11y + tooltip).\n\n```jsx\n<IconButton icon=\"pencil\" label=\"Edit\" />\n<IconButton icon=\"ellipsis\" label=\"More\" variant=\"outline\" size=\"sm\" />\n```\n\nVariants: `quiet` (default, transparent), `outline`, `solid` (espresso ink). Sizes `sm|md|lg`.\n"
+      "content": "Square icon-only button for toolbars, card actions, and dense rows; `label` is required (a11y + tooltip).\n\n```jsx\n<IconButton icon=\"pencil\" label=\"Edit\" />\n<IconButton icon=\"ellipsis\" label=\"More\" variant=\"outline\" size=\"sm\" />\n```\n\nVariants: `quiet` (default, transparent), `outline`, `solid` (the accent fill). Sizes `sm|md|lg`.\n"
     }
   ],
   "categories": [

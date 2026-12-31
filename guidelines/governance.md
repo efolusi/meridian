@@ -18,9 +18,9 @@ Meridian covers the common path of a real product surface and declines the specu
 ## Do / Don't
 - **Do** compose primitives (Menu inside Table rows, Stat inside Card). **Don't** re-implement a primitive inside a kit.
 - **Do** use `--space-*` steps. **Don't** invent 13px gaps.
-- **Do** keep one primary action per view. **Don't** stack two ink buttons side by side.
+- **Do** keep one primary action per view. **Don't** put two primary buttons side by side.
 - **Do** hairlines for structure. **Don't** add shadows to things that don't float.
-- **Don't** introduce gradients, emoji icons, or cool grays: they are outside the language.
+- **Don't** use a gradient as a surface or a fill ([brand.md](brand.md) lists the exceptions), emoji icons, or cool grays: they are outside the language.
 
 ## Breaking changes
 Meridian keeps no legacy code: no aliases for renamed props or tokens, no deprecation warnings, no shims kept until a later release.

@@ -71,6 +71,7 @@ monorepo.
 | `site/nav.json` | `scripts/build_site_nav.mjs` | the page and docs lists of the site search |
 | `packages/guard/src/generated/meridian-rules.json` | `scripts/build_guard_rules.mjs` | Guard's component, icon, token, and deprecation contract |
 | `site/sizes.json`, `guidelines/bundle-size.md` | `scripts/build_size_table.mjs` | what each component adds to an app |
+| `guidelines/tokens.md` | `scripts/build_token_list.mjs` | every token with its light and dark value, from `tokens.json` |
 | `browser/theme.js`, `browser/theme.d.ts`, `browser/theme-init.js`, `browser/hashes.json` | `scripts/build_browser.mjs` | plain scripts for sites without React |
 | `_ds_manifest.json` | `scripts/sync_manifest.py` (`version`, `components`, `templates`, `cards`, `globalCssPaths`, `tokens`) | machine-readable inventory for tools and agents |
 
