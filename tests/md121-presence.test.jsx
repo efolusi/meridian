@@ -5,6 +5,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '../components/overlay/P
 import { Dialog, DialogContent, DialogTitle } from '../components/feedback/Dialog.jsx'
 import { AlertDialog, AlertDialogContent, AlertDialogTitle } from '../components/feedback/AlertDialog.jsx'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../components/feedback/Tooltip.jsx'
+import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from '../components/navigation/NavigationMenu.jsx'
 import { Toaster, toast } from '../components/feedback/Toast.jsx'
 
 // An overlay that closes stays mounted, with data-state="closed", until its exit animation has ended, then
@@ -164,11 +165,78 @@ describe('Toast presence', () => {
     expect(screen.queryByText('second notice')).not.toBeNull()
   })
 
+  it('a custom toast stays, closed, until its exit ends, and draws the element as given', async () => {
+    const e = exit('ef-toast-out')
+    render(<Toaster />)
+    let id
+    act(() => { id = toast.add({ type: 'custom', title: <p className="mine">my own notice</p>, duration: 0 }) })
+    const own = screen.getByText('my own notice')
+    expect(own.outerHTML).toBe('<p class="mine">my own notice</p>')
+    expect(own.parentElement.getAttribute('data-state')).toBe('open')
+    running = [e.animation]
+    act(() => { toast.close(id) })
+    expect(screen.getByText('my own notice')).toBe(own)
+    expect(own.parentElement.getAttribute('data-state')).toBe('closed')
+    e.finish()
+    await flush()
+    expect(screen.queryByText('my own notice')).toBeNull()
+  })
+
   it('leaves at once when no exit is running', () => {
     render(<Toaster />)
     let id
     act(() => { id = toast.add({ title: 'quick notice', duration: 0 }) })
     act(() => { toast.close(id) })
     expect(screen.queryByText('quick notice')).toBeNull()
+  })
+})
+
+describe('NavigationMenu presence', () => {
+  const Case = ({ value, viewport = true }) => <NavigationMenu value={value} viewport={viewport}><NavigationMenuList>
+    <NavigationMenuItem value="one"><NavigationMenuTrigger>One</NavigationMenuTrigger><NavigationMenuContent><NavigationMenuLink href="#1">first link</NavigationMenuLink></NavigationMenuContent></NavigationMenuItem>
+    <NavigationMenuItem value="two"><NavigationMenuTrigger>Two</NavigationMenuTrigger><NavigationMenuContent><NavigationMenuLink href="#2">second link</NavigationMenuLink></NavigationMenuContent></NavigationMenuItem>
+  </NavigationMenuList></NavigationMenu>
+  const panel = (text) => screen.queryByText(text)?.closest('[data-slot="navigation-menu-content"]')
+  const view = () => document.querySelector('[data-slot="navigation-menu-viewport"]')
+
+  it('the panel and the viewport stay, closed, until the exit ends, then both go; the trigger says closed at once', async () => {
+    const e = exit('ef-navigation-menu-viewport-out')
+    running = [e.animation]
+    const { rerender } = render(<Case value="one" />)
+    expect([panel('first link').dataset.state, view().dataset.state]).toEqual(['open', 'open'])
+    rerender(<Case value="" />)
+    expect([panel('first link').dataset.state, view().dataset.state]).toEqual(['closed', 'closed'])
+    expect(panel('first link').hidden).toBe(false)
+    expect(screen.getByRole('button', { name: 'One' }).getAttribute('aria-expanded')).toBe('false')
+    e.finish()
+    await flush()
+    expect(panel('first link')).toBeUndefined()
+    expect(view()).toBeNull()
+  })
+
+  it('without a viewport the panel itself is waited for', async () => {
+    const e = exit('ef-navigation-menu-out')
+    running = [e.animation]
+    const { rerender } = render(<Case value="one" viewport={false} />)
+    rerender(<Case value="" viewport={false} />)
+    expect(panel('first link').dataset.state).toBe('closed')
+    e.finish()
+    await flush()
+    expect(panel('first link')).toBeUndefined()
+  })
+
+  it('moving to the next panel is no exit: the first goes at once', () => {
+    running = [exit('ef-navigation-menu-out').animation]
+    const { rerender } = render(<Case value="one" />)
+    rerender(<Case value="two" />)
+    expect(panel('first link')).toBeUndefined()
+    expect(panel('second link').dataset.state).toBe('open')
+  })
+
+  it('goes at once when no exit is running', () => {
+    const { rerender } = render(<Case value="one" />)
+    rerender(<Case value="" />)
+    expect(panel('first link')).toBeUndefined()
+    expect(view()).toBeNull()
   })
 })

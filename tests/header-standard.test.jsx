@@ -99,16 +99,14 @@ describe('SiteHeader: the menu button and the phone rows', () => {
     { label: 'Docs', href: 'https://github.com/efolusi/x#readme', offsite: 'GitHub' },
   ];
 
-  it('names the closed button "Open menu" and the open one "Close menu", in English and Indonesian', () => {
-    const { getByRole, unmount } = render(<SiteHeader brand="X" links={links} />);
-    const b = getByRole('button', { name: 'Open menu' });
+  it.each(['en', 'id'])('names the button "Menu" open and closed, and aria-expanded carries the state (%s)', (lang) => {
+    const { getByRole } = render(<SiteHeader brand="X" links={links} lang={lang} />);
+    const b = getByRole('button', { name: 'Menu' });
     expect(b.getAttribute('aria-expanded')).toBe('false');
     fireEvent.click(b);
-    expect([b.getAttribute('aria-label'), b.getAttribute('aria-expanded')]).toEqual(['Close menu', 'true']);
-    unmount();
-    const { getByRole: id } = render(<SiteHeader brand="X" links={links} lang="id" />);
-    fireEvent.click(id('button', { name: 'Buka menu' }));
-    expect(id('button', { name: 'Tutup menu' }).getAttribute('aria-expanded')).toBe('true');
+    expect([b.getAttribute('aria-label'), b.getAttribute('aria-expanded')]).toEqual(['Menu', 'true']);
+    fireEvent.click(b);
+    expect([b.getAttribute('aria-label'), b.getAttribute('aria-expanded')]).toEqual(['Menu', 'false']);
   });
 
   it('names a link that leaves the site with its destination, the visible text first', () => {

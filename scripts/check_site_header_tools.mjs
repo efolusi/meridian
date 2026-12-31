@@ -433,8 +433,8 @@ try {
           if (!inside(mark, c))
             out.push(`the mark (${mark.left.toFixed(1)}..${mark.right.toFixed(1)}) passes the ${name}`);
         }
-        // The brand keeps the live Komando header's numbers at every width (the approved look): 22px, weight 600, line height 22px,
-        // letter spacing -0.02em, 10px from the mark.
+        // The brand keeps one look at every width: 22px, weight 600, line height 22px,
+        // letter spacing --tracking-display (-0.025em), 10px from the mark.
         const gap = Math.round((r.left - mark.right) * 10) / 10;
         const look = {
           size: cs.fontSize,
@@ -443,10 +443,10 @@ try {
           letterSpacing: cs.letterSpacing,
           gap,
         };
-        const want = { size: '22px', weight: '600', lineHeight: '22px', letterSpacing: '-0.44px', gap: 10 };
+        const want = { size: '22px', weight: '600', lineHeight: '22px', letterSpacing: '-0.55px', gap: 10 };
         for (const k of Object.keys(want)) {
           const ok = k === 'gap' ? Math.abs(look.gap - want.gap) <= 1 : look[k] === want[k];
-          if (!ok) out.push(`the brand ${k} is ${look[k]}, expected ${want[k]} (the live header)`);
+          if (!ok) out.push(`the brand ${k} is ${look[k]}, expected ${want[k]}`);
         }
         // The word keeps the case it is given: rendered text (innerText applies any text-transform) reads as written.
         if (brand.innerText.trim() !== 'Komando')

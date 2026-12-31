@@ -414,7 +414,6 @@
     "tests/marketing-chrome.test.jsx",
     "tests/marquee-reveal.test.jsx",
     "tests/mcp-server.test.mjs",
-    "tests/md109-accent-word.test.mjs",
     "tests/md113-page-title-rule.test.mjs",
     "tests/md114-badge-success-brand.test.mjs",
     "tests/md115-checkbox-row-height.test.mjs",

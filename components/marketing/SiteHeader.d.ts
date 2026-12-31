@@ -34,8 +34,8 @@ export interface SiteHeaderProps extends React.HTMLAttributes<HTMLElement> {
   linkComponent?: React.ElementType<SiteLinkProps>;
   /** Language of the built-in labels. @default 'en' */
   lang?: 'en' | 'id';
-  /** Built-in labels: the menu button (`menu` "Open menu", and `close` "Close menu" while it is open), the skip link, the bar's nav name (`nav`), the phone menu's nav name (`panel`) and the word before an off-site place (`on`). */
-  labels?: Partial<Record<'menu' | 'close' | 'skip' | 'nav' | 'panel' | 'on', string>>;
+  /** Built-in labels: the menu button (`menu`, "Menu" in both languages; the name does not change when the menu opens, `aria-expanded` says it), the skip link, the bar's nav name (`nav`), the phone menu's nav name (`panel`) and the word before an off-site place (`on`). */
+  labels?: Partial<Record<'menu' | 'skip' | 'nav' | 'panel' | 'on', string>>;
   /** Target of the skip link, the id of the page's <main>. @default '#main' */
   skipHref?: string;
 }

@@ -16,10 +16,12 @@ const CSS = `
 @media (prefers-color-scheme:dark){:root:not(:where([data-theme="light"])) .ef-toast--success .ef-toast__icon{color:color-mix(in srgb,var(--success-600) 60%,var(--text-inverse))}:root:not(:where([data-theme="light"])) .ef-toast--danger .ef-toast__icon{color:color-mix(in srgb,var(--status-danger-solid) 60%,var(--text-inverse))}:root:not(:where([data-theme="light"])) .ef-toast--warning .ef-toast__icon{color:color-mix(in srgb,var(--warning-600) 60%,var(--text-inverse))}:root:not(:where([data-theme="light"])) .ef-toast--info .ef-toast__icon{color:var(--brand-600)}:root:not(:where([data-theme="light"])) .ef-toast__action{color:var(--brand-700)}}
 @media(max-width:599px){.ef-toast-stack{inset-inline:16px!important;width:auto;max-width:none;transform:none!important}.ef-toast-stack[data-position^=top]{top:16px}.ef-toast-stack[data-position^=bottom]{bottom:16px}}
 .ef-toast__action:focus-visible{outline:none;border-radius:var(--radius-sm);box-shadow:var(--focus-ring)}
+/* A custom toast is the caller's own element. Its wrapper draws nothing: it is a column, as the stack is, so the element is laid out as before, and it carries the exit. */
+.ef-toast-custom{display:flex;flex-direction:column}
 @keyframes ef-toast-in{from{opacity:0;transform:translateY(12px) scale(var(--motion-enter-scale-sm))}}
 @keyframes ef-toast-out{to{opacity:0;transform:translateY(12px) scale(var(--motion-enter-scale-sm))}}
-.ef-toast[data-state="closed"]{animation:ef-reduce-fade-out var(--dur-fast) var(--ease-exit) forwards;pointer-events:none}
-@media (prefers-reduced-motion:no-preference){.ef-toast[data-state="closed"]{animation:ef-toast-out var(--dur-base) var(--ease-exit) forwards}}
+.ef-toast[data-state="closed"],.ef-toast-custom[data-state="closed"]{animation:ef-reduce-fade-out var(--dur-fast) var(--ease-exit) forwards;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){.ef-toast[data-state="closed"],.ef-toast-custom[data-state="closed"]{animation:ef-toast-out var(--dur-base) var(--ease-exit) forwards}}
 /* coarse pointers get the 44px touch target, like form controls do through --control-h-* */
 @media (pointer:coarse){.ef-toast__action{min-height:var(--tap-min)}}
 @media (prefers-reduced-motion:reduce){.ef-toast{--ef-motion-guard:var(--dur-fast);animation-name:ef-reduce-fade}}
@@ -28,11 +30,20 @@ const CSS = `
 const ICONS = { success: circleCheckGlyph, danger: circleAlertGlyph, warning: triangleAlertGlyph, info: infoGlyph };
 
 // `leaving` is a toast that was dismissed or timed out: it stays, closed, until its exit has played, then calls onGone.
+function useLeaving(leaving, onGone, ref) {
+  const { present, state } = usePresence(!leaving, ref);
+  React.useEffect(() => { if (!present) onGone?.(); }, [present, onGone]);
+  return { present, state };
+}
+function CustomToast({ leaving, onGone, children }) {
+  const ref = React.useRef(null);
+  const { present, state } = useLeaving(leaving, onGone, ref);
+  return present ? <div ref={ref} data-slot="toast-custom" data-state={state} className="ef-toast-custom">{children}</div> : null;
+}
 function ToastItem({ tone = 'info', title, description, actionProps, onClose, role = 'status', style, className, leaving = false, onGone, ...rest }) {
   injectEfCss('ef-css-toast', CSS);
   const ref = React.useRef(null);
-  const { present, state } = usePresence(!leaving, ref);
-  React.useEffect(() => { if (!present) onGone?.(); }, [present, onGone]);
+  const { present, state } = useLeaving(leaving, onGone, ref);
   if (!present) return null;
   const actionNode = actionProps ? <button type="button" {...actionProps} className={`ef-toast__action${actionProps.className ? ` ${actionProps.className}` : ''}`} /> : null;
   return <div {...rest} ref={ref} data-slot="toast" data-state={state} className={`ef-toast ef-toast--${tone}${className ? ` ${className}` : ''}`} role={role || undefined} style={style}>
@@ -139,7 +150,7 @@ export function Toaster({ position = 'bottom-right', visibleToasts = 3, closeBut
   if (!hydrated) return <>{children}</>;
   return <>{children}<Portal><ToastStack {...rest} dir={dir} position={position} data-rich-colors={richColors ? 'true' : 'false'} data-expand={expand ? 'true' : 'false'} data-theme={theme} data-mobile-offset={typeof mobileOffset === 'number' ? `${mobileOffset}px` : mobileOffset} gap={gap} offset={resolvedOffset} style={style} aria-label={label} role="log" aria-live="polite" aria-relevant="additions" onMouseEnter={() => hold('pointer')} onMouseLeave={() => release('pointer')} onFocusCapture={() => hold('focus')} onBlurCapture={() => release('focus')}>
     {rendered.map(({ item, leaving }) => item.type === 'custom' && React.isValidElement(item.title)
-      ? (leaving ? null : React.cloneElement(item.title, { key: item.id }))
+      ? <CustomToast key={item.id} leaving={leaving} onGone={() => gone(item.id)}>{item.title}</CustomToast>
       : <ToastItem key={item.id} leaving={leaving} onGone={() => gone(item.id)} tone={['success', 'warning', 'danger', 'info'].includes(item.type) ? item.type : 'info'} title={item.title} description={item.description} actionProps={item.actionProps} role={null} onClose={item.closeButton ?? (closeButton || item.sticky) ? () => close(item.id) : undefined} />)}
   </ToastStack></Portal></>;
 }

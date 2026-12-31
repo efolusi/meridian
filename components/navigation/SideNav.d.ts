@@ -1,5 +1,7 @@
 import type { IconSource } from '../icons/Icon.jsx';
-export interface SideNavItem { id: string; label: React.ReactNode; icon: IconSource; badge?: React.ReactNode; }
+export interface SideNavItem { id: string; label: React.ReactNode; icon: IconSource; badge?: React.ReactNode;
+  /** Where the row goes: it is then a real `<a>` with the look, states and focus ring of the button row (middle press, open in a new tab and copy address work). Only https, http, mailto, tel and a relative path are used (any letter case, spaces around are trimmed); any other scheme, such as `javascript:` or `data:`, draws the row disabled, without an address. */
+  href?: string; }
 export interface SideNavGroup { /** Uppercase group heading (omit for main nav) */ label?: string; items: SideNavItem[]; }
 /** One choice of a `choice` row. */
 export interface SideNavChoiceOption {
@@ -17,7 +19,7 @@ export type SideNavAccountRow =
   /** A row with a label on the left and two or more pills on the right (for example Language). The product owns the value: pass the current one and change it in `onChange`. A pick keeps the menu open. */
   | { kind: 'choice'; id: string; label: string; /** An icon (a glyph or a Meridian name) drawn before the label. */ icon?: IconSource; value: string; options: SideNavChoiceOption[]; /** Called with the picked value; not called for the one already checked. */ onChange?: (value: string) => void }
   /** A real `<a>` row (middle press and copy address work). The menu closes when it is pressed. */
-  | { kind: 'link'; id: string; label: string; icon?: IconSource; /** Only https, http, mailto, tel and a relative path are used (any letter case, spaces around are trimmed); any other scheme, such as `javascript:` or `data:`, draws the row without an address. */ href: string; /** Opens a new tab (`rel="noopener noreferrer"`), draws the external-link icon and adds the words of `labels.newTab` for a screen reader. */ external?: boolean }
+  | { kind: 'link'; id: string; label: string; icon?: IconSource; /** Only https, http, mailto, tel and a relative path are used (any letter case, spaces around are trimmed); any other scheme, such as `javascript:` or `data:`, draws the row disabled, without an address. */ href: string; /** Opens a new tab (`rel="noopener noreferrer"`), draws the external-link icon and adds the words of `labels.newTab` for a screen reader. */ external?: boolean }
   /** A line between groups. Meridian adds none of its own to a menu with `account.items`. */
   | { kind: 'divider'; id?: string };
 export interface SideNavAccount {
@@ -34,6 +36,8 @@ export interface SideNavMenuItem {
   label: React.ReactNode;
   /** An icon (a glyph or a Meridian name) drawn before the label. */
   icon?: IconSource;
+  /** Where the row goes: it is then a real `<a>` (see `DropdownMenuItem`). */
+  href?: string;
   /** Called when the item is chosen; the menu then closes. */
   onSelect?: (event: React.SyntheticEvent) => void;
 }
@@ -66,7 +70,8 @@ export interface SideNavProps {
   groups: SideNavGroup[];
   /** Active item id */
   value: string;
-  onChange?: (id: string) => void;
+  /** Called with the id of the pressed row. For a row with an `href` it also gets the click event: call `event.preventDefault()` and navigate with your router, or do nothing and the browser follows the link. A press with Cmd, Ctrl, Shift or Alt opens the address elsewhere and does not call it. */
+  onChange?: (id: string, event?: React.MouseEvent) => void;
   /** The icon rail, controlled: 72px wide, icons only, every label stays in the DOM as the accessible name. Leave it out to let the rail keep its own state (see `defaultCollapsed`). A controlled rail draws the head button only when `onCollapsedChange` is given. */
   collapsed?: boolean;
   /** The first state of an uncontrolled rail. A choice the viewer stored on this origin wins over it (read before the first paint). @default false */

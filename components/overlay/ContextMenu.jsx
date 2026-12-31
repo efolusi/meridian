@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss, mergeRefs, styleRefUnder, useIsoLayoutEffect, usePresence } from '../runtime/runtime.jsx';
+import { injectEfCss, menuLink, mergeRefs, openingItem, opensElsewhere, styleRefUnder, useIsoLayoutEffect, usePresence } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { Portal, useAnchoredStyle, useHydrated } from './Portal.jsx';
 import { useDirection } from '../display/Direction.jsx';
@@ -34,6 +34,9 @@ const CSS = `
 @media (pointer:coarse){.ef-context-menu__item{min-height:var(--tap-min)}}
 @media (prefers-reduced-motion:reduce){.ef-context-menu__content{animation:none}}
 .ef-context-menu__item:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
+/* Forced colours drop the fill of the current row. A menu opened with the pointer puts focus on a row that is not :focus-visible, so the
+   row takes a 1px edge; from the keyboard the 2px outline of tokens/base.css wins. The mark of a checked row is currentColor and stays. */
+@media (forced-colors:active){.ef-context-menu__item:is(:focus,[data-highlighted=true],[data-state=open]){outline:1px solid Highlight}}
 `;
 
 const RootCtx = React.createContext(null);
@@ -155,7 +158,7 @@ export const ContextMenuContent = React.forwardRef(function ContextMenuContent({
     const y = Math.max(edge, Math.min(root.point.y, document.documentElement.clientHeight - rect.height - edge));
     panel.style.left = `${Math.round(x)}px`;
     panel.style.top = `${Math.round(y)}px`;
-    menuItems(panel)[0]?.focus();
+    openingItem(menuItems(panel))?.focus();
   }, [root?.open, root?.point.x, root?.point.y]);
   React.useEffect(() => {
     if (!root?.open) return;
@@ -185,10 +188,20 @@ export const ContextMenuShortcut = React.forwardRef(function ContextMenuShortcut
   return <span {...props} ref={ref} data-slot="context-menu-shortcut" className={join('ef-context-menu__shortcut', className)} />;
 });
 
-export const ContextMenuItem = React.forwardRef(function ContextMenuItem({ inset = false, variant = 'default', disabled = false, onSelect, onClick, className, children, ...props }, ref) {
+export const ContextMenuItem = React.forwardRef(function ContextMenuItem({ inset = false, variant = 'default', disabled = false, href, onSelect, onClick, className, children, ...props }, ref) {
   const root = React.useContext(RootCtx);
-  const activate = event => { onClick?.(event); if (!event.defaultPrevented && !disabled) { onSelect?.(event); if (!event.defaultPrevented) root?.setOpen(false); } };
-  return <button {...props} ref={ref} type="button" role="menuitem" disabled={disabled} data-slot="context-menu-item" data-inset={inset ? 'true' : undefined} data-variant={variant} data-disabled={disabled ? 'true' : undefined} className={join('ef-context-menu__item', className)} onClick={activate}>{children}</button>;
+  const isLink = href !== undefined;
+  const { dead, link } = isLink ? menuLink({ href, ...props }, disabled) : { dead: disabled };
+  // On a link row preventDefault() cancels the navigation (a router does that) and the menu still closes; on a button row it keeps the menu open.
+  const activate = event => {
+    if (dead) { event.preventDefault(); return; }
+    onClick?.(event);
+    if (event.defaultPrevented && !isLink) return;
+    if (!(isLink && opensElsewhere(event))) onSelect?.(event);
+    if (isLink || !event.defaultPrevented) root?.setOpen(false);
+  };
+  const row = { ...props, ref, role: 'menuitem', 'data-slot': 'context-menu-item', 'data-inset': inset ? 'true' : undefined, 'data-variant': variant, 'data-disabled': dead ? 'true' : undefined, className: join('ef-context-menu__item', className), onClick: activate };
+  return isLink ? <a {...row} {...link}>{children}</a> : <button {...row} type="button" disabled={disabled}>{children}</button>;
 });
 
 export const ContextMenuCheckboxItem = React.forwardRef(function ContextMenuCheckboxItem({ checked: controlled, defaultChecked = false, onCheckedChange, disabled = false, onSelect, onClick, className, children, ...props }, ref) {
@@ -228,7 +241,7 @@ export function ContextMenuSub({ open: controlled, defaultOpen = false, onOpenCh
 export const ContextMenuSubTrigger = React.forwardRef(function ContextMenuSubTrigger({ inset = false, disabled = false, className, children, onKeyDown, ...props }, forwardedRef) {
   const sub = React.useContext(SubCtx);
   const rtl = useDirection() === 'rtl';
-  const keyboard = event => { if (!disabled && event.key === (rtl ? 'ArrowLeft' : 'ArrowRight')) { event.preventDefault(); sub?.setOpen(true); requestAnimationFrame(() => menuItems(sub?.contentRef.current)[0]?.focus()); } };
+  const keyboard = event => { if (!disabled && event.key === (rtl ? 'ArrowLeft' : 'ArrowRight')) { event.preventDefault(); sub?.setOpen(true); requestAnimationFrame(() => openingItem(menuItems(sub?.contentRef.current))?.focus()); } };
   return <button {...props} ref={mergeRefs(forwardedRef, sub?.triggerRef)} type="button" role="menuitem" disabled={disabled} data-slot="context-menu-sub-trigger" data-state={sub?.open ? 'open' : 'closed'} data-inset={inset ? 'true' : undefined} data-disabled={disabled ? 'true' : undefined} className={join('ef-context-menu__item', className)} onMouseEnter={() => !disabled && sub?.setOpen(true)} onKeyDown={compose(onKeyDown, keyboard)}>{children}<span className="ef-context-menu__chevron"><Icon name={chevronRightGlyph} size={16} /></span></button>;
 });
 
@@ -243,7 +256,7 @@ export const ContextMenuSubContent = React.forwardRef(function ContextMenuSubCon
   const { style: anchored, side } = useAnchoredStyle(sub?.triggerRef ?? fallbackTriggerRef, sub?.contentRef ?? fallbackContentRef, { open: present, placement: rtl ? 'left' : 'right', align: 'start', offset: sideOffset, crossOffset: alignOffset });
   const close = () => { sub?.setOpen(false); sub?.triggerRef.current?.focus(); };
   const keyboard = useMenuKeyboard(localRef, close, { sub: true, loop, rtl });
-  useIsoLayoutEffect(() => { if (sub?.open) menuItems(localRef.current)[0]?.focus(); }, [sub?.open]);
+  useIsoLayoutEffect(() => { if (sub?.open) openingItem(menuItems(localRef.current))?.focus(); }, [sub?.open]);
   if (!present) return null;
   return <ContextMenuPortal><div dir={rtl ? 'rtl' : undefined} {...props} ref={mergeRefs(forwardedRef, localRef, sub.contentRef, styleRefUnder(anchored, style))} role="menu" data-ef-menu={root?.menuId} data-slot="context-menu-sub-content" data-state={state} data-side={side} className={join('ef-context-menu__content', className)} style={style} onMouseLeave={() => sub.setOpen(false)} onKeyDown={compose(onKeyDown, keyboard)}>{children}</div></ContextMenuPortal>;
 });

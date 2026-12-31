@@ -40,7 +40,7 @@ function DocsNav({ page, onPage }) {
             {items.map(([id, label]) => (
               <button key={id} onClick={() => onPage(id)}
                 style={{ textAlign: 'left', border: 'none', cursor: 'pointer', padding: '6px 10px', borderRadius: 'var(--radius-sm)', fontFamily: 'var(--font-sans)', fontSize: 13.5, fontWeight: page === id ? 600 : 450,
-                  background: page === id ? 'var(--accent-subtle)' : 'transparent', color: page === id ? 'var(--brand-700)' : 'var(--text-secondary)' }}>
+                  background: page === id ? 'var(--accent-subtle)' : 'transparent', color: page === id ? 'var(--accent-subtle-fg)' : 'var(--text-secondary)' }}>
                 {label}
               </button>
             ))}
@@ -187,7 +187,7 @@ function Toc() {
           <a key={href} href={href} onClick={() => setActive(href)}
             style={{ fontSize: 13, textDecoration: 'none', paddingLeft: 12, marginLeft: -1, lineHeight: 1.4,
               borderLeft: active === href ? '2px solid var(--accent-edge)' : '2px solid transparent',
-              color: active === href ? 'var(--brand-700)' : 'var(--text-secondary)', fontWeight: active === href ? 600 : 450 }}>{label}</a>
+              color: active === href ? 'var(--accent-text)' : 'var(--text-secondary)', fontWeight: active === href ? 600 : 450 }}>{label}</a>
         ))}
       </div>
     </aside>

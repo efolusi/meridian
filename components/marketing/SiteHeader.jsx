@@ -14,9 +14,9 @@ const CSS = `
    less two 16px gutters), centred. A site sets its own on .ef-site-header: --ef-site-header-gutter and --ef-site-header-max. */
 .ef-site-header{position:sticky;inset-block-start:0;z-index:var(--z-sticky);background:var(--surface-page);box-shadow:inset 0 -1px 0 var(--border-default)}
 .ef-site-header__inner{display:flex;align-items:center;gap:var(--space-6);box-sizing:border-box;width:100%;max-width:calc(var(--ef-site-header-max,1200px) + 2 * var(--ef-site-header-gutter,16px));min-height:calc(var(--tap-min) + var(--space-8));margin-inline:auto;padding-inline:var(--ef-site-header-gutter,16px)}
-/* The brand keeps the look of the live product headers: by default the Komando header's (22px, weight 600, line height 1,
-   -0.02em, 10px from the mark). A site sets its own on .ef-site-header in its stylesheet (Cops: 23px, 650, -0.03em). */
-.ef-site-header__brand{display:inline-flex;align-items:center;gap:var(--ef-site-header-brand-gap,var(--space-2-5));min-height:var(--tap-min);color:var(--text-primary);font-family:var(--font-display);font-size:var(--ef-site-header-brand-size,22px);font-weight:var(--ef-site-header-brand-weight,600);line-height:1;letter-spacing:var(--ef-site-header-brand-tracking,-0.02em);text-decoration:none}
+/* The brand keeps the look of the live product headers: by default 22px, weight 600, line height 1, the
+   display tracking (--tracking-display) and 10px from the mark. A site sets its own on .ef-site-header in its stylesheet (Cops: 23px, 650, -0.03em). */
+.ef-site-header__brand{display:inline-flex;align-items:center;gap:var(--ef-site-header-brand-gap,var(--space-2-5));min-height:var(--tap-min);color:var(--text-primary);font-family:var(--font-display);font-size:var(--ef-site-header-brand-size,22px);font-weight:var(--ef-site-header-brand-weight,600);line-height:1;letter-spacing:var(--ef-site-header-brand-tracking,var(--tracking-display));text-decoration:none}
 .ef-site-header__nav{display:flex;align-items:center;gap:var(--space-1)}
 .ef-site-header__inner>.ef-header-tools{flex:0 1 auto;margin-inline-start:auto}
 /* The bar is 76px high above the fold (the 44px tools and 16px above and below), as the header standard says. */
@@ -56,10 +56,10 @@ const CSS = `
   .ef-site-header .ef-site-header__panel .ef-site-header__link:focus-visible{border-radius:var(--radius-md)}
   .ef-site-header .ef-site-header__panel .ef-header-tools{flex-wrap:wrap}
   /* Header standard line 45: language, theme and GitHub stay one row of boxed tools. Meridian's CSS is in a cascade layer, so any
-     unlayered site rule (header a{display:block;width:100%}, header div{flex-direction:column}) would win at any specificity; only
+     unlayered site rule (header a{display:block;width:100%;min-width:100%}, header div{flex-direction:column}) would win at any specificity; only
      !important in the layer outranks it. It holds just the row's layout and the tools' box, nothing a site themes. */
   .ef-site-header .ef-site-header__panel .ef-header-tools{display:flex!important;flex-direction:row!important;align-items:center!important;width:auto!important}
-  .ef-site-header .ef-site-header__panel .ef-header-tools .ef-header-tools__button{display:inline-flex!important;flex:none!important;width:auto!important;height:var(--tap-min)!important}
+  .ef-site-header .ef-site-header__panel .ef-header-tools .ef-header-tools__button{display:inline-flex!important;flex:none!important;width:auto!important;min-width:var(--tap-min)!important;height:var(--tap-min)!important}
   .ef-site-header .ef-site-header__panel .ef-header-tools .ef-header-tools__button:is(.ef-theme-toggle,.ef-header-tools__github){width:var(--tap-min)!important}
   .ef-site-header .ef-site-header__panel-actions{display:flex;flex-direction:column;gap:var(--space-3)}
   .ef-site-header .ef-site-header__panel-actions .ef-btn{width:100%;height:auto;min-height:var(--control-h-lg);padding-inline:var(--space-5);border-radius:var(--radius-md);font-size:var(--text-lg)}
@@ -74,16 +74,14 @@ const CSS = `
 
 const LABELS = {
   en: {
-    menu: 'Open menu',
-    close: 'Close menu',
+    menu: 'Menu',
     on: 'on',
     panel: 'Menu',
     skip: 'Skip to content',
     nav: 'Main',
   },
   id: {
-    menu: 'Buka menu',
-    close: 'Tutup menu',
+    menu: 'Menu',
     on: 'di',
     panel: 'Menu',
     skip: 'Lewati ke konten',
@@ -283,8 +281,7 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
             className="ef-site-header__menu"
             aria-expanded={open}
             aria-controls={panelId}
-            aria-label={open ? text.close : text.menu}
-            data-label-close={text.close}
+            aria-label={text.menu}
             onClick={(e) => {
               keyOpen.current = e.detail === 0;
               if (open) close();

@@ -53,7 +53,7 @@
 <div style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);padding:0 10px 5px">{{ g.label }}</div>
 <div style="display:flex;flex-direction:column;gap:1px">
 <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="4">
-<sc-if value="{{ it.on }}" hint-placeholder-val="{{ false }}"><span style="display:block;padding:4px 10px;border-radius:var(--radius-sm);font-size:13.5px;cursor:default;user-select:none;font-weight:600;color:var(--brand-700);background:var(--accent-subtle)">{{ it.name }}</span></sc-if>
+<sc-if value="{{ it.on }}" hint-placeholder-val="{{ false }}"><span style="display:block;padding:4px 10px;border-radius:var(--radius-sm);font-size:13.5px;cursor:default;user-select:none;font-weight:600;color:var(--accent-subtle-fg);background:var(--accent-subtle)">{{ it.name }}</span></sc-if>
 <sc-if value="{{ it.off }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ it.pick }}" style="display:block;width:100%;padding:4px 10px;border:0;border-radius:var(--radius-sm);font:inherit;font-size:13.5px;text-align:left;cursor:pointer;user-select:none;font-weight:400;color:var(--text-secondary);background:transparent" style-hover="color:var(--text-primary)">{{ it.name }}</button></sc-if>
 </sc-for>
 </div>
@@ -69,7 +69,7 @@
 <div style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);padding:0 10px 5px">{{ g.label }}</div>
 <div style="display:flex;flex-direction:column;gap:1px">
 <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="4">
-<sc-if value="{{ it.on }}" hint-placeholder-val="{{ false }}"><span style="display:block;padding:4px 10px;border-radius:var(--radius-sm);font-size:13.5px;cursor:default;user-select:none;font-weight:600;color:var(--brand-700);background:var(--accent-subtle)">{{ it.name }}</span></sc-if>
+<sc-if value="{{ it.on }}" hint-placeholder-val="{{ false }}"><span style="display:block;padding:4px 10px;border-radius:var(--radius-sm);font-size:13.5px;cursor:default;user-select:none;font-weight:600;color:var(--accent-subtle-fg);background:var(--accent-subtle)">{{ it.name }}</span></sc-if>
 <sc-if value="{{ it.off }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ it.pick }}" style="display:block;width:100%;padding:4px 10px;border:0;border-radius:var(--radius-sm);font:inherit;font-size:13.5px;text-align:left;cursor:pointer;user-select:none;font-weight:400;color:var(--text-secondary);background:transparent" style-hover="color:var(--text-primary)">{{ it.name }}</button></sc-if>
 </sc-for>
 </div>
@@ -88,7 +88,7 @@
 <h2 id="sec-install" style="font-size:22px;font-weight:600;font-family:var(--font-display);letter-spacing:-0.02em;margin:40px 0 0;padding-top:8px;border-top:1px solid var(--border-default)" data-lang-id="Instalasi">Installation</h2>
 <p style="font-size:14.5px;line-height:1.6;color:var(--text-secondary);margin:8px 0 12px" data-lang-id="Dengan bundler (Vite, Next.js, Remix): instal paket npm, impor stylesheet sekali di root aplikasi, lalu impor komponennya.">With a bundler (Vite, Next.js, Remix): install the npm package, import the stylesheet once at the app root, then import the component.</p>
 <x-import component-from-global-scope="EfolusiDesignSystem_4ffc3d.CodeBlock" lang="javascript" hint-size="100%,110px">{{ npmCode }}</x-import>
-<p style="font-size:13.5px;line-height:1.6;color:var(--text-muted);margin:10px 0 0"><span data-lang-id="Impor per komponen dan halaman pertama yang utuh:">Per-component imports and a whole first page:</span> <a href="./Docs.dc.html#installation" style="color:var(--brand-700);text-underline-offset:3px" data-lang-id="Instalasi">Installation</a></p>
+<p style="font-size:13.5px;line-height:1.6;color:var(--text-muted);margin:10px 0 0"><span data-lang-id="Impor per komponen dan halaman pertama yang utuh:">Per-component imports and a whole first page:</span> <a href="./Docs.dc.html#installation" style="color:var(--text-link);text-underline-offset:3px" data-lang-id="Instalasi">Installation</a></p>
 <p style="font-size:14.5px;line-height:1.6;color:var(--text-secondary);margin:8px 0 12px" data-lang-id="Tanpa bundler: muat stylesheet dan bundle terkompilasi sekali. Setiap komponen bergantung pada satu namespace global. Tanpa langkah build.">Without a bundler: load the stylesheet and the compiled bundle once. Every component hangs off a single global namespace. No build step.</p>
 <x-import component-from-global-scope="EfolusiDesignSystem_4ffc3d.CodeBlock" lang="html" hint-size="100%,90px">{{ installCode }}</x-import>
 <p style="font-size:13.5px;line-height:1.6;color:var(--text-muted);margin:10px 0 0;overflow-wrap:anywhere">{{ manualNote }}</p>
@@ -108,7 +108,7 @@
 <div style="display:grid;grid-template-columns:150px 1.15fr 90px 1.25fr;gap:14px;min-width:560px;padding:9px 16px;background:var(--surface-subtle);border-bottom:1px solid var(--border-default);font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted)"><span>Prop</span><span data-lang-id="Tipe">Type</span><span data-lang-id="Bawaan">Default</span><span data-lang-id="Deskripsi">Description</span></div>
 <sc-for list="{{ propRows }}" as="p" hint-placeholder-count="5">
 <div style="display:grid;grid-template-columns:150px 1.15fr 90px 1.25fr;gap:14px;min-width:560px;padding:10px 16px;border-bottom:1px solid var(--border-default);align-items:baseline">
-<span style="font-family:var(--font-mono);font-size:12.5px;font-weight:600;color:var(--brand-700)">{{ p.name }}</span>
+<span style="font-family:var(--font-mono);font-size:12.5px;font-weight:600;color:var(--accent-text)">{{ p.name }}</span>
 <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--text-secondary);word-break:break-word">{{ p.t }}</span>
 <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--text-muted)">{{ p.def }}</span>
 <span style="font-size:13px;line-height:1.5;color:var(--text-secondary)">{{ p.d }}</span>
@@ -125,7 +125,7 @@
 <div style="display:grid;grid-template-columns:150px 1.4fr 1.25fr;gap:14px;min-width:460px;padding:8px 16px;background:var(--surface-subtle);border-bottom:1px solid var(--border-default);font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted)"><span data-lang-id="Bidang">Field</span><span data-lang-id="Tipe">Type</span><span data-lang-id="Deskripsi">Description</span></div>
 <sc-for list="{{ si.fields }}" as="f" hint-placeholder-count="3">
 <div style="display:grid;grid-template-columns:150px 1.4fr 1.25fr;gap:14px;min-width:460px;padding:9px 16px;border-bottom:1px solid var(--border-default);align-items:baseline">
-<span style="font-family:var(--font-mono);font-size:12.5px;font-weight:600;color:var(--brand-700)">{{ f.name }}</span>
+<span style="font-family:var(--font-mono);font-size:12.5px;font-weight:600;color:var(--accent-text)">{{ f.name }}</span>
 <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--text-secondary);word-break:break-word">{{ f.t }}</span>
 <span style="font-size:13px;line-height:1.5;color:var(--text-secondary)">{{ f.d }}</span>
 </div>

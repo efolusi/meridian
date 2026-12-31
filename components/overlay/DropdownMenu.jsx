@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss, mergeRefs, styleRefUnder, useIsoLayoutEffect, usePresence } from '../runtime/runtime.jsx';
+import { injectEfCss, menuLink, mergeRefs, openingItem, opensElsewhere, styleRefUnder, useIsoLayoutEffect, usePresence } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { Portal, useAnchoredStyle, useHydrated } from './Portal.jsx';
 import { useDirection } from '../display/Direction.jsx';
@@ -40,6 +40,9 @@ const CSS = `
 @media (pointer:coarse){.ef-dropdown-menu__item{min-height:var(--tap-min)}}
 @media (prefers-reduced-motion:reduce){.ef-dropdown-menu__content{--ef-motion-guard:var(--dur-fast);animation-name:ef-reduce-fade}}
 .ef-dropdown-menu__item:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
+/* Forced colours drop the fill of the current row. A menu opened with the pointer puts focus on a row that is not :focus-visible, so the
+   row takes a 1px edge; from the keyboard the 2px outline of tokens/base.css wins. The mark of a checked row is currentColor and stays. */
+@media (forced-colors:active){.ef-dropdown-menu__item:is(:focus,[data-highlighted=true],[data-state=open]){outline:1px solid Highlight}}
 `;
 
 const RootCtx = React.createContext(null);
@@ -149,8 +152,8 @@ export const DropdownMenuContent = React.forwardRef(function DropdownMenuContent
   }, [root, onCloseAutoFocus]);
   const keyboard = useMenuKeyboard(localRef, close, { loop });
   // The panel is visibility:hidden until it is placed (the commit after it opens), and a hidden element cannot take focus, so
-  // focus moves in when it turns visible. Without this the first item never got focus in a browser: arrows and Escape did nothing from the trigger.
-  useIsoLayoutEffect(() => { if (root?.open && anchored.visibility !== 'hidden') menuItems(localRef.current)[0]?.focus(); }, [root?.open, anchored.visibility]);
+  // focus moves in when it turns visible. Without this no item got focus in a browser: arrows and Escape did nothing from the trigger.
+  useIsoLayoutEffect(() => { if (root?.open && anchored.visibility !== 'hidden') openingItem(menuItems(localRef.current))?.focus(); }, [root?.open, anchored.visibility]);
   React.useEffect(() => {
     if (!root?.open) return;
     const away = event => { if (!insideMenu(event.target, root.menuId) && !root.triggerRef.current?.contains(event.target)) close(); };
@@ -179,10 +182,20 @@ export const DropdownMenuShortcut = React.forwardRef(function DropdownMenuShortc
   return <span {...props} ref={ref} data-slot={slot} className={join('ef-dropdown-menu__shortcut', className)} />;
 });
 
-export const DropdownMenuItem = React.forwardRef(function DropdownMenuItem({ inset = false, variant = 'default', disabled = false, onSelect, onClick, className, children, slot = 'dropdown-menu-item', ...props }, ref) {
+export const DropdownMenuItem = React.forwardRef(function DropdownMenuItem({ inset = false, variant = 'default', disabled = false, href, onSelect, onClick, className, children, slot = 'dropdown-menu-item', ...props }, ref) {
   const root = React.useContext(RootCtx);
-  const activate = event => { onClick?.(event); if (!event.defaultPrevented && !disabled) { onSelect?.(event); if (!event.defaultPrevented) root?.setOpen(false); } };
-  return <button {...props} ref={ref} type="button" role="menuitem" disabled={disabled} data-slot={slot} data-inset={inset ? 'true' : undefined} data-variant={variant} data-disabled={disabled ? 'true' : undefined} className={join('ef-dropdown-menu__item', className)} onClick={activate}>{children}</button>;
+  const isLink = href !== undefined;
+  const { dead, link } = isLink ? menuLink({ href, ...props }, disabled) : { dead: disabled };
+  // On a link row preventDefault() cancels the navigation (a router does that) and the menu still closes; on a button row it keeps the menu open.
+  const activate = event => {
+    if (dead) { event.preventDefault(); return; }
+    onClick?.(event);
+    if (event.defaultPrevented && !isLink) return;
+    if (!(isLink && opensElsewhere(event))) onSelect?.(event);
+    if (isLink || !event.defaultPrevented) root?.setOpen(false);
+  };
+  const row = { ...props, ref, role: 'menuitem', 'data-slot': slot, 'data-inset': inset ? 'true' : undefined, 'data-variant': variant, 'data-disabled': dead ? 'true' : undefined, className: join('ef-dropdown-menu__item', className), onClick: activate };
+  return isLink ? <a {...row} {...link}>{children}</a> : <button {...row} type="button" disabled={disabled}>{children}</button>;
 });
 
 export const DropdownMenuCheckboxItem = React.forwardRef(function DropdownMenuCheckboxItem({ checked: controlled, defaultChecked = false, onCheckedChange, disabled = false, onSelect, onClick, className, children, slot = 'dropdown-menu-checkbox-item', ...props }, ref) {
@@ -222,7 +235,7 @@ export function DropdownMenuSub({ open: controlled, defaultOpen = false, onOpenC
 export const DropdownMenuSubTrigger = React.forwardRef(function DropdownMenuSubTrigger({ inset = false, disabled = false, className, children, onKeyDown, slot = 'dropdown-menu-sub-trigger', ...props }, forwardedRef) {
   const sub = React.useContext(SubCtx);
   const rtl = useDirection() === 'rtl';
-  const keyboard = event => { if (!disabled && event.key === (rtl ? 'ArrowLeft' : 'ArrowRight')) { event.preventDefault(); sub?.setOpen(true); requestAnimationFrame(() => menuItems(sub?.contentRef.current)[0]?.focus()); } };
+  const keyboard = event => { if (!disabled && event.key === (rtl ? 'ArrowLeft' : 'ArrowRight')) { event.preventDefault(); sub?.setOpen(true); requestAnimationFrame(() => openingItem(menuItems(sub?.contentRef.current))?.focus()); } };
   return <button {...props} ref={mergeRefs(forwardedRef, sub?.triggerRef)} type="button" role="menuitem" disabled={disabled} data-slot={slot} data-state={sub?.open ? 'open' : 'closed'} data-inset={inset ? 'true' : undefined} data-disabled={disabled ? 'true' : undefined} className={join('ef-dropdown-menu__item', className)} onMouseEnter={() => !disabled && sub?.setOpen(true)} onKeyDown={compose(onKeyDown, keyboard)}>{children}<span className="ef-dropdown-menu__chevron"><Icon name={chevronRightGlyph} size={16} /></span></button>;
 });
 
@@ -237,7 +250,7 @@ export const DropdownMenuSubContent = React.forwardRef(function DropdownMenuSubC
   const { style: anchored, side } = useAnchoredStyle(sub?.triggerRef ?? fallbackTriggerRef, sub?.contentRef ?? fallbackContentRef, { open: present, placement: rtl ? 'left' : 'right', align: 'start', offset: sideOffset, crossOffset: alignOffset });
   const close = () => { sub?.setOpen(false); sub?.triggerRef.current?.focus(); };
   const keyboard = useMenuKeyboard(localRef, close, { sub: true, loop, rtl });
-  useIsoLayoutEffect(() => { if (sub?.open) menuItems(localRef.current)[0]?.focus(); }, [sub?.open]);
+  useIsoLayoutEffect(() => { if (sub?.open) openingItem(menuItems(localRef.current))?.focus(); }, [sub?.open]);
   if (!present) return null;
   return <DropdownMenuPortal><div dir={rtl ? 'rtl' : undefined} {...props} ref={mergeRefs(forwardedRef, localRef, sub.contentRef, styleRefUnder(anchored, style))} role="menu" data-ef-menu={root?.menuId} data-slot={slot} data-state={state} data-side={side} className={join('ef-dropdown-menu__content', className)} style={style} onMouseLeave={() => sub.setOpen(false)} onKeyDown={compose(onKeyDown, keyboard)}>{children}</div></DropdownMenuPortal>;
 });

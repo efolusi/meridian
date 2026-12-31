@@ -41,13 +41,12 @@ describe('F4: one icon in React and in marketing.js', () => {
     expect(css()).toContain('.ef-site-header__menu[aria-expanded="true"] [data-icon="x"]{display:inline-flex}');
   });
 
-  it('gives marketing.js the close label React was given (labels.close), whatever the page language', () => {
-    const root = mount('plain', <SiteHeader brand="K" links={links} lang="id" labels={{ close: 'Sluit' }} />);
+  it('keeps the name React was given while marketing.js opens and closes the menu', () => {
+    const root = mount('plain', <SiteHeader brand="K" links={links} lang="id" labels={{ menu: 'Navigatie' }} />);
     const button = root.querySelector('.ef-site-header__menu');
-    expect(button.getAttribute('data-label-close')).toBe('Sluit');
     act(() => fireEvent.click(button));
-    expect(button.getAttribute('aria-label')).toBe('Sluit');
+    expect([button.getAttribute('aria-label'), button.getAttribute('aria-expanded')]).toEqual(['Navigatie', 'true']);
     act(() => fireEvent.click(button));
-    expect(button.getAttribute('aria-label')).toBe('Buka menu');
+    expect([button.getAttribute('aria-label'), button.getAttribute('aria-expanded')]).toEqual(['Navigatie', 'false']);
   });
 });

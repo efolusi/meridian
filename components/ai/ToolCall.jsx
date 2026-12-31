@@ -10,7 +10,7 @@ const CSS = `
 .ef-toolcall--danger{border-color:var(--danger-300,var(--danger-600))}
 .ef-toolcall__head{display:flex;align-items:center;gap:var(--space-2);width:100%;padding:var(--space-2) var(--space-3);border:none;background:none;cursor:pointer;text-align:start;font-family:var(--font-mono);font-size:var(--text-sm);color:var(--text-primary);transition:background-color var(--dur-fast) var(--ease-enter)}
 .ef-toolcall__head:focus-visible{outline:none;box-shadow:var(--focus-ring)}
-.ef-toolcall--pending .ef-toolcall__head{animation:ef-toolcall-pulse 1.4s var(--ease-enter) infinite}
+.ef-toolcall--pending .ef-toolcall__head{animation:ef-toolcall-pulse var(--dur-loop) var(--ease-enter) infinite}
 @keyframes ef-toolcall-pulse{0%,100%{opacity:1}50%{opacity:var(--ef-pulse-floor)}}
 .ef-toolcall__icon{display:inline-flex;color:var(--text-muted)}
 .ef-toolcall__verb{color:var(--text-muted);font-family:var(--font-sans);font-size:var(--text-sm)}

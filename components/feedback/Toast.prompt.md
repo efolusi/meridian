@@ -17,6 +17,8 @@ toast.close(id)
 
 Use `toast.promise` to update the same notification through loading, success, and error states.
 
+A toast with `type: 'custom'` draws `title`, your own React element, with no Meridian chrome. It leaves as every toast does (an exit from the motion tokens, a fade under reduced motion); its enter is yours.
+
 Toasts follow the notice rules in design-tokens `docs/motion.md` (WCAG 2.2.1):
 
 - A danger toast, a toast with `actionProps` and a loading toast never dismiss themselves, whatever `duration` says. `duration: 0` keeps any toast.

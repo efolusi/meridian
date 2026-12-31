@@ -60,6 +60,19 @@ describe('contrast gate', () => {
     expect(out).toMatch(/FAIL\s+light --text-muted\s+on --surface-track/)
   })
 
+  it('measures --accent-text, the ink of accent-coloured words, on every surface in all four modes', () => {
+    const real = gate().out
+    for (const mode of ['light', 'dark', 'increased', 'increased-dark']) expect(real, mode).toMatch(new RegExp(`ok\\s+${mode}\\s+--accent-text\\s+on --surface-sunken`))
+    const { code, out } = gate(source.replace('--accent-text:#925934', '--accent-text:var(--copper-300)'))
+    expect(code).toBe(1)
+    expect(out).toMatch(/FAIL\s+light --accent-text\s+on --surface-page/)
+  })
+
+  it('measures quiet text on the dark brand panel, --brand-950, in both themes', () => {
+    const { out } = gate()
+    for (const mode of ['light', 'dark']) expect(out, mode).toMatch(new RegExp(`ok\\s+${mode}\\s+--text-on-media-muted\\s+on --brand-950`))
+  })
+
   it('measures the dark Toast icons as the color-mix they paint', () => {
     const { out } = gate()
     expect(out).toMatch(/ok\s+dark\s+mix\(--success-600 60%, --text-inverse\) on --surface-inverse\s+4\.88:1/)

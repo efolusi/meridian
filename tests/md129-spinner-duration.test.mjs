@@ -50,6 +50,6 @@ describe('every rotating spinner', () => {
     for (const file of ['components/feedback/Spinner.jsx', 'components/forms/Button.jsx', 'components/ai/AgentRun.jsx', 'components/ai/Sandbox.jsx', 'components/ai/Todo.jsx']) {
       expect(list[file], file).toBeUndefined()
     }
-    expect(list['components/ai/ToolCall.jsx'].count).toBe(2)
+    expect(list['components/ai/ToolCall.jsx'].count).toBe(1)
   })
 })

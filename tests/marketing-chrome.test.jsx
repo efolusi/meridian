@@ -18,7 +18,7 @@ describe('SiteHeader', () => {
 
   it('opens the mobile menu, closes it with Escape and returns focus to the button', () => {
     const { getByRole, container } = render(<SiteHeader brand="Komando" links={links} lang="id" />);
-    const button = getByRole('button', { name: 'Buka menu' });
+    const button = getByRole('button', { name: 'Menu' });
     expect(button.getAttribute('aria-expanded')).toBe('false');
     fireEvent.click(button);
     expect(button.getAttribute('aria-expanded')).toBe('true');

@@ -117,15 +117,18 @@ try {
         const where = `${name} ${dir} ${theme}`;
         const active = () => page.evaluate(() => { const a = document.activeElement; return a && { role: a.getAttribute('role'), text: (a.textContent || '').trim(), id: a.id }; });
 
-        // 1. Open from the keyboard: focus is on the first item, in a real browser.
+        // 1. Open from the keyboard: focus is on the checked item, in a real browser, and Home goes to the first one. (A menu with nothing
+        // checked opens on its first item: the submenu in 3b and the second menu of the menubar in 6.)
         await menu.keyOpen(page);
         await page.waitForSelector(menu.panel, { state: 'visible' });
-        await page.waitForFunction(() => document.activeElement && document.activeElement.getAttribute('role') === 'menuitem', null, { timeout: 2000 })
-          .catch(() => {});
+        const checkedHasFocus = () => page.waitForFunction(() => document.activeElement?.getAttribute('role') === 'menuitemcheckbox', null, { timeout: 2000 }).catch(() => {});
+        await checkedHasFocus();
         let now = await active();
-        assert.equal(now?.role, 'menuitem', `${where}: focus must move into the open menu (focus is on ${JSON.stringify(now)})`);
-        assert.equal(now.text, 'Back', `${where}: the first item takes focus`);
-        ok();
+        assert.equal(now?.role, 'menuitemcheckbox', `${where}: focus must move into the open menu, on its checked item (focus is on ${JSON.stringify(now)})`);
+        assert.equal(now.text, 'Show bookmarks', `${where}: the first checked item takes focus`);
+        await page.keyboard.press('Home');
+        assert.equal((await active())?.text, 'Back', `${where}: Home moves to the first item`);
+        ok(2);
 
         // 2. ArrowDown and ArrowUp move, Escape closes and gives focus back to the trigger.
         await page.keyboard.press('ArrowDown');
@@ -185,9 +188,32 @@ try {
         // 5. Open with the pointer: focus moves in as well.
         await menu.pointerOpen(page);
         await page.waitForSelector(menu.panel, { state: 'visible' });
-        await page.waitForFunction(() => document.activeElement && document.activeElement.getAttribute('role') === 'menuitem', null, { timeout: 2000 }).catch(() => {});
-        assert.equal((await active())?.role, 'menuitem', `${where}: focus moves into a menu opened with the pointer`);
+        await checkedHasFocus();
+        assert.equal((await active())?.role, 'menuitemcheckbox', `${where}: focus moves into a menu opened with the pointer, on its checked item`);
         ok();
+
+        // 5b. Forced colours (Windows High Contrast) drop the fill and the shadow ring: the row with focus still has an outline in the
+        // Highlight colour, opened with the pointer and moved to with the keyboard, and the mark of the checked row still shows.
+        await page.emulateMedia({ forcedColors: 'active' });
+        const forced = () => page.evaluate((panelSelector) => {
+          const probe = document.body.appendChild(document.createElement('i'));
+          probe.style.color = 'Highlight';
+          const highlight = getComputedStyle(probe).color;
+          probe.remove();
+          const row = getComputedStyle(document.activeElement);
+          const mark = document.querySelector(`${panelSelector} [aria-checked=true] svg`);
+          return { on: matchMedia('(forced-colors: active)').matches, style: row.outlineStyle, width: parseFloat(row.outlineWidth), color: row.outlineColor, highlight,
+            mark: getComputedStyle(mark).stroke, ground: getComputedStyle(document.querySelector(panelSelector)).backgroundColor };
+        }, menu.panel);
+        for (const [how, least] of [['opened with the pointer', 1], ['reached with the keyboard', 2]]) {
+          if (least === 2) await page.keyboard.press('ArrowDown');
+          const f = await forced();
+          assert.ok(f.on, `${where}: the browser does not emulate forced colours`);
+          assert.ok(f.style === 'solid' && f.width >= least && f.color === f.highlight, `${where}: forced colours, a row ${how} has outline ${f.width}px ${f.style} ${f.color}, expected ${least}px or more in ${f.highlight}`);
+          assert.notEqual(f.mark, f.ground, `${where}: forced colours, the mark of the checked row is the colour of the panel`);
+          ok(3);
+        }
+        await page.emulateMedia({ forcedColors: 'none' });
 
         // 6. A menubar: the arrow key toward the next menu opens it with focus on its first item; Escape returns focus to that trigger.
         if (menu.sibling) {
@@ -205,7 +231,7 @@ try {
       }
     }
   }
-  console.log(`menu focus: ${checked} checks passed in a real browser (focus enters the menu, arrows and Escape, mark gutter, filled radio, semibold checked item; LTR and RTL, light and dark)`);
+  console.log(`menu focus: ${checked} checks passed in a real browser (focus enters the menu on its checked item, arrows and Escape, forced colours, mark gutter, filled radio, semibold checked item; LTR and RTL, light and dark)`);
 } finally {
   await browser.close();
 }
