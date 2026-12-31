@@ -136,7 +136,7 @@ Meridian is general-purpose: the primitives and the patterns for an entire produ
 - **Trading & finance**: portfolios, positions, P&L, live signals → Sparkline, Stat, Table, PaymentCard.
 - **Admin & marketing**: dashboards, settings, pricing, docs → the full display, navigation, and data tiers.
 
-Meridian has its own three-stroke mark (`assets/meridian.svg`): a minimal `///` symbol and forward path rendered in espresso, paired with warm sand neutrals, humanist sans type, an 8px-to-24px radius scale, comfortable density, light and dark themes, Lucide icons, and springy motion.
+Meridian has its own three-stroke mark (`assets/meridian.svg`): a minimal `///` symbol and forward path rendered in espresso, paired with warm sand neutrals, humanist sans type, a 4px-to-28px radius scale, comfortable density, light and dark themes, Lucide icons, and short motion without a bounce.
 
 ## Blocks
 
@@ -191,6 +191,7 @@ import '@efolusi/meridian/not-found.css'
 - `guidelines/compatibility.md`: migrating from another registry-based component set, and how compatibility is proven
 - `guidelines/ecosystem.md`: how Meridian, Glamor and Design Tokens fit together
 - `guidelines/bundle-size.md`: what each component adds to an app that installs `@efolusi/meridian` from npm (generated)
+- `guidelines/tokens.md`: every token with its CSS name, light and dark value and use (generated)
 - `guidelines/*.html`: the foundation specimen cards (colours, type, spacing, effects, theming, patterns, brand logo and voice), also on the [docs site](https://meridian.efolusi.com)
 
 ## Component library

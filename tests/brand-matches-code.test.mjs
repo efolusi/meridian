@@ -339,3 +339,25 @@ describe('the accessibility target', () => {
     expect(designLine('**Accessibility target:**')).toContain(target);
   });
 });
+
+describe('the same facts where other documents repeat them', () => {
+  const file = (path) => readFileSync(path, 'utf8');
+  it('README.md gives the ends of the radius scale', () => {
+    const steps = ['xs', 'sm', 'md', 'lg', 'xl'].map((step) => parseFloat(light[`--radius-${step}`]));
+    expect(file('README.md')).toContain(`a ${Math.min(...steps)}px-to-${Math.max(...steps)}px radius scale`);
+  });
+  it('README.md promises no spring: motion.md says there is no bounce', () => {
+    expect(file('guidelines/motion.md')).toContain('There is no bounce.');
+    expect(file('README.md')).not.toMatch(/spring/i);
+  });
+  it('the IconButton prompt names the fill the solid variant paints', () => {
+    expect(file('components/forms/IconButton.jsx')).toContain('.ef-iconbtn--solid{background:var(--accent);');
+    expect(file('components/forms/IconButton.prompt.md')).toContain('`solid` (the accent fill)');
+  });
+  it('no document calls the primary button ink or says the system has no gradient', () => {
+    expect(brand).toMatch(/\*\*Gradients:\*\* never as a surface or a fill\. The exceptions are/);
+    expect(file('guidelines/governance.md')).not.toMatch(/ink button/);
+    for (const path of ['guidelines/governance.md', 'showcases/website/README.md'])
+      expect(file(path), path).toMatch(/gradient as a surface or a fill/);
+  });
+});

@@ -25,6 +25,13 @@
   } catch (e) {}
   if (asked === 'id' || asked === 'en') lang = asked;
   if (lang !== 'id' && lang !== 'en') lang = 'en';
+  // The page source names the English address as canonical. The Indonesian address (?lang=id, the page's hreflang="id"
+  // link) names itself, or a search engine drops it as a copy of the English one.
+  if (asked === 'id') {
+    var canonical = document.querySelector('link[rel="canonical"]');
+    var own = document.querySelector('link[rel="alternate"][hreflang="id"]');
+    if (canonical && own) canonical.setAttribute('href', own.getAttribute('href'));
+  }
 
   function apply(root) {
     var nodes = (root || document).querySelectorAll('[data-lang-id]');

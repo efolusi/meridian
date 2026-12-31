@@ -3591,7 +3591,7 @@ Square icon-only button for toolbars, card actions, and dense rows; `label` is r
 <IconButton icon="ellipsis" label="More" variant="outline" size="sm" />
 ```
 
-Variants: `quiet` (default, transparent), `outline`, `solid` (espresso ink). Sizes `sm|md|lg`.
+Variants: `quiet` (default, transparent), `outline`, `solid` (the accent fill). Sizes `sm|md|lg`.
 
 ```ts
 import type { IconSource } from '../icons/Icon.jsx';

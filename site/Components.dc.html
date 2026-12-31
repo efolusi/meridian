@@ -9,6 +9,9 @@
 <meta name="description" content="144 accessible React components with live demos, typed props, and usage guides.">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="canonical" href="https://meridian.efolusi.com/site/Components.dc.html">
+<link rel="alternate" hreflang="en" href="https://meridian.efolusi.com/site/Components.dc.html">
+<link rel="alternate" hreflang="id" href="https://meridian.efolusi.com/site/Components.dc.html?lang=id">
+<link rel="alternate" hreflang="x-default" href="https://meridian.efolusi.com/site/Components.dc.html">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#191512" media="(prefers-color-scheme: dark)">
@@ -31,9 +34,9 @@
 <a class="site-skip" href="#main" data-lang-id="Lewati ke konten">Skip to content</a>
 <header class="site-top" style="view-transition-name:site-top;position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:26px;height:58px;padding:0 28px;border-bottom:1px solid var(--border-default);background:var(--surface-page)">
 <a href="./DsSite.dc.html" style="display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--text-primary)"><img src="../assets/meridian-horizontal-light.svg?v=20260814c" alt="Meridian" class="meridian-lockup meridian-lockup--light"><img src="../assets/meridian-horizontal-dark.svg?v=20260814c" alt="" class="meridian-lockup meridian-lockup--dark"></a>
-<nav class="site-nav" style="display:flex;gap:20px;font-size:var(--text-md)">
+<nav class="site-nav" style="display:flex;gap:var(--space-5);font-size:var(--text-md)">
 <a href="./Docs.dc.html" style="color:var(--text-secondary);text-decoration:none" style-hover="color:var(--text-primary)">Docs</a>
-<a href="./Components.dc.html" style="color:var(--text-primary);font-weight:600;text-decoration:none">Components</a>
+<a href="./Components.dc.html" style="color:var(--text-primary);font-weight:var(--weight-semibold);text-decoration:none">Components</a>
 <a href="./Blocks.dc.html" style="color:var(--text-secondary);text-decoration:none" style-hover="color:var(--text-primary)">Blocks</a>
 <a href="./Examples.dc.html" style="color:var(--text-secondary);text-decoration:none" style-hover="color:var(--text-primary)">Examples</a>
 <a href="./Charts.dc.html" style="color:var(--text-secondary);text-decoration:none" style-hover="color:var(--text-primary)">Charts</a>
@@ -50,11 +53,11 @@
 <aside class="site-side" style="view-transition-name:site-side;width:232px;flex:none;padding:22px 10px 40px 24px;border-right:1px solid var(--border-default);height:calc(100vh - 58px);overflow:auto;position:sticky;top:58px">
 <sc-for list="{{ navGroups }}" as="g" hint-placeholder-count="4">
 <div style="margin-bottom:16px">
-<div style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);padding:0 10px 5px">{{ g.label }}</div>
+<div style="font-size:var(--text-2xs);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-wide);text-transform:uppercase;color:var(--text-muted);padding:0 10px 5px">{{ g.label }}</div>
 <div style="display:flex;flex-direction:column;gap:1px">
 <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="4">
-<sc-if value="{{ it.on }}" hint-placeholder-val="{{ false }}"><span style="display:block;padding:4px 10px;border-radius:var(--radius-sm);font-size:13.5px;cursor:default;user-select:none;font-weight:600;color:var(--accent-subtle-fg);background:var(--accent-subtle)">{{ it.name }}</span></sc-if>
-<sc-if value="{{ it.off }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ it.pick }}" style="display:block;width:100%;padding:4px 10px;border:0;border-radius:var(--radius-sm);font:inherit;font-size:13.5px;text-align:left;cursor:pointer;user-select:none;font-weight:400;color:var(--text-secondary);background:transparent" style-hover="color:var(--text-primary)">{{ it.name }}</button></sc-if>
+<sc-if value="{{ it.on }}" hint-placeholder-val="{{ false }}"><span style="display:block;padding:4px 10px;border-radius:var(--radius-sm);font-size:13.5px;cursor:default;user-select:none;font-weight:var(--weight-semibold);color:var(--accent-subtle-fg);background:var(--accent-subtle)">{{ it.name }}</span></sc-if>
+<sc-if value="{{ it.off }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ it.pick }}" style="display:block;width:100%;padding:4px 10px;border:0;border-radius:var(--radius-sm);font:inherit;font-size:13.5px;text-align:left;cursor:pointer;user-select:none;font-weight:var(--weight-regular);color:var(--text-secondary);background:transparent" style-hover="color:var(--text-primary)">{{ it.name }}</button></sc-if>
 </sc-for>
 </div>
 </div>
@@ -66,17 +69,17 @@
 <details class="side-drawer"><summary>Browse components<svg class="side-drawer__chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><div class="site-menu__panel side-drawer__panel">
 <sc-for list="{{ navGroups }}" as="g" hint-placeholder-count="4">
 <div style="margin-bottom:16px">
-<div style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);padding:0 10px 5px">{{ g.label }}</div>
+<div style="font-size:var(--text-2xs);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-wide);text-transform:uppercase;color:var(--text-muted);padding:0 10px 5px">{{ g.label }}</div>
 <div style="display:flex;flex-direction:column;gap:1px">
 <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="4">
-<sc-if value="{{ it.on }}" hint-placeholder-val="{{ false }}"><span style="display:block;padding:4px 10px;border-radius:var(--radius-sm);font-size:13.5px;cursor:default;user-select:none;font-weight:600;color:var(--accent-subtle-fg);background:var(--accent-subtle)">{{ it.name }}</span></sc-if>
-<sc-if value="{{ it.off }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ it.pick }}" style="display:block;width:100%;padding:4px 10px;border:0;border-radius:var(--radius-sm);font:inherit;font-size:13.5px;text-align:left;cursor:pointer;user-select:none;font-weight:400;color:var(--text-secondary);background:transparent" style-hover="color:var(--text-primary)">{{ it.name }}</button></sc-if>
+<sc-if value="{{ it.on }}" hint-placeholder-val="{{ false }}"><span style="display:block;padding:4px 10px;border-radius:var(--radius-sm);font-size:13.5px;cursor:default;user-select:none;font-weight:var(--weight-semibold);color:var(--accent-subtle-fg);background:var(--accent-subtle)">{{ it.name }}</span></sc-if>
+<sc-if value="{{ it.off }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ it.pick }}" style="display:block;width:100%;padding:4px 10px;border:0;border-radius:var(--radius-sm);font:inherit;font-size:13.5px;text-align:left;cursor:pointer;user-select:none;font-weight:var(--weight-regular);color:var(--text-secondary);background:transparent" style-hover="color:var(--text-primary)">{{ it.name }}</button></sc-if>
 </sc-for>
 </div>
 </div>
 </sc-for>
 </div></details>
-<div style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">docs / components / {{ activeGroupId }}</div>
+<div style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--text-muted)">docs / components / {{ activeGroupId }}</div>
 <h1 class="ef-page-title" style="margin:8px 0 0">{{ activeName }}</h1>
 <p style="font-size:16.5px;line-height:1.6;color:var(--text-secondary);margin:10px 0 0;text-wrap:pretty">{{ activeDesc }}</p>
 <sc-if value="{{ hasGuidance }}" hint-placeholder-val="{{ false }}"><div data-guidance-id>
@@ -85,33 +88,33 @@
 <sc-if value="{{ hasHero }}" hint-placeholder-val="{{ false }}">
 <div id="sec-preview" style="margin-top:26px"><x-import component-from-global-scope="MeridianLiveFrame" file="{{ heroFile }}" exp="{{ heroExp }}" hint-size="100%,420px"></x-import></div>
 </sc-if>
-<h2 id="sec-install" style="font-size:22px;font-weight:600;font-family:var(--font-display);letter-spacing:-0.02em;margin:40px 0 0;padding-top:8px;border-top:1px solid var(--border-default)" data-lang-id="Instalasi">Installation</h2>
+<h2 id="sec-install" style="font-size:22px;font-weight:var(--weight-semibold);font-family:var(--font-display);letter-spacing:-0.02em;margin:40px 0 0;padding-top:8px;border-top:1px solid var(--border-default)" data-lang-id="Instalasi">Installation</h2>
 <p style="font-size:14.5px;line-height:1.6;color:var(--text-secondary);margin:8px 0 12px" data-lang-id="Dengan bundler (Vite, Next.js, Remix): instal paket npm, impor stylesheet sekali di root aplikasi, lalu impor komponennya.">With a bundler (Vite, Next.js, Remix): install the npm package, import the stylesheet once at the app root, then import the component.</p>
 <x-import component-from-global-scope="EfolusiDesignSystem_4ffc3d.CodeBlock" lang="javascript" hint-size="100%,110px">{{ npmCode }}</x-import>
 <p style="font-size:13.5px;line-height:1.6;color:var(--text-muted);margin:10px 0 0"><span data-lang-id="Impor per komponen dan halaman pertama yang utuh:">Per-component imports and a whole first page:</span> <a href="./Docs.dc.html#installation" style="color:var(--text-link);text-underline-offset:3px" data-lang-id="Instalasi">Installation</a></p>
 <p style="font-size:14.5px;line-height:1.6;color:var(--text-secondary);margin:8px 0 12px" data-lang-id="Tanpa bundler: muat stylesheet dan bundle terkompilasi sekali. Setiap komponen bergantung pada satu namespace global. Tanpa langkah build.">Without a bundler: load the stylesheet and the compiled bundle once. Every component hangs off a single global namespace. No build step.</p>
 <x-import component-from-global-scope="EfolusiDesignSystem_4ffc3d.CodeBlock" lang="html" hint-size="100%,90px">{{ installCode }}</x-import>
 <p style="font-size:13.5px;line-height:1.6;color:var(--text-muted);margin:10px 0 0;overflow-wrap:anywhere">{{ manualNote }}</p>
-<h2 id="sec-usage" style="font-size:22px;font-weight:600;font-family:var(--font-display);letter-spacing:-0.02em;margin:36px 0 12px" data-lang-id="Penggunaan">Usage</h2>
+<h2 id="sec-usage" style="font-size:22px;font-weight:var(--weight-semibold);font-family:var(--font-display);letter-spacing:-0.02em;margin:36px 0 12px" data-lang-id="Penggunaan">Usage</h2>
 <x-import component-from-global-scope="EfolusiDesignSystem_4ffc3d.CodeBlock" lang="javascript" hint-size="100%,76px">{{ usageCode }}</x-import>
 <sc-if value="{{ hasMore }}" hint-placeholder-val="{{ false }}">
-<h2 id="sec-examples" style="font-size:22px;font-weight:600;font-family:var(--font-display);letter-spacing:-0.02em;margin:40px 0 0" data-lang-id="Contoh">Examples</h2>
+<h2 id="sec-examples" style="font-size:22px;font-weight:var(--weight-semibold);font-family:var(--font-display);letter-spacing:-0.02em;margin:40px 0 0" data-lang-id="Contoh">Examples</h2>
 <sc-for list="{{ more }}" as="m" hint-placeholder-count="1">
-<h3 style="font-size:16.5px;font-weight:600;margin:26px 0 10px">{{ m.title }}</h3>
+<h3 style="font-size:16.5px;font-weight:var(--weight-semibold);margin:26px 0 10px">{{ m.title }}</h3>
 <x-import component-from-global-scope="MeridianLiveFrame" file="{{ m.file }}" exp="{{ m.exp }}" hint-size="100%,380px"></x-import>
 </sc-for>
 </sc-if>
-<h2 id="sec-api" style="font-size:22px;font-weight:600;font-family:var(--font-display);letter-spacing:-0.02em;margin:40px 0 0" data-lang-id="Referensi API">API reference</h2>
+<h2 id="sec-api" style="font-size:22px;font-weight:var(--weight-semibold);font-family:var(--font-display);letter-spacing:-0.02em;margin:40px 0 0" data-lang-id="Referensi API">API reference</h2>
 <sc-if value="{{ hasExt }}" hint-placeholder-val="{{ false }}"><p style="font-size:13.5px;color:var(--text-muted);margin:10px 0 0;overflow-wrap:anywhere">{{ extNote }}</p></sc-if>
 <sc-if value="{{ hasProps }}" hint-placeholder-val="{{ true }}">
 <div style="border:1px solid var(--border-default);border-radius:var(--radius-md);overflow-x:auto;overflow-y:hidden;margin-top:14px">
-<div style="display:grid;grid-template-columns:150px 1.15fr 90px 1.25fr;gap:14px;min-width:560px;padding:9px 16px;background:var(--surface-subtle);border-bottom:1px solid var(--border-default);font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted)"><span>Prop</span><span data-lang-id="Tipe">Type</span><span data-lang-id="Bawaan">Default</span><span data-lang-id="Deskripsi">Description</span></div>
+<div style="display:grid;grid-template-columns:150px 1.15fr 90px 1.25fr;gap:14px;min-width:560px;padding:9px 16px;background:var(--surface-subtle);border-bottom:1px solid var(--border-default);font-size:var(--text-2xs);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-wide);text-transform:uppercase;color:var(--text-muted)"><span>Prop</span><span data-lang-id="Tipe">Type</span><span data-lang-id="Bawaan">Default</span><span data-lang-id="Deskripsi">Description</span></div>
 <sc-for list="{{ propRows }}" as="p" hint-placeholder-count="5">
 <div style="display:grid;grid-template-columns:150px 1.15fr 90px 1.25fr;gap:14px;min-width:560px;padding:10px 16px;border-bottom:1px solid var(--border-default);align-items:baseline">
-<span style="font-family:var(--font-mono);font-size:12.5px;font-weight:600;color:var(--accent-text)">{{ p.name }}</span>
+<span style="font-family:var(--font-mono);font-size:12.5px;font-weight:var(--weight-semibold);color:var(--accent-text)">{{ p.name }}</span>
 <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--text-secondary);word-break:break-word">{{ p.t }}</span>
 <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--text-muted)">{{ p.def }}</span>
-<span style="font-size:13px;line-height:1.5;color:var(--text-secondary)">{{ p.d }}</span>
+<span style="font-size:var(--text-sm);line-height:var(--leading-normal);color:var(--text-secondary)">{{ p.d }}</span>
 </div>
 </sc-for>
 <sc-if value="{{ hasStyleNote }}" hint-placeholder-val="{{ false }}"><div style="padding:9px 16px;font-size:12.5px;color:var(--text-muted)" data-lang-id="Juga menerima style dan className.">Also accepts style and className.</div></sc-if>
@@ -120,14 +123,14 @@
 </sc-if>
 <sc-for list="{{ subInterfaces }}" as="si" hint-placeholder-count="0">
 <div style="margin-top:20px">
-<div style="font-family:var(--font-mono);font-size:12.5px;font-weight:600;color:var(--text-primary)">{{ si.name }}</div>
+<div style="font-family:var(--font-mono);font-size:12.5px;font-weight:var(--weight-semibold);color:var(--text-primary)">{{ si.name }}</div>
 <div style="border:1px solid var(--border-default);border-radius:var(--radius-md);overflow-x:auto;overflow-y:hidden;margin-top:8px">
-<div style="display:grid;grid-template-columns:150px 1.4fr 1.25fr;gap:14px;min-width:460px;padding:8px 16px;background:var(--surface-subtle);border-bottom:1px solid var(--border-default);font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted)"><span data-lang-id="Bidang">Field</span><span data-lang-id="Tipe">Type</span><span data-lang-id="Deskripsi">Description</span></div>
+<div style="display:grid;grid-template-columns:150px 1.4fr 1.25fr;gap:14px;min-width:460px;padding:8px 16px;background:var(--surface-subtle);border-bottom:1px solid var(--border-default);font-size:var(--text-2xs);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-wide);text-transform:uppercase;color:var(--text-muted)"><span data-lang-id="Bidang">Field</span><span data-lang-id="Tipe">Type</span><span data-lang-id="Deskripsi">Description</span></div>
 <sc-for list="{{ si.fields }}" as="f" hint-placeholder-count="3">
 <div style="display:grid;grid-template-columns:150px 1.4fr 1.25fr;gap:14px;min-width:460px;padding:9px 16px;border-bottom:1px solid var(--border-default);align-items:baseline">
-<span style="font-family:var(--font-mono);font-size:12.5px;font-weight:600;color:var(--accent-text)">{{ f.name }}</span>
+<span style="font-family:var(--font-mono);font-size:12.5px;font-weight:var(--weight-semibold);color:var(--accent-text)">{{ f.name }}</span>
 <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--text-secondary);word-break:break-word">{{ f.t }}</span>
-<span style="font-size:13px;line-height:1.5;color:var(--text-secondary)">{{ f.d }}</span>
+<span style="font-size:var(--text-sm);line-height:var(--leading-normal);color:var(--text-secondary)">{{ f.d }}</span>
 </div>
 </sc-for>
 </div>
@@ -140,30 +143,30 @@
 <sc-if value="{{ hasPrev }}" hint-placeholder-val="{{ false }}">
 <button type="button" onClick="{{ prevGo }}" style="display:flex;flex-direction:column;gap:3px;padding:12px 16px;border:1px solid var(--border-default);border-radius:var(--radius-md);background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;min-width:170px" style-hover="border-color:var(--border-strong);background:var(--surface-card)">
 <span style="font-size:11.5px;color:var(--text-muted)">← Previous · {{ prevGroup }}</span>
-<span style="font-size:14.5px;font-weight:600;color:var(--text-primary)">{{ prevName }}</span>
+<span style="font-size:14.5px;font-weight:var(--weight-semibold);color:var(--text-primary)">{{ prevName }}</span>
 </button>
 </sc-if>
 <sc-if value="{{ hasNext }}" hint-placeholder-val="{{ false }}">
 <button type="button" onClick="{{ nextGo }}" style="display:flex;flex-direction:column;gap:3px;align-items:flex-end;padding:12px 16px;border:1px solid var(--border-default);border-radius:var(--radius-md);background:transparent;color:inherit;font:inherit;text-align:right;cursor:pointer;min-width:170px;margin-left:auto" style-hover="border-color:var(--border-strong);background:var(--surface-card)">
 <span style="font-size:11.5px;color:var(--text-muted)">Next · {{ nextGroup }} →</span>
-<span style="font-size:14.5px;font-weight:600;color:var(--text-primary)">{{ nextName }}</span>
+<span style="font-size:14.5px;font-weight:var(--weight-semibold);color:var(--text-primary)">{{ nextName }}</span>
 </button>
 </sc-if>
 </div>
 </article>
 <aside class="site-toc" style="width:164px;flex:none;position:sticky;top:82px;align-self:flex-start">
-<div style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px" data-lang-id="Di halaman ini">On this page</div>
+<div style="font-size:var(--text-2xs);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-wide);text-transform:uppercase;color:var(--text-muted);margin-bottom:8px" data-lang-id="Di halaman ini">On this page</div>
 <sc-for list="{{ toc }}" as="t" hint-placeholder-count="4">
-<button type="button" onClick="{{ t.go }}" style="display:block;width:100%;padding:3px 0;border:0;background:transparent;font:inherit;font-size:13px;text-align:left;color:var(--text-secondary);cursor:pointer;user-select:none" style-hover="color:var(--text-primary)">{{ t.label }}</button>
+<button type="button" onClick="{{ t.go }}" style="display:block;width:100%;padding:3px 0;border:0;background:transparent;font:inherit;font-size:var(--text-sm);text-align:left;color:var(--text-secondary);cursor:pointer;user-select:none" style-hover="color:var(--text-primary)">{{ t.label }}</button>
 </sc-for>
 </aside>
 </sc-if>
 </main>
 </div>
 <footer style="view-transition-name:site-foot;border-top:1px solid var(--border-default)">
-<div class="site-foot-row pad-sm" style="max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:20px 28px;font-size:13px;color:var(--text-muted)">
+<div class="site-foot-row pad-sm" style="max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:20px 28px;font-size:var(--text-sm);color:var(--text-muted)">
 <p style="margin:0">Built by <a href="https://efolusi.com" style="color:var(--text-secondary)">Efolusi</a>. The source code is available on <a href="https://github.com/efolusi/meridian" style="color:var(--text-secondary)">GitHub</a>. Apache-2.0 licensed.</p>
-<span style="display:flex;gap:16px"><a href="https://github.com/efolusi/meridian/blob/main/LICENSE" style="color:var(--text-secondary);text-decoration:none" style-hover="color:var(--text-primary)">License</a><a href="https://github.com/efolusi/meridian/blob/main/CONTRIBUTING.md" style="color:var(--text-secondary);text-decoration:none" style-hover="color:var(--text-primary)">Contributing</a><a href="https://github.com/efolusi/meridian/blob/main/README.md" style="color:var(--text-secondary);text-decoration:none" style-hover="color:var(--text-primary)">Readme</a></span>
+<span style="display:flex;gap:var(--space-4)"><a href="https://github.com/efolusi/meridian/blob/main/LICENSE" style="color:var(--text-secondary);text-decoration:none" style-hover="color:var(--text-primary)">License</a><a href="https://github.com/efolusi/meridian/blob/main/CONTRIBUTING.md" style="color:var(--text-secondary);text-decoration:none" style-hover="color:var(--text-primary)">Contributing</a><a href="https://github.com/efolusi/meridian/blob/main/README.md" style="color:var(--text-secondary);text-decoration:none" style-hover="color:var(--text-primary)">Readme</a></span>
 </div>
 </footer>
 </div>
