@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss, mergeRefs, renderLink, safeHref } from '../runtime/runtime.jsx';
+import { injectEfCss, mergeRefs, renderLink, safeHref, useLinkSite } from '../runtime/runtime.jsx';
 import { ThemeToggle } from './ThemeToggle.jsx';
 import { Button } from '../forms/Button.jsx';
 import { Icon } from '../icons/Icon.jsx';
@@ -46,9 +46,9 @@ function ownName(code) {
   return code.toUpperCase();
 }
 
-/** The account or the primary action as a large Button link: secondary for the account, primary for the main action. A router's
- *  link draws it when one is given and the address is kept. */
-export function headerAction(action, { variant, className, linkComponent, key }) {
+/** The account or the primary action as a large Button link: secondary for the account, primary for the main action. renderLink
+ *  draws the anchor: a router's link when one is given, a new tab when the address leaves the site. */
+export function headerAction(action, { variant, className, linkComponent, site, key }) {
   const href = safeHref(action.href, { tel: true });
   // The primary action draws an icon before its label: the download icon unless `icon` names another, or is null for none.
   // The account action draws one only when `icon` names it (Sign in: 'log-in').
@@ -62,12 +62,11 @@ export function headerAction(action, { variant, className, linkComponent, key })
   ) : (
     action.label
   );
-  // A router's link draws the anchor (asChild); otherwise the Button is the anchor itself.
-  const routed = Boolean(linkComponent) && href !== undefined;
-  const link = routed ? { asChild: true } : { href };
+  // renderLink draws the anchor and the Button dresses it (asChild). An address `safeHref` refused leaves a button with none.
+  const link = { asChild: href !== undefined };
   return (
     <Button key={key} size="lg" variant={variant} className={className} {...link}>
-      {routed ? renderLink(linkComponent, { href }, label) : label}
+      {link.asChild ? renderLink(linkComponent, { site, external: action.external, href }, label) : label}
     </Button>
   );
 }
@@ -110,6 +109,7 @@ export const SiteHeaderTools = React.forwardRef(function SiteHeaderTools(
       document.removeEventListener('keydown', key);
     };
   }, []);
+  const site = useLinkSite(lang);
   const languageHref = language ? safeHref(language.href) : undefined;
   const githubHref = safeHref(github);
   const name = language ? language.name || ownName(language.code) : null;
@@ -140,19 +140,27 @@ export const SiteHeaderTools = React.forwardRef(function SiteHeaderTools(
         </a>
       ) : null}
       <ThemeToggle lang={lang} className="ef-header-tools__button" />
-      {github ? (
-        <a className="ef-header-tools__button ef-header-tools__github" href={githubHref} aria-label="GitHub">
-          <Icon name={githubGlyph} size={20} aria-hidden="true" />
-          <span className="ef-header-tools__tip" aria-hidden="true">
-            GitHub
-          </span>
-        </a>
-      ) : null}
+      {github
+        ? renderLink(
+            undefined,
+            {
+              site,
+              className: 'ef-header-tools__button ef-header-tools__github',
+              href: githubHref,
+              'aria-label': 'GitHub',
+            },
+            <Icon name={githubGlyph} size={20} aria-hidden="true" />,
+            <span className="ef-header-tools__tip" aria-hidden="true">
+              GitHub
+            </span>,
+          )
+        : null}
       {account
         ? headerAction(account, {
             variant: 'secondary',
             className: 'ef-header-tools__account',
             linkComponent,
+            site,
           })
         : null}
       {primary
@@ -160,6 +168,7 @@ export const SiteHeaderTools = React.forwardRef(function SiteHeaderTools(
             variant: 'primary',
             className: 'ef-header-tools__primary',
             linkComponent,
+            site,
           })
         : null}
     </div>

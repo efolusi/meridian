@@ -1,7 +1,7 @@
 'use client';
 import React from 'react';
 import { Icon } from '../icons/Icon.jsx';
-import { injectEfCss } from '../runtime/runtime.jsx';
+import { injectEfCss, renderLink, useLinkSite } from '../runtime/runtime.jsx';
 import { arrowRightGlyph, arrowUpRightGlyph } from '../runtime/glyphs.jsx';
 // A link in running text is underlined, always: the link colour is 2.43:1 against the body ink in light and
 // 1.88:1 in dark, under the 3:1 that lets colour alone mark it (WCAG 1.4.1). Hover deepens the hue and keeps
@@ -17,14 +17,17 @@ const CSS = `
 @media (hover:hover){.ef-link--standalone:hover{text-decoration:none}}
 .ef-link:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){color:var(--text-link-hover)}
 `;
-export function Link({ href = '#', external, icon, variant = 'default', standalone, children, style, className, ...rest }) {
+// The link component of a site. renderLink decides from `href` whether it opens a new tab; `plain` is that decision with no look of its
+// own, for a link another part styles (a Button with asChild). The arrow mark is drawn only when `external` is written out.
+export const Link = React.forwardRef(function Link({ href = '#', external, icon, variant = 'default', standalone, linkComponent, children, className, ...rest }, ref) {
   injectEfCss('ef-css-link', CSS);
-  return (
-    <a href={href} target={external ? '_blank' : undefined} rel={external ? 'noreferrer' : undefined}
-      className={`ef-link${variant === 'quiet' ? ' ef-link--quiet' : ''}${standalone ? ' ef-link--standalone' : ''}${className ? ' ' + className : ''}`} style={style} {...rest}>
-      {icon ? <Icon name={icon} size={16} /> : null}
-      {children}
-      {external ? <Icon name={arrowUpRightGlyph} size={12} /> : standalone ? <Icon name={arrowRightGlyph} size={16} /> : null}
-    </a>
+  const site = useLinkSite(rest.lang);
+  const look = variant === 'plain' ? '' : `ef-link${variant === 'quiet' ? ' ef-link--quiet' : ''}${standalone ? ' ef-link--standalone' : ''}`;
+  return renderLink(
+    linkComponent,
+    { ...rest, ref, site, external, href, className: [look, className].filter(Boolean).join(' ') || undefined },
+    icon ? <Icon name={icon} size={16} /> : null,
+    children,
+    external ? <Icon name={arrowUpRightGlyph} size={12} /> : standalone ? <Icon name={arrowRightGlyph} size={16} /> : null,
   );
-}
+});

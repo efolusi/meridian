@@ -23,8 +23,10 @@ export interface IntegrationItem {
   state?: 'available' | 'soon';
   /** `dashed` draws the tile's edge dashed: for a tile that stands for more than one thing, such as "More job boards". */
   edge?: 'dashed';
-  /** Makes the whole item one link, such as its docs page. */
+  /** Makes the whole item one link, such as its docs page. An address on another site opens a new tab and says so to a screen reader. */
   href?: string;
+  /** Overrules that decision: `true` opens a new tab, `false` stays in the tab. @default decided from `href` */
+  external?: boolean;
 }
 
 export interface IntegrationGroup {

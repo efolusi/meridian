@@ -31,6 +31,26 @@ The phone menu button was named "Open menu" when closed and "Close menu" when op
 
 **Mechanical fix.** No Guard rule. Delete `close` from `labels` on `SiteHeader` and `data-label-close` from hand-written header markup, and search tests for "Open menu", "Close menu", "Buka menu" and "Tutup menu".
 
+### A link to another site opens a new tab, decided from its address
+
+`SiteHeader` (links, GitHub, the two actions), `SiteHeaderTools`, `FeatureCard`, `IntegrationGrid` and `Link` kept a link to another site in the tab unless told otherwise. They now open a new tab for an http or https address on another host, with `rel="noopener"` and "(opens in a new tab)" in the accessible name ("(membuka di tab baru)" in Indonesian), as `SiteFooter` did. `LegalDocument` opened a new tab without saying so; it says so now. The table of what stays is in [Link](../components/display/Link.prompt.md).
+
+- Names changed: the GitHub button is "GitHub (opens in a new tab)", and a link with `offsite: 'GitHub'` is "Docs, on GitHub (opens in a new tab)". Search tests for the exact names "GitHub" and "Docs, on GitHub".
+- A link that must stay in the tab, such as a sign-in on another host that returns, takes `external={false}` (`external: false` in the data of the header and the footer). `my.efolusi.com` stays by itself.
+- `rel` is `noopener` on `SiteFooter`, `LegalDocument` and `Link external`; it was `noopener noreferrer`, and `noreferrer` on `Link`. Pass `rel` on `Link` for another value.
+- In `SiteFooter`, a full address on the page's own host now stays in the tab, and a social link with a `mailto:` address no longer says it opens a new tab.
+- `Link` forwards its ref, and takes `linkComponent` and `variant="plain"`, which has no look of its own.
+- Remove your own words for the new tab, such as `aria-label="Docs (opens in a new tab)"` on `Link external`: the part adds them, so they would be read twice. With `aria-labelledby`, put the words in the element it names.
+- `linkComponent` of `SiteHeader` draws only links inside the site. A wrapper that counted clicks on outside links there no longer sees them.
+- Without `noreferrer`, the other site receives your page's origin as the referrer, as browsers do by default.
+- The spoken words are hidden from sight by `tokens/base.css` of this release. With an older copy they show on the page.
+
+**Mechanical fix.** No Guard rule. Run `scripts/check_outside_links.mjs` against the site: it lists every link that is wrong.
+
+### The phone menu of SiteHeader shares the bar's edges, and fades in
+
+The open menu had a side padding of 24px at every width; it now reads `--ef-site-header-gutter` and `--ef-site-header-max`, like the bar. Remove a site's own `padding-inline` on `.ef-site-header__panel`. The panel and the scrim fade in over 250 ms and the menu icon cross-fades to the X; nothing fades under `prefers-reduced-motion`. Both icons are always in the layout now, so a test that looks for the shown one reads `opacity`, not `display`. A site on its own copy of a `site-header-folds` file takes the new one.
+
 ### `--accent-word` is removed; use `--accent-text`
 
 `--accent-word` was another name for `--accent-edge`, a colour made for shapes (3:1): 4.17:1 to 4.58:1 on the light surfaces. `--accent-text` is the token for accent-coloured words and holds 4.5:1 on every surface. Under `prefers-contrast: more` the old name followed `--accent-edge` to 9.75:1 or more in light; `--accent-text` has no stronger value there and keeps its 5.16:1 to 5.67:1.

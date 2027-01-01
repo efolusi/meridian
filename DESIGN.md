@@ -136,6 +136,8 @@ Sentence case everywhere. Weight before size for emphasis. Components still set 
 - **Container:** `--container-max` 1200px, `--container-text` 720px (the widest running text).
 - **Controls:** `--control-h-xs` 24px, `--control-h-sm` 28px, `--control-h-sm-plus` 32px, `--control-h-md` 36px, `--control-h-md-plus` 40px, `--control-h-lg` 44px, `--control-h-xl` 52px. `data-density="compact"` lowers each. On a coarse pointer every control up to `--control-h-lg` is `--tap-min` (44px), compact or not.
 - **Label and icon:** the gap is `--gap-label-icon` (8px), or `--gap-label-icon-sm` (4px) in Badge, Button `xs` and Link (both in `tokens/base.css`; check: `scripts/check_label_icon_gap.mjs`, run in CI).
+- **Boxes of one set:** controls that stand side by side as one set, such as the header tools, share one box: the same height, border, corner and icon size, equal within 1px, with equal gaps between them. An icon-only control is square, and its box does not change with its glyph; a control with text grows in width only. The header tools are 44px high with a 1px `--border-control` edge, the `--radius-md` corner, a 20px icon and `--space-2` (8px) between them, in the bar and in the phone menu (checks: `scripts/check_site_header_tools.mjs` at 1440 and 1280px, `scripts/check_site_header_menu.mjs` at 320 to 390px, light and dark, run in CI).
+- **A menu under a bar:** the open menu shares the bar's left and right edge, read from the same gutter and maximum width, never a padding of its own (check: `scripts/check_site_header_menu.mjs`).
 - **Rhythm:** `--space-4` (16px) to `--space-6` (24px) inside a card, `--space-6` (24px) between blocks in an app, `--space-24` (96px) or more between marketing bands (stated in brand.md, held by review).
 - **Sidebar:** `--sidebar-width` 256px, `--sidebar-width-icon` 48px.
 - **Columns and gutters:** none. The library has no grid component; pages place their own (MD167, open).
@@ -198,6 +200,8 @@ Inset shadows: a ring of 1px or 2px, or a line in one of four components: `Segme
 Which component for loading, empty, error and destructive moments: [guidelines/patterns.md](guidelines/patterns.md). Validation timing: [guidelines/forms.md](guidelines/forms.md). What each core component sets in each state: the [state matrix](STYLEGUIDE.md#state-matrix).
 
 **Motion:** `--dur-fast` 120ms, `--dur-base` 200ms, `--dur-slow` 250ms; `--dur-modal` 400ms only for a modal, drawer or panel arriving; `--dur-loop` and `--dur-loop-slow` for loops. `--ease-enter` for enters, exits and state changes; `--ease-emphasised` only on the Switch thumb (`tests/md125-ease-emphasised.test.mjs` fails any other use). Under `prefers-reduced-motion` travel and scale turn off and the longer durations fall to `--dur-fast` (checks: `scripts/check_motion.mjs`, `scripts/check_reduced_motion.mjs`).
+
+**Links that leave the site** open a new tab, with `rel="noopener"` and spoken words that say so; links inside the site, `mailto:`, `tel:` and downloads stay in the tab. `SiteHeader`, `SiteHeaderTools`, `SiteFooter`, `LegalDocument`, `FeatureCard`, `IntegrationGrid` and `Link` decide it from the address, through one function; the other parts open what they are told to. The table is in [Link](components/display/Link.prompt.md) (checks: `tests/outside-links.test.jsx`, and `scripts/check_outside_links.mjs` for a site's own pages).
 
 **Icons:** the curated Lucide set in `assets/icons/`, drawn by the `Icon` component. 16px inline, 20px in navigation and lists, 24px for features. No icon font, no emoji.
 

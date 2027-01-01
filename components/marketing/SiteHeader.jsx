@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss, renderLink, safeHref } from '../runtime/runtime.jsx';
+import { injectEfCss, renderLink, safeHref, useLinkSite } from '../runtime/runtime.jsx';
 import { SiteHeaderTools, headerAction } from './SiteHeaderTools.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { SkipLink } from '../navigation/SkipLink.jsx';
@@ -28,27 +28,36 @@ const CSS = `
 @media (hover:hover){.ef-site-header__link:hover{background:var(--surface-sunken);color:var(--text-primary)}}
 .ef-site-header__link[aria-current="page"]{color:var(--text-primary);background:var(--surface-sunken)}
 .ef-site-header__brand:focus-visible,.ef-site-header__link:focus-visible,.ef-site-header__menu:focus-visible{outline:none;box-shadow:var(--focus-ring)}
-.ef-site-header__menu{display:none;align-items:center;justify-content:center;flex:none;box-sizing:border-box;width:var(--tap-min);height:var(--tap-min);padding:0;border:1px solid var(--border-control);border-radius:var(--radius-md);background:transparent;color:var(--text-primary);cursor:pointer}
+.ef-site-header__menu{display:none;position:relative;align-items:center;justify-content:center;flex:none;box-sizing:border-box;width:var(--tap-min);height:var(--tap-min);padding:0;border:1px solid var(--border-control);border-radius:var(--radius-md);background:transparent;color:var(--text-primary);cursor:pointer}
 @media (hover:hover){.ef-site-header__menu:hover{background:var(--surface-sunken)}}
 .ef-site-header__menu:active{background:var(--state-pressed)}
-.ef-site-header__menu [data-icon="x"]{display:none}
+/* Both icons are always drawn, the X over the menu icon, and aria-expanded picks the one that shows. */
+.ef-site-header__menu [data-icon="x"]{position:absolute;inset:0;margin:auto;opacity:0}
 /* The menu and close icons draw the live headers' stroke (2); a site sets its own (Toolips: 1.5). */
 .ef-site-header__menu svg *{stroke-width:var(--ef-site-header-menu-stroke,2)}
-.ef-site-header__menu[aria-expanded="true"] [data-icon="menu"]{display:none}
-.ef-site-header__menu[aria-expanded="true"] [data-icon="x"]{display:inline-flex}
+.ef-site-header__menu[aria-expanded="true"] [data-icon="menu"]{opacity:0}
+.ef-site-header__menu[aria-expanded="true"] [data-icon="x"]{opacity:1}
 .ef-site-header__panel{display:none}
 .ef-site-header__scrim{display:none}
+/* Opening shows the panel and the scrim, which starts their one fade; the scrim fades with the panel, so no dark page flashes through it.
+   Closing is at once. The state, the focus and the layout never wait for it. Reduced motion has neither the fade nor the icon's. */
+@keyframes ef-site-header-in{from{opacity:0}}
+@media (prefers-reduced-motion:no-preference){
+  .ef-site-header__panel,.ef-site-header__scrim{animation:ef-site-header-in var(--dur-slow) var(--ease-enter)}
+  .ef-site-header__menu [data-icon]{transition:opacity var(--dur-fast) var(--ease-enter)}
+}
 @media (max-width:859px){
   /* Below the fold the bar keeps the brand and the menu button; the tools move into the menu: the links as rows, the primary
      action and under it the account action as full-width buttons, then the boxed tools in one row. 859px is the default fold
      (Cops, Zoyya, Serv); every other live site's fold is site-header-folds/<N>.css, the same rules scoped to that header, which only
      that site links (tests/header-standard.test.jsx keeps them equal). The open menu
-     lies over the page under the bar and moves nothing; the page behind it does not scroll. */
+     lies over the page under the bar and moves nothing; the page behind it does not scroll. Its rows and buttons start and end where
+     the bar's content does: the bar's own gutter, or the margin that centres --ef-site-header-max when the window is wider. */
   .ef-site-header .ef-site-header__nav,.ef-site-header .ef-site-header__inner>.ef-header-tools{display:none}
   .ef-site-header .ef-site-header__inner{min-height:calc(var(--tap-min) + var(--space-5))}
   .ef-site-header .ef-site-header__menu{display:inline-flex;margin-inline-start:auto}
   html:has(.ef-site-header__panel[data-open]){overflow:hidden;scrollbar-gutter:stable}
-  .ef-site-header .ef-site-header__panel[data-open]{display:flex;flex-direction:column;gap:var(--space-5);position:absolute;z-index:1;inset-inline:0;inset-block-start:100%;max-block-size:calc(100vh - var(--ef-site-header-bottom,100%));max-block-size:calc(100dvh - var(--ef-site-header-bottom,100%));overflow-y:auto;overscroll-behavior:contain;padding:var(--space-2) var(--space-6) var(--space-6);background:var(--surface-page);border-block:1px solid var(--border-default);box-shadow:var(--shadow-md)}
+  .ef-site-header .ef-site-header__panel[data-open]{display:flex;flex-direction:column;gap:var(--space-5);position:absolute;z-index:1;inset-inline:0;inset-block-start:100%;max-block-size:calc(100vh - var(--ef-site-header-bottom,100%));max-block-size:calc(100dvh - var(--ef-site-header-bottom,100%));overflow-y:auto;overscroll-behavior:contain;padding-block:var(--space-2) var(--space-6);padding-inline:max(var(--ef-site-header-gutter,16px),(100% - var(--ef-site-header-max,1200px)) / 2);background:var(--surface-page);border-block:1px solid var(--border-default);box-shadow:var(--shadow-md)}
   .ef-site-header .ef-site-header__panel[data-open]~.ef-site-header__scrim{display:block;position:absolute;z-index:0;inset-inline:0;inset-block-start:100%;block-size:100vh;block-size:100dvh;background:var(--overlay-scrim)}
   .ef-site-header .ef-site-header__panel-nav{display:flex;flex-direction:column}
   .ef-site-header .ef-site-header__panel .ef-site-header__link{min-height:52px;padding:14px 4px;border-radius:0;border-bottom:1px solid var(--border-default);background:none;color:var(--text-primary);font-size:17px;font-weight:var(--weight-regular)}
@@ -115,13 +124,14 @@ const warnOnce = (message) => {
 // A language spelled in itself, as a language switch would show it.
 const LANGUAGE_NAMES = /^(english|bahasa indonesia|indonesia|indonesian|en|id)$/i;
 // A link to a language root only: /id, /en/, /en-US.
-const LANGUAGE_ROOT = /^\/[a-z]{2}(-[a-z]{2})?\/?$/i;
-// True when a link in `links` looks like a language switch: it carries hreflang, its href is a language root, or its label is a
-// language's own name.
-function looksLikeLanguageLink(link) {
+const LANGUAGE_ROOT = /^\/([a-z]{2}(?:-[a-z]{2})?)\/?$/i;
+// True when a link in `links` looks like a language switch: it carries hreflang, its href is the root of another language (the
+// root of the page's own language is its home page), or its label is a language's own name.
+function looksLikeLanguageLink(link, lang) {
   if (!link) return false;
   if (link.hreflang || link.hrefLang) return true;
-  if (typeof link.href === 'string' && LANGUAGE_ROOT.test(link.href)) return true;
+  const root = typeof link.href === 'string' ? LANGUAGE_ROOT.exec(link.href)?.[1].toLowerCase() : undefined;
+  if (root && root !== String(lang).toLowerCase()) return true;
   return typeof link.label === 'string' && LANGUAGE_NAMES.test(link.label.trim());
 }
 const FOCUSABLE = 'a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])';
@@ -146,7 +156,7 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
 ) {
   injectEfCss('ef-css-site-header', CSS);
   links
-    .filter(looksLikeLanguageLink)
+    .filter((l) => looksLikeLanguageLink(l, lang))
     .forEach((l) =>
       warnOnce(
         `<SiteHeader> link "${l.label}" (${l.href}) looks like a language switch; give it as tools.language, so the phone menu shows it as a boxed tool and not a full-width row (header standard, line 45).`,
@@ -157,6 +167,7 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
       '<SiteHeader> draws no children; they are dropped. Give links in `links` and tools in `tools`, so the phone menu keeps its order.',
     );
   const text = { ...(LABELS[lang] || LABELS.en), ...labels };
+  const site = useLinkSite(lang);
   const foldPx = foldOf(fold);
   const [open, setOpen] = React.useState(false);
   const panelId = React.useId();
@@ -235,6 +246,8 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
         linkComponent,
         {
           key: l.href,
+          site,
+          external: l.external,
           className: 'ef-site-header__link',
           href: safeHref(l.href, { tel: true }),
           'aria-current': l.current ? 'page' : undefined,
@@ -261,7 +274,7 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
         <div className="ef-site-header__inner">
           {renderLink(
             linkComponent,
-            { className: 'ef-site-header__brand', href: safeHref(brandHref) ?? '/', 'aria-label': brandLabel },
+            { site, className: 'ef-site-header__brand', href: safeHref(brandHref) ?? '/', 'aria-label': brandLabel },
             brand,
           )}
           <nav className="ef-site-header__nav" aria-label={text.nav}>
@@ -307,10 +320,10 @@ export const SiteHeader = React.forwardRef(function SiteHeader(
           {tools.primary || tools.account ? (
             <div className="ef-site-header__panel-actions" data-wrap-buttons="">
               {tools.primary
-                ? headerAction(tools.primary, { variant: 'primary', linkComponent, key: 'primary' })
+                ? headerAction(tools.primary, { variant: 'primary', linkComponent, site, key: 'primary' })
                 : null}
               {tools.account
-                ? headerAction(tools.account, { variant: 'secondary', linkComponent, key: 'account' })
+                ? headerAction(tools.account, { variant: 'secondary', linkComponent, site, key: 'account' })
                 : null}
             </div>
           ) : null}

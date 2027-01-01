@@ -2128,7 +2128,7 @@
       "name": "link",
       "type": "registry:ui",
       "title": "Link",
-      "description": "Styled anchor, underlined so a link in running text is not marked by colour alone (the link colour is 2.43:1 against body ink in light, 1.88:1 in dark). `external` adds \u2197 + new tab; `standalone` makes a semibold CTA with \u2192 and drops the underline, because it sits alone. `variant=\"quiet\"` is for navi",
+      "description": "Styled anchor, underlined so a link in running text is not marked by colour alone (the link colour is 2.43:1 against body ink in light, 1.88:1 in dark). `external` opens a new tab and adds \u2197; `standalone` makes a semibold CTA with \u2192 and drops the underline, because it sits alone. `variant=\"quiet\"` i",
       "dependencies": [
         "react"
       ],
@@ -4047,7 +4047,7 @@
       "name": "sitefooter",
       "type": "registry:ui",
       "title": "SiteFooter",
-      "description": "The footer of every Efolusi product page: the brand and a one-line tagline, social icon links, as many link columns as the site really has, and a bottom row: the copyright, the legal links and the language switch. Each column is a small `nav` named by its heading. Links to other sites open in a new ",
+      "description": "The footer of every Efolusi product page: the brand and a one-line tagline, social icon links, as many link columns as the site really has, and a bottom row: the copyright, the legal links and the language switch. Each column is a small `nav` named by its heading. A link to another site opens a new ",
       "dependencies": [
         "react"
       ],

@@ -82,6 +82,8 @@ const GLASS_OVERLAY = 'the overlay sits on thick glass and never animates opacit
 const ENTRANCE_SNAP = new Map([
   ['.ef-hero-accent path', 'the stroke is drawn in full, with no draw-in'],
   ['.ef-term__caret', 'the caret blinks five times and rests visible; under reduce it rests from the start (WCAG 2.2.2, proved below)'],
+  ['.ef-site-header__panel', 'the phone menu shows at once: its fade is written for no-preference only'],
+  ['.ef-site-header__scrim', 'the scrim comes with the phone menu, at once'],
   ['.ef-sheet[data-side=right]', GLASS_OVERLAY],
   ['.ef-sheet[data-side=left]', GLASS_OVERLAY],
   ['.ef-sheet[data-side=top]', GLASS_OVERLAY],

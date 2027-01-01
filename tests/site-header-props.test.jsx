@@ -130,7 +130,7 @@ describe('the header standard boxes', () => {
       css(),
       ...readdirSync('site-header-folds').map((f) => readFileSync(`site-header-folds/${f}`, 'utf8')),
     ];
-    for (const text of files) expect(text).toContain('padding:var(--space-2) var(--space-6) var(--space-6)');
+    for (const text of files) expect(text).toContain('padding-block:var(--space-2) var(--space-6);');
   });
 
   it('gives the menu actions the --radius-md corner at every fold', () => {

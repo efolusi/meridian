@@ -84,6 +84,8 @@ async function open(dir, theme, { reducedMotion = 'no-preference' } = {}) {
     window.__clicks = [];
     document.addEventListener('click', (e) => window.__clicks.push({ id: e.target.closest('[id]')?.id, prevented: e.defaultPrevented }));
   }, PAIRS);
+  // The fonts load once the text is there. Without this the first button was measured in the fallback font and its link in the real one.
+  await page.evaluate(() => document.fonts.ready.then(() => {}));
   return { ctx, page, problems };
 }
 

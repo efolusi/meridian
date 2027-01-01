@@ -40,6 +40,7 @@ const PAIRS = [
 const NO_EXIT = {
   'ef-hero-draw': 'a line drawn once on first load, not something that leaves',
   'ef-busy-in': 'the fade-in of the Button spinner; the spinner is a status mark inside the button, removed with it, not an overlay that leaves',
+  'ef-site-header-in': 'the phone menu of SiteHeader closes at once: a link chosen in it is already on its way, and the page behind is free again',
   'ef-thread-deal': 'the messages of a Thread deal in once on first load; the thread is a picture on a page and nothing in it leaves',
 }
 

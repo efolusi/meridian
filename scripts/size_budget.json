@@ -1,11 +1,11 @@
 {
-  "_ds_bundle.js": 1188745,
-  "dist/components.css": 366515,
-  "dist/ (npm total)": 2607463,
-  "tokens/base.css": 18546,
+  "_ds_bundle.js": 1192867,
+  "dist/components.css": 367361,
+  "dist/ (npm total)": 2619160,
+  "tokens/base.css": 18888,
   "packages/cli/dist/ (npm total)": 53512,
   "packages/guard/dist/ (npm total)": 94032,
   "packages/icons/dist/ (npm total)": 114196,
-  "packages/tokens/dist/ (npm total)": 599933,
+  "packages/tokens/dist/ (npm total)": 600275,
   "mcp/ (npm total)": 13705
 }

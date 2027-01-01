@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss } from '../runtime/runtime.jsx';
+import { injectEfCss, renderLink, useLinkSite } from '../runtime/runtime.jsx';
 
 // Legal copy lives in dictionaries as plain strings. Two marks are read, nothing else,
 // and nothing is ever rendered as HTML:
@@ -24,13 +24,13 @@ export function parseLegalInline(text, lang = '') {
 const SAFE_HREF = /^(https?:|mailto:|\/(?![/\\])|#|\.)/i;
 
 function Inline({ text, lang }) {
+  const site = useLinkSite(lang);
   return parseLegalInline(text, lang).map((part, i) => {
     if (part.type === 'strong') return <strong key={i}>{part.text}</strong>;
     if (part.type === 'link') {
       // Only web, mail and in-site links; anything else (javascript:, data:) stays text.
       if (!SAFE_HREF.test(part.href)) return part.text;
-      const external = /^https?:\/\//i.test(part.href);
-      return <a key={i} href={part.href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{part.text}</a>;
+      return renderLink(undefined, { key: i, site, href: part.href }, part.text);
     }
     return part.text;
   });
