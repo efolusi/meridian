@@ -10,11 +10,17 @@
 //   - the button's name and aria-expanded follow the state; the panel is a labelled navigation, not a dialog;
 //   - layout: link rows 44px high and as wide as the panel, then the primary and under it the account action, as wide as the panel
 //     and at least 44px high, then
-//     the header tools in one row (language, theme, GitHub), each 44px high, the theme and GitHub buttons 44px square; the bar shows
-//     no tools at a phone width;
+//     the header tools in one row (language, theme, GitHub), each 44px high, the theme and GitHub buttons 44px square, the gaps
+//     between them equal within 1px; the bar shows no tools at a phone width;
 //   - a window widened to 1280px with the menu open lets go of the page and closes the menu; at 1280px the bar is a single row, the
 //     panel and the scrim are not shown, and the menu button is hidden;
-//   - motion: the panel and the scrim open and close at once (no animation, so reduced motion has nothing to stop).
+//   - one left and one right edge: the rows, the actions and the first tool start where the brand starts, and the rows and the actions
+//     end where the menu button ends, at 320px, 390px and the fold itself, for the default fold and every site-header-folds file, with
+//     the default gutter and with a site's own gutter and maximum width; the ring of every row still lies inside the panel;
+//   - motion: the panel and the scrim fade in over 250ms and the menu icon cross-fades to the X over 120ms, while aria-expanded and the
+//     focus are already right; under reduced motion nothing fades; closing is at once;
+//   - links: a header, a footer, a Link and a Button link to another site pass the site check (scripts/check_outside_links.mjs), an
+//     address on the page's own host stays in the tab, and a link written by hand without the new tab fails it.
 //   - a hostile site stylesheet loaded after Meridian (unlayered: header a{display:block;width:100%}, header div{flex-direction:
 //     column}, and more) still leaves language, theme and GitHub one row of 44px boxes (header standard, line 45);
 //   - the shared phone-menu check (scripts/check_phone_menu.mjs, the one each site runs in its CI) passes SiteHeader at 320 and
@@ -27,15 +33,17 @@ import { readFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { launchOptions } from './chrome_launch.mjs';
 import { checkPhoneMenu } from './check_phone_menu.mjs';
+import { judgeLinks, readLinks } from './check_outside_links.mjs';
 const { chromium } = await import(process.argv[2] || 'playwright');
 const root = new URL('../', import.meta.url).pathname;
 const ORIGIN = 'http://meridian.test';
 const SHOTS = process.env.SHOTS || '';
 const PREFIX = process.env.PREFIX || 'after';
 
-const page0 =
-  () => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="/styles.css">
+const page0 = (
+  fold,
+) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/styles.css">${fold === 859 ? '' : `<link rel="stylesheet" href="/site-header-folds/${fold}.css">`}
 <style>html{scroll-padding-top:32px}</style>
 <script src="/node_modules/react/umd/react.development.js"></script>
 <script src="/node_modules/react-dom/umd/react-dom.development.js"></script>
@@ -43,7 +51,7 @@ const page0 =
 
 // Runs in the page: the header and a page long enough to scroll. `mode` "plain" copies the markup React made into a container React
 // does not own and lets browser/marketing.js wire it, as a site without React does.
-const render = async ({ mode, banner }) => {
+const render = async ({ mode, banner, fold }) => {
   const C = window.EfolusiDesignSystem_4ffc3d;
   const h = React.createElement;
   const host = document.getElementById('host');
@@ -58,6 +66,7 @@ const render = async ({ mode, banner }) => {
         )
       : null,
     h(C.SiteHeader, {
+      fold,
       brand: 'Komando',
       brandHref: '#',
       links: [
@@ -131,23 +140,26 @@ const measure = () => {
     expanded: button.getAttribute('aria-expanded'),
     name: button.getAttribute('aria-label'),
     buttonShown: shown(button),
+    buttonRect: rect(button),
+    brandRect: rect(q('.ef-site-header__brand')),
     panelOpen: panel.hasAttribute('data-open'),
     panelShown: shown(panel),
     panelPosition: panelStyle.position,
     panelRect: rect(panel),
     panelPad: { left: parseFloat(panelStyle.paddingLeft), right: parseFloat(panelStyle.paddingRight) },
-    panelAnimation: panelStyle.animationName,
     scrimShown: shown(scrim),
     scrimRect: rect(scrim),
     scrimColor: scrim ? getComputedStyle(scrim).backgroundColor : 'rgba(0, 0, 0, 0)',
-    scrimAnimation: scrim ? getComputedStyle(scrim).animationName : 'none',
     hit: { x, y, scrim: hit === scrim, below: y > panelBottom, tag: hit?.tagName, cls: String(hit?.className || '') },
     focus: {
       onButton: active === button,
       inPanel: panel.contains(active),
       what: `${active?.tagName}.${String(active?.className || '').slice(0, 40)}`,
     },
-    icons: [...button.querySelectorAll('[data-slot="icon"]')].filter(shown).map((i) => i.getAttribute('data-icon')),
+    // both icons are always drawn; the one that shows is the opaque one
+    icons: [...button.querySelectorAll('[data-slot="icon"]')]
+      .filter((i) => shown(i) && Number(getComputedStyle(i).opacity) > 0.5)
+      .map((i) => i.getAttribute('data-icon')),
     panelScroll: { scrollHeight: panel.scrollHeight, clientHeight: panel.clientHeight },
     layoutLeft: Math.round(rect(q('h1')).left),
     clientWidth: document.documentElement.clientWidth,
@@ -164,6 +176,62 @@ const measure = () => {
       return { s, shown: shown(el), ...(shown(el) ? rect(el) : {}) };
     }),
   };
+};
+
+// Runs in the page: how far the focused row's ring lies inside the panel's padding box, on each side. The panel scrolls, so it clips the
+// rest. The ring is the row grown by the largest box-shadow spread.
+const ringRoom = () => {
+  const panel = document.querySelector('.ef-site-header__panel');
+  const link = document.activeElement;
+  const spreads = [
+    ...getComputedStyle(link).boxShadow.matchAll(/(-?[\d.]+)px\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+(-?[\d.]+)px/g),
+  ].map((m) => Math.max(0, Number(m[4])));
+  const spread = Math.max(0, ...spreads);
+  const r = link.getBoundingClientRect();
+  const p = panel.getBoundingClientRect();
+  const left = p.left + panel.clientLeft;
+  const top = p.top + panel.clientTop;
+  return {
+    row: link.matches('.ef-site-header__panel-nav a'),
+    spread,
+    left: r.left - spread - left,
+    right: left + panel.clientWidth - (r.right + spread),
+    top: r.top - spread - top,
+    bottom: top + panel.clientHeight - (r.bottom + spread),
+  };
+};
+
+// Runs in the page: opens the menu and reads the fades before they end. The state is read in the same turn the menu opened, so a state
+// that waits for a fade is seen; the opacities are read at both ends of each fade by setting its clock, so a slow machine changes nothing.
+const openAndReadFades = async () => {
+  const button = document.querySelector('.ef-site-header__menu');
+  const panel = document.querySelector('.ef-site-header__panel');
+  const parts = {
+    panel,
+    scrim: document.querySelector('.ef-site-header__scrim'),
+    menu: button.querySelector('[data-icon="menu"]'),
+    x: button.querySelector('[data-icon="x"]'),
+  };
+  button.click();
+  await new Promise((r) => setTimeout(r, 0));
+  const state = {
+    expanded: button.getAttribute('aria-expanded'),
+    focusInPanel: panel.contains(document.activeElement),
+  };
+  const fades = {};
+  for (const [name, el] of Object.entries(parts)) {
+    const running = el.getAnimations();
+    const opacity = () => Number(getComputedStyle(el).opacity);
+    for (const a of running) {
+      a.pause();
+      a.currentTime = 0;
+    }
+    const from = opacity();
+    const what = running.map((a) => `${a.animationName || a.transitionProperty} ${a.effect.getTiming().duration}ms`);
+    for (const a of running) a.finish();
+    fades[name] = { what: what.join(', '), from, to: opacity() };
+  }
+  return { state, fades };
 };
 
 const types = {
@@ -194,6 +262,8 @@ async function start(
     touch = width < 860,
     from = browser,
     hostile = false,
+    fold = 859,
+    siteCss = '',
   } = {},
 ) {
   const ctx = await from.newContext({
@@ -209,7 +279,7 @@ async function start(
   page.on('pageerror', (e) => problems.push(`page error: ${e.message}`));
   await page.route(`${ORIGIN}/**`, async (route) => {
     const pathname = decodeURIComponent(new URL(route.request().url()).pathname);
-    if (pathname === '/') return route.fulfill({ status: 200, contentType: 'text/html', body: page0() });
+    if (pathname === '/') return route.fulfill({ status: 200, contentType: 'text/html', body: page0(fold) });
     const file = path.join(root, pathname);
     if (!file.startsWith(root)) return route.fulfill({ status: 403, body: '' });
     try {
@@ -224,7 +294,8 @@ async function start(
   });
   await page.goto(`${ORIGIN}/`, { waitUntil: 'load' });
   await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
-  await page.evaluate(render, { mode, banner });
+  await page.evaluate(render, { mode, banner, fold });
+  if (siteCss) await page.addStyleTag({ content: siteCss });
   if (hostile) await page.addStyleTag({ content: HOSTILE_CSS });
   // the ThemeToggle follows the device scheme when it mounts; the run wants the theme it asked for
   await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
@@ -329,25 +400,7 @@ try {
         );
         // The ring's painted box (the row grown by the largest box-shadow spread) lies inside the panel's padding box on all four
         // sides, at least 2px from its edge, so the ring is neither cut off nor as wide as the panel.
-        const clip = await page.evaluate(() => {
-          const panel = document.querySelector('.ef-site-header__panel');
-          const link = panel.querySelector('a[href]');
-          const spreads = [
-            ...getComputedStyle(link).boxShadow.matchAll(/(-?[\d.]+)px\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+(-?[\d.]+)px/g),
-          ].map((m) => Math.max(0, Number(m[4])));
-          const spread = Math.max(0, ...spreads);
-          const r = link.getBoundingClientRect();
-          const p = panel.getBoundingClientRect();
-          const left = p.left + panel.clientLeft;
-          const top = p.top + panel.clientTop;
-          return {
-            spread,
-            left: r.left - spread - left,
-            right: left + panel.clientWidth - (r.right + spread),
-            top: r.top - spread - top,
-            bottom: top + panel.clientHeight - (r.bottom + spread),
-          };
-        });
+        const clip = await page.evaluate(ringRoom);
         check(clip.spread > 0, `${where}: the focused row's box-shadow has no spread, so no ring was measured`);
         for (const side of ['left', 'right', 'top', 'bottom'])
           check(
@@ -499,6 +552,11 @@ try {
           if (t.what !== 'header-language')
             check(near(t.width, 44, 0.5), `${where}: the ${t.what} button is ${t.width.toFixed(1)}px wide, not 44px`);
         });
+        const gaps = o.tools.slice(1).map((t, i) => t.left - o.tools[i].right);
+        check(
+          gaps.every((g) => near(g, gaps[0])),
+          `${where}: the gaps between the tools are ${gaps.map((g) => g.toFixed(1)).join(' and ')}px, not equal`,
+        );
         if (o.buttons.length && o.tools.length)
           check(
             o.tools[0].top >= o.buttons[o.buttons.length - 1].bottom,
@@ -665,7 +723,54 @@ try {
   }
   await classic.close();
 
-  // motion: none, in either preference
+  // One left and one right edge for the bar and the open menu, at every fold. A site sets its gutter and its maximum width on
+  // .ef-site-header: 40px at 1080px, and a maximum narrower than the window, which centres the bar's content.
+  const FOLDS = [859, 868, 872, 899, 911, 1080];
+  const EDGES = [
+    ...FOLDS.flatMap((fold) => [320, 390, fold].map((width) => ({ fold, width }))),
+    { fold: 1080, width: 1080, siteCss: '.ef-site-header{--ef-site-header-gutter:40px}' },
+    { fold: 1080, width: 1080, siteCss: '.ef-site-header{--ef-site-header-gutter:24px;--ef-site-header-max:800px}' },
+    { fold: 859, width: 390, siteCss: '.ef-site-header{--ef-site-header-gutter:24px}' },
+  ];
+  for (const mode of ['react', 'plain'])
+    for (const { fold, width, siteCss } of EDGES) {
+      const where = `${mode}, fold ${fold}, ${width}px${siteCss ? `, ${siteCss}` : ''}`;
+      const { ctx, page, problems } = await start(width, 'light', mode, { fold, siteCss });
+      await page.locator('.ef-site-header__menu').focus();
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(300);
+      const o = await page.evaluate(measure);
+      check(o.panelShown && o.links.length === 3, `${where}: the menu did not open with its three rows`);
+      const [start0, end0] = [o.brandRect.left, o.buttonRect.right];
+      const starts = [...o.links.map((l) => ['a row', l]), ...o.buttons.map((b) => [`"${b.text}"`, b])];
+      for (const [what, r] of starts) {
+        check(
+          near(r.left, start0, 0.5),
+          `${where}: ${what} starts at x=${r.left.toFixed(1)}, the brand at ${start0.toFixed(1)}`,
+        );
+        check(
+          near(r.right, end0, 0.5),
+          `${where}: ${what} ends at x=${r.right.toFixed(1)}, the menu button at ${end0.toFixed(1)}`,
+        );
+      }
+      check(
+        near(o.tools[0]?.left ?? -1, start0, 0.5),
+        `${where}: the tools start at x=${o.tools[0]?.left.toFixed(1)}, the brand at ${start0.toFixed(1)}`,
+      );
+      for (let row = 1; row <= o.links.length; row += 1) {
+        const room = await page.evaluate(ringRoom);
+        check(room.row && room.spread > 0, `${where}: row ${row} has no focus ring to measure`);
+        for (const side of ['left', 'right', 'top', 'bottom'])
+          check(
+            room[side] >= 2,
+            `${where}: the ring of row ${row} is ${room[side].toFixed(1)}px inside the panel's ${side} edge, expected at least 2`,
+          );
+        await page.keyboard.press('Tab');
+      }
+      check(problems.length === 0, `${where}: ${problems.join('; ')}`);
+      await ctx.close();
+    }
+
   // Header standard line 45 against a hostile site stylesheet: the tools stay one row of 44px boxes.
   for (const mode of ['react', 'plain'])
     for (const width of [320, 390]) {
@@ -730,15 +835,94 @@ try {
     await ctx.close();
   }
 
-  for (const motion of ['reduce', 'no-preference']) {
-    const where = `390px, ${motion}`;
-    const { ctx, page } = await start(390, 'light', 'react', { reducedMotion: motion });
-    await tap(page, '.ef-site-header__menu');
-    const m = await page.evaluate(measure);
+  // Motion: the fades, and the state that does not wait for them.
+  for (const mode of ['react', 'plain'])
+    for (const motion of ['reduce', 'no-preference']) {
+      const where = `${mode}, 390px, ${motion}`;
+      const { ctx, page } = await start(390, 'light', mode, { reducedMotion: motion });
+      const { state, fades } = await page.evaluate(openAndReadFades);
+      check(
+        state.expanded === 'true' && state.focusInPanel,
+        `${where}: as the menu opens, aria-expanded is ${state.expanded} and focus is ${state.focusInPanel ? '' : 'not '}in the panel; both change at once`,
+      );
+      const still = motion === 'reduce';
+      const expected = {
+        panel: { what: still ? '' : 'ef-site-header-in 250ms', from: still ? 1 : 0, to: 1 },
+        scrim: { what: still ? '' : 'ef-site-header-in 250ms', from: still ? 1 : 0, to: 1 },
+        menu: { what: still ? '' : 'opacity 120ms', from: still ? 0 : 1, to: 0 },
+        x: { what: still ? '' : 'opacity 120ms', from: still ? 1 : 0, to: 1 },
+      };
+      for (const [part, want] of Object.entries(expected))
+        check(
+          JSON.stringify(fades[part]) === JSON.stringify(want),
+          `${where}: ${part} fades ${JSON.stringify(fades[part])}, expected ${JSON.stringify(want)}`,
+        );
+      await ctx.close();
+    }
+
+  // Links that leave the site, read by the check each site runs.
+  {
+    const where = 'links that leave the site';
+    const { ctx, page, problems } = await start(1280, 'light', 'react');
+    await page.evaluate(() => {
+      const C = window.EfolusiDesignSystem_4ffc3d;
+      const h = React.createElement;
+      const outside = 'https://github.com/efolusi/meridian';
+      const box = document.body.appendChild(document.createElement('div'));
+      ReactDOM.flushSync(() =>
+        ReactDOM.createRoot(box).render(
+          h(
+            React.Fragment,
+            null,
+            h(C.SiteHeader, {
+              brand: 'Outside',
+              links: [{ label: 'Docs', href: outside, offsite: 'GitHub' }],
+              tools: { github: outside, primary: { label: 'Download', href: outside } },
+            }),
+            h(C.Link, { href: outside }, 'Source'),
+            h(C.Link, { href: `${location.origin}/docs`, id: 'own' }, 'Own host'),
+            h(C.Link, { href: 'mailto:hello@site.example' }, 'Mail'),
+            h(
+              C.Button,
+              { asChild: true },
+              h(C.Link, { variant: 'plain', href: outside, id: 'button' }, 'View on GitHub'),
+            ),
+            h(C.SiteFooter, { columns: [{ heading: 'More', links: [{ label: 'Status', href: outside }] }] }),
+          ),
+        ),
+      );
+    });
+    const hosts = ['meridian.test'];
+    const links = await page.evaluate(readLinks);
+    const outside = links.filter((l) => l.href.startsWith('https://github.com'));
+    // the Docs link, GitHub and Download in the bar and in the menu, the Link, the Button and the footer's Status
+    check(outside.length === 9, `${where}: ${outside.length} outside links were read, expected 9`);
+    const found = judgeLinks(links, { hosts });
+    check(found.length === 0, `${where}: ${found.join('; ')}`);
+    const own = await page.evaluate(() => document.getElementById('own').target);
+    check(own === '', `${where}: a full address on the page's own host has target="${own}"`);
+    const button = await page.evaluate(() => {
+      const a = document.getElementById('button');
+      const words = a.querySelector('.ef-new-tab').getBoundingClientRect();
+      return { look: a.className, words: [words.width, words.height] };
+    });
     check(
-      m.panelAnimation === 'none' && m.scrimAnimation === 'none',
-      `${where}: the panel animates with "${m.panelAnimation}" and the scrim with "${m.scrimAnimation}", expected none`,
+      /\bef-btn\b/.test(button.look) && !/\bef-link\b/.test(button.look),
+      `${where}: the Button link has the classes "${button.look}"`,
     );
+    check(
+      button.words.every((n) => n <= 1),
+      `${where}: the spoken words take ${button.words.join(' by ')}px on screen`,
+    );
+    await page.evaluate(() => {
+      document.body.insertAdjacentHTML('beforeend', '<a href="https://github.com/efolusi">By hand</a>');
+    });
+    const byHand = judgeLinks(await page.evaluate(readLinks), { hosts });
+    check(
+      byHand.length === 1 && byHand[0].includes('By hand'),
+      `${where}: a link written by hand gives ${JSON.stringify(byHand)}`,
+    );
+    check(problems.length === 0, `${where}: ${problems.join('; ')}`);
     await ctx.close();
   }
 } finally {

@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss, mergeRefs } from '../runtime/runtime.jsx';
+import { injectEfCss, mergeRefs, renderLink, useLinkSite } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { Badge } from '../display/Badge.jsx';
 import { Button } from '../forms/Button.jsx';
@@ -257,39 +257,45 @@ function StateBadge({ soon, text, lang, icons }) {
 }
 
 // `data-i` is the item's place in `items`: the filter finds the item's element by it. React never sets `hidden`.
-const Tile = React.memo(function Tile({ item, at, lang, look, text }) {
+const Tile = React.memo(function Tile({ item, at, lang, look, text, site }) {
   const soon = item.state === 'soon';
-  const Root = item.href ? 'a' : 'div';
   const badge =
     soon || look.states === 'both' ? <StateBadge soon={soon} text={text} lang={lang} icons={look.badgeIcons} /> : null;
   const list = look.tile === 'list';
+  const root = {
+    className: 'ef-integrations__tile',
+    'data-state': soon ? 'soon' : 'available',
+    'data-edge': item.edge,
+  };
+  const content = (
+    <>
+      {list ? (
+        <span className="ef-integrations__state" aria-hidden="true">
+          <Icon
+            name={item.mark && typeof item.mark !== 'object' ? item.mark : soon ? clockGlyph : circleCheckGlyph}
+            size={16}
+          />
+        </span>
+      ) : (
+        <Mark mark={item.mark} />
+      )}
+      <span className="ef-integrations__text">
+        <span className="ef-integrations__name">{item.name}</span>
+        {item.code ? <code className="ef-integrations__code">{item.code}</code> : null}
+        {!list && look.tile === 'stack' ? badge : null}
+        {item.note ? <span className="ef-integrations__note">{item.note}</span> : null}
+        {!list && look.tile !== 'stack' ? badge : null}
+      </span>
+      {list ? badge : null}
+    </>
+  );
   return (
     <li className="ef-integrations__item" data-i={at} data-item-span={look.itemSpan}>
-      <Root
-        className="ef-integrations__tile"
-        href={item.href}
-        data-state={soon ? 'soon' : 'available'}
-        data-edge={item.edge}
-      >
-        {list ? (
-          <span className="ef-integrations__state" aria-hidden="true">
-            <Icon
-              name={item.mark && typeof item.mark !== 'object' ? item.mark : soon ? clockGlyph : circleCheckGlyph}
-              size={16}
-            />
-          </span>
-        ) : (
-          <Mark mark={item.mark} />
-        )}
-        <span className="ef-integrations__text">
-          <span className="ef-integrations__name">{item.name}</span>
-          {item.code ? <code className="ef-integrations__code">{item.code}</code> : null}
-          {!list && look.tile === 'stack' ? badge : null}
-          {item.note ? <span className="ef-integrations__note">{item.note}</span> : null}
-          {!list && look.tile !== 'stack' ? badge : null}
-        </span>
-        {list ? badge : null}
-      </Root>
+      {item.href ? (
+        renderLink(undefined, { ...root, site, external: item.external, href: item.href }, content)
+      ) : (
+        <div {...root}>{content}</div>
+      )}
     </li>
   );
 });
@@ -337,6 +343,7 @@ function CountBadge({ items, indexes, text, lang, icons }) {
 // The list is its own memoised part with no filter among its props: typing re-renders the field, the buttons and the
 // count, never the items.
 const ItemList = React.memo(function ItemList({ items, sections, indexed, lang, uid, label, Heading, look, text }) {
+  const site = useLinkSite(lang);
   const tiles = (indexes, itemSpan) =>
     indexes.map((i) => (
       <Tile
@@ -346,6 +353,7 @@ const ItemList = React.memo(function ItemList({ items, sections, indexed, lang, 
         lang={lang}
         look={itemSpan === look.itemSpan ? look : { ...look, itemSpan }}
         text={text}
+        site={site}
       />
     ));
   if (!sections) {

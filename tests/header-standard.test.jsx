@@ -112,11 +112,30 @@ describe('SiteHeader: the menu button and the phone rows', () => {
   it('names a link that leaves the site with its destination, the visible text first', () => {
     const { container } = render(<SiteHeader brand="X" links={links} />);
     const a = container.querySelector('.ef-site-header__nav a[href^="https://github.com"]');
-    expect([a.textContent, a.getAttribute('aria-label')]).toEqual(['Docs', 'Docs, on GitHub']);
+    expect([a.textContent, a.getAttribute('aria-label')]).toEqual(['Docs', 'Docs, on GitHub (opens in a new tab)']);
     const { container: id } = render(
-      <SiteHeader brand="X" lang="id" links={[{ label: 'Dokumentasi', href: '/d', offsite: 'GitHub' }]} />,
+      <SiteHeader
+        brand="X"
+        lang="id"
+        links={[{ label: 'Dokumentasi', href: 'https://github.com/x', offsite: 'GitHub' }]}
+      />,
     );
-    expect(id.querySelector('.ef-site-header__nav a').getAttribute('aria-label')).toBe('Dokumentasi, di GitHub');
+    expect(id.querySelector('.ef-site-header__nav a').getAttribute('aria-label')).toBe(
+      'Dokumentasi, di GitHub (membuka di tab baru)',
+    );
+  });
+
+  it('starts and ends the open menu where the content of the bar does: one gutter and one maximum width, at every fold', () => {
+    const bar = rule(headerCss, '.ef-site-header__inner');
+    expect(bar).toContain('padding-inline:var(--ef-site-header-gutter,16px)');
+    expect(bar).toContain('max-width:calc(var(--ef-site-header-max,1200px) + 2 * var(--ef-site-header-gutter,16px))');
+    const files = [868, 872, 899, 911, 1080].map((n) => readFileSync(`site-header-folds/${n}.css`, 'utf8'));
+    for (const css of [headerCss, ...files]) {
+      const panel = rulesOf(css).find((r) => r.selector.endsWith('.ef-site-header__panel[data-open]'))?.body;
+      expect(panel).toContain(
+        'padding-inline:max(var(--ef-site-header-gutter,16px),(100% - var(--ef-site-header-max,1200px)) / 2)',
+      );
+    }
   });
 
   it('draws phone rows 52px high with a divider, and the current page semibold with no ground', () => {

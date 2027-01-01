@@ -179,6 +179,19 @@ describe('Section on the strong band', () => {
     );
   });
 
+  it("gives every muted text of a hero the band's muted colour", () => {
+    const muted = [
+      ...cssOf('components/marketing/Hero.jsx').matchAll(
+        /(\.ef-hero__[\w-]+)\{[^}]*[;{]?color:var\(--text-(?:muted|secondary)\)/g,
+      ),
+    ].map((m) => m[1]);
+    expect(muted).toEqual(expect.arrayContaining(['.ef-hero__sub', '.ef-hero__proof']));
+    const rule = cssOf('components/marketing/Section.jsx').match(
+      /\.ef-section\[data-tone="band-strong"\] :is\(([^)]*)\)\{color:var\(--tone-band-strong-muted\)\}/,
+    );
+    expect(rule?.[1].split(',').sort()).toEqual([...new Set(muted)].sort());
+  });
+
   it('gives a primary button its own fill on the band and a secondary button the band edge', () => {
     const css = cssOf('components/marketing/Section.jsx');
     expect(css).toContain(

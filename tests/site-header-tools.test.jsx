@@ -124,7 +124,7 @@ describe('SiteHeaderTools: the theme, GitHub and primary buttons', () => {
     expect(themeName(id.querySelector('[data-slot="theme-toggle"]'))).toMatch(/^Ganti ke tema (gelap|terang)$/);
   });
 
-  it('draws GitHub as an icon-only link named GitHub, with the tooltip GitHub', () => {
+  it('draws GitHub as an icon-only link that opens a new tab and says so, with the tooltip GitHub', () => {
     const { container } = render(<SiteHeaderTools github={all.github} />);
     const g = container.querySelector('.ef-header-tools__github');
     expect([
@@ -132,7 +132,8 @@ describe('SiteHeaderTools: the theme, GitHub and primary buttons', () => {
       g.getAttribute('href'),
       g.getAttribute('aria-label'),
       g.querySelector('.ef-header-tools__tip').textContent,
-    ]).toEqual(['A', all.github, 'GitHub', 'GitHub']);
+    ]).toEqual(['A', all.github, 'GitHub (opens in a new tab)', 'GitHub']);
+    expect([g.getAttribute('target'), g.getAttribute('rel')]).toEqual(['_blank', 'noopener']);
     expect(g.textContent).toBe('GitHub'); // the tooltip only: no visible label
   });
 

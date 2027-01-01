@@ -15,12 +15,14 @@ export interface SiteHeaderAction {
   href: string;
   /** The icon before the label, a Meridian icon name (such as `'code'` or `'log-in'`) or glyph, or `null` for none. @default the download icon on the primary action, none on the account action */
   icon?: string | { name: string; svg: string } | null;
+  /** Left out, the address decides: another site opens a new tab and says so to a screen reader. `true` opens a new tab, `false` stays in the tab (a sign-in flow that returns). @default decided from `href` */
+  external?: boolean;
 }
 /** The header tools as data. The theme button needs no data: it is always drawn. */
 export interface SiteHeaderToolsData {
   /** The language button: a globe and the code of the language it switches to. Leave it out on a site in one language. */
   language?: SiteHeaderLanguage;
-  /** The address of the site's repository: an icon-only GitHub button. Leave it out when the site has no repository. */
+  /** The address of the site's repository: an icon-only GitHub button that opens a new tab. Leave it out when the site has no repository. */
   github?: string;
   /** An account action, such as Sign in: a large secondary button just before the primary action. Optional, and independent of `github` (a site without a repository may still have one). */
   account?: SiteHeaderAction;
@@ -33,7 +35,7 @@ export interface SiteHeaderToolsProps extends SiteHeaderToolsData, React.HTMLAtt
   /** Your router's `Link`, for the account and the primary action. @default 'a' */
   linkComponent?: React.ElementType<SiteLinkProps>;
 }
-/** The header tools of every Efolusi site, in one order: a boxed language button (globe and the code it switches to; the language's full name as tooltip and, after the code, as accessible name), a boxed theme button (its tooltip names the action), an icon-only boxed GitHub button (name and tooltip "GitHub"), an optional account action (secondary) and the primary action. Every control is 44px high. `SiteHeader` draws it from its `tools`; use it alone only in a header that is not a `SiteHeader`. */
+/** The header tools of every Efolusi site, in one order: a boxed language button (globe and the code it switches to; the language's full name as tooltip and, after the code, as accessible name), a boxed theme button (its tooltip names the action), an icon-only boxed GitHub button (tooltip "GitHub", named "GitHub (opens in a new tab)"), an optional account action (secondary) and the primary action. Every control is 44px high. `SiteHeader` draws it from its `tools`; use it alone only in a header that is not a `SiteHeader`. */
 export declare const SiteHeaderTools: React.ForwardRefExoticComponent<
   SiteHeaderToolsProps & React.RefAttributes<HTMLDivElement>
 >;

@@ -120,7 +120,10 @@ describe('the CSS: over the page on a phone, nothing changes on a desktop', () =
     const { outside } = narrow();
     expect(outside).toContain('.ef-site-header__panel{display:none}');
     expect(outside).toContain('.ef-site-header__scrim{display:none}');
-    expect(outside).not.toMatch(/position:absolute/);
+    // the X lies over the menu icon in the menu button; nothing else is taken out of the flow
+    expect(
+      outside.match(/[^{}]+\{[^{}]*position:absolute/g).map((r) => r.replace(/\/\*[^]*?\*\//g, '').trim()),
+    ).toEqual(['.ef-site-header__menu [data-icon="x"]{position:absolute']);
     expect(outside).not.toContain('.ef-site-header__panel-actions');
     render(header());
     const { inside } = narrow();
@@ -139,8 +142,17 @@ describe('the CSS: over the page on a phone, nothing changes on a desktop', () =
     expect(inside).toMatch(/\.ef-site-header__menu\{display:inline-flex;margin-inline-start:auto\}/);
   });
 
-  it('opens and closes at once: the panel and the scrim have no animation, so reduced motion has nothing to stop', () => {
-    expect(css()).not.toMatch(/animation|@keyframes/);
+  it('fades the panel and the scrim in from the motion tokens and cross-fades the icon, both only where motion is welcome', () => {
+    const text = css().replace(/\/\*[^]*?\*\//g, '');
+    const welcome = text.match(/@media \(prefers-reduced-motion:no-preference\)\{((?:[^{}]*\{[^{}]*\})*)\s*\}/);
+    expect(welcome[1]).toContain(
+      '.ef-site-header__panel,.ef-site-header__scrim{animation:ef-site-header-in var(--dur-slow) var(--ease-enter)}',
+    );
+    expect(welcome[1]).toContain(
+      '.ef-site-header__menu [data-icon]{transition:opacity var(--dur-fast) var(--ease-enter)}',
+    );
+    expect(text).toContain('@keyframes ef-site-header-in{from{opacity:0}}');
+    expect(text.replace(welcome[0], '')).not.toMatch(/animation|transition:opacity/);
   });
 });
 

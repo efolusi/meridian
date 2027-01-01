@@ -3,8 +3,10 @@ export interface FeatureGridProps extends React.HTMLAttributes<HTMLDivElement> {
 export declare const FeatureGrid: React.ForwardRefExoticComponent<FeatureGridProps & React.RefAttributes<HTMLDivElement>>;
 
 export interface FeatureCardProps extends Omit<React.HTMLAttributes<HTMLElement>, 'title'> {
-  /** Makes the whole card a link. */
+  /** Makes the whole card a link. An address on another site opens a new tab and says so to a screen reader. */
   href?: string;
+  /** Overrules that decision: `true` opens a new tab, `false` stays in the tab. @default decided from `href` */
+  external?: boolean;
   /** Icon: a glyph or a Lucide name shown in the card's top corner. */
   icon?: IconSource;
   /** The card title. */

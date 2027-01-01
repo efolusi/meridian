@@ -60,7 +60,7 @@ describe('SiteFooter', () => {
     expect(getByRole('navigation', { name: 'Legal' })).toBeTruthy();
     const status = getByRole('link', { name: 'Status (membuka di tab baru)' });
     expect(status.getAttribute('target')).toBe('_blank');
-    expect(status.getAttribute('rel')).toBe('noopener noreferrer');
+    expect(status.getAttribute('rel')).toBe('noopener');
     expect(getByRole('link', { name: 'Terms' }).hasAttribute('target')).toBe(false);
     expect(getByRole('link', { name: 'GitHub (membuka di tab baru)' })).toBeTruthy();
   });

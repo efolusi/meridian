@@ -288,11 +288,57 @@ export function mergeRefs(...refs) {
   };
 }
 
-// An internal link of a header or footer: a plain <a>, or the page's own link component (`linkComponent`: a router's Link) so a client-routed
-// site keeps client navigation. The component gets the props of an <a> (href, className, aria-*) and children, and renders the <a>.
-// A function that returns an element, not a component made during render.
-// An address `safeHref` refused arrives as `href: undefined`. A router's link needs an address (Next's throws without one), so such an
-// item is a plain <a> with no href, the same inert anchor the plain header draws, and never reaches the component.
-export function renderLink(linkComponent, props, ...children) {
-  return React.createElement(props.href === undefined ? 'a' : linkComponent || 'a', props, ...children);
+const noSubscribe = () => () => {};
+const NEW_TAB_WORDS = { en: '(opens in a new tab)', id: '(membuka di tab baru)' };
+/**
+ * What a link has to know about the page it is on: its host, and the spoken words for a new tab in the page's language. `lang` is
+ * the component's own language; without one the `lang` of <html> decides. The server knows neither, so there and while hydrating the
+ * host is unknown (every full http(s) address counts as another site) and the words are English unless `lang` says otherwise.
+ * Lowercase: internal.
+ */
+export function useLinkSite(lang) {
+  const host = React.useSyncExternalStore(noSubscribe, () => window.location.host, () => undefined);
+  const page = React.useSyncExternalStore(noSubscribe, () => document.documentElement.lang, () => undefined);
+  const newTab = NEW_TAB_WORDS[/^id\b/i.test(lang || page || '') ? 'id' : 'en'];
+  // One object while nothing changes, so a memoised part that takes it does not draw again.
+  return React.useMemo(() => ({ host, newTab }), [host, newTab]);
+}
+// Another host that still belongs in the tab: the Efolusi account, because its sign-in flow returns to the page it started from.
+const SAME_TAB_HOSTS = ['my.efolusi.com'];
+/** True when an address leaves the site: http or https on another host. mailto:, tel:, an anchor and a relative path never do. */
+export function leavesSite(href, host) {
+  let url;
+  try {
+    url = new URL(href, 'https://same.invalid');
+  } catch {
+    return false;
+  }
+  return /^https?:$/.test(url.protocol) && !['same.invalid', host, ...SAME_TAB_HOSTS].includes(url.host);
+}
+/**
+ * The one function that draws a site link, and the one place that decides whether it opens a new tab: SiteHeader, SiteHeaderTools,
+ * SiteFooter, LegalDocument, FeatureCard, IntegrationGrid and Link all draw through it. `site` is what `useLinkSite` returned.
+ *
+ * A link that leaves the site gets target="_blank", rel="noopener" and the spoken words after its name. The author can overrule it:
+ * `external` true or false first, then a `target` of their own. A `download` link stays in the tab.
+ *
+ * A link inside the site is a plain <a>, or the page's own link component (`linkComponent`: a router's Link), so a client-routed site
+ * keeps client navigation. The component gets the props of an <a> (href, className, aria-*) and children, and renders the <a>. An
+ * address `safeHref` refused arrives as `href: undefined`; a router's link needs an address (Next's throws without one), so such an
+ * item is a plain <a> with no href, inert, and never reaches the component.
+ */
+export function renderLink(linkComponent, { site = {}, external, ...props }, ...children) {
+  const { href, target, download } = props;
+  const stays = download !== undefined && download !== false;
+  const opens =
+    href !== undefined && (external ?? (target !== undefined ? target === '_blank' : !stays && leavesSite(href, site.host)));
+  if (!opens) return React.createElement(href === undefined ? 'a' : linkComponent || 'a', props, ...children);
+  const words = site.newTab ?? NEW_TAB_WORDS.en;
+  const name = props['aria-label'];
+  return React.createElement(
+    'a',
+    { ...props, target: '_blank', rel: props.rel ?? 'noopener', 'aria-label': name === undefined ? undefined : `${name} ${words}` },
+    ...children,
+    name === undefined ? React.createElement('span', { className: 'ef-new-tab' }, ` ${words}`) : null,
+  );
 }

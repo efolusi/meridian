@@ -53,7 +53,7 @@ function BlockFrame({ file, title, height = 640 }) {
           key: x.id, title: x.label + ' · ' + x.w + 'px', 'aria-label': x.label, style: devBtn(size === x.id), onClick: () => setSize(x.id),
         }, Icon ? R.createElement(Icon, { name: x.icon, size: 15 }) : x.label[0])) : null,
         R.createElement('span', { style: { width: 1, height: 16, background: 'var(--border-default)', margin: '0 6px' } }),
-        R.createElement('a', { href: file, target: '_blank', rel: 'noopener', title: 'Open full screen', style: { ...devBtn(false), textDecoration: 'none' } },
+        R.createElement('a', { href: file, title: 'Open full screen', style: { ...devBtn(false), textDecoration: 'none' } },
           Icon ? R.createElement(Icon, { name: 'arrow-up-right', size: 15 }) : '↗'))),
     tab === 'preview'
       ? R.createElement('div', { ref: wrap, style: { border: '1px solid var(--border-default)', borderTop: 'none', borderRadius: '0 0 var(--radius-md) var(--radius-md)', background: 'var(--surface-sunken)', height, overflow: 'hidden', position: 'relative' } },
