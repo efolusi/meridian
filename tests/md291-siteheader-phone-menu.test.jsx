@@ -82,20 +82,20 @@ describe('the panel is a labelled navigation over the page, not a dialog', () =>
     expect(container.querySelector('.ef-header-tools__github')).toBeNull();
   });
 
-  it('names the menu, its close button and the theme button in Indonesian', () => {
+  it('names the menu, its button and the theme button in Indonesian', () => {
     const { container, getByRole } = render(header({ lang: 'id' }));
     expect(container.querySelector('.ef-site-header__panel nav').getAttribute('aria-label')).toBe('Menu');
     expect(themeName(container.querySelector('.ef-site-header__panel [data-slot="theme-toggle"]'))).toMatch(
       /^Ganti ke tema /,
     );
-    fireEvent.click(getByRole('button', { name: 'Buka menu' }));
-    expect(getByRole('button', { name: 'Tutup menu' }).getAttribute('aria-expanded')).toBe('true');
+    fireEvent.click(getByRole('button', { name: 'Menu' }));
+    expect(getByRole('button', { name: 'Menu' }).getAttribute('aria-expanded')).toBe('true');
   });
 
-  it('lets labels override the names', () => {
-    const { getByRole } = render(header({ labels: { menu: 'Navigatie', close: 'Sluit' } }));
+  it('lets labels override the name, open and closed', () => {
+    const { getByRole } = render(header({ labels: { menu: 'Navigatie' } }));
     fireEvent.click(getByRole('button', { name: 'Navigatie' }));
-    expect(getByRole('button', { name: 'Sluit' })).toBeTruthy();
+    expect(getByRole('button', { name: 'Navigatie' }).getAttribute('aria-expanded')).toBe('true');
   });
 });
 
@@ -199,18 +199,18 @@ const run = (mode, sequence) => {
 
 describe('opening and closing', () => {
   const closes = ['escape', 'scrim', 'link', 'action', 'language', 'github'];
-  it.each(closes)('closes with %s, gives focus back to the menu button and puts the menu name back', (how) => {
+  it.each(closes)('closes with %s, gives focus back to the menu button and keeps its name', (how) => {
     const log = run('react', ['open', how]);
-    expect(log[0]).toEqual({ expanded: 'false', name: 'Open menu', open: false, focus: 'BODY' });
+    expect(log[0]).toEqual({ expanded: 'false', name: 'Menu', open: false, focus: 'BODY' });
     expect(log[1].expanded).toBe('true');
-    expect(log[1].name).toBe('Close menu');
+    expect(log[1].name).toBe('Menu');
     expect(log[1].open).toBe(true);
-    expect(log[2]).toEqual({ expanded: 'false', name: 'Open menu', open: false, focus: 'button' });
+    expect(log[2]).toEqual({ expanded: 'false', name: 'Menu', open: false, focus: 'button' });
   });
 
   it('closes with the close button (the same button) and returns focus to it', () => {
     const log = run('react', ['open', 'open']);
-    expect(log[2]).toEqual({ expanded: 'false', name: 'Open menu', open: false, focus: 'button' });
+    expect(log[2]).toEqual({ expanded: 'false', name: 'Menu', open: false, focus: 'button' });
   });
 
   it('moves focus into the panel when it opens, on the first link', () => {
@@ -254,13 +254,13 @@ describe('browser/marketing.js gives the same states as the React component', ()
     expect(plainLog).toEqual(reactLog);
   });
 
-  it('puts back the name the markup had, and leaves a button with no name without one', () => {
+  it('leaves the name the markup has, open and closed', () => {
     document.body.innerHTML =
       '<header data-slot="site-header" lang="id"><button type="button" class="ef-site-header__menu" aria-expanded="false" aria-controls="p" aria-label="Navigasi"></button><div id="p" class="ef-site-header__panel"><a href="#a">A</a></div><div class="ef-site-header__scrim"></div></header>';
     cleanup = init();
     const button = document.querySelector('.ef-site-header__menu');
     button.click();
-    expect(button.getAttribute('aria-label')).toBe('Tutup menu');
+    expect(button.getAttribute('aria-label')).toBe('Navigasi');
     button.click();
     expect(button.getAttribute('aria-label')).toBe('Navigasi');
   });
@@ -291,7 +291,7 @@ describe('browser/marketing.js gives the same states as the React component', ()
     matches = false;
     act(() => listeners['(max-width: 859px)']());
     expect(button.getAttribute('aria-expanded')).toBe('false');
-    expect(button.getAttribute('aria-label')).toBe('Open menu');
+    expect(button.getAttribute('aria-label')).toBe('Menu');
     expect(document.getElementById(button.getAttribute('aria-controls')).hasAttribute('data-open')).toBe(false);
   });
 });

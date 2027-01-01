@@ -15,7 +15,7 @@ const CSS = `
 .ef-paycard__ring--a{width:220px;height:220px;inset-inline-end:-70px;top:-70px}
 .ef-paycard__ring--b{width:220px;height:220px;inset-inline-end:-40px;top:-110px}
 .ef-paycard__top{display:flex;align-items:center}
-.ef-paycard__network{font-family:var(--font-display);font-weight:680;letter-spacing:-0.02em;font-size:var(--text-lg)}
+.ef-paycard__network{font-family:var(--font-display);font-weight:680;letter-spacing:var(--tracking-display);font-size:var(--text-lg)}
 .ef-paycard__frozen{margin-inline-start:auto;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
 .ef-paycard__chip-row{margin-top:var(--space-4)}
 .ef-paycard__chip,.ef-paycard__lbl,.ef-paycard__val{display:block}

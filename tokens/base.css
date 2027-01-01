@@ -10,12 +10,9 @@
    vendored from design-tokens, so these live here until design-tokens carries them.
    --gap-label-icon is an inline text and icon pair; --gap-label-icon-sm is the small controls (Badge, Button xs, Link). */
 :root{--gap-label-icon:var(--space-2);--gap-label-icon-sm:var(--space-1)}
-/* The accent coloured word of a heading or a script title. One alias of --accent-edge, so the dark and both
-   increased-contrast tables follow it. It sits on :root and on every [data-theme] element: a themed subtree
-   resolves its own --accent-edge, not the root's. A product deletes its own --accent-word remap. */
-:root,[data-theme]{--accent-word:var(--accent-edge)}
 /* A field draws one focus line: its border takes the ring colour and this flush 1px ring thickens it, with no
-   page-coloured gap. Buttons and links keep --focus-ring with its gap. Per theme, like --accent-word. */
+   page-coloured gap. Buttons and links keep --focus-ring with its gap. On every [data-theme] element too, so a themed subtree
+   resolves its own colours, not the root's. */
 :root,[data-theme]{--focus-ring-field:0 0 0 1px var(--focus-ring-color);--focus-ring-field-danger:0 0 0 1px var(--status-danger-solid)}
 /* The dimmest opacity of a loading pulse (Loader pulse, GeneratedImage status, Task, Reasoning, ToolCall). A pulse keeps
    running under reduce, so axe or a reader can land on its dimmest frame: the text must pass there too.

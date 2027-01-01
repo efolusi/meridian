@@ -6,7 +6,7 @@ The visual and verbal rules behind Meridian: where the palette comes from, how t
 
 The Meridian mark is the anchor: three identical rising strokes, the literal shorthand `///`, with a quiet sense of forward motion. It stays deliberately abstract rather than resolving into a letter or pictogram. Its espresso form sits naturally in the system's warm palette: cocoa `#482818`, caramel `#A0693C`, latte `#C08A5A`, cream `#F8F4E6`, and sand neutrals. Interaction color is **copper**: primary actions fill with `--accent` (`#CD8F69`). Links (`--text-link`) and the focus ring are caramel in light and a lighter copper in dark. Design stance: fast and minimal, with warm paper, espresso ink, hairline structure, and motion that confirms an action and never plays for its own sake.
 
-- **Wordmark:** "Meridian" set in Bricolage Grotesque beside the mark, with a tracking of its own, -0.02em: weight 600 in `SiteHeader`, 680 in `SideNav`. Use the horizontal lockup in navigation and the stacked lockup only for spacious brand moments.
+- **Wordmark:** "Meridian" set in Bricolage Grotesque beside the mark, with `--tracking-display` (-0.025em) as every display line: weight 600 in `SiteHeader`, 680 in `SideNav`. Use the horizontal lockup in navigation and the stacked lockup only for spacious brand moments.
 - **Fonts (self-hosted, OFL):** Bricolage Grotesque (display), Figtree (UI/body), JetBrains Mono (code). Variable WOFF2 in `assets/fonts/`.
 
 ## Content fundamentals

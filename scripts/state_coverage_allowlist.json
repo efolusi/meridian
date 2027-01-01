@@ -45,9 +45,7 @@
   "focusVisible": {
     "forms/Field.jsx": "Field draws labels and messages, not a control: the control it wraps carries the focus ring."
   },
-  "disabled": {
-    "navigation/SideNav.jsx": "The side nav items take no disabled prop of their own: its markup only skips a disabled pill (a menuitemradio) when the arrow keys move between pills."
-  },
+  "disabled": {},
   "loading": {
     "forms/Questionnaire.jsx": "The hidden submit button of the last item only submits the form; the caller's onSubmit owns the wait and any busy state."
   }

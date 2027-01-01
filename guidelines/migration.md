@@ -23,6 +23,30 @@ Meridian keeps no legacy code. A rename or removal lands in one release, with no
 
 Guard reads imports, so it does not see components used as CDN globals (`window.Drawer`) or props passed through a spread (`<Drawer {...props}>`). Search for those by hand; the development warning still catches them at runtime.
 
+## v2.23.0
+
+### The SiteHeader menu button has one name
+
+The phone menu button was named "Open menu" when closed and "Close menu" when open, while `aria-expanded` changed too, so a screen reader could say the state twice. It is now named "Menu" in both languages and both states, and `aria-expanded` says open or closed. The label `labels.close` and the attribute `data-label-close` are gone; `labels.menu` still sets the name.
+
+**Mechanical fix.** No Guard rule. Delete `close` from `labels` on `SiteHeader` and `data-label-close` from hand-written header markup, and search tests for "Open menu", "Close menu", "Buka menu" and "Tutup menu".
+
+### `--accent-word` is removed; use `--accent-text`
+
+`--accent-word` was another name for `--accent-edge`, a colour made for shapes (3:1): 4.17:1 to 4.58:1 on the light surfaces. `--accent-text` is the token for accent-coloured words and holds 4.5:1 on every surface. Under `prefers-contrast: more` the old name followed `--accent-edge` to 9.75:1 or more in light; `--accent-text` has no stronger value there and keeps its 5.16:1 to 5.67:1.
+
+**Before.** `color: var(--accent-word)`
+
+**After.** `color: var(--accent-text)`
+
+### A menu with a checked item opens on it
+
+`DropdownMenu`, `ContextMenu` and `Menubar` put focus on the first checked item when they open, else on the first item as before. A test that presses the arrow keys from the first item presses Home first. The account menu of `SideNav` with `account.items` still opens on its first row.
+
+### Display tracking on the brand of SiteHeader and SideNav and on PaymentCard
+
+They read `--tracking-display` (-0.025em) instead of a literal -0.02em. A site that keeps the old spacing sets `--ef-site-header-brand-tracking: -0.02em` on `.ef-site-header`.
+
 ## v2.21.1
 
 ### The primary header action takes its icon

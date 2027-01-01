@@ -27,7 +27,7 @@ Small things are fast, large things take longer.
 | `--dur-slow` | 250 ms | A panel opening in place, and the exit of a modal. |
 | `--dur-modal` | 400 ms | A modal, a drawer or a panel arriving: `Dialog`, `AlertDialog`, `Drawer`, `Sheet`. The one long duration. |
 | `--dur-progress` | 250 ms | A bar moving to a new value, with `linear`. |
-| `--dur-loop`, `--dur-loop-slow` | 1400 ms, 1600 ms | One turn of a loop, with `linear`: a skeleton pulse over `--dur-loop`, a skeleton shimmer over `--dur-loop-slow`. |
+| `--dur-loop`, `--dur-loop-slow` | 1400 ms, 1600 ms | One turn of a loop, with `linear`: a skeleton pulse over `--dur-loop`, a skeleton shimmer over `--dur-loop-slow`. The pulse and the dots of `Loader` and a pending `ToolCall` read `--dur-loop`; the ring of a pulsing `StatusDot` and the status line of `GeneratedImage` read `--dur-loop-slow`. A loop with another period keeps it as a literal in `scripts/motion_allowlist.json`, with its reason. |
 | `--dur-spin` | 800 ms | One turn of a rotating spinner, with `linear`: `Spinner`, the `Button` spinner, the glyph spinners of `AgentRun`, `Sandbox`, `Todo` and `ToolCall`. Defined in `tokens/base.css` until design-tokens carries it. |
 
 Product UI never runs longer than 250 ms, except a modal, a drawer or a panel arriving.
@@ -78,11 +78,11 @@ An exit is one step shorter than its enter, on `--ease-exit`:
 
 Slide fully out only where the destination carries meaning, as a drawer closing does.
 
-Every overlay that animates in animates out: `Popover`, `HoverCard`, `Tooltip`, `DropdownMenu`, `ContextMenu`, `Select`, `Combobox`, `TimePicker`, `ModelSelector`, `Citation`, the jump button of `Conversation`, `Toast`, `Dialog`, `AlertDialog`, `Drawer`, `Sheet`. The overlay stays mounted, with `data-state="closed"`, until its `ef-*-out` animation has ended, then unmounts; where no exit runs it goes at once. A product writes no exit and no unmount delay of its own.
+Every overlay that animates in animates out: `Popover`, `HoverCard`, `Tooltip`, `DropdownMenu`, `ContextMenu`, `Select`, `Combobox`, `TimePicker`, `ModelSelector`, `Citation`, `NavigationMenu`, the jump button of `Conversation`, `Toast` (a custom one too), `Dialog`, `AlertDialog`, `Drawer`, `Sheet`. The overlay stays mounted, with `data-state="closed"`, until its `ef-*-out` animation has ended, then unmounts; where no exit runs it goes at once. A product writes no exit and no unmount delay of its own.
 
 | Kind | Exit |
 |---|---|
-| A panel on a solid surface (`Select`, `Combobox`, `TimePicker`, `ModelSelector`, `Citation`, `Tooltip`, `Toast`, `Dialog`, `AlertDialog`) and the jump button | Opacity to 0 and back to the value the enter started from (scale, shift). The scrim of a dialog lets go over `--dur-fast`, so the panel inside stays visible for its own exit. |
+| A panel on a solid surface (`Select`, `Combobox`, `TimePicker`, `ModelSelector`, `Citation`, `NavigationMenu`, `Tooltip`, `Toast`, `Dialog`, `AlertDialog`) and the jump button | Opacity to 0 and back to the value the enter started from (scale, shift). The scrim of a dialog lets go over `--dur-fast`, so the panel inside stays visible for its own exit. |
 | A menu or popover on thick glass (`Popover`, `HoverCard`, `DropdownMenu`) | Opacity to 0 and the enter's transform backwards, over `--dur-fast`. `ContextMenu` scales in place, no opacity. |
 | A sheet or drawer on glass | Slides fully out the way it came, no opacity: a sheet stays opaque while it moves (design-tokens docs/glass.md). |
 | Under reduced motion | A solid panel, a menu and a popover fade in and out over `--dur-fast`. A sheet, a drawer or the context menu goes at once. |

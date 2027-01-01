@@ -46,6 +46,36 @@ describe('Icon fetches each glyph once', () => {
     expect(fetchMock).toHaveBeenCalledTimes(3);
   });
 
+  // A test run tears its window down while a glyph is on its way; the update then threw "window is not defined" and failed the run.
+  it('drops a glyph that arrives after the window is gone', async () => {
+    let answer;
+    vi.stubGlobal('fetch', vi.fn(() => new Promise((resolve) => { answer = resolve; })));
+    const failed = vi.fn();
+    process.on('unhandledRejection', failed);
+    const { container } = render(<Icon name="cloud" />);
+    vi.stubGlobal('window', undefined);
+    answer({ ok: true, status: 200, text: () => Promise.resolve('<svg></svg>') });
+    await new Promise((r) => setTimeout(r, 20));
+    vi.unstubAllGlobals();
+    process.off('unhandledRejection', failed);
+    expect(failed).not.toHaveBeenCalled();
+    expect(container.querySelector('svg')).toBeNull();
+  });
+
+  it('asks for a glyph without a window, as a late retry does, instead of throwing', async () => {
+    vi.useFakeTimers();
+    const fetchMock = vi.fn(() => Promise.reject(new TypeError('Failed to fetch')));
+    vi.stubGlobal('fetch', fetchMock);
+    render(<Icon name="sun" />);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    vi.stubGlobal('window', undefined);
+    await vi.advanceTimersByTimeAsync(150);
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
   it('still remembers a 404 so a wrong name is not refetched', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const fetchMock = vi.fn(() => Promise.resolve({ ok: false, status: 404, text: () => Promise.resolve('') }));

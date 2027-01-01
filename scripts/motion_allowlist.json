@@ -1,59 +1,55 @@
 {
   "components/ai/ChatMessage.jsx": {
     "count": 1,
-    "reason": "A looping animation: its period is not a transition duration, and the motion scale has no loop token."
+    "reason": "A looping animation whose period (1 s) is no token: the loop tokens are 1400 ms and 1600 ms, and another period would change how it looks."
   },
   "components/ai/GeneratedImage.jsx": {
     "count": 2,
-    "reason": "A looping animation: its period is not a transition duration, and the motion scale has no loop token."
+    "reason": "The backdrop pulses over 2.8 s, which is no token; the status line reads --dur-loop-slow, and its curve (ease-in-out) has no token."
   },
   "components/ai/Player.jsx": {
     "count": 1,
-    "reason": "A looping animation: its period is not a transition duration, and the motion scale has no loop token."
+    "reason": "A looping animation whose period (1.2 s) is no token: the loop tokens are 1400 ms and 1600 ms, and another period would change how it looks."
   },
   "components/ai/Reasoning.jsx": {
     "count": 1,
-    "reason": "A looping animation: its period is not a transition duration, and the motion scale has no loop token."
+    "reason": "A looping animation whose period (1.2 s) is no token: the loop tokens are 1400 ms and 1600 ms, and another period would change how it looks."
   },
   "components/ai/Task.jsx": {
     "count": 1,
-    "reason": "A looping animation: its period is not a transition duration, and the motion scale has no loop token."
+    "reason": "A looping animation whose period (1.2 s) is no token: the loop tokens are 1400 ms and 1600 ms, and another period would change how it looks."
   },
   "components/ai/ToolCall.jsx": {
-    "count": 2,
-    "reason": "A looping animation: its period is not a transition duration, and the motion scale has no loop token."
+    "count": 1,
+    "reason": "A looping animation whose period (1.2 s) is no token: the loop tokens are 1400 ms and 1600 ms, and another period would change how it looks."
   },
   "components/code/Terminal.jsx": {
     "count": 1,
     "reason": "The caret blinks once a second, five times, then rests (WCAG 2.2.2): a blink period, not a transition duration, and the motion scale has no token for it."
   },
-  "components/data/StatusDot.jsx": {
-    "count": 1,
-    "reason": "A looping animation: its period is not a transition duration, and the motion scale has no loop token."
-  },
   "components/data/Table.jsx": {
     "count": 1,
-    "reason": "A looping animation: its period is not a transition duration, and the motion scale has no loop token."
+    "reason": "A looping animation whose period (1.2 s) is no token: the loop tokens are 1400 ms and 1600 ms, and another period would change how it looks."
   },
   "components/feedback/Loader.jsx": {
     "count": 3,
-    "reason": "A looping animation: its period is not a transition duration, and the motion scale has no loop token."
+    "reason": "The pulse and the dots read --dur-loop, and their curve (ease-in-out) has no token; the shimmer sweeps over 2.2 s, which is no token."
   },
   "components/feedback/Progress.jsx": {
     "count": 1,
-    "reason": "A looping animation: its period is not a transition duration, and the motion scale has no loop token."
+    "reason": "A looping animation whose period (1.2 s) is no token: the loop tokens are 1400 ms and 1600 ms, and another period would change how it looks."
   },
   "components/files/Attachment.jsx": {
     "count": 1,
-    "reason": "A looping animation: its period is not a transition duration, and the motion scale has no loop token."
+    "reason": "A looping animation whose period (1.5 s) is no token: the loop tokens are 1400 ms and 1600 ms, and another period would change how it looks."
   },
   "components/forms/InputOTP.jsx": {
     "count": 1,
-    "reason": "A looping animation: its period is not a transition duration, and the motion scale has no loop token."
+    "reason": "A looping animation whose period (1 s) is no token: the loop tokens are 1400 ms and 1600 ms, and another period would change how it looks."
   },
   "components/marketing/Marquee.jsx": {
     "count": 1,
-    "reason": "A looping animation: its period is not a transition duration, and the motion scale has no loop token."
+    "reason": "One pass of the marquee, 36 s unless `duration` says otherwise: the time depends on how long the content is, so no loop token fits."
   },
   "site/support.js": {
     "count": 1,

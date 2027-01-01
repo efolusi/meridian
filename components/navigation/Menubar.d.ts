@@ -38,7 +38,7 @@ export declare const MenubarSeparator: React.ForwardRefExoticComponent<React.HTM
 export declare const MenubarShortcut: React.ForwardRefExoticComponent<React.HTMLAttributes<HTMLSpanElement> & React.RefAttributes<HTMLSpanElement>>;
 
 export interface MenubarItemProps extends DropdownMenuItemProps {}
-export declare const MenubarItem: React.ForwardRefExoticComponent<MenubarItemProps & React.RefAttributes<HTMLButtonElement>>;
+export declare const MenubarItem: React.ForwardRefExoticComponent<MenubarItemProps & React.RefAttributes<HTMLElement>>;
 export interface MenubarCheckboxItemProps extends DropdownMenuCheckboxItemProps {}
 export declare const MenubarCheckboxItem: React.ForwardRefExoticComponent<MenubarCheckboxItemProps & React.RefAttributes<HTMLButtonElement>>;
 export interface MenubarRadioItemProps extends DropdownMenuRadioItemProps {}

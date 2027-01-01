@@ -20,4 +20,6 @@ A composable site-navigation menu for product areas, resources, and direct links
 </NavigationMenu>
 ```
 
+The panel and its viewport animate out when the menu closes; moving from one trigger to the next swaps the panel at once.
+
 Set `viewport={false}` for content positioned directly below each trigger. Use Menubar for application commands; use Navigation Menu for destinations and product discovery.

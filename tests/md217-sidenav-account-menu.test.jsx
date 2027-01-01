@@ -198,6 +198,16 @@ describe('a choice row (Theme, Language)', () => {
   const press = (key, init = {}) => fireEvent.keyDown(document.activeElement, { key, ...init });
   const at = () => document.activeElement.textContent;
 
+  it('a press on the card while the menu is open does not pull the next focus to the first row', () => {
+    rail();
+    openAt('Light');
+    card().focus();
+    fireEvent.keyDown(card(), { key: 'Enter' });
+    const other = screen.getByRole('menuitemradio', { name: 'English' });
+    other.focus();
+    expect(document.activeElement).toBe(other);
+  });
+
   it('ArrowRight and ArrowLeft move between the pills of one choice row, and the menu stays open', () => {
     rail();
     openAt('Light');

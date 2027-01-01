@@ -1,24 +1,24 @@
 {
   "totals": {
     "@efolusi/meridian": {
-      "bytes": 412595,
-      "gzip": 97844
+      "bytes": 413978,
+      "gzip": 98382
     },
     "icons/IconNames.js": {
       "bytes": 46319,
       "gzip": 7063
     },
     "dist/base.css": {
-      "bytes": 59300,
-      "gzip": 13942
+      "bytes": 58997,
+      "gzip": 13846
     },
     "dist/components.css": {
-      "bytes": 364297,
-      "gzip": 52533
+      "bytes": 366515,
+      "gzip": 52966
     },
     "_ds_bundle.js": {
-      "bytes": 1181272,
-      "gzip": 223458
+      "bytes": 1188745,
+      "gzip": 226058
     }
   },
   "modules": [
@@ -122,8 +122,8 @@
       ],
       "bytes": 5018,
       "gzip": 1875,
-      "css": 4162,
-      "cssGzip": 1276
+      "css": 4178,
+      "cssGzip": 1281
     },
     {
       "module": "ai/Marker.js",
@@ -310,8 +310,8 @@
       ],
       "bytes": 7868,
       "gzip": 2341,
-      "css": 5157,
-      "cssGzip": 1318
+      "css": 5168,
+      "cssGzip": 1322
     },
     {
       "module": "ai/Transcript.js",
@@ -540,8 +540,8 @@
       ],
       "bytes": 865,
       "gzip": 487,
-      "css": 1391,
-      "cssGzip": 521
+      "css": 1407,
+      "cssGzip": 527
     },
     {
       "module": "data/Table.js",
@@ -934,8 +934,8 @@
       ],
       "bytes": 1034,
       "gzip": 555,
-      "css": 1722,
-      "cssGzip": 594
+      "css": 1766,
+      "cssGzip": 591
     },
     {
       "module": "feedback/Progress.js",
@@ -965,10 +965,10 @@
       "exports": [
         "Toaster"
       ],
-      "bytes": 11115,
-      "gzip": 4151,
-      "css": 6729,
-      "cssGzip": 1607
+      "bytes": 11442,
+      "gzip": 4219,
+      "css": 7031,
+      "cssGzip": 1721
     },
     {
       "module": "feedback/Tooltip.js",
@@ -1044,8 +1044,8 @@
       ],
       "bytes": 1752,
       "gzip": 559,
-      "css": 1802,
-      "cssGzip": 670
+      "css": 1818,
+      "cssGzip": 674
     },
     {
       "module": "forms/Button.js",
@@ -1480,10 +1480,10 @@
       "exports": [
         "SiteHeader"
       ],
-      "bytes": 21447,
-      "gzip": 7085,
-      "css": 27543,
-      "cssGzip": 6399
+      "bytes": 21362,
+      "gzip": 7043,
+      "css": 27623,
+      "cssGzip": 6406
     },
     {
       "module": "marketing/SiteHeaderTools.js",
@@ -1579,10 +1579,10 @@
         "MenubarSubTrigger",
         "MenubarSubContent"
       ],
-      "bytes": 19896,
-      "gzip": 6149,
-      "css": 6196,
-      "cssGzip": 1696
+      "bytes": 20882,
+      "gzip": 6574,
+      "css": 6611,
+      "cssGzip": 1864
     },
     {
       "module": "navigation/NavigationMenu.js",
@@ -1597,10 +1597,10 @@
         "NavigationMenuIndicator",
         "NavigationMenuViewport"
       ],
-      "bytes": 9384,
-      "gzip": 3526,
-      "css": 4608,
-      "cssGzip": 1333
+      "bytes": 10037,
+      "gzip": 3812,
+      "css": 5426,
+      "cssGzip": 1484
     },
     {
       "module": "navigation/PageControl.js",
@@ -1647,10 +1647,10 @@
       "exports": [
         "SideNav"
       ],
-      "bytes": 32547,
-      "gzip": 10012,
-      "css": 26136,
-      "cssGzip": 4806
+      "bytes": 33272,
+      "gzip": 10311,
+      "css": 26637,
+      "cssGzip": 4967
     },
     {
       "module": "navigation/Sidebar.js",
@@ -1782,10 +1782,10 @@
         "ContextMenuSubTrigger",
         "ContextMenuSubContent"
       ],
-      "bytes": 15937,
-      "gzip": 5360,
-      "css": 3986,
-      "cssGzip": 1394
+      "bytes": 16923,
+      "gzip": 5760,
+      "css": 4400,
+      "cssGzip": 1566
     },
     {
       "module": "overlay/Drawer.js",
@@ -1827,10 +1827,10 @@
         "DropdownMenuSubTrigger",
         "DropdownMenuSubContent"
       ],
-      "bytes": 15930,
-      "gzip": 5368,
-      "css": 4945,
-      "cssGzip": 1562
+      "bytes": 16916,
+      "gzip": 5797,
+      "css": 5360,
+      "cssGzip": 1732
     },
     {
       "module": "overlay/HoverCard.js",
@@ -1896,8 +1896,8 @@
       "exports": [
         "shared helpers"
       ],
-      "bytes": 3463,
-      "gzip": 1723,
+      "bytes": 3972,
+      "gzip": 1974,
       "css": 0,
       "cssGzip": 20
     }

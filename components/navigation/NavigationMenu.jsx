@@ -1,7 +1,7 @@
 'use client';
 import React from 'react';
 import ReactDOM from 'react-dom';
-import { injectEfCss, mergeRefs, styleRef, useIsoLayoutEffect } from '../runtime/runtime.jsx';
+import { injectEfCss, mergeRefs, styleRef, useIsoLayoutEffect, usePresence } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { useDirection } from '../display/Direction.jsx';
 import { chevronDownGlyph } from '../runtime/glyphs.jsx';
@@ -22,6 +22,10 @@ const CSS = `
 .ef-navigation-menu__indicator{position:absolute;inset-block-start:calc(100% - 3px);z-index:calc(var(--z-dropdown) + 1);display:flex;height:9px;align-items:flex-end;justify-content:center;pointer-events:none;transition:inset-inline-start var(--dur-base) var(--ease-enter),width var(--dur-base) var(--ease-enter)}
 .ef-navigation-menu__indicator-mark{width:9px;height:9px;transform:translateY(55%) rotate(45deg);border:1px solid var(--border-default);border-inline-end:0;border-block-end:0;border-radius:var(--radius-xs) 0 0;background:var(--surface-card)}
 @keyframes ef-navigation-menu-in{from{opacity:0;transform:translateY(-4px)}}@keyframes ef-navigation-menu-viewport{from{opacity:0;transform:scale(var(--motion-enter-scale-lg))}}
+@keyframes ef-navigation-menu-out{to{opacity:0;transform:translateY(-4px)}}@keyframes ef-navigation-menu-viewport-out{to{opacity:0;transform:scale(var(--motion-enter-scale-lg))}}
+/* Closing the menu plays the enter backwards, one step shorter. Moving from one panel to the next is no exit: the first goes at once. */
+.ef-navigation-menu__content[data-state="closed"],.ef-navigation-menu__viewport[data-state="closed"]{animation:ef-reduce-fade-out var(--dur-fast) var(--ease-exit) forwards;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){.ef-navigation-menu__content[data-state="closed"]{animation:ef-navigation-menu-out var(--dur-fast) var(--ease-exit) forwards}.ef-navigation-menu__viewport[data-state="closed"]{animation:ef-navigation-menu-viewport-out var(--dur-fast) var(--ease-exit) forwards}}
 /* coarse pointers get the 44px touch target, like form controls do through --control-h-* */
 @media (pointer:coarse){.ef-navigation-menu__trigger{height:var(--tap-min)}.ef-navigation-menu__link{min-height:var(--tap-min)}}
 /* Reduced motion: nothing moves or resizes; the end state is shown at once. */
@@ -50,6 +54,13 @@ export const NavigationMenu = React.forwardRef(function NavigationMenu({ value: 
   const timerRef = React.useRef(null);
   const pendingFocusRef = React.useRef(null);
   const value = controlled === undefined ? internal : controlled;
+  // The panel that is on screen: the open one, or the last open one while its exit runs. leavingRef is the node whose exit is waited for:
+  // the viewport, or the panel itself without one.
+  const [lastValue, setLastValue] = React.useState(value);
+  if (value && value !== lastValue) setLastValue(value);
+  const leavingRef = React.useRef(null);
+  const { present, state } = usePresence(!!value, leavingRef);
+  const shownValue = value || (present ? lastValue : '');
   const setValue = React.useCallback(next => { if (controlled === undefined) setInternal(next); onValueChange?.(next); }, [controlled, onValueChange]);
   const updateIndicator = React.useCallback(trigger => {
     const root = rootRef.current;
@@ -84,7 +95,7 @@ export const NavigationMenu = React.forwardRef(function NavigationMenu({ value: 
     const triggers = rootRef.current ? Array.from(rootRef.current.querySelectorAll('[data-slot="navigation-menu-trigger"]')) : [];
     triggers.find(trigger => trigger.dataset.itemValue === itemValue)?.focus();
   }, []);
-  const context = React.useMemo(() => ({ value, setValue, viewport, viewportNode, setViewportNode, openItem, moveTrigger, focusTrigger, direction, orientation, tabStop, setTabStop, indicator, updateIndicator, pendingFocusRef }), [value, setValue, viewport, viewportNode, openItem, moveTrigger, focusTrigger, direction, orientation, tabStop, indicator, updateIndicator]);
+  const context = React.useMemo(() => ({ value, shownValue, state, leavingRef, setValue, viewport, viewportNode, setViewportNode, openItem, moveTrigger, focusTrigger, direction, orientation, tabStop, setTabStop, indicator, updateIndicator, pendingFocusRef }), [value, shownValue, state, setValue, viewport, viewportNode, openItem, moveTrigger, focusTrigger, direction, orientation, tabStop, indicator, updateIndicator]);
   return <NavigationRootContext.Provider value={context}><nav {...props} ref={mergeRefs(forwardedRef, rootRef)} data-slot="navigation-menu" data-viewport={viewport ? 'true' : 'false'} className={join('ef-navigation-menu', className)} onKeyDown={onKeyDown}>{children}{viewport ? <NavigationMenuViewport /> : null}</nav></NavigationRootContext.Provider>;
 });
 
@@ -129,6 +140,7 @@ export const NavigationMenuContent = React.forwardRef(function NavigationMenuCon
   const root = React.useContext(NavigationRootContext);
   const itemValue = React.useContext(NavigationItemContext);
   const open = root?.value === itemValue;
+  const shown = root?.shownValue === itemValue;
   const localRef = React.useRef(null);
   useIsoLayoutEffect(() => {
     if (!open || !localRef.current || root?.pendingFocusRef.current !== itemValue) return;
@@ -143,8 +155,8 @@ export const NavigationMenuContent = React.forwardRef(function NavigationMenuCon
       root?.focusTrigger(itemValue);
     }
   };
-  if (!open && !forceMount) return null;
-  const content = <div {...props} ref={mergeRefs(ref, localRef)} data-slot="navigation-menu-content" data-state={open ? 'open' : 'closed'} hidden={!open} className={join('ef-navigation-menu__content', className)} onKeyDown={keyboard}>{children}</div>;
+  if (!shown && !forceMount) return null;
+  const content = <div {...props} ref={mergeRefs(ref, localRef, shown && !root.viewport ? root.leavingRef : null)} data-slot="navigation-menu-content" data-state={open ? 'open' : 'closed'} hidden={!shown} className={join('ef-navigation-menu__content', className)} onKeyDown={keyboard}>{children}</div>;
   return root?.viewport ? (root.viewportNode ? ReactDOM.createPortal(content, root.viewportNode) : null) : content;
 });
 
@@ -165,9 +177,10 @@ export const NavigationMenuViewport = React.forwardRef(function NavigationMenuVi
   const root = React.useContext(NavigationRootContext);
   const setNode = React.useCallback(node => {
     root?.setViewportNode(current => current === node ? current : node);
+    if (root) root.leavingRef.current = node;
     if (typeof ref === 'function') ref(node);
     else if (ref) ref.current = node;
-  }, [root?.setViewportNode, ref]);
-  if (!root?.value) return null;
-  return <div className="ef-navigation-menu__viewport-wrap"><div {...props} ref={setNode} data-slot="navigation-menu-viewport" data-state="open" className={join('ef-navigation-menu__viewport', className)} /></div>;
+  }, [root?.setViewportNode, root?.leavingRef, ref]);
+  if (!root?.shownValue) return null;
+  return <div className="ef-navigation-menu__viewport-wrap"><div {...props} ref={setNode} data-slot="navigation-menu-viewport" data-state={root.state} className={join('ef-navigation-menu__viewport', className)} /></div>;
 });

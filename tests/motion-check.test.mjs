@@ -94,6 +94,13 @@ describe('findLiterals', () => {
 });
 
 describe('the repository', () => {
+  it('writes no loop period that is a token: 1400 and 1600 ms are --dur-loop and --dur-loop-slow, 800 ms is --dur-spin', () => {
+    const periods = Object.entries(scanRepo()).flatMap(([file, found]) => found
+      .filter((f) => /\binfinite\b/.test(f.value) && f.literals.some((l) => ['1.4s', '1400ms', '1.6s', '1600ms', '.8s', '0.8s', '800ms'].includes(l)))
+      .map((f) => `${file}:${f.line}: ${f.value}`));
+    expect(periods).toEqual([]);
+  });
+
   it('scans components, site, blocks, starters and the Meridian CSS, and not the vendored token files', () => {
     expect(SCAN.test('components/forms/Button.jsx')).toBe(true);
     expect(SCAN.test('site/site.css')).toBe(true);

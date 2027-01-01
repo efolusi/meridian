@@ -167,6 +167,40 @@ export function safeHref(value, { tel = false } = {}) {
   if (scheme && !SAFE_SCHEMES.includes(scheme[1].toLowerCase()) && !(tel && scheme[1].toLowerCase() === 'tel')) return undefined;
   return href;
 }
+/** The item a menu opens on: the first checked one (a checkbox or radio item), else the first. Lowercase: internal. */
+export function openingItem(items) {
+  return items.find((item) => item.getAttribute('aria-checked') === 'true') ?? items[0];
+}
+/**
+ * True when the browser opens the link of this press elsewhere (Cmd, Ctrl, Shift or Alt, or the middle button). The page stays as it is, so a
+ * link row then calls neither `onSelect` nor `onChange`: a router that cancels the press there would cancel the new tab. Lowercase: internal.
+ */
+export function opensElsewhere(event) {
+  return event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button === 1;
+}
+/**
+ * The attributes of a menu row that is a link (`href` on DropdownMenuItem and ContextMenuItem). Enter follows an anchor by itself; Space is
+ * added, so the row answers like every other menu row. An `<a>` has no `disabled`: a disabled row, and one whose address `safeHref`
+ * refused, has no href and says aria-disabled, and `dead` tells the row to skip it. Lowercase: internal.
+ */
+export function menuLink({ href, target, rel, onKeyDown, 'aria-disabled': ariaDisabled }, disabled) {
+  const address = disabled ? undefined : safeHref(href, { tel: true });
+  const dead = address === undefined;
+  return {
+    dead,
+    link: {
+      href: address,
+      rel: target === '_blank' && rel === undefined ? 'noopener' : rel,
+      'aria-disabled': dead || ariaDisabled,
+      onKeyDown: (event) => {
+        onKeyDown?.(event);
+        if (event.defaultPrevented || event.key !== ' ') return;
+        event.preventDefault();
+        event.currentTarget.click();
+      },
+    },
+  };
+}
 /**
  * The CSS kill-switch cannot reach JS-driven motion — rAF count-ups and
  * scrollTo({behavior:'smooth'}) — so those call sites ask here. Lowercase: internal.

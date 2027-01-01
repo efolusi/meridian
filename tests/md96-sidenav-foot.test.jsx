@@ -128,7 +128,7 @@ describe('the account menu', () => {
 describe('the keyboard', () => {
   it('moves focus into the menu only once the panel is visible (a hidden panel cannot take focus)', () => {
     const src = readFileSync('components/overlay/DropdownMenu.jsx', 'utf8')
-    expect(src).toMatch(/anchored\.visibility !== 'hidden'\) menuItems\(localRef\.current\)\[0\]\?\.focus\(\); \}, \[root\?\.open, anchored\.visibility\]/)
+    expect(src).toMatch(/anchored\.visibility !== 'hidden'\) openingItem\(menuItems\(localRef\.current\)\)\?\.focus\(\); \}, \[root\?\.open, anchored\.visibility\]/)
   })
 
 
@@ -144,6 +144,14 @@ describe('the keyboard', () => {
     fireEvent.keyDown(menu, { key: 'Escape' })
     expect(screen.queryByRole('menu')).toBeNull()
     expect(document.activeElement).toBe(card())
+  })
+
+  it('opens on the checked theme: Dark chosen, focus on Dark', () => {
+    localStorage.setItem('efolusi-theme', 'dark')
+    rail()
+    card().focus()
+    fireEvent.keyDown(card(), { key: 'Enter' })
+    expect(document.activeElement.textContent).toBe('Dark')
   })
 
   it('closes on a press outside the menu and stays open on a press inside it', () => {

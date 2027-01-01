@@ -29,7 +29,7 @@ Every ratio below is the WCAG contrast of the token against `--surface-page`, co
 | Accent as text | `--text-link`, `--text-link-hover` | Links. A link in running text keeps its underline. |
 | Quiet accent | `--accent-subtle`, `--accent-subtle-border`, `--accent-subtle-fg` | Selected rows, soft emphasis. |
 | Decoration only | `--accent-warm`, `--accent-soft` | Never the edge of a control. |
-| Accent word | `--accent-word` | The accent-coloured word of a heading. An alias of `--accent-edge`, defined in `tokens/base.css`. |
+| Accent word | `--accent-text` | An accent-coloured word: a word of a heading, a current entry of a table of contents. 4.5:1 on every surface (`scripts/check_contrast.py`). On the accent tint use `--accent-subtle-fg`. |
 | Focus | `--focus-ring`, `--focus-ring-danger` | Two layers: a 2px gap in the surface colour, then a 2px band (`--focus-ring-color`). |
 | Focus on a field | `--focus-ring-field`, `--focus-ring-field-danger` | One line: the field's border turns `--focus-ring-color` (or `--status-danger-solid`) and a flush 1px ring thickens it, no gap (`tokens/base.css`). |
 
@@ -114,7 +114,7 @@ All three are self-hosted variable fonts (`assets/fonts/`). Each token carries i
 
 Sizes are `--text-4xs` (9px) to `--text-7xl` (76px), 14 steps; the steps in between are `--text-3xs` 10px, `--text-2xs` 11px, `--text-xs` 12px, `--text-sm` 13px, `--text-md` 14px, `--text-lg` 16px, `--text-xl` 18px, `--text-2xl` 21px, `--text-3xl` 26px, `--text-4xl` 34px, `--text-5xl` 44px, `--text-6xl` 60px. The smallest text is `--text-2xs` (11px). Nine components go below it, from 8px to 10.5px, in marks, counts and chart labels; brand.md names them. The axis labels of `BarChart` are text at 10px (#437, open).
 
-Weights: `--weight-regular` 400, `--weight-medium` 500, `--weight-semibold` 600, `--weight-bold` 700, `--weight-display` 560. Display type is 600 or 700, set by each component. Two exceptions: the `TopNav` title reads `--weight-display`, and the `SideNav` wordmark and the `PaymentCard` network name are 680. Leading: `--leading-tight` 1.1, `--leading-snug` 1.25, `--leading-normal` 1.5, `--leading-relaxed` 1.65. Tracking: `--tracking-display` -0.025em, `--tracking-tight` -0.01em, `--tracking-wide` 0.06em. The wordmark in `SiteHeader` and `SideNav` and the network name of `PaymentCard` set -0.02em as a literal (#435, open).
+Weights: `--weight-regular` 400, `--weight-medium` 500, `--weight-semibold` 600, `--weight-bold` 700, `--weight-display` 560. Display type is 600 or 700, set by each component. Two exceptions: the `TopNav` title reads `--weight-display`, and the `SideNav` wordmark and the `PaymentCard` network name are 680. Leading: `--leading-tight` 1.1, `--leading-snug` 1.25, `--leading-normal` 1.5, `--leading-relaxed` 1.65. Tracking: `--tracking-display` -0.025em, `--tracking-tight` -0.01em, `--tracking-wide` 0.06em. The wordmark in `SiteHeader` and `SideNav` and the network name of `PaymentCard` read `--tracking-display` too.
 
 What is fixed today (`tokens/base.css`):
 
@@ -274,7 +274,6 @@ Defects in the design system itself:
 
 Where a component departs from the rule (the documents say what the code does today; the component changes):
 
-- `SiteHeader`, `SideNav` and `PaymentCard` set -0.02em as a literal, not a tracking token (#435).
 - The axis labels of `BarChart` are text under 11px (#437).
 - The uppercase labels share no recipe (#438).
 - An interactive `Card` reads `--sand-400` on hover, not `--border-hover` (#439).

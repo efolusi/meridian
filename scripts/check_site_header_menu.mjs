@@ -235,7 +235,7 @@ async function start(
 
 // A site stylesheet that reaches into the header, loaded after Meridian and outside its cascade layer, so it wins over every
 // layered rule of the same importance whatever the specificity.
-const HOSTILE_CSS = `header a,header button{display:block;width:100%;height:auto;flex:1 1 100%}
+const HOSTILE_CSS = `header a,header button{display:block;width:100%;min-width:100%;height:auto;flex:1 1 100%}
 header div,header nav{display:block;flex-direction:column}
 .ef-site-header__panel div{display:grid;grid-template-columns:1fr;flex-direction:column;width:100%}
 .ef-site-header__panel .ef-header-tools>*{width:100%;height:60px}`;
@@ -277,7 +277,7 @@ try {
         await page.waitForTimeout(100);
         const closed = await page.evaluate(measure);
         check(
-          closed.expanded === 'false' && closed.name === 'Open menu',
+          closed.expanded === 'false' && closed.name === 'Menu',
           `${where}: closed, the button reads expanded=${closed.expanded} name="${closed.name}"`,
         );
         check(
@@ -403,7 +403,7 @@ try {
           o.expanded === 'true' && o.panelOpen && o.panelShown,
           `${where}: open, expanded=${o.expanded}, data-open ${o.panelOpen}, panel shown ${o.panelShown}`,
         );
-        check(o.name === 'Close menu', `${where}: open, the button is named "${o.name}"`);
+        check(o.name === 'Menu', `${where}: open, the button is named "${o.name}"`);
         check(
           o.icons.length === 1 && o.icons[0] === 'x',
           `${where}: open, the menu button shows ${JSON.stringify(o.icons)}, expected one X`,
@@ -540,7 +540,7 @@ try {
             c.expanded === 'false' && !c.panelOpen && !c.panelShown && !c.scrimShown,
             `${where}: after ${name}, expanded=${c.expanded}, panel shown ${c.panelShown}, scrim shown ${c.scrimShown}`,
           );
-          check(c.name === 'Open menu', `${where}: after ${name}, the button is named "${c.name}"`);
+          check(c.name === 'Menu', `${where}: after ${name}, the button is named "${c.name}"`);
           check(c.focus.onButton, `${where}: after ${name}, focus is on ${c.focus.what}, not the menu button`);
           check(c.htmlOverflow !== 'hidden', `${where}: after ${name}, the page still cannot scroll`);
           // a link to a place on the page may move the page; every other way leaves it where it was

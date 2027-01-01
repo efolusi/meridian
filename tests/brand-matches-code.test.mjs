@@ -147,9 +147,11 @@ describe('type', () => {
       ['SiteHeader', '.ef-site-header__brand'],
       ['SideNav', '.ef-sidenav__name'],
     ]) {
-      const own = /-0?\.\d+em/.exec(prop(body(name, sel), 'letter-spacing'))[0];
-      expect(bullet(brand, 'Wordmark'), name).toContain(own);
-      expect(designLine('Weights:').split('wordmark in')[1], name).toMatch(new RegExp(`\`${name}\`.* set ${own}`));
+      expect(prop(body(name, sel), 'letter-spacing'), name).toContain('var(--tracking-display)');
+      expect(bullet(brand, 'Wordmark'), name).toContain('`--tracking-display`');
+      expect(designLine('Weights:').split('wordmark in')[1], name).toMatch(
+        new RegExp(`\`${name}\`.* read \`--tracking-display\``),
+      );
     }
   });
   it('states every weight the display face is set in, and who takes the odd ones', () => {

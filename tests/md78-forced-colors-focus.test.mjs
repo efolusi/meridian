@@ -97,7 +97,10 @@ describe('no component fights the base focus rule', () => {
           const outline = /(?:^|;)outline:([^;]*)/.exec(body)?.[1];
           const offset = /(?:^|;)outline-offset:([^;]*)/.exec(body)?.[1];
           // The base rule is the one place for the focus outline: restating it here is a second copy that can drift.
-          expect(/:focus(-visible|-within)?\b/.test(selector), `${file} ${selector} restates the focus outline`).toBe(false);
+          // One exception: a row that a script focused after a pointer press is :focus but not :focus-visible, so the base rule misses it.
+          // Such a row may take a 1px edge, that and nothing else; from the keyboard the base rule wins (!important).
+          const pointerEdge = !/:focus-(visible|within)/.test(selector) && body === 'outline:1px solid Highlight';
+          expect(/:focus(-visible|-within)?\b/.test(selector) && !pointerEdge, `${file} ${selector} restates the focus outline`).toBe(false);
           expect(offset, `${file} ${selector} outline-offset`).toBeUndefined();
           // An edge outline on a selected or default state is fine; none may switch the outline off.
           if (outline !== undefined) expect(outline, `${file} ${selector}`).not.toMatch(/^(none|0|transparent)\b/);

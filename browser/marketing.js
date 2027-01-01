@@ -28,10 +28,7 @@ const PANEL_BUTTON = '[data-slot="site-header"] .ef-site-header__panel button';
 const PANEL_KEEPS_OPEN = '[data-slot="theme-toggle"]';
 const SCRIM = '[data-slot="site-header-scrim"]';
 const FOCUSABLE = 'a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])';
-// The button's name while the menu is open when the markup carries no data-label-close (SiteHeader's `close` label). The name it had closed is put back on closing.
-const MENU_LABELS = { en: 'Close menu', id: 'Tutup menu' };
 const NARROW = '(max-width: 859px)';
-const closedLabel = new WeakMap();
 const MARQUEE = '[data-slot="marquee"]';
 const active = new WeakMap();
 
@@ -65,8 +62,8 @@ function prepareMarquees(root) {
   }
 }
 
-// What SiteHeader does with its own state, for the same markup without React: the panel, aria-expanded, the button's name and
-// focus (into the panel on opening, back to the button on closing unless focus already left for the page).
+// What SiteHeader does with its own state, for the same markup without React: the panel, aria-expanded (the button's name does not
+// change) and focus (into the panel on opening, back to the button on closing unless focus already left for the page).
 // The panel is as high as the room under the bar: the bar's real bottom edge is read, so a banner above the bar is accounted for.
 function setBarBottom(button) {
   const bar = button.closest('[data-slot="site-header"]');
@@ -75,15 +72,6 @@ function setBarBottom(button) {
 
 function setMenu(button, open, restoreFocus = true, byKey = false) {
   const panel = button.ownerDocument.getElementById(button.getAttribute('aria-controls') || '');
-  if (open) {
-    if (!closedLabel.has(button)) closedLabel.set(button, button.getAttribute('aria-label'));
-    button.setAttribute('aria-label', button.dataset.labelClose || MENU_LABELS[langOf(button)]);
-  } else if (closedLabel.has(button)) {
-    const name = closedLabel.get(button);
-    closedLabel.delete(button);
-    if (name === null) button.removeAttribute('aria-label');
-    else button.setAttribute('aria-label', name);
-  }
   button.setAttribute('aria-expanded', String(open));
   panel?.toggleAttribute('data-open', open);
   if (open) {

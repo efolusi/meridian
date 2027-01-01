@@ -34,6 +34,14 @@ describe('accent edges survive forced-colors mode', () => {
   });
 });
 
+// A menu row draws its highlight as a fill and its keyboard ring as a box-shadow, and forced colours drop both. The base rule covers
+// :focus-visible only; the row a menu focuses when the pointer opened it is not that. scripts/check_menu_focus.mjs measures it in Chromium.
+describe('the current menu row has an edge in forced colours', () => {
+  it.each([['DropdownMenu', 'dropdown'], ['ContextMenu', 'context']])('%s (Menubar draws DropdownMenu rows)', (name, part) => {
+    expect(forced(`components/overlay/${name}.jsx`)).toContain(`.ef-${part}-menu__item:is(:focus,[data-highlighted=true],[data-state=open]){outline:1px solid Highlight}`);
+  });
+});
+
 // The 2px focus outline is not restated here. Switch, Toolbar and Player set `outline:none` on :focus-visible and draw
 // the focus ring as a box-shadow, which forced colours drop; the one rule in tokens/base.css draws a 2px Highlight
 // outline on every :focus-visible, !important, unlayered, so it beats those and the 1px edge outlines above. The

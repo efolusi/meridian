@@ -252,11 +252,16 @@ describe('IntegrationGrid filter', () => {
     document.body.append(host);
     const ui = <IntegrationGrid label="Integrations" items={ITEMS} groups={GROUPS} />;
     host.innerHTML = renderToString(ui);
-    await act(async () => hydrateRoot(host, ui));
+    let root;
+    await act(async () => {
+      root = hydrateRoot(host, ui);
+    });
     await act(async () => fireEvent.click(within(host).getByRole('radio', { name: /Caches/ })));
     expect(visibleNames(host)).toEqual(['Redis']);
     await act(async () => fireEvent.click(within(host).getByRole('radio', { name: /All/ })));
     expect(visibleNames(host)).toHaveLength(5);
+    // Testing Library unmounts only what it rendered: a root left mounted would take a glyph after the test has ended.
+    await act(async () => root.unmount());
     host.remove();
   });
 

@@ -135,7 +135,11 @@ PAIRS = [
      "FileTypeIcon labels on fixed dark fills"),
     ("--brand-950", ["--brand-500", "--sand-500"], 4.5, "FileTypeIcon ink label on fixed light fills"),
     ("--text-inverse", ["--surface-inverse"], 4.5, "Toast text"),
+    # --surface-brand only: it is a light band in light, so this ink is dark there. A ground that is dark in both themes takes the media inks.
     ("--text-on-brand-muted", ["--surface-brand"], 4.5, "muted text on the brand surface"),
+    ("--text-on-media", ["--brand-950"], 4.5, "text on the fixed dark brand panel"),
+    ("--text-on-media-muted", ["--brand-950"], 4.5, "muted text on the fixed dark brand panel: the auth and marketing starters"),
+    ("--brand-50", ["--brand-950"], 4.5, "PaymentCard, and the headline of the auth and marketing starters"),
     # The code surface is fixed dark in both themes, so are these inks.
     ("--text-code", ["--surface-code"], 4.5, "code text"),
     ("--code-ink", ["--surface-code"], 4.5, "terminal output"),
@@ -242,6 +246,11 @@ TERMINAL_QUIET_PAIRS = [
     ("--focus-ring-color", ["--surface-sunken"], 3.0, "Terminal quiet focus outline"),
 ]
 
+# A word in the accent colour: the accent word of a heading, a current entry of a table of contents. Measured in all four modes.
+ACCENT_TEXT_PAIRS = [
+    ("--accent-text", SURFACES, 4.5, "accent-coloured words"),
+]
+
 # Light chart slots 3 (green) and 5 (pink) sit near 2.7:1. Darkening them would
 # break the palette's lightness band and colour-blind separation, so these marks
 # never carry identity alone: DonutChart always renders a text legend with values
@@ -291,10 +300,10 @@ failures, unresolved, stale, tolerated, checked = [], [], [], [], 0
 increased_light = {**light, **increased("light")}
 increased_dark = {**dark, **increased("dark")}
 for theme, table, fallback, pairs in (
-    ("light", light, None, PAIRS + EDGE_PAIRS + BADGE_PAIRS + TERMINAL_QUIET_PAIRS + INTEGRATION_PAIRS),
-    ("dark", dark, light, PAIRS + EDGE_PAIRS + BADGE_PAIRS + TERMINAL_QUIET_PAIRS + INTEGRATION_PAIRS),
-    ("increased", increased_light, None, EDGE_PAIRS + BADGE_PAIRS + TERMINAL_QUIET_PAIRS + INTEGRATION_PAIRS),
-    ("increased-dark", increased_dark, light, EDGE_PAIRS + BADGE_PAIRS + TERMINAL_QUIET_PAIRS + INTEGRATION_PAIRS),
+    ("light", light, None, PAIRS + EDGE_PAIRS + BADGE_PAIRS + TERMINAL_QUIET_PAIRS + INTEGRATION_PAIRS + ACCENT_TEXT_PAIRS),
+    ("dark", dark, light, PAIRS + EDGE_PAIRS + BADGE_PAIRS + TERMINAL_QUIET_PAIRS + INTEGRATION_PAIRS + ACCENT_TEXT_PAIRS),
+    ("increased", increased_light, None, EDGE_PAIRS + BADGE_PAIRS + TERMINAL_QUIET_PAIRS + INTEGRATION_PAIRS + ACCENT_TEXT_PAIRS),
+    ("increased-dark", increased_dark, light, EDGE_PAIRS + BADGE_PAIRS + TERMINAL_QUIET_PAIRS + INTEGRATION_PAIRS + ACCENT_TEXT_PAIRS),
 ):
     for fg_tok, bg_toks, minimum, label in pairs:
         fg_raw = resolve(fg_tok, table, fallback)

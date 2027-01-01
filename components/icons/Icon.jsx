@@ -4,6 +4,8 @@ const _cache = {};
 // One request per glyph: instances mounting together share the in-flight fetch.
 const _inflight = {};
 function base(){
+  // A retry can run after the page it was for is gone (a test environment that was torn down).
+  if (typeof window === 'undefined') return '';
   if (window.__efBase !== undefined) return window.__efBase;
   const s = [...document.querySelectorAll('script')].find(el => el.src && el.src.includes('_ds_bundle.js'));
   window.__efBase = s ? s.src.slice(0, s.src.indexOf('_ds_bundle.js')) : '';
@@ -84,7 +86,8 @@ export function Icon({ name, size = 16, strokeWidth = 1.5, title, className, sty
         .catch(() => '')
         .finally(() => { delete _inflight[name]; });
     }
-    _inflight[name].then(t => { if (live) setSvg(t); });
+    // React reads window when it schedules the update, so a glyph that arrives after the page is gone is dropped.
+    _inflight[name].then(t => { if (live && typeof window !== 'undefined') setSvg(t); });
     return () => { live = false; };
   }, [name, glyph]);
   const html = svg
