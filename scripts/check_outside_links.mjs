@@ -10,7 +10,8 @@
 //   - an outside link (http or https, another host) has no target="_blank", no rel="noopener" (or "noreferrer", which includes it), or
 //     no words for the new tab in its accessible name, in the language of the link ("new tab", or "tab baru" inside lang="id");
 //   - an inside link (the same host, mailto:, tel:, another scheme) opens a new tab;
-//   - a page does not load, no page has a link, or there are more pages than --max: a check that saw less than the site is no pass.
+//   - a page does not load, a start address shows no link, or there are more pages than --max: a check that saw less than the site is
+//     no pass. An address that ends like a file is not opened; the result names it, because /docs/node.js can be a page.
 // A link with `download` may do either. --site names the hosts that are the site itself, when it runs on a local or a preview address.
 // --same-tab names other hosts that stay in the tab, next to my.efolusi.com, whose sign-in returns.
 // The exit code is 0 when every link is right, 1 when one is wrong, 2 on a usage error. A site pins the copy it runs to a Meridian tag
@@ -80,25 +81,31 @@ export function judgeLinks(links, { hosts, sameTab = [] }) {
   return failures;
 }
 
-/** The pages of the site a page links to, without their anchors. Files (a picture, an archive, a feed) are not pages. */
-export function pagesOf(links, hosts) {
-  const pages = new Set();
+const likeFile = (address) => /\.(?!html?$)[a-z][a-z0-9]{1,8}$/i.test(new URL(address).pathname);
+
+/** The addresses inside the site a page links to, without their anchors: its pages, and those that end like a file. */
+function insideOf(links, hosts) {
+  const found = new Set();
   for (const link of links) {
     const url = parse(link.href);
     if (link.download || !isWeb(url) || !hosts.includes(url.host)) continue;
-    if (/\.(?!html?$)[a-z][a-z0-9]{1,8}$/i.test(url.pathname)) continue;
     url.hash = '';
-    pages.add(url.href);
+    found.add(url.href);
   }
-  return [...pages];
+  return [...found];
 }
 
-/** Reads every page from `starts` on, with a Playwright page. Returns { pages, links, failures }. */
+/** The pages of the site a page links to, without their anchors. Files (a picture, an archive, a feed) are not pages. */
+export const pagesOf = (links, hosts) => insideOf(links, hosts).filter((address) => !likeFile(address));
+
+/** Reads every page from `starts` on, with a Playwright page. Returns { pages, links, files, failures }. */
 export async function checkOutsideLinks(page, starts, { site = [], sameTab = [], max = 200 } = {}) {
   const hosts = [...new Set([...starts.map((s) => new URL(s).host), ...site])];
   const served = new Set(starts.map((s) => new URL(s).host));
   const queue = starts.map((s) => new URL(s).href);
+  const first = new Set(queue);
   const seen = new Set(queue);
+  const files = new Set();
   const failures = [];
   let pages = 0;
   let count = 0;
@@ -118,15 +125,19 @@ export async function checkOutsideLinks(page, starts, { site = [], sameTab = [],
     await page.waitForTimeout(300);
     const links = await page.evaluate(readLinks);
     count += links.length;
+    if (!links.length && first.has(address)) failures.push(`${address}: no link was found`);
     for (const failure of judgeLinks(links, { hosts, sameTab })) failures.push(`${address}: ${failure}`);
-    for (const next of pagesOf(links, [...served]))
-      if (!seen.has(next)) {
-        seen.add(next);
-        queue.push(next);
+    for (const next of insideOf(links, [...served])) {
+      if (seen.has(next)) continue;
+      if (likeFile(next)) {
+        files.add(next);
+        continue;
       }
+      seen.add(next);
+      queue.push(next);
+    }
   }
-  if (!count) failures.push('no link was found on any page');
-  return { pages, links: count, failures };
+  return { pages, links: count, files: [...files], failures };
 }
 
 const main = async () => {
@@ -158,7 +169,8 @@ const main = async () => {
   } finally {
     await browser.close();
   }
-  const { pages, links, failures } = result;
+  const { pages, links, files, failures } = result;
+  if (files.length) console.log(`outside links: not opened, they end like a file: ${files.join(', ')}`);
   if (failures.length) {
     console.error(`outside links: FAIL, ${failures.length} on ${pages} page(s)`);
     for (const failure of failures) console.error(`  - ${failure}`);

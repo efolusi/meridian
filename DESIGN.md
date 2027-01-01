@@ -201,7 +201,7 @@ Which component for loading, empty, error and destructive moments: [guidelines/p
 
 **Motion:** `--dur-fast` 120ms, `--dur-base` 200ms, `--dur-slow` 250ms; `--dur-modal` 400ms only for a modal, drawer or panel arriving; `--dur-loop` and `--dur-loop-slow` for loops. `--ease-enter` for enters, exits and state changes; `--ease-emphasised` only on the Switch thumb (`tests/md125-ease-emphasised.test.mjs` fails any other use). Under `prefers-reduced-motion` travel and scale turn off and the longer durations fall to `--dur-fast` (checks: `scripts/check_motion.mjs`, `scripts/check_reduced_motion.mjs`).
 
-**Links that leave the site** open a new tab, with `rel="noopener"` and spoken words that say so; links inside the site, `mailto:`, `tel:` and downloads stay in the tab. One function decides it from the address for every part that draws a site link; the table is in [Link](components/display/Link.prompt.md) (checks: `tests/outside-links.test.jsx`, and `scripts/check_outside_links.mjs` for a site's own pages).
+**Links that leave the site** open a new tab, with `rel="noopener"` and spoken words that say so; links inside the site, `mailto:`, `tel:` and downloads stay in the tab. `SiteHeader`, `SiteHeaderTools`, `SiteFooter`, `LegalDocument`, `FeatureCard`, `IntegrationGrid` and `Link` decide it from the address, through one function; the other parts open what they are told to. The table is in [Link](components/display/Link.prompt.md) (checks: `tests/outside-links.test.jsx`, and `scripts/check_outside_links.mjs` for a site's own pages).
 
 **Icons:** the curated Lucide set in `assets/icons/`, drawn by the `Icon` component. 16px inline, 20px in navigation and lists, 24px for features. No icon font, no emoji.
 

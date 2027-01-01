@@ -2427,7 +2427,7 @@ export declare const KbdGroup: React.ForwardRefExoticComponent<KbdGroupProps & R
 
 Group: display · Source: /components/display/Link.jsx · Exports: Link
 
-Styled anchor, underlined so a link in running text is not marked by colour alone (the link colour is 2.43:1 against body ink in light, 1.88:1 in dark). `external` adds ↗ + new tab; `standalone` makes a semibold CTA with → and drops the underline, because it sits alone. `variant="quiet"` is for navigation and footers, never running text: it is plain at rest and underlined on hover and keyboard focus.
+Styled anchor, underlined so a link in running text is not marked by colour alone (the link colour is 2.43:1 against body ink in light, 1.88:1 in dark). `external` opens a new tab and adds ↗; `standalone` makes a semibold CTA with → and drops the underline, because it sits alone. `variant="quiet"` is for navigation and footers, never running text: it is plain at rest and underlined on hover and keyboard focus.
 
 ```jsx
 <Link href="/docs">the docs</Link>
@@ -2436,20 +2436,54 @@ Styled anchor, underlined so a link in running text is not marked by colour alon
 <Link variant="quiet" href="/terms">Terms</Link>
 ```
 
+## Links that leave the site
+
+Leave `external` out and the address decides. SiteHeader, SiteHeaderTools, SiteFooter, LegalDocument, FeatureCard and IntegrationGrid decide the same way, in one shared function.
+
+| Address | What happens |
+|---|---|
+| http or https on another host: GitHub, another company, another product's site | A new tab, with `rel="noopener"` and "(opens in a new tab)" after the name, for a screen reader only ("(membuka di tab baru)" on an Indonesian page) |
+| The same host, a relative path, `#anchor`, `mailto:`, `tel:` | Stays in the tab |
+| A `download` link | Stays in the tab |
+| `my.efolusi.com`, the account | Stays in the tab: its sign-in flow returns |
+
+- `external={false}` keeps a link in the tab, such as a sign-in elsewhere that returns. `external` opens a new tab and draws the ↗ mark.
+- Write links inside the site as relative addresses. The server does not know the site's host, so in static HTML a full address on your own host counts as another site.
+- The words follow `lang` on the link, then `lang` on `<html>`.
+- A router's link goes in `linkComponent`; a link that opens a new tab stays a plain `<a>`.
+- `Button href` does not decide. For a button to another site, give it a `Link` with `variant="plain"`, which has no look of its own:
+
+```jsx
+<Button asChild variant="secondary"><Link variant="plain" href="https://github.com/efolusi/meridian">View on GitHub</Link></Button>
+```
+
+### Check a site's links
+
+`scripts/check_outside_links.mjs` opens a site's pages, follows the links inside it, and fails on an outside link without the new tab, `rel="noopener"` or the spoken words, and on an inside link that opens a new tab. Run it in the site's own CI with a copy pinned to a Meridian tag:
+
+```sh
+git clone --depth 1 --branch v<tag> https://github.com/efolusi/meridian && cp meridian/scripts/check_outside_links.mjs meridian/scripts/chrome_launch.mjs .
+node check_outside_links.mjs http://localhost:3000/en http://localhost:3000/id --site site.example
+```
+
+It needs `playwright` with Chromium installed. `--site` names the hosts that are the site itself, for a run against a local or preview address; `--same-tab` names other hosts that stay in the tab, next to `my.efolusi.com`; `--max` changes how many pages it opens (200). The exit code is 0 on a pass, 1 on a failure and 2 on a usage error.
+
 ```ts
 import type { IconSource } from '../icons/Icon.jsx';
 export interface LinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
-  /** Opens in new tab + trailing ↗ */
+  /** Left out, the address decides: http or https on another host opens a new tab (`rel="noopener"`, and "(opens in a new tab)" or "(membuka di tab baru)" for a screen reader); the same host, a relative path, an anchor, `mailto:`, `tel:`, a `download` link and the sign-in at my.efolusi.com stay in the tab. `true` opens a new tab and draws a trailing ↗; `false` stays. @default decided from `href` */
   external?: boolean;
   /** Leading Lucide icon */
   icon?: IconSource;
-  /** 'quiet' is secondary text, plain at rest and underlined on hover and focus: for navigation and footers, never running text @default 'default' */
-  variant?: 'default' | 'quiet';
+  /** 'quiet' is secondary text, plain at rest and underlined on hover and focus: for navigation and footers, never running text; 'plain' has no look of its own, for a link another part styles, such as `<Button asChild>` @default 'default' */
+  variant?: 'default' | 'quiet' | 'plain';
   /** Semibold + trailing → for standalone CTAs */
   standalone?: boolean;
+  /** Your router's `Link`, for a link inside the site, so it keeps client navigation. A link that opens a new tab is always a plain `<a>`. @default 'a' */
+  linkComponent?: React.ElementType;
   children?: React.ReactNode;
 }
-export declare function Link(props: LinkProps): React.JSX.Element;
+export declare const Link: React.ForwardRefExoticComponent<LinkProps & React.RefAttributes<HTMLAnchorElement>>;
 ```
 
 #### Resizable
@@ -4370,8 +4404,10 @@ export interface FeatureGridProps extends React.HTMLAttributes<HTMLDivElement> {
 export declare const FeatureGrid: React.ForwardRefExoticComponent<FeatureGridProps & React.RefAttributes<HTMLDivElement>>;
 
 export interface FeatureCardProps extends Omit<React.HTMLAttributes<HTMLElement>, 'title'> {
-  /** Makes the whole card a link. */
+  /** Makes the whole card a link. An address on another site opens a new tab and says so to a screen reader. */
   href?: string;
+  /** Overrules that decision: `true` opens a new tab, `false` stays in the tab. @default decided from `href` */
+  external?: boolean;
   /** Icon: a glyph or a Lucide name shown in the card's top corner. */
   icon?: IconSource;
   /** The card title. */
@@ -4668,8 +4704,10 @@ export interface IntegrationItem {
   state?: 'available' | 'soon';
   /** `dashed` draws the tile's edge dashed: for a tile that stands for more than one thing, such as "More job boards". */
   edge?: 'dashed';
-  /** Makes the whole item one link, such as its docs page. */
+  /** Makes the whole item one link, such as its docs page. An address on another site opens a new tab and says so to a screen reader. */
   href?: string;
+  /** Overrules that decision: `true` opens a new tab, `false` stays in the tab. @default decided from `href` */
+  external?: boolean;
 }
 
 export interface IntegrationGroup {
@@ -4825,7 +4863,7 @@ Group: marketing · Source: /components/marketing/LegalDocument.jsx · Exports: 
 
 # LegalDocument
 
-The body of a terms or privacy page. Keep the copy in your dictionaries as plain strings: `[label](href)` makes a link and `**text**` makes it strong; nothing else is read and nothing renders as HTML. `{lang}` in an href becomes the page language, so one dictionary entry serves both. Only http, https, mailto and in-site links render as links.
+The body of a terms or privacy page. Keep the copy in your dictionaries as plain strings: `[label](href)` makes a link and `**text**` makes it strong; nothing else is read and nothing renders as HTML. `{lang}` in an href becomes the page language, so one dictionary entry serves both. Only http, https, mailto and in-site links render as links. A link to another site opens a new tab and says so to screen readers, in the document's `lang`.
 
 Each section id is a stable link target that other pages point at (`/terms#refunds`). Give `contentsLabel` for the contents list. The component renders an `<article>`; the page keeps its own `<main>`.
 
@@ -4851,7 +4889,7 @@ export interface LegalDocumentProps extends Omit<React.HTMLAttributes<HTMLElemen
   /** Name of the contents list; the list shows only when this is given. */
   contentsLabel?: string;
   backLink?: { label: React.ReactNode; href: string };
-  /** Replaces "{lang}" in link hrefs. */
+  /** Replaces "{lang}" in link hrefs, and picks the language of the hidden "(opens in a new tab)"; without it the page's `lang` does. */
   lang?: string;
 }
 /** The shared body of a terms or privacy page, as an <article>; the page keeps its own <main>. */
@@ -5037,11 +5075,11 @@ Group: marketing · Source: /components/marketing/SiteFooter.jsx · Exports: Sit
 
 # SiteFooter
 
-The footer of every Efolusi product page: the brand and a one-line tagline, social icon links, as many link columns as the site really has, and a bottom row: the copyright, the legal links and the language switch. Each column is a small `nav` named by its heading. Links to other sites open in a new tab and say so to screen readers (`lang="id"` for the Indonesian wording).
+The footer of every Efolusi product page: the brand and a one-line tagline, social icon links, as many link columns as the site really has, and a bottom row: the copyright, the legal links and the language switch. Each column is a small `nav` named by its heading. A link to another site opens a new tab and says so to screen readers (`lang="id"` for the Indonesian wording); the address decides, as [Link](../display/Link.prompt.md) says, and `external` on a link overrules it.
 
 The bottom row is `© {year} {name}`, then the `legal` links (terms, privacy notice and others, a `nav` named "Legal"), then the `languageSwitch` slot (a `LanguageSwitch`), then `bottom` for anything else. Never type the year: `year` is read from `new Date().getFullYear()` at render. Pass `year` only to pin it (tests, a server render that must match the browser across New Year). `since` makes a range, `{since} to {year}` (`{since} sampai {year}` with `lang="id"`), when it is before the year. A legal link is 24px tall at least at a fine pointer and 44px at a coarse pointer.
 
-A client-routed site passes its router's link as `linkComponent` (`import Link from 'next/link'`): the brand link, the column links and the legal links then keep client navigation. A link to another site (`external`, or an `http(s)` address) and the social icons stay plain `<a>` elements, because they open a new tab. Without the prop every link is a plain `<a>`, as before.
+A client-routed site passes its router's link as `linkComponent` (`import Link from 'next/link'`): the brand link, the column links and the legal links then keep client navigation. A link that opens a new tab stays a plain `<a>` element. Without the prop every link is a plain `<a>`, as before.
 
 ```jsx
 <SiteFooter
@@ -5062,7 +5100,7 @@ export interface SiteFooterLink {
   label: React.ReactNode;
   /** Only https, http, mailto, tel and a relative path are used (any letter case, spaces around are trimmed); any other scheme, such as `javascript:` or `data:`, draws the link without an address. The same rule holds for `socials`. */
   href: string;
-  /** Opens in a new tab with a hidden "(opens in a new tab)". @default true for http(s) links */
+  /** Left out, the address decides: another site opens a new tab, with a hidden "(opens in a new tab)". `true` opens a new tab, `false` stays in the tab. @default decided from `href` */
   external?: boolean;
 }
 export interface SiteFooterProps extends React.HTMLAttributes<HTMLElement> {
@@ -5084,7 +5122,7 @@ export interface SiteFooterProps extends React.HTMLAttributes<HTMLElement> {
   legal?: SiteFooterLink[];
   /** The language slot of the bottom row: give it a `LanguageSwitch`. */
   languageSwitch?: React.ReactNode;
-  /** The component that draws the brand link, the column links and the legal links: pass your router's `Link` so a client-routed site keeps client navigation. Links to another site (`external`, or an `http(s)` address) and the social icons stay plain `<a>` elements, and so does the `languageSwitch`. Without it every link is a plain `<a>`. @default 'a' */
+  /** The component that draws the brand link, the column links and the legal links: pass your router's `Link` so a client-routed site keeps client navigation. A link that opens a new tab stays a plain `<a>`, and so does the `languageSwitch`. Without it every link is a plain `<a>`. @default 'a' */
   linkComponent?: React.ElementType<SiteLinkProps>;
   /** The rest of the bottom row after the copyright, the legal links and the language switch: a made-in line. */
   bottom?: React.ReactNode;
@@ -5105,15 +5143,15 @@ Group: marketing · Source: /components/marketing/SiteHeader.jsx · Exports: Sit
 
 The header of every Efolusi product page. It is 76px high above the fold and 64px below it, its 1px bottom edge included. It brings the skip link (shown on focus below the bar, so it covers nothing of it), the brand, the primary links, the header tools (`tools`) and a phone menu at the fold (859px by default) and below.
 
-`tools` is data, not markup, so every site draws the same controls in the same order at the same size: a boxed language button (a globe and the code of the language it switches to, ID or EN; the language's full name is its tooltip and, with the code after it, its accessible name), a boxed theme button (its icon is the theme a press switches to, a moon on a light page and a sun on a dark one, and its name and tooltip say that action, such as "Switch to dark theme"; both faces are in the markup and CSS on `<html data-theme>` shows the right one, so it is right in the first painted frame and with script off), GitHub as an icon-only boxed button (name and tooltip "GitHub"), an optional account action such as Sign in (a secondary button), then the site's one primary action. Each control is 44px high with a 1px `--border-control` edge; the language, theme and GitHub tooltips show on hover and on keyboard focus. The theme button is always there; leave out `language` on a site in one language, `github` on a site without a repository and `account` on a site without accounts; `account` does not need `github`. On a first visit the theme button follows the device's setting (`prefers-color-scheme`) until the visitor presses it. The bar is 76px high above the fold (the 44px tools with 16px above and below) and 64px below it, with a 1px bottom edge always shown (77px and 65px in all, as the live product headers measure). Its content is as wide as the live headers' container: at most 1200px, centred, with a 16px gutter on each side; a site sets its own with `--ef-site-header-max` and `--ef-site-header-gutter` on `.ef-site-header`. The wordmark stands 32px clear of the links beside it. The brand keeps one look at every width, by default 22px, weight 600, line height 1, letter spacing `--tracking-display` (-0.025em), 10px between the mark and the word. A site with another look sets it on `.ef-site-header` in its own stylesheet, so a strict `style-src` holds: `--ef-site-header-brand-size`, `--ef-site-header-brand-weight`, `--ef-site-header-brand-tracking` and `--ef-site-header-brand-gap` (Cops: `23px`, `650`, `-0.03em`, `10px`).
+`tools` is data, not markup, so every site draws the same controls in the same order at the same size: a boxed language button (a globe and the code of the language it switches to, ID or EN; the language's full name is its tooltip and, with the code after it, its accessible name), a boxed theme button (its icon is the theme a press switches to, a moon on a light page and a sun on a dark one, and its name and tooltip say that action, such as "Switch to dark theme"; both faces are in the markup and CSS on `<html data-theme>` shows the right one, so it is right in the first painted frame and with script off), GitHub as an icon-only boxed button (tooltip "GitHub"; it opens a new tab and its name says so), an optional account action such as Sign in (a secondary button), then the site's one primary action. Each control is 44px high with a 1px `--border-control` edge; the language, theme and GitHub tooltips show on hover and on keyboard focus. The theme button is always there; leave out `language` on a site in one language, `github` on a site without a repository and `account` on a site without accounts; `account` does not need `github`. On a first visit the theme button follows the device's setting (`prefers-color-scheme`) until the visitor presses it. The bar is 76px high above the fold (the 44px tools with 16px above and below) and 64px below it, with a 1px bottom edge always shown (77px and 65px in all, as the live product headers measure). Its content is as wide as the live headers' container: at most 1200px, centred, with a 16px gutter on each side; a site sets its own with `--ef-site-header-max` and `--ef-site-header-gutter` on `.ef-site-header`. The wordmark stands 32px clear of the links beside it. The brand keeps one look at every width, by default 22px, weight 600, line height 1, letter spacing `--tracking-display` (-0.025em), 10px between the mark and the word. A site with another look sets it on `.ef-site-header` in its own stylesheet, so a strict `style-src` holds: `--ef-site-header-brand-size`, `--ef-site-header-brand-weight`, `--ef-site-header-brand-tracking` and `--ef-site-header-brand-gap` (Cops: `23px`, `650`, `-0.03em`, `10px`).
 
-Below the fold (859px and below by default, the switch width of the live Cops, Zoyya and Serv headers; a site with another live switch width passes `fold={868}` Toolips, `{872}` Cuwan, `{899}` Komando, `{911}` Kongkow or `{1080}` Trady and links `site-header-folds/<N>.css` beside its styles: each fold is a static file only that site loads, so a strict `style-src` holds and no site ships another's rules; another value falls back to 859 with a warning) the bar holds the brand and the menu button. The open menu lies over the page under the bar and moves nothing: a scrim (`--overlay-scrim`) dims the page below it, the page behind it does not scroll and keeps its scroll position, and a tap on the scrim, Escape, the menu button (its icon turns into an X; its name stays "Menu" and `aria-expanded` says open or closed, so a screen reader says the state once) or choosing a link closes it. Focus goes into the menu when it opens, on the first link, and back to the menu button when it closes; the first link shows its ring only after a keyboard open (Enter or Space), not after a tap or a click. The menu rows are plain text with a divider under each, with no ground and no corner at rest; a focused row's ring takes the `--radius-md` corner (16px) and sits inside the panel's padding. The menu and close icons draw a stroke of 2, as the live headers do; a site sets its own with `--ef-site-header-menu-stroke` (Toolips: `1.5`). The desktop links, and the current link's sunken ground, take the header standard's corner, `--radius-md` (16px); a site sets its own with `--ef-site-header-link-radius` on `.ef-site-header`. The menu is a navigation named "Menu" (`labels.panel`), not a dialog: Tab can leave it, and tabbing into the page closes it.
+Below the fold (859px and below by default, the switch width of the live Cops, Zoyya and Serv headers; a site with another live switch width passes `fold={868}` Toolips, `{872}` Cuwan, `{899}` Komando, `{911}` Kongkow or `{1080}` Trady and links `site-header-folds/<N>.css` beside its styles: each fold is a static file only that site loads, so a strict `style-src` holds and no site ships another's rules; another value falls back to 859 with a warning) the bar holds the brand and the menu button. The open menu lies over the page under the bar and moves nothing: a scrim (`--overlay-scrim`) dims the page below it, the page behind it does not scroll and keeps its scroll position, and a tap on the scrim, Escape, the menu button (its icon turns into an X; its name stays "Menu" and `aria-expanded` says open or closed, so a screen reader says the state once) or choosing a link closes it. Focus goes into the menu when it opens, on the first link, and back to the menu button when it closes; the first link shows its ring only after a keyboard open (Enter or Space), not after a tap or a click. The menu rows are plain text with a divider under each, with no ground and no corner at rest; a focused row's ring takes the `--radius-md` corner (16px) and sits inside the panel's padding. The rows, the buttons and the tools of the menu start and end where the bar's content does, at every width and fold: the menu reads the same `--ef-site-header-gutter` and `--ef-site-header-max` as the bar. The panel and the scrim fade in over `--dur-slow` (250 ms) and the menu icon cross-fades to the X over `--dur-fast`; `aria-expanded` and the focus change at once, closing is at once, and under `prefers-reduced-motion` nothing fades. The menu and close icons draw a stroke of 2, as the live headers do; a site sets its own with `--ef-site-header-menu-stroke` (Toolips: `1.5`). The desktop links, and the current link's sunken ground, take the header standard's corner, `--radius-md` (16px); a site sets its own with `--ef-site-header-link-radius` on `.ef-site-header`. The menu is a navigation named "Menu" (`labels.panel`), not a dialog: Tab can leave it, and tabbing into the page closes it.
 
-The menu shows, top to bottom: the `links` as plain rows at least 52px high, 17px text, a divider under each, the current page in semibold (`aria-current`) with no bar or ground; the primary action as a full-width large button, and the account action under it, also full width; then the language, theme and GitHub buttons in one row, the same boxed buttons as in the bar, their tooltips opening from the start edge so they stay on screen. The two actions are stacked, not side by side: at 320px two labels such as "Hubungi kami" and "Masuk" do not share a row at the 44px minimum without wrapping, and the primary comes first in reading order, as it is the main action. The theme button keeps the menu open; the language button, GitHub and the two actions close it. Set `lang="id"` for the Indonesian labels; `labels` overrides `menu`, `skip`, `nav`, `panel` and `on`. A link that leaves the site passes `offsite: 'GitHub'`: its text stays and its name becomes "Docs, on GitHub".
+The menu shows, top to bottom: the `links` as plain rows at least 52px high, 17px text, a divider under each, the current page in semibold (`aria-current`) with no bar or ground; the primary action as a full-width large button, and the account action under it, also full width; then the language, theme and GitHub buttons in one row, the same boxed buttons as in the bar, their tooltips opening from the start edge so they stay on screen. The two actions are stacked, not side by side: at 320px two labels such as "Hubungi kami" and "Masuk" do not share a row at the 44px minimum without wrapping, and the primary comes first in reading order, as it is the main action. The theme button keeps the menu open; the language button, GitHub and the two actions close it. Set `lang="id"` for the Indonesian labels; `labels` overrides `menu`, `skip`, `nav`, `panel` and `on`. A link to another site opens a new tab, with `rel="noopener"` and "(opens in a new tab)" in its accessible name; the address decides, the same way for the links, GitHub and the two actions, as [Link](../display/Link.prompt.md) says. `external: false` on a link or an action keeps it in the tab. A link that leaves the site also passes `offsite: 'GitHub'`: its text stays and its name becomes "Docs, on GitHub (opens in a new tab)".
 
 Meridian fetches nothing. Mark the page you are on with `current`, give every link a real destination, and point `skipHref` at the page's `<main id>`.
 
-A client-routed site (Next.js, React Router) passes its router's link as `linkComponent`, so the brand link, the navigation links and the two actions, in the bar and in the phone menu, keep client navigation: `<SiteHeader linkComponent={Link} … />` with `import Link from 'next/link'`. It receives the props of an `<a>` (`href`, `className`, `aria-current`, `aria-label`, `children`) and renders the `<a>`. Without it every link is a plain `<a>`. The skip link, the language button and GitHub are not drawn by it: the skip link is a hash jump, a language change loads the page in the other language, and GitHub is another site.
+A client-routed site (Next.js, React Router) passes its router's link as `linkComponent`, so the brand link, the navigation links and the two actions, in the bar and in the phone menu, keep client navigation: `<SiteHeader linkComponent={Link} … />` with `import Link from 'next/link'`. It receives the props of an `<a>` (`href`, `className`, `aria-current`, `aria-label`, `children`) and renders the `<a>`. Without it every link is a plain `<a>`. The skip link, the language button and GitHub are not drawn by it: the skip link is a hash jump, a language change loads the page in the other language, and GitHub is another site. A link that opens a new tab is not drawn by it either: a router does not route it.
 
 ```jsx
 <SiteHeader
@@ -5128,7 +5166,7 @@ A client-routed site (Next.js, React Router) passes its router's link as `linkCo
 />
 ```
 
-The header renders on the server: `renderToStaticMarkup(<SiteHeader … />)` gives the whole bar and menu, so a site built to static HTML at build time needs nothing else. On a site without React, render that markup and load `browser/marketing.js` for the menu and the theme button: it does what the component does, with the same states (`aria-expanded`, `data-open` on the panel, focus). The scrim and the scroll lock are CSS and need nothing. The X needs nothing from the page: the button holds both glyphs and CSS shows the one that matches `aria-expanded`. The page lock is CSS `html:has(...)`: a browser without `:has` (Safari before 15.4, Firefox before 121) still opens and closes the menu but does not lock the page, and on iOS before 16 `overflow:hidden` on `html` does not stop touch scroll over the scrim. See [theming § Plain HTML sites](../../guidelines/theming.md#plain-html-sites).
+The header renders on the server: `renderToStaticMarkup(<SiteHeader … />)` gives the whole bar and menu, so a site built to static HTML at build time needs nothing else. On a site without React, render that markup and load `browser/marketing.js` for the menu and the theme button: it does what the component does, with the same states (`aria-expanded`, `data-open` on the panel, focus). The scrim and the scroll lock are CSS and need nothing. The X and both fades need nothing from the page: the button holds both glyphs, and CSS shows the one that matches `aria-expanded`. The page lock is CSS `html:has(...)`: a browser without `:has` (Safari before 15.4, Firefox before 121) still opens and closes the menu but does not lock the page, and on iOS before 16 `overflow:hidden` on `html` does not stop touch scroll over the scrim. See [theming § Plain HTML sites](../../guidelines/theming.md#plain-html-sites).
 
 A long primary label wraps inside the button instead of widening the page.
 
@@ -5170,8 +5208,10 @@ export interface SiteHeaderLink {
   href: string;
   /** Marks the page you are on (aria-current="page"). */
   current?: boolean;
-  /** Where a link that leaves the site goes, such as `'GitHub'`. The visible text stays and the accessible name adds the place: "Docs, on GitHub" ("Dokumentasi, di GitHub" with `lang="id"`). */
+  /** Where a link that leaves the site goes, such as `'GitHub'`. The visible text stays and the accessible name adds the place, before the words for the new tab: "Docs, on GitHub (opens in a new tab)" ("Dokumentasi, di GitHub (membuka di tab baru)" with `lang="id"`). */
   offsite?: string;
+  /** Left out, the address decides: another site opens a new tab and says so to a screen reader. `true` opens a new tab, `false` stays in the tab (a sign-in flow that returns). @default decided from `href` */
+  external?: boolean;
 }
 export interface SiteHeaderProps extends React.HTMLAttributes<HTMLElement> {
   /** The logo and name. Give `brandLabel` when the brand is an image only. */
@@ -5185,7 +5225,7 @@ export interface SiteHeaderProps extends React.HTMLAttributes<HTMLElement> {
   tools?: SiteHeaderToolsData;
   /** The width in px at and below which the phone bar shows: your live site's switch width. 859 (Cops, Zoyya, Serv) is in the component; 868 (Toolips), 872 (Cuwan), 899 (Komando), 911 (Kongkow) and 1080 (Trady) each need `site-header-folds/<N>.css` linked beside the page's styles. No `<style>` element is rendered, so a strict style-src holds. Another value falls back to 859 with a warning. @default 859 */
   fold?: 859 | 868 | 872 | 899 | 911 | 1080;
-  /** The component that draws the brand link and the navigation links, in the bar and in the phone menu: pass your router's `Link` so a client-routed site keeps client navigation. Without it they are plain `<a>` elements. It also draws the account and the primary action of `tools`. The skip link, the language button and GitHub stay plain `<a>`: a hash jump, a language change and an outside address need no router. @default 'a' */
+  /** The component that draws the brand link and the navigation links, in the bar and in the phone menu: pass your router's `Link` so a client-routed site keeps client navigation. Without it they are plain `<a>` elements. It also draws the account and the primary action of `tools`. The skip link, the language button and GitHub stay plain `<a>`: a hash jump, a language change and an outside address need no router. So does every link that opens a new tab. @default 'a' */
   linkComponent?: React.ElementType<SiteLinkProps>;
   /** Language of the built-in labels. @default 'en' */
   lang?: 'en' | 'id';
@@ -5208,7 +5248,7 @@ The tools of every Efolusi site header, in one order: the language button, the t
 
 - **Language**: a link styled as a boxed button, with a globe and the code of the language it switches to (`ID` on an English page, `EN` on an Indonesian one). Its tooltip is the language's full name in that language ("Bahasa Indonesia", "English"), and its accessible name is the visible code, then that name, with no parentheses ("ID, Bahasa Indonesia"), so a voice user can say "click ID". Do not put the code in parentheses: axe drops text in parentheses before its label-in-name check (WCAG 2.5.3), so the name would no longer hold the visible code. It carries `lang` and `hreflang`. It is never a plain text link.
 - **Theme**: a `ThemeToggle`, boxed, light or dark. Its icon is the theme a press switches to (a moon on a light page, a sun on a dark one), and its accessible name and its tooltip name that action ("Switch to dark theme"); it is right in the first painted frame and with script off. It needs no data and is always drawn. On a first visit it shows the device's setting (`prefers-color-scheme`) and follows it live, storing nothing, until the visitor presses it; from then on their choice holds.
-- **GitHub**: an icon-only boxed link, the same size as the theme button, named "GitHub" with the tooltip "GitHub". Leave out `github` on a site without a repository.
+- **GitHub**: an icon-only boxed link, the same size as the theme button, with the tooltip "GitHub". It opens a new tab, so its name is "GitHub (opens in a new tab)". Leave out `github` on a site without a repository.
 - **Account**: an optional action such as Sign in, a large secondary `Button` link just before the primary, sized to its content with the `--radius-md` corner. `account.icon` draws an icon before its label (`icon: 'log-in'`); without it there is none. It does not depend on `github`: a site without a repository may still pass it.
 - **Primary**: the site's one primary action, its download: a large filled `Button` link with a 20px download icon before the label ("Download" / "Unduh") and 16px side padding, with the `--radius-md` corner (16px) as the header standard says. `primary.icon` names another icon (`icon: 'code'`), or `null` draws none; the accessible name stays the label.
 
@@ -5244,12 +5284,14 @@ export interface SiteHeaderAction {
   href: string;
   /** The icon before the label, a Meridian icon name (such as `'code'` or `'log-in'`) or glyph, or `null` for none. @default the download icon on the primary action, none on the account action */
   icon?: string | { name: string; svg: string } | null;
+  /** Left out, the address decides: another site opens a new tab and says so to a screen reader. `true` opens a new tab, `false` stays in the tab (a sign-in flow that returns). @default decided from `href` */
+  external?: boolean;
 }
 /** The header tools as data. The theme button needs no data: it is always drawn. */
 export interface SiteHeaderToolsData {
   /** The language button: a globe and the code of the language it switches to. Leave it out on a site in one language. */
   language?: SiteHeaderLanguage;
-  /** The address of the site's repository: an icon-only GitHub button. Leave it out when the site has no repository. */
+  /** The address of the site's repository: an icon-only GitHub button that opens a new tab. Leave it out when the site has no repository. */
   github?: string;
   /** An account action, such as Sign in: a large secondary button just before the primary action. Optional, and independent of `github` (a site without a repository may still have one). */
   account?: SiteHeaderAction;
@@ -5262,7 +5304,7 @@ export interface SiteHeaderToolsProps extends SiteHeaderToolsData, React.HTMLAtt
   /** Your router's `Link`, for the account and the primary action. @default 'a' */
   linkComponent?: React.ElementType<SiteLinkProps>;
 }
-/** The header tools of every Efolusi site, in one order: a boxed language button (globe and the code it switches to; the language's full name as tooltip and, after the code, as accessible name), a boxed theme button (its tooltip names the action), an icon-only boxed GitHub button (name and tooltip "GitHub"), an optional account action (secondary) and the primary action. Every control is 44px high. `SiteHeader` draws it from its `tools`; use it alone only in a header that is not a `SiteHeader`. */
+/** The header tools of every Efolusi site, in one order: a boxed language button (globe and the code it switches to; the language's full name as tooltip and, after the code, as accessible name), a boxed theme button (its tooltip names the action), an icon-only boxed GitHub button (tooltip "GitHub", named "GitHub (opens in a new tab)"), an optional account action (secondary) and the primary action. Every control is 44px high. `SiteHeader` draws it from its `tools`; use it alone only in a header that is not a `SiteHeader`. */
 export declare const SiteHeaderTools: React.ForwardRefExoticComponent<
   SiteHeaderToolsProps & React.RefAttributes<HTMLDivElement>
 >;

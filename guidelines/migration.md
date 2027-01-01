@@ -40,6 +40,10 @@ The phone menu button was named "Open menu" when closed and "Close menu" when op
 - `rel` is `noopener` on `SiteFooter`, `LegalDocument` and `Link external`; it was `noopener noreferrer`, and `noreferrer` on `Link`. Pass `rel` on `Link` for another value.
 - In `SiteFooter`, a full address on the page's own host now stays in the tab, and a social link with a `mailto:` address no longer says it opens a new tab.
 - `Link` forwards its ref, and takes `linkComponent` and `variant="plain"`, which has no look of its own.
+- Remove your own words for the new tab, such as `aria-label="Docs (opens in a new tab)"` on `Link external`: the part adds them, so they would be read twice. With `aria-labelledby`, put the words in the element it names.
+- `linkComponent` of `SiteHeader` draws only links inside the site. A wrapper that counted clicks on outside links there no longer sees them.
+- Without `noreferrer`, the other site receives your page's origin as the referrer, as browsers do by default.
+- The spoken words are hidden from sight by `tokens/base.css` of this release. With an older copy they show on the page.
 
 **Mechanical fix.** No Guard rule. Run `scripts/check_outside_links.mjs` against the site: it lists every link that is wrong.
 

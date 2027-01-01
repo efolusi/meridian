@@ -233,7 +233,7 @@ describe('the site check', () => {
   });
 
   // A stand-in for a Playwright page: `site` maps an address to its links.
-  const walk = (site, options) => {
+  const walk = (site, options, starts = ['https://site.example/']) => {
     let at;
     const page = {
       goto: async (address) => {
@@ -245,7 +245,7 @@ describe('the site check', () => {
       evaluate: async () =>
         site[at].map((href) => ({ href, name: 'x', target: '', rel: '', download: false, lang: 'en' })),
     };
-    return checkOutsideLinks(page, ['https://site.example/'], options);
+    return checkOutsideLinks(page, starts, options);
   };
 
   it('walks every page once and names the page of a wrong link', async () => {
@@ -261,7 +261,29 @@ describe('the site check', () => {
     const site = { 'https://site.example/': ['https://site.example/gone'] };
     expect((await walk(site)).failures).toEqual([expect.stringContaining('did not load (404)')]);
     expect((await walk(site, { max: 1 })).failures).toEqual([expect.stringContaining('more than 1 pages')]);
-    expect((await walk({ 'https://site.example/': [] })).failures).toEqual(['no link was found on any page']);
+    expect((await walk({ 'https://site.example/': [] })).failures).toEqual([
+      'https://site.example/: no link was found',
+    ]);
+  });
+
+  it('fails a start page with no link also when another page has one, and lets a page behind it have none', async () => {
+    const empty = {
+      'https://site.example/': [],
+      'https://site.example/id': ['https://site.example/a'],
+      'https://site.example/a': [],
+    };
+    const { failures } = await walk(empty, {}, ['https://site.example/', 'https://site.example/id']);
+    expect(failures).toEqual(['https://site.example/: no link was found']);
+  });
+
+  it('names the addresses it did not open because they end like a file', async () => {
+    const result = await walk({
+      'https://site.example/': ['/docs/node.js', '/docs/node.js#top', '/a'].map(
+        (path) => `https://site.example${path}`,
+      ),
+      'https://site.example/a': [],
+    });
+    expect([result.pages, result.files, result.failures]).toEqual([2, ['https://site.example/docs/node.js'], []]);
   });
 });
 
