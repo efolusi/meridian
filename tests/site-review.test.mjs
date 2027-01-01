@@ -285,6 +285,20 @@ describe('README inventory', () => {
   })
 })
 
+describe('the header menu of the docs site', () => {
+  it('starts 32px after the wordmark: the gap of the bar, the margin and the padding of the menu', () => {
+    const css = read('site/site.css')
+    const margin = Number(/@media \(min-width:1221px\)\{\.site-nav\{margin-inline-start:(\d+)px\}\}/.exec(css)?.[1])
+    const padding = Number(/\.site-nav\{[^}]*padding:(\d+)px/.exec(css)?.[1])
+    const pages = readdirSync('site').filter((f) => f.endsWith('.dc.html'))
+    expect(pages.length).toBeGreaterThan(5)
+    for (const page of pages) {
+      const gap = Number(/<header class="site-top" style="[^"]*gap:(\d+)px/.exec(read(`site/${page}`))?.[1])
+      expect(gap + margin + padding, page).toBe(32)
+    }
+  })
+})
+
 describe('touch targets and frame tabs', () => {
   const css = read('site/site.css')
   const coarse = [...css.matchAll(/@media \(pointer: coarse\) \{([\s\S]*?)\n\}/g)].map((m) => m[1]).join('\n')

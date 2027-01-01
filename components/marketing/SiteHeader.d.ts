@@ -15,8 +15,10 @@ export interface SiteHeaderLink {
   href: string;
   /** Marks the page you are on (aria-current="page"). */
   current?: boolean;
-  /** Where a link that leaves the site goes, such as `'GitHub'`. The visible text stays and the accessible name adds the place: "Docs, on GitHub" ("Dokumentasi, di GitHub" with `lang="id"`). */
+  /** Where a link that leaves the site goes, such as `'GitHub'`. The visible text stays and the accessible name adds the place, before the words for the new tab: "Docs, on GitHub (opens in a new tab)" ("Dokumentasi, di GitHub (membuka di tab baru)" with `lang="id"`). */
   offsite?: string;
+  /** Left out, the address decides: another site opens a new tab and says so to a screen reader. `true` opens a new tab, `false` stays in the tab (a sign-in flow that returns). @default decided from `href` */
+  external?: boolean;
 }
 export interface SiteHeaderProps extends React.HTMLAttributes<HTMLElement> {
   /** The logo and name. Give `brandLabel` when the brand is an image only. */
@@ -30,7 +32,7 @@ export interface SiteHeaderProps extends React.HTMLAttributes<HTMLElement> {
   tools?: SiteHeaderToolsData;
   /** The width in px at and below which the phone bar shows: your live site's switch width. 859 (Cops, Zoyya, Serv) is in the component; 868 (Toolips), 872 (Cuwan), 899 (Komando), 911 (Kongkow) and 1080 (Trady) each need `site-header-folds/<N>.css` linked beside the page's styles. No `<style>` element is rendered, so a strict style-src holds. Another value falls back to 859 with a warning. @default 859 */
   fold?: 859 | 868 | 872 | 899 | 911 | 1080;
-  /** The component that draws the brand link and the navigation links, in the bar and in the phone menu: pass your router's `Link` so a client-routed site keeps client navigation. Without it they are plain `<a>` elements. It also draws the account and the primary action of `tools`. The skip link, the language button and GitHub stay plain `<a>`: a hash jump, a language change and an outside address need no router. @default 'a' */
+  /** The component that draws the brand link and the navigation links, in the bar and in the phone menu: pass your router's `Link` so a client-routed site keeps client navigation. Without it they are plain `<a>` elements. It also draws the account and the primary action of `tools`. The skip link, the language button and GitHub stay plain `<a>`: a hash jump, a language change and an outside address need no router. So does every link that opens a new tab. @default 'a' */
   linkComponent?: React.ElementType<SiteLinkProps>;
   /** Language of the built-in labels. @default 'en' */
   lang?: 'en' | 'id';

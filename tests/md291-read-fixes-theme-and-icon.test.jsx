@@ -36,9 +36,10 @@ describe('F4: one icon in React and in marketing.js', () => {
       'menu',
       'x',
     ]);
-    expect(css()).toContain('.ef-site-header__menu [data-icon="x"]{display:none}');
-    expect(css()).toContain('.ef-site-header__menu[aria-expanded="true"] [data-icon="menu"]{display:none}');
-    expect(css()).toContain('.ef-site-header__menu[aria-expanded="true"] [data-icon="x"]{display:inline-flex}');
+    // both stay drawn, so one can fade into the other; the opacity picks the one that shows
+    expect(css()).toContain('.ef-site-header__menu [data-icon="x"]{position:absolute;inset:0;margin:auto;opacity:0}');
+    expect(css()).toContain('.ef-site-header__menu[aria-expanded="true"] [data-icon="menu"]{opacity:0}');
+    expect(css()).toContain('.ef-site-header__menu[aria-expanded="true"] [data-icon="x"]{opacity:1}');
   });
 
   it('keeps the name React was given while marketing.js opens and closes the menu', () => {

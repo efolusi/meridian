@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss } from '../runtime/runtime.jsx';
+import { injectEfCss, renderLink, useLinkSite } from '../runtime/runtime.jsx';
 import { Icon } from '../icons/Icon.jsx';
 import { arrowRightGlyph } from '../runtime/glyphs.jsx';
 
@@ -56,21 +56,21 @@ export const FeatureGrid = React.forwardRef(function FeatureGrid({ className, ..
 });
 
 export const FeatureCard = React.forwardRef(function FeatureCard(
-  { href, icon, title, body, cta, badge, tone = 'default', as: Heading = 'h3', className, children, ...rest },
+  { href, external, icon, title, body, cta, badge, tone = 'default', as: Heading = 'h3', className, children, ...rest },
   ref,
 ) {
   injectEfCss('ef-css-feature', CSS);
-  const Root = href ? 'a' : 'div';
+  const site = useLinkSite(rest.lang);
   const iconNode = icon ? <span className="ef-feature-card__icon" aria-hidden="true"><Icon name={icon} size={22} /></span> : null;
-  return (
-    <Root
-      {...rest}
-      ref={ref}
-      href={href}
-      data-slot="feature-card"
-      data-tone={TONES.includes(tone) ? tone : undefined}
-      className={`ef-feature-card${className ? ` ${className}` : ''}`}
-    >
+  const root = {
+    ...rest,
+    ref,
+    'data-slot': 'feature-card',
+    'data-tone': TONES.includes(tone) ? tone : undefined,
+    className: `ef-feature-card${className ? ` ${className}` : ''}`,
+  };
+  const content = (
+    <>
       {badge ? (
         <div className="ef-feature-card__head">
           {iconNode}
@@ -83,6 +83,7 @@ export const FeatureCard = React.forwardRef(function FeatureCard(
       {body ? <p className="ef-feature-card__body">{body}</p> : null}
       {children}
       {cta ? <span className="ef-feature-card__cta">{cta}<Icon name={arrowRightGlyph} size={16} /></span> : null}
-    </Root>
+    </>
   );
+  return href ? renderLink(undefined, { ...root, site, external, href }, content) : <div {...root}>{content}</div>;
 });

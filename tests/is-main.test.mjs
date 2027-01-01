@@ -9,7 +9,7 @@ let root;
 beforeAll(() => {
   root = mkdtempSync(path.join(tmpdir(), 'meridian-is-main-'));
   mkdirSync(path.join(root, 'with a space'));
-  for (const file of ['check_phone_menu.mjs', 'chrome_launch.mjs', 'is_main.mjs'])
+  for (const file of ['check_outside_links.mjs', 'check_phone_menu.mjs', 'chrome_launch.mjs', 'is_main.mjs'])
     copyFileSync(`scripts/${file}`, path.join(root, 'with a space', file));
   writeFileSync(
     path.join(root, 'with a space', 'uses_helper.mjs'),
@@ -23,11 +23,14 @@ afterAll(() => rmSync(root, { recursive: true, force: true }));
 const run = (...file) => spawnSync(process.execPath, [path.join(root, ...file)], { encoding: 'utf8' });
 
 describe.each(['with a space', 'link'])('a script started from the folder "%s"', (folder) => {
-  it('check_phone_menu.mjs runs: without an address it stops with its usage line', () => {
-    const result = run(folder, 'check_phone_menu.mjs');
-    expect(result.stderr).toContain('usage: node check_phone_menu.mjs');
-    expect(result.status).toBe(2);
-  });
+  it.each(['check_outside_links.mjs', 'check_phone_menu.mjs'])(
+    '%s runs: without an address it stops with its usage line',
+    (file) => {
+      const result = run(folder, file);
+      expect(result.stderr).toContain(`usage: node ${file}`);
+      expect(result.status).toBe(2);
+    },
+  );
 
   it('isMain is true for the script and false for a module it imports', () => {
     expect(run(folder, 'uses_helper.mjs').stdout).toBe('ran\n');
@@ -43,5 +46,9 @@ it('no other script compares process.argv[1] itself', () => {
     .trim()
     .split('\n')
     .filter((file) => readFileSync(file, 'utf8').includes('process.argv[1]'));
-  expect(own.sort()).toEqual(['scripts/check_phone_menu.mjs', 'scripts/is_main.mjs']);
+  expect(own.sort()).toEqual([
+    'scripts/check_outside_links.mjs',
+    'scripts/check_phone_menu.mjs',
+    'scripts/is_main.mjs',
+  ]);
 });

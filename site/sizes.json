@@ -1,24 +1,24 @@
 {
   "totals": {
     "@efolusi/meridian": {
-      "bytes": 413978,
-      "gzip": 98382
+      "bytes": 414724,
+      "gzip": 98742
     },
     "icons/IconNames.js": {
       "bytes": 46319,
       "gzip": 7063
     },
     "dist/base.css": {
-      "bytes": 58997,
-      "gzip": 13846
+      "bytes": 59339,
+      "gzip": 14016
     },
     "dist/components.css": {
-      "bytes": 366515,
-      "gzip": 52966
+      "bytes": 367361,
+      "gzip": 53296
     },
     "_ds_bundle.js": {
-      "bytes": 1188745,
-      "gzip": 226058
+      "bytes": 1192867,
+      "gzip": 227784
     }
   },
   "modules": [
@@ -752,8 +752,8 @@
       "exports": [
         "Link"
       ],
-      "bytes": 3062,
-      "gzip": 1411,
+      "bytes": 3919,
+      "gzip": 1796,
       "css": 1057,
       "cssGzip": 439
     },
@@ -1357,8 +1357,8 @@
         "FeatureGrid",
         "FeatureCard"
       ],
-      "bytes": 3351,
-      "gzip": 1542,
+      "bytes": 4494,
+      "gzip": 2036,
       "css": 5371,
       "cssGzip": 1282
     },
@@ -1391,8 +1391,8 @@
       "exports": [
         "IntegrationGrid"
       ],
-      "bytes": 26641,
-      "gzip": 8045,
+      "bytes": 27756,
+      "gzip": 8491,
       "css": 41740,
       "cssGzip": 7907
     },
@@ -1413,8 +1413,8 @@
       "exports": [
         "LegalDocument"
       ],
-      "bytes": 2575,
-      "gzip": 1014,
+      "bytes": 3474,
+      "gzip": 1426,
       "css": 1924,
       "cssGzip": 667
     },
@@ -1460,8 +1460,8 @@
       ],
       "bytes": 1309,
       "gzip": 579,
-      "css": 5984,
-      "cssGzip": 1131
+      "css": 6005,
+      "cssGzip": 1142
     },
     {
       "module": "marketing/SiteFooter.js",
@@ -1469,10 +1469,10 @@
       "exports": [
         "SiteFooter"
       ],
-      "bytes": 3445,
-      "gzip": 1326,
-      "css": 3069,
-      "cssGzip": 868
+      "bytes": 4108,
+      "gzip": 1617,
+      "css": 2924,
+      "cssGzip": 803
     },
     {
       "module": "marketing/SiteHeader.js",
@@ -1480,10 +1480,10 @@
       "exports": [
         "SiteHeader"
       ],
-      "bytes": 21362,
-      "gzip": 7043,
-      "css": 27623,
-      "cssGzip": 6406
+      "bytes": 22446,
+      "gzip": 7485,
+      "css": 28593,
+      "cssGzip": 6705
     },
     {
       "module": "marketing/SiteHeaderTools.js",
@@ -1491,8 +1491,8 @@
       "exports": [
         "SiteHeaderTools"
       ],
-      "bytes": 14995,
-      "gzip": 5202,
+      "bytes": 15927,
+      "gzip": 5594,
       "css": 18292,
       "cssGzip": 4303
     },
@@ -1896,8 +1896,8 @@
       "exports": [
         "shared helpers"
       ],
-      "bytes": 3972,
-      "gzip": 1974,
+      "bytes": 4903,
+      "gzip": 2397,
       "css": 0,
       "cssGzip": 20
     }

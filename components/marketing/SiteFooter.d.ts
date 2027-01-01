@@ -3,7 +3,7 @@ export interface SiteFooterLink {
   label: React.ReactNode;
   /** Only https, http, mailto, tel and a relative path are used (any letter case, spaces around are trimmed); any other scheme, such as `javascript:` or `data:`, draws the link without an address. The same rule holds for `socials`. */
   href: string;
-  /** Opens in a new tab with a hidden "(opens in a new tab)". @default true for http(s) links */
+  /** Left out, the address decides: another site opens a new tab, with a hidden "(opens in a new tab)". `true` opens a new tab, `false` stays in the tab. @default decided from `href` */
   external?: boolean;
 }
 export interface SiteFooterProps extends React.HTMLAttributes<HTMLElement> {
@@ -25,7 +25,7 @@ export interface SiteFooterProps extends React.HTMLAttributes<HTMLElement> {
   legal?: SiteFooterLink[];
   /** The language slot of the bottom row: give it a `LanguageSwitch`. */
   languageSwitch?: React.ReactNode;
-  /** The component that draws the brand link, the column links and the legal links: pass your router's `Link` so a client-routed site keeps client navigation. Links to another site (`external`, or an `http(s)` address) and the social icons stay plain `<a>` elements, and so does the `languageSwitch`. Without it every link is a plain `<a>`. @default 'a' */
+  /** The component that draws the brand link, the column links and the legal links: pass your router's `Link` so a client-routed site keeps client navigation. A link that opens a new tab stays a plain `<a>`, and so does the `languageSwitch`. Without it every link is a plain `<a>`. @default 'a' */
   linkComponent?: React.ElementType<SiteLinkProps>;
   /** The rest of the bottom row after the copyright, the legal links and the language switch: a made-in line. */
   bottom?: React.ReactNode;

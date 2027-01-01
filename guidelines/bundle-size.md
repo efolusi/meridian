@@ -13,11 +13,11 @@ The CSS column is the component's stylesheet, `<group>/<Name>.css`, with the sty
 
 | File | Size | Gzip |
 | --- | ---: | ---: |
-| `@efolusi/meridian` | 404.3 kB | 96.1 kB |
+| `@efolusi/meridian` | 405.0 kB | 96.4 kB |
 | `icons/IconNames.js` | 45.2 kB | 6.9 kB |
-| `dist/base.css` | 57.6 kB | 13.5 kB |
-| `dist/components.css` | 357.9 kB | 51.7 kB |
-| `_ds_bundle.js` | 1160.9 kB | 220.8 kB |
+| `dist/base.css` | 57.9 kB | 13.7 kB |
+| `dist/components.css` | 358.8 kB | 52.0 kB |
+| `_ds_bundle.js` | 1164.9 kB | 222.4 kB |
 
 The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the zero-build CDN bundle, which also carries each component's CSS. `dist/base.css` is the tokens, the fonts and the base layer, with their imports. The JavaScript is minified; the CSS and the CDN bundle are measured as shipped.
 
@@ -85,7 +85,7 @@ The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the
 | `display/Divider.js` | Divider | 0.8 kB | 0.4 kB | 0.5 kB | 0.3 kB |
 | `display/Item.js` | ItemGroup, ItemSeparator, Item, ItemMedia, ItemContent, ItemTitle, ItemDescription, ItemActions, ItemHeader, ItemFooter | 3.7 kB | 1.1 kB | 3.2 kB | 1.0 kB |
 | `display/Kbd.js` | Kbd, KbdGroup | 0.7 kB | 0.4 kB | 0.5 kB | 0.3 kB |
-| `display/Link.js` | Link | 3.0 kB | 1.4 kB | 1.0 kB | 0.4 kB |
+| `display/Link.js` | Link | 3.8 kB | 1.8 kB | 1.0 kB | 0.4 kB |
 | `display/Resizable.js` | ResizablePanelGroup, ResizablePanel, ResizableHandle | 4.6 kB | 2.0 kB | 2.1 kB | 0.8 kB |
 | `display/ScrollArea.js` | ScrollArea, ScrollBar | 1.6 kB | 0.8 kB | 0.9 kB | 0.4 kB |
 | `display/Separator.js` | Separator | 0.6 kB | 0.4 kB | 0.3 kB | 0.2 kB |
@@ -131,19 +131,19 @@ The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the
 | `forms/Toggle.js` | Toggle, ToggleGroup, ToggleGroupItem | 3.3 kB | 1.6 kB | 1.7 kB | 0.7 kB |
 | `icons/Icon.js` | Icon | 1.6 kB | 0.9 kB | 0.0 kB | 0.1 kB |
 | `marketing/Counter.js` | Counter | 1.9 kB | 0.9 kB | 0.3 kB | 0.2 kB |
-| `marketing/FeatureCard.js` | FeatureGrid, FeatureCard | 3.3 kB | 1.5 kB | 5.2 kB | 1.3 kB |
+| `marketing/FeatureCard.js` | FeatureGrid, FeatureCard | 4.4 kB | 2.0 kB | 5.2 kB | 1.3 kB |
 | `marketing/FeatureMatrix.js` | FeatureMatrix | 9.2 kB | 3.1 kB | 12.4 kB | 2.8 kB |
 | `marketing/Hero.js` | Hero, HeroAccent | 1.5 kB | 0.7 kB | 3.3 kB | 1.1 kB |
-| `marketing/IntegrationGrid.js` | IntegrationGrid | 26.0 kB | 7.9 kB | 40.8 kB | 7.7 kB |
+| `marketing/IntegrationGrid.js` | IntegrationGrid | 27.1 kB | 8.3 kB | 40.8 kB | 7.7 kB |
 | `marketing/LanguageSwitch.js` | LanguageSwitch | 1.3 kB | 0.7 kB | 1.4 kB | 0.5 kB |
-| `marketing/LegalDocument.js` | LegalDocument | 2.5 kB | 1.0 kB | 1.9 kB | 0.7 kB |
+| `marketing/LegalDocument.js` | LegalDocument | 3.4 kB | 1.4 kB | 1.9 kB | 0.7 kB |
 | `marketing/Marquee.js` | Marquee | 3.9 kB | 1.7 kB | 2.8 kB | 1.0 kB |
 | `marketing/PostCard.js` | PostCard | 3.8 kB | 1.6 kB | 5.1 kB | 1.1 kB |
 | `marketing/Reveal.js` | Reveal | 1.4 kB | 0.8 kB | 0.5 kB | 0.2 kB |
-| `marketing/Section.js` | Section, SectionHead | 1.3 kB | 0.6 kB | 5.8 kB | 1.1 kB |
-| `marketing/SiteFooter.js` | SiteFooter | 3.4 kB | 1.3 kB | 3.0 kB | 0.8 kB |
-| `marketing/SiteHeader.js` | SiteHeader | 20.9 kB | 6.9 kB | 27.0 kB | 6.3 kB |
-| `marketing/SiteHeaderTools.js` | SiteHeaderTools | 14.6 kB | 5.1 kB | 17.9 kB | 4.2 kB |
+| `marketing/Section.js` | Section, SectionHead | 1.3 kB | 0.6 kB | 5.9 kB | 1.1 kB |
+| `marketing/SiteFooter.js` | SiteFooter | 4.0 kB | 1.6 kB | 2.9 kB | 0.8 kB |
+| `marketing/SiteHeader.js` | SiteHeader | 21.9 kB | 7.3 kB | 27.9 kB | 6.5 kB |
+| `marketing/SiteHeaderTools.js` | SiteHeaderTools | 15.6 kB | 5.5 kB | 17.9 kB | 4.2 kB |
 | `marketing/Stage.js` | Stage | 0.6 kB | 0.4 kB | 0.5 kB | 0.3 kB |
 | `marketing/ThemeToggle.js` | ThemeToggle | 6.1 kB | 2.7 kB | 2.3 kB | 0.7 kB |
 | `marketing/Thread.js` | Thread, ThreadMessage | 3.5 kB | 1.5 kB | 2.1 kB | 0.8 kB |
@@ -169,4 +169,4 @@ The root import, `@efolusi/meridian`, is every component. `_ds_bundle.js` is the
 | `overlay/Popover.js` | Popover, PopoverTrigger, PopoverContent, PopoverHeader, PopoverTitle, PopoverDescription | 7.7 kB | 3.0 kB | 2.2 kB | 0.8 kB |
 | `overlay/Portal.js` | Portal | 3.1 kB | 1.4 kB | 0.1 kB | 0.1 kB |
 | `overlay/Sheet.js` | Sheet, SheetTrigger, SheetClose, SheetContent, SheetHeader, SheetFooter, SheetTitle, SheetDescription | 10.8 kB | 3.7 kB | 7.9 kB | 1.8 kB |
-| `runtime/runtime.js` | shared helpers | 3.9 kB | 1.9 kB | 0.0 kB | 0.0 kB |
+| `runtime/runtime.js` | shared helpers | 4.8 kB | 2.3 kB | 0.0 kB | 0.0 kB |

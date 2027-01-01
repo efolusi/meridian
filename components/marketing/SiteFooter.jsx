@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { injectEfCss, renderLink, safeHref } from '../runtime/runtime.jsx';
+import { injectEfCss, renderLink, safeHref, useLinkSite } from '../runtime/runtime.jsx';
 
 const CSS = `
 .ef-site-footer{border-top:1px solid var(--border-default);background:var(--surface-subtle);color:var(--text-secondary)}
@@ -23,13 +23,12 @@ const CSS = `
 .ef-site-footer__legal{display:flex;flex-wrap:wrap;margin:0;padding:0;list-style:none;gap:var(--space-1) var(--space-4)}
 .ef-site-footer__legal-link{display:inline-flex;align-items:center;justify-content:center;min-width:var(--control-h-sm);min-height:var(--control-h-sm);color:var(--text-secondary);font-size:var(--text-sm);text-decoration:none}
 @media (hover:hover){.ef-site-footer__legal-link:hover{color:var(--text-primary)}}
-.ef-site-footer__sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 @media (max-width:640px){.ef-site-footer__top{grid-template-columns:1fr}}
 `;
 
 const LABELS = {
-  en: { newTab: '(opens in a new tab)', to: 'to', legal: 'Legal' },
-  id: { newTab: '(membuka di tab baru)', to: 'sampai', legal: 'Informasi hukum' },
+  en: { to: 'to', legal: 'Legal' },
+  id: { to: 'sampai', legal: 'Informasi hukum' },
 };
 
 // The year is read from the clock at render, so nobody edits it every January. `year` wins over the clock (tests, and
@@ -39,14 +38,11 @@ function copyrightYears(year, since, to) {
   return since != null && since < current ? `${since} ${to} ${current}` : `${current}`;
 }
 
-// A link to another site (`external`) stays a plain <a>: it opens in a new tab and a router does not route it.
-function FooterLink({ link, text, className, linkComponent }) {
-  const external = link.external ?? /^https?:\/\//.test(link.href);
+function FooterLink({ link, site, className, linkComponent }) {
   return renderLink(
-    external ? 'a' : linkComponent,
-    { className, href: safeHref(link.href, { tel: true }), ...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {}), 'aria-label': link.ariaLabel },
+    linkComponent,
+    { site, external: link.external, className, href: safeHref(link.href, { tel: true }), 'aria-label': link.icon ? link.label : undefined },
     link.icon ?? link.label,
-    external && !link.ariaLabel ? <span className="ef-site-footer__sr"> {text.newTab}</span> : null,
   );
 }
 
@@ -56,18 +52,20 @@ export const SiteFooter = React.forwardRef(function SiteFooter(
 ) {
   injectEfCss('ef-css-site-footer', CSS);
   const text = { ...(LABELS[lang] || LABELS.en), ...labels };
+  const pageSite = useLinkSite(lang);
+  const site = labels?.newTab ? { ...pageSite, newTab: labels.newTab } : pageSite;
   const hasMeta = Boolean(name) || legal.length > 0;
   return (
     <footer {...rest} ref={ref} data-slot="site-footer" className={`ef-site-footer${className ? ` ${className}` : ''}`}>
       <div className="ef-site-footer__inner">
         <div className="ef-site-footer__top">
           <div className="ef-site-footer__brand">
-            {brand ? renderLink(linkComponent, { className: 'ef-site-footer__brand-link', href: safeHref(brandHref) ?? '/' }, brand) : null}
+            {brand ? renderLink(linkComponent, { site, className: 'ef-site-footer__brand-link', href: safeHref(brandHref) ?? '/' }, brand) : null}
             {tagline ? <p className="ef-site-footer__tagline">{tagline}</p> : null}
             {socials.length ? (
               <ul className="ef-site-footer__socials">
                 {socials.map((s) => (
-                  <li key={s.href}><FooterLink linkComponent={linkComponent} className="ef-site-footer__social" text={text} link={{ ...s, ariaLabel: s.ariaLabel || `${s.label} ${text.newTab}` }} /></li>
+                  <li key={s.href}><FooterLink linkComponent={linkComponent} className="ef-site-footer__social" site={site} link={s} /></li>
                 ))}
               </ul>
             ) : null}
@@ -77,7 +75,7 @@ export const SiteFooter = React.forwardRef(function SiteFooter(
             <nav key={col.heading} aria-label={col.heading}>
               <h2 className="ef-site-footer__heading">{col.heading}</h2>
               <ul className="ef-site-footer__list">
-                {col.links.map((l) => <li key={l.href}><FooterLink linkComponent={linkComponent} className="ef-site-footer__link" text={text} link={l} /></li>)}
+                {col.links.map((l) => <li key={l.href}><FooterLink linkComponent={linkComponent} className="ef-site-footer__link" site={site} link={l} /></li>)}
               </ul>
             </nav>
           ))}
@@ -90,7 +88,7 @@ export const SiteFooter = React.forwardRef(function SiteFooter(
                 {legal.length ? (
                   <nav aria-label={text.legal}>
                     <ul className="ef-site-footer__legal">
-                      {legal.map((l) => <li key={l.href}><FooterLink linkComponent={linkComponent} className="ef-site-footer__legal-link" text={text} link={l} /></li>)}
+                      {legal.map((l) => <li key={l.href}><FooterLink linkComponent={linkComponent} className="ef-site-footer__legal-link" site={site} link={l} /></li>)}
                     </ul>
                   </nav>
                 ) : null}

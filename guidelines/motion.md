@@ -76,6 +76,8 @@ An exit is one step shorter than its enter, on `--ease-exit`:
 | `--dur-slow` (250 ms) | `--dur-base` (200 ms) |
 | `--dur-modal` (400 ms) | `--dur-slow` (250 ms) |
 
+The phone menu of `SiteHeader` is the exception: its panel and scrim fade in over `--dur-slow` and close at once, because a link chosen in it is already on its way. Its menu icon cross-fades to the X over `--dur-fast`, both ways. The panel opens rarely on a page, so it may fade; `aria-expanded` and the focus change at once and never wait for the fade.
+
 Slide fully out only where the destination carries meaning, as a drawer closing does.
 
 Every overlay that animates in animates out: `Popover`, `HoverCard`, `Tooltip`, `DropdownMenu`, `ContextMenu`, `Select`, `Combobox`, `TimePicker`, `ModelSelector`, `Citation`, `NavigationMenu`, the jump button of `Conversation`, `Toast` (a custom one too), `Dialog`, `AlertDialog`, `Drawer`, `Sheet`. The overlay stays mounted, with `data-state="closed"`, until its `ef-*-out` animation has ended, then unmounts; where no exit runs it goes at once. A product writes no exit and no unmount delay of its own.
@@ -111,6 +113,7 @@ Under `prefers-reduced-motion: reduce` the tokens swap themselves, so a componen
 | A sweep (`Skeleton` shimmer, `Loader` shimmer, the `Attachment` title while it uploads or processes) or a pulse of the `Table` loading rows | Keeps moving, in place: no sweep, a slow opacity pulse over `--dur-loop-slow` (1.6 s) that dips to .6 for the shapes and to the pulse floor for text (the `Attachment` title is plain `--text-primary` again). Nothing goes still. The bars stay faint by design (1.21:1 to 1.12:1 on a light card, 1.28:1 to 1.15:1 on a dark card): the pulse and the table's `aria-busy` carry the cue. In Windows High Contrast the `Loader` shimmer is plain text and the `Table` bars are `GrayText`. | Its own `prefers-reduced-motion` rule in the component; the guard leaves the selector out by name. |
 | Any other loop (a caret, a marquee, a growing ring, a scaling bar) | Stops: one iteration, no delay. | The guard. |
 | A transition that moves (a chevron turning, a tick or a dot scaling in) | Does not run; the new state shows at once. Opacity stays and fades over `--dur-fast`. | One rule in `tokens/base.css`. |
+| The phone menu of `SiteHeader` and its menu icon | Neither fades: the menu and the X show at once. | Written for `no-preference` only in the component. |
 | The press scale | Stays. | Not touched. |
 
 A product does not write its own reduce rule for any of this, and does not set `--ef-motion-guard` on a loop.

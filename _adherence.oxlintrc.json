@@ -177,8 +177,8 @@
         "message": "<Item> size must be one of 'default' | 'sm' | 'xs'."
       },
       {
-        "selector": "JSXOpeningElement[name.name='Link'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:default|quiet)$/]",
-        "message": "<Link> variant must be one of 'default' | 'quiet'."
+        "selector": "JSXOpeningElement[name.name='Link'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:default|quiet|plain)$/]",
+        "message": "<Link> variant must be one of 'default' | 'quiet' | 'plain'."
       },
       {
         "selector": "JSXOpeningElement[name.name='Loader'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|dots|duration|children|style|className|key|ref)$/]",

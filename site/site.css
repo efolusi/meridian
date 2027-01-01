@@ -2,6 +2,9 @@
 /* overflow-x:auto makes overflow-y auto too, so the nav clips on both axes: 4px of room on every side (the ring's 2px gap and
    2px band), given back by the margin, keeps every link's whole focus ring inside it. scripts/check_focus_ring_clip.mjs. */
 .site-nav{min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px;margin:-4px}
+/* The menu starts 32px after the wordmark, as in SiteHeader: the bar's 26px gap, 2px here and the nav's own 4px. Up to 1220px the
+   bar is tightened to keep its row (below), and the menu with it. */
+@media (min-width:1221px){.site-nav{margin-inline-start:2px}}
 /* The sidebar scrolls (overflow:auto): a link focused at its edge is scrolled 8px clear of it, so its 4px ring is not cut. */
 .site-side{scroll-padding-block:8px}
 .site-top a{white-space:nowrap}

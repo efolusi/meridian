@@ -32,6 +32,17 @@ describe('SiteHeader: a language in `links` warns (header standard, line 45)', (
     expect(warned('tools.language')).toBe(true);
   });
 
+  // /en on an English page is the site's own home, not a switch; on an Indonesian page it is one.
+  it.each([
+    ['en', '/en', '/id'],
+    ['id', '/id/', '/en/'],
+  ])("takes the root of the page's own language (%s) for its home", (lang, home, other) => {
+    renderToStaticMarkup(<SiteHeader brand="X" lang={lang} links={[{ label: `Home ${lang}`, href: home }]} />);
+    expect(warn).not.toHaveBeenCalled();
+    renderToStaticMarkup(<SiteHeader brand="X" lang={lang} links={[{ label: `Away from ${lang}`, href: other }]} />);
+    expect(warned(`link "Away from ${lang}"`)).toBe(true);
+  });
+
   it('stays quiet for ordinary links', () => {
     renderToStaticMarkup(
       <SiteHeader

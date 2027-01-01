@@ -10,7 +10,7 @@ export interface LegalDocumentProps extends Omit<React.HTMLAttributes<HTMLElemen
   /** Name of the contents list; the list shows only when this is given. */
   contentsLabel?: string;
   backLink?: { label: React.ReactNode; href: string };
-  /** Replaces "{lang}" in link hrefs. */
+  /** Replaces "{lang}" in link hrefs, and picks the language of the hidden "(opens in a new tab)"; without it the page's `lang` does. */
   lang?: string;
 }
 /** The shared body of a terms or privacy page, as an <article>; the page keeps its own <main>. */

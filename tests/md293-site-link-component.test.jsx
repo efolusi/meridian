@@ -134,7 +134,7 @@ describe('SiteFooter linkComponent', () => {
       a.textContent.startsWith('Status'),
     );
     expect(status.hasAttribute('data-router')).toBe(false);
-    expect([status.getAttribute('target'), status.getAttribute('rel')]).toEqual(['_blank', 'noopener noreferrer']);
+    expect([status.getAttribute('target'), status.getAttribute('rel')]).toEqual(['_blank', 'noopener']);
     expect(container.querySelector('.ef-site-footer__social').hasAttribute('data-router')).toBe(false);
   });
 
